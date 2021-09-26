@@ -1,0 +1,22 @@
+server:
+  port: ${PORT:9720}
+
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: opd-service
+  profiles:
+    active: '@spring.active.profile@'
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+    metrics:
+      enabled: true
+    

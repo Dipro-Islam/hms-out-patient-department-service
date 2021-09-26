@@ -1,0 +1,42 @@
+########################################################
+#					KeyCloak Propoerties			   #
+########################################################
+keycloak:
+  realm: somc-test
+  auth-server-url: http://116.68.206.152:8099/auth
+  resource: somc-hims-test
+  public-client: true
+  cors: true
+  credentials:
+    secret: ae6bf50f-75d0-4b5b-90fd-508bc12d88a2
+  principal-attribute: preferred_username
+  use-resource-role-mappings: true
+  token-minimum-time-to-live: 30
+somc: 
+  admin-user: superadmin
+  admin-password: 1amkeycl0aksuperadmin
+#url=http://116.68.206.152:8099/auth/admin/somc-test/console/
+########################################################
+#					JPA Propoerties			   #
+########################################################
+spring:
+  datasource:
+    url: jdbc:postgresql://116.68.194.222:5432/omch_db
+    username: omch_v01
+    password: omch_v01
+    hikari: 
+      maximumPoolSize: 100
+      connectionTimeout: 60000
+      idleTimeout: 600000
+      maxLifetime: 1800000
+      minimumIdle: 2
+      leakDetectionThreshold: 600000
+      data-source-properties:
+        cachePrepStmts: true
+        prepStmtCacheSize: 250
+        prepStmtCacheSqlLimit: 2048
+        useServerPrepStmts: true
+
+  jpa:
+    hibernate:
+      ddl-auto: none
