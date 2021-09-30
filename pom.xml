@@ -13,8 +13,6 @@
   <name>OPD service</name>
   <description>OPD service for the hsms project</description>
   <modules>
-  	<module>hsms-common</module>
-  	<module>hsms-security</module>
   	<module>opd-web</module>
   	<module>opd-common</module>
   	<module>opd-security</module>
