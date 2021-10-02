@@ -12,20 +12,16 @@ import com.egen.hsms.common.dto.UserDto;
 import com.egen.hsms.common.entity.User;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.SharedResponse;
-import com.egen.hsms.common.proxy.AdminServiceProxy;
 import com.egen.hsms.common.repository.UserRepository;
 
 @Service
 public class UserService {
 
     private final UserRepository userRepository;
-    private final AdminServiceProxy adminServiceProxy;
 
     @Autowired
-    public UserService( UserRepository userRepository,
-    					AdminServiceProxy adminServiceProxy) {
+    public UserService( UserRepository userRepository) {
         this.userRepository = userRepository;
-        this.adminServiceProxy = adminServiceProxy;
     }
     
     public Page<UserDto> findAll() throws Exception{

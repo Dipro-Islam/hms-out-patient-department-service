@@ -10,6 +10,5 @@ public class AdminServiceProxyConfiguration{
 	AuthInterceptor authFeign() {
 	    return new AuthInterceptor();
 	}	
-	
 
 }

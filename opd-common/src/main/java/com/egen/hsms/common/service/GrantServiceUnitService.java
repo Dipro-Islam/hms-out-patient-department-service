@@ -1,6 +1,16 @@
 package com.egen.hsms.common.service;
 
-import com.egen.hsms.common.controller.EmployeeController;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import org.modelmapper.ModelMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.stereotype.Service;
 import com.egen.hsms.common.dto.GrantServiceUnitDto;
 import com.egen.hsms.common.entity.GrantServiceUnit;
 import com.egen.hsms.common.entity.ServiceUnit;
@@ -12,19 +22,6 @@ import com.egen.hsms.common.proxy.AdminServiceProxy;
 import com.egen.hsms.common.repository.GrantServiceUnitRepository;
 import com.egen.hsms.common.repository.ServiceUnitRepository;
 import com.egen.hsms.common.repository.UserRepository;
-import org.modelmapper.ModelMapper;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.stereotype.Service;
-
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 public class GrantServiceUnitService {
