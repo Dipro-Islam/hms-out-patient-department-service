@@ -2,7 +2,7 @@ package com.egen.hsms.opd.service;
 
 import com.egen.hsms.common.dto.LookupListDto;
 import com.egen.hsms.common.exception.NotFoundException;
-import com.egen.hsms.common.model.ApiConstants;
+import com.egen.hsms.opd.model.ApiConstants;
 import com.egen.hsms.common.utill.common.ObjectUtils;
 import com.egen.hsms.opd.dto.PrescriptionLookupListDto;
 import com.egen.hsms.opd.entity.PrescriptionLookupList;
@@ -137,68 +137,60 @@ public class PrescriptionLookupListService {
 
         Map<String, Object> lookupMap = new HashMap<>();
 
-        if (uidList.contains(ApiConstants.GENDER)) {
-            lookupMap.put("genderList", getLookupListByUid(ApiConstants.GENDER));
+        if (uidList.contains(ApiConstants.ADVICE)) {
+            lookupMap.put("adviceList", getLookupListByUid(ApiConstants.ADVICE));
         }
 
-        if (uidList.contains(ApiConstants.BLOOD_GROUP)) {
-            lookupMap.put("bloodGroupList", getLookupListByUid(ApiConstants.BLOOD_GROUP));
+        if (uidList.contains(ApiConstants.ALERGY_ALERT)) {
+            lookupMap.put("alergyAlertList", getLookupListByUid(ApiConstants.ALERGY_ALERT));
         }
 
-        if (uidList.contains(ApiConstants.MARITAL_STATUS)) {
-            lookupMap.put("maritalStatusList", getLookupListByUid(ApiConstants.MARITAL_STATUS));
+        if (uidList.contains(ApiConstants.ALLERGY_CATEGORY)) {
+            lookupMap.put("alertCategoryList", getLookupListByUid(ApiConstants.ALLERGY_CATEGORY));
         }
 
-        if (uidList.contains(ApiConstants.REG_TYPE)) {
-            lookupMap.put("regTypeList", getLookupListByUid(ApiConstants.REG_TYPE));
+        if (uidList.contains(ApiConstants.ALLERGY_SEVERITY)) {
+            lookupMap.put("allergySeverityList", getLookupListByUid(ApiConstants.ALLERGY_SEVERITY));
         }
 
-        if (uidList.contains(ApiConstants.DISTRICT)) {
-            lookupMap.put("districtList", getLookupListByUid(ApiConstants.DISTRICT));
+        if (uidList.contains(ApiConstants.CHIEF_COMPLAINT)) {
+            lookupMap.put("chiefComplaintList", getLookupListByUid(ApiConstants.CHIEF_COMPLAINT));
         }
 
-        if (uidList.contains(ApiConstants.NATIONALITY)) {
-            lookupMap.put("nationalityList", getLookupListByUid(ApiConstants.NATIONALITY));
+        if (uidList.contains(ApiConstants.CHRONIC_DISEASE)) {
+            lookupMap.put("chronicDiseaseList", getLookupListByUid(ApiConstants.CHRONIC_DISEASE));
         }
 
-        if (uidList.contains(ApiConstants.RELIGION)) {
-            lookupMap.put("religionList", getLookupListByUid(ApiConstants.RELIGION));
+        if (uidList.contains(ApiConstants.CLINICAL_HISTORY)) {
+            lookupMap.put("clinicalHistoryList", getLookupListByUid(ApiConstants.CLINICAL_HISTORY));
         }
 
-        if (uidList.contains(ApiConstants.OCCUPATION)) {
-            lookupMap.put("occupationList", getLookupListByUid(ApiConstants.OCCUPATION));
+        if (uidList.contains(ApiConstants.DISCHARGE_TYPE)) {
+            lookupMap.put("dischargeTypeList", getLookupListByUid(ApiConstants.DISCHARGE_TYPE));
         }
 
-        if (uidList.contains(ApiConstants.RELATIONSHIP)) {
-            lookupMap.put("relationshipList", getLookupListByUid(ApiConstants.RELATIONSHIP));
+        if (uidList.contains(ApiConstants.DISEASE)) {
+            lookupMap.put("diseaseList", getLookupListByUid(ApiConstants.DISEASE));
         }
 
-        if (uidList.contains(ApiConstants.DIVISION)) {
-            lookupMap.put("divisionList", getLookupListByUid(ApiConstants.DIVISION));
+        if (uidList.contains(ApiConstants.DISPOSAL)) {
+            lookupMap.put("disposalList", getLookupListByUid(ApiConstants.DISPOSAL));
         }
 
-        if (uidList.contains(ApiConstants.FLOOR)) {
-            lookupMap.put("floorList", getLookupListByUid(ApiConstants.FLOOR));
+        if (uidList.contains(ApiConstants.DOSE)) {
+            lookupMap.put("doseList", getLookupListByUid(ApiConstants.DOSE));
         }
 
-        if (uidList.contains(ApiConstants.SALUTATION)) {
-            lookupMap.put("salutationList", getLookupListByUid(ApiConstants.SALUTATION));
+        if (uidList.contains(ApiConstants.FAMILY_DISEASE)) {
+            lookupMap.put("familyDiseaseList", getLookupListByUid(ApiConstants.FAMILY_DISEASE));
         }
 
-        if (uidList.contains(ApiConstants.JOB_TYPE)) {
-            lookupMap.put("jobTypeList", getLookupListByUid(ApiConstants.JOB_TYPE));
+        if (uidList.contains(ApiConstants.INSTRUCTION)) {
+            lookupMap.put("instructionList", getLookupListByUid(ApiConstants.INSTRUCTION));
         }
 
-        if (uidList.contains(ApiConstants.JOB_TITLE)) {
-            lookupMap.put("jobTitleList", getLookupListByUid(ApiConstants.JOB_TITLE));
-        }
-
-        if (uidList.contains(ApiConstants.EMPLOYEE_TYPE)) {
-            lookupMap.put("employeeTypeList", getLookupListByUid(ApiConstants.EMPLOYEE_TYPE));
-        }
-
-        if (uidList.contains(ApiConstants.HR_TYPE)) {
-            lookupMap.put("hrTypeList", getLookupListByUid(ApiConstants.HR_TYPE));
+        if (uidList.contains(ApiConstants.INVESTIGATION)) {
+            lookupMap.put("investigationList", getLookupListByUid(ApiConstants.INVESTIGATION));
         }
 
 
