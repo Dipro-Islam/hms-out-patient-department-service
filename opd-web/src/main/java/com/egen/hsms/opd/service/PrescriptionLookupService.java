@@ -2,9 +2,7 @@ package com.egen.hsms.opd.service;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 import java.util.stream.Collectors;
-
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.utill.common.ObjectUtils;
 import com.egen.hsms.opd.dto.PrescriptionLookupDto;
@@ -15,19 +13,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
-import com.egen.hsms.common.mapper.SimpleConverter;
 
 @Service
 public class PrescriptionLookupService {
 
     private final PrescriptionLookupRepository prescriptionLookupRepository;
-    private final SimpleConverter commonMapper;
 
     @Autowired
-    public PrescriptionLookupService(PrescriptionLookupRepository prescriptionLookupRepository,
-                         SimpleConverter commonMapper) {
-        this.prescriptionLookupRepository = prescriptionLookupRepository;
-        this.commonMapper = commonMapper;
+    public PrescriptionLookupService(PrescriptionLookupRepository prescriptionLookupRepository) {
+        							 this.prescriptionLookupRepository = prescriptionLookupRepository;
     }
 
     public void saveLookup(PrescriptionLookupDto prescriptionLookupDto) {

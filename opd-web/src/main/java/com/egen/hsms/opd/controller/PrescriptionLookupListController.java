@@ -1,7 +1,6 @@
 package com.egen.hsms.opd.controller;
 
 import com.egen.hsms.annotation.ApiController;
-import com.egen.hsms.common.controller.LookupListController;
 import com.egen.hsms.common.dto.LookupListDto;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
@@ -23,7 +22,7 @@ import java.util.Objects;
 @ApiController
 public class PrescriptionLookupListController {
 
-    private static final Logger logger = LoggerFactory.getLogger(LookupListController.class);
+    private static final Logger logger = LoggerFactory.getLogger(PrescriptionLookupListController.class);
 
     private final PrescriptionLookupListService prescriptionLookupListService;
     private final ApiResponseEntityFactory responseFactory;

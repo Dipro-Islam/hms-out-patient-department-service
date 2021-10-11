@@ -1,0 +1,9 @@
+{
+  "realm": "somc-test",
+  "auth-server-url": "http://116.68.206.152:8099/auth/",
+  "ssl-required": "none",
+  "resource": "somc-hims-test",
+  "credentials": {
+    "secret": "ae6bf50f-75d0-4b5b-90fd-508bc12d88a2"
+  }
+}

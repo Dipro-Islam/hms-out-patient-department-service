@@ -1,10 +1,8 @@
 package com.egen.hsms.common.dto;
 
-import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-
 import javax.validation.constraints.NotEmpty;
 
 @Getter
