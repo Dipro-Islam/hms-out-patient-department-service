@@ -8,8 +8,12 @@ import com.egen.hsms.opd.repository.AnalyzerRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.Optional;
 
@@ -77,9 +81,10 @@ public class AnalyzerService {
         }
     }
 
-    public ResponseEntity<?> getAllAnalyzer() {
+    public ResponseEntity<?> getAllAnalyzer(int page, int size) {
         try {
-            return ResponseEntity.ok(analyzerRepository.findAllByOrderByIdDesc());
+            PageRequest pageRequest = PageRequest.of(page, size,Sort.by("id").descending());
+            return ResponseEntity.ok(analyzerRepository.findAll(pageRequest).getContent());
         } catch (Exception ex) {
             ex.printStackTrace();
             logger.error("Error in patient registration {}", ex.getMessage());

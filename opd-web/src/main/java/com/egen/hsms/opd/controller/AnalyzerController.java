@@ -31,8 +31,9 @@ public class AnalyzerController {
 
     @GetMapping("/getAllAnalyzer")
     @PreAuthorize("hasRole('ROLE_MANAGE_REGISTRATION')")
-    public ResponseEntity<?> getAllAnalyzer() {
-        return analyzerService.getAllAnalyzer();
+    public ResponseEntity<?> getAllAnalyzer(@RequestParam(name = "page", defaultValue = "0") int page,
+                                            @RequestParam(name = "size", defaultValue = "10") int size) {
+        return analyzerService.getAllAnalyzer(page,size);
     }
 
     @DeleteMapping("/deleteAnalyzer/{id}")
