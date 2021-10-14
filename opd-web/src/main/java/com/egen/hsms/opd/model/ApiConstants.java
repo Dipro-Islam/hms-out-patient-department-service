@@ -1,6 +1,7 @@
 package com.egen.hsms.opd.model;
 
 public class ApiConstants {
+	
     public static final String ADVICE = "ADVICE";
     public static final String ALERGY_ALERT = "ALERGY_ALERT";
     public static final String ALLERGY_CATEGORY = "ALLERGY_CATEGORY";
@@ -15,4 +16,5 @@ public class ApiConstants {
     public static final String FAMILY_DISEASE = "FAMILY_DISEASE";
     public static final String INSTRUCTION = "INSTRUCTION";
     public static final String INVESTIGATION = "INVESTIGATION";
+    
 }
