@@ -31,8 +31,7 @@ public class PathologyItemController {
     @PostMapping("/save")
     public ResponseEntity<?> save(@RequestBody PathologyItemDto pathologyItemDto) {
         try {
-            String successMessage = pathologyService.save(pathologyItemDto);
-            return responseFactory.saveResponse(successMessage);
+            return pathologyService.save(pathologyItemDto);
         } catch (Exception ex) {
             logger.error(ERROR_MESSAGE, ex.getMessage());
             return responseFactory.errorResponse("Error", ex);
@@ -40,23 +39,35 @@ public class PathologyItemController {
     }
 
     @PutMapping("/update")
-    public ResponseEntity<?> update() {
-        return null;
-    }
-
-    @GetMapping("/get-all")
-    public ResponseEntity<?> getAll() {
+    public ResponseEntity<?> update(@RequestBody PathologyItemDto pathologyItemDto) {
         try {
-            List<PathologyItemDto> pathologyItemDtoList = pathologyService.getAll();
-            return responseFactory.getResponse(pathologyItemDtoList);
-        } catch (Exception e) {
-            logger.error(LOGGER_GET_ALL_DATA, e.getMessage());
-            return responseFactory.errorResponse(ERROR, e);
+            return pathologyService.update(pathologyItemDto);
+        } catch (Exception ex) {
+            logger.error(ERROR_MESSAGE, ex.getMessage());
+            return responseFactory.errorResponse("Error", ex);
         }
     }
 
-    @DeleteMapping("/delete")
-    public ResponseEntity<?> delete() {
-        return null;
+    @GetMapping("/get-all")
+    public ResponseEntity<?> getAll(@RequestParam(defaultValue = "0") Integer page,
+                                    @RequestParam(defaultValue = "10") Integer size) {
+        try {
+            List<PathologyItemDto> pathologyItemDtoList = pathologyService.getAll(page, size);
+            return responseFactory.getResponse(pathologyItemDtoList);
+        } catch (Exception ex) {
+            logger.error(LOGGER_GET_ALL_DATA, ex.getMessage());
+            return responseFactory.errorResponse(ERROR, ex);
+        }
     }
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<?> delete(@PathVariable("id") String id) {
+        try {
+            return pathologyService.delete(id);
+        } catch (Exception ex) {
+            logger.error(LOGGER_GET_ALL_DATA, ex.getMessage());
+            return responseFactory.errorResponse(ERROR, ex);
+        }
+    }
+
 }

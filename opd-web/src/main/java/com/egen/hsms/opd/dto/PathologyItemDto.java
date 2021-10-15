@@ -11,7 +11,7 @@ import java.math.BigInteger;
 @NoArgsConstructor
 public class PathologyItemDto {
 
-    private Long id;
+    private String id;
     private String itemName;
     private Long serviceUnitId;
     private String testShortName;
