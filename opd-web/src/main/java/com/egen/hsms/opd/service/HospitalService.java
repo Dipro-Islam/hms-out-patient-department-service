@@ -50,7 +50,6 @@ public class HospitalService {
 
         Hospital hospital = hospitalRepository.findByHospitalNameIgnoreCase(hospitalDTO.getHospitalName());
 
-        //logger.error("!Objects.isNull(hospital): "+!Objects.isNull(hospital));
         if (!Objects.isNull(hospital)) {
             throw new BadRequestException("Duplicate Hospital Entered");
         }
@@ -80,8 +79,8 @@ public class HospitalService {
     public List<HospitalDTO> getAllHospital() {
 
         List<Hospital> hospitalList = hospitalRepository.findAll();
-        return hospitalList.stream().map(hospital ->
-                hospitalMapper.hospitalDataResponse(hospital)).collect(Collectors.toList());
+        return hospitalList.stream().map(hospitalMapper::hospitalDataResponse)
+                .collect(Collectors.toList());
 
     }
 
