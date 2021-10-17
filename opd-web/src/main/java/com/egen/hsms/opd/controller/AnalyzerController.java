@@ -1,8 +1,11 @@
 package com.egen.hsms.opd.controller;
 
 
+import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.opd.dto.AnalyzerDto;
 import com.egen.hsms.opd.service.AnalyzerService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -13,32 +16,60 @@ import javax.validation.Valid;
 @RestController
 @RequestMapping("/v1/opd")
 public class AnalyzerController {
+    private static final String ERROR_MESSAGE = "Logger error";
+    private static final Logger logger = LoggerFactory.getLogger(PathologyItemController.class);
+    private final ApiResponseEntityFactory responseFactory;
+    private final AnalyzerService analyzerService;
+
 
     @Autowired
-    private AnalyzerService analyzerService;
-
-    @PostMapping("/saveAnalyzer")
-    @PreAuthorize("hasRole('ROLE_MANAGE_REGISTRATION')")
-    public ResponseEntity<?> saveAnalyzer(@RequestBody @Valid AnalyzerDto analyzerDto) {
-        return analyzerService.saveAnalyzer(analyzerDto);
+    public AnalyzerController(ApiResponseEntityFactory responseFactory, AnalyzerService analyzerService) {
+        this.responseFactory = responseFactory;
+        this.analyzerService = analyzerService;
     }
 
-    @PutMapping("/updateAnalyzer")
+    @PostMapping("/save-analyzer")
     @PreAuthorize("hasRole('ROLE_MANAGE_REGISTRATION')")
-    public ResponseEntity<?> updateAnalyzer(@RequestBody @Valid AnalyzerDto analyzerDto) {
-        return analyzerService.updateAnalyzer(analyzerDto);
+    public ResponseEntity<?> save(@RequestBody @Valid AnalyzerDto analyzerDto) {
+        try {
+            return analyzerService.save(analyzerDto);
+        } catch (Exception ex) {
+            logger.error(ERROR_MESSAGE, ex.getMessage());
+            return responseFactory.errorResponse("Error", ex);
+        }
     }
 
-    @GetMapping("/getAllAnalyzer")
+    @PutMapping("/update-analyzer")
     @PreAuthorize("hasRole('ROLE_MANAGE_REGISTRATION')")
-    public ResponseEntity<?> getAllAnalyzer(@RequestParam(name = "page", defaultValue = "0") int page,
-                                            @RequestParam(name = "size", defaultValue = "10") int size) {
-        return analyzerService.getAllAnalyzer(page,size);
+    public ResponseEntity<?> update(@RequestBody @Valid AnalyzerDto analyzerDto) {
+        try {
+            return analyzerService.update(analyzerDto);
+        } catch (Exception ex) {
+            logger.error(ERROR_MESSAGE, ex.getMessage());
+            return responseFactory.errorResponse("Error", ex);
+        }
     }
 
-    @DeleteMapping("/deleteAnalyzer/{id}")
+    @GetMapping("/get-all-analyzer")
     @PreAuthorize("hasRole('ROLE_MANAGE_REGISTRATION')")
-    public ResponseEntity<?> deleteAnalyzer(@PathVariable("id") String id) {
-        return analyzerService.deleteAnalyzer(id);
+    public ResponseEntity<?> getAll(@RequestParam(name = "page", defaultValue = "0") int page,
+                                    @RequestParam(name = "size", defaultValue = "10") int size) {
+        try {
+            return analyzerService.getAll(page, size);
+        } catch (Exception ex) {
+            logger.error(ERROR_MESSAGE, ex.getMessage());
+            return responseFactory.errorResponse("Error", ex);
+        }
+    }
+
+    @DeleteMapping("/delete-analyzer/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_REGISTRATION')")
+    public ResponseEntity<?> delete(@PathVariable("id") String id) {
+        try {
+            return analyzerService.delete(id);
+        } catch (Exception ex) {
+            logger.error(ERROR_MESSAGE, ex.getMessage());
+            return responseFactory.errorResponse("Error", ex);
+        }
     }
 }

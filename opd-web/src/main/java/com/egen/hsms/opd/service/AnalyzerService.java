@@ -8,12 +8,10 @@ import com.egen.hsms.opd.repository.AnalyzerRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.Optional;
 
@@ -32,79 +30,62 @@ public class AnalyzerService {
     private ApiResponseEntityFactory responseFactory;
 
 
-    public ResponseEntity<?> saveAnalyzer(AnalyzerDto analyzerDto) {
-        try {
-            Analyzer analyzer = new Analyzer();
-            if (analyzerDto.getAnalyzerName() == null || analyzerDto.getAnalyzerName() == "") {
-                return responseFactory.notFound(ANALYZER_NAME_IS_REQUIRED);
-            }
-            analyzer.setAnalyzerName(analyzerDto.getAnalyzerName());
-            analyzer.setTestStructNo(analyzerDto.getTestStructNo());
-            analyzer.setMachineAttribute(analyzerDto.getMachineAttribute());
-            analyzer.setAnalyzerNo(analyzerDto.getAnalyzerNo());
-            analyzer.setPanelAttribute(analyzerDto.getPanelAttribute());
-            analyzer.setNormalResult(analyzerDto.getNormalResult());
-            analyzer.setAnalyzerAttributeUid(analyzerDto.getAnalyzerAttributeUid());
-            analyzer.setUnit(analyzerDto.getUnit());
-//            analyzer.setStatus(Integer.parseInt(analyzerDto.getStatus().toString()));
-            analyzerRepository.save(analyzer);
-            return responseFactory.saveResponse(ANALYZE_SAVE_SUCCESSFUL);
-        } catch (Exception ex) {
-            ex.printStackTrace();
-            logger.error("Error in patient registration {}", ex.getMessage());
-            return responseFactory.errorResponse("Error", ex);
+    public ResponseEntity<?> save(AnalyzerDto analyzerDto) {
+        Analyzer analyzer = new Analyzer();
+        if (analyzerDto.getAnalyzerName() == null || analyzerDto.getAnalyzerName() == "") {
+            return responseFactory.notFound(ANALYZER_NAME_IS_REQUIRED);
         }
+        analyzer.setAnalyzerName(analyzerDto.getAnalyzerName());
+        analyzer.setTestStructNo(analyzerDto.getTestStructNo());
+        analyzer.setMachineAttribute(analyzerDto.getMachineAttribute());
+        analyzer.setAnalyzerNo(analyzerDto.getAnalyzerNo());
+        analyzer.setPanelAttribute(analyzerDto.getPanelAttribute());
+        analyzer.setNormalResult(analyzerDto.getNormalResult());
+        analyzer.setAnalyzerAttributeUid(analyzerDto.getAnalyzerAttributeUid());
+        analyzer.setUnit(analyzerDto.getUnit());
+        if (analyzerDto.getStatus().toString().equals("true")) {
+            analyzer.setStatus(0);
+        } else {
+            analyzer.setStatus(1);
+        }
+        analyzerRepository.save(analyzer);
+        return responseFactory.saveResponse(ANALYZE_SAVE_SUCCESSFUL);
     }
 
-    public ResponseEntity<?> updateAnalyzer(AnalyzerDto analyzerDto) {
-        try {
-            Optional<Analyzer> analyzerOpt = analyzerRepository.findById(analyzerDto.getId());
-            if (!analyzerOpt.isPresent()) {
-                return responseFactory.notFound(ANALYZER_ID_NOT_FOUND);
-            }
-            Analyzer analyzer = analyzerOpt.get();
-            analyzer.setAnalyzerName(analyzerDto.getAnalyzerName());
-            analyzer.setTestStructNo(analyzerDto.getTestStructNo());
-            analyzer.setMachineAttribute(analyzerDto.getMachineAttribute());
-            analyzer.setAnalyzerNo(analyzerDto.getAnalyzerNo());
-            analyzer.setPanelAttribute(analyzerDto.getPanelAttribute());
-            analyzer.setNormalResult(analyzerDto.getNormalResult());
-            analyzer.setAnalyzerAttributeUid(analyzerDto.getAnalyzerAttributeUid());
-            analyzer.setUnit(analyzerDto.getUnit());
-//            analyzer.setStatus(Integer.parseInt(analyzerDto.getStatus().toString()));
-            analyzerRepository.save(analyzer);
-            return responseFactory.saveResponse(ANALYZER_UPDATE_SUCCESSFUL);
-        } catch (Exception ex) {
-            ex.printStackTrace();
-            logger.error("Error in patient registration {}", ex.getMessage());
-            return responseFactory.errorResponse("Error", ex);
+    public ResponseEntity<?> update(AnalyzerDto analyzerDto) {
+        Optional<Analyzer> analyzerOpt = analyzerRepository.findById(analyzerDto.getId());
+        if (!analyzerOpt.isPresent()) {
+            return responseFactory.notFound(ANALYZER_ID_NOT_FOUND);
         }
+        Analyzer analyzer = analyzerOpt.get();
+        analyzer.setAnalyzerName(analyzerDto.getAnalyzerName());
+        analyzer.setTestStructNo(analyzerDto.getTestStructNo());
+        analyzer.setMachineAttribute(analyzerDto.getMachineAttribute());
+        analyzer.setAnalyzerNo(analyzerDto.getAnalyzerNo());
+        analyzer.setPanelAttribute(analyzerDto.getPanelAttribute());
+        analyzer.setNormalResult(analyzerDto.getNormalResult());
+        analyzer.setAnalyzerAttributeUid(analyzerDto.getAnalyzerAttributeUid());
+        analyzer.setUnit(analyzerDto.getUnit());
+        if (analyzerDto.getStatus().toString().equals("true")) {
+            analyzer.setStatus(0);
+        } else {
+            analyzer.setStatus(1);
+        }
+        analyzerRepository.save(analyzer);
+        return responseFactory.saveResponse(ANALYZER_UPDATE_SUCCESSFUL);
     }
 
-    public ResponseEntity<?> getAllAnalyzer(int page, int size) {
-        try {
-            PageRequest pageRequest = PageRequest.of(page, size,Sort.by("id").descending());
-            return ResponseEntity.ok(analyzerRepository.findAll(pageRequest).getContent());
-        } catch (Exception ex) {
-            ex.printStackTrace();
-            logger.error("Error in patient registration {}", ex.getMessage());
-            return responseFactory.errorResponse("Error", ex);
-        }
+    public ResponseEntity<?> getAll(int page, int size) {
+        PageRequest pageRequest = PageRequest.of(page, size, Sort.by("id").descending());
+        return ResponseEntity.ok(analyzerRepository.findAll(pageRequest).getContent());
     }
 
-    public ResponseEntity deleteAnalyzer(String id) {
-        try {
-            Optional<Analyzer> analyzerOpt = analyzerRepository.findById(Long.parseLong(id));
-            if (!analyzerOpt.isPresent()) {
-                return responseFactory.notFound(ANALYZER_ID_NOT_FOUND);
-            }
-            analyzerRepository.delete(analyzerOpt.get());
-            return responseFactory.deleteResponse(ANALYZER_DELETED_SUCCESSFUL);
-        } catch (Exception ex) {
-            ex.printStackTrace();
-            logger.error("Error in patient registration {}", ex.getMessage());
-            return responseFactory.errorResponse("Error", ex);
+    public ResponseEntity delete(String id) {
+        Optional<Analyzer> analyzerOpt = analyzerRepository.findById(Long.parseLong(id));
+        if (!analyzerOpt.isPresent()) {
+            return responseFactory.notFound(ANALYZER_ID_NOT_FOUND);
         }
-
+        analyzerRepository.delete(analyzerOpt.get());
+        return responseFactory.deleteResponse(ANALYZER_DELETED_SUCCESSFUL);
     }
 }
