@@ -13,7 +13,8 @@ public class PathologyItemDto {
 
     private String id;
     private String itemName;
-    private Long serviceUnitId;
+    private Long department;
+    private String departmentName;
     private String testShortName;
     private Integer dynamicRateInd;
 
@@ -27,8 +28,10 @@ public class PathologyItemDto {
     private String examByGender;
     private String minimumCollectionVolume;
 
-    private BigInteger defaultAnalyzerId;
-    private BigInteger sampleId;
+    private Long analyzer;
+    private String analyzerName;
+    private Long dmpSample;
+    private String sampleName;
     private Integer containerIndicator;
     private Long testTemporaryId;
 
