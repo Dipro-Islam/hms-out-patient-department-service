@@ -30,7 +30,7 @@ public class PrescriptionLookupList extends Auditable<String> {
     private String lookupListDesc;
 
     @ManyToOne
-    @JoinColumn(name = "pres_lookup_pk_no",insertable = false,updatable = false)
+    @JoinColumn(name = "pres_lookup_pk_no")
     private PrescriptionLookup prescriptionLookup;
 
     @Column(name = "lookuplist_pk_no_parent")

@@ -2,6 +2,7 @@ package com.egen.hsms.opd.service;
 
 import com.egen.hsms.common.dto.LookupListDto;
 import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.opd.entity.PrescriptionLookup;
 import com.egen.hsms.opd.model.ApiConstants;
 import com.egen.hsms.common.utill.common.ObjectUtils;
 import com.egen.hsms.opd.dto.PrescriptionLookupListDto;
@@ -33,7 +34,8 @@ public class PrescriptionLookupListService {
 
     public void saveLookupList(PrescriptionLookupListDto prescriptionLookupListDto) {
         PrescriptionLookupList prescriptionLookupList = new ModelMapper().map(prescriptionLookupListDto, PrescriptionLookupList.class);
-        
+        PrescriptionLookup prescriptionLookup = validatePrescriptionLookup(prescriptionLookupListDto.getLookupId());
+        prescriptionLookupList.setPrescriptionLookup(prescriptionLookup);
         prescriptionLookupList.setLookupListUid(UUID.randomUUID().toString());
         prescriptionLookupList.setStatus(ObjectUtils
                 .requireNonNullElse(prescriptionLookupListDto.getStatus(),1));
@@ -192,5 +194,11 @@ public class PrescriptionLookupListService {
 
 
         return lookupMap;
+    }
+
+    private PrescriptionLookup validatePrescriptionLookup(Long id) {
+        return prescriptionLookupRepository.findById(id)
+                .orElseThrow(()-> new NotFoundException(String
+                        .format("PrescriptionLookup not found with id [%s]", id)));
     }
 }
