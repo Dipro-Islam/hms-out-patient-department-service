@@ -1,10 +1,7 @@
 package com.egen.hsms.opd.dto;
 
 import com.egen.hsms.opd.entity.PrescriptionLookup;
-<<<<<<< Updated upstream
 
-=======
->>>>>>> Stashed changes
 import lombok.Getter;
 import lombok.Setter;
 
