@@ -30,13 +30,12 @@ public class PathologyMapper {
         pathologyItemDto.setDmpSample(pathologyItem.getDmpSample() == null ? 0 : pathologyItem.getDmpSample().getId());
         pathologyItemDto.setSampleName(pathologyItem.getDmpSample() == null ? "" : pathologyItem.getDmpSample().getSampleName());
         pathologyItemDto.setContainerIndicator(pathologyItem.getContainerIndicator());
-        pathologyItemDto.setTestTemporaryId(pathologyItem.getTestTemporaryId());
+        pathologyItemDto.setPrescriptionTemplate(pathologyItem.getPrescriptionTemplate() == null ? 0 : pathologyItem.getPrescriptionTemplate().getId());
 
         pathologyItemDto.setReportHeader(pathologyItem.getReportHeader().name());
         pathologyItemDto.setInterpretation(pathologyItem.getInterpretation());
         pathologyItemDto.setNote(pathologyItem.getNote());
         pathologyItemDto.setPlainText(pathologyItem.getPlainText());
-
         return pathologyItemDto;
     }
 }
