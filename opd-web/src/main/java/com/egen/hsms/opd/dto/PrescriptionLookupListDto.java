@@ -1,5 +1,7 @@
 package com.egen.hsms.opd.dto;
 
+import com.egen.hsms.opd.entity.PrescriptionLookup;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -12,6 +14,7 @@ public class PrescriptionLookupListDto {
     private String lookupListName;
     private String lookupListDesc;
     private Long lookupId;
+    PrescriptionLookup prescriptionLookup;
     private Long lookupListParentId;
     private Integer serialNo;
     private Integer defaultInd;
