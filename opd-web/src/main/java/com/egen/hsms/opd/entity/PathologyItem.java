@@ -139,6 +139,10 @@ public class PathologyItem extends Auditable<String> {
     @JoinColumn(name = "default_analyzerpk_no")
     private Analyzer analyzer;
 
+    @OneToOne(cascade = CascadeType.DETACH,optional = true)
+    @JoinColumn(name = "pres_template_pk_no")
+    private PrescriptionTemplate prescriptionTemplate;
+
     @Column(name = "test_temp_pk_no")
     private Long testTemporaryId;
 

@@ -4,8 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.math.BigInteger;
-
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -33,7 +31,7 @@ public class PathologyItemDto {
     private Long dmpSample;
     private String sampleName;
     private Integer containerIndicator;
-    private Long testTemporaryId;
+    private Long prescriptionTemplate;
 
     private String reportHeader;
     private String interpretation;

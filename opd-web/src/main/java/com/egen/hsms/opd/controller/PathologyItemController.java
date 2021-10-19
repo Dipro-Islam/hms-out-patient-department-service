@@ -9,8 +9,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 import static com.egen.hsms.opd.util.StaticData.ERROR;
 import static com.egen.hsms.opd.util.StaticData.LOGGER_GET_ALL_DATA;
 
@@ -52,8 +50,7 @@ public class PathologyItemController {
     public ResponseEntity<?> getAll(@RequestParam(defaultValue = "0") Integer page,
                                     @RequestParam(defaultValue = "10") Integer size) {
         try {
-            List<PathologyItemDto> pathologyItemDtoList = pathologyService.getAll(page, size);
-            return responseFactory.getResponse(pathologyItemDtoList);
+            return responseFactory.getResponse(pathologyService.getAll(page, size));
         } catch (Exception ex) {
             logger.error(LOGGER_GET_ALL_DATA, ex.getMessage());
             return responseFactory.errorResponse(ERROR, ex);

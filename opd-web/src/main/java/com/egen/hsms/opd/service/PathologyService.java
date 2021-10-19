@@ -6,13 +6,11 @@ import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.opd.dto.PathologyItemDto;
 import com.egen.hsms.opd.dto.mapper.PathologyMapper;
-import com.egen.hsms.opd.entity.Analyzer;
-import com.egen.hsms.opd.entity.DMPSample;
-import com.egen.hsms.opd.entity.PathologyItem;
-import com.egen.hsms.opd.entity.ReportHeaderEnum;
+import com.egen.hsms.opd.entity.*;
 import com.egen.hsms.opd.repository.AnalyzerRepository;
 import com.egen.hsms.opd.repository.DMPSampleRepository;
 import com.egen.hsms.opd.repository.PathologyItemRepository;
+import com.egen.hsms.opd.repository.PrescriptionTemplateRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,11 +19,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 public class PathologyService {
@@ -40,24 +33,28 @@ public class PathologyService {
     private final DepartmentRepository departmentRepository;
     private final AnalyzerRepository analyzerRepository;
     private final DMPSampleRepository dmpSampleRepository;
+    private final PrescriptionTemplateRepository prescriptionTemplateRepository;
 
 
     @Autowired
     public PathologyService(PathologyItemRepository pathologyItemRepository, PathologyMapper pathologyMapper,
                             ApiResponseEntityFactory responseFactory, DepartmentRepository departmentRepository,
-                            AnalyzerRepository analyzerRepository, DMPSampleRepository dmpSampleRepository) {
+                            AnalyzerRepository analyzerRepository, DMPSampleRepository dmpSampleRepository,
+                            PrescriptionTemplateRepository prescriptionTemplateRepository) {
         this.pathologyItemRepository = pathologyItemRepository;
         this.pathologyMapper = pathologyMapper;
         this.responseFactory = responseFactory;
         this.departmentRepository = departmentRepository;
         this.analyzerRepository = analyzerRepository;
         this.dmpSampleRepository = dmpSampleRepository;
+        this.prescriptionTemplateRepository = prescriptionTemplateRepository;
     }
 
     public ResponseEntity<?> save(PathologyItemDto pathologyItemDto) {
         DMPSample dmpSample = null;
         Department department = null;
         Analyzer analyzer = null;
+        PrescriptionTemplate prescriptionTemplate = null;
         if (pathologyItemDto.getDmpSample() != null) {
             dmpSample = dmpSampleRepository.findById(pathologyItemDto.getDmpSample()).get();
         }
@@ -66,6 +63,9 @@ public class PathologyService {
         }
         if (pathologyItemDto.getAnalyzer() != null) {
             analyzer = analyzerRepository.findById(pathologyItemDto.getAnalyzer()).get();
+        }
+        if (pathologyItemDto.getPrescriptionTemplate() != null) {
+            prescriptionTemplate = prescriptionTemplateRepository.findById(pathologyItemDto.getPrescriptionTemplate()).get();
         }
         // create object
         PathologyItem pathologyItem = new PathologyItem();
@@ -87,7 +87,7 @@ public class PathologyService {
         pathologyItem.setAnalyzer(analyzer);
         pathologyItem.setDmpSample(dmpSample);
         pathologyItem.setContainerIndicator(pathologyItemDto.getContainerIndicator());
-        pathologyItem.setTestTemporaryId(pathologyItemDto.getTestTemporaryId());
+        pathologyItem.setPrescriptionTemplate(prescriptionTemplate);
         if (pathologyItemDto.getReportHeader().equals("") || pathologyItemDto.getReportHeader() == null) {
             pathologyItem.setReportHeader(ReportHeaderEnum.EMPTY);
         } else {
@@ -100,17 +100,17 @@ public class PathologyService {
         return responseFactory.saveResponse(PATHOLOGY_ITEM_SAVED_SUCCESSFUL);
     }
 
-    public List<PathologyItemDto> getAll(Integer page, Integer size) {
+    public Page<PathologyItemDto> getAll(Integer page, Integer size) {
         PageRequest pageRequest = PageRequest.of(page, size, Sort.by("id").descending());
         Page<PathologyItem> pathologyItemPage = pathologyItemRepository.findAll(pageRequest);
-        List<PathologyItem> pathologyItemList = pathologyItemPage.getContent();
-        return pathologyItemList.stream().map(pathologyMapper::pathologyItemDto).collect(Collectors.toList());
+        return pathologyItemPage.map(pathologyMapper::pathologyItemDto);
     }
 
     public ResponseEntity<?> update(PathologyItemDto pathologyItemDto) {
         DMPSample dmpSample = null;
         Department department = null;
         Analyzer analyzer = null;
+        PrescriptionTemplate prescriptionTemplate = null;
         if (pathologyItemDto.getDmpSample() != null) {
             dmpSample = dmpSampleRepository.findById(pathologyItemDto.getDmpSample()).get();
         }
@@ -120,7 +120,9 @@ public class PathologyService {
         if (pathologyItemDto.getAnalyzer() != null) {
             analyzer = analyzerRepository.findById(pathologyItemDto.getAnalyzer()).get();
         }
-
+        if (pathologyItemDto.getPrescriptionTemplate() != null && pathologyItemDto.getPrescriptionTemplate() != 0) {
+            prescriptionTemplate = prescriptionTemplateRepository.findById(pathologyItemDto.getPrescriptionTemplate()).get();
+        }
         // find object and update object
         PathologyItem pathologyItem = pathologyItemRepository.findById(Long.parseLong(pathologyItemDto.getId())).orElseThrow(() -> new NotFoundException("Pathology id not found !"));
         if (pathologyItemDto.getItemName().equals("") || pathologyItemDto.getItemName() == null) {
@@ -140,7 +142,7 @@ public class PathologyService {
         pathologyItem.setAnalyzer(analyzer);
         pathologyItem.setDmpSample(dmpSample);
         pathologyItem.setContainerIndicator(pathologyItemDto.getContainerIndicator());
-        pathologyItem.setTestTemporaryId(pathologyItemDto.getTestTemporaryId());
+        pathologyItem.setPrescriptionTemplate(prescriptionTemplate);
         if (pathologyItemDto.getReportHeader() == null) {
             pathologyItem.setReportHeader(ReportHeaderEnum.EMPTY);
         } else {
