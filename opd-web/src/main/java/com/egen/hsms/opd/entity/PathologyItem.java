@@ -1,12 +1,11 @@
 package com.egen.hsms.opd.entity;
 
 import com.egen.hsms.common.entity.Auditable;
-import com.fasterxml.jackson.annotation.JsonFormat;
+import com.egen.hsms.common.entity.Department;
 import lombok.Data;
 
 import javax.persistence.*;
 import java.math.BigInteger;
-import java.util.Date;
 
 @Entity
 @Table(name = "sgc_serviceitem")
@@ -28,8 +27,9 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "itemtype_pk_no")
     private BigInteger itemTypeId;
 
-    @Column(name = "su_pk_no")
-    private Long serviceUnitId;
+    @OneToOne(cascade = CascadeType.DETACH,optional = true)
+    @JoinColumn(name = "su_pk_no")
+    private Department department;
 
     @Column(name = "active_stat")
     private Integer activeStatus;
@@ -127,14 +127,17 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "test_short_name")
     private String testShortName;
 
-    @Column(name = "sam_pk_no")
-    private BigInteger sampleId;
+    @OneToOne(cascade = CascadeType.DETACH,optional = true)
+    @JoinColumn(name = "sam_pk_no")
+    private DMPSample dmpSample;
 
     @Column(name = "con_pk_no")
     private BigInteger configId;
 
-    @Column(name = "default_analyzerpk_no")
-    private BigInteger defaultAnalyzerId;
+
+    @OneToOne(cascade = CascadeType.DETACH,optional = true)
+    @JoinColumn(name = "default_analyzerpk_no")
+    private Analyzer analyzer;
 
     @Column(name = "test_temp_pk_no")
     private Long testTemporaryId;

@@ -10,6 +10,7 @@ public class DMPSampleMapper {
     public SampleDTO response(DMPSample sample) {
 
         SampleDTO dto = new SampleDTO();
+        dto.setSampleId(sample.getId());
         dto.setSampleUid(sample.getSampleUid());
         dto.setSampleName(sample.getSampleName());
         return dto;

@@ -1,11 +1,17 @@
 package com.egen.hsms.opd.service;
 
+import com.egen.hsms.common.entity.Department;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
+import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.opd.dto.PathologyItemDto;
 import com.egen.hsms.opd.dto.mapper.PathologyMapper;
+import com.egen.hsms.opd.entity.Analyzer;
+import com.egen.hsms.opd.entity.DMPSample;
 import com.egen.hsms.opd.entity.PathologyItem;
 import com.egen.hsms.opd.entity.ReportHeaderEnum;
+import com.egen.hsms.opd.repository.AnalyzerRepository;
+import com.egen.hsms.opd.repository.DMPSampleRepository;
 import com.egen.hsms.opd.repository.PathologyItemRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,6 +23,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -29,22 +37,43 @@ public class PathologyService {
     private final PathologyItemRepository pathologyItemRepository;
     private final PathologyMapper pathologyMapper;
     private final ApiResponseEntityFactory responseFactory;
+    private final DepartmentRepository departmentRepository;
+    private final AnalyzerRepository analyzerRepository;
+    private final DMPSampleRepository dmpSampleRepository;
 
 
     @Autowired
-    public PathologyService(PathologyItemRepository pathologyItemRepository, PathologyMapper pathologyMapper, ApiResponseEntityFactory responseFactory) {
+    public PathologyService(PathologyItemRepository pathologyItemRepository, PathologyMapper pathologyMapper,
+                            ApiResponseEntityFactory responseFactory, DepartmentRepository departmentRepository,
+                            AnalyzerRepository analyzerRepository, DMPSampleRepository dmpSampleRepository) {
         this.pathologyItemRepository = pathologyItemRepository;
         this.pathologyMapper = pathologyMapper;
         this.responseFactory = responseFactory;
+        this.departmentRepository = departmentRepository;
+        this.analyzerRepository = analyzerRepository;
+        this.dmpSampleRepository = dmpSampleRepository;
     }
 
     public ResponseEntity<?> save(PathologyItemDto pathologyItemDto) {
+        DMPSample dmpSample = null;
+        Department department = null;
+        Analyzer analyzer = null;
+        if (pathologyItemDto.getDmpSample() != null) {
+            dmpSample = dmpSampleRepository.findById(pathologyItemDto.getDmpSample()).get();
+        }
+        if (pathologyItemDto.getDepartment() != null) {
+            department = departmentRepository.findById(pathologyItemDto.getDepartment()).get();
+        }
+        if (pathologyItemDto.getAnalyzer() != null) {
+            analyzer = analyzerRepository.findById(pathologyItemDto.getAnalyzer()).get();
+        }
+        // create object
         PathologyItem pathologyItem = new PathologyItem();
         if (pathologyItemDto.getItemName().equals("") || pathologyItemDto.getItemName() == null) {
             return responseFactory.notFound(ITEM_NAME_IS_REQUIRED);
         }
         pathologyItem.setItemName(pathologyItemDto.getItemName());
-        pathologyItem.setServiceUnitId(pathologyItemDto.getServiceUnitId());
+        pathologyItem.setDepartment(department);
         pathologyItem.setTestShortName(pathologyItemDto.getTestShortName());
         pathologyItem.setDynamicRateInd(pathologyItemDto.getDynamicRateInd());
         pathologyItem.setNormalDeliveryHour(pathologyItemDto.getNormalDeliveryHour());
@@ -55,8 +84,8 @@ public class PathologyService {
         pathologyItem.setTestMethod(pathologyItemDto.getTestMethod());
         pathologyItem.setExamByGender(pathologyItemDto.getExamByGender());
         pathologyItem.setMinimumCollectionVolume(pathologyItemDto.getMinimumCollectionVolume());
-        pathologyItem.setDefaultAnalyzerId(pathologyItemDto.getDefaultAnalyzerId());
-        pathologyItem.setSampleId(pathologyItemDto.getSampleId());
+        pathologyItem.setAnalyzer(analyzer);
+        pathologyItem.setDmpSample(dmpSample);
         pathologyItem.setContainerIndicator(pathologyItemDto.getContainerIndicator());
         pathologyItem.setTestTemporaryId(pathologyItemDto.getTestTemporaryId());
         if (pathologyItemDto.getReportHeader().equals("") || pathologyItemDto.getReportHeader() == null) {
@@ -79,12 +108,25 @@ public class PathologyService {
     }
 
     public ResponseEntity<?> update(PathologyItemDto pathologyItemDto) {
+        DMPSample dmpSample = null;
+        Department department = null;
+        Analyzer analyzer = null;
+        if (pathologyItemDto.getDmpSample() != null) {
+            dmpSample = dmpSampleRepository.findById(pathologyItemDto.getDmpSample()).get();
+        }
+        if (pathologyItemDto.getDepartment() != null) {
+            department = departmentRepository.findById(pathologyItemDto.getDepartment()).get();
+        }
+        if (pathologyItemDto.getAnalyzer() != null) {
+            analyzer = analyzerRepository.findById(pathologyItemDto.getAnalyzer()).get();
+        }
+
+        // find object and update object
         PathologyItem pathologyItem = pathologyItemRepository.findById(Long.parseLong(pathologyItemDto.getId())).orElseThrow(() -> new NotFoundException("Pathology id not found !"));
         if (pathologyItemDto.getItemName().equals("") || pathologyItemDto.getItemName() == null) {
             return responseFactory.notFound(ITEM_NAME_IS_REQUIRED);
         }
-        pathologyItem.setItemName(pathologyItemDto.getItemName());
-        pathologyItem.setServiceUnitId(pathologyItemDto.getServiceUnitId());
+        pathologyItem.setDepartment(department);
         pathologyItem.setTestShortName(pathologyItemDto.getTestShortName());
         pathologyItem.setDynamicRateInd(pathologyItemDto.getDynamicRateInd());
         pathologyItem.setNormalDeliveryHour(pathologyItemDto.getNormalDeliveryHour());
@@ -95,11 +137,11 @@ public class PathologyService {
         pathologyItem.setTestMethod(pathologyItemDto.getTestMethod());
         pathologyItem.setExamByGender(pathologyItemDto.getExamByGender());
         pathologyItem.setMinimumCollectionVolume(pathologyItemDto.getMinimumCollectionVolume());
-        pathologyItem.setDefaultAnalyzerId(pathologyItemDto.getDefaultAnalyzerId());
-        pathologyItem.setSampleId(pathologyItemDto.getSampleId());
+        pathologyItem.setAnalyzer(analyzer);
+        pathologyItem.setDmpSample(dmpSample);
         pathologyItem.setContainerIndicator(pathologyItemDto.getContainerIndicator());
         pathologyItem.setTestTemporaryId(pathologyItemDto.getTestTemporaryId());
-        if (pathologyItemDto.getReportHeader().equals("") || pathologyItemDto.getReportHeader() == null) {
+        if (pathologyItemDto.getReportHeader() == null) {
             pathologyItem.setReportHeader(ReportHeaderEnum.EMPTY);
         } else {
             pathologyItem.setReportHeader(ReportHeaderEnum.valueOf(pathologyItemDto.getReportHeader()));

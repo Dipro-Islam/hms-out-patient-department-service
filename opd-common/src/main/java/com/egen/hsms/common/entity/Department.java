@@ -16,7 +16,7 @@ import lombok.Setter;
 @Table(name = "ssa_serviceunit")
 @Getter
 @Setter
-public class ServiceUnit extends Auditable<String> {
+public class Department extends Auditable<String> {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
