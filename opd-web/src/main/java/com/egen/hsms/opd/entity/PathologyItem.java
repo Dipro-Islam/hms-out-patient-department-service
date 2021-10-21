@@ -2,14 +2,17 @@ package com.egen.hsms.opd.entity;
 
 import com.egen.hsms.common.entity.Auditable;
 import com.egen.hsms.common.entity.Department;
-import lombok.Data;
-
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import javax.persistence.*;
 import java.math.BigInteger;
 
 @Entity
 @Table(name = "sgc_serviceitem")
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
 public class PathologyItem extends Auditable<String> {
     private static final long serialVersionUID = 1L;
 
