@@ -4,7 +4,7 @@
 eureka:
   client:
     serviceUrl:
-      defaultZone: http://116.68.206.152:8761/eureka/
+      defaultZone: http://localhost:8761/eureka/
 ########################################################
 #         KeyCloak Propoerties         #
 ########################################################
