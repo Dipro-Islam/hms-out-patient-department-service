@@ -55,7 +55,7 @@ public class AnalyzerController {
     public ResponseEntity<?> getAll(@RequestParam(name = "page", defaultValue = "0") int page,
                                     @RequestParam(name = "size", defaultValue = "10") int size) {
         try {
-            return analyzerService.getAll(page, size);
+            return responseFactory.getResponse(analyzerService.getAll(page, size));
         } catch (Exception ex) {
             logger.error(ERROR_MESSAGE, ex.getMessage());
             return responseFactory.errorResponse("Error", ex);
