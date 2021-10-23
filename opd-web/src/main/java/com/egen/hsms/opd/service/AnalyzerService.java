@@ -3,11 +3,14 @@ package com.egen.hsms.opd.service;
 
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.opd.dto.AnalyzerDto;
+import com.egen.hsms.opd.dto.PathologyItemDto;
 import com.egen.hsms.opd.entity.Analyzer;
+import com.egen.hsms.opd.entity.PathologyItem;
 import com.egen.hsms.opd.repository.AnalyzerRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
@@ -75,9 +78,14 @@ public class AnalyzerService {
         return responseFactory.saveResponse(ANALYZER_UPDATE_SUCCESSFUL);
     }
 
-    public ResponseEntity<?> getAll(int page, int size) {
+
+
+    public Page<Analyzer> getAll(int page, int size) {
         PageRequest pageRequest = PageRequest.of(page, size, Sort.by("id").descending());
-        return ResponseEntity.ok(analyzerRepository.findAll(pageRequest).getContent());
+        Page<Analyzer> analyzerPage = analyzerRepository.findAll(pageRequest);
+        return  analyzerPage;
+//        return analyzerRepository.findAll(analyzerPage);
+//        return ResponseEntity.ok(analyzerRepository.findAll(pageRequest).getContent());
     }
 
     public ResponseEntity delete(String id) {
