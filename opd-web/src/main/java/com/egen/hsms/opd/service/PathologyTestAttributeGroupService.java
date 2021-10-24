@@ -44,4 +44,8 @@ public class PathologyTestAttributeGroupService {
         }
     }
 
+    public ResponseEntity<?> getAll(){
+        return ResponseEntity.ok(pathologyTestAttributeGroupRepository.findAll());
+    }
+
 }

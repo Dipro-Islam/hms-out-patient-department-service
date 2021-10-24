@@ -8,10 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("v1/opd")
@@ -31,6 +28,16 @@ public class PathologyTestAttributeGroupController {
     public ResponseEntity<?> saveOrUpdate(@RequestBody PathologyTestAttributeGroupDto pathologyTestAttributeGroupDto) {
         try {
             return responseFactory.getResponse(pathologyTestAttributeGroupService.saveOrUpdate(pathologyTestAttributeGroupDto));
+        } catch (Exception ex) {
+            logger.error(ERROR_MESSAGE, ex.getMessage());
+            return responseFactory.errorResponse("Error", ex);
+        }
+    }
+
+    @GetMapping("/get-all-pathology_group")
+    public ResponseEntity<?> getAllPathologyGroup() {
+        try {
+            return responseFactory.getResponse(pathologyTestAttributeGroupService.getAll());
         } catch (Exception ex) {
             logger.error(ERROR_MESSAGE, ex.getMessage());
             return responseFactory.errorResponse("Error", ex);
