@@ -1,7 +1,6 @@
 package com.egen.hsms.opd.service;
 
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
-import com.egen.hsms.common.model.Response;
 import com.egen.hsms.opd.dto.PathologyTestReferenceValueDto;
 import com.egen.hsms.opd.dto.PathologyTestStructDto;
 import com.egen.hsms.opd.dto.mapper.PathologyTestStructMapper;
@@ -88,5 +87,11 @@ public class PathologyTestStructService {
         PathologyTestStruct pathologyTestStruct = pathologyTestStructRepository.findById(pathologyTestStructId).get();
         List<PathologyTestReferenceValue> pathologyTestReferenceValueList = pathologyTestReferenceValueRepository.findByPathologyTestStruct(pathologyTestStruct);
         return ResponseEntity.ok(pathologyTestReferenceValueList.stream().map(pathologyTestStructMapper::pathologyTestReferenceValueDto).collect(Collectors.toList()));
+    }
+
+    public ResponseEntity<?> deletePathologyReferenceValue(Long pathologyReferenceId){
+        PathologyTestReferenceValue pathologyTestReferenceValue = pathologyTestReferenceValueRepository.findById(pathologyReferenceId).get();
+        pathologyTestReferenceValueRepository.delete(pathologyTestReferenceValue);
+        return  responseFactory.getResponse("Pathology test reference value deleted successful!");
     }
 }

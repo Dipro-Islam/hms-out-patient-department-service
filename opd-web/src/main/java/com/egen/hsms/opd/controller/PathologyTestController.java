@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.method.P;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -58,6 +59,16 @@ public class PathologyTestController {
     public ResponseEntity<?> getAllPathologyReferenceValue(@PathVariable("pathologyTestStructId") Long pathologyTestStructId) {
         try {
             return responseFactory.getResponse(pathologyTestStructService.getAllPathologyReferenceValue(pathologyTestStructId));
+        } catch (Exception ex) {
+            logger.error(ERROR_MESSAGE, ex.getMessage());
+            return responseFactory.errorResponse("Error", ex);
+        }
+    }
+
+    @DeleteMapping("/delete-pathology-reference/{pathologyReferenceId}")
+    public ResponseEntity<?> deletePathologyReferenceValue(@PathVariable("pathologyReferenceId") Long pathologyReferenceId) {
+        try {
+            return pathologyTestStructService.deletePathologyReferenceValue(pathologyReferenceId);
         } catch (Exception ex) {
             logger.error(ERROR_MESSAGE, ex.getMessage());
             return responseFactory.errorResponse("Error", ex);
