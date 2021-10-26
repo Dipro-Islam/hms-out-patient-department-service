@@ -9,6 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 import static com.egen.hsms.opd.util.StaticData.ERROR;
 import static com.egen.hsms.opd.util.StaticData.LOGGER_GET_ALL_DATA;
 
@@ -61,6 +63,16 @@ public class PathologyItemController {
     public ResponseEntity<?> delete(@PathVariable("id") String id) {
         try {
             return pathologyService.delete(id);
+        } catch (Exception ex) {
+            logger.error(LOGGER_GET_ALL_DATA, ex.getMessage());
+            return responseFactory.errorResponse(ERROR, ex);
+        }
+    }
+
+    @PostMapping("/search-pathology-item")
+    public ResponseEntity<?> searchAll(@RequestBody Map<String, String> dMap) {
+        try {
+            return responseFactory.getResponse(pathologyService.search(dMap));
         } catch (Exception ex) {
             logger.error(LOGGER_GET_ALL_DATA, ex.getMessage());
             return responseFactory.errorResponse(ERROR, ex);
