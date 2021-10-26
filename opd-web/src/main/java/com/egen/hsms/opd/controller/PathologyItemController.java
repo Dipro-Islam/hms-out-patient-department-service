@@ -3,6 +3,9 @@ package com.egen.hsms.opd.controller;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.opd.dto.PathologyItemDto;
 import com.egen.hsms.opd.service.PathologyService;
+
+import lombok.extern.slf4j.Slf4j;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,8 +18,9 @@ import static com.egen.hsms.opd.util.StaticData.LOGGER_GET_ALL_DATA;
 @RestController
 @RequestMapping("/v1/opd")
 public class PathologyItemController {
-    private static final Logger logger = LoggerFactory.getLogger(PathologyItemController.class);
-    private static final String ERROR_MESSAGE = "Logger error";
+	
+    private static final Logger logger = LoggerFactory.getLogger(PathologyItemController.class);//use @Slf4j for clean code
+    private static final String ERROR_MESSAGE = "PathologyItem Logger error";
     private final ApiResponseEntityFactory responseFactory;
     private final PathologyService pathologyService;
 
@@ -27,7 +31,7 @@ public class PathologyItemController {
     }
 
     @PostMapping("/save")
-    public ResponseEntity<?> save(@RequestBody PathologyItemDto pathologyItemDto) {
+    public ResponseEntity<?> save(@RequestBody PathologyItemDto pathologyItemDto) {//where is @valid
         try {
             return pathologyService.save(pathologyItemDto);
         } catch (Exception ex) {
@@ -37,7 +41,7 @@ public class PathologyItemController {
     }
 
     @PutMapping("/update")
-    public ResponseEntity<?> update(@RequestBody PathologyItemDto pathologyItemDto) {
+    public ResponseEntity<?> update(@RequestBody PathologyItemDto pathologyItemDto) {//where is @valid
         try {
             return pathologyService.update(pathologyItemDto);
         } catch (Exception ex) {

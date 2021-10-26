@@ -1,12 +1,6 @@
 package com.egen.hsms.opd.service;
 
-
-import com.egen.hsms.common.model.ApiResponseEntityFactory;
-import com.egen.hsms.opd.dto.AnalyzerDto;
-import com.egen.hsms.opd.dto.PathologyItemDto;
-import com.egen.hsms.opd.entity.Analyzer;
-import com.egen.hsms.opd.entity.PathologyItem;
-import com.egen.hsms.opd.repository.AnalyzerRepository;
+import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,12 +9,17 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import com.egen.hsms.common.model.ApiResponseEntityFactory;
+import com.egen.hsms.opd.dto.AnalyzerDto;
+import com.egen.hsms.opd.entity.Analyzer;
+import com.egen.hsms.opd.repository.AnalyzerRepository;
 
-import java.util.Optional;
+import lombok.extern.slf4j.Slf4j;
 
 @Service
+@Slf4j
 public class AnalyzerService {
-    private static final Logger logger = LoggerFactory.getLogger(AnalyzerService.class);
+	
     private static final String ANALYZER_ID_NOT_FOUND = "Analyzer id not found !";
     private static final String ANALYZER_UPDATE_SUCCESSFUL = "Analyzer update successful !";
     private static final String ANALYZE_SAVE_SUCCESSFUL = "Analyze data save successful !";
@@ -33,11 +32,12 @@ public class AnalyzerService {
     private ApiResponseEntityFactory responseFactory;
 
 
-    public ResponseEntity<?> save(AnalyzerDto analyzerDto) {
-        Analyzer analyzer = new Analyzer();
+    public Analyzer save(AnalyzerDto analyzerDto) throws Exception{
+        
         if (analyzerDto.getAnalyzerName() == null || analyzerDto.getAnalyzerName() == "") {
-            return responseFactory.notFound(ANALYZER_NAME_IS_REQUIRED);
+            throw new  Exception(ANALYZER_NAME_IS_REQUIRED);
         }
+        Analyzer analyzer = new Analyzer();
         analyzer.setAnalyzerName(analyzerDto.getAnalyzerName());
         analyzer.setTestStructNo(analyzerDto.getTestStructNo());
         analyzer.setMachineAttribute(analyzerDto.getMachineAttribute());
@@ -46,13 +46,9 @@ public class AnalyzerService {
         analyzer.setNormalResult(analyzerDto.getNormalResult());
         analyzer.setAnalyzerAttributeUid(analyzerDto.getAnalyzerAttributeUid());
         analyzer.setUnit(analyzerDto.getUnit());
-        if (analyzerDto.getStatus().toString().equals("true")) {
-            analyzer.setStatus(0);
-        } else {
-            analyzer.setStatus(1);
-        }
-        analyzerRepository.save(analyzer);
-        return responseFactory.saveResponse(ANALYZE_SAVE_SUCCESSFUL);
+        analyzer.setStatus(analyzerDto.getStatus() ? 1:0 );      
+        return analyzerRepository.save(analyzer);
+        
     }
 
     public ResponseEntity<?> update(AnalyzerDto analyzerDto) {
