@@ -14,6 +14,7 @@ import com.egen.hsms.opd.repository.PathologyItemRepository;
 import com.egen.hsms.opd.repository.PrescriptionTemplateRepository;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
+import javax.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,7 +23,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-
 import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.Map;
@@ -31,10 +31,11 @@ import java.util.stream.Collectors;
 
 @Service
 public class PathologyService {
+	
     private static final String PATHOLOGY_ITEM_SAVED_SUCCESSFUL = "Pathology item saved successful!";
     private static final String PATHOLOGY_ITEM_UPDATE_SUCCESSFUL = "Pathology item updated successful!";
     private static final String PATHOLOGY_ITEM_DELETE_SUCCESSFUL = "Pathology item deleted successful";
-    private static final Logger logger = LoggerFactory.getLogger(AnalyzerService.class);
+    private static final Logger logger = LoggerFactory.getLogger(AnalyzerService.class);//use @Slf4j for clean code
     private static final String ITEM_NAME_IS_REQUIRED = "Item name is required";
     private final PathologyItemRepository pathologyItemRepository;
     private final PathologyMapper pathologyMapper;
@@ -60,7 +61,7 @@ public class PathologyService {
         this.prescriptionTemplateRepository = prescriptionTemplateRepository;
         this.entityManager = entityManager;
     }
-
+    //service return business object not response factor it will fail when @cron or else running on background
     public ResponseEntity<?> save(PathologyItemDto pathologyItemDto) {
         DMPSample dmpSample = null;
         Department department = null;
@@ -78,7 +79,7 @@ public class PathologyService {
         if (pathologyItemDto.getPrescriptionTemplate() != null) {
             prescriptionTemplate = prescriptionTemplateRepository.findById(pathologyItemDto.getPrescriptionTemplate()).get();
         }
-        // create object
+        // we are creating object before validation check if validation fail this object take memory on heap
         PathologyItem pathologyItem = new PathologyItem();
         if (pathologyItemDto.getItemName().equals("") || pathologyItemDto.getItemName() == null) {
             return responseFactory.notFound(ITEM_NAME_IS_REQUIRED);

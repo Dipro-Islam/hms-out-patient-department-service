@@ -8,7 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
-@Service
+@Service//where is @Transactional
 public class PathologyTestAttributeGroupService {
     private static final String DATA_SAVE_SUCCESSFUL = "Data save successful";
     private static final String DATA_UPDATE_SUCCESSFUL = "Data update successful";

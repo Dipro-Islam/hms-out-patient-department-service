@@ -26,7 +26,7 @@ public class PathologyTestController {
     }
 
     @PostMapping("/save-pathology-test-attribute")
-    public ResponseEntity<?> savePathologyTest(@RequestBody PathologyTestStructDto pathologyTestStructDto) {
+    public ResponseEntity<?> savePathologyTest(@RequestBody PathologyTestStructDto pathologyTestStructDto) {//where is @valid
         try {
             return pathologyTestStructService.saveTestAttribute(pathologyTestStructDto);
         } catch (Exception ex) {
