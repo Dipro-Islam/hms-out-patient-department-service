@@ -9,13 +9,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
 import javax.validation.Valid;
 
 @RestController
 @RequestMapping("/v1/opd")
 @Slf4j
 public class AnalyzerController {
-	
+
     private static final String ERROR_MESSAGE = "Analyser server error";
     private final ApiResponseEntityFactory responseFactory;
     private final AnalyzerService analyzerService;
@@ -31,7 +32,7 @@ public class AnalyzerController {
     @PreAuthorize("hasRole('ROLE_MANAGE_ANALYZER')")
     public ResponseEntity<?> save(@RequestBody @Valid AnalyzerDto analyzerDto) {
         try {
-        	Analyzer analyzer = analyzerService.save(analyzerDto);
+            Analyzer analyzer = analyzerService.save(analyzerDto);
             return responseFactory.saveResponse(String.format("Analyzer save successfully with id {}", analyzer.getId()));
         } catch (Exception ex) {
             log.error(ERROR_MESSAGE, ex.getMessage());
@@ -43,9 +44,10 @@ public class AnalyzerController {
     @PreAuthorize("hasRole('ROLE_MANAGE_ANALYZER')")
     public ResponseEntity<?> update(@RequestBody @Valid AnalyzerDto analyzerDto) {
         try {
-            return analyzerService.update(analyzerDto);
+            Analyzer analyzer = analyzerService.update(analyzerDto);
+            return responseFactory.saveResponse(String.format("Analyzer update successfully with id {}", analyzer.getId()));
         } catch (Exception ex) {
-        	log.error(ERROR_MESSAGE, ex.getMessage());
+            log.error(ERROR_MESSAGE, ex.getMessage());
             return responseFactory.errorResponse("Error", ex);
         }
     }
@@ -57,7 +59,7 @@ public class AnalyzerController {
         try {
             return responseFactory.getResponse(analyzerService.getAll(page, size));
         } catch (Exception ex) {
-        	log.error(ERROR_MESSAGE, ex.getMessage());
+            log.error(ERROR_MESSAGE, ex.getMessage());
             return responseFactory.errorResponse("Error", ex);
         }
     }
@@ -68,7 +70,7 @@ public class AnalyzerController {
         try {
             return analyzerService.delete(id);
         } catch (Exception ex) {
-        	log.error(ERROR_MESSAGE, ex.getMessage());
+            log.error(ERROR_MESSAGE, ex.getMessage());
             return responseFactory.errorResponse("Error", ex);
         }
     }
