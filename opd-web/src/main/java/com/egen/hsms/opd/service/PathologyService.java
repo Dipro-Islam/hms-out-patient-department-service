@@ -1,6 +1,7 @@
 package com.egen.hsms.opd.service;
 
 import com.egen.hsms.common.entity.Department;
+import com.egen.hsms.common.entity.QDepartment;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.repository.DepartmentRepository;
@@ -11,9 +12,9 @@ import com.egen.hsms.opd.repository.AnalyzerRepository;
 import com.egen.hsms.opd.repository.DMPSampleRepository;
 import com.egen.hsms.opd.repository.PathologyItemRepository;
 import com.egen.hsms.opd.repository.PrescriptionTemplateRepository;
-
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.jpa.impl.JPAQuery;
 import javax.transaction.Transactional;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,8 +23,13 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import javax.persistence.EntityManager;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
-@Service//where is @Transactional
+@Service
 public class PathologyService {
 	
     private static final String PATHOLOGY_ITEM_SAVED_SUCCESSFUL = "Pathology item saved successful!";
@@ -38,13 +44,14 @@ public class PathologyService {
     private final AnalyzerRepository analyzerRepository;
     private final DMPSampleRepository dmpSampleRepository;
     private final PrescriptionTemplateRepository prescriptionTemplateRepository;
+    private final EntityManager entityManager;
 
 
     @Autowired
     public PathologyService(PathologyItemRepository pathologyItemRepository, PathologyMapper pathologyMapper,
                             ApiResponseEntityFactory responseFactory, DepartmentRepository departmentRepository,
                             AnalyzerRepository analyzerRepository, DMPSampleRepository dmpSampleRepository,
-                            PrescriptionTemplateRepository prescriptionTemplateRepository) {
+                            PrescriptionTemplateRepository prescriptionTemplateRepository, EntityManager entityManager) {
         this.pathologyItemRepository = pathologyItemRepository;
         this.pathologyMapper = pathologyMapper;
         this.responseFactory = responseFactory;
@@ -52,6 +59,7 @@ public class PathologyService {
         this.analyzerRepository = analyzerRepository;
         this.dmpSampleRepository = dmpSampleRepository;
         this.prescriptionTemplateRepository = prescriptionTemplateRepository;
+        this.entityManager = entityManager;
     }
     //service return business object not response factor it will fail when @cron or else running on background
     public ResponseEntity<?> save(PathologyItemDto pathologyItemDto) {
@@ -165,4 +173,28 @@ public class PathologyService {
         return responseFactory.saveResponse(PATHOLOGY_ITEM_DELETE_SUCCESSFUL);
     }
 
+    public ResponseEntity<?> search(Map<String, String> dMap) {
+        QPathologyItem qPathologyItem = QPathologyItem.pathologyItem;
+        QDMPSample qdmpSample = QDMPSample.dMPSample;
+        QPrescriptionTemplate qPrescriptionTemplate = QPrescriptionTemplate.prescriptionTemplate;
+        QDepartment qDepartment = QDepartment.department;
+        BooleanBuilder where = new BooleanBuilder();
+        if(!Objects.isNull(dMap.get("departmentId"))){
+            Long departmentId = Long.parseLong(dMap.get("departmentId"));
+            where.or(qPathologyItem.department.id.eq(departmentId));
+        }
+        if(!Objects.isNull(dMap.get("templateId"))){
+            Long templateId = Long.parseLong(dMap.get("templateId"));
+            where.or(qPathologyItem.prescriptionTemplate.id.eq(templateId));
+        }
+        final JPAQuery<PathologyItem> query = new JPAQuery<PathologyItem>(entityManager);
+        query.from(qPathologyItem)
+                .leftJoin(qPathologyItem.dmpSample, qdmpSample)
+                .leftJoin(qPathologyItem.prescriptionTemplate, qPrescriptionTemplate)
+                .leftJoin(qPathologyItem.department, qDepartment)
+                .where(where);
+
+        List<PathologyItemDto> pathologyItemDtoList =query.fetch().stream().map(pathologyMapper::pathologyItemDto).collect(Collectors.toList());
+        return ResponseEntity.ok(pathologyItemDtoList);
+    }
 }
