@@ -2,6 +2,7 @@ package com.egen.hsms.opd.service;
 
 import com.egen.hsms.common.dto.LookupListDto;
 import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.opd.entity.PrescriptionLookup;
 import com.egen.hsms.opd.model.ApiConstants;
 import com.egen.hsms.common.utill.common.ObjectUtils;
 import com.egen.hsms.opd.dto.PrescriptionLookupListDto;
@@ -33,10 +34,8 @@ public class PrescriptionLookupListService {
 
     public void saveLookupList(PrescriptionLookupListDto prescriptionLookupListDto) {
         PrescriptionLookupList prescriptionLookupList = new ModelMapper().map(prescriptionLookupListDto, PrescriptionLookupList.class);
-        prescriptionLookupRepository.findById(prescriptionLookupList.getLookupId())
-                .orElseThrow(() -> new IllegalArgumentException(String
-                        .format("Prescription Lookup not found with id [%s]", prescriptionLookupList.getLookupId())));
-
+        PrescriptionLookup prescriptionLookup = validatePrescriptionLookup(prescriptionLookupListDto.getLookupId());
+        prescriptionLookupList.setPrescriptionLookup(prescriptionLookup);
         prescriptionLookupList.setLookupListUid(UUID.randomUUID().toString());
         prescriptionLookupList.setStatus(ObjectUtils
                 .requireNonNullElse(prescriptionLookupListDto.getStatus(),1));
@@ -69,8 +68,8 @@ public class PrescriptionLookupListService {
                     lookupListDto.getLookupListName() : null);
             lookupUpdate.setLookupListDesc(Objects.nonNull(lookupListDto.getLookupListDesc()) ?
                     lookupListDto.getLookupListDesc() : null);
-            lookupUpdate.setLookupId(Objects.nonNull(lookupListDto.getLookupId()) ?
-                    lookupListDto.getLookupId() : null);
+            //lookupUpdate.setLookupId(Objects.nonNull(lookupListDto.getLookupId()) ?
+            //        lookupListDto.getLookupId() : null);
             lookupUpdate.setLookupListParentId(Objects.nonNull(lookupListDto.getLookupListParentId()) ?
                     lookupListDto.getLookupListParentId() : null);
             lookupUpdate.setSerialNo(Objects.nonNull(lookupListDto.getSerialNo()) ?
@@ -195,5 +194,11 @@ public class PrescriptionLookupListService {
 
 
         return lookupMap;
+    }
+
+    private PrescriptionLookup validatePrescriptionLookup(Long id) {
+        return prescriptionLookupRepository.findById(id)
+                .orElseThrow(()-> new NotFoundException(String
+                        .format("PrescriptionLookup not found with id [%s]", id)));
     }
 }

@@ -27,13 +27,14 @@ public class PrescriptionLookupController {
 
     @Autowired
     public PrescriptionLookupController(PrescriptionLookupService prescriptionLookupService,
-                            ApiResponseEntityFactory responseFactory) {
+                            			ApiResponseEntityFactory responseFactory) {
         this.prescriptionLookupService = prescriptionLookupService;
         this.responseFactory = responseFactory;
     }
 
     @PostMapping("/setup/preslookup")
     public ResponseEntity<?> save(@Valid @RequestBody PrescriptionLookupDto prescriptionLookupDto) {
+    	
         try {
             prescriptionLookupService.saveLookup(prescriptionLookupDto);
             return responseFactory.saveResponse("lookup save success");
@@ -41,6 +42,7 @@ public class PrescriptionLookupController {
             logger.error("Error in presLookup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
+        
     }
 
 

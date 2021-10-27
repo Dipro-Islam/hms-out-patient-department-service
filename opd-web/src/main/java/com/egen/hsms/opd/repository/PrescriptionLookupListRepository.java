@@ -1,8 +1,7 @@
 package com.egen.hsms.opd.repository;
 
-import com.egen.hsms.common.entity.LookupList;
-import com.egen.hsms.common.entity.QLookupList;
 import com.egen.hsms.opd.entity.PrescriptionLookupList;
+import com.egen.hsms.opd.entity.QPrescriptionLookupList;
 import com.querydsl.core.types.dsl.StringPath;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -16,10 +15,10 @@ import java.util.List;
 
 @Repository
 public interface PrescriptionLookupListRepository extends JpaRepository<PrescriptionLookupList, Long>,
-        QuerydslPredicateExecutor<PrescriptionLookupList>, QuerydslBinderCustomizer<QLookupList> {
+        QuerydslPredicateExecutor<PrescriptionLookupList>, QuerydslBinderCustomizer<QPrescriptionLookupList> {
 
     @Override
-    default void customize(QuerydslBindings bindings, QLookupList root) {
+    default void customize(QuerydslBindings bindings, QPrescriptionLookupList root) {
         bindings.bind(String.class).first((StringPath path, String value) -> path.containsIgnoreCase(value));
     }
 

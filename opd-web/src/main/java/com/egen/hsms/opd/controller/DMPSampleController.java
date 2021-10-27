@@ -13,7 +13,7 @@ import javax.validation.Valid;
 import static com.egen.hsms.opd.util.StaticData.*;
 
 @RestController
-@RequestMapping("/v1/dmp/sample")
+@RequestMapping("/v1/opd")
 public class DMPSampleController {
 
     Logger logger = LoggerFactory.getLogger(DMPSampleController.class);
@@ -28,7 +28,7 @@ public class DMPSampleController {
     }
 
 
-    @PostMapping("/save")
+    @PostMapping("/sample-save")
     public ResponseEntity<Object> save(@Valid @RequestBody SampleDTO sampleDTO) {
 
         try {
@@ -43,7 +43,7 @@ public class DMPSampleController {
     }
 
 
-    @PutMapping("/update")
+    @PutMapping("/sample-update")
     public ResponseEntity<Object> updateSample(@Valid @RequestBody SampleDTO sampleDTO) {
 
         try {
@@ -73,8 +73,9 @@ public class DMPSampleController {
 
     }
 
-    @GetMapping("/all")
-    public ResponseEntity<Object> getAll(@RequestParam int page, @RequestParam int size) {
+    @GetMapping("/sample-all")
+    public ResponseEntity<Object> getAll(@RequestParam(defaultValue = "0") int page,
+                                         @RequestParam(defaultValue = "10") int size) {
 
         try {
             Page<SampleDTO> sampleList = sampleService.getAll(page, size);

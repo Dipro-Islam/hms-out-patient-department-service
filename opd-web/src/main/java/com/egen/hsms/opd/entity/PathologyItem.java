@@ -1,16 +1,18 @@
 package com.egen.hsms.opd.entity;
 
 import com.egen.hsms.common.entity.Auditable;
-import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.Data;
-
+import com.egen.hsms.common.entity.Department;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import javax.persistence.*;
 import java.math.BigInteger;
-import java.util.Date;
 
 @Entity
 @Table(name = "sgc_serviceitem")
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
 public class PathologyItem extends Auditable<String> {
     private static final long serialVersionUID = 1L;
 
@@ -28,8 +30,9 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "itemtype_pk_no")
     private BigInteger itemTypeId;
 
-    @Column(name = "su_pk_no")
-    private Long serviceUnitId;
+    @OneToOne(cascade = CascadeType.DETACH,optional = true)
+    @JoinColumn(name = "su_pk_no")
+    private Department department;
 
     @Column(name = "active_stat")
     private Integer activeStatus;
@@ -64,17 +67,17 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "urgent_fee_pct")
     private Double urgentFeePct;
 
-    @Column(name = "ipd_urg_pct")
-    private Double ipdUrgentPct;
+//    @Column(name = "ipd_urg_pct")
+//    private Double ipdUrgentPct;
 
-    @Column(name = "ipd_urg_amt")
-    private Double ipdUrgentAmt;
+//    @Column(name = "ipd_urg_amt")
+//    private Double ipdUrgentAmt;
 
-    @Column(name = "stat_fee_amt")
-    private Double stateFeeAmt;
+//    @Column(name = "stat_fee_amt")
+//    private Double stateFeeAmt;
 
-    @Column(name = "stat_fee_pct")
-    private Double stateFeePct;
+//    @Column(name = "stat_fee_pct")
+//    private Double stateFeePct;
 
     @Column(name = "normal_delivery_hour")
     private Double normalDeliveryHour;
@@ -84,6 +87,9 @@ public class PathologyItem extends Auditable<String> {
 
     @Column(name = "stat_delivery_hour")
     private Double statDeliveryHour;
+
+    @Column(name = "exam_by_gender")
+    private String examByGender;
 
     @Column(name = "ref_head_no")
     private Double referenceHeaderNumber;
@@ -124,14 +130,21 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "test_short_name")
     private String testShortName;
 
-    @Column(name = "sam_pk_no")
-    private BigInteger sampleId;
+    @OneToOne(cascade = CascadeType.DETACH,optional = true)
+    @JoinColumn(name = "sam_pk_no")
+    private DMPSample dmpSample;
 
     @Column(name = "con_pk_no")
     private BigInteger configId;
 
-    @Column(name = "default_analyzerpk_no")
-    private BigInteger defaultAnalyzerId;
+
+    @OneToOne(cascade = CascadeType.DETACH,optional = true)
+    @JoinColumn(name = "default_analyzerpk_no")
+    private Analyzer analyzer;
+
+    @OneToOne(cascade = CascadeType.DETACH,optional = true)
+    @JoinColumn(name = "pres_template_pk_no")
+    private PrescriptionTemplate prescriptionTemplate;
 
     @Column(name = "test_temp_pk_no")
     private Long testTemporaryId;
@@ -140,7 +153,8 @@ public class PathologyItem extends Auditable<String> {
     private String testMethod;
 
     @Column(name = "report_header")
-    private String reportHeader;
+    @Enumerated(EnumType.STRING)
+    private ReportHeaderEnum reportHeader;
 
     @Column(name = "note")
     private String note;
@@ -148,8 +162,8 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "interpretation")
     private String interpretation;
 
-    @Column(name = "comments")
-    private String comments;
+//    @Column(name = "comments")
+//    private String comments;
 
     @Column(name = "plain_text")
     private String plainText;
@@ -178,23 +192,23 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "dyn_sql")
     private Integer dynamicSql;
 
-    @Column(name = "wo_consd_sample")
-    private Integer woConsdSample;
+//    @Column(name = "wo_consd_sample")
+//    private Integer woConsdSample;
 
-    @Column(name = "pkg_type")
-    private String packageType;
+//    @Column(name = "pkg_type")
+//    private String packageType;
 
-    @Column(name = "default_discount_pct")
-    private Double defaultDiscountPckage;
+//    @Column(name = "default_discount_pct")
+//    private Double defaultDiscountPckage;
 
     @Column(name = "re_order_level")
     private Double reOrderLevel;
 
-    @Column(name = "ref_hide_ind")
-    private Integer referenceHideIndicator;
+//    @Column(name = "ref_hide_ind")
+//    private Integer referenceHideIndicator;
 
-    @Column(name = "applied_for")
-    private String appliedFor;
+//    @Column(name = "applied_for")
+//    private String appliedFor;
 
     @Column(name = "ot_service_ind")
     private Integer otServiceIndicator;
@@ -202,8 +216,8 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "dk_category_pk_no")
     private BigInteger dkCategoryId;
 
-    @Column(name = "dk_current_ind")
-    private Integer dietAndKitchenCurrentIndicator;
+//    @Column(name = "dk_current_ind")
+//    private Integer dietAndKitchenCurrentIndicator;
 
     @Column(name = "vac_inf_age_below")
     private Double vacineInfantAgeBelow;
@@ -241,23 +255,23 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "vac_adl_age_high_type")
     private String vaccineAdultAgeHighType;
 
-    @Column(name = "l_sl_trg_unit")
-    private Double lSltrgUnit;
+//    @Column(name = "l_sl_trg_unit")
+//    private Double lSltrgUnit;
 
-    @Column(name = "l_sl_trg_value")
-    private Double lSltrgValue;
+//    @Column(name = "l_sl_trg_value")
+//    private Double lSltrgValue;
 
-    @Column(name = "h_sl_trg_unit")
-    private Double hSltrgUnit;
+//    @Column(name = "h_sl_trg_unit")
+//    private Double hSltrgUnit;
 
-    @Column(name = "h_sl_trg_value")
-    private Double hSltrgValue;
+//    @Column(name = "h_sl_trg_value")
+//    private Double hSltrgValue;
 
-    @Column(name = "daycare_service_type")
-    private Double daycareServiceType;
+//    @Column(name = "daycare_service_type")
+//    private Double daycareServiceType;
 
-    @Column(name = "bp_valid_days")
-    private Double bpValidDays;
+//    @Column(name = "bp_valid_days")
+//    private Double bpValidDays;
 
     @Column(name = "blood_draw_ind")
     private Double bloodDrawInd;
@@ -265,49 +279,49 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "radio_tracer")
     private String radioTracer;
 
-    @Column(name = "pkg_st_dt")
-    @JsonFormat(pattern = "dd/MM/yyyy")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date pkgStDt;
+//    @Column(name = "pkg_st_dt")
+//    @JsonFormat(pattern = "dd/MM/yyyy")
+//    @Temporal(TemporalType.TIMESTAMP)
+//    private Date pkgStDt;
 
-    @Column(name = "pkg_type_c_g")
-    private String pkgTypeCG;
+//    @Column(name = "pkg_type_c_g")
+//    private String pkgTypeCG;
 
-    @Column(name = "pkg_out_lh")
-    private Integer pkgOutLh;
+//    @Column(name = "pkg_out_lh")
+//    private Integer pkgOutLh;
 
-    @Column(name = "pkg_out_hc")
-    private Integer pkgOutHc;
+//    @Column(name = "pkg_out_hc")
+//    private Integer pkgOutHc;
 
-    @Column(name = "pkg_out_xl")
-    private Integer pkgOutXl;
+//    @Column(name = "pkg_out_xl")
+//    private Integer pkgOutXl;
 
-    @Column(name = "pkg_for_his_pat")
-    private Integer pkgForHisPat;
+//    @Column(name = "pkg_for_his_pat")
+//    private Integer pkgForHisPat;
 
-    @Column(name = "pkg_dynamic")
-    private Integer pkgDynamic;
+//    @Column(name = "pkg_dynamic")
+//    private Integer pkgDynamic;
 
-    @Column(name = "pkg_days_app_ind")
-    private Integer pkgDaysAppInd;
+//    @Column(name = "pkg_days_app_ind")
+//    private Integer pkgDaysAppInd;
 
-    @Column(name = "pkg_valid_days")
-    private Double pkgValidDays;
+//    @Column(name = "pkg_valid_days")
+//    private Double pkgValidDays;
 
-    @Column(name = "pkg_cov_type")
-    private Integer pkgCovType;
+//    @Column(name = "pkg_cov_type")
+//    private Integer pkgCovType;
 
     @Column(name = "vac_ned_ind")
     private Integer vacNeedInd;
 
-    @Column(name = "coll_ind")
-    private Integer collInd;
+//    @Column(name = "coll_ind")
+//    private Integer collInd;
 
-    @Column(name = "coll_indi_needle")
-    private Integer collIndiNeedle;
+//    @Column(name = "coll_indi_needle")
+//    private Integer collIndiNeedle;
 
-    @Column(name = "descr")
-    private String description;
+//    @Column(name = "descr")
+//    private String description;
 
     @Column(name = "subitem_of")
     private Double subitemOf;
@@ -315,17 +329,17 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "foreign_ind")
     private Integer foreignInd;
 
-    @Column(name = "uoc_no")
-    private Double uocNo;
+//    @Column(name = "uoc_no")
+//    private Double uocNo;
 
-    @Column(name = "sp_type")
-    private String spType;
+//    @Column(name = "sp_type")
+//    private String spType;
 
-    @Column(name = "lvl_no")
-    private Integer lvlNo;
+//    @Column(name = "lvl_no")
+//    private Integer lvlNo;
 
-    @Column(name = "initial_price")
-    private Double initialPrice;
+//    @Column(name = "initial_price")
+//    private Double initialPrice;
 
     @Column(name = "brand")
     private String brand;
@@ -348,11 +362,11 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "asset_ind")
     private Integer assetIndicator;
 
-    @Column(name = "srl_ind")
-    private Integer srlIndicator;
+//    @Column(name = "srl_ind")
+//    private Integer srlIndicator;
 
-    @Column(name = "expireable")
-    private Integer expireable;
+//    @Column(name = "expireable")
+//    private Integer expireable;
 
     @Column(name = "non_stock_ind")
     private Integer nonStockIndicator;
@@ -375,35 +389,35 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "pur_ret_acc_pk_no")
     private BigInteger purchaseRetailAccountId;
 
-    @Column(name = "wastage_item_pk_no")
-    private BigInteger wastageItId;
+//    @Column(name = "wastage_item_pk_no")
+//    private BigInteger wastageItId;
 
-    @Column(name = "sl_uom_pk_no")
-    private BigInteger serialUnitOfMeasurementId;
+//    @Column(name = "sl_uom_pk_no")
+//    private BigInteger serialUnitOfMeasurementId;
 
-    @Column(name = "pr_uom_pk_no")
-    private BigInteger purchaseUnitOfMeasurementId;
+//    @Column(name = "pr_uom_pk_no")
+//    private BigInteger purchaseUnitOfMeasurementId;
 
-    @Column(name = "inv_uom_pk_no")
-    private BigInteger inventoryUnitOfMeasurementId;
+//    @Column(name = "inv_uom_pk_no")
+//    private BigInteger inventoryUnitOfMeasurementId;
 
-    @Column(name = "pd_uom_pk_no")
-    private BigInteger purchaseDeliveryUnitOfMeasurementId;
+//    @Column(name = "pd_uom_pk_no")
+//    private BigInteger purchaseDeliveryUnitOfMeasurementId;
 
-    @Column(name = "pack_pk_no")
-    private Long packId;
+//    @Column(name = "pack_pk_no")
+//    private Long packId;
 
-    @Column(name = "ref_company_no")
-    private Double refCompanyNo;
+//    @Column(name = "ref_company_no")
+//    private Double refCompanyNo;
 
-    @Column(name = "itemsize_pk_no")
-    private Integer itemsizeId;
+//    @Column(name = "itemsize_pk_no")
+//    private Integer itemsizeId;
 
-    @Column(name = "packing_pk_uom")
-    private Double packingUom;
+//    @Column(name = "packing_pk_uom")
+//    private Double packingUom;
 
-    @Column(name = "anaesthesia_cat_ind")
-    private Integer anaesthesiaCatIndicator;
+//    @Column(name = "anaesthesia_cat_ind")
+//    private Integer anaesthesiaCatIndicator;
 
     @Column(name = "prd_op_qty")
     private Double productOpQty;
@@ -420,14 +434,14 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "color_pk_no")
     private BigInteger colorId;
 
-    @Column(name = "ci_no")
-    private Double ciNo;
+//    @Column(name = "ci_no")
+//    private Double ciNo;
 
     @Column(name = "packing_group_ind")
     private Integer packingGroupIndicator;
 
-    @Column(name = "srl_range_ind")
-    private Integer serialRangeIndicator;
+//    @Column(name = "srl_range_ind")
+//    private Integer serialRangeIndicator;
 
     @Column(name = "country_pk_no")
     private BigInteger countryId;
@@ -438,20 +452,20 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "testbygender_ind")
     private Integer testByGenederIndicator;
 
-    @Column(name = "non_lab_patinfo")
-    private Double nonLabPatientInfo;
+//    @Column(name = "non_lab_patinfo")
+//    private Double nonLabPatientInfo;
 
-    @Column(name = "pkg_referral_ind")
-    private Integer pkgReferralIndicator;
+//    @Column(name = "pkg_referral_ind")
+//    private Integer pkgReferralIndicator;
 
-    @Column(name = "pkg_referral_amt")
-    private Double pkgReferralAmt;
+//    @Column(name = "pkg_referral_amt")
+//    private Double pkgReferralAmt;
 
-    @Column(name = "pkg_referral_pct")
-    private Double pkgReferralPct;
+//    @Column(name = "pkg_referral_pct")
+//    private Double pkgReferralPct;
 
-    @Column(name = "test_perform_time")
-    private Double testPerformTime;
+//    @Column(name = "test_perform_time")
+//    private Double testPerformTime;
 
     @Column(name = "exceptional_item_ind")
     private Integer exceptionalItemIndicator;
@@ -486,10 +500,10 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "ot_duration")
     private String otDuration;
 
-    @JsonFormat(pattern = "dd/MM/yyyy")
-    @Column(name = "pkg_exp_dt")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date expiredDate;
+//    @JsonFormat(pattern = "dd/MM/yyyy")
+//    @Column(name = "pkg_exp_dt")
+//    @Temporal(TemporalType.TIMESTAMP)
+//    private Date expiredDate;
 
     @Column(name = "sc_min_volume")
     private String minimumCollectionVolume;

@@ -3,14 +3,18 @@ package com.egen.hsms.common.dto;
 import lombok.Getter;
 import lombok.Setter;
 
+import javax.validation.constraints.NotEmpty;
+
 @Getter
 @Setter
-public class ServiceUnitDto {
+public class DepartmentDto {
 
     private Long id;
-    private String suUid;
-    private Long suParentId;
-    private String suName;
+    @NotEmpty
+    private String departmentUid;
+    private Long departmentParentId;
+    @NotEmpty
+    private String departmentName;
     private String reportHeader;
     private Integer suHod;
     private Integer clinicalSuInd;

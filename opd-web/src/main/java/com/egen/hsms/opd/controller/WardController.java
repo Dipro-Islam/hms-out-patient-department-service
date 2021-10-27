@@ -89,6 +89,7 @@ public class WardController {
 
 
     @PutMapping()
+
     public ResponseEntity<?> updateWard(@RequestBody WardDTO wardDTO) {
 
         try {
