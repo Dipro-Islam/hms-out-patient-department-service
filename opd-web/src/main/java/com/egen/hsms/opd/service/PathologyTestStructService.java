@@ -12,17 +12,19 @@ import com.egen.hsms.opd.repository.PathologyItemRepository;
 import com.egen.hsms.opd.repository.PathologyTestAttributeGroupRepository;
 import com.egen.hsms.opd.repository.PathologyTestReferenceValueRepository;
 import com.egen.hsms.opd.repository.PathologyTestStructRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+import javax.transaction.Transactional;
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@Slf4j
+@Transactional
 public class PathologyTestStructService {
-    private static final String PATHOLOGY_TEST_ATTRIBUTE_SAVE_SUCCESSFUL = "Pathology test attribute saved successful";
-    private static final String PATHOLOGY_TEST_REFERENCE_SAVE_SUCCESSFUL = "Pathology test reference saved successful";
     private final PathologyTestStructRepository pathologyTestStructRepository;
     private final PathologyItemRepository pathologyItemRepository;
     private final ApiResponseEntityFactory responseFactory;
@@ -42,11 +44,12 @@ public class PathologyTestStructService {
         this.pathologyTestReferenceValueRepository = pathologyTestReferenceValueRepository;
     }
 
-    public ResponseEntity<?> saveTestAttribute(PathologyTestStructDto pathologyTestStructDto) {
+    public PathologyTestStruct saveTestAttribute(PathologyTestStructDto pathologyTestStructDto) {
+        PathologyTestStruct pathologyTestStruct = new PathologyTestStruct();
+
         PathologyItem pathologyItem = pathologyItemRepository.findById(Long.parseLong(pathologyTestStructDto.getPathologyItemId())).get();
         PathologyTestAttributeGroup pathologyTestAttributeGroup = pathologyTestAttributeGroupRepository.findById(Long.parseLong(pathologyTestStructDto.getTestAttrGroupId())).get();
 
-        PathologyTestStruct pathologyTestStruct = new PathologyTestStruct();
         pathologyTestStruct.setSerialNumber(!pathologyTestStructDto.getSerialNumber().equals("") ? Integer.parseInt(pathologyTestStructDto.getSerialNumber()) : 0);
         pathologyTestStruct.setAttribute(pathologyTestStructDto.getAttribute());
         pathologyTestStruct.setUnit(pathologyTestStructDto.getUnit());
@@ -56,13 +59,13 @@ public class PathologyTestStructService {
         pathologyTestStruct.setIsGI(pathologyTestStructDto.getIsGI() == null ? false : pathologyTestStructDto.getIsGI());
         pathologyTestStruct.setPathologyTestAttributeGroup(pathologyTestAttributeGroup);
         pathologyTestStruct.setPathologyItem(pathologyItem);
-        pathologyTestStructRepository.save(pathologyTestStruct);
-        return responseFactory.saveResponse(PATHOLOGY_TEST_ATTRIBUTE_SAVE_SUCCESSFUL);
+        return pathologyTestStructRepository.save(pathologyTestStruct);
     }
 
-    public ResponseEntity<?> savePathologyTestReference(PathologyTestReferenceValueDto pathologyTestReferenceValueDto) {
-        PathologyTestStruct pathologyTestStruct = pathologyTestStructRepository.findById(Long.parseLong(pathologyTestReferenceValueDto.getPathologyStructId())).get();
+    public PathologyTestReferenceValue savePathologyTestReference(PathologyTestReferenceValueDto pathologyTestReferenceValueDto) {
         PathologyTestReferenceValue pathologyTestReferenceValue = new PathologyTestReferenceValue();
+        PathologyTestStruct pathologyTestStruct = pathologyTestStructRepository.findById(Long.parseLong(pathologyTestReferenceValueDto.getPathologyStructId())).get();
+
         pathologyTestReferenceValue.setGender(pathologyTestReferenceValueDto.getGender());
         pathologyTestReferenceValue.setNormalResult(pathologyTestReferenceValueDto.getNormalResult());
         pathologyTestReferenceValue.setLowResult(pathologyTestReferenceValueDto.getLowResult().equals("") ? 0 : Double.parseDouble(pathologyTestReferenceValueDto.getLowResult()));
@@ -73,8 +76,7 @@ public class PathologyTestStructService {
         pathologyTestReferenceValue.setLowAgeMm(pathologyTestReferenceValueDto.getLowAgeMm().equals("") ? 0 : Double.parseDouble(pathologyTestReferenceValueDto.getLowAgeMm()));
         pathologyTestReferenceValue.setLowAgeYy(pathologyTestReferenceValueDto.getLowAgeYy().equals("") ? 0 : Double.parseDouble(pathologyTestReferenceValueDto.getLowAgeYy()));
         pathologyTestReferenceValue.setPathologyTestStruct(pathologyTestStruct);
-        pathologyTestReferenceValueRepository.save(pathologyTestReferenceValue);
-        return responseFactory.saveResponse(PATHOLOGY_TEST_REFERENCE_SAVE_SUCCESSFUL);
+        return pathologyTestReferenceValueRepository.save(pathologyTestReferenceValue);
     }
 
     public ResponseEntity<?> getAllPathologyTestAttribute(Long pathologyItemId) {
@@ -89,9 +91,9 @@ public class PathologyTestStructService {
         return ResponseEntity.ok(pathologyTestReferenceValueList.stream().map(pathologyTestStructMapper::pathologyTestReferenceValueDto).collect(Collectors.toList()));
     }
 
-    public ResponseEntity<?> deletePathologyReferenceValue(Long pathologyReferenceId){
+    public ResponseEntity<?> deletePathologyReferenceValue(Long pathologyReferenceId) {
         PathologyTestReferenceValue pathologyTestReferenceValue = pathologyTestReferenceValueRepository.findById(pathologyReferenceId).get();
         pathologyTestReferenceValueRepository.delete(pathologyTestReferenceValue);
-        return  responseFactory.getResponse("Pathology test reference value deleted successful!");
+        return responseFactory.getResponse("Pathology test reference value deleted successful!");
     }
 }
