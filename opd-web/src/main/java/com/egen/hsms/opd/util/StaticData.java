@@ -43,4 +43,16 @@ public interface StaticData {
     String SGC_ALL_DATA_RETRIEVE_ERROR = "Error while retrieving all SGC itemType data  {}";
 
 
+    //====================== Ward Api ===================
+    String WARD_EMPTY_VALUE_RECEIVED = "Empty data received for saving ward data!";
+    String WARD_EMPTY_ID_RECEIVED = "Empty id received for retrieving ward data!";
+    String WARD_NOT_FOUND_MESSAGE = "Ward with this id is not found";
+    String WARD_DATA_SAVE_MESSAGE = "ward data saved success!";
+    String WARD_SAVE_ERROR_MESSAGE = "Error occurred while save ward data {}";
+    String WARD_ALL_DATA_RETRIEVE_ERROR_MESSAGE = "Error occurred while get all ward data {}";
+    String WARD_SINGLE_DATA_RETRIEVE_ERROR_MESSAGE = "Error occurred while get ward data {} by id";
+    String WARD_DATA_SEARCH_ERROR_MESSAGE = "Error occurred while search ward data by ward name {}";
+    String WARD_DATA_UPDATE = "Ward data updated successfully";
+    String WARD_DATA_UPDATE_ERROR_MESSAGE = "Error occurred while update ward data {}";
+
 }

@@ -6,6 +6,9 @@ import com.egen.hsms.opd.entity.Hospital;
 import com.egen.hsms.opd.entity.HospitalDetails;
 import com.egen.hsms.opd.repository.HospitalDetailsRepository;
 import com.egen.hsms.opd.repository.HospitalRepository;
+
+import lombok.experimental.Accessors;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,13 +49,11 @@ public class HospitalService {
 
         if (Objects.isNull(hospitalDTO.getHospitalName()) || Objects.isNull(hospitalDTO.getHospitalUid())) {
             throw new BadRequestException(HOSPITAL_DATA_SAVE_ERROR_MESSAGE);
-        }
+        }//this validation already should be on controller with @valid
 
-        Hospital hospital = hospitalRepository.findByHospitalNameIgnoreCase(hospitalDTO.getHospitalName());
+        Hospital hospital = hospitalRepository.findByHospitalNameIgnoreCase(hospitalDTO.getHospitalName())
+        									  .orElseThrow(() ->  new EntityNotFoundException("Duplicate Hospital Entered"));
 
-        if (!Objects.isNull(hospital)) {
-            throw new BadRequestException("Duplicate Hospital Entered");
-        }
         try {
             HospitalDetails hospitalDetails = new HospitalDetails(hospitalDTO.getHospitalSlogan(),
                     hospitalDTO.getAddressOne(), hospitalDTO.getAddressTwo(), hospitalDTO.getVillage(),
@@ -61,7 +62,10 @@ public class HospitalService {
                     hospitalDTO.getLogo(), hospitalDTO.getReportFooterOne(), hospitalDTO.getReportFooterTwo(),
                     hospitalDTO.getLogOnURL(), hospitalDTO.getMailAuthEmailPassword(), hospitalDTO.getMailAuthEmail(),
                     hospitalDTO.getMailSMTPHost(), hospitalDTO.getMailSMTPPort(), hospitalDTO.getPictureArchiveURL());
-
+            /*use builder pattern @Accessors(chain = true) then onject.set properties 
+            what will happened if hospital detail store but get exception on saving hospital
+            so mapping should be hospital detail onetoOne hospital for loozly couple
+            */
             HospitalDetails hospitalDetailsFromDb = hospitalDetailsRepository.save(hospitalDetails);
             Hospital newHospital = new Hospital(hospitalDTO.getHospitalUid(), hospitalDTO.getHospitalName(),
                     hospitalDTO.getHospitalAlias(), hospitalDTO.getEmail(), hospitalDTO.getWebsite(),
@@ -92,7 +96,7 @@ public class HospitalService {
         Hospital hospital = hospitalRepository.findById(id).orElseThrow(
                 () ->  new EntityNotFoundException("Hospital with this Id is not found"));
 
-        if (hospital == null) {
+        if (hospital == null) {//this is redundant
             throw new EntityNotFoundException(ENTITY_NOT_FOUND);
         }
         return hospitalMapper.hospitalDataResponse(hospital);
@@ -103,7 +107,7 @@ public class HospitalService {
 
     public void updateHospitalById(Long id, HospitalDTO dto) {
 
-        Hospital hospital = hospitalRepository.findById(id).get();
+        Hospital hospital = hospitalRepository.findById(id).get();//plz orElseThrow
         if (hospital == null) {
             throw new BadRequestException(ENTITY_NOT_FOUND);
         }
@@ -119,7 +123,7 @@ public class HospitalService {
 
     public void deleteHospitalById(Long id) {
 
-        Hospital hospital = hospitalRepository.findById(id).get();
+        Hospital hospital = hospitalRepository.findById(id).get();//plz orElseThrow
         if (hospital == null) {
             throw new EntityNotFoundException(ENTITY_NOT_FOUND);
         }
