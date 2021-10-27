@@ -89,7 +89,8 @@ public class WardController {
 
 
     @PutMapping()
-    public ResponseEntity<?> updateWard(@RequestBody WardDTO wardDTO) {//why not @valid on here
+
+    public ResponseEntity<?> updateWard(@RequestBody WardDTO wardDTO) {
 
         try {
             wardService.updateWard(wardDTO);
