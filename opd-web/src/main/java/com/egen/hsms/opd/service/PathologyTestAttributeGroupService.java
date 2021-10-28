@@ -8,7 +8,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
-@Service//where is @Transactional
+import javax.transaction.Transactional;
+
+@Service
+@Transactional
 public class PathologyTestAttributeGroupService {
     private static final String DATA_SAVE_SUCCESSFUL = "Data save successful";
     private static final String DATA_UPDATE_SUCCESSFUL = "Data update successful";
@@ -21,7 +24,7 @@ public class PathologyTestAttributeGroupService {
         this.responseFactory = responseFactory;
     }
 
-    public ResponseEntity<?> saveOrUpdate(PathologyTestAttributeGroupDto pathologyTestAttributeGroupDto) {
+    public PathologyTestAttributeGroup saveOrUpdate(PathologyTestAttributeGroupDto pathologyTestAttributeGroupDto) {
         PathologyTestAttributeGroup pathologyTestAttributeGroup = null;
         if (pathologyTestAttributeGroupDto.getId().equals("")) {
             pathologyTestAttributeGroup = new PathologyTestAttributeGroup();
@@ -29,22 +32,22 @@ public class PathologyTestAttributeGroupService {
             pathologyTestAttributeGroup = pathologyTestAttributeGroupRepository.findById(Long.parseLong(pathologyTestAttributeGroupDto.getId())).get();
         }
         pathologyTestAttributeGroup.setTestGroupUid(pathologyTestAttributeGroupDto.getTestGroupUid());
-        pathologyTestAttributeGroup.setAttriroupSl(!pathologyTestAttributeGroupDto.getAttrGroupSl().equals("")?Integer.parseInt(pathologyTestAttributeGroupDto.getAttrGroupSl()):0);
+        pathologyTestAttributeGroup.setAttriroupSl(!pathologyTestAttributeGroupDto.getAttrGroupSl().equals("") ? Integer.parseInt(pathologyTestAttributeGroupDto.getAttrGroupSl()) : 0);
         pathologyTestAttributeGroup.setAttrgroup(pathologyTestAttributeGroupDto.getAttrGroup());
         if (!pathologyTestAttributeGroupDto.getStatus().equals("")) {
             pathologyTestAttributeGroup.setStatus(new Integer(0));
         } else {
             pathologyTestAttributeGroup.setStatus(new Integer(1));
         }
-        pathologyTestAttributeGroupRepository.save(pathologyTestAttributeGroup);
-        if(pathologyTestAttributeGroupDto.getId().equals("")){
-            return responseFactory.saveResponse(DATA_SAVE_SUCCESSFUL);
-        }else {
-            return responseFactory.updateResponse(DATA_UPDATE_SUCCESSFUL);
-        }
+        return pathologyTestAttributeGroupRepository.save(pathologyTestAttributeGroup);
+//        if(pathologyTestAttributeGroupDto.getId().equals("")){
+//            return responseFactory.saveResponse(DATA_SAVE_SUCCESSFUL);
+//        }else {
+//            return responseFactory.updateResponse(DATA_UPDATE_SUCCESSFUL);
+//        }
     }
 
-    public ResponseEntity<?> getAll(){
+    public ResponseEntity<?> getAll() {
         return ResponseEntity.ok(pathologyTestAttributeGroupRepository.findAll());
     }
 

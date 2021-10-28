@@ -3,17 +3,19 @@ package com.egen.hsms.opd.controller;
 
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.opd.dto.PathologyTestAttributeGroupDto;
+import com.egen.hsms.opd.entity.PathologyTestAttributeGroup;
 import com.egen.hsms.opd.service.PathologyTestAttributeGroupService;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
+
 @RestController
 @RequestMapping("v1/opd")
+@Slf4j
 public class PathologyTestAttributeGroupController {
-    private static final Logger logger = LoggerFactory.getLogger(PathologyItemController.class);
     private static final String ERROR_MESSAGE = "Logger error";
     private final ApiResponseEntityFactory responseFactory;
     private final PathologyTestAttributeGroupService pathologyTestAttributeGroupService;
@@ -25,11 +27,12 @@ public class PathologyTestAttributeGroupController {
     }
 
     @PostMapping("/save-or-update")
-    public ResponseEntity<?> saveOrUpdate(@RequestBody PathologyTestAttributeGroupDto pathologyTestAttributeGroupDto) {
+    public ResponseEntity<?> saveOrUpdate(@RequestBody @Valid PathologyTestAttributeGroupDto pathologyTestAttributeGroupDto) {
         try {
-            return responseFactory.getResponse(pathologyTestAttributeGroupService.saveOrUpdate(pathologyTestAttributeGroupDto));
+            PathologyTestAttributeGroup pathologyTestAttributeGroup = pathologyTestAttributeGroupService.saveOrUpdate(pathologyTestAttributeGroupDto);
+            return responseFactory.saveResponse(String.format("Pathology item save/update successfully with id {}", pathologyTestAttributeGroup.getId()));
         } catch (Exception ex) {
-            logger.error(ERROR_MESSAGE, ex.getMessage());
+            log.error(ERROR_MESSAGE, ex.getMessage());
             return responseFactory.errorResponse("Error", ex);
         }
     }
@@ -39,7 +42,7 @@ public class PathologyTestAttributeGroupController {
         try {
             return responseFactory.getResponse(pathologyTestAttributeGroupService.getAll());
         } catch (Exception ex) {
-            logger.error(ERROR_MESSAGE, ex.getMessage());
+            log.error(ERROR_MESSAGE, ex.getMessage());
             return responseFactory.errorResponse("Error", ex);
         }
     }

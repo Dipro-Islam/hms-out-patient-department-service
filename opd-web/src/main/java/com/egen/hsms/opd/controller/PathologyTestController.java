@@ -3,18 +3,20 @@ package com.egen.hsms.opd.controller;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.opd.dto.PathologyTestReferenceValueDto;
 import com.egen.hsms.opd.dto.PathologyTestStructDto;
+import com.egen.hsms.opd.entity.PathologyTestReferenceValue;
+import com.egen.hsms.opd.entity.PathologyTestStruct;
 import com.egen.hsms.opd.service.PathologyTestStructService;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.method.P;
 import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
 
 @RestController
 @RequestMapping("/v1/opd")
+@Slf4j
 public class PathologyTestController {
-    private static final Logger logger = LoggerFactory.getLogger(PathologyItemController.class);
     private static final String ERROR_MESSAGE = "Logger error";
     private final PathologyTestStructService pathologyTestStructService;
     private final ApiResponseEntityFactory responseFactory;
@@ -26,11 +28,12 @@ public class PathologyTestController {
     }
 
     @PostMapping("/save-pathology-test-attribute")
-    public ResponseEntity<?> savePathologyTest(@RequestBody PathologyTestStructDto pathologyTestStructDto) {//where is @valid
+    public ResponseEntity<?> savePathologyTest(@RequestBody @Valid PathologyTestStructDto pathologyTestStructDto) {//where is @valid
         try {
-            return pathologyTestStructService.saveTestAttribute(pathologyTestStructDto);
+            PathologyTestStruct pathologyTestStruct = pathologyTestStructService.saveTestAttribute(pathologyTestStructDto);
+            return responseFactory.saveResponse(String.format("Pathology test save successfully with id {}", pathologyTestStruct.getId()));
         } catch (Exception ex) {
-            logger.error(ERROR_MESSAGE, ex.getMessage());
+            log.error(ERROR_MESSAGE, ex.getMessage());
             return responseFactory.errorResponse("Error", ex);
         }
     }
@@ -40,17 +43,18 @@ public class PathologyTestController {
         try {
             return responseFactory.getResponse(pathologyTestStructService.getAllPathologyTestAttribute(pathologyItemId));
         } catch (Exception ex) {
-            logger.error(ERROR_MESSAGE, ex.getMessage());
+            log.error(ERROR_MESSAGE, ex.getMessage());
             return responseFactory.errorResponse("Error", ex);
         }
     }
 
     @PostMapping("/save-pathology-test-reference-value")
-    public ResponseEntity<?> savePathologyTestReference(@RequestBody PathologyTestReferenceValueDto pathologyTestReferenceValueDto) {
+    public ResponseEntity<?> savePathologyTestReference(@RequestBody @Valid PathologyTestReferenceValueDto pathologyTestReferenceValueDto) {
         try {
-            return pathologyTestStructService.savePathologyTestReference(pathologyTestReferenceValueDto);
+            PathologyTestReferenceValue pathologyTestReferenceValue = pathologyTestStructService.savePathologyTestReference(pathologyTestReferenceValueDto);
+            return responseFactory.saveResponse(String.format("Pathology test reference save successfully with id {}", pathologyTestReferenceValue.getId()));
         } catch (Exception ex) {
-            logger.error(ERROR_MESSAGE, ex.getMessage());
+            log.error(ERROR_MESSAGE, ex.getMessage());
             return responseFactory.errorResponse("Error", ex);
         }
     }
@@ -60,7 +64,7 @@ public class PathologyTestController {
         try {
             return responseFactory.getResponse(pathologyTestStructService.getAllPathologyReferenceValue(pathologyTestStructId));
         } catch (Exception ex) {
-            logger.error(ERROR_MESSAGE, ex.getMessage());
+            log.error(ERROR_MESSAGE, ex.getMessage());
             return responseFactory.errorResponse("Error", ex);
         }
     }
@@ -70,7 +74,7 @@ public class PathologyTestController {
         try {
             return pathologyTestStructService.deletePathologyReferenceValue(pathologyReferenceId);
         } catch (Exception ex) {
-            logger.error(ERROR_MESSAGE, ex.getMessage());
+            log.error(ERROR_MESSAGE, ex.getMessage());
             return responseFactory.errorResponse("Error", ex);
         }
     }
