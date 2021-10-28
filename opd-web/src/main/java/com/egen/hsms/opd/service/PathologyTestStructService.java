@@ -45,11 +45,18 @@ public class PathologyTestStructService {
     }
 
     public PathologyTestStruct saveTestAttribute(PathologyTestStructDto pathologyTestStructDto) {
-        PathologyTestStruct pathologyTestStruct = new PathologyTestStruct();
+        PathologyTestAttributeGroup pathologyTestAttributeGroup = null;
+        PathologyTestStruct pathologyTestStruct = null;
 
+        if ((pathologyTestStructDto.getId() != null) && (!pathologyTestStructDto.getId().equals(""))) {
+            pathologyTestStruct = pathologyTestStructRepository.findById(Long.parseLong(pathologyTestStructDto.getId())).get();
+        } else {
+            pathologyTestStruct = new PathologyTestStruct();
+        }
         PathologyItem pathologyItem = pathologyItemRepository.findById(Long.parseLong(pathologyTestStructDto.getPathologyItemId())).get();
-        PathologyTestAttributeGroup pathologyTestAttributeGroup = pathologyTestAttributeGroupRepository.findById(Long.parseLong(pathologyTestStructDto.getTestAttrGroupId())).get();
-
+        if (!pathologyTestStructDto.getTestAttrGroupId().equals("")) {
+            pathologyTestAttributeGroup = pathologyTestAttributeGroupRepository.findById(Long.parseLong(pathologyTestStructDto.getTestAttrGroupId())).get();
+        }
         pathologyTestStruct.setSerialNumber(!pathologyTestStructDto.getSerialNumber().equals("") ? Integer.parseInt(pathologyTestStructDto.getSerialNumber()) : 0);
         pathologyTestStruct.setAttribute(pathologyTestStructDto.getAttribute());
         pathologyTestStruct.setUnit(pathologyTestStructDto.getUnit());
