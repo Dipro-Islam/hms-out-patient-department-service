@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/v1/opd")
+@RequestMapping("/v1/opd")//this is not opd this is lab setup
 @Slf4j
 public class PrescriptionTemplateController {
     private static final String ERROR_MESSAGE = "Logger error";

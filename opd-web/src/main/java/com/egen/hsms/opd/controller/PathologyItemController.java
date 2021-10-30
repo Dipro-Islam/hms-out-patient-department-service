@@ -16,7 +16,7 @@ import static com.egen.hsms.opd.util.StaticData.ERROR;
 import static com.egen.hsms.opd.util.StaticData.LOGGER_GET_ALL_DATA;
 
 @RestController
-@RequestMapping("/v1/opd")
+@RequestMapping("/v1/opd")//this is not opd this is lab setup
 @Slf4j
 public class PathologyItemController {
 

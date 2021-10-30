@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 
 @RestController
-@RequestMapping("/v1/opd")
+@RequestMapping("/v1/opd")//this is not opd this is lab setup
 @Slf4j
 public class AnalyzerController {
 

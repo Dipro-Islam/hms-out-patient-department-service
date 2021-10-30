@@ -13,7 +13,7 @@ import javax.validation.Valid;
 import static com.egen.hsms.opd.util.StaticData.*;
 
 @RestController
-@RequestMapping("/v1/opd")
+@RequestMapping("/v1/opd")//this is not opd this is lab setup
 public class DMPSampleController {
 
     Logger logger = LoggerFactory.getLogger(DMPSampleController.class);

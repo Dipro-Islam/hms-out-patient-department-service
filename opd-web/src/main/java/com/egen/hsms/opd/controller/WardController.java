@@ -17,7 +17,7 @@ import java.util.List;
 import static com.egen.hsms.opd.util.StaticData.*;
 
 @RestController
-@RequestMapping("/v1/api/ward")
+@RequestMapping("/v1/api/ward")//api is should not there
 public class WardController {
 
     private static final Logger logger = LoggerFactory.getLogger(WardController.class);
