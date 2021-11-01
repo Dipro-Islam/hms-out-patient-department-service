@@ -35,24 +35,22 @@ public class SGCItemType extends Auditable<String> {
     private Integer autoConInd;
     @Column(name = "itemtype_uid")
     private String itemTypeUid;
-    @Column(name = "au_entry_session")
-    private String entrySession;
-    @Column(name = "au_entry_hospital_pk_no")
-    private Long entryHospitalPk;
-    @Column(name = "au_update_session")
-    private String auUpdateSession;
-    @Column(name = "au_update_hospital_pk_no")
-    private Long updateHospitalPkNo;
-    @Column(name = "au_sync_hospital_pk_no")
-    private Long syncHospitalPkNo;
-    @Column(name = "au_sync_at")
-    @Temporal(TemporalType.DATE)
-    private Date syncAt;
+//    @Column(name = "au_entry_session")
+//    private String entrySession;
+//    @Column(name = "au_entry_hospital_pk_no")
+//    private Long entryHospitalPk;
+//    @Column(name = "au_update_session")
+//    private String auUpdateSession;
+//    @Column(name = "au_update_hospital_pk_no")
+//    private Long updateHospitalPkNo;
+//    @Column(name = "au_sync_hospital_pk_no")
+//    private Long syncHospitalPkNo;
+//    @Column(name = "au_sync_at")
+//    @Temporal(TemporalType.DATE)
+//    private Date syncAt;
 
     public SGCItemType(Double parItemTypeNo, String itemTypeName, Double slNo, Double accountLedgerNo,
-                       Double accountItemTypeNo, Integer autoConInd, String itemTypeUid, String entrySession,
-                       Long entryHospitalPk, String auUpdateSession, Long updateHospitalPkNo,
-                       Long syncHospitalPkNo, Date syncAt) {
+                       Double accountItemTypeNo, Integer autoConInd, String itemTypeUid) {
 
         this.parItemTypeNo = parItemTypeNo;
         this.itemTypeName = itemTypeName;
@@ -61,12 +59,12 @@ public class SGCItemType extends Auditable<String> {
         this.accountItemTypeNo = accountItemTypeNo;
         this.autoConInd = autoConInd;
         this.itemTypeUid = itemTypeUid;
-        this.entrySession = entrySession;
-        this.entryHospitalPk = entryHospitalPk;
-        this.auUpdateSession = auUpdateSession;
-        this.updateHospitalPkNo = updateHospitalPkNo;
-        this.syncHospitalPkNo = syncHospitalPkNo;
-        this.syncAt = syncAt;
+//        this.entrySession = entrySession;
+//        this.entryHospitalPk = entryHospitalPk;
+//        this.auUpdateSession = auUpdateSession;
+//        this.updateHospitalPkNo = updateHospitalPkNo;
+//        this.syncHospitalPkNo = syncHospitalPkNo;
+//        this.syncAt = syncAt;
     }
 }
 

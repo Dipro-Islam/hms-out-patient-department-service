@@ -27,8 +27,9 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "item_name")
     private String itemName;
 
-    @Column(name = "itemtype_pk_no")
-    private BigInteger itemTypeId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "itemtype_pk_no")
+    private SGCItemType sgcItemType;
 
     @OneToOne(cascade = CascadeType.DETACH,optional = true)
     @JoinColumn(name = "su_pk_no")

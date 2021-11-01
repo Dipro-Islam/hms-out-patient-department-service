@@ -6,5 +6,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface SGCItemTypeRepository extends JpaRepository<SGCItemType, Long> {
-
+    // This function is used by pathology item
+    SGCItemType findByItemTypeUid(String itemTypeUid);
 }
