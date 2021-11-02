@@ -49,11 +49,11 @@ public class SGCItemTypeService {
         itemType.setAccountLedgerNo(itemTypeDTO.getAccountLedgerNo());
         itemType.setAutoConInd(itemTypeDTO.getAutoConInd());
         itemType.setItemTypeUid(itemTypeDTO.getItemTypeUid());
-        itemType.setEntrySession(itemTypeDTO.getEntrySession());
-        itemType.setEntryHospitalPk(itemTypeDTO.getEntryHospitalPk());
-        itemType.setAuUpdateSession(itemTypeDTO.getAuUpdateSession());
-        itemType.setUpdateHospitalPkNo(itemTypeDTO.getUpdateHospitalPkNo());
-        itemType.setSyncHospitalPkNo(itemTypeDTO.getSyncHospitalPkNo());
+//        itemType.setEntrySession(itemTypeDTO.getEntrySession());
+//        itemType.setEntryHospitalPk(itemTypeDTO.getEntryHospitalPk());
+//        itemType.setAuUpdateSession(itemTypeDTO.getAuUpdateSession());
+//        itemType.setUpdateHospitalPkNo(itemTypeDTO.getUpdateHospitalPkNo());
+//        itemType.setSyncHospitalPkNo(itemTypeDTO.getSyncHospitalPkNo());
 
         itemTypeRepository.save(itemType);
     }

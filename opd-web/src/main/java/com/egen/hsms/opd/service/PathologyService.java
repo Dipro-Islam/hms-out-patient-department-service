@@ -8,15 +8,9 @@ import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.opd.dto.PathologyItemDto;
 import com.egen.hsms.opd.dto.mapper.PathologyMapper;
 import com.egen.hsms.opd.entity.*;
-import com.egen.hsms.opd.repository.AnalyzerRepository;
-import com.egen.hsms.opd.repository.DMPSampleRepository;
-import com.egen.hsms.opd.repository.PathologyItemRepository;
-import com.egen.hsms.opd.repository.PrescriptionTemplateRepository;
+import com.egen.hsms.opd.repository.*;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
-
-import javax.transaction.Transactional;
-
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -26,6 +20,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import javax.transaction.Transactional;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -47,13 +42,15 @@ public class PathologyService {
     private final DMPSampleRepository dmpSampleRepository;
     private final PrescriptionTemplateRepository prescriptionTemplateRepository;
     private final EntityManager entityManager;
+    private final SGCItemTypeRepository sgcItemTypeRepository;
 
 
     @Autowired
     public PathologyService(PathologyItemRepository pathologyItemRepository, PathologyMapper pathologyMapper,
                             ApiResponseEntityFactory responseFactory, DepartmentRepository departmentRepository,
                             AnalyzerRepository analyzerRepository, DMPSampleRepository dmpSampleRepository,
-                            PrescriptionTemplateRepository prescriptionTemplateRepository, EntityManager entityManager) {
+                            PrescriptionTemplateRepository prescriptionTemplateRepository,
+                            EntityManager entityManager, SGCItemTypeRepository sgcItemTypeRepository) {
         this.pathologyItemRepository = pathologyItemRepository;
         this.pathologyMapper = pathologyMapper;
         this.responseFactory = responseFactory;
@@ -62,6 +59,7 @@ public class PathologyService {
         this.dmpSampleRepository = dmpSampleRepository;
         this.prescriptionTemplateRepository = prescriptionTemplateRepository;
         this.entityManager = entityManager;
+        this.sgcItemTypeRepository = sgcItemTypeRepository;
     }
 
     public PathologyItem save(PathologyItemDto pathologyItemDto) throws Exception {
@@ -70,6 +68,9 @@ public class PathologyService {
         Department department = null;
         Analyzer analyzer = null;
         PrescriptionTemplate prescriptionTemplate = null;
+
+        SGCItemType sgcItemType = sgcItemTypeRepository.findByItemTypeUid("PATH");
+
         if (pathologyItemDto.getDmpSample() != null) {
             dmpSample = dmpSampleRepository.findById(pathologyItemDto.getDmpSample()).get();
         }
@@ -86,6 +87,7 @@ public class PathologyService {
         if (pathologyItemDto.getItemName().equals("") || pathologyItemDto.getItemName() == null) {
             throw new Exception(ITEM_NAME_IS_REQUIRED);
         }
+
         pathologyItem.setItemName(pathologyItemDto.getItemName());
         pathologyItem.setDepartment(department);
         pathologyItem.setTestShortName(pathologyItemDto.getTestShortName());
@@ -100,6 +102,7 @@ public class PathologyService {
         pathologyItem.setMinimumCollectionVolume(pathologyItemDto.getMinimumCollectionVolume());
         pathologyItem.setAnalyzer(analyzer);
         pathologyItem.setDmpSample(dmpSample);
+        pathologyItem.setSgcItemType(sgcItemType);
         pathologyItem.setContainerIndicator(pathologyItemDto.getContainerIndicator());
         pathologyItem.setPrescriptionTemplate(prescriptionTemplate);
         if (pathologyItemDto.getReportHeader().equals("") || pathologyItemDto.getReportHeader() == null) {
@@ -115,7 +118,8 @@ public class PathologyService {
 
     public Page<PathologyItemDto> getAll(Integer page, Integer size) {
         PageRequest pageRequest = PageRequest.of(page, size, Sort.by("id").descending());
-        Page<PathologyItem> pathologyItemPage = pathologyItemRepository.findAll(pageRequest);
+        SGCItemType sgcItemType = sgcItemTypeRepository.findByItemTypeUid("PATH");
+        Page<PathologyItem> pathologyItemPage = pathologyItemRepository.findBySgcItemType(sgcItemType, pageRequest);
         return pathologyItemPage.map(pathologyMapper::pathologyItemDto);
     }
 
@@ -124,6 +128,9 @@ public class PathologyService {
         Department department = null;
         Analyzer analyzer = null;
         PrescriptionTemplate prescriptionTemplate = null;
+
+        SGCItemType sgcItemType = sgcItemTypeRepository.findByItemTypeUid("PATH");
+
         if (pathologyItemDto.getDmpSample() != null) {
             dmpSample = dmpSampleRepository.findById(pathologyItemDto.getDmpSample()).get();
         }
@@ -154,6 +161,7 @@ public class PathologyService {
         pathologyItem.setMinimumCollectionVolume(pathologyItemDto.getMinimumCollectionVolume());
         pathologyItem.setAnalyzer(analyzer);
         pathologyItem.setDmpSample(dmpSample);
+        pathologyItem.setSgcItemType(sgcItemType);
         pathologyItem.setContainerIndicator(pathologyItemDto.getContainerIndicator());
         pathologyItem.setPrescriptionTemplate(prescriptionTemplate);
         if (pathologyItemDto.getReportHeader() == null) {
@@ -192,7 +200,7 @@ public class PathologyService {
             Long sampleId = Long.parseLong(dMap.get("sampleId"));
             where.or(qPathologyItem.dmpSample.id.eq(sampleId));
         }
-        if(!Objects.isNull(dMap.get("itemName"))){
+        if (!Objects.isNull(dMap.get("itemName"))) {
             String itemName = dMap.get("itemName");
             where.or(qPathologyItem.itemName.containsIgnoreCase(itemName));
         }
