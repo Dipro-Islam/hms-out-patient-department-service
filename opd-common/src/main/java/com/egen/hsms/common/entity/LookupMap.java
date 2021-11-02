@@ -11,7 +11,7 @@ import javax.persistence.*;
 @Getter
 @Setter
 @ToString
-public class LookupMap extends Auditable<String>{
+public class LookupMap extends Auditable<String> {
 
 
     @Id

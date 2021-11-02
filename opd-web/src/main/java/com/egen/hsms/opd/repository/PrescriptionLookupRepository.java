@@ -17,4 +17,6 @@ public interface PrescriptionLookupRepository extends JpaRepository<Prescription
     default void customize(QuerydslBindings bindings, QPrescriptionLookup root) {
         bindings.bind(String.class).first((StringPath path, String value) -> path.containsIgnoreCase(value));
     }
+
+    PrescriptionLookup findByLookupUid(String lookupUid);
 }
