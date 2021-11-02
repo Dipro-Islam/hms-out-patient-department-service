@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -38,7 +39,7 @@ public class PrescriptionLookupListService {
         prescriptionLookupList.setPrescriptionLookup(prescriptionLookup);
         prescriptionLookupList.setLookupListUid(UUID.randomUUID().toString());
         prescriptionLookupList.setStatus(ObjectUtils
-                .requireNonNullElse(prescriptionLookupListDto.getStatus(),1));
+                .requireNonNullElse(prescriptionLookupListDto.getStatus(), 1));
         prescriptionLookupListRepository.save(prescriptionLookupList);
     }
 
@@ -198,7 +199,21 @@ public class PrescriptionLookupListService {
 
     private PrescriptionLookup validatePrescriptionLookup(Long id) {
         return prescriptionLookupRepository.findById(id)
-                .orElseThrow(()-> new NotFoundException(String
+                .orElseThrow(() -> new NotFoundException(String
                         .format("PrescriptionLookup not found with id [%s]", id)));
     }
+
+    public ResponseEntity<?> findByLookupUid() {
+        Map<String, List> dMap = new HashMap<>();
+        PrescriptionLookup packType = prescriptionLookupRepository.findByLookupUid("pack-type");
+        PrescriptionLookup mou = prescriptionLookupRepository.findByLookupUid("UOM-0001");
+
+        List<PrescriptionLookupList> packTypeList = prescriptionLookupListRepository.findByPrescriptionLookup(packType);
+        List<PrescriptionLookupList> mouList = prescriptionLookupListRepository.findByPrescriptionLookup(mou);
+        dMap.put("packTypeList", packTypeList);
+        dMap.put("mouList", mouList);
+        return ResponseEntity.ok(dMap);
+    }
+
+
 }

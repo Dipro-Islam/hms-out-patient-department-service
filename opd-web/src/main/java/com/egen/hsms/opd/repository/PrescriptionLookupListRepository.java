@@ -1,5 +1,6 @@
 package com.egen.hsms.opd.repository;
 
+import com.egen.hsms.opd.entity.PrescriptionLookup;
 import com.egen.hsms.opd.entity.PrescriptionLookupList;
 import com.egen.hsms.opd.entity.QPrescriptionLookupList;
 import com.querydsl.core.types.dsl.StringPath;
@@ -33,5 +34,5 @@ public interface PrescriptionLookupListRepository extends JpaRepository<Prescrip
 
     List<PrescriptionLookupList> findAllByLookupListParentIdAndStatus(Long parentId, Integer status);
 
-
+   List<PrescriptionLookupList> findByPrescriptionLookup(PrescriptionLookup prescriptionLookup);
 }

@@ -55,6 +55,9 @@ public class AnalyzerService {
         if (!analyzerOpt.isPresent()) {
             throw new Exception(ANALYZER_ID_NOT_FOUND);
         }
+        if (analyzerDto.getAnalyzerName() == null || analyzerDto.getAnalyzerName() == "") {
+            throw new Exception(ANALYZER_NAME_IS_REQUIRED);
+        }
         Analyzer analyzer = analyzerOpt.get();
         analyzer.setAnalyzerName(analyzerDto.getAnalyzerName());
         analyzer.setTestStructNo(analyzerDto.getTestStructNo());

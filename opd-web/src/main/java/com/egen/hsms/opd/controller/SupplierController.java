@@ -1,5 +1,6 @@
 package com.egen.hsms.opd.controller;
 
+import com.egen.hsms.annotation.ApiSetupController;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.opd.dto.SupplierDTO;
 import com.egen.hsms.opd.entity.Supplier;
@@ -14,8 +15,7 @@ import javax.validation.Valid;
 @RestController
 @Slf4j
 @RequiredArgsConstructor
-@RequestMapping("/v1/opd")
-
+@ApiSetupController
 public class SupplierController {
     private static final String ERROR_MESSAGE = "Supplier server error";
     private final ApiResponseEntityFactory responseFactory;
@@ -45,6 +45,21 @@ public class SupplierController {
 
     @GetMapping("/get-all-without-pagination")
     public ResponseEntity<?> getAllWithoutPagination() {
-        return null;
+        try {
+            return supplierService.getAllWithoutPagination();
+        } catch (Exception ex) {
+            log.error(ERROR_MESSAGE, ex.getMessage());
+            return responseFactory.errorResponse("Error", ex);
+        }
+    }
+
+    @DeleteMapping("/delete-supplier/{supplierId}")
+    public ResponseEntity<?> deleteSupplier(@PathVariable("supplierId") Long supplierId) {
+        try {
+            return responseFactory.getResponse(supplierService.deleteSupplier(supplierId));
+        } catch (Exception ex) {
+            log.error(ERROR_MESSAGE, ex.getMessage());
+            return responseFactory.errorResponse("Error", ex);
+        }
     }
 }
