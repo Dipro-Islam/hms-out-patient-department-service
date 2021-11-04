@@ -1,34 +1,42 @@
 package com.egen.hsms.opd.service;
 
 import com.egen.hsms.common.dto.LookupListDto;
+import com.egen.hsms.common.entity.Department;
+import com.egen.hsms.common.entity.QDepartment;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.opd.entity.PrescriptionLookup;
+import com.egen.hsms.opd.entity.QPrescriptionLookupList;
 import com.egen.hsms.opd.model.ApiConstants;
 import com.egen.hsms.common.utill.common.ObjectUtils;
 import com.egen.hsms.opd.dto.PrescriptionLookupListDto;
 import com.egen.hsms.opd.entity.PrescriptionLookupList;
 import com.egen.hsms.opd.repository.PrescriptionLookupListRepository;
 import com.egen.hsms.opd.repository.PrescriptionLookupRepository;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.jpa.impl.JPAQuery;
+import org.apache.commons.lang3.StringUtils;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+import javax.persistence.EntityManager;
 import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
 public class PrescriptionLookupListService {
 
+    private final EntityManager entityManager;
     private final PrescriptionLookupRepository prescriptionLookupRepository;
     private final PrescriptionLookupListRepository prescriptionLookupListRepository;
 
     @Autowired
-    public PrescriptionLookupListService(PrescriptionLookupRepository prescriptionLookupRepository,
+    public PrescriptionLookupListService(EntityManager entityManager,
+                                         PrescriptionLookupRepository prescriptionLookupRepository,
                                          PrescriptionLookupListRepository prescriptionLookupListRepository) {
+        this.entityManager = entityManager;
         this.prescriptionLookupRepository = prescriptionLookupRepository;
         this.prescriptionLookupListRepository = prescriptionLookupListRepository;
     }
@@ -118,9 +126,28 @@ public class PrescriptionLookupListService {
     }
 
 
-    public Page<PrescriptionLookupList> getActiveLookupList(int page, int size) {
-        PageRequest pageRequest = PageRequest.of(page, size, Sort.by("lookupListName"));
-        return prescriptionLookupListRepository.findAll(pageRequest);
+    public Page<PrescriptionLookupList> getActiveLookupList(String searchTerm, int page, int size) {
+
+        final QPrescriptionLookupList prescriptionLookupList = QPrescriptionLookupList.prescriptionLookupList;
+        BooleanBuilder whereCondition = new BooleanBuilder();
+
+        if (!StringUtils.isEmpty(searchTerm)) {
+            whereCondition.or(prescriptionLookupList.prescriptionLookup.lookupUid.containsIgnoreCase(searchTerm));
+            whereCondition.or(prescriptionLookupList.prescriptionLookup.lookupName.containsIgnoreCase(searchTerm));
+            whereCondition.or(prescriptionLookupList.lookupListName.containsIgnoreCase(searchTerm));
+            whereCondition.or(prescriptionLookupList.lookupListUid.containsIgnoreCase(searchTerm));
+        }
+
+        Pageable pageable = PageRequest.of(page, size);
+        final JPAQuery<PrescriptionLookupList> query = new JPAQuery<>(entityManager);
+        query.from(prescriptionLookupList)
+                .orderBy(prescriptionLookupList.prescriptionLookup.lookupName.asc(),
+                        prescriptionLookupList.lookupListName.asc())
+                .where(whereCondition)
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+
+        return new PageImpl<>(query.fetch(), pageable, query.fetchCount());
     }
 
 
