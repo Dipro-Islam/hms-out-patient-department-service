@@ -1,5 +1,6 @@
 package com.egen.hsms.opd.service;
 
+import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.opd.dto.AnalyzerDto;
 import com.egen.hsms.opd.entity.Analyzer;
@@ -36,6 +37,8 @@ public class AnalyzerService {
         if (analyzerDto.getAnalyzerName() == null || analyzerDto.getAnalyzerName() == "") {
             throw new Exception(ANALYZER_NAME_IS_REQUIRED);
         }
+        // TODO:: we can use model mapper
+        // i.e: Analyzer analyzer = new ModelMapper(analyzerDto, Analyzer.class); it saves line 41-50
         Analyzer analyzer = new Analyzer();
         analyzer.setAnalyzerName(analyzerDto.getAnalyzerName());
         analyzer.setTestStructNo(analyzerDto.getTestStructNo());
@@ -51,13 +54,18 @@ public class AnalyzerService {
     }
 
     public Analyzer update(AnalyzerDto analyzerDto) throws Exception {
+        //TODO: we can use analyzerRepository.findById(analyzerDto.getId())
+        // .orElseThrow(()-> new NotFoundException(ANALYZER_ID_NOT_FOUND))
         Optional<Analyzer> analyzerOpt = analyzerRepository.findById(analyzerDto.getId());
         if (!analyzerOpt.isPresent()) {
             throw new Exception(ANALYZER_ID_NOT_FOUND);
         }
+        //TODO: StringUtils.isEmpty(searchTerm) instead of [analyzerDto.getAnalyzerName() == null || analyzerDto.getAnalyzerName() == ""]
         if (analyzerDto.getAnalyzerName() == null || analyzerDto.getAnalyzerName() == "") {
             throw new Exception(ANALYZER_NAME_IS_REQUIRED);
         }
+
+        //TODO: we can use analyzerOpt.ifPresent
         Analyzer analyzer = analyzerOpt.get();
         analyzer.setAnalyzerName(analyzerDto.getAnalyzerName());
         analyzer.setTestStructNo(analyzerDto.getTestStructNo());
@@ -79,11 +87,19 @@ public class AnalyzerService {
     }
 
     public ResponseEntity delete(String id) {
+        //TODO: we can use the bellow validateAnalyzer function for validation analyzer
+        //i.e Analyzer analyzer = validateAnalyzer(id);
         Optional<Analyzer> analyzerOpt = analyzerRepository.findById(Long.parseLong(id));
         if (!analyzerOpt.isPresent()) {
             return responseFactory.notFound(ANALYZER_ID_NOT_FOUND);
         }
         analyzerRepository.delete(analyzerOpt.get());
         return responseFactory.deleteResponse(ANALYZER_DELETED_SUCCESSFUL);
+    }
+
+    private Analyzer validateAnalyzer(Long id) {
+        return analyzerRepository.findById(id)
+                .orElseThrow(()-> new NotFoundException(String
+                        .format("Analyzer not found with id [%s]", id)));
     }
 }
