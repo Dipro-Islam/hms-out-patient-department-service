@@ -3,9 +3,6 @@ package com.egen.hsms.opd.service;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
-
-import com.egen.hsms.common.entity.LookupList;
-import com.egen.hsms.common.entity.QLookupList;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.utill.common.ObjectUtils;
 import com.egen.hsms.opd.dto.PrescriptionLookupDto;
