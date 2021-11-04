@@ -100,12 +100,14 @@ public class PrescriptionLookupController {
 
 
     @GetMapping("/setup/preslookup-active")
-    public ResponseEntity<?> getAllActive(@RequestParam(required = false) Integer page,
+    public ResponseEntity<?> getAllActive(@RequestParam(required = false) String searchTerm,
+                                          @RequestParam(required = false) Integer page,
                                           @RequestParam(required = false) Integer size) {
 
         try {
             if (Objects.nonNull(page)) {
-                return responseFactory.getResponse(prescriptionLookupService.getAllActiveLookup(page, size));
+                return responseFactory.getResponse(prescriptionLookupService
+                        .getAllActiveLookup(searchTerm, page, size));
             } else {
                 return responseFactory.getResponse(prescriptionLookupService.findAllActiveLookup());
             }
