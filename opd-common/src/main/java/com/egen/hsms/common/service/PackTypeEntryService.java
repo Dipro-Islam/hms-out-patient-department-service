@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -25,8 +26,8 @@ public class PackTypeEntryService {
 
     public PackTypeEntry saveOrUpdate(PackTypeEntryDto packTypeEntryDto){
         PackTypeEntry packTypeEntry = null;
-        if(packTypeEntryDto.getId()!= null){
-            packTypeEntry = packTypeEntryRepository.findById(packTypeEntryDto.getId()).get();
+        if(Objects.nonNull(packTypeEntryDto.getId())){
+            packTypeEntry = packTypeEntryRepository.findById(packTypeEntryDto.getId()).orElseThrow(()->new NotFoundException("Packtype not found"));
         }else {
             packTypeEntry = new PackTypeEntry();
         }
@@ -34,7 +35,7 @@ public class PackTypeEntryService {
         packTypeEntry.setSlNo((packTypeEntryDto.getSlNo()));
         packTypeEntry.setPackTypeDescription(packTypeEntryDto.getPackTypeDescription());
         packTypeEntry.setItemTypeUid((packTypeEntryDto.getItemTypeUid()));
-        packTypeEntry.setStatus(0);
+        packTypeEntry.setStatus(packTypeEntryDto.getStatus());
         return packTypeEntryRepository.save(packTypeEntry);
     }
 
