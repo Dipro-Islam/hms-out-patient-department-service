@@ -1,6 +1,7 @@
 package com.egen.hsms.common.controller;
 
 import com.egen.hsms.annotation.ApiController;
+import com.egen.hsms.annotation.ApiSetupController;
 import com.egen.hsms.common.dto.PackTypeEntryDto;
 import com.egen.hsms.common.entity.PackTypeEntry;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
@@ -15,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 
-@ApiController
+@ApiSetupController
 @Slf4j
 public class PackTypeEntryController {
 
