@@ -1,20 +1,17 @@
 package com.egen.hsms.common.controller;
 
-import com.egen.hsms.annotation.ApiController;
+import javax.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import com.egen.hsms.annotation.ApiSetupController;
 import com.egen.hsms.common.dto.PackTypeEntryDto;
 import com.egen.hsms.common.entity.PackTypeEntry;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.PackTypeEntryService;
 import lombok.extern.slf4j.Slf4j;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
-import javax.validation.Valid;
 
 @ApiSetupController
 @Slf4j

@@ -7,8 +7,10 @@ public class AuthConstants {
     public static final String[] PUBLIC_RESOURCE_URL = {
             "/"           
             , "/swagger-resources/**"
-            , "/v2/api-docs/**"
             , "/components**"
+            , "/**/swagger-ui.html"
+            , "/webjars/**"
+            , "/v2/api-docs/**"
             , "/assets/**"
             , "/actuator/**"
     };
