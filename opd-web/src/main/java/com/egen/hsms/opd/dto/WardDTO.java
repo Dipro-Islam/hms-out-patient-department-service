@@ -26,12 +26,5 @@ public class WardDTO {
     private Integer vipInd;
     private Long serviceUnitPkNo;
     private Long roomPkNo;
-    @NotEmpty
-    private String auEntrySession;
-    private Long auEntryHospitalPkNo;
-    private String auUpdateSession;
-    private Long auUpdateHospitalPkNo;
-    private Long auSyncHospitalPkNo;
-    private Date auSyncAt;
     private String gender;
 }

@@ -21,13 +21,8 @@ public class WardMapper {
         dto.setHduInd(ward.getHduInd());
         dto.setEmrInd(ward.getEmrInd());
         dto.setVipInd(ward.getVipInd());
-        dto.setServiceUnitPkNo(ward.getServiceUnitPkNo());
+//        dto.setServiceUnitPkNo(ward.getServiceUnitPkNo());
         dto.setRoomPkNo(ward.getRoomPkNo());
-        dto.setAuEntrySession(ward.getAuEntrySession());
-        dto.setAuEntryHospitalPkNo(ward.getAuEntryHospitalPkNo());
-        dto.setAuUpdateSession(ward.getAuUpdateSession());
-        dto.setAuUpdateHospitalPkNo(ward.getAuUpdateHospitalPkNo());
-        dto.setAuSyncHospitalPkNo(ward.getAuSyncHospitalPkNo());
         dto.setGender(ward.getGender());
         return dto;
     }

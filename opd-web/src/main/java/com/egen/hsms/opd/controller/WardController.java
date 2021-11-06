@@ -1,5 +1,6 @@
 package com.egen.hsms.opd.controller;
 
+import com.egen.hsms.annotation.ApiSetupController;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.opd.dto.WardDTO;
 import com.egen.hsms.opd.service.WardService;
@@ -16,8 +17,7 @@ import java.util.List;
 
 import static com.egen.hsms.opd.util.StaticData.*;
 
-@RestController
-@RequestMapping("/v1/api/ward")//api is should not there
+@ApiSetupController
 public class WardController {
 
     private static final Logger logger = LoggerFactory.getLogger(WardController.class);
@@ -32,7 +32,7 @@ public class WardController {
         this.apiResponse = apiResponse;
     }
 
-    @PostMapping("/save")
+    @PostMapping("/ward")
     public ResponseEntity<Object> save(@Valid @RequestBody WardDTO wardDTO) {
 
         try {
@@ -46,13 +46,14 @@ public class WardController {
     }
 
 
-    @GetMapping("/all")
-    public ResponseEntity<?> getAll(@RequestParam(defaultValue = "0") int page,
+    @GetMapping("/ward/all")
+    public ResponseEntity<?> getAll(@RequestParam(required = false) String searchTerm,
+                                    @RequestParam(defaultValue = "0") int page,
                                     @RequestParam(defaultValue = "10") int size) {
 
         try {
-            Page<WardDTO> wardList = wardService.getAllWard(page, size);
-            return apiResponse.getResponse(wardList);
+//            Page<WardDTO> wardList = wardService.getAllWard(page, size);
+            return apiResponse.getResponse(wardService.getAllWard(searchTerm, page, size));
         } catch (Exception e) {
             logger.error(WARD_ALL_DATA_RETRIEVE_ERROR_MESSAGE, e.getMessage());
             return apiResponse.errorResponse(ERROR, e);
@@ -88,12 +89,12 @@ public class WardController {
     }
 
 
-    @PutMapping()
-
-    public ResponseEntity<?> updateWard(@RequestBody WardDTO wardDTO) {
+    @PutMapping("/ward/{id}")
+    public ResponseEntity<?> updateWard(@PathVariable Long id ,
+                                        @RequestBody WardDTO wardDTO) {
 
         try {
-            wardService.updateWard(wardDTO);
+            wardService.updateWard(id, wardDTO);
 
             return apiResponse.updateResponse(WARD_DATA_UPDATE);
         } catch (Exception e) {
