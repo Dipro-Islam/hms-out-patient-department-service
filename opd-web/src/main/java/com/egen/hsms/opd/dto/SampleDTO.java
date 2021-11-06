@@ -5,9 +5,10 @@ import javax.validation.constraints.NotEmpty;
 @Data
 public class SampleDTO {
 
-    Long sampleId;
+    private Long sampleId;
     @NotEmpty
     private String sampleUid;
     @NotEmpty
     private String sampleName;
+    private Integer status;
 }

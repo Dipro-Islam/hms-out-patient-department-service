@@ -1,6 +1,7 @@
 package com.egen.hsms.opd.service;
 
 import com.egen.hsms.opd.dto.WardDTO;
+import com.egen.hsms.opd.dto.WardRoomDepartmentDTO;
 import com.egen.hsms.opd.dto.mapper.WardMapper;
 import com.egen.hsms.opd.entity.Ward;
 import com.egen.hsms.opd.repository.WardRepository;
@@ -12,6 +13,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import javax.persistence.EntityManager;
 import javax.persistence.EntityNotFoundException;
 import javax.transaction.Transactional;
 import javax.ws.rs.BadRequestException;
@@ -28,12 +30,14 @@ public class WardService {
 
     private static final Logger logger = LoggerFactory.getLogger(WardService.class);
 
+    private final EntityManager entityManager;
     private final WardRepository wardRepository;
     private final WardMapper wardMapper;
 
     @Autowired
-    public WardService(WardRepository wardRepository,
+    public WardService(EntityManager entityManager, WardRepository wardRepository,
                        WardMapper wardMapper) {
+        this.entityManager = entityManager;
         this.wardRepository = wardRepository;
         this.wardMapper = wardMapper;
     }
@@ -45,11 +49,27 @@ public class WardService {
             throw new BadRequestException(WARD_EMPTY_VALUE_RECEIVED);
         }
 
-        Ward newWard = new Ward(ward.getWardUid(), ward.getWardName(), ward.getGenderInd(),
+    /*    Ward newWard = new Ward(ward.getWardUid(), ward.getWardName(), ward.getGenderInd(),
                 ward.getWardTypeLookupPkNo(), ward.getCategoryLookupPkNo(), ward.getCcuInd(), ward.getIcuInd(),
                 ward.getNicuInd(), ward.getHduInd(), ward.getEmrInd(), ward.getVipInd(), ward.getServiceUnitPkNo(),
                 ward.getRoomPkNo(), ward.getAuEntrySession(), ward.getAuEntryHospitalPkNo(), ward.getAuUpdateSession(),
-                ward.getAuUpdateHospitalPkNo(), ward.getAuSyncHospitalPkNo(), new Date(), ward.getGender());
+                ward.getAuUpdateHospitalPkNo(), ward.getAuSyncHospitalPkNo(), new Date(), ward.getGender());*/
+
+        Ward newWard = new Ward();
+
+        newWard.setWardUid(ward.getWardUid());
+        newWard.setWardName(ward.getWardName());
+        newWard.setGenderInd(ward.getGenderInd());
+        newWard.setWardTypeLookupPkNo(ward.getWardTypeLookupPkNo());
+        newWard.setCategoryLookupPkNo(ward.getCategoryLookupPkNo());
+        newWard.setCcuInd(ward.getCcuInd());
+        newWard.setIcuInd(ward.getIcuInd());
+        newWard.setNicuInd(ward.getNicuInd());
+        newWard.setHduInd(ward.getHduInd());
+        newWard.setEmrInd(ward.getEmrInd());
+        newWard.setVipInd(ward.getVipInd());
+        newWard.setGender(ward.getGender());
+        newWard.setStatus(ward.getStatus());
 
         wardRepository.save(newWard);
     }
@@ -94,23 +114,54 @@ public class WardService {
         ward.setHduInd(wardDTO.getHduInd());
         ward.setEmrInd(wardDTO.getEmrInd());
         ward.setVipInd(wardDTO.getVipInd());
-        ward.setServiceUnitPkNo(wardDTO.getServiceUnitPkNo());
-        ward.setRoomPkNo(wardDTO.getRoomPkNo());
-        ward.setAuEntrySession(wardDTO.getAuEntrySession());
-        ward.setAuEntryHospitalPkNo(wardDTO.getAuEntryHospitalPkNo());
-        ward.setAuUpdateSession(wardDTO.getAuUpdateSession());
-        ward.setAuUpdateHospitalPkNo(wardDTO.getAuUpdateHospitalPkNo());
-        ward.setAuSyncHospitalPkNo(wardDTO.getAuSyncHospitalPkNo());
         ward.setGender(wardDTO.getGender());
+        ward.setStatus(wardDTO.getStatus());
 
         wardRepository.save(ward);
 
     }
 
+    public void deleteWard(Long id) {
+        if (Objects.isNull(id)) {
+            throw new BadRequestException(WARD_EMPTY_ID_RECEIVED);
+        }
+
+        final Ward ward = wardRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(WARD_NOT_FOUND_MESSAGE));
+
+        if (ward.getStatus() == 1) {
+            ward.setStatus(0);
+            wardRepository.save(ward);
+        } else {
+            throw new BadRequestException("Ward with this id already deleted");
+        }
+
+    }
+
     public List<WardDTO> searchWardByName(String name) {
-       // List<Ward> wards = wardRepository.searchWardByName(name);
+        // List<Ward> wards = wardRepository.searchWardByName(name);
         List<Ward> wards = wardRepository.findWardNameByWardNameIgnoreCaseContaining(name);
         return wards.stream().map(a -> wardMapper.searchWardName(a)).collect(Collectors.toList());
     }
+
+    public List<WardRoomDepartmentDTO> getWardRoomServiceUnitData() {
+        System.out.println("==== Inside view service======");
+        List<WardRoomDepartmentDTO> viewData = wardRepository.getWardRoomAndDepartmentDataForShow();
+        System.out.println("====view data====: " + viewData);
+        return viewData;
+    }
+
+   /* public void queryDslForWard() {
+        QWard qWard = QWard.ward;
+        QRoom qRoom = QRoom.room;
+
+        JPAQuery<Ward> wardViewData = new JPAQuery<>(entityManager);
+        wardViewData.from(qWard)
+                .innerJoin(qWard.roomId, qRoom)
+                .innerJoin()
+
+
+                .fetch();
+    }*/
 
 }

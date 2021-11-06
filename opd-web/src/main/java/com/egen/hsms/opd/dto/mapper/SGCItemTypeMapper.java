@@ -12,17 +12,15 @@ public class SGCItemTypeMapper {
     public SGCItemTypeDTO response(SGCItemType itemType) {
 
         SGCItemTypeDTO dto = new SGCItemTypeDTO();
+        dto.setItemId(itemType.getId());
         dto.setParItemTypeNo(itemType.getParItemTypeNo());
         dto.setItemTypeName(itemType.getItemTypeName());
         dto.setSlNo(itemType.getSlNo());
         dto.setAccountLedgerNo(itemType.getAccountLedgerNo());
+        dto.setAccountItemTypeNo(itemType.getAccountItemTypeNo());
         dto.setAutoConInd(itemType.getAutoConInd());
         dto.setItemTypeUid(itemType.getItemTypeUid());
-//        dto.setEntrySession(itemType.getEntrySession());
-//        dto.setEntryHospitalPk(itemType.getEntryHospitalPk());
-//        dto.setAuUpdateSession(itemType.getAuUpdateSession());
-//        dto.setUpdateHospitalPkNo(itemType.getUpdateHospitalPkNo());
-//        dto.setSyncHospitalPkNo(itemType.getSyncHospitalPkNo());
+        dto.setStatus(itemType.getStatus());
 
         return dto;
 
@@ -40,13 +38,7 @@ public class SGCItemTypeMapper {
         itemType.setItemTypeUid(dto.getItemTypeUid());
         itemType.setParItemTypeNo(dto.getParItemTypeNo());
         itemType.setAccountItemTypeNo(dto.getAccountItemTypeNo());
-        // need to add status
-//        itemType.setEntrySession(dto.getEntrySession());
-//        itemType.setEntryHospitalPk(dto.getEntryHospitalPk());
-//        itemType.setAuUpdateSession(dto.getAuUpdateSession());
-//        itemType.setUpdateHospitalPkNo(dto.getUpdateHospitalPkNo());
-//        itemType.setSyncHospitalPkNo(dto.getSyncHospitalPkNo());
-//        itemType.setSyncAt(new Date());
+        itemType.setStatus(dto.getStatus());
 
         return itemType;
 

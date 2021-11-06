@@ -87,8 +87,8 @@ public class User extends Auditable<String>{
 	@Column(name = "user_role_id")
 	private Long userRoleId;
 
-	@Column(name = "user_role")
+	/*@Column(name = "user_role")
 	@ColumnDefault("1")
-	private Integer status;
+	private Integer status;*/
 
 }

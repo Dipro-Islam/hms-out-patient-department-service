@@ -49,11 +49,7 @@ public class SGCItemTypeService {
         itemType.setAccountLedgerNo(itemTypeDTO.getAccountLedgerNo());
         itemType.setAutoConInd(itemTypeDTO.getAutoConInd());
         itemType.setItemTypeUid(itemTypeDTO.getItemTypeUid());
-//        itemType.setEntrySession(itemTypeDTO.getEntrySession());
-//        itemType.setEntryHospitalPk(itemTypeDTO.getEntryHospitalPk());
-//        itemType.setAuUpdateSession(itemTypeDTO.getAuUpdateSession());
-//        itemType.setUpdateHospitalPkNo(itemTypeDTO.getUpdateHospitalPkNo());
-//        itemType.setSyncHospitalPkNo(itemTypeDTO.getSyncHospitalPkNo());
+
 
         itemTypeRepository.save(itemType);
     }
@@ -70,6 +66,7 @@ public class SGCItemTypeService {
 
         Pageable pageable = PageRequest.of(page, size);
         Page<SGCItemType> itemTypes = itemTypeRepository.findAll(pageable);
+        //Page<SGCItemType> itemTypes = itemTypeRepository.findAllByStatusTrue(pageable);
         return itemTypes.map(itemTypeMapper::response);
     }
 }

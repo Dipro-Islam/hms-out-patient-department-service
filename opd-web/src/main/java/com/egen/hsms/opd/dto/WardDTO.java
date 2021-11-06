@@ -24,6 +24,7 @@ public class WardDTO {
     private Integer hduInd;
     private Integer emrInd;
     private Integer vipInd;
+    private Integer status;
     private Long serviceUnitPkNo;
     private Long roomPkNo;
     @NotEmpty
