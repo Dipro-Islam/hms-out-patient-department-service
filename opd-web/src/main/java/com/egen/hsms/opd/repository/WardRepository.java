@@ -1,7 +1,5 @@
 package com.egen.hsms.opd.repository;
 
-import com.egen.hsms.common.entity.Lookup;
-import com.egen.hsms.common.entity.QLookup;
 import com.egen.hsms.opd.entity.QWard;
 import com.egen.hsms.opd.entity.Ward;
 import com.querydsl.core.types.dsl.StringPath;

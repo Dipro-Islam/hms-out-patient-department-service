@@ -1,7 +1,5 @@
 package com.egen.hsms.opd.service;
 
-import com.egen.hsms.common.entity.Lookup;
-import com.egen.hsms.common.entity.QLookup;
 import com.egen.hsms.opd.dto.WardDTO;
 import com.egen.hsms.opd.dto.mapper.WardMapper;
 import com.egen.hsms.opd.entity.QWard;
