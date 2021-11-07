@@ -99,7 +99,7 @@ public class WardController {
 
 
         try {
-            wardService.updateWard(id, wardDTO);
+            wardService.updateWard(wardDTO);
 
             return apiResponse.updateResponse(WARD_DATA_UPDATE);
         } catch (Exception e) {
