@@ -39,7 +39,6 @@ public class SGCItemTypeMapper {
         itemType.setParItemTypeNo(dto.getParItemTypeNo());
         itemType.setAccountItemTypeNo(dto.getAccountItemTypeNo());
         itemType.setStatus(dto.getStatus());
-
         return itemType;
 
     }

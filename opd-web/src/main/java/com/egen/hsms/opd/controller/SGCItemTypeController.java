@@ -80,4 +80,19 @@ public class SGCItemTypeController {
             return apiResponse.errorResponse(ERROR, e);
         }
     }
+
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<Object> delete(@PathVariable("id") Long id) {
+
+        try {
+            itemTypeService.deleteSGCItemType(id);
+            return apiResponse.updateResponse(SGC_DELETE_MESSAGE);
+        } catch (Exception e) {
+            log.error(SGC_ERROR_DELETE_MESSAGE, e.getMessage());
+            return apiResponse.errorResponse(ERROR, e);
+        }
+    }
+
+
 }

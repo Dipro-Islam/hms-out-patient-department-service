@@ -10,13 +10,11 @@ import javax.persistence.*;
 import java.util.Date;
 
 @Data
-@ToString
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
 @Table(name = "ssa_hospital")
 public class Hospital extends Auditable<String> {
-
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -37,20 +35,4 @@ public class Hospital extends Auditable<String> {
     @Column(name = "hospital_ind")
     private Integer hospitalInd;
 
-    @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "hospital_dtl_pk_no")
-    private HospitalDetails hospitalDetails;
-
-
-    public Hospital(String hospitalUid, String hospitalName, String hospitalAlias, String email, String website,
-                    String serialNo, Integer hospitalInd, HospitalDetails hospitalDetails) {
-        this.hospitalUid = hospitalUid;
-        this.hospitalName = hospitalName;
-        this.hospitalAlias = hospitalAlias;
-        this.email = email;
-        this.website = website;
-        this.serialNo = serialNo;
-        this.hospitalInd = hospitalInd;
-        this.hospitalDetails = hospitalDetails;
-    }
 }
