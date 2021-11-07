@@ -3,6 +3,7 @@ package com.egen.hsms.opd.controller;
 import com.egen.hsms.annotation.ApiSetupController;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.opd.dto.WardDTO;
+import com.egen.hsms.opd.dto.WardRoomDepartmentDTO;
 import com.egen.hsms.opd.service.WardService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,7 +18,9 @@ import java.util.List;
 
 import static com.egen.hsms.opd.util.StaticData.*;
 
-@ApiSetupController
+@RestController
+@RequestMapping("/v1/ward")
+
 public class WardController {
 
     private static final Logger logger = LoggerFactory.getLogger(WardController.class);
@@ -46,6 +49,7 @@ public class WardController {
     }
 
 
+
     @GetMapping("/ward/all")
     public ResponseEntity<?> getAll(@RequestParam(required = false) String searchTerm,
                                     @RequestParam(defaultValue = "0") int page,
@@ -62,7 +66,7 @@ public class WardController {
 
 
     @GetMapping("/by/{id}")
-    public ResponseEntity<?> getById(@PathVariable("id") Long id) {
+    public ResponseEntity<Object> getById(@PathVariable("id") Long id) {
 
         try {
             WardDTO wardDTO = wardService.getWardById(id);
@@ -75,7 +79,7 @@ public class WardController {
     }
 
     @GetMapping("/search/by/WardName")
-    public ResponseEntity<?> searchWardByName(@RequestParam String wardName) {
+    public ResponseEntity<Object> searchWardByName(@RequestParam String wardName) {
 
         try {
 
@@ -89,9 +93,10 @@ public class WardController {
     }
 
 
-    @PutMapping("/ward/{id}")
-    public ResponseEntity<?> updateWard(@PathVariable Long id ,
-                                        @RequestBody WardDTO wardDTO) {
+
+    @PutMapping("/update")
+    public ResponseEntity<Object> updateWard(@Valid @RequestBody WardDTO wardDTO) {
+
 
         try {
             wardService.updateWard(id, wardDTO);
@@ -102,6 +107,35 @@ public class WardController {
             return apiResponse.errorResponse(ERROR, e);
         }
 
+    }
+
+
+    @DeleteMapping("/delete/by/{id}")
+    public ResponseEntity<Object> deleteWard(@PathVariable Long id) {
+
+        try {
+            wardService.deleteWard(id);
+            return apiResponse.deleteResponse(WARD_DATA_UPDATE);
+        } catch (Exception e) {
+            logger.error(WARD_DATA_UPDATE_ERROR_MESSAGE, e.getMessage());
+            return apiResponse.errorResponse(ERROR, e);
+        }
+
+    }
+
+
+    @GetMapping("/view")
+    public ResponseEntity<Object> getWardRoomServiceUnitData() {
+
+        try {
+            System.out.println("inside view try");
+
+            List<WardRoomDepartmentDTO> viewList = wardService.getWardRoomServiceUnitData();
+            return apiResponse.getResponse(viewList);
+        } catch (Exception e) {
+            logger.error(WARD_ALL_DATA_RETRIEVE_ERROR_MESSAGE, e.getMessage());
+            return apiResponse.errorResponse(ERROR, e);
+        }
     }
 
 }

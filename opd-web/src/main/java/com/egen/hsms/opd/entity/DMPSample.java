@@ -26,8 +26,5 @@ public class DMPSample extends Auditable<String> {
     @Column(name = "sam_name")
     private String sampleName;
 
-    public DMPSample(String sampleUid, String sampleName) {
-        this.sampleUid = sampleUid;
-        this.sampleName = sampleName;
-    }
+
 }

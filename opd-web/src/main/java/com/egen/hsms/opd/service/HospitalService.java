@@ -49,33 +49,47 @@ public class HospitalService {
 
         if (Objects.isNull(hospitalDTO.getHospitalName()) || Objects.isNull(hospitalDTO.getHospitalUid())) {
             throw new BadRequestException(HOSPITAL_DATA_SAVE_ERROR_MESSAGE);
-        }//this validation already should be on controller with @valid
+        }//this validation already should be on controller with @va
+        // lid
 
-        Hospital hospital = hospitalRepository.findByHospitalNameIgnoreCase(hospitalDTO.getHospitalName())
+        Hospital dupHospital = hospitalRepository.findByHospitalNameIgnoreCase(hospitalDTO.getHospitalName())
         									  .orElseThrow(() ->  new EntityNotFoundException("Duplicate Hospital Entered"));
+        Hospital hospital = new Hospital();
+        hospital.setHospitalUid(hospitalDTO.getHospitalUid());
+        hospital.setHospitalName(hospitalDTO.getHospitalName());
+        hospital.setHospitalAlias(hospitalDTO.getHospitalAlias());
+        hospital.setEmail(hospitalDTO.getEmail());
+        hospital.setWebsite(hospitalDTO.getWebsite());
+        hospital.setSerialNo(hospitalDTO.getSerialNo());
+        hospital.setHospitalInd(hospitalDTO.getHospitalInd());
+        hospital.setStatus(hospitalDTO.getStatus());
+        hospitalRepository.save(hospital);
 
-        try {
-            HospitalDetails hospitalDetails = new HospitalDetails(hospitalDTO.getHospitalSlogan(),
-                    hospitalDTO.getAddressOne(), hospitalDTO.getAddressTwo(), hospitalDTO.getVillage(),
-                    hospitalDTO.getThana(), hospitalDTO.getDistrict(), hospitalDTO.getDivision(),
-                    hospitalDTO.getCountry(), hospitalDTO.getTelephoneOne(), hospitalDTO.getTelephoneTwo(),
-                    hospitalDTO.getLogo(), hospitalDTO.getReportFooterOne(), hospitalDTO.getReportFooterTwo(),
-                    hospitalDTO.getLogOnURL(), hospitalDTO.getMailAuthEmailPassword(), hospitalDTO.getMailAuthEmail(),
-                    hospitalDTO.getMailSMTPHost(), hospitalDTO.getMailSMTPPort(), hospitalDTO.getPictureArchiveURL());
-            /*use builder pattern @Accessors(chain = true) then onject.set properties 
-            what will happened if hospital detail store but get exception on saving hospital
-            so mapping should be hospital detail onetoOne hospital for loozly couple
-            */
-            HospitalDetails hospitalDetailsFromDb = hospitalDetailsRepository.save(hospitalDetails);
-            Hospital newHospital = new Hospital(hospitalDTO.getHospitalUid(), hospitalDTO.getHospitalName(),
-                    hospitalDTO.getHospitalAlias(), hospitalDTO.getEmail(), hospitalDTO.getWebsite(),
-                    hospitalDTO.getSerialNo(), hospitalDTO.getHospitalInd(), hospitalDetailsFromDb);
+        // Hospital destals
 
-
-            hospitalRepository.save(newHospital);
-        }catch(RuntimeException re){
-            throw new RuntimeException("");
-        }
+        HospitalDetails hospitalDetails = new HospitalDetails();
+        hospitalDetails.setHospitalSlogan(hospitalDTO.getHospitalSlogan());
+        hospitalDetails.setAddressOne(hospitalDTO.getAddressOne());
+        hospitalDetails.setAddressTwo(hospitalDTO.getAddressTwo());
+        hospitalDetails.setVillage(hospitalDTO.getVillage());
+        hospitalDetails.setThana(hospitalDTO.getThana());
+        hospitalDetails.setDistrict(hospitalDTO.getDistrict());
+        hospitalDetails.setDivision(hospitalDTO.getDivision());
+        hospitalDetails.setCountry(hospitalDTO.getCountry());
+        hospitalDetails.setTelephoneOne(hospitalDTO.getTelephoneOne());
+        hospitalDetails.setTelephoneTwo(hospitalDTO.getTelephoneTwo());
+        hospitalDetails.setLogo(hospitalDTO.getLogo());
+        hospitalDetails.setReportFooterOne(hospitalDTO.getReportFooterOne());
+        hospitalDetails.setReportFooterTwo(hospitalDTO.getReportFooterTwo());
+        hospitalDetails.setLogOnURL(hospitalDTO.getLogOnURL());
+        hospitalDetails.setMailAuthEmailPassword(hospitalDTO.getMailAuthEmailPassword());
+        hospitalDetails.setMailAuthEmail(hospitalDTO.getMailAuthEmail());
+        hospitalDetails.setMailSMTPHost(hospitalDTO.getMailSMTPHost());
+        hospitalDetails.setMailSMTPPort(hospitalDTO.getMailSMTPPort());
+        hospitalDetails.setPictureArchiveURL(hospitalDTO.getPictureArchiveURL());
+        hospitalDetails.setHospital(hospital);
+        hospitalDetails.setStatus(hospitalDTO.getStatus());
+        hospitalDetailsRepository.save(hospitalDetails);
 
     }
 
@@ -96,7 +110,7 @@ public class HospitalService {
         Hospital hospital = hospitalRepository.findById(id).orElseThrow(
                 () ->  new EntityNotFoundException("Hospital with this Id is not found"));
 
-        if (hospital == null) {//this is redundant
+        if (hospital == null) {
             throw new EntityNotFoundException(ENTITY_NOT_FOUND);
         }
         return hospitalMapper.hospitalDataResponse(hospital);
@@ -105,17 +119,51 @@ public class HospitalService {
 
 
 
-    public void updateHospitalById(Long id, HospitalDTO dto) {
+    public void updateHospitalById(Long id, HospitalDTO hospitalDTO) {
 
-        Hospital hospital = hospitalRepository.findById(id).get();//plz orElseThrow
+        Hospital hospital = hospitalRepository.findById(id).orElseThrow(
+                () -> new EntityNotFoundException(ENTITY_NOT_FOUND)
+        );
+
         if (hospital == null) {
             throw new BadRequestException(ENTITY_NOT_FOUND);
         }
 
-        hospital.setHospitalName(dto.getHospitalName());
-        hospital.setHospitalAlias(dto.getHospitalAlias());
+        hospital.setHospitalName(hospitalDTO.getHospitalName());
+        hospital.setHospitalAlias(hospitalDTO.getHospitalAlias());
+        hospital.setHospitalAlias(hospitalDTO.getHospitalAlias());
+        hospital.setEmail(hospitalDTO.getEmail());
+        hospital.setWebsite(hospitalDTO.getWebsite());
+        hospital.setSerialNo(hospitalDTO.getSerialNo());
+        hospital.setHospitalInd(hospitalDTO.getHospitalInd());
+        hospital.setStatus(hospitalDTO.getStatus());
+
         hospitalRepository.save(hospital);
 
+        HospitalDetails hospitalDetails = hospitalDetailsRepository.findHospitalDetailsByHospitalId(hospital.getId());
+
+        hospitalDetails.setHospitalSlogan(hospitalDTO.getHospitalSlogan());
+        hospitalDetails.setAddressOne(hospitalDTO.getAddressOne());
+        hospitalDetails.setAddressTwo(hospitalDTO.getAddressTwo());
+        hospitalDetails.setVillage(hospitalDTO.getVillage());
+        hospitalDetails.setThana(hospitalDTO.getThana());
+        hospitalDetails.setDistrict(hospitalDTO.getDistrict());
+        hospitalDetails.setDivision(hospitalDTO.getDivision());
+        hospitalDetails.setCountry(hospitalDTO.getCountry());
+        hospitalDetails.setTelephoneOne(hospitalDTO.getTelephoneOne());
+        hospitalDetails.setTelephoneTwo(hospitalDTO.getTelephoneTwo());
+        hospitalDetails.setLogo(hospitalDTO.getLogo());
+        hospitalDetails.setReportFooterOne(hospitalDTO.getReportFooterOne());
+        hospitalDetails.setReportFooterTwo(hospitalDTO.getReportFooterTwo());
+        hospitalDetails.setLogOnURL(hospitalDTO.getLogOnURL());
+        hospitalDetails.setMailAuthEmailPassword(hospitalDTO.getMailAuthEmailPassword());
+        hospitalDetails.setMailAuthEmail(hospitalDTO.getMailAuthEmail());
+        hospitalDetails.setMailSMTPHost(hospitalDTO.getMailSMTPHost());
+        hospitalDetails.setMailSMTPPort(hospitalDTO.getMailSMTPPort());
+        hospitalDetails.setPictureArchiveURL(hospitalDTO.getPictureArchiveURL());
+        hospitalDetails.setStatus(hospitalDTO.getStatus());
+
+        hospitalDetailsRepository.save(hospitalDetails);
     }
 
 
@@ -127,7 +175,12 @@ public class HospitalService {
         if (hospital == null) {
             throw new EntityNotFoundException(ENTITY_NOT_FOUND);
         }
+        hospital.setStatus(0);
+        HospitalDetails hospitalDetails = hospitalDetailsRepository.findHospitalDetailsByHospitalId(hospital.getId());
+        hospitalDetails.setStatus(0);
         hospitalRepository.delete(hospital);
+        hospitalDetailsRepository.save(hospitalDetails);
+
     }
 
 

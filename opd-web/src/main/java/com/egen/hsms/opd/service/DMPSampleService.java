@@ -34,6 +34,8 @@ public class DMPSampleService {
         }
         sample.setSampleName(sampleDTO.getSampleName());
         sample.setSampleUid(sampleDTO.getSampleUid());
+        sample.setStatus(sampleDTO.getStatus());
+
         sampleRepository.save(sample);
 
     }
@@ -45,7 +47,23 @@ public class DMPSampleService {
 
         //sample.setSampleUid(sampleDTO.getSampleUid());
         sample.setSampleName(sampleDTO.getSampleName());
+        sample.setStatus(sampleDTO.getStatus());
+        sample.setStatus(sampleDTO.getStatus());
         sampleRepository.save(sample);
+
+    }
+
+    public void deleteDmpSample(Long id) {
+
+        DMPSample sample = sampleRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Entity with this Id is not found"));
+
+        if (sample.getStatus() == 1) {
+            sample.setStatus(0);
+            sampleRepository.save(sample);
+        } else {
+            throw new EntityNotFoundException("This sample entry already deleted!");
+        }
 
     }
 
@@ -55,8 +73,11 @@ public class DMPSampleService {
                 .orElseThrow(() -> new EntityNotFoundException("Entity with this Id is not found"));
 
         SampleDTO dto = new SampleDTO();
+
+        dto.setSampleId(sample.getId());
         dto.setSampleName(sample.getSampleName());
         dto.setSampleUid(sample.getSampleUid());
+        dto.setStatus(sample.getStatus());
 
         return dto;
     }

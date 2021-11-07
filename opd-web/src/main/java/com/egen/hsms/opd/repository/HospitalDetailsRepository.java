@@ -7,4 +7,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface HospitalDetailsRepository extends JpaRepository<HospitalDetails, Long> {
 
+    HospitalDetails findHospitalDetailsByHospitalId(Long id);
 }

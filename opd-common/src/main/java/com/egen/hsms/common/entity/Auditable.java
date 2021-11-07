@@ -6,10 +6,8 @@ import javax.persistence.Column;
 import javax.persistence.EntityListeners;
 import javax.persistence.MappedSuperclass;
 import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
-
-import lombok.Getter;
-import lombok.Setter;
+import javax.persistence.TemporalType;a
+import lombok.Data;
 import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedBy;
@@ -18,8 +16,9 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 
 @MappedSuperclass
+@Data
 @EntityListeners(AuditingEntityListener.class)
-@Setter
+@Seter
 @Getter
 public class Auditable<T> {
 

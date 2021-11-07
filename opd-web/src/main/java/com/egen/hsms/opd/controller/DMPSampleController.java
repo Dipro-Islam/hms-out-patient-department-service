@@ -13,7 +13,7 @@ import javax.validation.Valid;
 import static com.egen.hsms.opd.util.StaticData.*;
 
 @RestController
-@RequestMapping("/v1/opd")//this is not opd this is lab setup
+@RequestMapping("/v1/dmp/sample")
 public class DMPSampleController {
 
     Logger logger = LoggerFactory.getLogger(DMPSampleController.class);
@@ -28,7 +28,7 @@ public class DMPSampleController {
     }
 
 
-    @PostMapping("/sample-save")
+    @PostMapping("/save")
     public ResponseEntity<Object> save(@Valid @RequestBody SampleDTO sampleDTO) {
 
         try {
@@ -43,13 +43,29 @@ public class DMPSampleController {
     }
 
 
-    @PutMapping("/sample-update")
+    @PutMapping("/update")
     public ResponseEntity<Object> updateSample(@Valid @RequestBody SampleDTO sampleDTO) {
 
         try {
             sampleService.updateDmpSample(sampleDTO);
 
-            return apiResponse.saveResponse(DMP_UPDATE_MESSAGE);
+
+            return apiResponse.updateResponse(DMP_UPDATE_MESSAGE);
+        } catch (Exception e) {
+
+            logger.error(DMP_UPDATE_ERROR_MESSAGE, e.getMessage());
+            return apiResponse.errorResponse(ERROR, e);
+        }
+
+    }
+
+    @PutMapping("/delete/by/{id}")
+    public ResponseEntity<Object> deleteSample(@PathVariable("id") Long id) {
+
+        try {
+            sampleService.deleteDmpSample(id);
+
+            return apiResponse.deleteResponse(DMP_UPDATE_MESSAGE);
         } catch (Exception e) {
 
             logger.error(DMP_UPDATE_ERROR_MESSAGE, e.getMessage());
@@ -73,9 +89,8 @@ public class DMPSampleController {
 
     }
 
-    @GetMapping("/sample-all")
-    public ResponseEntity<Object> getAll(@RequestParam(defaultValue = "0") int page,
-                                         @RequestParam(defaultValue = "10") int size) {
+    @GetMapping("/all")
+    public ResponseEntity<Object> getAll(@RequestParam int page, @RequestParam int size) {
 
         try {
             Page<SampleDTO> sampleList = sampleService.getAll(page, size);

@@ -1,11 +1,14 @@
 package com.egen.hsms.opd.entity;
 
 import com.egen.hsms.common.entity.Auditable;
+import com.egen.hsms.common.entity.Department;
+import com.egen.hsms.common.entity.Room;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
 import java.util.Date;
+import java.util.List;
 
 @Entity
 @NoArgsConstructor
@@ -24,9 +27,9 @@ public class Ward extends Auditable<String> {
     @Column(name = "gender_ind")
     private String genderInd;
     @Column(name = "wardtype_lookup_pk_no")
-    private Long wardTypeLookupPkNo;
+    private Long wardTypeLookupPkNo; //@AT this need to be mapping with Ward_Type table
     @Column(name = "category_lookup_pk_no")
-    private Long categoryLookupPkNo;
+    private Long categoryLookupPkNo;  //@AT this need to be mapping with Category_Lookup table
     @Column(name = "ccu_ind")
     private Integer ccuInd;
     @Column(name = "icu_ind")
@@ -39,8 +42,15 @@ public class Ward extends Auditable<String> {
     private Integer emrInd;
     @Column(name = "vip_ind")
     private Integer vipInd;
-    @Column(name = "room_pk_no")
-    private Long roomPkNo;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "su_pk_no")
+    private Department department;
+    @OneToMany(fetch = FetchType.LAZY)
+    @JoinColumn(name = "room_pk_no")
+    private List<Room> room;
+    @Column(name = "gender_text")
+    private String gender;
+
 //    @Column(name = "au_entry_session", nullable = false)
 //    private String auEntrySession;
 //    @Column(name = "au_entry_hospital_pk_no", nullable = false)
@@ -53,8 +63,5 @@ public class Ward extends Auditable<String> {
 //    private Long auSyncHospitalPkNo;
 //    @Column(name = "au_sync_at")
 //    private Date auSyncAt;
-    @Column(name = "gender_text")
-    private String gender;
-
 
 }

@@ -1,6 +1,7 @@
 package com.egen.hsms.opd.service;
 
 import com.egen.hsms.opd.dto.WardDTO;
+import com.egen.hsms.opd.dto.WardRoomDepartmentDTO;
 import com.egen.hsms.opd.dto.mapper.WardMapper;
 import com.egen.hsms.opd.entity.QWard;
 import com.egen.hsms.opd.entity.Ward;
@@ -37,6 +38,7 @@ public class WardService {
     private final WardMapper wardMapper;
 
     @Autowired
+
     public WardService(EntityManager entityManager,
                        WardRepository wardRepository,
                        WardMapper wardMapper) {
@@ -47,18 +49,36 @@ public class WardService {
 
     public void saveWard(WardDTO wardDTO) {
 
-        Ward ward = new ModelMapper().map(wardDTO, Ward.class);
-        wardRepository.save(ward);
+        if (Objects.isNull(ward.getAuUpdateSession())) {
+
+            throw new BadRequestException(WARD_EMPTY_VALUE_RECEIVED);
+        }
+
+        Ward newWard = new Ward();
+
+        newWard.setWardUid(ward.getWardUid());
+        newWard.setWardName(ward.getWardName());
+        newWard.setGenderInd(ward.getGenderInd());
+        newWard.setWardTypeLookupPkNo(ward.getWardTypeLookupPkNo());
+        newWard.setCategoryLookupPkNo(ward.getCategoryLookupPkNo());
+        newWard.setCcuInd(ward.getCcuInd());
+        newWard.setIcuInd(ward.getIcuInd());
+        newWard.setNicuInd(ward.getNicuInd());
+        newWard.setHduInd(ward.getHduInd());
+        newWard.setEmrInd(ward.getEmrInd());
+        newWard.setVipInd(ward.getVipInd());
+        newWard.setGender(ward.getGender());
+        newWard.setStatus(ward.getStatus());
+
+        wardRepository.save(newWard);
+
     }
 
 
     public WardDTO getWardById(Long id) {
-
         if (Objects.isNull(id)) {
-
             throw new BadRequestException(WARD_EMPTY_ID_RECEIVED);
         }
-
         final Ward ward = wardRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(WARD_NOT_FOUND_MESSAGE));
 
@@ -104,17 +124,54 @@ public class WardService {
         ward.setHduInd(wardDTO.getHduInd());
         ward.setEmrInd(wardDTO.getEmrInd());
         ward.setVipInd(wardDTO.getVipInd());
-        ward.setRoomPkNo(wardDTO.getRoomPkNo());
         ward.setGender(wardDTO.getGender());
+        ward.setStatus(wardDTO.getStatus());
 
         wardRepository.save(ward);
 
     }
 
+    public void deleteWard(Long id) {
+        if (Objects.isNull(id)) {
+            throw new BadRequestException(WARD_EMPTY_ID_RECEIVED);
+        }
+
+        final Ward ward = wardRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(WARD_NOT_FOUND_MESSAGE));
+
+        if (ward.getStatus() == 1) {
+            ward.setStatus(0);
+            wardRepository.save(ward);
+        } else {
+            throw new BadRequestException("Ward with this id already deleted");
+        }
+
+    }
+
     public List<WardDTO> searchWardByName(String name) {
-       // List<Ward> wards = wardRepository.searchWardByName(name);
+        // List<Ward> wards = wardRepository.searchWardByName(name);
         List<Ward> wards = wardRepository.findWardNameByWardNameIgnoreCaseContaining(name);
         return wards.stream().map(a -> wardMapper.searchWardName(a)).collect(Collectors.toList());
     }
+
+    public List<WardRoomDepartmentDTO> getWardRoomServiceUnitData() {
+        System.out.println("==== Inside view service======");
+        List<WardRoomDepartmentDTO> viewData = wardRepository.getWardRoomAndDepartmentDataForShow();
+        System.out.println("====view data====: " + viewData);
+        return viewData;
+    }
+
+   /* public void queryDslForWard() {
+        QWard qWard = QWard.ward;
+        QRoom qRoom = QRoom.room;
+
+        JPAQuery<Ward> wardViewData = new JPAQuery<>(entityManager);
+        wardViewData.from(qWard)
+                .innerJoin(qWard.roomId, qRoom)
+                .innerJoin()
+
+
+                .fetch();
+    }*/
 
 }

@@ -43,17 +43,24 @@ public class SGCItemTypeService {
         SGCItemType itemType = itemTypeRepository.findById(itemTypeDTO.getItemId())
                 .orElseThrow(() -> new EntityNotFoundException("ItemType with this id is not found"));
         logger.info("itemType: {}" + itemType);
+
         itemType.setParItemTypeNo(itemTypeDTO.getParItemTypeNo());
         itemType.setItemTypeName(itemTypeDTO.getItemTypeName());
         itemType.setSlNo(itemTypeDTO.getSlNo());
         itemType.setAccountLedgerNo(itemTypeDTO.getAccountLedgerNo());
         itemType.setAutoConInd(itemTypeDTO.getAutoConInd());
         itemType.setItemTypeUid(itemTypeDTO.getItemTypeUid());
-//        itemType.setEntrySession(itemTypeDTO.getEntrySession());
-//        itemType.setEntryHospitalPk(itemTypeDTO.getEntryHospitalPk());
-//        itemType.setAuUpdateSession(itemTypeDTO.getAuUpdateSession());
-//        itemType.setUpdateHospitalPkNo(itemTypeDTO.getUpdateHospitalPkNo());
-//        itemType.setSyncHospitalPkNo(itemTypeDTO.getSyncHospitalPkNo());
+        itemType.setStatus(itemTypeDTO.getStatus());
+
+        itemTypeRepository.save(itemType);
+    }
+
+    public void deleteSGCItemType(Long id) {
+
+        SGCItemType itemType = itemTypeRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("ItemType with this id is not found"));
+
+            itemType.setStatus(0);
 
         itemTypeRepository.save(itemType);
     }
@@ -70,6 +77,7 @@ public class SGCItemTypeService {
 
         Pageable pageable = PageRequest.of(page, size);
         Page<SGCItemType> itemTypes = itemTypeRepository.findAll(pageable);
+        //Page<SGCItemType> itemTypes = itemTypeRepository.findAllByStatusTrue(pageable);
         return itemTypes.map(itemTypeMapper::response);
     }
 }

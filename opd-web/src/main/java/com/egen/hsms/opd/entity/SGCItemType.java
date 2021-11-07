@@ -49,22 +49,6 @@ public class SGCItemType extends Auditable<String> {
 //    @Temporal(TemporalType.DATE)
 //    private Date syncAt;
 
-    public SGCItemType(Double parItemTypeNo, String itemTypeName, Double slNo, Double accountLedgerNo,
-                       Double accountItemTypeNo, Integer autoConInd, String itemTypeUid) {
 
-        this.parItemTypeNo = parItemTypeNo;
-        this.itemTypeName = itemTypeName;
-        this.slNo = slNo;
-        this.accountLedgerNo = accountLedgerNo;
-        this.accountItemTypeNo = accountItemTypeNo;
-        this.autoConInd = autoConInd;
-        this.itemTypeUid = itemTypeUid;
-//        this.entrySession = entrySession;
-//        this.entryHospitalPk = entryHospitalPk;
-//        this.auUpdateSession = auUpdateSession;
-//        this.updateHospitalPkNo = updateHospitalPkNo;
-//        this.syncHospitalPkNo = syncHospitalPkNo;
-//        this.syncAt = syncAt;
-    }
 }
 

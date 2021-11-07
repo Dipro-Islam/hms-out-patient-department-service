@@ -13,9 +13,5 @@ public class SGCItemTypeDTO {
     private Integer autoConInd;
     private String itemTypeUid;
     private Integer status;
-    private String entrySession;
-    private Long entryHospitalPk;
-    private String auUpdateSession;
-    private Long updateHospitalPkNo;
-    private Long syncHospitalPkNo;
+
 }
