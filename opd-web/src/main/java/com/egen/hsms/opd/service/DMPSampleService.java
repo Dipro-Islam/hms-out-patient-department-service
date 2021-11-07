@@ -62,7 +62,7 @@ public class DMPSampleService {
             sample.setStatus(0);
             sampleRepository.save(sample);
         } else {
-            throw new EntityNotFoundException("this sample entry already deleted!");
+            throw new EntityNotFoundException("This sample entry already deleted!");
         }
 
     }

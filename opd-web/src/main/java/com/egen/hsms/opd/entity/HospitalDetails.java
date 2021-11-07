@@ -60,29 +60,8 @@ public class HospitalDetails extends Auditable<String> {
     @Column(name = "pacs_url")
     private String pictureArchiveURL;
 
-    public HospitalDetails(String hospitalSlogan, String addressOne, String addressTwo, String village,
-                           String thana, String district, String division, String country,
-                           String telephoneOne, String telephoneTwo, String logo, String reportFooterOne,
-                           String reportFooterTwo, String logOnURL, String mailAuthEmailPassword, String mailAuthEmail,
-                           String mailSMTPHost, String mailSMTPPort, String pictureArchiveURL) {
-        this.hospitalSlogan = hospitalSlogan;
-        this.addressOne = addressOne;
-        this.addressTwo = addressTwo;
-        this.village = village;
-        this.thana = thana;
-        this.district = district;
-        this.division = division;
-        this.country = country;
-        this.telephoneOne = telephoneOne;
-        this.telephoneTwo = telephoneTwo;
-        this.logo = logo;
-        this.reportFooterOne = reportFooterOne;
-        this.reportFooterTwo = reportFooterTwo;
-        this.logOnURL = logOnURL;
-        this.mailAuthEmailPassword = mailAuthEmailPassword;
-        this.mailAuthEmail = mailAuthEmail;
-        this.mailSMTPHost = mailSMTPHost;
-        this.mailSMTPPort = mailSMTPPort;
-        this.pictureArchiveURL = pictureArchiveURL;
-    }
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "hospital_pk_no")
+    private Hospital hospital;
+
 }

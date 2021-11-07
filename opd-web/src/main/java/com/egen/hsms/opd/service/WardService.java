@@ -49,12 +49,6 @@ public class WardService {
             throw new BadRequestException(WARD_EMPTY_VALUE_RECEIVED);
         }
 
-    /*    Ward newWard = new Ward(ward.getWardUid(), ward.getWardName(), ward.getGenderInd(),
-                ward.getWardTypeLookupPkNo(), ward.getCategoryLookupPkNo(), ward.getCcuInd(), ward.getIcuInd(),
-                ward.getNicuInd(), ward.getHduInd(), ward.getEmrInd(), ward.getVipInd(), ward.getServiceUnitPkNo(),
-                ward.getRoomPkNo(), ward.getAuEntrySession(), ward.getAuEntryHospitalPkNo(), ward.getAuUpdateSession(),
-                ward.getAuUpdateHospitalPkNo(), ward.getAuSyncHospitalPkNo(), new Date(), ward.getGender());*/
-
         Ward newWard = new Ward();
 
         newWard.setWardUid(ward.getWardUid());
@@ -76,12 +70,9 @@ public class WardService {
 
 
     public WardDTO getWardById(Long id) {
-
         if (Objects.isNull(id)) {
-
             throw new BadRequestException(WARD_EMPTY_ID_RECEIVED);
         }
-
         final Ward ward = wardRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(WARD_NOT_FOUND_MESSAGE));
 

@@ -38,7 +38,9 @@ public interface StaticData {
     String SGC_SAVE_MESSAGE = "SGC itemType data save successfully";
     String SGC_SAVE_ERROR_MESSAGE = "Error while saving SGC itemType data  {}";
     String SGC_UPDATE_MESSAGE = "SGC itemType data update successfully";
+    String SGC_DELETE_MESSAGE = "SGC itemType data delete successfully";
     String SGC_ERROR_UPDATE_MESSAGE = "Error while updating SGC itemType data  {}";
+    String SGC_ERROR_DELETE_MESSAGE = "Error while delete SGC itemType data  {}";
     String SGC_RETRIEVE_ERROR_MESSAGE = "Error while retrieving SGC itemType data  {}";
     String SGC_ALL_DATA_RETRIEVE_ERROR = "Error while retrieving all SGC itemType data  {}";
 
