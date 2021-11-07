@@ -1,6 +1,7 @@
 package com.egen.hsms.opd.controller;
 
 
+import com.egen.hsms.annotation.ApiSetupController;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.opd.dto.MedicineItemDto;
 import com.egen.hsms.opd.entity.PathologyItem;
@@ -8,28 +9,36 @@ import com.egen.hsms.opd.service.MedicineItemService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 
 @RestController
 @Slf4j
 @RequiredArgsConstructor
-@RequestMapping("/v1/opd")
+@ApiSetupController
 public class MedicineItemController {
     private static final String ERROR_MESSAGE = "Medicine item server error";
     private final MedicineItemService medicineItemService;
     private final ApiResponseEntityFactory responseFactory;
 
 
-    @PostMapping("/save-medicine-item")
-    private ResponseEntity<?> saveMedicineItem(@RequestBody @Valid MedicineItemDto medicineItemDto) {
+    @PostMapping("/save-update-medicine-item")
+    private ResponseEntity<?> saveOrUpdateMedicineItem(@RequestBody @Valid MedicineItemDto medicineItemDto) {
         try {
-            PathologyItem pathologyItem = medicineItemService.saveMedicineItem(medicineItemDto);
+            PathologyItem pathologyItem = medicineItemService.saveOrUpdateMedicineItem(medicineItemDto);
             return responseFactory.saveResponse(String.format("Medicine item save successfully with id {}", pathologyItem.getId()));
+        } catch (Exception ex) {
+            log.error(ERROR_MESSAGE, ex.getMessage());
+            return responseFactory.errorResponse("Error", ex);
+        }
+    }
+
+    @GetMapping("/get-medicine-item-with-pagination")
+    public ResponseEntity<?> getMedicineItemWithPagination(@RequestParam(defaultValue = "0") Integer page,
+                                                           @RequestParam(defaultValue = "10") Integer size) {
+        try {
+            return responseFactory.getResponse(medicineItemService.getMedicineItemWithPagination(page, size));
         } catch (Exception ex) {
             log.error(ERROR_MESSAGE, ex.getMessage());
             return responseFactory.errorResponse("Error", ex);

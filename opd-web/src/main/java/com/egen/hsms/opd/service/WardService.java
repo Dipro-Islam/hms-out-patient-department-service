@@ -3,14 +3,17 @@ package com.egen.hsms.opd.service;
 import com.egen.hsms.opd.dto.WardDTO;
 import com.egen.hsms.opd.dto.WardRoomDepartmentDTO;
 import com.egen.hsms.opd.dto.mapper.WardMapper;
+import com.egen.hsms.opd.entity.QWard;
 import com.egen.hsms.opd.entity.Ward;
 import com.egen.hsms.opd.repository.WardRepository;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.jpa.impl.JPAQuery;
+import org.apache.commons.lang3.StringUtils;
+import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
@@ -35,14 +38,16 @@ public class WardService {
     private final WardMapper wardMapper;
 
     @Autowired
-    public WardService(EntityManager entityManager, WardRepository wardRepository,
+
+    public WardService(EntityManager entityManager,
+                       WardRepository wardRepository,
                        WardMapper wardMapper) {
         this.entityManager = entityManager;
         this.wardRepository = wardRepository;
         this.wardMapper = wardMapper;
     }
 
-    public void saveWard(WardDTO ward) {
+    public void saveWard(WardDTO wardDTO) {
 
         if (Objects.isNull(ward.getAuUpdateSession())) {
 
@@ -66,6 +71,7 @@ public class WardService {
         newWard.setStatus(ward.getStatus());
 
         wardRepository.save(newWard);
+
     }
 
 
@@ -79,19 +85,32 @@ public class WardService {
         return wardMapper.response(ward);
     }
 
-    public Page<WardDTO> getAllWard(int page, int size) {
+    public Page<Ward> getAllWard(String searchTerm, int page, int size) {
 
-        Pageable pageable = PageRequest.of(page, size);
-        Page<Ward> allWard = wardRepository.findAll(pageable);
-        return allWard.map(wardMapper::response);
-    }
 
-    public void updateWard(WardDTO wardDTO) {
-        if (Objects.isNull(wardDTO.getId())) {
-            throw new BadRequestException(WARD_EMPTY_ID_RECEIVED);
+        final QWard ward = QWard.ward;
+        BooleanBuilder whereCondition = new BooleanBuilder();
+
+        if (!StringUtils.isEmpty(searchTerm)) {
+            whereCondition.or(ward.wardUid.containsIgnoreCase(searchTerm));
+            whereCondition.or(ward.wardName.containsIgnoreCase(searchTerm));
+            whereCondition.or(ward.gender.containsIgnoreCase(searchTerm));
         }
 
-        final Ward ward = wardRepository.findById(wardDTO.getId())
+        Pageable pageable = PageRequest.of(page, size);
+        final JPAQuery<Ward> query = new JPAQuery<>(entityManager);
+        query.from(ward)
+                .orderBy(ward.wardName.asc())
+                .where(whereCondition)
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+
+        return new PageImpl<>(query.fetch(), pageable, query.fetchCount()) ;
+    }
+
+    public void updateWard(Long id, WardDTO wardDTO) {
+
+        Ward ward = wardRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(WARD_NOT_FOUND_MESSAGE));
 
         ward.setWardUid(wardDTO.getWardUid());

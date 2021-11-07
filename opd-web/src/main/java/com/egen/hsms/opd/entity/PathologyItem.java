@@ -5,6 +5,7 @@ import com.egen.hsms.common.entity.Department;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
 import javax.persistence.*;
 import java.math.BigInteger;
 
@@ -31,7 +32,7 @@ public class PathologyItem extends Auditable<String> {
     @JoinColumn(name = "itemtype_pk_no")
     private SGCItemType sgcItemType;
 
-    @OneToOne(cascade = CascadeType.DETACH,optional = true)
+    @OneToOne(cascade = CascadeType.DETACH, optional = true)
     @JoinColumn(name = "su_pk_no")
     private Department department;
 
@@ -95,17 +96,22 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "ref_head_no")
     private Double referenceHeaderNumber;
 
-    @Column(name = "uom_pk_no")
-    private Double unitOfMeasurementId;
+//    @Column(name = "uom_pk_no")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "uom_pk_no")
+    private PrescriptionLookupList unitOfMeasurement;
 
-    @Column(name = "manufacturer_pk_no")
-    private BigInteger manufacturerId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "manufacturer_pk_no")
+    private Supplier manufacturer;
 
     @Column(name = "in_box_qty")
     private BigInteger inBoxQuentity;
 
-    @Column(name = "generic_pk_no")
-    private Long genericId;
+//    @Column(name = "generic_pk_no")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "generic_pk_no")
+    private Generic generic;
 
     @Column(name = "route_pk_no")
     private Long routeId;
@@ -131,7 +137,7 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "test_short_name")
     private String testShortName;
 
-    @OneToOne(cascade = CascadeType.DETACH,optional = true)
+    @OneToOne(cascade = CascadeType.DETACH, optional = true)
     @JoinColumn(name = "sam_pk_no")
     private DMPSample dmpSample;
 
@@ -139,11 +145,11 @@ public class PathologyItem extends Auditable<String> {
     private BigInteger configId;
 
 
-    @OneToOne(cascade = CascadeType.DETACH,optional = true)
+    @OneToOne(cascade = CascadeType.DETACH, optional = true)
     @JoinColumn(name = "default_analyzerpk_no")
     private Analyzer analyzer;
 
-    @OneToOne(cascade = CascadeType.DETACH,optional = true)
+    @OneToOne(cascade = CascadeType.DETACH, optional = true)
     @JoinColumn(name = "pres_template_pk_no")
     private PrescriptionTemplate prescriptionTemplate;
 
@@ -366,8 +372,8 @@ public class PathologyItem extends Auditable<String> {
 //    @Column(name = "srl_ind")
 //    private Integer srlIndicator;
 
-//    @Column(name = "expireable")
-//    private Integer expireable;
+    @Column(name = "expireable")
+    private Integer expireable;
 
     @Column(name = "non_stock_ind")
     private Integer nonStockIndicator;
@@ -447,8 +453,9 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "country_pk_no")
     private BigInteger countryId;
 
-    @Column(name = "supplier_pk_no")
-    private BigInteger supplierIdo;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "supplier_pk_no")
+    private Supplier supplier;
 
     @Column(name = "testbygender_ind")
     private Integer testByGenederIndicator;
@@ -486,8 +493,10 @@ public class PathologyItem extends Auditable<String> {
     @Column(name = "item_category")
     private String itemCategory;
 
-    @Column(name = "pack_type")
-    private String packType;
+//    @Column(name = "pack_type")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "pack_type")
+    private PrescriptionLookupList packType;
 
     @Column(name = "generic_name")
     private String genericName;
@@ -511,6 +520,9 @@ public class PathologyItem extends Auditable<String> {
 
     @Column(name = "demand_ind")
     private Integer demandIndicator;
+
+    @Column(name = "edsims_flag")
+    private Integer edsimsFlag;
 
     @Column(name = "single_medicine_qty_ind")
     private Integer singleMedicineQtyIndicator;

@@ -50,4 +50,18 @@ public class Ward extends Auditable<String> {
     private List<Room> room;
     @Column(name = "gender_text")
     private String gender;
+
+//    @Column(name = "au_entry_session", nullable = false)
+//    private String auEntrySession;
+//    @Column(name = "au_entry_hospital_pk_no", nullable = false)
+//    private Long auEntryHospitalPkNo;
+//    @Column(name = "au_update_session")
+//    private String auUpdateSession;
+//    @Column(name = "au_update_hospital_pk_no")
+//    private Long auUpdateHospitalPkNo;
+//    @Column(name = "au_sync_hospital_pk_no")
+//    private Long auSyncHospitalPkNo;
+//    @Column(name = "au_sync_at")
+//    private Date auSyncAt;
+
 }

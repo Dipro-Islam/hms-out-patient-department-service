@@ -29,7 +29,7 @@ public class PrescriptionLookupListController {
 
     @Autowired
     public PrescriptionLookupListController(PrescriptionLookupListService prescriptionLookupListService,
-                                ApiResponseEntityFactory responseFactory) {
+                                            ApiResponseEntityFactory responseFactory) {
         this.prescriptionLookupListService = prescriptionLookupListService;
         this.responseFactory = responseFactory;
     }
@@ -114,13 +114,14 @@ public class PrescriptionLookupListController {
 
 
     @GetMapping("/setup/preslookuplist")
-    public ResponseEntity<?> getLookupList(@RequestParam(required = false) Integer page,
+    public ResponseEntity<?> getLookupList(@RequestParam(required = false) String searchTerm,
+                                           @RequestParam(required = false) Integer page,
                                            @RequestParam(required = false) Integer size) {
 
         try {
-            if(Objects.nonNull(page)) {
+            if (Objects.nonNull(page)) {
                 Page<PrescriptionLookupList> lookupList = prescriptionLookupListService
-                        .getActiveLookupList(page, size);
+                        .getActiveLookupList(searchTerm, page, size);
                 return responseFactory.getResponse(lookupList);
             } else {
                 List<PrescriptionLookupListDto> lookupList = prescriptionLookupListService.getAllActiveLookupList();
@@ -159,5 +160,15 @@ public class PrescriptionLookupListController {
             return responseFactory.errorResponse("Error", e);
         }
 
+    }
+
+    @GetMapping("/setup/find-by-lookup-uid")
+    public ResponseEntity<?> findByLookupUid() {
+        try {
+            return prescriptionLookupListService.findByLookupUid();
+        } catch (Exception ex) {
+            logger.error("Error in PresLookupList {}", ex.getMessage());
+            return responseFactory.errorResponse("Error", ex);
+        }
     }
 }
