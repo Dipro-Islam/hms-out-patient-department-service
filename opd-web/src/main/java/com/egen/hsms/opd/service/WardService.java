@@ -49,26 +49,26 @@ public class WardService {
 
     public void saveWard(WardDTO wardDTO) {
 
-        if (Objects.isNull(ward.getAuUpdateSession())) {
+        if (Objects.isNull(wardDTO)) {
 
             throw new BadRequestException(WARD_EMPTY_VALUE_RECEIVED);
         }
 
         Ward newWard = new Ward();
 
-        newWard.setWardUid(ward.getWardUid());
-        newWard.setWardName(ward.getWardName());
-        newWard.setGenderInd(ward.getGenderInd());
-        newWard.setWardTypeLookupPkNo(ward.getWardTypeLookupPkNo());
-        newWard.setCategoryLookupPkNo(ward.getCategoryLookupPkNo());
-        newWard.setCcuInd(ward.getCcuInd());
-        newWard.setIcuInd(ward.getIcuInd());
-        newWard.setNicuInd(ward.getNicuInd());
-        newWard.setHduInd(ward.getHduInd());
-        newWard.setEmrInd(ward.getEmrInd());
-        newWard.setVipInd(ward.getVipInd());
-        newWard.setGender(ward.getGender());
-        newWard.setStatus(ward.getStatus());
+        newWard.setWardUid(wardDTO.getWardUid());
+        newWard.setWardName(wardDTO.getWardName());
+        newWard.setGenderInd(wardDTO.getGenderInd());
+        newWard.setWardTypeLookupPkNo(wardDTO.getWardTypeLookupPkNo());
+        newWard.setCategoryLookupPkNo(wardDTO.getCategoryLookupPkNo());
+        newWard.setCcuInd(wardDTO.getCcuInd());
+        newWard.setIcuInd(wardDTO.getIcuInd());
+        newWard.setNicuInd(wardDTO.getNicuInd());
+        newWard.setHduInd(wardDTO.getHduInd());
+        newWard.setEmrInd(wardDTO.getEmrInd());
+        newWard.setVipInd(wardDTO.getVipInd());
+        newWard.setGender(wardDTO.getGender());
+        newWard.setStatus(wardDTO.getStatus());
 
         wardRepository.save(newWard);
 
@@ -108,9 +108,9 @@ public class WardService {
         return new PageImpl<>(query.fetch(), pageable, query.fetchCount()) ;
     }
 
-    public void updateWard(Long id, WardDTO wardDTO) {
+    public void updateWard(WardDTO wardDTO) {
 
-        Ward ward = wardRepository.findById(id)
+        Ward ward = wardRepository.findById(wardDTO.getId())
                 .orElseThrow(() -> new EntityNotFoundException(WARD_NOT_FOUND_MESSAGE));
 
         ward.setWardUid(wardDTO.getWardUid());
