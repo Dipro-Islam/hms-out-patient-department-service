@@ -31,7 +31,7 @@ public class PackTypeEntryController {
 
         try {
             PackTypeEntry packTypeEntry = packTypeEntryService.saveOrUpdate(packTypeEntryDto);
-            return responseFactory.saveResponse("packtype save/update successful");
+            return responseFactory.saveResponse(String.format("Packtype save/update successfully with id {}", packTypeEntry.getId()));
         } catch (Exception e) {
             log.error("Error in packtype {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
