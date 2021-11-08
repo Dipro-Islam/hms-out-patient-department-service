@@ -7,8 +7,9 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class RadiologyTestItemEntryDTO {
+public class RadiologyTestItemDTO {
 
+    private Long id;
     private String itemName;
     private String reportHeader;
     private String itemUid;
@@ -17,5 +18,7 @@ public class RadiologyTestItemEntryDTO {
     private Double urgentDeliveryHour;
     private Double salesPrice;
     private Long serviceUnitPkNo;
+    private String departmentName;
+    private Double statDeliveryHour;
     private Integer status;
 }
