@@ -10,7 +10,7 @@ import javax.persistence.*;
 @Table(name = "sgc_dose")
 @ToString
 @Data
-public class Dose extends Auditable<String>{
+public class Dose extends Auditable<String> {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Basic(optional = false)

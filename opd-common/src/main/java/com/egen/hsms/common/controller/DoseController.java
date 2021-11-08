@@ -1,11 +1,9 @@
 package com.egen.hsms.common.controller;
 
 
-import com.egen.hsms.annotation.ApiSetupController;
+import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.dto.DoseDto;
-import com.egen.hsms.common.dto.PackTypeEntryDto;
 import com.egen.hsms.common.entity.Dose;
-import com.egen.hsms.common.entity.PackTypeEntry;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.DoseService;
 import lombok.extern.slf4j.Slf4j;
@@ -15,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 
-@ApiSetupController
+@ApiController
 @Slf4j
 public class DoseController {
 
@@ -40,29 +38,41 @@ public class DoseController {
 
     }
 
-    @GetMapping("/setup/dose/all")
-    public ResponseEntity<?> getAll() {
+    @GetMapping("/setup/dose/get-all-with-pagination")
+    public ResponseEntity<?> getAll(@RequestParam(defaultValue = "0") Integer page,
+                                    @RequestParam(defaultValue = "10") Integer size) {
 
         try {
-            return responseFactory.getResponse(doseService.getAllDose());
+            return responseFactory.getResponse(doseService.getAllDoseWithPagination(page,size));
         } catch (Exception e) {
             log.error("Error {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
 
-    @GetMapping("/setup/dose/{id}")
-    public ResponseEntity<?> getById(@PathVariable("id") Long id){
+    @GetMapping("/setup/dose/get-all-without-pagination")
+    public ResponseEntity<?> getAll() {
 
         try {
-            DoseDto doseDto =doseService.getDoseById(id);
-            return responseFactory.getResponse(doseDto);
-        }catch (Exception e) {
-            log.error("Error in dose {}", e.getMessage());
+            return responseFactory.getResponse(doseService.getAllDoseWithoutPagination());
+        } catch (Exception e) {
+            log.error("Error {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
-
     }
+
+//    @GetMapping("/setup/dose/{id}")
+//    public ResponseEntity<?> getById(@PathVariable("id") Long id){
+//
+//        try {
+//            DoseDto doseDto =doseService.getDoseById(id);
+//            return responseFactory.getResponse(doseDto);
+//        }catch (Exception e) {
+//            log.error("Error in dose {}", e.getMessage());
+//            return responseFactory.errorResponse("Error", e);
+//        }
+//
+//    }
 
     @DeleteMapping("/setup/dose/delete/{id}")
     public ResponseEntity<?> delete(@PathVariable("id") Long id){
