@@ -29,5 +29,4 @@ public class Dose extends Auditable<String> {
     @Column(name = "dose_description")
     private String doseDescription;
 
-
 }
