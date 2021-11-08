@@ -1,19 +1,19 @@
 package com.egen.hsms.common.controller;
 
 import javax.validation.Valid;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import com.egen.hsms.annotation.ApiSetupController;
+import org.springframework.web.bind.annotation.*;
+import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.dto.PackTypeEntryDto;
 import com.egen.hsms.common.entity.PackTypeEntry;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.PackTypeEntryService;
 import lombok.extern.slf4j.Slf4j;
 
-@ApiSetupController
+@ApiController
 @Slf4j
 public class PackTypeEntryController {
 
@@ -31,7 +31,7 @@ public class PackTypeEntryController {
 
         try {
             PackTypeEntry packTypeEntry = packTypeEntryService.saveOrUpdate(packTypeEntryDto);
-            return responseFactory.saveResponse("packtype save/update successful");
+            return responseFactory.saveResponse(String.format("Packtype save/update successfully with id {}", packTypeEntry.getId()));
         } catch (Exception e) {
             log.error("Error in packtype {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
@@ -39,11 +39,23 @@ public class PackTypeEntryController {
 
     }
 
-    @GetMapping("/setup/packtype-entry/all")
+    @GetMapping("/setup/packtype-entry/get-all-without-pagination")
     public ResponseEntity<?> getAll() {
 
         try {
-            return responseFactory.getResponse(packTypeEntryService.getAllPackType());
+            return responseFactory.getResponse(packTypeEntryService.getAllPackTypeWithoutPagination());
+        } catch (Exception e) {
+            log.error("Error {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+
+    @GetMapping("/setup/packtype-entry/get-all-with-pagination")
+    public ResponseEntity<?> getAll(@RequestParam(defaultValue = "0") Integer page,
+                                    @RequestParam(defaultValue = "10") Integer size) {
+
+        try {
+            return responseFactory.getResponse(packTypeEntryService.getAllPackTypeWithPagination(page, size));
         } catch (Exception e) {
             log.error("Error {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
@@ -63,19 +75,18 @@ public class PackTypeEntryController {
 //
 //    }
 
-//    @DeleteMapping("/setup/packtype-entry/delete/{id}")
-//    public ResponseEntity<?> delete(@PathVariable("id") Long id){
-//
-//        try {
-//            packTypeEntryService.deletePackType(id);
-//            return responseFactory.success("Successfully Deleted", HttpStatus.OK);
-//        }catch (Exception e) {
-//            log.error("Error in packtype delete {}", e.getMessage());
-//            return responseFactory.errorResponse("Error", e);
-//        }
-//
-//    }
+    @DeleteMapping("/setup/packtype-entry/delete/{id}")
+    public ResponseEntity<?> delete(@PathVariable("id") Long id) {
 
+        try {
+            packTypeEntryService.deletePackType(id);
+            return responseFactory.success("Successfully Deleted", HttpStatus.OK);
+        } catch (Exception e) {
+            log.error("Error in packtype delete {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
 
 
 }
