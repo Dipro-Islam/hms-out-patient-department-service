@@ -77,4 +77,5 @@ public class PackTypeEntryService {
         packTypeEntryRepository.delete(packTypeEntry);
     }
 
+
 }
