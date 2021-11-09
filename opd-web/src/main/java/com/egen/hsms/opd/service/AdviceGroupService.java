@@ -3,15 +3,26 @@ package com.egen.hsms.opd.service;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.utill.common.ObjectUtils;
 import com.egen.hsms.opd.dto.AdviceGroupDto;
+import com.egen.hsms.opd.dto.AdviceGroupSearchDTO;
+import com.egen.hsms.opd.dto.BedSearchDTO;
 import com.egen.hsms.opd.entity.AdviceGroup;
+import com.egen.hsms.opd.entity.Bed;
+import com.egen.hsms.opd.entity.QAdviceGroup;
+import com.egen.hsms.opd.entity.QBed;
 import com.egen.hsms.opd.repository.AdviceGroupRepository;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.jpa.impl.JPAQuery;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -19,10 +30,12 @@ import java.util.stream.Collectors;
 public class AdviceGroupService {
 
     private final AdviceGroupRepository adviceGroupRepository;
+    private final EntityManager entityManager;
 
     @Autowired
-    public AdviceGroupService(AdviceGroupRepository adviceGroupRepository) {
+    public AdviceGroupService(EntityManager entityManager, AdviceGroupRepository adviceGroupRepository) {
         this.adviceGroupRepository = adviceGroupRepository;
+        this.entityManager = entityManager;
     }
 
     public void saveAdviceGroup(AdviceGroupDto adviceGroupDto) {
@@ -92,6 +105,26 @@ public class AdviceGroupService {
     public Page<AdviceGroup> getAllActiveAdviceGroup(int page, int size) {
         PageRequest pageRequest = PageRequest.of(page, size);
         return adviceGroupRepository.findAll(pageRequest);
+    }
+
+    public Page<AdviceGroup> searchAdviceGroupList(AdviceGroupSearchDTO adviceGroupSearchDTO) {
+        final QAdviceGroup adviceGroup = QAdviceGroup.adviceGroup;
+        BooleanBuilder whereCondition = new BooleanBuilder();
+
+        if (Objects.nonNull(adviceGroupSearchDTO.getServiceUnitId())) {
+            whereCondition.and(adviceGroup.serviceUnit.id.eq(adviceGroupSearchDTO.getServiceUnitId()));
+        }
+
+
+        Pageable pageable = PageRequest.of(adviceGroupSearchDTO.getPage(), adviceGroupSearchDTO.getSize());
+        final JPAQuery<AdviceGroup> query = new JPAQuery<>(entityManager);
+        query.from(adviceGroup)
+                .orderBy(adviceGroup.id.desc())
+                .where(whereCondition)
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+
+        return new PageImpl<>(query.fetch(), pageable, query.fetchCount());
     }
 
 }
