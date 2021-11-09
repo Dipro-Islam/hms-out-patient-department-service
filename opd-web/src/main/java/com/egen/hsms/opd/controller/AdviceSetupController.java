@@ -3,7 +3,9 @@ package com.egen.hsms.opd.controller;
 import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
+import com.egen.hsms.opd.dto.AdviceGroupSearchDTO;
 import com.egen.hsms.opd.dto.AdviceSetupDto;
+import com.egen.hsms.opd.dto.AdviceSetupSearchDTO;
 import com.egen.hsms.opd.service.AdviceSetupService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -110,6 +112,20 @@ public class AdviceSetupController {
             logger.error("Error in adviceSetup setup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
+    }
+
+    @PostMapping("/setup/advicesetup/search")
+    public ResponseEntity<?> searchAdviceSetupList(@RequestBody AdviceSetupSearchDTO adviceSetupSearchDTO) {
+
+        try {
+            logger.info("searching adviceSetup {} ", adviceSetupSearchDTO);
+
+            return responseFactory.getResponse(adviceSetupService.searchAdviceSetupList(adviceSetupSearchDTO));
+        } catch (Exception e) {
+            logger.error("Error in AdviceSetup search {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
     }
 
 }
