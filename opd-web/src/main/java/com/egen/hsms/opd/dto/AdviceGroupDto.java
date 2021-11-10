@@ -1,6 +1,6 @@
 package com.egen.hsms.opd.dto;
 
-import com.egen.hsms.opd.entity.ServiceUnit;
+import com.egen.hsms.common.entity.Department;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -10,7 +10,7 @@ public class AdviceGroupDto {
 
     private Long id;
     private String adviceGroupName;
-    private ServiceUnit serviceUnit;
+    private Department department;
     private Integer defaultInd;
     private Integer status;
 

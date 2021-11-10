@@ -3,13 +3,13 @@ package com.egen.hsms.opd.controller;
 import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
-import com.egen.hsms.opd.dto.AdviceGroupSearchDTO;
 import com.egen.hsms.opd.dto.AdviceSetupDto;
-import com.egen.hsms.opd.dto.AdviceSetupSearchDTO;
+import com.egen.hsms.opd.entity.AdviceSetup;
 import com.egen.hsms.opd.service.AdviceSetupService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -114,13 +114,17 @@ public class AdviceSetupController {
         }
     }
 
-    @PostMapping("/setup/advicesetup/search")
-    public ResponseEntity<?> searchAdviceSetupList(@RequestBody AdviceSetupSearchDTO adviceSetupSearchDTO) {
+    @GetMapping("/setup/advicesetup/search")
+    public ResponseEntity<?> searchAdviceSetupList(@RequestParam(required = false) Long departmentId,
+                                                   @RequestParam(required = false) Long adviceGroupId,
+                                                   @RequestParam(defaultValue = "0") Integer page,
+                                                   @RequestParam(defaultValue = "20") Integer size) {
 
         try {
-            logger.info("searching adviceSetup {} ", adviceSetupSearchDTO);
-
-            return responseFactory.getResponse(adviceSetupService.searchAdviceSetupList(adviceSetupSearchDTO));
+            logger.info("departmentId: {}, adviceGroupId: {} ", departmentId, adviceGroupId);
+            Page<AdviceSetup> AdviceSetupList = adviceSetupService
+                    .searchAdviceSetupList(departmentId, adviceGroupId, page, size);
+            return responseFactory.getResponse(AdviceSetupList);
         } catch (Exception e) {
             logger.error("Error in AdviceSetup search {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
