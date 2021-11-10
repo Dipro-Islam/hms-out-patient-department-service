@@ -1,14 +1,12 @@
 package com.egen.hsms.opd.service;
 
+import com.egen.hsms.common.entity.Department;
 import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.common.utill.common.ObjectUtils;
 import com.egen.hsms.opd.dto.AdviceGroupDto;
-import com.egen.hsms.opd.dto.AdviceGroupSearchDTO;
-import com.egen.hsms.opd.dto.BedSearchDTO;
 import com.egen.hsms.opd.entity.AdviceGroup;
-import com.egen.hsms.opd.entity.Bed;
 import com.egen.hsms.opd.entity.QAdviceGroup;
-import com.egen.hsms.opd.entity.QBed;
 import com.egen.hsms.opd.repository.AdviceGroupRepository;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -31,16 +29,23 @@ public class AdviceGroupService {
 
     private final AdviceGroupRepository adviceGroupRepository;
     private final EntityManager entityManager;
+    private final DepartmentRepository departmentRepository;
 
     @Autowired
-    public AdviceGroupService(EntityManager entityManager, AdviceGroupRepository adviceGroupRepository) {
+    public AdviceGroupService(EntityManager entityManager, AdviceGroupRepository adviceGroupRepository,
+                              DepartmentRepository departmentRepository) {
         this.adviceGroupRepository = adviceGroupRepository;
         this.entityManager = entityManager;
+        this.departmentRepository = departmentRepository;
     }
 
     public void saveAdviceGroup(AdviceGroupDto adviceGroupDto) {
+        System.out.println("saving..");
         AdviceGroup adviceGroup = new ModelMapper().map(adviceGroupDto, AdviceGroup.class);
         adviceGroup.setStatus(1);
+        Department department = departmentRepository.findById(adviceGroupDto.getDepartment().getId()).
+                orElseThrow(() -> new NotFoundException(String
+                        .format("Department not found with id[%s]", adviceGroupDto.getDepartment().getId())));
         adviceGroupRepository.save(adviceGroup);
     }
 
@@ -62,7 +67,7 @@ public class AdviceGroupService {
         }
         adviceGroupOptional.ifPresent(adviceGroupUpdate -> {
             adviceGroupUpdate.setAdviceGroupName(adviceGroupDto.getAdviceGroupName());
-            adviceGroupUpdate.setServiceUnit(adviceGroupDto.getServiceUnit());
+            adviceGroupUpdate.setDepartment(adviceGroupDto.getDepartment());
             adviceGroupUpdate.setDefaultInd(ObjectUtils
                     .defaultIfNull(adviceGroupDto.getDefaultInd()));
             adviceGroupUpdate.setStatus(ObjectUtils
@@ -107,16 +112,16 @@ public class AdviceGroupService {
         return adviceGroupRepository.findAll(pageRequest);
     }
 
-    public Page<AdviceGroup> searchAdviceGroupList(AdviceGroupSearchDTO adviceGroupSearchDTO) {
+    public Page<AdviceGroup> searchAdviceGroupList(Long departmentId, Integer page, Integer size) {
         final QAdviceGroup adviceGroup = QAdviceGroup.adviceGroup;
         BooleanBuilder whereCondition = new BooleanBuilder();
 
-        if (Objects.nonNull(adviceGroupSearchDTO.getServiceUnitId())) {
-            whereCondition.and(adviceGroup.serviceUnit.id.eq(adviceGroupSearchDTO.getServiceUnitId()));
+        if (Objects.nonNull(departmentId)) {
+            whereCondition.and(adviceGroup.department.id.eq(departmentId));
         }
 
 
-        Pageable pageable = PageRequest.of(adviceGroupSearchDTO.getPage(), adviceGroupSearchDTO.getSize());
+        Pageable pageable = PageRequest.of(page, size);
         final JPAQuery<AdviceGroup> query = new JPAQuery<>(entityManager);
         query.from(adviceGroup)
                 .orderBy(adviceGroup.id.desc())

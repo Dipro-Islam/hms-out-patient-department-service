@@ -1,12 +1,17 @@
 package com.egen.hsms.opd.service;
 
+import com.egen.hsms.common.entity.Department;
 import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.common.utill.common.ObjectUtils;
 import com.egen.hsms.opd.dto.AdviceSetupDto;
-import com.egen.hsms.opd.dto.AdviceSetupSearchDTO;
+import com.egen.hsms.opd.entity.AdviceGroup;
 import com.egen.hsms.opd.entity.AdviceSetup;
+import com.egen.hsms.opd.entity.PrescriptionLookupList;
 import com.egen.hsms.opd.entity.QAdviceSetup;
+import com.egen.hsms.opd.repository.AdviceGroupRepository;
 import com.egen.hsms.opd.repository.AdviceSetupRepository;
+import com.egen.hsms.opd.repository.PrescriptionLookupListRepository;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import org.modelmapper.ModelMapper;
@@ -28,17 +33,39 @@ public class AdviceSetupService {
 
     private final AdviceSetupRepository adviceSetupRepository;
     private final EntityManager entityManager;
+    private final AdviceGroupRepository adviceGroupRepository;
+    private final PrescriptionLookupListRepository prescriptionLookupListRepository;
+    private final DepartmentRepository departmentRepository;
 
     @Autowired
-    public AdviceSetupService(EntityManager entityManager, AdviceSetupRepository adviceSetupRepository) {
+    public AdviceSetupService(EntityManager entityManager, AdviceSetupRepository adviceSetupRepository,
+                              AdviceGroupRepository adviceGroupRepository,
+                              PrescriptionLookupListRepository prescriptionLookupListRepository,
+                              DepartmentRepository departmentRepository
+    ) {
         this.adviceSetupRepository = adviceSetupRepository;
         this.entityManager = entityManager;
+        this.prescriptionLookupListRepository = prescriptionLookupListRepository;
+        this.adviceGroupRepository = adviceGroupRepository;
+        this.departmentRepository = departmentRepository;
     }
 
-    public void saveAdviceSetup(AdviceSetupDto adviceSetupDto) {
+    public AdviceSetup saveAdviceSetup(AdviceSetupDto adviceSetupDto) {
         AdviceSetup adviceSetup = new ModelMapper().map(adviceSetupDto, AdviceSetup.class);
         adviceSetup.setStatus(1);
-        adviceSetupRepository.save(adviceSetup);
+        AdviceGroup adviceGroup = adviceGroupRepository.findById(adviceSetupDto.getAdviceGroup().getId()).
+                orElseThrow(() -> new NotFoundException(String
+                .format("Advice Group not found with id[%s]", adviceSetupDto.getAdviceGroup().getId())));
+        PrescriptionLookupList prescriptionLookupList = prescriptionLookupListRepository.findById(adviceSetupDto.
+                getPrescriptionLookupList().getId()).
+                orElseThrow(() -> new NotFoundException(String
+                        .format("Prescription LookupList not found with id[%s]", adviceSetupDto.getPrescriptionLookupList().getId())));
+        Department department = departmentRepository.findById(adviceSetupDto.
+                        getDepartment().getId()).
+                orElseThrow(() -> new NotFoundException(String
+                        .format("Department not found with id[%s]", adviceSetupDto.getDepartment().getId())));
+        return adviceSetupRepository.save(adviceSetup);
+
     }
 
     public AdviceSetupDto getAdviceSetupById(Long id) {
@@ -60,8 +87,8 @@ public class AdviceSetupService {
         adviceSetupOptional.ifPresent(adviceSetupUpdate -> {
             adviceSetupUpdate.setAdviceGroup(adviceSetupDto.getAdviceGroup());
             adviceSetupUpdate.setPrescriptionLookupList(adviceSetupDto.getPrescriptionLookupList());
-            adviceSetupUpdate.setServiceUnit(ObjectUtils
-                    .defaultIfNull(adviceSetupDto.getServiceUnit()));
+            adviceSetupUpdate.setDepartment(ObjectUtils
+                    .defaultIfNull(adviceSetupDto.getDepartment()));
             adviceSetupUpdate.setStatus(ObjectUtils
                     .requireNonNullElse(adviceSetupDto.getStatus(), 1));
             adviceSetupRepository.save(adviceSetupUpdate);
@@ -104,20 +131,20 @@ public class AdviceSetupService {
         return adviceSetupRepository.findAll(pageRequest);
     }
 
-    public Page<AdviceSetup> searchAdviceSetupList(AdviceSetupSearchDTO adviceSetupSearchDTO) {
+    public Page<AdviceSetup> searchAdviceSetupList(Long departmentId,Long adviceGroupId, Integer page, Integer size) {
         final QAdviceSetup adviceSetup = QAdviceSetup.adviceSetup;
         BooleanBuilder whereCondition = new BooleanBuilder();
 
-        if (Objects.nonNull(adviceSetupSearchDTO.getServiceUnitId())) {
-            whereCondition.and(adviceSetup.serviceUnit.id.eq(adviceSetupSearchDTO.getServiceUnitId()));
+        if (Objects.nonNull(departmentId)) {
+            whereCondition.and(adviceSetup.department.id.eq(departmentId));
         }
 
-        if (Objects.nonNull(adviceSetupSearchDTO.getAdviceGroupId())) {
-            whereCondition.and(adviceSetup.adviceGroup.id.eq(adviceSetupSearchDTO.getAdviceGroupId()));
+        if (Objects.nonNull(adviceGroupId)) {
+            whereCondition.and(adviceSetup.adviceGroup.id.eq(adviceGroupId));
         }
 
 
-        Pageable pageable = PageRequest.of(adviceSetupSearchDTO.getPage(), adviceSetupSearchDTO.getSize());
+        Pageable pageable = PageRequest.of(page, size);
         final JPAQuery<AdviceSetup> query = new JPAQuery<>(entityManager);
         query.from(adviceSetup)
                 .orderBy(adviceSetup.id.desc())
