@@ -5,6 +5,7 @@ import javax.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.dto.PackTypeEntryDto;
@@ -27,6 +28,7 @@ public class PackTypeEntryController {
     }
 
     @PostMapping("/setup/packtype-entry")
+    @PreAuthorize("hasAnyRole('MANAGE_PATHOLOGY')")
     public ResponseEntity<?> saveOrUpdate(@Valid @RequestBody PackTypeEntryDto packTypeEntryDto) {
 
         try {
@@ -40,6 +42,7 @@ public class PackTypeEntryController {
     }
 
     @GetMapping("/setup/packtype-entry/get-all-without-pagination")
+    @PreAuthorize("hasAnyRole('MANAGE_PATHOLOGY')")
     public ResponseEntity<?> getAll() {
 
         try {
@@ -51,6 +54,7 @@ public class PackTypeEntryController {
     }
 
     @GetMapping("/setup/packtype-entry/get-all-with-pagination")
+    @PreAuthorize("hasAnyRole('MANAGE_PATHOLOGY')")
     public ResponseEntity<?> getAll(@RequestParam(defaultValue = "0") Integer page,
                                     @RequestParam(defaultValue = "10") Integer size) {
 
@@ -76,6 +80,7 @@ public class PackTypeEntryController {
 //    }
 
     @DeleteMapping("/setup/packtype-entry/delete/{id}")
+    @PreAuthorize("hasAnyRole('MANAGE_PATHOLOGY')")
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
 
         try {

@@ -8,6 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -31,6 +32,7 @@ public class RadiologyTestItemController {
 
 
     @PostMapping("/save")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> save(@Valid @RequestBody RadiologyTestItemDTO dto) {
 
         try {
@@ -44,6 +46,7 @@ public class RadiologyTestItemController {
     }
 
     @PutMapping("/update")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> update(@Valid @RequestBody RadiologyTestItemDTO dto) {
 
         try {
@@ -57,6 +60,7 @@ public class RadiologyTestItemController {
 
 
     @DeleteMapping("/delete/by/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> delete(@PathVariable("id") Long id) {
 
         try {
@@ -70,6 +74,7 @@ public class RadiologyTestItemController {
 
 
     @GetMapping("/by/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> getById(@PathVariable("id") Long id) {
 
         try {
@@ -84,6 +89,7 @@ public class RadiologyTestItemController {
 
 
     @GetMapping("/all")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> getAll(@RequestParam int page, @RequestParam int size) {
 
         try {

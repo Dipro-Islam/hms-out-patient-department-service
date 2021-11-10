@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -20,7 +21,6 @@ import static com.egen.hsms.opd.util.StaticData.*;
 
 @RestController
 @RequestMapping("/v1/ward")
-
 public class WardController {
 
     private static final Logger logger = LoggerFactory.getLogger(WardController.class);
@@ -36,6 +36,7 @@ public class WardController {
     }
 
     @PostMapping("/ward")
+    @PreAuthorize("hasRole('ROLE_MANAGE_WARD')")
     public ResponseEntity<Object> save(@Valid @RequestBody WardDTO wardDTO) {
 
         try {
@@ -51,6 +52,7 @@ public class WardController {
 
 
     @GetMapping("/ward/all")
+    @PreAuthorize("hasRole('ROLE_MANAGE_WARD')")
     public ResponseEntity<?> getAll(@RequestParam(required = false) String searchTerm,
                                     @RequestParam(defaultValue = "0") int page,
                                     @RequestParam(defaultValue = "10") int size) {
@@ -66,6 +68,7 @@ public class WardController {
 
 
     @GetMapping("/by/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_WARD')")
     public ResponseEntity<Object> getById(@PathVariable("id") Long id) {
 
         try {
@@ -79,6 +82,7 @@ public class WardController {
     }
 
     @GetMapping("/search/by/WardName")
+    @PreAuthorize("hasRole('ROLE_MANAGE_WARD')")
     public ResponseEntity<Object> searchWardByName(@RequestParam String wardName) {
 
         try {
@@ -95,6 +99,7 @@ public class WardController {
 
 
     @PutMapping("/update")
+    @PreAuthorize("hasRole('ROLE_MANAGE_WARD')")
     public ResponseEntity<Object> updateWard(@Valid @RequestBody WardDTO wardDTO) {
 
 
@@ -111,6 +116,7 @@ public class WardController {
 
 
     @DeleteMapping("/delete/by/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_WARD')")
     public ResponseEntity<Object> deleteWard(@PathVariable Long id) {
 
         try {
@@ -125,6 +131,7 @@ public class WardController {
 
 
     @GetMapping("/view")
+    @PreAuthorize("hasRole('ROLE_MANAGE_WARD')")
     public ResponseEntity<Object> getWardRoomServiceUnitData() {
 
         try {

@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -33,6 +34,7 @@ public class AdviceSetupController {
     }
 
     @PostMapping("/setup/advicesetup")
+    @PreAuthorize("hasAnyRole('ROLE_MANAGE_ADVICE')")
     public ResponseEntity<?> save(@Valid @RequestBody AdviceSetupDto adviceSetupDto) {
 
         try {
@@ -46,6 +48,7 @@ public class AdviceSetupController {
     }
 
     @GetMapping("/setup/advicesetup/{id}")
+    @PreAuthorize("hasAnyRole('ROLE_MANAGE_ADVICE')")
     public ResponseEntity<?> getById(@PathVariable("id") Long id) {
 
         try {
@@ -62,6 +65,7 @@ public class AdviceSetupController {
     }
 
     @PutMapping("/setup/advicesetup/{id}")
+    @PreAuthorize("hasAnyRole('ROLE_MANAGE_ADVICE')")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
                                     @Valid @RequestBody AdviceSetupDto adviceSetupDto) {
 
@@ -76,6 +80,7 @@ public class AdviceSetupController {
 
 
     @DeleteMapping("/setup/advicesetup/{id}")
+    @PreAuthorize("hasAnyRole('ROLE_MANAGE_ADVICE')")
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
         try {
             adviceSetupService.changeAdviceSetupStatus(id);
@@ -88,6 +93,7 @@ public class AdviceSetupController {
 
 
     @GetMapping("/setup/advicesetup-active/all")
+    @PreAuthorize("hasAnyRole('ROLE_MANAGE_ADVICE')")
     public ResponseEntity<?> getAllActive() {
         try {
             return responseFactory.getResponse(adviceSetupService.findAllActiveAdviceSetup());
@@ -99,6 +105,7 @@ public class AdviceSetupController {
 
 
     @GetMapping("/setup/advicesetup-active")
+    @PreAuthorize("hasAnyRole('ROLE_MANAGE_ADVICE')")
     public ResponseEntity<?> getAllActive(@RequestParam(required = false) Integer page,
                                           @RequestParam(required = false) Integer size) {
 
@@ -115,6 +122,7 @@ public class AdviceSetupController {
     }
 
     @GetMapping("/setup/advicesetup/search")
+    @PreAuthorize("hasAnyRole('ROLE_MANAGE_ADVICE')")
     public ResponseEntity<?> searchAdviceSetupList(@RequestParam(required = false) Long departmentId,
                                                    @RequestParam(required = false) Long adviceGroupId,
                                                    @RequestParam(defaultValue = "0") Integer page,

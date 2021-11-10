@@ -8,6 +8,7 @@ import com.egen.hsms.opd.service.SupplierService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -33,6 +34,7 @@ public class SupplierController {
     }
 
     @GetMapping("/get-all-with-pagination")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATHOLOGY')")
     public ResponseEntity<?> getAllWithPagination(@RequestParam(defaultValue = "0") Integer page,
                                                   @RequestParam(defaultValue = "10") Integer size) {
         try {
@@ -44,6 +46,7 @@ public class SupplierController {
     }
 
     @GetMapping("/get-all-without-pagination")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATHOLOGY')")
     public ResponseEntity<?> getAllWithoutPagination() {
         try {
             return supplierService.getAllWithoutPagination();
@@ -54,6 +57,7 @@ public class SupplierController {
     }
 
     @DeleteMapping("/delete-supplier/{supplierId}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATHOLOGY')")
     public ResponseEntity<?> deleteSupplier(@PathVariable("supplierId") Long supplierId) {
         try {
             return responseFactory.getResponse(supplierService.deleteSupplier(supplierId));

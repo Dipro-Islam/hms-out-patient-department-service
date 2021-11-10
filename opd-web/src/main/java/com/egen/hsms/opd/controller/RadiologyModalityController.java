@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -31,6 +32,7 @@ public class RadiologyModalityController {
     }
 
     @PostMapping("/save")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> save(@Valid @RequestBody RadiologyModalityDto dto) {
 
         try {
@@ -44,6 +46,7 @@ public class RadiologyModalityController {
     }
 
     @PutMapping("/update")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> update(@Valid @RequestBody RadiologyModalityDto dto) {
 
         try {
@@ -59,6 +62,7 @@ public class RadiologyModalityController {
 
 
     @DeleteMapping("/delete/by/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> delete(@PathVariable("id") Long id) {
 
         try {
@@ -71,6 +75,7 @@ public class RadiologyModalityController {
     }
 
     @GetMapping("/by/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> getById(@PathVariable("id") Long id) {
 
         try {
@@ -85,6 +90,7 @@ public class RadiologyModalityController {
     }
 
     @GetMapping("/all")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> getAll(@RequestParam int page, @RequestParam int size) {
 
         try {

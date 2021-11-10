@@ -7,6 +7,7 @@ import com.egen.hsms.opd.service.PathologyService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -31,6 +32,7 @@ public class PathologyItemController {
     }
 
     @PostMapping("/save")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATHOLOGY')")
     public ResponseEntity<?> save(@RequestBody @Valid PathologyItemDto pathologyItemDto) {
         try {
             PathologyItem pathologyItem = pathologyService.save(pathologyItemDto);
@@ -42,6 +44,7 @@ public class PathologyItemController {
     }
 
     @PutMapping("/update")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATHOLOGY')")
     public ResponseEntity<?> update(@RequestBody @Valid PathologyItemDto pathologyItemDto) {//where is @valid
         try {
             PathologyItem pathologyItem = pathologyService.update(pathologyItemDto);
@@ -53,6 +56,7 @@ public class PathologyItemController {
     }
 
     @GetMapping("/get-all")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATHOLOGY')")
     public ResponseEntity<?> getAll(@RequestParam(defaultValue = "0") Integer page,
                                     @RequestParam(defaultValue = "10") Integer size) {
         try {
@@ -64,6 +68,7 @@ public class PathologyItemController {
     }
 
     @DeleteMapping("/delete/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATHOLOGY')")
     public ResponseEntity<?> delete(@PathVariable("id") String id) {
         try {
             return pathologyService.delete(id);
@@ -74,6 +79,7 @@ public class PathologyItemController {
     }
 
     @PostMapping("/search-pathology-item")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATHOLOGY')")
     public ResponseEntity<?> searchAll(@RequestBody Map<String, String> dMap) {
         try {
             return responseFactory.getResponse(pathologyService.search(dMap));
