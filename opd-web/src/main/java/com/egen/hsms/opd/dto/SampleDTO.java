@@ -11,4 +11,6 @@ public class SampleDTO {
     @NotEmpty
     private String sampleName;
     private Integer status;
+
+
 }

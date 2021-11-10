@@ -4,7 +4,9 @@ import com.egen.hsms.common.entity.Department;
 import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.opd.dto.RadiologyItemResponseDto;
 import com.egen.hsms.opd.dto.RadiologyTestItemDTO;
-import com.egen.hsms.opd.entity.*;
+import com.egen.hsms.opd.entity.PathologyItem;
+import com.egen.hsms.opd.entity.ReportHeaderEnum;
+import com.egen.hsms.opd.entity.SGCItemType;
 import com.egen.hsms.opd.repository.PathologyItemRepository;
 import com.egen.hsms.opd.repository.SGCItemTypeRepository;
 import lombok.extern.slf4j.Slf4j;
@@ -12,13 +14,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityNotFoundException;
 import javax.ws.rs.BadRequestException;
 import java.util.Objects;
+
+import static com.egen.hsms.opd.util.StaticData.*;
 
 @Service
 @Transactional
@@ -47,7 +50,7 @@ public class RadiologyTestItemService {
         SGCItemType sgcItemType = sgcItemTypeRepository.findByItemTypeUid("RAD");
         if (!Objects.isNull(radiologyDTO.getServiceUnitPkNo())) {
             department = departmentRepository.findById(radiologyDTO.getServiceUnitPkNo()).orElseThrow(
-                    () -> new EntityNotFoundException("Department with this id is not found!")
+                    () -> new EntityNotFoundException(DEPARTMENT_NOT_FOUND)
             );
         }
 
@@ -79,7 +82,7 @@ public class RadiologyTestItemService {
         SGCItemType sgcItemType = sgcItemTypeRepository.findByItemTypeUid("RAD");
         if (!Objects.isNull(radiologyDTO.getServiceUnitPkNo())) {
             department = departmentRepository.findById(radiologyDTO.getServiceUnitPkNo()).orElseThrow(
-                    () -> new EntityNotFoundException("Department with this id is not found!")
+                    () -> new EntityNotFoundException(DEPARTMENT_NOT_FOUND)
             );
         }
 
@@ -105,19 +108,19 @@ public class RadiologyTestItemService {
 
     public void delete(Long id) {
         PathologyItem pathologyItem = pathologyItemRepository.findById(id).orElseThrow(
-                () -> new EntityNotFoundException("Radiology Item with this ID is not fond")
+                () -> new EntityNotFoundException(RADIOLOGY_NOT_FOUND)
         );
         if (pathologyItem.getStatus() == 1) {
             pathologyItem.setStatus(0);
         } else {
-            throw new BadRequestException("This Radiology item already deleted");
+            throw new BadRequestException(RADIOLOGY_ALREADY_DELETED);
         }
         pathologyItemRepository.save(pathologyItem);
     }
 
     public RadiologyTestItemDTO getById(Long id) {
         PathologyItem pathologyItem = pathologyItemRepository.findById(id).orElseThrow(
-                () -> new EntityNotFoundException("Radiology Item with this ID is not fond")
+                () -> new EntityNotFoundException(RADIOLOGY_NOT_FOUND)
         );
         RadiologyTestItemDTO dto = new RadiologyTestItemDTO();
         dto.setItemName(pathologyItem.getItemName());

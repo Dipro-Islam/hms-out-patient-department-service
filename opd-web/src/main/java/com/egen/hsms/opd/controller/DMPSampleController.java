@@ -59,7 +59,7 @@ public class DMPSampleController {
 
     }
 
-    @PutMapping("/delete/by/{id}")
+    @DeleteMapping("/delete/by/{id}")
     public ResponseEntity<Object> deleteSample(@PathVariable("id") Long id) {
 
         try {
