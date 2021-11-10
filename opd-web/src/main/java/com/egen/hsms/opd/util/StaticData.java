@@ -2,28 +2,28 @@ package com.egen.hsms.opd.util;
 
 public interface StaticData {
 
-    static final String HOSPITAL_DATA_SAVE_MESSAGE = "Hospital data saved successfully";
+     String HOSPITAL_DATA_SAVE_MESSAGE = "Hospital data saved successfully";
 
-    static final String LOGGER_SAVE_ERROR_MESSAGE = "Error while save hospital data {}";
+     String LOGGER_SAVE_ERROR_MESSAGE = "Error while save hospital data {}";
 
-    static final String LOGGER_GET_ALL_DATA = "Error while get all hospital data {}";
+     String LOGGER_GET_ALL_DATA = "Error while get all hospital data {}";
 
-    static final String LOGGER_GET_DATA = "Error while get hospital data {}";
+     String LOGGER_GET_DATA = "Error while get hospital data {}";
 
-    static final String HOSPITAL_DATA_UPDATE = "Hospital Data updated successfully";
+     String HOSPITAL_DATA_UPDATE = "Hospital Data updated successfully";
 
-    static final String LOGGER_UPDATE_HOSPITAL_DATA = "Error while update hospital data {}";
+     String LOGGER_UPDATE_HOSPITAL_DATA = "Error while update hospital data {}";
 
-    static final String HOSPITAL_DATA_DELETE = "Hospital Data deleted!";
+     String HOSPITAL_DATA_DELETE = "Hospital Data deleted!";
 
-    static final String LOGGER_UPDATE_ERROR = "Error while delete hospital data {}";
+     String LOGGER_UPDATE_ERROR = "Error while delete hospital data {}";
 
-    static final String ERROR = "Error";
+     String ERROR = "Error";
 
     //====================== Service Error Message =========================
-    static final String HOSPITAL_DATA_SAVE_ERROR_MESSAGE = "Entered HospitalPk/email values are null";
+     String HOSPITAL_DATA_SAVE_ERROR_MESSAGE = "Entered HospitalPk/email values are null";
 
-    static final String ENTITY_NOT_FOUND = "Hospital Entity with this Id is not found";
+     String ENTITY_NOT_FOUND = "Hospital Entity with this Id is not found";
 
 
     //===================== DMP Sample ============
@@ -57,4 +57,40 @@ public interface StaticData {
     String WARD_DATA_UPDATE = "Ward data updated successfully";
     String WARD_DATA_UPDATE_ERROR_MESSAGE = "Error occurred while update ward data {}";
 
+
+    //========================Radiology Test, Radiology Modality and Modality Type=====================
+    String RADIOLOGY_SAVE = "Radiology test data saved successfully";
+    String RADIOLOGY_UPDATE = "Radiology test data update successfully";
+    String RADIOLOGY_DELETE = "Radiology test data deleted";
+    String RADIOLOGY_SAVE_ERROR = "Error occurred while saving radiology test data {}!";
+    String RADIOLOGY_UPDATE_ERROR = "Error occurred while updating radiology test data {}!";
+    String RADIOLOGY_DELETE_ERROR = "Error occurred while deleting radiology test data {}!";
+    String RADIOLOGY_DATA_RETRIEVE_ERROR_MESSAGE = "Error while retrieving Radiology test data {}";
+    String RADIOLOGY_NOT_FOUND = "Radiology Item with this ID is not fond";
+    String RADIOLOGY_ALREADY_DELETED = "This Radiology item already deleted";
+
+    String RADIOLOGY_MODALITY_SAVE = "Radiology modality data saved successfully";
+    String RADIOLOGY_MODALITY_UPDATE = "Radiology modality data update successfully";
+    String RADIOLOGY_MODALITY_DELETE = "Radiology modality data deleted";
+    String RADIOLOGY_MODALITY_SAVE_ERROR = "Error occurred while saving radiology modality data {}!";
+    String RADIOLOGY_MODALITY_UPDATE_ERROR = "Error occurred while updating radiology modality data {}!";
+    String RADIOLOGY_MODALITY_DELETE_ERROR = "Error occurred while deleting radiology modality data {}!";
+    String RADIOLOGY_MODALITY_DATA_RETRIEVE_ERROR_MESSAGE = "Error while retrieving Radiology modality data {}";
+    String RADIOLOGY_MODALITY_NOT_FOUND = "Radiology Modality with this id is not found!";
+    String SERVICE_ITEM_NOT_FOUND = "Item with this ID is not found!";
+
+    String RADIOLOGY_MODALITY_TYPE_SAVE = "Radiology modality type data saved successfully";
+    String RADIOLOGY_MODALITY_TYPE_UPDATE = "Radiology modality Type data update successfully";
+    String RADIOLOGY_MODALITY_TYPE_DELETE = "Radiology modality type data deleted";
+    String RADIOLOGY_MODALITY_TYPE_SAVE_ERROR = "Error occurred while saving radiology modality type data {}!";
+    String RADIOLOGY_MODALITY_TYPE_UPDATE_ERROR = "Error occurred while updating radiology modality type data {}!";
+    String RADIOLOGY_MODALITY_TYPE_DELETE_ERROR = "Error occurred while deleting radiology modality type data {}!";
+
+    String RADIOLOGY_MODALITY_TYPE_DATA_RETRIEVE_ERROR_MESSAGE = "Error while retrieving Radiology modality type data {}";
+
+
+
+    //================================= Department =========================
+
+    String DEPARTMENT_NOT_FOUND = "Department with this id is not found!";
 }

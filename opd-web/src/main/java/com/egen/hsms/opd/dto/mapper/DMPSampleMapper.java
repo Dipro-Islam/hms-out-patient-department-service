@@ -15,6 +15,7 @@ public class DMPSampleMapper {
         dto.setSampleId(sample.getId());
         dto.setSampleUid(sample.getSampleUid());
         dto.setSampleName(sample.getSampleName());
+        dto.setStatus(sample.getStatus());
         return dto;
     }
 }
