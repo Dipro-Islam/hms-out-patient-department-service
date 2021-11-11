@@ -5,20 +5,19 @@ import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.opd.dto.SGCItemTypeDTO;
 import com.egen.hsms.opd.service.SGCItemTypeService;
 import lombok.extern.slf4j.Slf4j;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
 import javax.validation.Valid;
+
 import static com.egen.hsms.opd.util.StaticData.*;
 
 @ApiSetupController
 @Slf4j
 public class SGCItemTypeController {
 
-    //Logger logger = LoggerFactory.getLogger(SGCItemTypeController.class);
 
     private final SGCItemTypeService itemTypeService;
     private final ApiResponseEntityFactory apiResponse;

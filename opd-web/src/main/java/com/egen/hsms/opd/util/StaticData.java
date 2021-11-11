@@ -93,4 +93,19 @@ public interface StaticData {
     //================================= Department =========================
 
     String DEPARTMENT_NOT_FOUND = "Department with this id is not found!";
+
+    //=============== Drug Disease interaction ====================
+    //================== SGC Item type ================
+    String DRUG_DISEASE_INTERACTION_SAVE = "Drug disease interaction data save successfully";
+    String DRUG_DISEASE_INTERACTION_SAVE_ERROR_MESSAGE = "Error while saving Drug disease interaction data  {}";
+    String DRUG_DISEASE_INTERACTION_UPDATE_MESSAGE = "Drug disease interaction data update successfully";
+    String DRUG_DISEASE_INTERACTION_DELETE_MESSAGE = "Drug disease interaction data delete successfully";
+    String DRUG_DISEASE_INTERACTION_ERROR_UPDATE_MESSAGE = "Error while updating Drug disease interaction data  {}";
+    String DRUG_DISEASE_INTERACTION_ERROR_DELETE_MESSAGE = "Error while delete Drug disease interaction data  {}";
+    String DRUG_DISEASE_INTERACTION_RETRIEVE_ERROR_MESSAGE = "Error while retrieving Drug disease interaction data  {}";
+    String DRUG_DISEASE_INTERACTION_ALL_DATA_RETRIEVE_ERROR = "Error while retrieving all Drug disease interaction data  {}";
+
+
+
+
 }

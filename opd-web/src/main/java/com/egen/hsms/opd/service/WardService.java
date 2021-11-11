@@ -8,6 +8,7 @@ import com.egen.hsms.opd.entity.Ward;
 import com.egen.hsms.opd.repository.WardRepository;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
@@ -28,10 +29,9 @@ import java.util.stream.Collectors;
 import static com.egen.hsms.opd.util.StaticData.*;
 
 @Service
+@Slf4j
 @Transactional
 public class WardService {
-
-    private static final Logger logger = LoggerFactory.getLogger(WardService.class);
 
     private final EntityManager entityManager;
     private final WardRepository wardRepository;
