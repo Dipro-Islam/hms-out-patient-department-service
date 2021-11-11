@@ -48,9 +48,9 @@ public class RadiologyTestItemController {
         }
     }
 
-
     @PutMapping("/item")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
+
     public ResponseEntity<Object> update(@Valid @RequestBody RadiologyTestItemDTO dto) {
 
         try {
@@ -61,7 +61,6 @@ public class RadiologyTestItemController {
             return apiResponse.errorResponse(ERROR, e);
         }
     }
-
 
     @DeleteMapping("/item/{id}")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
@@ -75,8 +74,6 @@ public class RadiologyTestItemController {
             return apiResponse.errorResponse(ERROR, e);
         }
     }
-
-
 
     @GetMapping("/item/{id}")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
@@ -92,8 +89,6 @@ public class RadiologyTestItemController {
         }
     }
 
-
-
     @GetMapping("/item")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> getAll(@RequestParam int page, @RequestParam int size) {
@@ -108,8 +103,8 @@ public class RadiologyTestItemController {
         }
     }
 
-
-    @GetMapping("/item/list")
+    @GetMapping("/radiology/item/list")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> getAll() {
 
         try {
@@ -122,6 +117,7 @@ public class RadiologyTestItemController {
         }
 
     }
+
 
 
 }
