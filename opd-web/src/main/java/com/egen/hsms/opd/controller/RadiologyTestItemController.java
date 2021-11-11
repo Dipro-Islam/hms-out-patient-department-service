@@ -1,5 +1,6 @@
 package com.egen.hsms.opd.controller;
 
+import com.egen.hsms.annotation.ApiSetupController;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.opd.dto.RadiologyItemResponseDto;
 import com.egen.hsms.opd.dto.RadiologyTestItemDTO;
@@ -13,10 +14,12 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 
+import java.util.List;
+
 import static com.egen.hsms.opd.util.StaticData.*;
 
 @RestController
-@RequestMapping("/radiology/test")
+@ApiSetupController
 @Slf4j
 public class RadiologyTestItemController {
 
@@ -31,7 +34,7 @@ public class RadiologyTestItemController {
     }
 
 
-    @PostMapping("/save")
+    @PostMapping("/save/radiology/item")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> save(@Valid @RequestBody RadiologyTestItemDTO dto) {
 
@@ -45,7 +48,7 @@ public class RadiologyTestItemController {
         }
     }
 
-    @PutMapping("/update")
+    @PutMapping("/update/radiology/item")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> update(@Valid @RequestBody RadiologyTestItemDTO dto) {
 
@@ -59,7 +62,7 @@ public class RadiologyTestItemController {
     }
 
 
-    @DeleteMapping("/delete/by/{id}")
+    @DeleteMapping("/radiology/item/delete/by/{id}")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> delete(@PathVariable("id") Long id) {
 
@@ -73,7 +76,7 @@ public class RadiologyTestItemController {
     }
 
 
-    @GetMapping("/by/{id}")
+    @GetMapping("/radiology/item/by/{id}")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> getById(@PathVariable("id") Long id) {
 
@@ -88,12 +91,27 @@ public class RadiologyTestItemController {
     }
 
 
-    @GetMapping("/all")
+    @GetMapping("/radiology/item/all")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> getAll(@RequestParam int page, @RequestParam int size) {
 
         try {
             Page<RadiologyItemResponseDto> radiologyTestItemList = radiologyTestItemService.getAllRadiologyItem(page, size);
+            return apiResponse.getResponse(radiologyTestItemList);
+        } catch (Exception e) {
+
+            log.error(RADIOLOGY_DATA_RETRIEVE_ERROR_MESSAGE, e.getMessage());
+            return apiResponse.errorResponse(ERROR, e);
+        }
+    }
+
+
+
+    @GetMapping("/radiology/item/list")
+    public ResponseEntity<Object> getAll() {
+
+        try {
+            List<RadiologyItemResponseDto> radiologyTestItemList = radiologyTestItemService.getAllRadiologyItem();
             return apiResponse.getResponse(radiologyTestItemList);
         } catch (Exception e) {
 

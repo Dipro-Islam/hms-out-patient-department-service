@@ -22,6 +22,7 @@ public class WardMapper {
         dto.setEmrInd(ward.getEmrInd());
         dto.setVipInd(ward.getVipInd());
         dto.setGender(ward.getGender());
+//        dto.setRoomName();
         return dto;
     }
 
@@ -32,7 +33,13 @@ public class WardMapper {
         dto.setId(ward.getId());
         dto.setWardUid(ward.getWardUid());
         dto.setWardName(ward.getWardName());
-
+        dto.setCcuInd(ward.getCcuInd());
+        dto.setIcuInd(ward.getIcuInd());
+        dto.setNicuInd(ward.getNicuInd());
+        dto.setHduInd(ward.getHduInd());
+        dto.setEmrInd(ward.getEmrInd());
+        dto.setVipInd(ward.getVipInd());
+        dto.setGender(ward.getGender());
         return dto;
     }
 }
