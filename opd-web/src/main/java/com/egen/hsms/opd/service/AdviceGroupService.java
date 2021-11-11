@@ -39,13 +39,14 @@ public class AdviceGroupService {
         this.departmentRepository = departmentRepository;
     }
 
-    public AdviceGroup saveAdviceGroup(AdviceGroupDto adviceGroupDto) {
+    public void saveAdviceGroup(AdviceGroupDto adviceGroupDto) {
+        System.out.println("saving..");
         AdviceGroup adviceGroup = new ModelMapper().map(adviceGroupDto, AdviceGroup.class);
         adviceGroup.setStatus(1);
-        departmentRepository.findById(adviceGroupDto.getDepartment().getId()).
+        Department department = departmentRepository.findById(adviceGroupDto.getDepartment().getId()).
                 orElseThrow(() -> new NotFoundException(String
                         .format("Department not found with id[%s]", adviceGroupDto.getDepartment().getId())));
-        return adviceGroupRepository.save(adviceGroup);
+        adviceGroupRepository.save(adviceGroup);
     }
 
     public AdviceGroupDto getAdviceGroupById(Long id) {
@@ -58,27 +59,21 @@ public class AdviceGroupService {
                 .orElse(new AdviceGroupDto());
     }
 
-    public AdviceGroup updateAdviceGroup(Long id, AdviceGroupDto adviceGroupDto) {
+    public void updateAdviceGroup(Long id, AdviceGroupDto adviceGroupDto) {
         Optional<AdviceGroup> adviceGroupOptional = adviceGroupRepository.findById(id);
         if (!adviceGroupOptional.isPresent()) {
             throw new NotFoundException(String
                     .format("Advice Group not found with id %s", id));
         }
-        departmentRepository.findById(adviceGroupDto.getDepartment().getId()).
-                orElseThrow(() -> new NotFoundException(String
-                        .format("Department not found with id[%s]", adviceGroupDto.getDepartment().getId())));
-
-        return adviceGroupOptional
-                .map( adviceGroupUpdate -> {
-                    adviceGroupUpdate.setAdviceGroupName(adviceGroupDto.getAdviceGroupName());
-                    adviceGroupUpdate.setDepartment(adviceGroupDto.getDepartment());
-                    adviceGroupUpdate.setDefaultInd(ObjectUtils
-                            .defaultIfNull(adviceGroupDto.getDefaultInd()));
-                    adviceGroupUpdate.setStatus(ObjectUtils
-                            .requireNonNullElse(adviceGroupDto.getStatus(), 1));
-                    return adviceGroupRepository.save(adviceGroupUpdate);
-                })
-                .orElseThrow(() -> new RuntimeException("No data found"));
+        adviceGroupOptional.ifPresent(adviceGroupUpdate -> {
+            adviceGroupUpdate.setAdviceGroupName(adviceGroupDto.getAdviceGroupName());
+            adviceGroupUpdate.setDepartment(adviceGroupDto.getDepartment());
+            adviceGroupUpdate.setDefaultInd(ObjectUtils
+                    .defaultIfNull(adviceGroupDto.getDefaultInd()));
+            adviceGroupUpdate.setStatus(ObjectUtils
+                    .requireNonNullElse(adviceGroupDto.getStatus(), 1));
+            adviceGroupRepository.save(adviceGroupUpdate);
+        });
     }
 
 

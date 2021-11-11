@@ -1,10 +1,13 @@
 package com.egen.hsms.opd.service;
 
+import com.egen.hsms.common.entity.Department;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.common.utill.common.ObjectUtils;
 import com.egen.hsms.opd.dto.AdviceSetupDto;
+import com.egen.hsms.opd.entity.AdviceGroup;
 import com.egen.hsms.opd.entity.AdviceSetup;
+import com.egen.hsms.opd.entity.PrescriptionLookupList;
 import com.egen.hsms.opd.entity.QAdviceSetup;
 import com.egen.hsms.opd.repository.AdviceGroupRepository;
 import com.egen.hsms.opd.repository.AdviceSetupRepository;
@@ -50,13 +53,15 @@ public class AdviceSetupService {
     public AdviceSetup saveAdviceSetup(AdviceSetupDto adviceSetupDto) {
         AdviceSetup adviceSetup = new ModelMapper().map(adviceSetupDto, AdviceSetup.class);
         adviceSetup.setStatus(1);
-        adviceGroupRepository.findById(adviceSetupDto.getAdviceGroup().getId()).
+        AdviceGroup adviceGroup = adviceGroupRepository.findById(adviceSetupDto.getAdviceGroup().getId()).
                 orElseThrow(() -> new NotFoundException(String
                 .format("Advice Group not found with id[%s]", adviceSetupDto.getAdviceGroup().getId())));
-        prescriptionLookupListRepository.findById(adviceSetupDto.getPrescriptionLookupList().getId()).
+        PrescriptionLookupList prescriptionLookupList = prescriptionLookupListRepository.findById(adviceSetupDto.
+                getPrescriptionLookupList().getId()).
                 orElseThrow(() -> new NotFoundException(String
                         .format("Prescription LookupList not found with id[%s]", adviceSetupDto.getPrescriptionLookupList().getId())));
-        departmentRepository.findById(adviceSetupDto.getDepartment().getId()).
+        Department department = departmentRepository.findById(adviceSetupDto.
+                        getDepartment().getId()).
                 orElseThrow(() -> new NotFoundException(String
                         .format("Department not found with id[%s]", adviceSetupDto.getDepartment().getId())));
         return adviceSetupRepository.save(adviceSetup);
@@ -73,43 +78,21 @@ public class AdviceSetupService {
                 .orElse(new AdviceSetupDto());
     }
 
-    public AdviceSetup updateAdviceSetup(Long id, AdviceSetupDto adviceSetupDto) {
+    public void updateAdviceSetup(Long id, AdviceSetupDto adviceSetupDto) {
         Optional<AdviceSetup> adviceSetupOptional = adviceSetupRepository.findById(id);
         if (!adviceSetupOptional.isPresent()) {
             throw new NotFoundException(String
                     .format("Advice Setup not found with id %s", id));
         }
-        adviceGroupRepository.findById(adviceSetupDto.getAdviceGroup().getId()).
-                orElseThrow(() -> new NotFoundException(String
-                        .format("Advice Group not found with id[%s]", adviceSetupDto.getAdviceGroup().getId())));
-        prescriptionLookupListRepository.findById(adviceSetupDto.getPrescriptionLookupList().getId()).
-                orElseThrow(() -> new NotFoundException(String
-                        .format("Prescription LookupList not found with id[%s]", adviceSetupDto.getPrescriptionLookupList().getId())));
-        departmentRepository.findById(adviceSetupDto.getDepartment().getId()).
-                orElseThrow(() -> new NotFoundException(String
-                        .format("Department not found with id[%s]", adviceSetupDto.getDepartment().getId())));
-
-//        adviceSetupOptional.ifPresent(adviceSetupUpdate -> {
-//            adviceSetupUpdate.setAdviceGroup(adviceSetupDto.getAdviceGroup());
-//            adviceSetupUpdate.setPrescriptionLookupList(adviceSetupDto.getPrescriptionLookupList());
-//            adviceSetupUpdate.setDepartment(ObjectUtils
-//                    .defaultIfNull(adviceSetupDto.getDepartment()));
-//            adviceSetupUpdate.setStatus(ObjectUtils
-//                    .requireNonNullElse(adviceSetupDto.getStatus(), 1));
-//            adviceSetupRepository.save(adviceSetupUpdate);
-//        });
-
-        return adviceSetupOptional
-                .map( adviceSetupUpdate -> {
-                    adviceSetupUpdate.setAdviceGroup(adviceSetupDto.getAdviceGroup());
-                    adviceSetupUpdate.setPrescriptionLookupList(adviceSetupDto.getPrescriptionLookupList());
-                    adviceSetupUpdate.setDepartment(ObjectUtils
-                            .defaultIfNull(adviceSetupDto.getDepartment()));
-                    adviceSetupUpdate.setStatus(ObjectUtils
-                            .requireNonNullElse(adviceSetupDto.getStatus(), 1));
-                    return adviceSetupRepository.save(adviceSetupUpdate);
-                })
-                .orElseThrow(() -> new RuntimeException("No data found"));
+        adviceSetupOptional.ifPresent(adviceSetupUpdate -> {
+            adviceSetupUpdate.setAdviceGroup(adviceSetupDto.getAdviceGroup());
+            adviceSetupUpdate.setPrescriptionLookupList(adviceSetupDto.getPrescriptionLookupList());
+            adviceSetupUpdate.setDepartment(ObjectUtils
+                    .defaultIfNull(adviceSetupDto.getDepartment()));
+            adviceSetupUpdate.setStatus(ObjectUtils
+                    .requireNonNullElse(adviceSetupDto.getStatus(), 1));
+            adviceSetupRepository.save(adviceSetupUpdate);
+        });
     }
 
 
