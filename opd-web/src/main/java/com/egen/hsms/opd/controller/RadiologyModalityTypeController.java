@@ -45,7 +45,6 @@ public class RadiologyModalityTypeController {
         }
     }
 
-
     @PutMapping("/modality/type")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> update(@Valid @RequestBody RadiologyModalityTypeDto dto) {
@@ -58,8 +57,6 @@ public class RadiologyModalityTypeController {
             return apiResponse.errorResponse(ERROR, e);
         }
     }
-
-
 
     @DeleteMapping("/modality/type/{id}")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
@@ -87,8 +84,6 @@ public class RadiologyModalityTypeController {
             return apiResponse.errorResponse(ERROR, e);
         }
     }
-
-
 
     @GetMapping("/modality/type")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
