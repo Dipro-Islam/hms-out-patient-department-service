@@ -9,6 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -33,7 +34,8 @@ public class RadiologyTestItemController {
     }
 
 
-    @PostMapping("/save/radiology/item")
+    @PostMapping("/item")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> save(@Valid @RequestBody RadiologyTestItemDTO dto) {
 
         try {
@@ -46,7 +48,9 @@ public class RadiologyTestItemController {
         }
     }
 
-    @PutMapping("/update/radiology/item")
+
+    @PutMapping("/item")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> update(@Valid @RequestBody RadiologyTestItemDTO dto) {
 
         try {
@@ -59,7 +63,8 @@ public class RadiologyTestItemController {
     }
 
 
-    @DeleteMapping("/radiology/item/delete/by/{id}")
+    @DeleteMapping("/item/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> delete(@PathVariable("id") Long id) {
 
         try {
@@ -72,7 +77,9 @@ public class RadiologyTestItemController {
     }
 
 
-    @GetMapping("/radiology/item/by/{id}")
+
+    @GetMapping("/item/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> getById(@PathVariable("id") Long id) {
 
         try {
@@ -86,7 +93,9 @@ public class RadiologyTestItemController {
     }
 
 
-    @GetMapping("/radiology/item/all")
+
+    @GetMapping("/item")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> getAll(@RequestParam int page, @RequestParam int size) {
 
         try {
@@ -100,8 +109,7 @@ public class RadiologyTestItemController {
     }
 
 
-
-    @GetMapping("/radiology/item/list")
+    @GetMapping("/item/list")
     public ResponseEntity<Object> getAll() {
 
         try {
@@ -114,7 +122,6 @@ public class RadiologyTestItemController {
         }
 
     }
-
 
 
 }

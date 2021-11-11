@@ -33,6 +33,7 @@ public class BedController {
     }
 
     @PostMapping("/setup/bed")
+    @PreAuthorize("hasRole('ROLE_MANAGE_BED')")
     public ResponseEntity<?> save(@Valid @RequestBody BedDTO bedDTO) {
         //System.out.println("saving out"+bedDTO);
         try {
@@ -48,6 +49,7 @@ public class BedController {
     }
 
     @GetMapping("/setup/bed/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_BED')")
     public ResponseEntity<?> getById(@PathVariable("id") Long id) {
 
         try {
@@ -64,6 +66,7 @@ public class BedController {
     }
 
     @PutMapping("/setup/bed/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_BED')")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
                                     @Valid @RequestBody BedDTO bedDTO) {
 
@@ -77,6 +80,7 @@ public class BedController {
     }
 
     @DeleteMapping("/setup/bed/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_BED')")
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
         try {
             bedService.changeBedStatus(id);
@@ -88,6 +92,7 @@ public class BedController {
     }
 
     @GetMapping("/setup/bed-active/all")
+    @PreAuthorize("hasRole('ROLE_MANAGE_BED')")
     public ResponseEntity<?> getAllActive() {
         try {
             return responseFactory.getResponse(bedService.findAllActiveBed());
@@ -98,6 +103,7 @@ public class BedController {
     }
 
     @GetMapping("/setup/bed-active")
+    @PreAuthorize("hasRole('ROLE_MANAGE_BED')")
     public ResponseEntity<?> getAllActive(@RequestParam(required = false) String searchTerm,
                                           @RequestParam(required = false) Integer page,
                                           @RequestParam(required = false) Integer size) {
@@ -116,6 +122,7 @@ public class BedController {
     }
 
     @PostMapping("/setup/bed/search")
+    @PreAuthorize("hasRole('ROLE_MANAGE_BED')")
     public ResponseEntity<?> searchBedList(@RequestBody BedSearchDTO bedSearchDTO) {
 
         try {

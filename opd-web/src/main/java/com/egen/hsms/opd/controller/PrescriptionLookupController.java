@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Objects;
@@ -33,6 +34,7 @@ public class PrescriptionLookupController {
     }
 
     @PostMapping("/setup/preslookup")
+    @PreAuthorize("hasRole('ROLE_MANAGE_LOOKUP')")
     public ResponseEntity<?> save(@Valid @RequestBody PrescriptionLookupDto prescriptionLookupDto) {
     	
         try {
@@ -47,6 +49,7 @@ public class PrescriptionLookupController {
 
 
     @GetMapping("/setup/preslookup/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_LOOKUP')")
     public ResponseEntity<?> getById(@PathVariable("id") Long id) {
 
         try {
@@ -63,6 +66,7 @@ public class PrescriptionLookupController {
     }
 
     @PutMapping("/setup/preslookup/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_LOOKUP')")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
                                     @Valid @RequestBody PrescriptionLookupDto prescriptionLookupDto) {
 
@@ -77,6 +81,7 @@ public class PrescriptionLookupController {
 
 
     @DeleteMapping("/setup/preslookup/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_LOOKUP')")
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
         try {
             prescriptionLookupService.changeLookupStatus(id);
@@ -89,6 +94,7 @@ public class PrescriptionLookupController {
 
 
     @GetMapping("/setup/preslookup-active/all")
+    @PreAuthorize("hasRole('ROLE_MANAGE_LOOKUP')")
     public ResponseEntity<?> getAllActive() {
         try {
             return responseFactory.getResponse(prescriptionLookupService.findAllActiveLookup());
@@ -100,6 +106,7 @@ public class PrescriptionLookupController {
 
 
     @GetMapping("/setup/preslookup-active")
+    @PreAuthorize("hasRole('ROLE_MANAGE_LOOKUP')")
     public ResponseEntity<?> getAllActive(@RequestParam(required = false) String searchTerm,
                                           @RequestParam(required = false) Integer page,
                                           @RequestParam(required = false) Integer size) {

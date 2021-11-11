@@ -8,6 +8,7 @@ import com.egen.hsms.opd.service.GenericService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -22,6 +23,7 @@ public class GenericController {
     private final GenericService genericService;
 
     @PostMapping("/save-generic")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATHOLOGY')")
     public ResponseEntity<?> saveGeneric(@RequestBody @Valid GenericDTO genericDTO) {
         try {
             Generic generic = genericService.saveGeneric(genericDTO);
@@ -33,6 +35,7 @@ public class GenericController {
     }
 
     @GetMapping("/get-all-generic-with-pagination")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATHOLOGY')")
     public ResponseEntity<?> getAllWithPagination(@RequestParam(defaultValue = "0") Integer page,
                                                   @RequestParam(defaultValue = "10") Integer size) {
         try {
@@ -44,6 +47,7 @@ public class GenericController {
     }
 
     @GetMapping("/get-all-generic-without-pagination")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATHOLOGY')")
     public ResponseEntity<?> getAllWithoutPagination() {
         try {
             return genericService.getAllWithoutPagination();

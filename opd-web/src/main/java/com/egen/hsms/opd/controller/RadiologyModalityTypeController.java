@@ -1,5 +1,6 @@
 package com.egen.hsms.opd.controller;
 
+import com.egen.hsms.annotation.ApiSetupController;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.opd.dto.RadiologyModalityTypeDto;
 import com.egen.hsms.opd.dto.RadiologyModalityTypeResponseDto;
@@ -8,6 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -15,7 +17,7 @@ import javax.validation.Valid;
 import static com.egen.hsms.opd.util.StaticData.*;
 
 @RestController
-@RequestMapping("/modality/type")
+@ApiSetupController
 @Slf4j
 public class RadiologyModalityTypeController {
 
@@ -29,7 +31,8 @@ public class RadiologyModalityTypeController {
         this.apiResponse = apiResponse;
     }
 
-    @PostMapping("/save")
+    @PostMapping("/modality/type")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> save(@Valid @RequestBody RadiologyModalityTypeDto dto) {
 
         try {
@@ -43,7 +46,8 @@ public class RadiologyModalityTypeController {
     }
 
 
-    @PutMapping("/update")
+    @PutMapping("/modality/type")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> update(@Valid @RequestBody RadiologyModalityTypeDto dto) {
 
         try {
@@ -57,7 +61,8 @@ public class RadiologyModalityTypeController {
 
 
 
-    @DeleteMapping("/delete/by/{id}")
+    @DeleteMapping("/modality/type/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> delete(@PathVariable("id") Long id) {
 
         try {
@@ -69,7 +74,8 @@ public class RadiologyModalityTypeController {
         }
     }
 
-    @GetMapping("/by/{id}")
+    @GetMapping("/modality/type/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> getById(@PathVariable("id") Long id) {
 
         try {
@@ -84,7 +90,8 @@ public class RadiologyModalityTypeController {
 
 
 
-    @GetMapping("/all")
+    @GetMapping("/modality/type")
+    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> getAll(@RequestParam int page, @RequestParam int size) {
 
         try {

@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 import static com.egen.hsms.opd.util.StaticData.*;
@@ -29,6 +30,7 @@ public class DMPSampleController {
 
 
     @PostMapping("/save")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATHOLOGY')")
     public ResponseEntity<Object> save(@Valid @RequestBody SampleDTO sampleDTO) {
 
         try {
@@ -44,6 +46,7 @@ public class DMPSampleController {
 
 
     @PutMapping("/update")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATHOLOGY')")
     public ResponseEntity<Object> updateSample(@Valid @RequestBody SampleDTO sampleDTO) {
 
         try {
@@ -60,6 +63,7 @@ public class DMPSampleController {
     }
 
     @DeleteMapping("/delete/by/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATHOLOGY')")
     public ResponseEntity<Object> deleteSample(@PathVariable("id") Long id) {
 
         try {
@@ -76,6 +80,7 @@ public class DMPSampleController {
 
 
     @GetMapping("/by/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATHOLOGY')")
     public ResponseEntity<Object> getById(@PathVariable("id") Long id) {
 
         try {
@@ -90,6 +95,7 @@ public class DMPSampleController {
     }
 
     @GetMapping("/all")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATHOLOGY')")
     public ResponseEntity<Object> getAll(@RequestParam int page, @RequestParam int size) {
 
         try {

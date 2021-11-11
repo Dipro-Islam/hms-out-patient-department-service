@@ -9,6 +9,7 @@ import com.egen.hsms.opd.service.MedicineItemService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -24,6 +25,7 @@ public class MedicineItemController {
 
 
     @PostMapping("/save-update-medicine-item")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PHARMACY_ITEM')")
     private ResponseEntity<?> saveOrUpdateMedicineItem(@RequestBody @Valid MedicineItemDto medicineItemDto) {
         try {
             PathologyItem pathologyItem = medicineItemService.saveOrUpdateMedicineItem(medicineItemDto);
@@ -35,6 +37,7 @@ public class MedicineItemController {
     }
 
     @GetMapping("/get-medicine-item-with-pagination")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PHARMACY_ITEM')")
     public ResponseEntity<?> getMedicineItemWithPagination(@RequestParam(defaultValue = "0") Integer page,
                                                            @RequestParam(defaultValue = "10") Integer size) {
         try {
