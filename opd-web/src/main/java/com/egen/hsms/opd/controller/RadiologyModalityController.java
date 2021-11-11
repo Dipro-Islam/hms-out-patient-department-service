@@ -31,7 +31,8 @@ public class RadiologyModalityController {
         this.apiResponse = apiResponse;
     }
 
-    @PostMapping("/save/modality")
+
+    @PostMapping("/modality")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> save(@Valid @RequestBody RadiologyModalityDto dto) {
 
@@ -46,8 +47,7 @@ public class RadiologyModalityController {
     }
 
 
-
-    @PutMapping("/update/modality")
+    @PutMapping("/modality")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> update(@Valid @RequestBody RadiologyModalityDto dto) {
 
@@ -63,7 +63,8 @@ public class RadiologyModalityController {
     }
 
 
-    @DeleteMapping("/modality/delete/by/{id}")
+
+    @DeleteMapping("/modality/{id}")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> delete(@PathVariable("id") Long id) {
 
@@ -76,9 +77,7 @@ public class RadiologyModalityController {
         }
     }
 
-
-
-    @GetMapping("/modality/by/{id}")
+    @GetMapping("/modality/{id}")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> getById(@PathVariable("id") Long id) {
 
@@ -94,7 +93,7 @@ public class RadiologyModalityController {
     }
 
 
-    @GetMapping("/modality/all")
+    @GetMapping("/modality")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> getAll(@RequestParam int page, @RequestParam int size) {
 

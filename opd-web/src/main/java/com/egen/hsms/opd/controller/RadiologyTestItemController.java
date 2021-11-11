@@ -34,7 +34,7 @@ public class RadiologyTestItemController {
     }
 
 
-    @PostMapping("/save/radiology/item")
+    @PostMapping("/item")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> save(@Valid @RequestBody RadiologyTestItemDTO dto) {
 
@@ -48,7 +48,8 @@ public class RadiologyTestItemController {
         }
     }
 
-    @PutMapping("/update/radiology/item")
+
+    @PutMapping("/item")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> update(@Valid @RequestBody RadiologyTestItemDTO dto) {
 
@@ -62,7 +63,7 @@ public class RadiologyTestItemController {
     }
 
 
-    @DeleteMapping("/radiology/item/delete/by/{id}")
+    @DeleteMapping("/item/{id}")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> delete(@PathVariable("id") Long id) {
 
@@ -76,7 +77,8 @@ public class RadiologyTestItemController {
     }
 
 
-    @GetMapping("/radiology/item/by/{id}")
+
+    @GetMapping("/item/{id}")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> getById(@PathVariable("id") Long id) {
 
@@ -91,7 +93,8 @@ public class RadiologyTestItemController {
     }
 
 
-    @GetMapping("/radiology/item/all")
+
+    @GetMapping("/item")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> getAll(@RequestParam int page, @RequestParam int size) {
 
@@ -106,8 +109,7 @@ public class RadiologyTestItemController {
     }
 
 
-
-    @GetMapping("/radiology/item/list")
+    @GetMapping("/item/list")
     public ResponseEntity<Object> getAll() {
 
         try {
@@ -120,7 +122,6 @@ public class RadiologyTestItemController {
         }
 
     }
-
 
 
 }
