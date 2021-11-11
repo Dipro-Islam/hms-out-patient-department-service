@@ -220,6 +220,9 @@ public class PrescriptionLookupListService {
             lookupMap.put("investigationList", getLookupListByUid(ApiConstants.INVESTIGATION));
         }
 
+        if (uidList.contains(ApiConstants.DIAGNOSIS)) {
+            lookupMap.put("diagnosisList", getLookupListByUid(ApiConstants.DIAGNOSIS));
+        }
 
         return lookupMap;
     }
