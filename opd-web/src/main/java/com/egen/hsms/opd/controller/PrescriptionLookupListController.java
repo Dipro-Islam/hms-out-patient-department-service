@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -36,6 +37,7 @@ public class PrescriptionLookupListController {
 
 
     @PostMapping("/setup/preslookuplist")
+    @PreAuthorize("hasRole('ROLE_MANAGE_LOOKUP')")
     public ResponseEntity<?> save(@Valid @RequestBody PrescriptionLookupListDto prescriptionLookupListDto) {
 
         try {
@@ -50,6 +52,7 @@ public class PrescriptionLookupListController {
 
 
     @GetMapping("/setup/preslookuplist/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_LOOKUP')")
     public ResponseEntity<?> getById(@PathVariable("id") Long id) {
 
         try {
@@ -67,6 +70,7 @@ public class PrescriptionLookupListController {
 
 
     @PutMapping("/setup/preslookuplist/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_LOOKUP')")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
                                     @Valid @RequestBody LookupListDto lookupListDto) {
         try {
@@ -84,6 +88,7 @@ public class PrescriptionLookupListController {
 
 
     @DeleteMapping("/setup/preslookuplist/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_LOOKUP')")
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
 
         try {
@@ -100,6 +105,7 @@ public class PrescriptionLookupListController {
     }
 
     @GetMapping("/setup/preslookuplist-active/all")
+    @PreAuthorize("hasRole('ROLE_MANAGE_LOOKUP')")
     public ResponseEntity<?> getList() {
 
         try {
@@ -114,6 +120,7 @@ public class PrescriptionLookupListController {
 
 
     @GetMapping("/setup/preslookuplist")
+    @PreAuthorize("hasRole('ROLE_MANAGE_LOOKUP')")
     public ResponseEntity<?> getLookupList(@RequestParam(required = false) String searchTerm,
                                            @RequestParam(required = false) Integer page,
                                            @RequestParam(required = false) Integer size) {
@@ -136,6 +143,7 @@ public class PrescriptionLookupListController {
 
 
     @PostMapping("/setup/preslookuplist/uids")
+    @PreAuthorize("hasRole('ROLE_MANAGE_LOOKUP')")
     public ResponseEntity<?> getListByLookupUidList(@RequestBody List<String> uidList) {
 
         try {
@@ -150,6 +158,7 @@ public class PrescriptionLookupListController {
 
 
     @GetMapping("/setup/preslookuplist/parent/{parentId}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_LOOKUP')")
     public ResponseEntity<?> getListByParentId(@PathVariable("parentId") Long parentId) {
 
         try {
@@ -163,6 +172,7 @@ public class PrescriptionLookupListController {
     }
 
     @GetMapping("/setup/find-by-lookup-uid")
+    @PreAuthorize("hasRole('ROLE_MANAGE_LOOKUP')")
     public ResponseEntity<?> findByLookupUid() {
         try {
             return prescriptionLookupListService.findByLookupUid();

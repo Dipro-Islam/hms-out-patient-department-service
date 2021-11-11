@@ -4,22 +4,15 @@ import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.opd.dto.AdviceGroupDto;
-import com.egen.hsms.opd.dto.AdviceGroupSearchDTO;
-import com.egen.hsms.opd.dto.BedSearchDTO;
-import com.egen.hsms.opd.entity.Bed;
-import com.egen.hsms.opd.entity.QBed;
+import com.egen.hsms.opd.entity.AdviceGroup;
 import com.egen.hsms.opd.service.AdviceGroupService;
-import com.querydsl.core.BooleanBuilder;
-import com.querydsl.jpa.impl.JPAQuery;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -41,6 +34,7 @@ public class AdviceGroupController {
     }
 
     @PostMapping("/setup/advicegroup")
+    @PreAuthorize("hasAnyRole('ROLE_MANAGE_ADVICE')")
     public ResponseEntity<?> save(@Valid @RequestBody AdviceGroupDto adviceGroupDto) {
 
         try {
@@ -54,6 +48,7 @@ public class AdviceGroupController {
     }
 
     @GetMapping("/setup/advicegroup/{id}")
+    @PreAuthorize("hasAnyRole('ROLE_MANAGE_ADVICE')")
     public ResponseEntity<?> getById(@PathVariable("id") Long id) {
 
         try {
@@ -70,6 +65,7 @@ public class AdviceGroupController {
     }
 
     @PutMapping("/setup/advicegroup/{id}")
+    @PreAuthorize("hasAnyRole('ROLE_MANAGE_ADVICE')")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
                                     @Valid @RequestBody AdviceGroupDto adviceGroupDto) {
 
@@ -84,6 +80,7 @@ public class AdviceGroupController {
 
 
     @DeleteMapping("/setup/advicegroup/{id}")
+    @PreAuthorize("hasAnyRole('ROLE_MANAGE_ADVICE')")
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
         try {
             adviceGroupService.changeAdviceGroupStatus(id);
@@ -96,6 +93,7 @@ public class AdviceGroupController {
 
 
     @GetMapping("/setup/advicegroup-active/all")
+    @PreAuthorize("hasAnyRole('ROLE_MANAGE_ADVICE')")
     public ResponseEntity<?> getAllActive() {
         try {
             return responseFactory.getResponse(adviceGroupService.findAllActiveAdviceGroup());
@@ -107,6 +105,7 @@ public class AdviceGroupController {
 
 
     @GetMapping("/setup/advicegroup-active")
+    @PreAuthorize("hasAnyRole('ROLE_MANAGE_ADVICE')")
     public ResponseEntity<?> getAllActive(@RequestParam(required = false) Integer page,
                                           @RequestParam(required = false) Integer size) {
 
@@ -122,13 +121,18 @@ public class AdviceGroupController {
         }
     }
 
-    @PostMapping("/setup/advicegroup/search")
-    public ResponseEntity<?> searchAdviceGroupList(@RequestBody AdviceGroupSearchDTO adviceGroupSearchDTO) {
+    @GetMapping("/setup/advicegroup/search")
+    @PreAuthorize("hasAnyRole('ROLE_MANAGE_ADVICE')")
+    public ResponseEntity<?> searchAdviceGroupList(@RequestParam(required = false) Long departmentId,
+                                                   @RequestParam(defaultValue = "0") Integer page,
+                                                   @RequestParam(defaultValue = "20") Integer size) {
 
         try {
-            logger.info("searching adviceGroup {} ", adviceGroupSearchDTO);
+            logger.info("departmentId: {} ", departmentId);
+            Page<AdviceGroup> AdviceGroupList = adviceGroupService
+                    .searchAdviceGroupList(departmentId, page, size);
+            return responseFactory.getResponse(AdviceGroupList);
 
-            return responseFactory.getResponse(adviceGroupService.searchAdviceGroupList(adviceGroupSearchDTO));
         } catch (Exception e) {
             logger.error("Error in AdviceGroup search {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);

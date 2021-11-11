@@ -8,6 +8,7 @@ import com.egen.hsms.opd.service.PathologyTestAttributeGroupService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -27,6 +28,7 @@ public class PathologyTestAttributeGroupController {
     }
 
     @PostMapping("/save-or-update")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATHOLOGY')")
     public ResponseEntity<?> saveOrUpdate(@RequestBody @Valid PathologyTestAttributeGroupDto pathologyTestAttributeGroupDto) {
         try {
             PathologyTestAttributeGroup pathologyTestAttributeGroup = pathologyTestAttributeGroupService.saveOrUpdate(pathologyTestAttributeGroupDto);
@@ -38,6 +40,7 @@ public class PathologyTestAttributeGroupController {
     }
 
     @GetMapping("/get-all-pathology_group")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATHOLOGY')")
     public ResponseEntity<?> getAllPathologyGroup() {
         try {
             return responseFactory.getResponse(pathologyTestAttributeGroupService.getAll());

@@ -1,6 +1,7 @@
 package com.egen.hsms.opd.entity;
 
 import com.egen.hsms.common.entity.Auditable;
+import com.egen.hsms.common.entity.Department;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -28,7 +29,7 @@ public class AdviceGroup extends Auditable<String> {
 
     @ManyToOne
     @JoinColumn(name = "department_pk_no")
-    private ServiceUnit serviceUnit;
+    private Department department;
 
     @Column(name = "default_ind")
     private Integer defaultInd;
