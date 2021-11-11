@@ -1,6 +1,5 @@
 package com.egen.hsms.opd.controller;
 
-import com.egen.hsms.annotation.ApiSetupController;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.opd.dto.WardDTO;
 import com.egen.hsms.opd.dto.WardRoomDepartmentDTO;
@@ -8,12 +7,10 @@ import com.egen.hsms.opd.service.WardService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
-
 import java.util.List;
 
 import static com.egen.hsms.opd.util.StaticData.*;
@@ -56,7 +53,6 @@ public class WardController {
                                     @RequestParam(defaultValue = "10") int size) {
 
         try {
-//            Page<WardDTO> wardList = wardService.getAllWard(page, size);
             return apiResponse.getResponse(wardService.getAllWard(searchTerm, page, size));
         } catch (Exception e) {
             logger.error(WARD_ALL_DATA_RETRIEVE_ERROR_MESSAGE, e.getMessage());
@@ -131,6 +127,7 @@ public class WardController {
             System.out.println("inside view try");
 
             List<WardRoomDepartmentDTO> viewList = wardService.getWardRoomServiceUnitData();
+            System.out.println("==========View List======: " + viewList);
             return apiResponse.getResponse(viewList);
         } catch (Exception e) {
             logger.error(WARD_ALL_DATA_RETRIEVE_ERROR_MESSAGE, e.getMessage());

@@ -1,16 +1,15 @@
 package com.egen.hsms.opd.dto;
 
-public interface RadiologyItemResponseDto {
+ public interface RadiologyItemResponseDto {
 
-    public String itemName();
-    public String reportHeader();
-    public String itemUid();
-    public String testShortName();
-    public Double normalDeliveryHour();
-    public Double urgentDeliveryHour();
-    public Double salesPrice();
-    public Long serviceUnitPkNo();
-    public String departmentName();
-    public Double statDeliveryHour();
-    public Integer status();
+     public String itemUid();
+     public String itemName();
+     public Double salesPrice();
+     public Double normalDeliveryHour();
+     public Double urgentDeliveryHour();
+     public Integer status();
+     public Long serviceUnitPkNo();
+     public String testShortName();
+     public String departmentName();
+     public Double statDeliveryHour();
 }
