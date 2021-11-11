@@ -1,6 +1,7 @@
 package com.egen.hsms.opd.service;
 
 import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.common.utill.common.ObjectUtils;
 import com.egen.hsms.opd.dto.BedCategory;
 import com.egen.hsms.opd.dto.BedDTO;
@@ -9,6 +10,7 @@ import com.egen.hsms.opd.dto.BedStatus;
 import com.egen.hsms.opd.entity.Bed;
 import com.egen.hsms.opd.entity.QBed;
 import com.egen.hsms.opd.repository.BedRepository;
+import com.egen.hsms.opd.repository.WardRepository;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import org.apache.commons.lang3.StringUtils;
@@ -30,19 +32,30 @@ public class BedService {
 
     private final EntityManager entityManager;
     private final BedRepository bedRepository;
+    private final DepartmentRepository departmentRepository;
+    private final WardRepository wardRepository;
 
     @Autowired
-    public BedService(EntityManager entityManager, BedRepository bedRepository) {
+    public BedService(EntityManager entityManager, BedRepository bedRepository,
+                      DepartmentRepository departmentRepository, WardRepository wardRepository
+                      ) {
         this.entityManager = entityManager;
         this.bedRepository = bedRepository;
+        this.departmentRepository = departmentRepository;
+        this.wardRepository = wardRepository;
     }
 
-    public void saveBed(BedDTO bedDTO) {
-        System.out.println("bedDto"+bedDTO);
+    public Bed saveBed(BedDTO bedDTO) {
         Bed bed = new ModelMapper().map(bedDTO, Bed.class);
-        System.out.println("bed"+bed);
         bed.setStatus(1);
-        bedRepository.save(bed);
+        departmentRepository.findById(bedDTO.getDepartment().getId()).
+                orElseThrow(() -> new NotFoundException(String
+                        .format("Department not found with id[%s]", bedDTO.getDepartment().getId())));
+        wardRepository.findById(bedDTO.getWard().getId()).
+                orElseThrow(() -> new NotFoundException(String
+                        .format("Ward not found with id[%s]", bedDTO.getWard().getId())));
+
+        return bedRepository.save(bed);
     }
 
     public BedDTO getBedById(Long id) {
@@ -56,29 +69,33 @@ public class BedService {
                 .orElse(new BedDTO());
     }
 
-    public void updateBed(Long id, BedDTO bedDTO) {
+    public Bed updateBed(Long id, BedDTO bedDTO) {
         Optional<Bed> bedOptional = bedRepository.findById(id);
         if (!bedOptional.isPresent()) {
             throw new NotFoundException(String
                     .format("Bed not found with id %s", id));
         }
-        bedOptional.ifPresent(bedUpdate -> {
-            bedUpdate.setBedUid(bedDTO.getBedUid());
-            bedUpdate.setBedName(bedDTO.getBedName());
-            bedUpdate.setWard(ObjectUtils
-                    .defaultIfNull(bedDTO.getWard()));
-            bedUpdate.setDepartment(ObjectUtils
-                    .defaultIfNull(bedDTO.getDepartment()));
-            bedUpdate.setBedStatus(BedStatus.AVAILABLE.getValue());
-            bedUpdate.setBedCategory(BedCategory.GENERAL.getValue());
-            bedUpdate.setSelectedDateTime(ObjectUtils
-                    .defaultIfNull(bedDTO.getSelectedDateTime()));
-            bedUpdate.setRemarks(ObjectUtils
-                    .defaultIfNull(bedDTO.getRemarks()));
-            bedUpdate.setStatus(ObjectUtils
-                    .requireNonNullElse(bedDTO.getStatus(), 1));
-            bedRepository.save(bedUpdate);
-        });
+        departmentRepository.findById(bedDTO.getDepartment().getId()).
+                orElseThrow(() -> new NotFoundException(String
+                        .format("Department not found with id[%s]", bedDTO.getDepartment().getId())));
+        wardRepository.findById(bedDTO.getWard().getId()).
+                orElseThrow(() -> new NotFoundException(String
+                        .format("Ward not found with id[%s]", bedDTO.getWard().getId())));
+
+        return bedOptional
+                .map( bedUpdate -> {
+                    bedUpdate.setBedUid(bedDTO.getBedUid());
+                    bedUpdate.setBedName(bedDTO.getBedName());
+                    bedUpdate.setWard(ObjectUtils.defaultIfNull(bedDTO.getWard()));
+                    bedUpdate.setDepartment(ObjectUtils.defaultIfNull(bedDTO.getDepartment()));
+                    bedUpdate.setBedStatus(BedStatus.AVAILABLE.getValue());
+                    bedUpdate.setBedCategory(BedCategory.GENERAL.getValue());
+                    bedUpdate.setSelectedDateTime(ObjectUtils.defaultIfNull(bedDTO.getSelectedDateTime()));
+                    bedUpdate.setRemarks(ObjectUtils.defaultIfNull(bedDTO.getRemarks()));
+                    bedUpdate.setStatus(ObjectUtils.requireNonNullElse(bedDTO.getStatus(), 1));
+                    return bedRepository.save(bedUpdate);
+                })
+                .orElseThrow(() -> new RuntimeException("No data found"));
     }
 
     public void deleteBed(Long id) {
