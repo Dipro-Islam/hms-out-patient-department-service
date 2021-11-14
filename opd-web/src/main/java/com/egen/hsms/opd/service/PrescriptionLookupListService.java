@@ -237,11 +237,18 @@ public class PrescriptionLookupListService {
         Map<String, List> dMap = new HashMap<>();
         PrescriptionLookup packType = prescriptionLookupRepository.findByLookupUid("pack-type");
         PrescriptionLookup mou = prescriptionLookupRepository.findByLookupUid("UOM-0001");
+        PrescriptionLookup reportTemplate = prescriptionLookupRepository.findByLookupUid("ReportTemplate");
+        PrescriptionLookup resultEntryPage = prescriptionLookupRepository.findByLookupUid("ResultEntryPage");
 
         List<PrescriptionLookupList> packTypeList = prescriptionLookupListRepository.findByPrescriptionLookup(packType);
         List<PrescriptionLookupList> mouList = prescriptionLookupListRepository.findByPrescriptionLookup(mou);
+        List<PrescriptionLookupList> reportTemplateList = prescriptionLookupListRepository.findByPrescriptionLookup(reportTemplate);
+        List<PrescriptionLookupList> resultEntryPageList = prescriptionLookupListRepository.findByPrescriptionLookup(resultEntryPage);
+
         dMap.put("packTypeList", packTypeList);
         dMap.put("mouList", mouList);
+        dMap.put("reportTemplateList", reportTemplateList);
+        dMap.put("resultEntryPageList", resultEntryPageList);
         return ResponseEntity.ok(dMap);
     }
 
