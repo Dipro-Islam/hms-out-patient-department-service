@@ -56,7 +56,6 @@ public class RadiologyModalityTypeService {
         radiologyModality.setModalityName(modalityTypeDto.getModalityName());
         radiologyModalityRepository.save(radiologyModality);
 
-
         radiologyModalityType.setPathologyItem(pathologyItem);
         radiologyModalityType.setRadiologyModality(radiologyModality);
         radiologyModalityType.setStatus(modalityTypeDto.getStatus());
@@ -107,8 +106,6 @@ public class RadiologyModalityTypeService {
     }
 
 
-
-
     public RadiologyModalityTypeResponseDto getById(Long id) {
         return modalityTypeRepository.findRadiologyModalityTypeById(id);
     }
@@ -118,9 +115,9 @@ public class RadiologyModalityTypeService {
     public Page<RadiologyModalityTypeResponseDto> getAll(int page, int size) {
 
         Pageable pageable = PageRequest.of(page, size);
-
-        return modalityTypeRepository
+        Page<RadiologyModalityTypeResponseDto> allRadiologyModalityType = modalityTypeRepository
                 .findAllRadiologyModalityType(pageable);
+        return allRadiologyModalityType;
     }
 
 

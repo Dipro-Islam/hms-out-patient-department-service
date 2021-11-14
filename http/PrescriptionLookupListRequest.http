@@ -1,0 +1,20 @@
+####
+POST http://116.68.206.152:9000/api/auth-server/authenticate
+Content-Type: application/json
+
+{
+  "emailAddress": "admin.keycloak@egeneration.co",
+  "password": "admin1234"
+}
+
+> {% client.global.set("access_token", response.body.response.access_token);  %}
+
+
+### get all lookup list by uids
+POST http://localhost:9720/v1/setup/preslookuplist/uids
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+[
+  "DIAGNOSIS"
+]

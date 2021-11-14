@@ -16,5 +16,6 @@ public class ApiConstants {
     public static final String FAMILY_DISEASE = "FAMILY_DISEASE";
     public static final String INSTRUCTION = "INSTRUCTION";
     public static final String INVESTIGATION = "INVESTIGATION";
+    public static final String DIAGNOSIS = "DIAGNOSIS";
     
 }

@@ -1,10 +1,10 @@
 package com.egen.hsms.opd.controller;
 
+import com.egen.hsms.annotation.ApiSetupController;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.opd.dto.RadiologyModalityDto;
 import com.egen.hsms.opd.service.RadiologyModalityService;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -16,10 +16,10 @@ import javax.validation.Valid;
 import static com.egen.hsms.opd.util.StaticData.*;
 
 @RestController
-@RequestMapping("/modality")
+@ApiSetupController
+@Slf4j
 public class RadiologyModalityController {
 
-    Logger logger = LoggerFactory.getLogger(RadiologyModalityController.class);
 
     private final RadiologyModalityService radiologyModalityService;
     private final ApiResponseEntityFactory apiResponse;
@@ -31,7 +31,8 @@ public class RadiologyModalityController {
         this.apiResponse = apiResponse;
     }
 
-    @PostMapping("/save")
+
+    @PostMapping("/modality")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> save(@Valid @RequestBody RadiologyModalityDto dto) {
 
@@ -40,12 +41,12 @@ public class RadiologyModalityController {
             return apiResponse.saveResponse(RADIOLOGY_MODALITY_SAVE);
         } catch (Exception e) {
 
-            logger.error(RADIOLOGY_MODALITY_SAVE_ERROR, e.getMessage());
+            log.error(RADIOLOGY_MODALITY_SAVE_ERROR, e.getMessage());
             return apiResponse.errorResponse(ERROR, e);
         }
     }
 
-    @PutMapping("/update")
+    @PutMapping("/modality")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> update(@Valid @RequestBody RadiologyModalityDto dto) {
 
@@ -55,13 +56,12 @@ public class RadiologyModalityController {
 
         } catch (Exception e) {
 
-            logger.error(RADIOLOGY_MODALITY_UPDATE_ERROR, e.getMessage());
+            log.error(RADIOLOGY_MODALITY_UPDATE_ERROR, e.getMessage());
             return apiResponse.errorResponse(ERROR, e);
         }
     }
 
-
-    @DeleteMapping("/delete/by/{id}")
+    @DeleteMapping("/modality/{id}")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> delete(@PathVariable("id") Long id) {
 
@@ -69,12 +69,12 @@ public class RadiologyModalityController {
             radiologyModalityService.delete(id);
             return apiResponse.deleteResponse(RADIOLOGY_MODALITY_DELETE);
         } catch (Exception e) {
-            logger.error(RADIOLOGY_MODALITY_DELETE_ERROR, e.getMessage());
+            log.error(RADIOLOGY_MODALITY_DELETE_ERROR, e.getMessage());
             return apiResponse.errorResponse(ERROR, e);
         }
     }
 
-    @GetMapping("/by/{id}")
+    @GetMapping("/modality/{id}")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> getById(@PathVariable("id") Long id) {
 
@@ -83,13 +83,13 @@ public class RadiologyModalityController {
             return apiResponse.getResponse(modality);
         } catch (Exception e) {
 
-            logger.error(RADIOLOGY_MODALITY_DATA_RETRIEVE_ERROR_MESSAGE, e.getMessage());
+            log.error(RADIOLOGY_MODALITY_DATA_RETRIEVE_ERROR_MESSAGE, e.getMessage());
             return apiResponse.errorResponse(ERROR, e);
         }
 
     }
 
-    @GetMapping("/all")
+    @GetMapping("/modality")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
     public ResponseEntity<Object> getAll(@RequestParam int page, @RequestParam int size) {
 
@@ -98,11 +98,9 @@ public class RadiologyModalityController {
             return apiResponse.getResponse(modalityPage);
         } catch (Exception e) {
 
-            logger.error(RADIOLOGY_MODALITY_DATA_RETRIEVE_ERROR_MESSAGE, e.getMessage());
+            log.error(RADIOLOGY_MODALITY_DATA_RETRIEVE_ERROR_MESSAGE, e.getMessage());
             return apiResponse.errorResponse(ERROR, e);
         }
 
     }
-
-
 }

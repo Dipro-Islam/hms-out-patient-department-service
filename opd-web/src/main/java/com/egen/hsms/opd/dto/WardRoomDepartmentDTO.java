@@ -2,28 +2,28 @@ package com.egen.hsms.opd.dto;
 
 public interface WardRoomDepartmentDTO {
 
-    public String getWardUid();
+     String getWardUid();
 
-    public String getWardName();
+     String getWardName();
 
-    public Integer getCcuInd();
+     Integer getCcuInd();
 
-    public Integer getIcuInd();
+     Integer getIcuInd();
 
-    public Integer getNicuInd();
+     Integer getNicuInd();
 
-    public Integer getHduInd();
+     Integer getHduInd();
 
-    public Integer getEmrInd();
+     Integer getEmrInd();
 
-    public Integer getVipInd();
+     Integer getVipInd();
 
-    public String getGender();
+     String getGender();
 
-    public String getRoomName();
+     String getRoomName();
 
-    public Integer getRoomCapacity();
+     Integer getRoomCapacity();
 
-    public String getDepartmentName();
+     String getDepartmentName();
 
 }
