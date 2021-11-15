@@ -129,9 +129,13 @@ public class AdviceGroupController {
 
         try {
             logger.info("departmentId: {} ", departmentId);
-            Page<AdviceGroup> AdviceGroupList = adviceGroupService
-                    .searchAdviceGroupList(departmentId, page, size);
-            return responseFactory.getResponse(AdviceGroupList);
+            if(Objects.nonNull(departmentId)) {
+                Page<AdviceGroup> AdviceGroupList = adviceGroupService
+                        .searchAdviceGroupList(departmentId, page, size);
+                return responseFactory.getResponse(AdviceGroupList);
+            }
+
+            return responseFactory.getResponse(adviceGroupService.getAllActiveAdviceGroup(page, size));
 
         } catch (Exception e) {
             logger.error("Error in AdviceGroup search {}", e.getMessage());
