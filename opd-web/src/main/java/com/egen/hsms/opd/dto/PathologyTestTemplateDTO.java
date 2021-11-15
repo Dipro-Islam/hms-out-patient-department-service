@@ -15,7 +15,9 @@ public class PathologyTestTemplateDTO {
     private String description;
     private String interpretation;
     private String objNoFrom; // resultEntryPage
+    private String resultEntryName;
     private String objNoReport; // Report Template
+    private String reportName;
     private String testMethod;
     private String analyzerDescription;
     private String comments;

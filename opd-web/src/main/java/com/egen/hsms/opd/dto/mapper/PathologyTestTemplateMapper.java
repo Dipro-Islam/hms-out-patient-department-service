@@ -13,8 +13,10 @@ public class PathologyTestTemplateMapper {
         pathologyTestTemplateDTO.setName(diagnosticTestTemplate.getName());
         pathologyTestTemplateDTO.setDescription(diagnosticTestTemplate.getDescription());
         pathologyTestTemplateDTO.setInterpretation(diagnosticTestTemplate.getInterpretation());
-//        pathologyTestTemplateDTO.setObjNoFrom(diagnosticTestTemplate.getObjNoFrom());
-//        pathologyTestTemplateDTO.setObjNoReport(diagnosticTestTemplate.getObjNoReport());
+        pathologyTestTemplateDTO.setObjNoFrom(diagnosticTestTemplate.getObjNoFrom() == null ? "" : diagnosticTestTemplate.getObjNoFrom().getId().toString());
+        pathologyTestTemplateDTO.setResultEntryName(diagnosticTestTemplate.getObjNoFrom() == null ? "" : diagnosticTestTemplate.getObjNoFrom().getLookupListName());
+        pathologyTestTemplateDTO.setObjNoReport(diagnosticTestTemplate.getObjNoReport() == null ? "" : diagnosticTestTemplate.getObjNoReport().getId().toString());
+        pathologyTestTemplateDTO.setReportName(diagnosticTestTemplate.getObjNoReport() == null ? "" : diagnosticTestTemplate.getObjNoReport().getLookupListName());
         pathologyTestTemplateDTO.setTestMethod(diagnosticTestTemplate.getTestMethod());
         pathologyTestTemplateDTO.setAnalyzerDescription(diagnosticTestTemplate.getAnalyzerDescription());
         pathologyTestTemplateDTO.setComments(diagnosticTestTemplate.getComments());
