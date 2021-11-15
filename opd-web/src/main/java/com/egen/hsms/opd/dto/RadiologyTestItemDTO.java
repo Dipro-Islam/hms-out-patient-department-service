@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
 
 @Data
 @AllArgsConstructor
@@ -14,14 +15,13 @@ public class RadiologyTestItemDTO {
     private Long id;
     private String itemName;
     private String reportHeader;
-    @NotEmpty
     private String itemUid;
     private String testShortName;
     private Double normalDeliveryHour;
     private Double urgentDeliveryHour;
     private Double salesPrice;
-    private Long serviceUnitPkNo;
+    private Long departmentId;
     private String departmentName;
     private Double statDeliveryHour;
-    private Integer status;
+    private Boolean status;
 }

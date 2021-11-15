@@ -4,6 +4,7 @@ import com.egen.hsms.annotation.ApiSetupController;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.opd.dto.RadiologyItemResponseDto;
 import com.egen.hsms.opd.dto.RadiologyTestItemDTO;
+import com.egen.hsms.opd.entity.PathologyItem;
 import com.egen.hsms.opd.service.RadiologyTestItemService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +19,6 @@ import java.util.List;
 
 import static com.egen.hsms.opd.util.StaticData.*;
 
-@RestController
 @ApiSetupController
 @Slf4j
 public class RadiologyTestItemController {
@@ -39,8 +39,8 @@ public class RadiologyTestItemController {
     public ResponseEntity<Object> save(@Valid @RequestBody RadiologyTestItemDTO dto) {
 
         try {
-            radiologyTestItemService.save(dto);
-            return apiResponse.saveResponse(RADIOLOGY_SAVE);
+            PathologyItem pathologyItem = radiologyTestItemService.save(dto);
+            return apiResponse.saveResponse(String.format("Pathology saved!", pathologyItem.getId()));
         } catch (Exception e) {
 
             log.error(RADIOLOGY_SAVE_ERROR, e.getMessage());
@@ -48,19 +48,19 @@ public class RadiologyTestItemController {
         }
     }
 
-    @PutMapping("/item")
-    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
-
-    public ResponseEntity<Object> update(@Valid @RequestBody RadiologyTestItemDTO dto) {
-
-        try {
-            radiologyTestItemService.update(dto);
-            return apiResponse.updateResponse(RADIOLOGY_UPDATE);
-        } catch (Exception e) {
-            log.error(RADIOLOGY_UPDATE_ERROR, e.getMessage());
-            return apiResponse.errorResponse(ERROR, e);
-        }
-    }
+//    @PutMapping("/item")
+//    @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")
+//
+//    public ResponseEntity<Object> update(@Valid @RequestBody RadiologyTestItemDTO dto) {
+//
+//        try {
+//            radiologyTestItemService.update(dto);
+//            return apiResponse.updateResponse(RADIOLOGY_UPDATE);
+//        } catch (Exception e) {
+//            log.error(RADIOLOGY_UPDATE_ERROR, e.getMessage());
+//            return apiResponse.errorResponse(ERROR, e);
+//        }
+//    }
 
     @DeleteMapping("/item/{id}")
     @PreAuthorize("hasRole('ROLE_MANAGE_RADIOLOGY')")

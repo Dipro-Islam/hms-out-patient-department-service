@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -43,36 +44,35 @@ public class RadiologyTestItemService {
         this.pathologyItemRepository = pathologyItemRepository;
     }
 
-    public void save(RadiologyTestItemDTO radiologyDTO) {
+    public PathologyItem save(RadiologyTestItemDTO radiologyDTO) {
 
-        PathologyItem pathologyItem = new PathologyItem();
+        PathologyItem pathologyItem = null;
         Department department = null;
 
-        SGCItemType sgcItemType = sgcItemTypeRepository.findByItemTypeUid("RAD");
-        if (!Objects.isNull(radiologyDTO.getServiceUnitPkNo())) {
-            department = departmentRepository.findById(radiologyDTO.getServiceUnitPkNo()).orElseThrow(
-                    () -> new EntityNotFoundException(DEPARTMENT_NOT_FOUND)
-            );
+        if (radiologyDTO.getId() == null) {
+            pathologyItem = new PathologyItem();
+        } else {
+            pathologyItem = pathologyItemRepository.findById(radiologyDTO.getId()).get();
         }
 
-        if (radiologyDTO.getReportHeader().equals("") || radiologyDTO.getReportHeader() == null) {
-            pathologyItem.setReportHeader(ReportHeaderEnum.EMPTY);
-        } else {
-            pathologyItem.setReportHeader(ReportHeaderEnum.valueOf(radiologyDTO.getReportHeader()));
+        SGCItemType sgcItemType = sgcItemTypeRepository.findByItemTypeUid("RAD");
+        if (!Objects.isNull(radiologyDTO.getDepartmentId())) {
+            department = departmentRepository.findById(radiologyDTO.getDepartmentId()).get();
         }
+//            pathologyItem.setReportHeader("R-5");
+
         pathologyItem.setItemName(radiologyDTO.getItemName());
-        pathologyItem.setItemUid(radiologyDTO.getItemUid());
+//        pathologyItem.setItemUid(radiologyDTO.getItemUid());
         pathologyItem.setTestShortName(radiologyDTO.getTestShortName());
         pathologyItem.setNormalDeliveryHour(radiologyDTO.getNormalDeliveryHour());
         pathologyItem.setUrgentDeliveryHour(radiologyDTO.getUrgentDeliveryHour());
         pathologyItem.setSalesPrice(radiologyDTO.getSalesPrice());
         pathologyItem.setDepartment(department);
         pathologyItem.setSgcItemType(sgcItemType);
-        pathologyItem.setServiceUnitName(radiologyDTO.getDepartmentName());
-        pathologyItem.setStatus(radiologyDTO.getStatus());
+//        pathologyItem.setServiceUnitName(radiologyDTO.getDepartmentName());
+        pathologyItem.setStatus(radiologyDTO.getStatus() ? 0 : 1);
         pathologyItem.setStatDeliveryHour(radiologyDTO.getStatDeliveryHour());
-
-        pathologyItemRepository.save(pathologyItem);
+        return pathologyItemRepository.save(pathologyItem);
     }
 
     public void update(RadiologyTestItemDTO radiologyDTO) {
@@ -93,7 +93,7 @@ public class RadiologyTestItemService {
         pathologyItem.setUrgentDeliveryHour(radiologyDTO.getUrgentDeliveryHour());
         pathologyItem.setSalesPrice(radiologyDTO.getSalesPrice());
         pathologyItem.setServiceUnitName(radiologyDTO.getDepartmentName());
-        pathologyItem.setStatus(radiologyDTO.getStatus());
+        pathologyItem.setStatus(radiologyDTO.getStatus() ? 0 : 1);
         pathologyItem.setStatDeliveryHour(radiologyDTO.getStatDeliveryHour());
 
         pathologyItemRepository.save(pathologyItem);
@@ -127,20 +127,24 @@ public class RadiologyTestItemService {
         dto.setUrgentDeliveryHour(pathologyItem.getUrgentDeliveryHour());
         dto.setSalesPrice(pathologyItem.getSalesPrice());
         dto.setDepartmentName(pathologyItem.getServiceUnitName());
-        dto.setStatus(pathologyItem.getStatus());
+        //  dto.setStatus(pathologyItem.getStatus());
         dto.setStatDeliveryHour(pathologyItem.getStatDeliveryHour());
         return dto;
     }
 
     public Page<RadiologyItemResponseDto> getAllRadiologyItem(int page, int size) {
 
-        Pageable pageable = PageRequest.of(page, size);
-        Page<RadiologyItemResponseDto> radiologyItem = pathologyItemRepository.findRadiologyItem(pageable);
+        Pageable pageable = PageRequest.of(page, size, Sort.by("id").descending());
+
+        Page<RadiologyItemResponseDto> radiologyItem = pathologyItemRepository.findRadiologyItem(pageable, "RAD");
         System.out.println("==========Pagination==========: " + radiologyItem);
 
-    return radiologyItem;
+        return radiologyItem;
 
-    }public List<RadiologyItemResponseDto> getAllRadiologyItem() {
+    }
+
+
+    public List<RadiologyItemResponseDto> getAllRadiologyItem() {
         List<RadiologyItemResponseDto> radiologyItemList = pathologyItemRepository.findRadiologyItemList();
 
         System.out.println("==========List==========: " + radiologyItemList);
