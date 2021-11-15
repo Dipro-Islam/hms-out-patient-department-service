@@ -1,14 +1,12 @@
 package com.egen.hsms.opd.service;
 
 import com.egen.hsms.common.entity.Department;
+import com.egen.hsms.common.entity.QDepartment;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.common.utill.common.ObjectUtils;
 import com.egen.hsms.opd.dto.AdviceSetupDto;
-import com.egen.hsms.opd.entity.AdviceGroup;
-import com.egen.hsms.opd.entity.AdviceSetup;
-import com.egen.hsms.opd.entity.PrescriptionLookupList;
-import com.egen.hsms.opd.entity.QAdviceSetup;
+import com.egen.hsms.opd.entity.*;
 import com.egen.hsms.opd.repository.AdviceGroupRepository;
 import com.egen.hsms.opd.repository.AdviceSetupRepository;
 import com.egen.hsms.opd.repository.PrescriptionLookupListRepository;
@@ -133,20 +131,24 @@ public class AdviceSetupService {
 
     public Page<AdviceSetup> searchAdviceSetupList(Long departmentId,Long adviceGroupId, Integer page, Integer size) {
         final QAdviceSetup adviceSetup = QAdviceSetup.adviceSetup;
+        final QAdviceGroup adviceGroup = QAdviceGroup.adviceGroup;
+        final QDepartment department = QDepartment.department;
         BooleanBuilder whereCondition = new BooleanBuilder();
 
         if (Objects.nonNull(departmentId)) {
-            whereCondition.and(adviceSetup.department.id.eq(departmentId));
+            whereCondition.and(adviceSetup.departmentId.eq(departmentId));
         }
 
         if (Objects.nonNull(adviceGroupId)) {
-            whereCondition.and(adviceSetup.adviceGroup.id.eq(adviceGroupId));
+            whereCondition.and(adviceSetup.adviceGroupId.eq(adviceGroupId));
         }
 
 
         Pageable pageable = PageRequest.of(page, size);
         final JPAQuery<AdviceSetup> query = new JPAQuery<>(entityManager);
         query.from(adviceSetup)
+                .leftJoin(adviceSetup.adviceGroup, adviceGroup).fetchJoin()
+                .leftJoin(adviceSetup.department, department).fetchJoin()
                 .orderBy(adviceSetup.id.desc())
                 .where(whereCondition)
                 .limit(pageable.getPageSize())

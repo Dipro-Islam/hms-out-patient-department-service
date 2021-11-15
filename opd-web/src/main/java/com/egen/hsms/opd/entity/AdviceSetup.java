@@ -25,6 +25,9 @@ public class AdviceSetup extends Auditable<String> {
     @JoinColumn(name = "pres_lookup_adv_gr_pk_no")
     private AdviceGroup adviceGroup;
 
+    @Column(name="pres_lookup_adv_gr_pk_no", insertable = false, updatable = false)
+    private Long adviceGroupId;
+
     @ManyToOne
     @JoinColumn(name = "pres_lookuplist_pk_no")
     private PrescriptionLookupList prescriptionLookupList;
@@ -32,6 +35,9 @@ public class AdviceSetup extends Auditable<String> {
     @ManyToOne
     @JoinColumn(name = "pres_lookuplist_su_pk_no")
     private Department department;
+
+    @Column(name="pres_lookuplist_su_pk_no", insertable = false, updatable = false)
+    private Long departmentId;
 
     @Column(name = "status")
     private Integer status;

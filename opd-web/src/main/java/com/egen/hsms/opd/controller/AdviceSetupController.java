@@ -121,6 +121,8 @@ public class AdviceSetupController {
         }
     }
 
+
+
     @GetMapping("/setup/advicesetup/search")
     @PreAuthorize("hasAnyRole('ROLE_MANAGE_ADVICE')")
     public ResponseEntity<?> searchAdviceSetupList(@RequestParam(required = false) Long departmentId,
