@@ -6,7 +6,7 @@
     <version>1.0</version>
   </parent>
   <artifactId>opd-web</artifactId>
-  <packaging>war</packaging>
+  <packaging>jar</packaging>
   <name>opd-web</name>
   <description>OPD service application for hsms project</description>
   <dependencies>
@@ -79,6 +79,7 @@
 		</profile>
 	</profiles>
 	<build>
+		<finalName>opd-service</finalName>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>

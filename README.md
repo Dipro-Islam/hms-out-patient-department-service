@@ -2,6 +2,26 @@
 
 OPD service for hospital service management system
 
+
+## Docker Configuration
+
+#### Build docker image
+sudo docker build -f Dockerfile -t opd-service .
+
+#### Run docker image in dev server
+sudo docker run --name opd1-service -d -p 9720:9720 opd-service
+
+#### Tagging docker image
+sudo docker tag opd-service:latest egen2021/opd-service:21v11.1
+
+#### Uploading docker image to docker hub
+sudo docker push egen2021/opd-service:21v11.1
+
+#### Running docker image in production
+sudo docker run --name opd-service-v1 -e 'spring.profiles.active=prod' -d -p 9710:9710 egen2021/opd-service:21v11.1
+
+
+
 ## Getting started
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.

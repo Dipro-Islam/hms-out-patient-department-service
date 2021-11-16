@@ -22,7 +22,7 @@ public class KeycloakConfigProperties {
             public KeycloakDeployment resolve(HttpFacade.Request request) {
                 // json  Files in resources  Under the folder
                 ClassPathResource classPathResource = new ClassPathResource("keycloak.json");
-                AdapterConfig adapterConfig = new ObjectMapper().readValue(classPathResource.getFile(), AdapterConfig.class);
+                AdapterConfig adapterConfig = new ObjectMapper().readValue(classPathResource.getInputStream(), AdapterConfig.class);
                 return KeycloakDeploymentBuilder.build(adapterConfig);
             }
         };
