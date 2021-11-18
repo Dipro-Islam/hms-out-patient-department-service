@@ -59,17 +59,14 @@ public class RadiologyTestItemService {
         if (!Objects.isNull(radiologyDTO.getDepartmentId())) {
             department = departmentRepository.findById(radiologyDTO.getDepartmentId()).get();
         }
-//            pathologyItem.setReportHeader("R-5");
-
         pathologyItem.setItemName(radiologyDTO.getItemName());
-//        pathologyItem.setItemUid(radiologyDTO.getItemUid());
         pathologyItem.setTestShortName(radiologyDTO.getTestShortName());
         pathologyItem.setNormalDeliveryHour(radiologyDTO.getNormalDeliveryHour());
         pathologyItem.setUrgentDeliveryHour(radiologyDTO.getUrgentDeliveryHour());
         pathologyItem.setSalesPrice(radiologyDTO.getSalesPrice());
         pathologyItem.setDepartment(department);
         pathologyItem.setSgcItemType(sgcItemType);
-//        pathologyItem.setServiceUnitName(radiologyDTO.getDepartmentName());
+        pathologyItem.setReportHeader(ReportHeaderEnum.valueOf(radiologyDTO.getReportHeader()));
         pathologyItem.setStatus(radiologyDTO.getStatus() ? 0 : 1);
         pathologyItem.setStatDeliveryHour(radiologyDTO.getStatDeliveryHour());
         return pathologyItemRepository.save(pathologyItem);
@@ -95,7 +92,6 @@ public class RadiologyTestItemService {
         pathologyItem.setServiceUnitName(radiologyDTO.getDepartmentName());
         pathologyItem.setStatus(radiologyDTO.getStatus() ? 0 : 1);
         pathologyItem.setStatDeliveryHour(radiologyDTO.getStatDeliveryHour());
-
         pathologyItemRepository.save(pathologyItem);
     }
 
@@ -133,22 +129,13 @@ public class RadiologyTestItemService {
     }
 
     public Page<RadiologyItemResponseDto> getAllRadiologyItem(int page, int size) {
-
         Pageable pageable = PageRequest.of(page, size, Sort.by("id").descending());
-
         Page<RadiologyItemResponseDto> radiologyItem = pathologyItemRepository.findRadiologyItem(pageable, "RAD");
-        System.out.println("==========Pagination==========: " + radiologyItem);
-
         return radiologyItem;
-
     }
-
 
     public List<RadiologyItemResponseDto> getAllRadiologyItem() {
         List<RadiologyItemResponseDto> radiologyItemList = pathologyItemRepository.findRadiologyItemList();
-
-        System.out.println("==========List==========: " + radiologyItemList);
         return radiologyItemList;
-
     }
 }
