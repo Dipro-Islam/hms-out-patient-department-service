@@ -135,13 +135,13 @@ public class AdviceSetupService {
         final QDepartment department = QDepartment.department;
         BooleanBuilder whereCondition = new BooleanBuilder();
 
-        if (Objects.nonNull(departmentId)) {
-            whereCondition.and(adviceSetup.departmentId.eq(departmentId));
-        }
-
-        if (Objects.nonNull(adviceGroupId)) {
-            whereCondition.and(adviceSetup.adviceGroupId.eq(adviceGroupId));
-        }
+//        if (Objects.nonNull(departmentId)) {
+//            whereCondition.and(adviceSetup.departmentId.eq(departmentId));
+//        }
+//
+//        if (Objects.nonNull(adviceGroupId)) {
+//            whereCondition.and(adviceSetup.adviceGroupId.eq(adviceGroupId));
+//        }
 
 
         Pageable pageable = PageRequest.of(page, size);

@@ -17,17 +17,18 @@ public interface PathologyItemRepository extends JpaRepository<PathologyItem, Lo
     Page<PathologyItem> findBySgcItemType(SGCItemType sgcItemType, Pageable pageable);
 
     @Query(
-            value = " select ss.item_pk_no as id, si.itemtype_uid as itemUid, ss.item_name as itemName,\n" +
+            value = "SELECT ss.item_pk_no AS id, si.itemtype_uid AS itemUid, ss.item_name AS itemName,\n" +
                     "ss.sales_price as salesPrice, ss.normal_delivery_hour\n" +
-                    "as normalDeliveryHour, ss.urgent_delivery_hour as urgentDeliveryHour,\n" +
-                    "ss.status as status , ss.su_pk_no as serviceUnitPkNo, \n" +
-                    "ss.test_short_name as testShortName, ssu.su_name as departmentName, \n" +
-                    "ss.stat_delivery_hour as statDeliveryHour \n" +
-                    "from sgc_serviceitem as ss \n" +
-                    "INNER JOIN ssa_serviceunit AS ssu\n" +
+                    "AS normalDeliveryHour, ss.urgent_delivery_hour AS urgentDeliveryHour,\n" +
+                    "ss.status AS status , ss.su_pk_no AS serviceUnitPkNo, \n" +
+                    "ss.test_short_name AS testShortName, ssu.su_name AS departmentName, \n" +
+                    "ss.stat_delivery_hour AS statDeliveryHour,ss.report_header AS reportHeader \n" +
+                    "FROM sgc_serviceitem AS ss \n" +
+                    "LEFT JOIN ssa_serviceunit AS ssu\n" +
                     "ON ssu.su_pk_no = ss.su_pk_no\n" +
-                    "inner join sgc_itemtype as si on ss.itemtype_pk_no = si.itemtype_pk_no\n" +
-                    "where si.itemtype_uid = :itemTypeUid ", nativeQuery = true
+                    "LEFT JOIN sgc_itemtype as si \n" +
+                    "ON ss.itemtype_pk_no = si.itemtype_pk_no\n" +
+                    "WHERE si.itemtype_uid = :itemTypeUid ", nativeQuery = true
     )
     Page<RadiologyItemResponseDto> findRadiologyItem(Pageable pageable, @Param("itemTypeUid") String itemTypeUid);
 

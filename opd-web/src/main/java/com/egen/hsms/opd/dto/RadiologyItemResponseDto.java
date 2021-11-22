@@ -13,4 +13,5 @@ package com.egen.hsms.opd.dto;
       String getTestShortName();
       String getDepartmentName();
       Double getStatDeliveryHour();
+      String getReportHeader();
 }
