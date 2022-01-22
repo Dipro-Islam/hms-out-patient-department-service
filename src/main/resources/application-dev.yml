@@ -1,0 +1,99 @@
+#######################################################
+#         Cloud Propoerties         #
+########################################################
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+
+hystrix:
+  shareSecurityContext: true
+
+feign:
+  hystrix:
+    enabled: true
+  client:
+    config:
+      default:
+        connectTimeout: 15000
+        readTimeout: 15000
+        loggerLevel: basic
+########################################################
+#         KeyCloak Propoerties         #
+########################################################
+keycloak:
+  realm: somch-dev-realm
+  auth-server-url: http://localhost:8099/auth
+  resource: somch-dev-client
+  public-client: false
+  cors: true
+  credentials:
+    secret: mhUjKUjQpLrVkeCYFT96PklFyqUYFO32
+  principal-attribute: preferred_username
+  autodetect-bearer-only: true
+  use-resource-role-mappings: true
+  token-minimum-time-to-live: 30
+
+kc-admin:
+  username: system-admin-shaiful
+  password: 123456
+########################################################
+#         JPA Propoerties        #
+########################################################
+spring:
+  datasource:
+    hikari:
+      connection-timeout: 60000
+      minimum-idle: 15
+      maximum-pool-size: 100
+      idle-timeout: 10000
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/somch_opd
+    name: somch_opd
+    username: postgres
+    password: 123456
+
+  jpa:
+    hibernate:
+      naming:
+        implicit-strategy: org.hibernate.boot.model.naming.ImplicitNamingStrategyLegacyJpaImpl
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
+  jackson:
+    serialization:
+      FAIL_ON_EMPTY_BEANS: false
+
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: DEBUG
+        type:
+          descriptor:
+            sql:
+              BasicBinder: TRACE
+  ########################################################
+  #         Zipkin Propoerties         #
+  ########################################################
+  zipkin:
+    base-url: http://localhost:9411
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+    metrics:
+      enabled: true

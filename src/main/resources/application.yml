@@ -1,0 +1,11 @@
+server:
+  port: ${PORT:9015}
+
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: opd-service
+  profiles:
+    active: '@spring.active.profile@'
+

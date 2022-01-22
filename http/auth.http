@@ -1,0 +1,11 @@
+### request to authentication service to authenticate using KC
+POST http://localhost:9012/api/v1/authentication/authenticate
+Content-Type: application/json
+
+{
+  "username": "system-admin-shaiful",
+  "password": "123456"
+}
+
+> {% client.global.set("access_token", response.body.access_token);
+ client.global.set("refresh_token", response.body.refresh_token);  %}
