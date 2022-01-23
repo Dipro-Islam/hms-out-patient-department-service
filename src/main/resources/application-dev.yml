@@ -1,10 +1,10 @@
 #######################################################
-#         Cloud Propoerties         #
-########################################################
+#         Cloud Properties                            #
+#######################################################
 eureka:
   client:
     serviceUrl:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: http://116.68.206.155:8761/eureka/
 
 hystrix:
   shareSecurityContext: true
@@ -19,11 +19,11 @@ feign:
         readTimeout: 15000
         loggerLevel: basic
 ########################################################
-#         KeyCloak Propoerties         #
+#         KeyCloak Properties                          #
 ########################################################
 keycloak:
   realm: somch-dev-realm
-  auth-server-url: http://localhost:8099/auth
+  auth-server-url: http://116.68.206.155:8099/auth
   resource: somch-dev-client
   public-client: false
   cors: true
@@ -38,7 +38,7 @@ kc-admin:
   username: system-admin-shaiful
   password: 123456
 ########################################################
-#         JPA Propoerties        #
+#         JPA Properties                               #
 ########################################################
 spring:
   datasource:
@@ -48,10 +48,10 @@ spring:
       maximum-pool-size: 100
       idle-timeout: 10000
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://localhost:5432/somch_opd
-    name: somch_opd
-    username: postgres
-    password: 123456
+    url: jdbc:postgresql://116.68.206.155:5432/somch_opd_dev
+    name: somch_opd_dev
+    username: somch_user
+    password: Keycl0ak_somch_dev
 
   jpa:
     hibernate:
@@ -82,10 +82,10 @@ logging:
             sql:
               BasicBinder: TRACE
   ########################################################
-  #         Zipkin Propoerties         #
+  #         Zipkin Properties                            #
   ########################################################
   zipkin:
-    base-url: http://localhost:9411
+    base-url: http://116.68.206.155:9411
 
 management:
   endpoints:

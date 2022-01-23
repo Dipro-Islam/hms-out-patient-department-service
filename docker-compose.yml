@@ -1,0 +1,10 @@
+version: "3"
+
+services:
+  opd-service-1:
+    image: shaiful365/opd-service-0.0.1
+    container_name: opd-service-1
+    ports :
+      - '9015:9015'
+
+# docker-compose -f docker-compose.yml up -d
