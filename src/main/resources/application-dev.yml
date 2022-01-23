@@ -4,7 +4,7 @@
 eureka:
   client:
     serviceUrl:
-      defaultZone: http://116.68.206.155:8761/eureka/
+      defaultZone: http://116.68.206.155:9011/eureka/
 
 hystrix:
   shareSecurityContext: true
