@@ -14,7 +14,7 @@ import javax.validation.Valid;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/api/v1/opd/ticket", produces = {"application/json"})
+@RequestMapping(path = "/ticket", produces = {"application/json"})
 @Slf4j
 public class TicketController {
 
