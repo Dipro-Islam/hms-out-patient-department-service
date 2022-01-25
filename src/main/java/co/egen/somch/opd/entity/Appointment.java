@@ -1,5 +1,6 @@
 package co.egen.somch.opd.entity;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
 import lombok.ToString;
 import org.hibernate.annotations.GenericGenerator;
@@ -20,7 +21,9 @@ public class Appointment extends Auditable{
     @Column(name = "serial_no")
     private String serialNo;
 
+    @JsonFormat(pattern = "dd/MM/yyyy")
     @Column(name = "appointment_date")
+    @Temporal(TemporalType.TIMESTAMP)
     private Date appointmentDate;
 
     @Column(name = "major_complaint")
