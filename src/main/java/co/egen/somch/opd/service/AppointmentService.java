@@ -4,7 +4,6 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.opd.constant.AppointmentType;
 import co.egen.somch.opd.dto.AppointmentRequest;
 import co.egen.somch.opd.dto.AppointmentResponse;
-import co.egen.somch.opd.dto.Room;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.Ticket;
@@ -18,23 +17,25 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+
+import static co.egen.somch.common.utill.DateUtility.getDate;
+import static co.egen.somch.common.utill.DateUtility.getStringFromDate;
 
 @Service
 @Transactional
 @Slf4j
 public class AppointmentService {
     public static final String SI = "SI";
+    public static final String YYYY_MM_DD = "YYYY-MM-dd";
     private final EntityManager entityManager;
     private final TicketRepository ticketRepository;
     private final AppointmentRepository appointmentRepository;
@@ -68,12 +69,10 @@ public class AppointmentService {
                     .format("Appointment not found with id [%s]", id));
         }
         AppointmentType appointmentType = AppointmentType.parse(appointmentRequest.getAppointmentStatus());
-        LocalDate dt = LocalDate.parse(appointmentRequest.getAppointmentDate());
-
         appointmentOptional.ifPresent(a -> {
             a.setRoomId(appointmentRequest.getRoomId());
             a.setTicketId(appointmentRequest.getTicketId());
-            a.setAppointmentDate(dt);
+            a.setAppointmentDate(getDate(appointmentRequest.getAppointmentDate(), YYYY_MM_DD));
             a.setMajorComplaint(appointmentRequest.getMajorComplaint());
             a.setAppointmentStatus(appointmentType.getValue());
             appointmentRepository.save(a);
@@ -123,7 +122,6 @@ public class AppointmentService {
     }
 
     private AppointmentResponse prepareAppointmentResponse(Appointment appointment) {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("YYYY-MM-dd");
         Ticket ticket = ticketRepository.getById(appointment.getTicketId());
         return AppointmentResponse.builder()
                 .id(appointment.getId())
@@ -132,7 +130,7 @@ public class AppointmentService {
                 .roomId(appointment.getRoomId())
                 .roomName(getRoomName(appointment.getRoomId()))
                 .majorComplaint(appointment.getMajorComplaint())
-                .appointmentDate(formatter.format(appointment.getAppointmentDate()))
+                .appointmentDate(getStringFromDate(appointment.getAppointmentDate(), YYYY_MM_DD))
                 .appointmentStatus(appointment.getAppointmentStatus())
                 .patientRegId(ticket.getPatientRegId())
                 .patientName("patientName") // todo call api patientInfo(GET)
