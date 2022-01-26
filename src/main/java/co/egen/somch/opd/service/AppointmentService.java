@@ -4,9 +4,11 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.opd.constant.AppointmentType;
 import co.egen.somch.opd.dto.AppointmentRequest;
 import co.egen.somch.opd.dto.AppointmentResponse;
+import co.egen.somch.opd.dto.Room;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.Ticket;
+import co.egen.somch.opd.registrationapi.RegistrationAPI;
 import co.egen.somch.opd.repository.AppointmentRepository;
 import co.egen.somch.opd.repository.TicketRepository;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -16,12 +18,14 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -34,11 +38,13 @@ public class AppointmentService {
     private final EntityManager entityManager;
     private final TicketRepository ticketRepository;
     private final AppointmentRepository appointmentRepository;
+    private final RegistrationAPI registrationAPI;
 
-    public AppointmentService(EntityManager entityManager, TicketRepository ticketRepository, AppointmentRepository appointmentRepository) {
+    public AppointmentService(EntityManager entityManager, TicketRepository ticketRepository, AppointmentRepository appointmentRepository, RegistrationAPI registrationAPI) {
         this.entityManager = entityManager;
         this.ticketRepository = ticketRepository;
         this.appointmentRepository = appointmentRepository;
+        this.registrationAPI = registrationAPI;
     }
 
     public Appointment saveAppointment(AppointmentRequest appointmentRequest) {
@@ -103,7 +109,7 @@ public class AppointmentService {
                 .serialNo(serialNo)
                 .ticketId(appointmentRequest.getTicketId())
                 .roomId(appointmentRequest.getRoomId())
-                .roomName("roomName")// todo call api room(GET)
+                .roomName(getRoomName(appointmentRequest.getRoomId()))
                 .majorComplaint(appointmentRequest.getMajorComplaint())
                 .appointmentDate(appointmentRequest.getAppointmentDate())
                 .appointmentStatus(appointmentStatus)
@@ -124,7 +130,7 @@ public class AppointmentService {
                 .serialNo(appointment.getSerialNo())
                 .ticketId(appointment.getTicketId())
                 .roomId(appointment.getRoomId())
-                .roomName("roomName")// todo call api room(GET)
+                .roomName(getRoomName(appointment.getRoomId()))
                 .majorComplaint(appointment.getMajorComplaint())
                 .appointmentDate(formatter.format(appointment.getAppointmentDate()))
                 .appointmentStatus(appointment.getAppointmentStatus())
@@ -135,5 +141,12 @@ public class AppointmentService {
                 .departmentId(ticket.getDepartmentId())
                 .departmentName("departmentName") //todo call api department(GET)
                 .build();
+    }
+
+    private String getRoomName(String roomId) {
+        LinkedHashMap roomApiResponse =(LinkedHashMap) registrationAPI.getRoomById(roomId).getBody();
+        LinkedHashMap room =(LinkedHashMap) roomApiResponse.get("data");
+        String roomName =(String) room.get("name");
+        return roomName;
     }
 }
