@@ -1,5 +1,7 @@
 package co.egen.somch.opd.constant;
 
+import java.util.Arrays;
+
 public enum AppointmentType {
     PENDING(0),
     REFERRED(1),
@@ -15,5 +17,9 @@ public enum AppointmentType {
 
     public Integer getValue() {
         return value;
+    }
+
+    public static AppointmentType parse(Integer id) {
+       return Arrays.stream(AppointmentType.values()).filter(item-> item.value==id).findFirst().get();
     }
 }

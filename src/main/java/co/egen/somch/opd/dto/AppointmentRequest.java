@@ -10,4 +10,5 @@ public class AppointmentRequest {
     private String roomId;
     private String majorComplaint;
     private String appointmentDate;
+    private Integer appointmentStatus;
 }
