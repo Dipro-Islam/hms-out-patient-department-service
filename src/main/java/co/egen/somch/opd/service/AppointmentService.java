@@ -13,14 +13,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.time.LocalDate;
+import java.util.List;
 
 @Service
 @Transactional
 @Slf4j
 public class AppointmentService {
+    public static final String SI = "SI";
     private final EntityManager entityManager;
     private final TicketRepository ticketRepository;
     private final AppointmentRepository appointmentRepository;
@@ -33,14 +33,22 @@ public class AppointmentService {
 
     public Appointment saveAppointment(AppointmentRequest appointmentRequest) {
         Ticket ticket = ticketRepository.getById(appointmentRequest.getTicketId());
-        AppointmentResponse response = prepareAppointmentResponse(appointmentRequest, ticket);
-        return appointmentRepository.save(new ModelMapper().map(response, Appointment.class));
+        LocalDate dt = LocalDate.parse(appointmentRequest.getAppointmentDate());
+        AppointmentResponse response = prepareAppointmentResponse(appointmentRequest, ticket, getSerialNo(appointmentRequest, dt));
+        Appointment appointment = new ModelMapper().map(response, Appointment.class);
+        appointment.setAppointmentDate(dt);
+        return appointmentRepository.save(appointment);
     }
 
-    private AppointmentResponse prepareAppointmentResponse(AppointmentRequest appointmentRequest, Ticket ticket) {
+    private String getSerialNo(AppointmentRequest appointmentRequest, LocalDate dt) {
+        List<Appointment> appointmentList = appointmentRepository.findByRoomIdAndAppointmentDate(appointmentRequest.getRoomId(), dt);
+        return SI + (appointmentList.size() + 1);
+    }
+
+    private AppointmentResponse prepareAppointmentResponse(AppointmentRequest appointmentRequest, Ticket ticket, String serialNo) {
         return AppointmentResponse.builder()
+                .serialNo(serialNo)
                 .ticketId(appointmentRequest.getTicketId())
-                .serialNo("S1") //todo date wise + room count + 1
                 .roomId(appointmentRequest.getRoomId())
                 .roomName("roomName")// todo call api room(GET)
                 .majorComplaint(appointmentRequest.getMajorComplaint())
