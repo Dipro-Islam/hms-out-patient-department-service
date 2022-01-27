@@ -23,20 +23,14 @@ feign:
 ########################################################
 keycloak:
   realm: somch-dev-realm
-  auth-server-url: http://116.68.206.155:8099/auth
+  auth-server-url: http://116.68.206.155:9010/auth
   resource: somch-dev-client
   public-client: false
-  cors: true
+  bearer-only: true
   credentials:
-    secret: mhUjKUjQpLrVkeCYFT96PklFyqUYFO32
-  principal-attribute: preferred_username
-  autodetect-bearer-only: true
-  use-resource-role-mappings: true
-  token-minimum-time-to-live: 30
+    secret: GTiXng4w6246mkzS3Pc8kswQwS4Tior3
+  ssl-required: none
 
-kc-admin:
-  username: system-admin-shaiful
-  password: 123456
 ########################################################
 #         JPA Properties                               #
 ########################################################
