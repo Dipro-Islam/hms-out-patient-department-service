@@ -1,12 +1,5 @@
 ###
-POST http://localhost:9015/api/v1/opd/ticket
+GET http://localhost:9015/api/v1/opd/ticket/id/6cb80439-fb46-4fa8-b305-94ae49cb8d0b
 Content-Type: application/json
-#Authorization: Bearer {{access_token}}
+Authorization: Bearer {{access_token}}
 
-{
-  "name": "room-101",
-  "description": "",
-  "capacity": 40,
-  "size": "small",
-  "floorName": "floor-1"
-}
