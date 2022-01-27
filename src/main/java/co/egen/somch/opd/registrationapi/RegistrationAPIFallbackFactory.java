@@ -30,7 +30,7 @@ public class RegistrationAPIFallbackFactory implements FallbackFactory<Registrat
             }
 
             @Override
-            public ResponseEntity<?> getPatientInfo(String id) {
+            public ResponseEntity<?> getPatientRegInfoById(String id) {
                 return responseFactory.errorResponse("patientInfo of Registration-service  ERROR", new Exception(cause));
             }
         };

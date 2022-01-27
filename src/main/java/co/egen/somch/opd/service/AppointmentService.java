@@ -7,7 +7,7 @@ import co.egen.somch.opd.dto.AppointmentResponse;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.Ticket;
-import co.egen.somch.opd.registrationapi.RegistrationAPI;
+import co.egen.somch.opd.registrationapi.support.RegistrationService;
 import co.egen.somch.opd.repository.AppointmentRepository;
 import co.egen.somch.opd.repository.TicketRepository;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -22,7 +22,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.time.LocalDate;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -39,13 +38,13 @@ public class AppointmentService {
     private final EntityManager entityManager;
     private final TicketRepository ticketRepository;
     private final AppointmentRepository appointmentRepository;
-    private final RegistrationAPI registrationAPI;
+    private final RegistrationService registrationService;
 
-    public AppointmentService(EntityManager entityManager, TicketRepository ticketRepository, AppointmentRepository appointmentRepository, RegistrationAPI registrationAPI) {
+    public AppointmentService(EntityManager entityManager, TicketRepository ticketRepository, AppointmentRepository appointmentRepository, RegistrationService registrationService) {
         this.entityManager = entityManager;
         this.ticketRepository = ticketRepository;
         this.appointmentRepository = appointmentRepository;
-        this.registrationAPI = registrationAPI;
+        this.registrationService = registrationService;
     }
 
     public Appointment saveAppointment(AppointmentRequest appointmentRequest) {
@@ -108,7 +107,7 @@ public class AppointmentService {
                 .serialNo(serialNo)
                 .ticketId(appointmentRequest.getTicketId())
                 .roomId(appointmentRequest.getRoomId())
-                .roomName(getRoomName(appointmentRequest.getRoomId()))
+                .roomName(registrationService.getRoomName(appointmentRequest.getRoomId()))
                 .majorComplaint(appointmentRequest.getMajorComplaint())
                 .appointmentDate(appointmentRequest.getAppointmentDate())
                 .appointmentStatus(appointmentStatus)
@@ -117,7 +116,7 @@ public class AppointmentService {
                 .age(30)// todo call api patientInfo(GET)
                 .gender("male")// todo call api patientInfo(GET)
                 .departmentId(ticket.getDepartmentId())
-                .departmentName("departmentName") //todo call api department(GET)
+                .departmentName(registrationService.getDepartmentName(ticket.getDepartmentId()))
                 .build();
     }
 
@@ -128,7 +127,7 @@ public class AppointmentService {
                 .serialNo(appointment.getSerialNo())
                 .ticketId(appointment.getTicketId())
                 .roomId(appointment.getRoomId())
-                .roomName(getRoomName(appointment.getRoomId()))
+                .roomName(registrationService.getRoomName(appointment.getRoomId()))
                 .majorComplaint(appointment.getMajorComplaint())
                 .appointmentDate(getStringFromDate(appointment.getAppointmentDate(), YYYY_MM_DD))
                 .appointmentStatus(appointment.getAppointmentStatus())
@@ -137,14 +136,7 @@ public class AppointmentService {
                 .age(30)// todo call api patientInfo(GET)
                 .gender("male")// todo call api patientInfo(GET)
                 .departmentId(ticket.getDepartmentId())
-                .departmentName("departmentName") //todo call api department(GET)
+                .departmentName(registrationService.getDepartmentName(ticket.getDepartmentId()))
                 .build();
-    }
-
-    private String getRoomName(String roomId) {
-        LinkedHashMap roomApiResponse =(LinkedHashMap) registrationAPI.getRoomById(roomId).getBody();
-        LinkedHashMap room =(LinkedHashMap) roomApiResponse.get("data");
-        String roomName =(String) room.get("name");
-        return roomName;
     }
 }

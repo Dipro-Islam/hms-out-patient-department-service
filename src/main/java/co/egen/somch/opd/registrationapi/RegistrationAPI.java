@@ -14,7 +14,7 @@ public interface RegistrationAPI {
 //    @PreAuthorize("hasAnyRole('system-admin')")
     ResponseEntity<Object> getDepartmentById(@PathVariable("id") String id);
 
-    @GetMapping("/{id}")
+    @GetMapping("/patient-reg-info/{id}")
 //    @PreAuthorize("hasAnyRole('system-admin')")
-    ResponseEntity<?> getPatientInfo(@PathVariable("id") String id);
+    ResponseEntity<?> getPatientRegInfoById(@PathVariable("id") String id);
 }

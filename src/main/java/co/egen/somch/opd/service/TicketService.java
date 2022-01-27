@@ -8,7 +8,7 @@ import co.egen.somch.opd.dto.TicketResponse;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
-import co.egen.somch.opd.registrationapi.RegistrationAPI;
+import co.egen.somch.opd.registrationapi.support.RegistrationService;
 import co.egen.somch.opd.repository.AppointmentRepository;
 import co.egen.somch.opd.repository.TicketRepository;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -22,7 +22,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
@@ -35,14 +34,14 @@ public class TicketService {
     private final EntityManager entityManager;
     private final TicketRepository ticketRepository;
     private final AppointmentRepository appointmentRepository;
-    private final RegistrationAPI registrationAPI;
+    private final RegistrationService registrationService;
 
     @Autowired
-    public TicketService(EntityManager entityManager, TicketRepository ticketRepository, AppointmentRepository appointmentRepository, RegistrationAPI registrationAPI) {
+    public TicketService(EntityManager entityManager, TicketRepository ticketRepository, AppointmentRepository appointmentRepository, RegistrationService registrationService) {
         this.entityManager = entityManager;
         this.ticketRepository = ticketRepository;
         this.appointmentRepository = appointmentRepository;
-        this.registrationAPI = registrationAPI;
+        this.registrationService = registrationService;
     }
 
     public Ticket saveTicket(TicketRequest ticketRequest) {
@@ -101,8 +100,7 @@ public class TicketService {
                 .departmentId(ticketRequest.getDepartmentId())
                 .patientRegId(ticketRequest.getPatientRegId())
                 .price(ticketRequest.getPrice())
-//                .departmentName(getDepartmentName(ticketRequest.getDepartmentId())) //todo call api1 getDepartment(id)
-                .departmentName("departmentName") //todo call api1 getDepartment(id)
+                .departmentName(registrationService.getDepartmentName(ticketRequest.getDepartmentId()))
                 .patientName("patientName") //todo call api2 getPatientInfo(id)
                 .age(32) //todo set api2 value
                 .type(TicketType.VALID.getValue())
@@ -122,8 +120,7 @@ public class TicketService {
                 .patientRegId(ticket.getPatientRegId())
                 .price(ticket.getPrice())
                 .type(ticketType)
-//                .departmentName(getDepartmentName(ticket.getDepartmentId())) //todo call api1 getDepartment(id)
-                .departmentName("departmentName") //todo call api1 getDepartment(id)
+                .departmentName(ticket.getDepartmentName())
                 .patientName("patientName") //todo call api2 getPatientInfo(id)
                 .age(32) //todo set api2 value
                 .gender("male") //todo set api2 value
@@ -134,19 +131,4 @@ public class TicketService {
                 .address("120/2,kalam road, Sylhet") //todo set api2 value
                 .build();
     }
-
-    private String getDepartmentName(String departmentId) {
-        LinkedHashMap roomApiResponse =(LinkedHashMap) registrationAPI.getDepartmentById(departmentId).getBody();
-        LinkedHashMap room =(LinkedHashMap) roomApiResponse.get("data");
-        String roomName =(String) room.get("name");
-        return roomName;
-    }
-
-    private String getPatientInfo(String patientRegId) {
-        LinkedHashMap roomApiResponse =(LinkedHashMap) registrationAPI.getPatientInfo(patientRegId).getBody();
-        LinkedHashMap room =(LinkedHashMap) roomApiResponse.get("data");
-        String roomName =(String) room.get("name");
-        return roomName;
-    }
-
 }
