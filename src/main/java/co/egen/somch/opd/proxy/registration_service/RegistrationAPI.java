@@ -1,4 +1,4 @@
-package co.egen.somch.opd.registrationapi;
+package co.egen.somch.opd.proxy.registration_service;
 
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.ResponseEntity;

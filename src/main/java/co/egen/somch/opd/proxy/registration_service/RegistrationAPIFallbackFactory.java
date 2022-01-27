@@ -1,4 +1,4 @@
-package co.egen.somch.opd.registrationapi;
+package co.egen.somch.opd.proxy.registration_service;
 
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import org.springframework.beans.factory.annotation.Autowired;

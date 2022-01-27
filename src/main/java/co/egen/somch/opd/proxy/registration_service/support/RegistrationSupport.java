@@ -1,15 +1,15 @@
-package co.egen.somch.opd.registrationapi.support;
+package co.egen.somch.opd.proxy.registration_service.support;
 
-import co.egen.somch.opd.registrationapi.RegistrationAPI;
+import co.egen.somch.opd.proxy.registration_service.*;
 import org.springframework.stereotype.Component;
 
 import java.util.LinkedHashMap;
 
 @Component
-public class RegistrationService {
+public class RegistrationSupport {
     private final RegistrationAPI registrationAPI;
 
-    public RegistrationService(RegistrationAPI registrationAPI) {
+    public RegistrationSupport(RegistrationAPI registrationAPI) {
         this.registrationAPI = registrationAPI;
     }
 

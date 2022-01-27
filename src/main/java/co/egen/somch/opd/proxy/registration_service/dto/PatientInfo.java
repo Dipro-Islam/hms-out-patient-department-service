@@ -1,4 +1,4 @@
-package co.egen.somch.opd.registrationapi.dto;
+package co.egen.somch.opd.proxy.registration_service.dto;
 
 import lombok.Data;
 

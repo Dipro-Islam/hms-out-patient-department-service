@@ -7,7 +7,7 @@ import co.egen.somch.opd.dto.AppointmentResponse;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.Ticket;
-import co.egen.somch.opd.registrationapi.support.RegistrationService;
+import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.AppointmentRepository;
 import co.egen.somch.opd.repository.TicketRepository;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -38,13 +38,13 @@ public class AppointmentService {
     private final EntityManager entityManager;
     private final TicketRepository ticketRepository;
     private final AppointmentRepository appointmentRepository;
-    private final RegistrationService registrationService;
+    private final RegistrationSupport registrationSupport;
 
-    public AppointmentService(EntityManager entityManager, TicketRepository ticketRepository, AppointmentRepository appointmentRepository, RegistrationService registrationService) {
+    public AppointmentService(EntityManager entityManager, TicketRepository ticketRepository, AppointmentRepository appointmentRepository, RegistrationSupport registrationSupport) {
         this.entityManager = entityManager;
         this.ticketRepository = ticketRepository;
         this.appointmentRepository = appointmentRepository;
-        this.registrationService = registrationService;
+        this.registrationSupport = registrationSupport;
     }
 
     public Appointment saveAppointment(AppointmentRequest appointmentRequest) {
@@ -107,7 +107,7 @@ public class AppointmentService {
                 .serialNo(serialNo)
                 .ticketId(appointmentRequest.getTicketId())
                 .roomId(appointmentRequest.getRoomId())
-                .roomName(registrationService.getRoomName(appointmentRequest.getRoomId()))
+                .roomName(registrationSupport.getRoomName(appointmentRequest.getRoomId()))
                 .majorComplaint(appointmentRequest.getMajorComplaint())
                 .appointmentDate(appointmentRequest.getAppointmentDate())
                 .appointmentStatus(appointmentStatus)
@@ -116,7 +116,7 @@ public class AppointmentService {
                 .age(30)// todo call api patientInfo(GET)
                 .gender("male")// todo call api patientInfo(GET)
                 .departmentId(ticket.getDepartmentId())
-                .departmentName(registrationService.getDepartmentName(ticket.getDepartmentId()))
+                .departmentName(registrationSupport.getDepartmentName(ticket.getDepartmentId()))
                 .build();
     }
 
@@ -127,7 +127,7 @@ public class AppointmentService {
                 .serialNo(appointment.getSerialNo())
                 .ticketId(appointment.getTicketId())
                 .roomId(appointment.getRoomId())
-                .roomName(registrationService.getRoomName(appointment.getRoomId()))
+                .roomName(registrationSupport.getRoomName(appointment.getRoomId()))
                 .majorComplaint(appointment.getMajorComplaint())
                 .appointmentDate(getStringFromDate(appointment.getAppointmentDate(), YYYY_MM_DD))
                 .appointmentStatus(appointment.getAppointmentStatus())
@@ -136,7 +136,7 @@ public class AppointmentService {
                 .age(30)// todo call api patientInfo(GET)
                 .gender("male")// todo call api patientInfo(GET)
                 .departmentId(ticket.getDepartmentId())
-                .departmentName(registrationService.getDepartmentName(ticket.getDepartmentId()))
+                .departmentName(registrationSupport.getDepartmentName(ticket.getDepartmentId()))
                 .build();
     }
 }

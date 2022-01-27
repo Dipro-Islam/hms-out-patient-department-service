@@ -8,7 +8,7 @@ import co.egen.somch.opd.dto.TicketResponse;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
-import co.egen.somch.opd.registrationapi.support.RegistrationService;
+import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.AppointmentRepository;
 import co.egen.somch.opd.repository.TicketRepository;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -34,14 +34,14 @@ public class TicketService {
     private final EntityManager entityManager;
     private final TicketRepository ticketRepository;
     private final AppointmentRepository appointmentRepository;
-    private final RegistrationService registrationService;
+    private final RegistrationSupport registrationSupport;
 
     @Autowired
-    public TicketService(EntityManager entityManager, TicketRepository ticketRepository, AppointmentRepository appointmentRepository, RegistrationService registrationService) {
+    public TicketService(EntityManager entityManager, TicketRepository ticketRepository, AppointmentRepository appointmentRepository, RegistrationSupport registrationSupport) {
         this.entityManager = entityManager;
         this.ticketRepository = ticketRepository;
         this.appointmentRepository = appointmentRepository;
-        this.registrationService = registrationService;
+        this.registrationSupport = registrationSupport;
     }
 
     public Ticket saveTicket(TicketRequest ticketRequest) {
@@ -100,7 +100,7 @@ public class TicketService {
                 .departmentId(ticketRequest.getDepartmentId())
                 .patientRegId(ticketRequest.getPatientRegId())
                 .price(ticketRequest.getPrice())
-                .departmentName(registrationService.getDepartmentName(ticketRequest.getDepartmentId()))
+                .departmentName(registrationSupport.getDepartmentName(ticketRequest.getDepartmentId()))
                 .patientName("patientName") //todo call api2 getPatientInfo(id)
                 .age(32) //todo set api2 value
                 .type(TicketType.VALID.getValue())
