@@ -5,8 +5,7 @@ import lombok.ToString;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
-import javax.validation.constraints.NotBlank;
-import java.math.BigInteger;
+import java.util.List;
 
 @Entity
 @Table(name = "opd_ticket")
@@ -23,16 +22,20 @@ public class Ticket extends Auditable {
     
     @Column(name = "patientRegId")
     private String patientRegId;
-    
-    @Column(name = "patient_name")
-    private String patientName;
+
+    @Column(name = "age")
+    private Integer age;
     
     @Column(name = "department_id")
     private String departmentId;
     
     @Column(name = "department_name")
     private String departmentName;
-    
-    
-    
+
+    @Column(name = "ticket_type")
+    private Integer type;
+
+    @OneToMany(mappedBy = "ticketId",fetch = FetchType.LAZY)
+    private List<Appointment> appointmentList;
+
 }

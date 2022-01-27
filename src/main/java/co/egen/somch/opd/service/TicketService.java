@@ -1,8 +1,15 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.opd.dto.TicketDto;
+import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.opd.constant.AppointmentType;
+import co.egen.somch.opd.constant.TicketType;
+import co.egen.somch.opd.dto.TicketRequest;
+import co.egen.somch.opd.dto.TicketResponse;
+import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
+import co.egen.somch.opd.registrationapi.support.RegistrationService;
+import co.egen.somch.opd.repository.AppointmentRepository;
 import co.egen.somch.opd.repository.TicketRepository;
 import com.querydsl.jpa.impl.JPAQuery;
 import org.modelmapper.ModelMapper;
@@ -16,44 +23,112 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
 @Service
 @Transactional
 public class TicketService {
-    
+
     private final EntityManager entityManager;
     private final TicketRepository ticketRepository;
-    
+    private final AppointmentRepository appointmentRepository;
+    private final RegistrationService registrationService;
+
     @Autowired
-    public TicketService(EntityManager entityManager,
-                         TicketRepository ticketRepository) {
+    public TicketService(EntityManager entityManager, TicketRepository ticketRepository, AppointmentRepository appointmentRepository, RegistrationService registrationService) {
         this.entityManager = entityManager;
         this.ticketRepository = ticketRepository;
+        this.appointmentRepository = appointmentRepository;
+        this.registrationService = registrationService;
     }
-    
-    public Ticket saveTicket(TicketDto ticketDto) {
-        return ticketRepository.save(new ModelMapper().map(ticketDto, Ticket.class));
+
+    public Ticket saveTicket(TicketRequest ticketRequest) {
+        TicketResponse response = prepareTicketResponse(ticketRequest);
+        return ticketRepository.save(new ModelMapper().map(response, Ticket.class));
     }
-    
-    public List<TicketDto> getAllTicketList() {
+
+    public TicketResponse getTicketById(String id) throws Exception {
+        Ticket ticket = ticketRepository.findById(id).orElseThrow(() -> new Exception("Ticket not found"));
+        return new ModelMapper().map(ticket, TicketResponse.class);
+    }
+
+    public void updateTicketById(String id, TicketRequest ticketRequest) {
+        Optional<Ticket> ticketOptional = ticketRepository.findById(id);
+        if (!ticketOptional.isPresent()) {
+            throw new NotFoundException(String
+                    .format("Ticket not found with id [%s]", id));
+        }
+        AtomicReference<Integer> ticketType = new AtomicReference<>(TicketType.VALID.getValue());
+        List<Appointment> appointmentList = appointmentRepository.findByTicketId(id);
+        Optional<Appointment> appointmentOptional = appointmentList.stream()
+                .filter(t -> !t.getAppointmentStatus().equals(AppointmentType.PENDING.getValue())).findFirst();
+        Optional.ofNullable(appointmentOptional);
+        appointmentOptional.ifPresent(a -> {
+            ticketType.set(TicketType.INVALID.getValue());
+        });
+        ticketOptional.ifPresent(t -> {
+            t.setDepartmentId(ticketRequest.getDepartmentId());
+            t.setPatientRegId(ticketRequest.getPatientRegId());
+            t.setType(ticketType.get());
+            ticketRepository.save(t);
+        });
+    }
+
+    public List<TicketResponse> getAllTicketList() {
         return ticketRepository.findAll().stream()
-            .map(ticket -> new ModelMapper().map(ticket, TicketDto.class))
-            .collect(Collectors.toList());
+                .map(t -> prepareTicketResponse(t, t.getType()))
+                .collect(Collectors.toList());
     }
-    
-    public Page<TicketDto> getAllTicketPage(int page, int size) {
+
+    public Page<TicketResponse> getAllPagedTicket(int page, int size) {
         final QTicket ticket = QTicket.ticket;
         Pageable pageable = PageRequest.of(page, size);
         final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
         query.from(ticket)
-            .limit(pageable.getPageSize())
-            .offset(pageable.getOffset());
-        List<TicketDto> ticketDtoList=query.fetch().stream()
-            .map(t -> new ModelMapper().map(t, TicketDto.class))
-            .collect(Collectors.toList());
-        return new PageImpl<TicketDto>(ticketDtoList, pageable, query.fetchCount()) ;
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+        List<TicketResponse> ticketResponseList = query.fetch().stream()
+                .map(t -> prepareTicketResponse(t, t.getType()))
+                .collect(Collectors.toList());
+        return new PageImpl<>(ticketResponseList, pageable, query.fetchCount());
     }
-	
 
+    private TicketResponse prepareTicketResponse(TicketRequest ticketRequest) {
+        return TicketResponse.builder()
+                .departmentId(ticketRequest.getDepartmentId())
+                .patientRegId(ticketRequest.getPatientRegId())
+                .price(ticketRequest.getPrice())
+                .departmentName(registrationService.getDepartmentName(ticketRequest.getDepartmentId()))
+                .patientName("patientName") //todo call api2 getPatientInfo(id)
+                .age(32) //todo set api2 value
+                .type(TicketType.VALID.getValue())
+                .gender("male") //todo set api2 value
+                .phone("+088 12345678901") //todo set api2 value
+                .district("Sylhet") //todo set api2 value
+                .upozila("abc") //todo set api2 value
+                .thana("def") //todo set api2 value
+                .address("120/2,kalam road, Sylhet") //todo set api2 value
+                .build();
+    }
+
+    private TicketResponse prepareTicketResponse(Ticket ticket, Integer ticketType) {
+        return TicketResponse.builder()
+                .id(ticket.getId())
+                .departmentId(ticket.getDepartmentId())
+                .patientRegId(ticket.getPatientRegId())
+                .price(ticket.getPrice())
+                .type(ticketType)
+                .departmentName(ticket.getDepartmentName())
+                .patientName("patientName") //todo call api2 getPatientInfo(id)
+                .age(32) //todo set api2 value
+                .gender("male") //todo set api2 value
+                .phone("+088 12345678901") //todo set api2 value
+                .district("Sylhet") //todo set api2 value
+                .upozila("abc") //todo set api2 value
+                .thana("def") //todo set api2 value
+                .address("120/2,kalam road, Sylhet") //todo set api2 value
+                .build();
+    }
 }
