@@ -1,12 +1,32 @@
 ###
-POST http://localhost:9015/api/v1/opd/ticket
+GET http://localhost:9009/opd-service/api/v1/opd/ticket/id/71eb753e-a78e-4877-b12e-f8836b8d346a
 Content-Type: application/json
-#Authorization: Bearer {{access_token}}
+Authorization: Bearer {{access_token}}
+
+###
+GET http://localhost:9009/opd-service/api/v1/opd/ticket?page=0&size=10
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+####
+PUT http://localhost:9009/opd-service/api/v1/opd/ticket/id/71eb753e-a78e-4877-b12e-f8836b8d346a
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
-  "name": "room-101",
-  "description": "",
-  "capacity": 40,
-  "size": "small",
-  "floorName": "floor-1"
+  "patientRegId":"R01220100001",
+  "departmentId":"32b74ab8-a24c-44aa-9609-ba93d2fd59d1",
+  "price":"20"
 }
+
+####
+POST http://localhost:9009/opd-service/api/v1/opd/ticket
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "patientRegId":"R01220100001",
+  "departmentId":"32b74ab8-a24c-44aa-9609-ba93d2fd59d1",
+  "price":"10"
+}
+

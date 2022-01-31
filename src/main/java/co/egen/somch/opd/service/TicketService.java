@@ -8,6 +8,8 @@ import co.egen.somch.opd.dto.TicketResponse;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
+import co.egen.somch.opd.proxy.registration_service.dto.PatientInfo;
+import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.AppointmentRepository;
 import co.egen.somch.opd.repository.TicketRepository;
@@ -72,6 +74,7 @@ public class TicketService {
             t.setDepartmentId(ticketRequest.getDepartmentId());
             t.setPatientRegId(ticketRequest.getPatientRegId());
             t.setType(ticketType.get());
+            t.setPrice(ticketRequest.getPrice());
             ticketRepository.save(t);
         });
     }
@@ -96,24 +99,30 @@ public class TicketService {
     }
 
     private TicketResponse prepareTicketResponse(TicketRequest ticketRequest) {
+        PatientInfo patientInfo = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
+                .registrationNo(ticketRequest.getPatientRegId())
+                .build());
         return TicketResponse.builder()
                 .departmentId(ticketRequest.getDepartmentId())
                 .patientRegId(ticketRequest.getPatientRegId())
                 .price(ticketRequest.getPrice())
                 .departmentName(registrationSupport.getDepartmentName(ticketRequest.getDepartmentId()))
-                .patientName("patientName") //todo call api2 getPatientInfo(id)
-                .age(32) //todo set api2 value
+                .patientName(patientInfo.getPatientName())
+                .age(patientInfo.getAge())
                 .type(TicketType.VALID.getValue())
-                .gender("male") //todo set api2 value
-                .phone("+088 12345678901") //todo set api2 value
-                .district("Sylhet") //todo set api2 value
-                .upozila("abc") //todo set api2 value
-                .thana("def") //todo set api2 value
-                .address("120/2,kalam road, Sylhet") //todo set api2 value
+                .gender(patientInfo.getGenderName())
+                .phone(patientInfo.getPhoneNumber())
+                .district(patientInfo.getPermanentAddressDistrict())
+                .upozila(patientInfo.getPresentAddressUpazila())
+                .thana(patientInfo.getPresentAddressThana())
+                .address(patientInfo.getPresentAddress())
                 .build();
     }
 
     private TicketResponse prepareTicketResponse(Ticket ticket, Integer ticketType) {
+        PatientInfo patientInfo = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
+                .registrationNo(ticket.getPatientRegId())
+                .build());
         return TicketResponse.builder()
                 .id(ticket.getId())
                 .departmentId(ticket.getDepartmentId())
@@ -121,14 +130,14 @@ public class TicketService {
                 .price(ticket.getPrice())
                 .type(ticketType)
                 .departmentName(ticket.getDepartmentName())
-                .patientName("patientName") //todo call api2 getPatientInfo(id)
-                .age(32) //todo set api2 value
-                .gender("male") //todo set api2 value
-                .phone("+088 12345678901") //todo set api2 value
-                .district("Sylhet") //todo set api2 value
-                .upozila("abc") //todo set api2 value
-                .thana("def") //todo set api2 value
-                .address("120/2,kalam road, Sylhet") //todo set api2 value
+                .patientName(patientInfo.getPatientName())
+                .age(patientInfo.getAge())
+                .gender(patientInfo.getGenderName())
+                .phone(patientInfo.getPhoneNumber())
+                .district(patientInfo.getPermanentAddressDistrict())
+                .upozila(patientInfo.getPresentAddressUpazila())
+                .thana(patientInfo.getPresentAddressThana())
+                .address(patientInfo.getPresentAddress())
                 .build();
     }
 }

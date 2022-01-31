@@ -7,6 +7,8 @@ import co.egen.somch.opd.dto.AppointmentResponse;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.Ticket;
+import co.egen.somch.opd.proxy.registration_service.dto.PatientInfo;
+import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.AppointmentRepository;
 import co.egen.somch.opd.repository.TicketRepository;
@@ -103,6 +105,9 @@ public class AppointmentService {
     }
 
     private AppointmentResponse prepareAppointmentResponse(AppointmentRequest appointmentRequest, Ticket ticket, String serialNo, Integer appointmentStatus) {
+        PatientInfo patientInfo = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
+                .registrationNo(ticket.getPatientRegId())
+                .build());
         return AppointmentResponse.builder()
                 .serialNo(serialNo)
                 .ticketId(appointmentRequest.getTicketId())
@@ -112,9 +117,9 @@ public class AppointmentService {
                 .appointmentDate(appointmentRequest.getAppointmentDate())
                 .appointmentStatus(appointmentStatus)
                 .patientRegId(ticket.getPatientRegId())
-                .patientName("patientName") // todo call api patientInfo(GET)
-                .age(30)// todo call api patientInfo(GET)
-                .gender("male")// todo call api patientInfo(GET)
+                .patientName(patientInfo.getPatientName())
+                .age(patientInfo.getAge())
+                .gender(patientInfo.getGenderName())
                 .departmentId(ticket.getDepartmentId())
                 .departmentName(registrationSupport.getDepartmentName(ticket.getDepartmentId()))
                 .build();
@@ -122,6 +127,9 @@ public class AppointmentService {
 
     private AppointmentResponse prepareAppointmentResponse(Appointment appointment) {
         Ticket ticket = ticketRepository.getById(appointment.getTicketId());
+        PatientInfo patientInfo = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
+                .registrationNo(ticket.getPatientRegId())
+                .build());
         return AppointmentResponse.builder()
                 .id(appointment.getId())
                 .serialNo(appointment.getSerialNo())
@@ -132,9 +140,9 @@ public class AppointmentService {
                 .appointmentDate(getStringFromDate(appointment.getAppointmentDate(), YYYY_MM_DD))
                 .appointmentStatus(appointment.getAppointmentStatus())
                 .patientRegId(ticket.getPatientRegId())
-                .patientName("patientName") // todo call api patientInfo(GET)
-                .age(30)// todo call api patientInfo(GET)
-                .gender("male")// todo call api patientInfo(GET)
+                .patientName(patientInfo.getPatientName())
+                .age(patientInfo.getAge())
+                .gender(patientInfo.getGenderName())
                 .departmentId(ticket.getDepartmentId())
                 .departmentName(registrationSupport.getDepartmentName(ticket.getDepartmentId()))
                 .build();

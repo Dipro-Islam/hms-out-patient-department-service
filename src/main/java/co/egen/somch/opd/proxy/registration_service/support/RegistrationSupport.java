@@ -1,8 +1,11 @@
 package co.egen.somch.opd.proxy.registration_service.support;
 
 import co.egen.somch.opd.proxy.registration_service.*;
+import co.egen.somch.opd.proxy.registration_service.dto.PatientInfo;
+import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 
 @Component
@@ -27,10 +30,33 @@ public class RegistrationSupport {
         return roomName;
     }
 
-    public String getPatientRegInfo(String patientRegId) {
-        LinkedHashMap apiResponse = (LinkedHashMap) registrationAPI.getPatientRegInfoById(patientRegId).getBody();
-        LinkedHashMap patient = (LinkedHashMap) apiResponse.get("data");
-        String roomName = (String) patient.get("name");
-        return roomName;
+    public PatientInfo getPatientRegInfo(PatientRegistrationSearch patientRegistrationSearch) {
+        LinkedHashMap apiResponse = (LinkedHashMap) registrationAPI.getPatientRegInfoByRegNo(patientRegistrationSearch).getBody();
+        LinkedHashMap data = (LinkedHashMap) apiResponse.get("data");
+        ArrayList<Object> content = (ArrayList<Object>) data.get("content");
+        LinkedHashMap obj = (LinkedHashMap) content.get(0);
+        String id = (String) obj.get("id");
+        LinkedHashMap registrationBasicDto = (LinkedHashMap) obj.get("registrationBasicDto");
+        String patientName =(String) registrationBasicDto.get("patientName");
+        String genderName =(String) registrationBasicDto.get("genderName");
+        Integer age =(Integer) registrationBasicDto.get("age");
+        LinkedHashMap registrationContactDto = (LinkedHashMap)obj.get("registrationContactDto");
+        String phoneNumber =(String) registrationContactDto.get("phoneNumber");
+        String presentAddressDistrict =(String) registrationContactDto.get("presentAddressDistrict");
+        String presentAddressUpazila =(String) registrationContactDto.get("presentAddressUpazila");
+        String presentAddressThana =(String) registrationContactDto.get("presentAddressThana");
+        String presentAddress =(String) registrationContactDto.get("presentAddress");
+        return PatientInfo.builder()
+                .id(id)
+                .patientRegId(patientRegistrationSearch.getRegistrationNo())
+                .age(age)
+                .patientName(patientName)
+                .genderName(genderName)
+                .phoneNumber(phoneNumber)
+                .presentAddressDistrict(presentAddressDistrict)
+                .presentAddressUpazila(presentAddressUpazila)
+                .presentAddressThana(presentAddressThana)
+                .presentAddress(presentAddress)
+                .build();
     }
 }
