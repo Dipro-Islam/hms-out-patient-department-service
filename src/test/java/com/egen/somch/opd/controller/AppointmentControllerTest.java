@@ -12,7 +12,7 @@ import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.http.ResponseEntity;
 
 import static org.junit.Assert.assertNotNull;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @RunWith(MockitoJUnitRunner.class)
 public class AppointmentControllerTest {
@@ -27,11 +27,14 @@ public class AppointmentControllerTest {
 
     @Test
     public void getAppointmentByIdTest() throws Exception {
-        AppointmentResponse appointmentResponse = prepareAppointmentResponse();
-        when(appointmentService.getAppointmentById("id")).thenReturn(appointmentResponse);
-        when(responseFactory.getResponse(appointmentResponse)).thenReturn(res);
+        when(appointmentService.getAppointmentById(anyString())).thenReturn(prepareAppointmentResponse());
+        when(responseFactory.getResponse(any())).thenReturn(res);
+
         ResponseEntity<?> response = appointmentController.getAppointmentById("id");
+
         assertNotNull(response);
+        verify(appointmentService, times(1)).getAppointmentById(anyString());
+        verify(responseFactory, times(1)).getResponse(any());
     }
 
     private AppointmentResponse prepareAppointmentResponse() {
