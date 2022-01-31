@@ -1,5 +1,6 @@
 package com.egen.somch.opd.controller;
 
+import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.AppointmentController;
 import co.egen.somch.opd.dto.AppointmentRequest;
@@ -28,7 +29,7 @@ public class AppointmentControllerTest {
     @Mock
     AppointmentService appointmentService;
     @Mock
-    private ResponseEntity<Object> res;
+    private ResponseEntity<ApiResponse<Object>> res;
     @Mock
     private PageImpl pagedData;
     @InjectMocks
@@ -68,13 +69,13 @@ public class AppointmentControllerTest {
     @Test
     public void updateAppointmentByIdTest() {
         doNothing().when(appointmentService).updateAppointmentById(anyString(), any());
-        when(responseFactory.success(any(), any())).thenReturn(res);
+        when(responseFactory.updateResponse(any(), any())).thenReturn(res);
 
         ResponseEntity<?> response = appointmentController.updateAppointmentById("id", new AppointmentRequest());
 
         assertNotNull(response);
         verify(appointmentService, times(1)).updateAppointmentById(anyString(), any());
-        verify(responseFactory, times(1)).success(any(), any());
+        verify(responseFactory, times(1)).updateResponse(any(), any());
     }
 
     @Test

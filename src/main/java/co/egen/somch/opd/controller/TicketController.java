@@ -35,7 +35,7 @@ public class TicketController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in Lookup {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -51,7 +51,7 @@ public class TicketController {
             }
         } catch (Exception e) {
             log.error("Error in getting active grant service unit list {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
         
     }
@@ -65,7 +65,7 @@ public class TicketController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in getting ticket info by id {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
 
@@ -76,14 +76,14 @@ public class TicketController {
             @Valid @RequestBody TicketRequest ticketRequest) {
         try {
             ticketService.updateTicketById(id, ticketRequest);
-            return responseFactory.success("Successfully Updated", HttpStatus.OK);
+            return responseFactory.updateResponse("Successfully Updated");
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in Lookup {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
 

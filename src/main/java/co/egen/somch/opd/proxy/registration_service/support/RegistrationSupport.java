@@ -1,8 +1,12 @@
 package co.egen.somch.opd.proxy.registration_service.support;
 
-import co.egen.somch.opd.proxy.registration_service.*;
+import co.egen.somch.common.model.ApiResponse;
+import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
+import co.egen.somch.opd.proxy.registration_service.dto.DepartmentDto;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientInfo;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
+import co.egen.somch.opd.proxy.registration_service.dto.RoomDto;
+import org.apache.commons.lang3.reflect.FieldUtils;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -17,22 +21,18 @@ public class RegistrationSupport {
     }
 
     public String getRoomName(String roomId) {
-        LinkedHashMap apiResponse = (LinkedHashMap) registrationAPI.getRoomById(roomId).getBody();
-        LinkedHashMap room = (LinkedHashMap) apiResponse.get("data");
-        String roomName = (String) room.get("name");
-        return roomName;
+        ApiResponse<RoomDto> apiRes = registrationAPI.getRoomById(roomId).getBody();
+        return apiRes.getData().getName();
     }
 
-    public String getDepartmentName(String departmentId) {
-        LinkedHashMap apiResponse = (LinkedHashMap) registrationAPI.getDepartmentById(departmentId).getBody();
-        LinkedHashMap department = (LinkedHashMap) apiResponse.get("data");
-        String roomName = (String) department.get("name");
-        return roomName;
+    public String getDepartmentName(String departmentId) {;
+        ApiResponse<DepartmentDto> apiRes =  registrationAPI.getDepartmentById(departmentId).getBody();
+        return apiRes.getData().getName();
     }
 
     public PatientInfo getPatientRegInfo(PatientRegistrationSearch patientRegistrationSearch) {
-        LinkedHashMap apiResponse = (LinkedHashMap) registrationAPI.getPatientRegInfoByRegNo(patientRegistrationSearch).getBody();
-        LinkedHashMap data = (LinkedHashMap) apiResponse.get("data");
+        ApiResponse<Object> apiRes = registrationAPI.getPatientRegInfoByRegNo(patientRegistrationSearch).getBody();
+        LinkedHashMap data = (LinkedHashMap) apiRes.getData();
         ArrayList<Object> content = (ArrayList<Object>) data.get("content");
         LinkedHashMap obj = (LinkedHashMap) content.get(0);
         String id = (String) obj.get("id");

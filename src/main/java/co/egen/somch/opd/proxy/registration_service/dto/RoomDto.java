@@ -1,9 +1,16 @@
 package co.egen.somch.opd.proxy.registration_service.dto;
 
-import lombok.Data;
+import lombok.*;
+import lombok.experimental.Accessors;
 
-@Data
-public class Room {
+@Getter
+@Setter
+@Accessors(chain = true)
+@EqualsAndHashCode(of = {"id"})
+@NoArgsConstructor
+@AllArgsConstructor
+public class RoomDto {
+    
     private String id;
     private String name;
     private String description;

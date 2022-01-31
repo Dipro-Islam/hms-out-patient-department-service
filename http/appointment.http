@@ -28,7 +28,7 @@ Authorization: Bearer {{access_token}}
 
 {
   "ticketId":"71eb753e-a78e-4877-b12e-f8836b8d346a",
-  "roomId":"48e4e05c-af01-4d81-bce2-e949620194bc",
+  "roomId":"92be4021-66c9-41ff-a4af-f1604240f6d5",
   "majorComplaint":"I have headache",
   "appointmentDate":"2022-01-31",
   "appointmentStatus":0

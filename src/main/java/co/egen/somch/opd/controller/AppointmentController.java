@@ -30,13 +30,14 @@ public class AppointmentController {
 //    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> saveAppointment(@Valid @RequestBody AppointmentRequest appointmentRequest) {
         try {
-            return responseFactory.saveResponse("appointment save success", appointmentService.saveAppointment(appointmentRequest));
+            return responseFactory.saveResponse(
+                "appointment save success", appointmentService.saveAppointment(appointmentRequest));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in Lookup {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
 
@@ -51,7 +52,7 @@ public class AppointmentController {
             }
         } catch (Exception e) {
             log.error("Error in getting active grant service unit list {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
 
     }
@@ -66,7 +67,7 @@ public class AppointmentController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in getting ticket info by id {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
 
@@ -77,14 +78,14 @@ public class AppointmentController {
             @Valid @RequestBody AppointmentRequest appointmentRequest) {
         try {
             appointmentService.updateAppointmentById(id, appointmentRequest);
-            return responseFactory.success("Successfully Updated", HttpStatus.OK);
+            return responseFactory.updateResponse("Successfully Updated");
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in Lookup {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
 }
