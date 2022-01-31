@@ -1,6 +1,7 @@
 package co.egen.somch.opd.controller;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.dto.AppointmentRequest;
 import co.egen.somch.opd.service.AppointmentService;
@@ -28,7 +29,7 @@ public class AppointmentController {
 
     @PostMapping()
 //    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> saveAppointment(@Valid @RequestBody AppointmentRequest appointmentRequest) {
+    public ResponseEntity<ApiResponse<Object>> saveAppointment(@Valid @RequestBody AppointmentRequest appointmentRequest) {
         try {
             return responseFactory.saveResponse(
                 "appointment save success", appointmentService.saveAppointment(appointmentRequest));
@@ -42,8 +43,8 @@ public class AppointmentController {
     }
 
     @GetMapping()
-    public ResponseEntity<?> getAllAppointment(@RequestParam(defaultValue = "0") Integer page,
-                                          @RequestParam(defaultValue = "10") Integer size) {
+    public ResponseEntity<ApiResponse<Object>> getAllAppointment(@RequestParam(defaultValue = "0") Integer page,
+                                                                 @RequestParam(defaultValue = "10") Integer size) {
         try {
             if (Objects.nonNull(page)) {
                 return responseFactory.getResponse(appointmentService.getAllPagedAppointment(page, size));
@@ -59,7 +60,7 @@ public class AppointmentController {
 
     @GetMapping("/id/{id}")
 //    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> getAppointmentById(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<Object>> getAppointmentById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(appointmentService.getAppointmentById(id));
         } catch (NotFoundException e) {
@@ -73,7 +74,7 @@ public class AppointmentController {
 
     @PutMapping("/id/{id}")
 //    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> updateAppointmentById(
+    public ResponseEntity<ApiResponse<Object>> updateAppointmentById(
             @PathVariable("id") String id,
             @Valid @RequestBody AppointmentRequest appointmentRequest) {
         try {

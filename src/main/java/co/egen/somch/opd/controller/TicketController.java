@@ -1,12 +1,13 @@
 package co.egen.somch.opd.controller;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.dto.TicketRequest;
 import co.egen.somch.opd.service.TicketService;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -26,8 +27,8 @@ public class TicketController {
     }
     
     @PostMapping()
-//    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> saveTicket(@Valid @RequestBody TicketRequest ticketRequest) {
+    //@PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<Object>> saveTicket(@Valid @RequestBody TicketRequest ticketRequest) {
         try {
             return responseFactory.saveResponse("ticket save success", ticketService.saveTicket(ticketRequest));
         } catch (NotFoundException e) {
@@ -39,9 +40,8 @@ public class TicketController {
         }
     }
     
-    
     @GetMapping()
-    public ResponseEntity<?> getAllTicket(@RequestParam(defaultValue = "0") Integer page,
+    public ResponseEntity<ApiResponse<Object>> getAllTicket(@RequestParam(defaultValue = "0") Integer page,
                                     @RequestParam(defaultValue = "10") Integer size) {
         try {
             if (Objects.nonNull(page)) {
@@ -57,7 +57,7 @@ public class TicketController {
     }
 
     @GetMapping("/id/{id}")
-    public ResponseEntity<?> getTicketById(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<Object>> getTicketById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(ticketService.getTicketById(id));
         } catch (NotFoundException e) {
@@ -70,8 +70,8 @@ public class TicketController {
     }
 
     @PutMapping("/id/{id}")
-//    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> updateTicketById(
+    //@PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<Object>> updateTicketById(
             @PathVariable("id") String id,
             @Valid @RequestBody TicketRequest ticketRequest) {
         try {
