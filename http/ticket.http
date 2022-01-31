@@ -1,5 +1,5 @@
 ###
-GET http://localhost:9015/api/v1/opd/ticket/id/6cb80439-fb46-4fa8-b305-94ae49cb8d0b
+GET http://localhost:9009/opd-service/api/v1/opd/ticket/id/6cb80439-fb46-4fa8-b305-94ae49cb8d0b
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 

@@ -1,4 +1,4 @@
 ###
-GET http://localhost:9015/api/v1/opd/appointment/id/351922d7-fe3d-44f1-9c24-6c29acaeb682
+GET http://localhost:9009/opd-service/api/v1/opd/appointment/id/351922d7-fe3d-44f1-9c24-6c29acaeb682
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
