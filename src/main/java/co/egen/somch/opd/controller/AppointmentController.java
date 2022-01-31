@@ -3,13 +3,11 @@ package co.egen.somch.opd.controller;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.dto.AppointmentRequest;
-import co.egen.somch.opd.dto.TicketRequest;
 import co.egen.somch.opd.service.AppointmentService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -59,7 +57,7 @@ public class AppointmentController {
     }
 
     @GetMapping("/id/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
+//    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> getAppointmentById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(appointmentService.getAppointmentById(id));
