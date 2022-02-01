@@ -29,6 +29,8 @@ import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.opd.service.transform.TicketTransform.convertToResponse;
+
 @Service
 @Transactional
 public class TicketService {
@@ -48,13 +50,13 @@ public class TicketService {
 
     public TicketResponse saveTicket(TicketRequest ticketRequest) {
         TicketResponse response = prepareTicketResponse(ticketRequest);
-        ticketRepository.save(new ModelMapper().map(response, Ticket.class));
-        return response;
+        Ticket ticket = ticketRepository.save(new ModelMapper().map(response, Ticket.class));
+        return convertToResponse(ticket, response);
     }
 
     public TicketResponse getTicketById(String id) throws Exception {
         Ticket ticket = ticketRepository.findById(id).orElseThrow(() -> new Exception("Ticket not found"));
-        return new ModelMapper().map(ticket, TicketResponse.class);
+        return prepareTicketResponse(ticket, ticket.getType());
     }
 
     public TicketResponse updateTicketById(String id, TicketRequest ticketRequest) {
@@ -81,7 +83,7 @@ public class TicketService {
             t.setPrice(ticketRequest.getPrice());
             ref.updatedTicket = ticketRepository.save(t);
         });
-        return  new ModelMapper().map(ref.updatedTicket, TicketResponse.class);
+        return prepareTicketResponse(ref.updatedTicket, ref.updatedTicket.getType());
     }
 
     public List<TicketResponse> getAllTicketList() {
