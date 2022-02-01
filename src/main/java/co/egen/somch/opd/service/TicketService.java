@@ -46,9 +46,10 @@ public class TicketService {
         this.registrationSupport = registrationSupport;
     }
 
-    public Ticket saveTicket(TicketRequest ticketRequest) {
+    public TicketResponse saveTicket(TicketRequest ticketRequest) {
         TicketResponse response = prepareTicketResponse(ticketRequest);
-        return ticketRepository.save(new ModelMapper().map(response, Ticket.class));
+        ticketRepository.save(new ModelMapper().map(response, Ticket.class));
+        return response;
     }
 
     public TicketResponse getTicketById(String id) throws Exception {
@@ -56,12 +57,15 @@ public class TicketService {
         return new ModelMapper().map(ticket, TicketResponse.class);
     }
 
-    public void updateTicketById(String id, TicketRequest ticketRequest) {
+    public TicketResponse updateTicketById(String id, TicketRequest ticketRequest) {
         Optional<Ticket> ticketOptional = ticketRepository.findById(id);
         if (!ticketOptional.isPresent()) {
             throw new NotFoundException(String
                     .format("Ticket not found with id [%s]", id));
         }
+        var ref = new Object() {
+            Ticket updatedTicket;
+        };
         AtomicReference<Integer> ticketType = new AtomicReference<>(TicketType.VALID.getValue());
         List<Appointment> appointmentList = appointmentRepository.findByTicketId(id);
         Optional<Appointment> appointmentOptional = appointmentList.stream()
@@ -75,8 +79,9 @@ public class TicketService {
             t.setPatientRegId(ticketRequest.getPatientRegId());
             t.setType(ticketType.get());
             t.setPrice(ticketRequest.getPrice());
-            ticketRepository.save(t);
+            ref.updatedTicket = ticketRepository.save(t);
         });
+        return  new ModelMapper().map(ref.updatedTicket, TicketResponse.class);
     }
 
     public List<TicketResponse> getAllTicketList() {

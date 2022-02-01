@@ -4,10 +4,10 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.dto.AppointmentRequest;
+import co.egen.somch.opd.dto.AppointmentResponse;
 import co.egen.somch.opd.service.AppointmentService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -29,7 +29,7 @@ public class AppointmentController {
 
     @PostMapping()
 //    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Object>> saveAppointment(@Valid @RequestBody AppointmentRequest appointmentRequest) {
+    public ResponseEntity<ApiResponse<AppointmentResponse>> saveAppointment(@Valid @RequestBody AppointmentRequest appointmentRequest) {
         try {
             return responseFactory.saveResponse(
                 "appointment save success", appointmentService.saveAppointment(appointmentRequest));
@@ -37,7 +37,7 @@ public class AppointmentController {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            log.error("Error in Lookup {}", e.getMessage());
+            log.error("Error in save appointment {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
@@ -60,32 +60,31 @@ public class AppointmentController {
 
     @GetMapping("/id/{id}")
 //    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Object>> getAppointmentById(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<AppointmentResponse>> getAppointmentById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(appointmentService.getAppointmentById(id));
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            log.error("Error in getting ticket info by id {}", e.getMessage());
+            log.error("Error in getting appointment info by id {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
 
     @PutMapping("/id/{id}")
 //    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Object>> updateAppointmentById(
+    public ResponseEntity<ApiResponse<AppointmentResponse>> updateAppointmentById(
             @PathVariable("id") String id,
             @Valid @RequestBody AppointmentRequest appointmentRequest) {
         try {
-            appointmentService.updateAppointmentById(id, appointmentRequest);
-            return responseFactory.updateResponse("Successfully Updated");
+            return responseFactory.updateResponse("Successfully Updated", appointmentService.updateAppointmentById(id, appointmentRequest));
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             e.printStackTrace();
-            log.error("Error in Lookup {}", e.getMessage());
+            log.error("Error in updating appointment {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }

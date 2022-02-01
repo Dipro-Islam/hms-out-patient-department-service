@@ -21,13 +21,11 @@ public class RegistrationSupport {
     }
 
     public String getRoomName(String roomId) {
-        ApiResponse<RoomDto> apiRes = registrationAPI.getRoomById(roomId).getBody();
-        return apiRes.getData().getName();
+        return registrationAPI.getRoomById(roomId).getBody().getData().getName();
     }
 
     public String getDepartmentName(String departmentId) {;
-        ApiResponse<DepartmentDto> apiRes =  registrationAPI.getDepartmentById(departmentId).getBody();
-        return apiRes.getData().getName();
+        return registrationAPI.getDepartmentById(departmentId).getBody().getData().getName();
     }
 
     public PatientInfo getPatientRegInfo(PatientRegistrationSearch patientRegistrationSearch) {

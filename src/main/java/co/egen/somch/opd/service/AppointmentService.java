@@ -49,13 +49,14 @@ public class AppointmentService {
         this.registrationSupport = registrationSupport;
     }
 
-    public Appointment saveAppointment(AppointmentRequest appointmentRequest) {
+    public AppointmentResponse saveAppointment(AppointmentRequest appointmentRequest) {
         Ticket ticket = ticketRepository.getById(appointmentRequest.getTicketId());
         LocalDate dt = LocalDate.parse(appointmentRequest.getAppointmentDate());
         AppointmentResponse response = prepareAppointmentResponse(appointmentRequest, ticket, getSerialNo(appointmentRequest, dt), AppointmentType.PENDING.getValue());
         Appointment appointment = new ModelMapper().map(response, Appointment.class);
         appointment.setAppointmentDate(dt);
-        return appointmentRepository.save(appointment);
+        appointmentRepository.save(appointment);
+        return response;
     }
 
     public AppointmentResponse getAppointmentById(String id) throws Exception {
@@ -63,12 +64,15 @@ public class AppointmentService {
         return prepareAppointmentResponse(appointment);
     }
 
-    public void updateAppointmentById(String id, AppointmentRequest appointmentRequest) {
+    public AppointmentResponse updateAppointmentById(String id, AppointmentRequest appointmentRequest) {
         Optional<Appointment> appointmentOptional = appointmentRepository.findById(id);
         if (!appointmentOptional.isPresent()) {
             throw new NotFoundException(String
                     .format("Appointment not found with id [%s]", id));
         }
+        var ref = new Object() {
+            Appointment updatedAppointment;
+        };
         AppointmentType appointmentType = AppointmentType.parse(appointmentRequest.getAppointmentStatus());
         appointmentOptional.ifPresent(a -> {
             a.setRoomId(appointmentRequest.getRoomId());
@@ -76,8 +80,9 @@ public class AppointmentService {
             a.setAppointmentDate(getDate(appointmentRequest.getAppointmentDate(), YYYY_MM_DD));
             a.setMajorComplaint(appointmentRequest.getMajorComplaint());
             a.setAppointmentStatus(appointmentType.getValue());
-            appointmentRepository.save(a);
+            ref.updatedAppointment = appointmentRepository.save(a);
         });
+        return  new ModelMapper().map(ref.updatedAppointment, AppointmentResponse.class);
     }
 
     public List<AppointmentResponse> getAllAppointmentList() {

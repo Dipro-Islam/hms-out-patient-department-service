@@ -4,6 +4,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.dto.TicketRequest;
+import co.egen.somch.opd.dto.TicketResponse;
 import co.egen.somch.opd.service.TicketService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -27,15 +28,15 @@ public class TicketController {
     }
     
     @PostMapping()
-    //@PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Object>> saveTicket(@Valid @RequestBody TicketRequest ticketRequest) {
+//    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<TicketResponse>> saveTicket(@Valid @RequestBody TicketRequest ticketRequest) {
         try {
             return responseFactory.saveResponse("ticket save success", ticketService.saveTicket(ticketRequest));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            log.error("Error in Lookup {}", e.getMessage());
+            log.error("Error in save ticket {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
@@ -50,14 +51,14 @@ public class TicketController {
                 return responseFactory.getResponse(ticketService.getAllTicketList());
             }
         } catch (Exception e) {
-            log.error("Error in getting active grant service unit list {}", e.getMessage());
+            log.error("Error in getting all ticket {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
         
     }
 
     @GetMapping("/id/{id}")
-    public ResponseEntity<ApiResponse<Object>> getTicketById(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<TicketResponse>> getTicketById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(ticketService.getTicketById(id));
         } catch (NotFoundException e) {
@@ -70,19 +71,18 @@ public class TicketController {
     }
 
     @PutMapping("/id/{id}")
-    //@PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Object>> updateTicketById(
+//    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<TicketResponse>> updateTicketById(
             @PathVariable("id") String id,
             @Valid @RequestBody TicketRequest ticketRequest) {
         try {
-            ticketService.updateTicketById(id, ticketRequest);
-            return responseFactory.updateResponse("Successfully Updated");
+            return responseFactory.updateResponse("Successfully Updated", ticketService.updateTicketById(id, ticketRequest));
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             e.printStackTrace();
-            log.error("Error in Lookup {}", e.getMessage());
+            log.error("Error in updating ticket {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
