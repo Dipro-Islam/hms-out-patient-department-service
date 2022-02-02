@@ -5,7 +5,6 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.AppointmentController;
 import co.egen.somch.opd.dto.AppointmentRequest;
 import co.egen.somch.opd.dto.AppointmentResponse;
-import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.service.AppointmentService;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -15,7 +14,6 @@ import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.http.ResponseEntity;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,10 +36,10 @@ public class AppointmentControllerTest {
     @Test
     public void saveAppointmentTest() {
 
-        when(appointmentService.saveAppointment(any())).thenReturn(prepareAppointment());
+        when(appointmentService.saveAppointment(any())).thenReturn(prepareAppointmentResponse());
         when(responseFactory.saveResponse(any(), any())).thenReturn(res);
 
-        ResponseEntity<?> response = appointmentController.saveAppointment(AppointmentRequest.builder()
+        ResponseEntity<?> response = appointmentController.save(AppointmentRequest.builder()
                         .appointmentDate("2022-01-31")
                         .appointmentStatus(0)
                         .majorComplaint("headache")
@@ -59,7 +57,7 @@ public class AppointmentControllerTest {
         when(appointmentService.getAppointmentById(anyString())).thenReturn(prepareAppointmentResponse());
         when(responseFactory.getResponse(any())).thenReturn(res);
 
-        ResponseEntity<?> response = appointmentController.getAppointmentById("id");
+        ResponseEntity<ApiResponse<AppointmentResponse>> response = appointmentController.getById("id");
 
         assertNotNull(response);
         verify(appointmentService, times(1)).getAppointmentById(anyString());
@@ -68,22 +66,22 @@ public class AppointmentControllerTest {
 
     @Test
     public void updateAppointmentByIdTest() {
-        doNothing().when(appointmentService).updateAppointmentById(anyString(), any());
-        when(responseFactory.updateResponse(any())).thenReturn(res);
+        when(appointmentService.updateAppointmentById(anyString(), any())).thenReturn(prepareAppointmentResponse());
+        when(responseFactory.updateResponse(anyString(),any())).thenReturn(res);
     
-        ResponseEntity<ApiResponse<Object>> response = appointmentController.updateAppointmentById("id", new AppointmentRequest());
+        ResponseEntity<ApiResponse<AppointmentResponse>> response = appointmentController.update("id", new AppointmentRequest());
 
         assertNotNull(response);
         verify(appointmentService, times(1)).updateAppointmentById(anyString(), any());
-        verify(responseFactory, times(1)).updateResponse(any());
+        verify(responseFactory, times(1)).updateResponse(anyString(), any());
     }
 
     @Test
     public void getAllAppointmentWithPageTest() {
         when(appointmentService.getAllPagedAppointment(anyInt(), anyInt())).thenReturn(pagedData);
         when(responseFactory.getResponse(any())).thenReturn(res);
-    
-        ResponseEntity<ApiResponse<Object>> response = appointmentController.getAllAppointment(0, 10);
+
+        ResponseEntity<ApiResponse<Object>> response = appointmentController.getAll(0, 10);
 
         assertNotNull(response);
         verify(appointmentService, times(1)).getAllPagedAppointment(anyInt(), anyInt());
@@ -97,24 +95,11 @@ public class AppointmentControllerTest {
         when(appointmentService.getAllAppointmentList()).thenReturn(list);
         when(responseFactory.getResponse(any())).thenReturn(res);
     
-        ResponseEntity<ApiResponse<Object>> response = appointmentController.getAllAppointment(null, 10);
+        ResponseEntity<ApiResponse<Object>> response = appointmentController.getAll(null, 10);
 
         assertNotNull(response);
         verify(appointmentService, times(1)).getAllAppointmentList();
         verify(responseFactory, times(1)).getResponse(any());
-    }
-
-    private Appointment prepareAppointment() {
-        Appointment appointment = new Appointment();
-        appointment.setId("id");
-        appointment.setSerialNo("SI01");
-        appointment.setAppointmentDate(LocalDate.now());
-        appointment.setMajorComplaint("headache");
-        appointment.setAppointmentStatus(0);
-        appointment.setRoomId("roomId");
-        appointment.setRoomName("room-01");
-        appointment.setTicketId("ticketId");
-        return appointment;
     }
 
     private AppointmentResponse prepareAppointmentResponse() {

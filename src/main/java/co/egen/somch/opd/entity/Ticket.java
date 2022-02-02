@@ -22,9 +22,6 @@ public class Ticket extends Auditable {
     
     @Column(name = "patientRegId")
     private String patientRegId;
-
-    @Column(name = "age")
-    private Integer age;
     
     @Column(name = "department_id")
     private String departmentId;

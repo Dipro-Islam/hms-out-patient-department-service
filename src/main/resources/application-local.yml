@@ -5,6 +5,9 @@ eureka:
   client:
     serviceUrl:
       defaultZone: http://localhost:9011/eureka/
+  instance:
+    hostname: localhost
+    instance-id: ${spring.application.name}:${server.port}
 
 hystrix:
   shareSecurityContext: true
@@ -57,6 +60,7 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
 
   servlet:
     multipart:
@@ -65,7 +69,9 @@ spring:
   jackson:
     serialization:
       FAIL_ON_EMPTY_BEANS: false
-
+  cloud:
+    config:
+      uri: http://localhost:9015
 logging:
   level:
     org:

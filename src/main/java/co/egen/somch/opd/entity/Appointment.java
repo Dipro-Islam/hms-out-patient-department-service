@@ -7,7 +7,7 @@ import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "opd_appointment")
@@ -22,10 +22,10 @@ public class Appointment extends Auditable {
     @Column(name = "serial_no")
     private String serialNo;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-    @JsonFormat(pattern = "yyyy-MM-dd")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd hh:mm")
     @Column(name = "appointment_date")
-    private LocalDate appointmentDate;
+    private LocalDateTime appointmentDate;
 
     @Column(name = "major_complaint")
     private String majorComplaint;

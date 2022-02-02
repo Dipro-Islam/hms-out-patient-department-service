@@ -4,10 +4,10 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.dto.TicketRequest;
+import co.egen.somch.opd.dto.TicketResponse;
 import co.egen.somch.opd.service.TicketService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -27,37 +27,38 @@ public class TicketController {
     }
     
     @PostMapping()
-    //@PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Object>> saveTicket(@Valid @RequestBody TicketRequest ticketRequest) {
+//    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<TicketResponse>> save(@Valid @RequestBody TicketRequest ticketRequest) {
         try {
             return responseFactory.saveResponse("ticket save success", ticketService.saveTicket(ticketRequest));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            log.error("Error in Lookup {}", e.getMessage());
+            log.error("Error in save ticket {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
-    }
-    
-    @GetMapping()
-    public ResponseEntity<ApiResponse<Object>> getAllTicket(@RequestParam(defaultValue = "0") Integer page,
-                                    @RequestParam(defaultValue = "10") Integer size) {
-        try {
-            if (Objects.nonNull(page)) {
-                return responseFactory.getResponse(ticketService.getAllPagedTicket(page, size));
-            } else {
-                return responseFactory.getResponse(ticketService.getAllTicketList());
-            }
-        } catch (Exception e) {
-            log.error("Error in getting active grant service unit list {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-        
     }
 
-    @GetMapping("/id/{id}")
-    public ResponseEntity<ApiResponse<Object>> getTicketById(@PathVariable("id") String id) {
+    @PutMapping("/{id}")
+//    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<TicketResponse>> update(
+            @PathVariable("id") String id,
+            @Valid @RequestBody TicketRequest ticketRequest) {
+        try {
+            return responseFactory.updateResponse("Successfully Updated", ticketService.updateTicketById(id, ticketRequest));
+        } catch (NotFoundException e) {
+            log.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in updating ticket {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<TicketResponse>> getById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(ticketService.getTicketById(id));
         } catch (NotFoundException e) {
@@ -69,22 +70,18 @@ public class TicketController {
         }
     }
 
-    @PutMapping("/id/{id}")
-    //@PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Object>> updateTicketById(
-            @PathVariable("id") String id,
-            @Valid @RequestBody TicketRequest ticketRequest) {
+    @GetMapping()
+    public ResponseEntity<ApiResponse<Object>> getAll(@RequestParam(defaultValue = "0") Integer page,
+                                    @RequestParam(defaultValue = "10") Integer size) {
         try {
-            ticketService.updateTicketById(id, ticketRequest);
-            return responseFactory.updateResponse("Successfully Updated");
-        } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
+            if (Objects.nonNull(page)) {
+                return responseFactory.getResponse(ticketService.getAllPagedTicket(page, size));
+            } else {
+                return responseFactory.getResponse(ticketService.getAllTicketList());
+            }
         } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in Lookup {}", e.getMessage());
+            log.error("Error in getting all ticket {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
-
 }

@@ -24,18 +24,13 @@ public class RegistrationAPIFallbackFactory implements FallbackFactory<Registrat
     public RegistrationAPI create(Throwable cause) {
         return new RegistrationAPI() {
             @Override
-            public ResponseEntity<ApiResponse<RoomDto>>  getRoomById(String id) {
+            public ResponseEntity<ApiResponse<RoomDto>> getRoomById(String id) {
                 return responseFactory.errorResponse("room of Registration-service ERROR");
             }
 
             @Override
             public ResponseEntity<ApiResponse<DepartmentDto>> getDepartmentById(String id) {
                 return responseFactory.errorResponse("department of Registration-service ERROR");
-            }
-
-            @Override
-            public ResponseEntity<ApiResponse<Object>> getPatientRegInfoById(String id) {
-                return responseFactory.errorResponse("patientInfo of Registration-service  ERROR");
             }
 
             @Override

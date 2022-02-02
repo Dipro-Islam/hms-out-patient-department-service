@@ -12,18 +12,17 @@ import javax.validation.constraints.NotEmpty;
 @AllArgsConstructor
 @Accessors(chain = true)
 public class DepartmentDto {
-    
     private String id;
     private String departmentParentId;
-    
+
     @NotEmpty
     private String name;
-    
+
     private Boolean enabled;
-    
+
     @Override
     public String toString() {
         return "DepartmentDto{" + "id='" + id + '\'' + ", departmentParentId='" + departmentParentId + '\''
-            + ", name='" + name + '\'' + ", enabled=" + enabled + '}';
+                + ", name='" + name + '\'' + ", enabled=" + enabled + '}';
     }
 }
