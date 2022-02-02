@@ -2,6 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.opd.constant.AppointmentType;
+import co.egen.somch.opd.constant.TicketType;
 import co.egen.somch.opd.dto.AppointmentRequest;
 import co.egen.somch.opd.dto.AppointmentResponse;
 import co.egen.somch.opd.entity.Appointment;
@@ -11,7 +12,7 @@ import co.egen.somch.opd.proxy.registration_service.dto.PatientInfo;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.AppointmentRepository;
-import co.egen.somch.opd.repository.TicketRepository;
+import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
@@ -23,40 +24,44 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.common.utill.DateUtility.getDate;
-import static co.egen.somch.common.utill.DateUtility.getStringFromDate;
+import static co.egen.somch.common.utill.DateUtility.getDateTime;
+import static co.egen.somch.common.utill.DateUtility.getStringFromDateTime;
+import static co.egen.somch.opd.service.transform.AppointmentTransform.convertToResponse;
 
 @Service
 @Transactional
 @Slf4j
 public class AppointmentService {
     public static final String SI = "SI";
-    public static final String YYYY_MM_DD = "YYYY-MM-dd";
+    public static final String YYYY_MM_DD = "yyyy-MM-dd HH:mm:ss";
     private final EntityManager entityManager;
-    private final TicketRepository ticketRepository;
+    private final EntityValidationService entityValidationService;
     private final AppointmentRepository appointmentRepository;
     private final RegistrationSupport registrationSupport;
 
-    public AppointmentService(EntityManager entityManager, TicketRepository ticketRepository, AppointmentRepository appointmentRepository, RegistrationSupport registrationSupport) {
+    public AppointmentService(EntityManager entityManager, EntityValidationService entityValidationService, AppointmentRepository appointmentRepository, RegistrationSupport registrationSupport) {
         this.entityManager = entityManager;
-        this.ticketRepository = ticketRepository;
+        this.entityValidationService = entityValidationService;
         this.appointmentRepository = appointmentRepository;
         this.registrationSupport = registrationSupport;
     }
 
     public AppointmentResponse saveAppointment(AppointmentRequest appointmentRequest) {
-        Ticket ticket = ticketRepository.getById(appointmentRequest.getTicketId());
-        LocalDate dt = LocalDate.parse(appointmentRequest.getAppointmentDate());
+        Ticket ticket = entityValidationService.validateTicket(appointmentRequest.getTicketId());
+        if(ticket.getType().equals(TicketType.INVALID.getValue())){
+            throw new RuntimeException("ticket is invalid");
+        }
+        LocalDateTime dt = getDateTime(appointmentRequest.getAppointmentDate(), YYYY_MM_DD);
         AppointmentResponse response = prepareAppointmentResponse(appointmentRequest, ticket, getSerialNo(appointmentRequest, dt), AppointmentType.PENDING.getValue());
         Appointment appointment = new ModelMapper().map(response, Appointment.class);
         appointment.setAppointmentDate(dt);
-        appointmentRepository.save(appointment);
-        return response;
+        appointment = appointmentRepository.save(appointment);
+        return convertToResponse(appointment, response);
     }
 
     public AppointmentResponse getAppointmentById(String id) throws Exception {
@@ -77,11 +82,15 @@ public class AppointmentService {
         appointmentOptional.ifPresent(a -> {
             a.setRoomId(appointmentRequest.getRoomId());
             a.setTicketId(appointmentRequest.getTicketId());
-            a.setAppointmentDate(getDate(appointmentRequest.getAppointmentDate(), YYYY_MM_DD));
+            a.setAppointmentDate(getDateTime(appointmentRequest.getAppointmentDate(), YYYY_MM_DD));
             a.setMajorComplaint(appointmentRequest.getMajorComplaint());
             a.setAppointmentStatus(appointmentType.getValue());
             ref.updatedAppointment = appointmentRepository.save(a);
         });
+        if(!appointmentType.getValue().equals(AppointmentType.PENDING.getValue())){
+            Ticket ticket = entityValidationService.validateTicket(appointmentRequest.getTicketId());
+            ticket.setType(TicketType.INVALID.getValue());
+        }
         return  new ModelMapper().map(ref.updatedAppointment, AppointmentResponse.class);
     }
 
@@ -104,7 +113,7 @@ public class AppointmentService {
         return new PageImpl<>(appointmentResponseList, pageable, query.fetchCount());
     }
 
-    private String getSerialNo(AppointmentRequest appointmentRequest, LocalDate dt) {
+    private String getSerialNo(AppointmentRequest appointmentRequest, LocalDateTime dt) {
         List<Appointment> appointmentList = appointmentRepository.findByRoomIdAndAppointmentDate(appointmentRequest.getRoomId(), dt);
         return SI + (appointmentList.size() + 1);
     }
@@ -131,7 +140,7 @@ public class AppointmentService {
     }
 
     private AppointmentResponse prepareAppointmentResponse(Appointment appointment) {
-        Ticket ticket = ticketRepository.getById(appointment.getTicketId());
+        Ticket ticket = entityValidationService.validateTicket(appointment.getTicketId());
         PatientInfo patientInfo = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
                 .registrationNo(ticket.getPatientRegId())
                 .build());
@@ -142,7 +151,7 @@ public class AppointmentService {
                 .roomId(appointment.getRoomId())
                 .roomName(registrationSupport.getRoomName(appointment.getRoomId()))
                 .majorComplaint(appointment.getMajorComplaint())
-                .appointmentDate(getStringFromDate(appointment.getAppointmentDate(), YYYY_MM_DD))
+                .appointmentDate(getStringFromDateTime(appointment.getAppointmentDate(), YYYY_MM_DD))
                 .appointmentStatus(appointment.getAppointmentStatus())
                 .patientRegId(ticket.getPatientRegId())
                 .patientName(patientInfo.getPatientName())

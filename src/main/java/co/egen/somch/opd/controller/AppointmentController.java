@@ -29,7 +29,7 @@ public class AppointmentController {
 
     @PostMapping()
 //    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<AppointmentResponse>> saveAppointment(@Valid @RequestBody AppointmentRequest appointmentRequest) {
+    public ResponseEntity<ApiResponse<AppointmentResponse>> save(@Valid @RequestBody AppointmentRequest appointmentRequest) {
         try {
             return responseFactory.saveResponse(
                 "appointment save success", appointmentService.saveAppointment(appointmentRequest));
@@ -42,25 +42,26 @@ public class AppointmentController {
         }
     }
 
-    @GetMapping()
-    public ResponseEntity<ApiResponse<Object>> getAllAppointment(@RequestParam(defaultValue = "0") Integer page,
-                                                                 @RequestParam(defaultValue = "10") Integer size) {
+    @PutMapping("/{id}")
+//    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<AppointmentResponse>> update(
+            @PathVariable("id") String id,
+            @Valid @RequestBody AppointmentRequest appointmentRequest) {
         try {
-            if (Objects.nonNull(page)) {
-                return responseFactory.getResponse(appointmentService.getAllPagedAppointment(page, size));
-            } else {
-                return responseFactory.getResponse(appointmentService.getAllAppointmentList());
-            }
+            return responseFactory.updateResponse("Successfully Updated", appointmentService.updateAppointmentById(id, appointmentRequest));
+        } catch (NotFoundException e) {
+            log.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            log.error("Error in getting active grant service unit list {}", e.getMessage());
+            e.printStackTrace();
+            log.error("Error in updating appointment {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
-
     }
 
-    @GetMapping("/id/{id}")
+    @GetMapping("/{id}")
 //    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<AppointmentResponse>> getAppointmentById(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<AppointmentResponse>> getById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(appointmentService.getAppointmentById(id));
         } catch (NotFoundException e) {
@@ -72,19 +73,17 @@ public class AppointmentController {
         }
     }
 
-    @PutMapping("/id/{id}")
-//    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<AppointmentResponse>> updateAppointmentById(
-            @PathVariable("id") String id,
-            @Valid @RequestBody AppointmentRequest appointmentRequest) {
+    @GetMapping()
+    public ResponseEntity<ApiResponse<Object>> getAll(@RequestParam(defaultValue = "0") Integer page,
+                                                                 @RequestParam(defaultValue = "10") Integer size) {
         try {
-            return responseFactory.updateResponse("Successfully Updated", appointmentService.updateAppointmentById(id, appointmentRequest));
-        } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
+            if (Objects.nonNull(page)) {
+                return responseFactory.getResponse(appointmentService.getAllPagedAppointment(page, size));
+            } else {
+                return responseFactory.getResponse(appointmentService.getAllAppointmentList());
+            }
         } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in updating appointment {}", e.getMessage());
+            log.error("Error in getting active grant service unit list {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }

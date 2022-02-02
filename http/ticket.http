@@ -1,5 +1,5 @@
 ###
-GET http://localhost:9009/opd-service/api/v1/opd/ticket/id/71eb753e-a78e-4877-b12e-f8836b8d346a
+GET http://localhost:9009/opd-service/api/v1/opd/ticket/a5c25cfb-9f43-43c8-94e0-7ba6a1dda7f0
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -14,7 +14,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ####
-PUT http://localhost:9009/opd-service/api/v1/opd/ticket/id/71eb753e-a78e-4877-b12e-f8836b8d346a
+PUT http://localhost:9009/opd-service/api/v1/opd/ticket/a5c25cfb-9f43-43c8-94e0-7ba6a1dda7f0
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 

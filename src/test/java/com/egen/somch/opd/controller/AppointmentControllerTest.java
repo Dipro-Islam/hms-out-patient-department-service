@@ -39,7 +39,7 @@ public class AppointmentControllerTest {
         when(appointmentService.saveAppointment(any())).thenReturn(prepareAppointmentResponse());
         when(responseFactory.saveResponse(any(), any())).thenReturn(res);
 
-        ResponseEntity<?> response = appointmentController.saveAppointment(AppointmentRequest.builder()
+        ResponseEntity<?> response = appointmentController.save(AppointmentRequest.builder()
                         .appointmentDate("2022-01-31")
                         .appointmentStatus(0)
                         .majorComplaint("headache")
@@ -57,7 +57,7 @@ public class AppointmentControllerTest {
         when(appointmentService.getAppointmentById(anyString())).thenReturn(prepareAppointmentResponse());
         when(responseFactory.getResponse(any())).thenReturn(res);
 
-        ResponseEntity<ApiResponse<AppointmentResponse>> response = appointmentController.getAppointmentById("id");
+        ResponseEntity<ApiResponse<AppointmentResponse>> response = appointmentController.getById("id");
 
         assertNotNull(response);
         verify(appointmentService, times(1)).getAppointmentById(anyString());
@@ -69,7 +69,7 @@ public class AppointmentControllerTest {
         when(appointmentService.updateAppointmentById(anyString(), any())).thenReturn(prepareAppointmentResponse());
         when(responseFactory.updateResponse(anyString(),any())).thenReturn(res);
     
-        ResponseEntity<ApiResponse<AppointmentResponse>> response = appointmentController.updateAppointmentById("id", new AppointmentRequest());
+        ResponseEntity<ApiResponse<AppointmentResponse>> response = appointmentController.update("id", new AppointmentRequest());
 
         assertNotNull(response);
         verify(appointmentService, times(1)).updateAppointmentById(anyString(), any());
@@ -81,7 +81,7 @@ public class AppointmentControllerTest {
         when(appointmentService.getAllPagedAppointment(anyInt(), anyInt())).thenReturn(pagedData);
         when(responseFactory.getResponse(any())).thenReturn(res);
 
-        ResponseEntity<ApiResponse<Object>> response = appointmentController.getAllAppointment(0, 10);
+        ResponseEntity<ApiResponse<Object>> response = appointmentController.getAll(0, 10);
 
         assertNotNull(response);
         verify(appointmentService, times(1)).getAllPagedAppointment(anyInt(), anyInt());
@@ -95,7 +95,7 @@ public class AppointmentControllerTest {
         when(appointmentService.getAllAppointmentList()).thenReturn(list);
         when(responseFactory.getResponse(any())).thenReturn(res);
     
-        ResponseEntity<ApiResponse<Object>> response = appointmentController.getAllAppointment(null, 10);
+        ResponseEntity<ApiResponse<Object>> response = appointmentController.getAll(null, 10);
 
         assertNotNull(response);
         verify(appointmentService, times(1)).getAllAppointmentList();
