@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class RegistrationAPIFallbackFactory implements FallbackFactory<RegistrationAPI> {
 
-    private ApiResponseEntityFactory responseFactory;
+    private final ApiResponseEntityFactory responseFactory;
 
     @Autowired
     public RegistrationAPIFallbackFactory(ApiResponseEntityFactory responseFactory) {

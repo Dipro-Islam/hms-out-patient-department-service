@@ -61,7 +61,7 @@ public class TicketService {
 
     public TicketResponse updateTicketById(String id, TicketRequest ticketRequest) {
         Optional<Ticket> ticketOptional = ticketRepository.findById(id);
-        if (!ticketOptional.isPresent()) {
+        if (ticketOptional.isEmpty()) {
             throw new NotFoundException(String
                     .format("Ticket not found with id [%s]", id));
         }

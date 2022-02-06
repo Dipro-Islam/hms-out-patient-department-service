@@ -6,7 +6,6 @@ import co.egen.somch.opd.proxy.registration_service.dto.DepartmentDto;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientInfo;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.dto.RoomDto;
-import org.apache.commons.lang3.reflect.FieldUtils;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -21,11 +20,13 @@ public class RegistrationSupport {
     }
 
     public String getRoomName(String roomId) {
-        return registrationAPI.getRoomById(roomId).getBody().getData().getName();
+        ApiResponse<RoomDto> obj = registrationAPI.getRoomById(roomId).getBody();
+        return obj != null ? obj.getData().getName() : null;
     }
 
-    public String getDepartmentName(String departmentId) {;
-        return registrationAPI.getDepartmentById(departmentId).getBody().getData().getName();
+    public String getDepartmentName(String departmentId) {
+        ApiResponse<DepartmentDto> obj = registrationAPI.getDepartmentById(departmentId).getBody();
+        return obj != null ? obj.getData().getName() : null;
     }
 
     public PatientInfo getPatientRegInfo(PatientRegistrationSearch patientRegistrationSearch) {
@@ -35,15 +36,15 @@ public class RegistrationSupport {
         LinkedHashMap obj = (LinkedHashMap) content.get(0);
         String id = (String) obj.get("id");
         LinkedHashMap registrationBasicDto = (LinkedHashMap) obj.get("registrationBasicDto");
-        String patientName =(String) registrationBasicDto.get("patientName");
-        String genderName =(String) registrationBasicDto.get("genderName");
-        Integer age =(Integer) registrationBasicDto.get("age");
-        LinkedHashMap registrationContactDto = (LinkedHashMap)obj.get("registrationContactDto");
-        String phoneNumber =(String) registrationContactDto.get("phoneNumber");
-        String presentAddressDistrict =(String) registrationContactDto.get("presentAddressDistrict");
-        String presentAddressUpazila =(String) registrationContactDto.get("presentAddressUpazila");
-        String presentAddressThana =(String) registrationContactDto.get("presentAddressThana");
-        String presentAddress =(String) registrationContactDto.get("presentAddress");
+        String patientName = (String) registrationBasicDto.get("patientName");
+        String genderName = (String) registrationBasicDto.get("genderName");
+        Integer age = (Integer) registrationBasicDto.get("age");
+        LinkedHashMap registrationContactDto = (LinkedHashMap) obj.get("registrationContactDto");
+        String phoneNumber = (String) registrationContactDto.get("phoneNumber");
+        String presentAddressDistrict = (String) registrationContactDto.get("presentAddressDistrict");
+        String presentAddressUpazila = (String) registrationContactDto.get("presentAddressUpazila");
+        String presentAddressThana = (String) registrationContactDto.get("presentAddressThana");
+        String presentAddress = (String) registrationContactDto.get("presentAddress");
         return PatientInfo.builder()
                 .id(id)
                 .patientRegId(patientRegistrationSearch.getRegistrationNo())
