@@ -40,11 +40,11 @@ public class AppointmentControllerTest {
         when(responseFactory.saveResponse(any(), any())).thenReturn(res);
 
         ResponseEntity<?> response = appointmentController.save(AppointmentRequest.builder()
-                        .appointmentDate("2022-01-31")
-                        .appointmentStatus(0)
-                        .majorComplaint("headache")
-                        .roomId("roomId")
-                        .ticketId("ticketId")
+                .appointmentDate("2022-01-31")
+                .appointmentStatus(0)
+                .majorComplaint("headache")
+                .roomId("roomId")
+                .ticketId("ticketId")
                 .build());
 
         assertNotNull(response);
@@ -68,7 +68,7 @@ public class AppointmentControllerTest {
     public void updateAppointmentByIdTest() {
         when(appointmentService.updateAppointmentById(anyString(), any())).thenReturn(prepareAppointmentResponse());
         when(responseFactory.updateResponse(anyString(),any())).thenReturn(res);
-    
+
         ResponseEntity<ApiResponse<AppointmentResponse>> response = appointmentController.update("id", new AppointmentRequest());
 
         assertNotNull(response);
@@ -94,11 +94,25 @@ public class AppointmentControllerTest {
         list.add(prepareAppointmentResponse());
         when(appointmentService.getAllAppointmentList()).thenReturn(list);
         when(responseFactory.getResponse(any())).thenReturn(res);
-    
+
         ResponseEntity<ApiResponse<Object>> response = appointmentController.getAll(null, 10);
 
         assertNotNull(response);
         verify(appointmentService, times(1)).getAllAppointmentList();
+        verify(responseFactory, times(1)).getResponse(any());
+    }
+
+    @Test
+    public void getAllByTicketIdTest() {
+        List<AppointmentResponse> list = new ArrayList<>();
+        list.add(prepareAppointmentResponse());
+        when(appointmentService.getAppointmentsByTicketId(anyString())).thenReturn(list);
+        when(responseFactory.getResponse(any())).thenReturn(res);
+
+        ResponseEntity<ApiResponse<List<AppointmentResponse>>> response = appointmentController.getAllByTicketId("ticketId");
+
+        assertNotNull(response);
+        verify(appointmentService, times(1)).getAppointmentsByTicketId(anyString());
         verify(responseFactory, times(1)).getResponse(any());
     }
 

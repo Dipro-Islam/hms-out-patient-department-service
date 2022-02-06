@@ -1,0 +1,123 @@
+package com.egen.somch.opd.controller;
+
+import co.egen.somch.common.model.ApiResponse;
+import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.opd.controller.TicketController;
+import co.egen.somch.opd.dto.TicketRequest;
+import co.egen.somch.opd.dto.TicketResponse;
+import co.egen.somch.opd.service.TicketService;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.MockitoJUnitRunner;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.http.ResponseEntity;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.junit.Assert.assertNotNull;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
+@RunWith(MockitoJUnitRunner.class)
+public class TicketControllerTest {
+    @Mock
+    ApiResponseEntityFactory responseFactory;
+    @Mock
+    TicketService ticketService;
+    @Mock
+    private ResponseEntity<ApiResponse<Object>> res;
+    @Mock
+    private PageImpl pagedData;
+    @InjectMocks
+    TicketController ticketController;
+
+    @Test
+    public void saveTicketTest() {
+
+        when(ticketService.saveTicket(any())).thenReturn(prepareTicketResponse());
+        when(responseFactory.saveResponse(any(), any())).thenReturn(res);
+
+        ResponseEntity<ApiResponse<TicketResponse>> response = ticketController.save(TicketRequest.builder()
+                .patientRegId("patientRegId")
+                .departmentId("departmentId")
+                .price(10)
+                .build());
+
+        assertNotNull(response);
+        verify(ticketService, times(1)).saveTicket(any());
+        verify(responseFactory, times(1)).saveResponse(any(), any());
+    }
+
+    @Test
+    public void getTicketByIdTest() throws Exception {
+        when(ticketService.getTicketById(anyString())).thenReturn(prepareTicketResponse());
+        when(responseFactory.getResponse(any())).thenReturn(res);
+
+        ResponseEntity<ApiResponse<TicketResponse>> response = ticketController.getById("id");
+
+        assertNotNull(response);
+        verify(ticketService, times(1)).getTicketById(anyString());
+        verify(responseFactory, times(1)).getResponse(any());
+    }
+
+    @Test
+    public void updateTicketByIdTest() {
+        when(ticketService.updateTicketById(anyString(), any())).thenReturn(prepareTicketResponse());
+        when(responseFactory.updateResponse(anyString(), any())).thenReturn(res);
+
+        ResponseEntity<ApiResponse<TicketResponse>> response = ticketController.update("id", new TicketRequest());
+
+        assertNotNull(response);
+        verify(ticketService, times(1)).updateTicketById(anyString(), any());
+        verify(responseFactory, times(1)).updateResponse(anyString(), any());
+    }
+
+    @Test
+    public void getAllTicketWithPageTest() {
+        when(ticketService.getAllPagedTicket(anyInt(), anyInt())).thenReturn(pagedData);
+        when(responseFactory.getResponse(any())).thenReturn(res);
+
+        ResponseEntity<ApiResponse<Object>> response = ticketController.getAll(0, 10);
+
+        assertNotNull(response);
+        verify(ticketService, times(1)).getAllPagedTicket(anyInt(), anyInt());
+        verify(responseFactory, times(1)).getResponse(any());
+    }
+
+    @Test
+    public void getAllTicketTest() {
+        List<TicketResponse> list = new ArrayList<>();
+        list.add(prepareTicketResponse());
+        when(ticketService.getAllTicketList()).thenReturn(list);
+        when(responseFactory.getResponse(any())).thenReturn(res);
+
+        ResponseEntity<ApiResponse<Object>> response = ticketController.getAll(null, 10);
+
+        assertNotNull(response);
+        verify(ticketService, times(1)).getAllTicketList();
+        verify(responseFactory, times(1)).getResponse(any());
+    }
+
+    private TicketResponse prepareTicketResponse() {
+        return TicketResponse.builder()
+                .id("id")
+                .gender("male")
+                .address("dhaka")
+                .thana("thana")
+                .upozila("upzila")
+                .district("dhaka")
+                .phone("+088 10101010101")
+                .type(0)
+                .departmentName("departmentName")
+                .departmentId("departmentId")
+                .patientRegId("patientRegId")
+                .patientName("patientName")
+                .price(10)
+                .age(30)
+                .build();
+    }
+
+}

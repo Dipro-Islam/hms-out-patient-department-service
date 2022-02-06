@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.List;
 import java.util.Objects;
 
 @RestController
@@ -32,7 +33,7 @@ public class AppointmentController {
     public ResponseEntity<ApiResponse<AppointmentResponse>> save(@Valid @RequestBody AppointmentRequest appointmentRequest) {
         try {
             return responseFactory.saveResponse(
-                "appointment save success", appointmentService.saveAppointment(appointmentRequest));
+                    "appointment save success", appointmentService.saveAppointment(appointmentRequest));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -75,7 +76,7 @@ public class AppointmentController {
 
     @GetMapping()
     public ResponseEntity<ApiResponse<Object>> getAll(@RequestParam(defaultValue = "0") Integer page,
-                                                                 @RequestParam(defaultValue = "10") Integer size) {
+                                                      @RequestParam(defaultValue = "10") Integer size) {
         try {
             if (Objects.nonNull(page)) {
                 return responseFactory.getResponse(appointmentService.getAllPagedAppointment(page, size));
@@ -84,6 +85,20 @@ public class AppointmentController {
             }
         } catch (Exception e) {
             log.error("Error in getting active grant service unit list {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+    @GetMapping("ticketId/{ticketId}")
+//    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<List<AppointmentResponse>>> getAllByTicketId(@PathVariable("ticketId") String ticketId) {
+        try {
+            return responseFactory.getResponse(appointmentService.getAppointmentsByTicketId(ticketId));
+        } catch (NotFoundException e) {
+            log.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            log.error("Error in getting appointments info by ticketId {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }

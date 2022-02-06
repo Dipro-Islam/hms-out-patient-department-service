@@ -87,7 +87,7 @@ public class AppointmentService {
             a.setAppointmentStatus(appointmentType.getValue());
             ref.updatedAppointment = appointmentRepository.save(a);
         });
-        if(!appointmentType.getValue().equals(AppointmentType.PENDING.getValue())){
+        if(isAppointmentUsed(appointmentType)){
             Ticket ticket = entityValidationService.validateTicket(appointmentRequest.getTicketId());
             ticket.setType(TicketType.INVALID.getValue());
         }
@@ -111,6 +111,12 @@ public class AppointmentService {
                 .map(t -> prepareAppointmentResponse(t))
                 .collect(Collectors.toList());
         return new PageImpl<>(appointmentResponseList, pageable, query.fetchCount());
+    }
+
+    public List<AppointmentResponse> getAppointmentsByTicketId(String ticketId){
+        List<Appointment> appointmentList = appointmentRepository.findByTicketId(ticketId);
+        return appointmentList.stream().map(a -> prepareAppointmentResponse(a))
+                .collect(Collectors.toList());
     }
 
     private String getSerialNo(AppointmentRequest appointmentRequest, LocalDateTime dt) {
@@ -160,5 +166,10 @@ public class AppointmentService {
                 .departmentId(ticket.getDepartmentId())
                 .departmentName(registrationSupport.getDepartmentName(ticket.getDepartmentId()))
                 .build();
+    }
+
+    private boolean isAppointmentUsed(AppointmentType appointmentType) {
+        return !appointmentType.getValue().equals(AppointmentType.PENDING.getValue())
+                && !appointmentType.getValue().equals(AppointmentType.ABSENT.getValue());
     }
 }
