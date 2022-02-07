@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.constant.AppointmentType;
 import co.egen.somch.opd.constant.TicketType;
 import co.egen.somch.opd.dto.AppointmentRequest;
@@ -10,9 +11,11 @@ import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.repository.AppointmentRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
+import co.egen.somch.opd.service.common.ReportService;
 import co.egen.somch.opd.service.transform.AppointmentTransform;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.extern.slf4j.Slf4j;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -20,11 +23,13 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.ResourceUtils;
 
+import javax.imageio.ImageIO;
 import javax.persistence.EntityManager;
+import java.io.File;
 import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.DateUtility.getDateTime;
@@ -39,13 +44,15 @@ public class AppointmentService {
     private final EntityValidationService entityValidationService;
     private final AppointmentRepository appointmentRepository;
     private final AppointmentTransform appointmentTransform;
+    private final ReportService reportService;
 
     public AppointmentService(EntityManager entityManager, EntityValidationService entityValidationService,
-                              AppointmentRepository appointmentRepository, AppointmentTransform appointmentTransform) {
+                              AppointmentRepository appointmentRepository, AppointmentTransform appointmentTransform, ReportService reportService) {
         this.entityManager = entityManager;
         this.entityValidationService = entityValidationService;
         this.appointmentRepository = appointmentRepository;
         this.appointmentTransform = appointmentTransform;
+        this.reportService = reportService;
     }
 
     public AppointmentResponse saveAppointment(AppointmentRequest appointmentRequest) {
@@ -125,5 +132,17 @@ public class AppointmentService {
     private boolean isAppointmentUsed(AppointmentType appointmentType) {
         return !appointmentType.getValue().equals(AppointmentType.PENDING.getValue())
                 && !appointmentType.getValue().equals(AppointmentType.ABSENT.getValue());
+    }
+
+    public byte[] generateDepartmentSerialSlip(String id) throws Exception {
+        String jasperBuildFileLocation = "/reports/jrxml/opd_department_serial_slip_bn.jrxml";
+        AppointmentResponse appointment = getAppointmentById(id);
+        Map<String, Object> params = new HashMap<>();
+        String eGenerationLogo = ResourceUtils.getFile("classpath:reports/images/eGeneration.png").getAbsolutePath();
+        String marsLogo = ResourceUtils.getFile("classpath:reports/images/mars.png").getAbsolutePath();
+        params.put("eGenerationLogo", ImageIO.read(new File(eGenerationLogo)));
+        params.put("marsLogo", ImageIO.read(new File(marsLogo)));
+        params.put("preparedAt", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy, hh:mm a"));
+        return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(Collections.singleton(appointment)));
     }
 }
