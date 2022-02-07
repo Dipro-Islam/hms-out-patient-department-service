@@ -38,3 +38,9 @@ Authorization: Bearer {{access_token}}
   "appointmentDate":"2022-02-02 11:00:00",
   "appointmentStatus":0
 }
+
+###
+GET http://localhost:9009/opd-service/api/v1/opd/appointment/ticketId/a5c25cfb-9f43-43c8-94e0-7ba6a1dda7f0
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+

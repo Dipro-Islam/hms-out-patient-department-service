@@ -1,6 +1,7 @@
 package co.egen.somch.opd.constant;
 
 import java.util.Arrays;
+import java.util.Optional;
 
 public enum AppointmentType {
     PENDING(0),
@@ -20,6 +21,7 @@ public enum AppointmentType {
     }
 
     public static AppointmentType parse(Integer id) {
-       return Arrays.stream(AppointmentType.values()).filter(item-> item.value==id).findFirst().get();
+       Optional<AppointmentType> optional = Arrays.stream(AppointmentType.values()).filter(item-> item.value.equals(id)).findFirst();
+        return optional.orElse(null);
     }
 }
