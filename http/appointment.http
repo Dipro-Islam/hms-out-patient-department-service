@@ -44,3 +44,7 @@ GET http://localhost:9009/opd-service/api/v1/opd/appointment/ticketId/a5c25cfb-9
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
+### download department serial slip
+GET http://localhost:9009/opd-service/api/v1/opd/appointment/download-department-serial-slip/29dc42f0-401b-41e0-adb8-44cc94a4eb83
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
