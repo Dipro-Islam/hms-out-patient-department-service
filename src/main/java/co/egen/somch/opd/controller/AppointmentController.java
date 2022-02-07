@@ -8,16 +8,12 @@ import co.egen.somch.opd.dto.AppointmentResponse;
 import co.egen.somch.opd.service.AppointmentService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.List;
 import java.util.Objects;
-import java.util.UUID;
 
 @RestController
 @RequestMapping(path = "/appointment", produces = {"application/json"})
@@ -103,24 +99,6 @@ public class AppointmentController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in getting appointments info by ticketId {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-
-    @GetMapping("/download-department-serial-slip/{id}")
-    public ResponseEntity<?> getDepartmentSerialSlip(@PathVariable String id) {
-        try {
-            String fileName = UUID.randomUUID().toString().concat(".pdf");
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", fileName);
-            return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(appointmentService.generateDepartmentSerialSlip(id));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound();
-        } catch (Exception e) {
-            log.error("Error in department serial slip {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
