@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.constant.AppointmentType;
 import co.egen.somch.opd.constant.TicketType;
 import co.egen.somch.opd.dto.TicketRequest;
@@ -13,19 +14,25 @@ import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearc
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.AppointmentRepository;
 import co.egen.somch.opd.repository.TicketRepository;
+import co.egen.somch.opd.service.common.ReportService;
 import com.querydsl.jpa.impl.JPAQuery;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.ResourceUtils;
 
+import javax.imageio.ImageIO;
 import javax.persistence.EntityManager;
-import java.util.List;
-import java.util.Optional;
+import java.io.File;
+import java.time.LocalDateTime;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
@@ -39,13 +46,15 @@ public class TicketService {
     private final TicketRepository ticketRepository;
     private final AppointmentRepository appointmentRepository;
     private final RegistrationSupport registrationSupport;
+    private final ReportService reportService;
 
     @Autowired
-    public TicketService(EntityManager entityManager, TicketRepository ticketRepository, AppointmentRepository appointmentRepository, RegistrationSupport registrationSupport) {
+    public TicketService(EntityManager entityManager, TicketRepository ticketRepository, AppointmentRepository appointmentRepository, RegistrationSupport registrationSupport, ReportService reportService) {
         this.entityManager = entityManager;
         this.ticketRepository = ticketRepository;
         this.appointmentRepository = appointmentRepository;
         this.registrationSupport = registrationSupport;
+        this.reportService = reportService;
     }
 
     public TicketResponse saveTicket(TicketRequest ticketRequest) {
@@ -146,5 +155,20 @@ public class TicketService {
                 .thana(patientInfo.getPresentAddressThana())
                 .address(patientInfo.getPresentAddress())
                 .build();
+    }
+
+    public byte[] generateRegistrationTicket(String id) throws Exception {
+        String jasperBuildFileLocation = "/reports/jrxml/opd_registration_ticket_en.jrxml";
+        TicketResponse ticketResponse = getTicketById(id);
+        Map<String, Object> params = new HashMap<>();
+        String somchLogo = ResourceUtils.getFile("classpath:reports/images/somch_logo.png").getAbsolutePath();
+        String eGenerationLogo = ResourceUtils.getFile("classpath:reports/images/eGeneration.png").getAbsolutePath();
+        String marsLogo = ResourceUtils.getFile("classpath:reports/images/mars.png").getAbsolutePath();
+        params.put("somchLogo", ImageIO.read(new File(somchLogo)));
+        params.put("eGenerationLogo", ImageIO.read(new File(eGenerationLogo)));
+        params.put("marsLogo", ImageIO.read(new File(marsLogo)));
+        params.put("preparedAt", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy, hh:mm a"));
+        params.put("preparedBy", "system admin");
+        return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(Collections.singleton(ticketResponse)));
     }
 }
