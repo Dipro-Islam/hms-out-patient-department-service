@@ -91,15 +91,15 @@ public class TicketController {
     }
 
     @PreAuthorize("hasAnyRole('system-admin')")
-    @GetMapping("/download-registration-ticket/{id}")
-    public ResponseEntity<?> getDepartmentSerialSlip(@PathVariable String id) {
+    @GetMapping("/download-registration-ticket/{id}/{ticketType}")
+    public ResponseEntity<?> getDepartmentSerialSlip(@PathVariable String id, @PathVariable String ticketType) {
         try {
             String fileName = UUID.randomUUID().toString().concat(".pdf");
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_PDF);
             headers.setContentDispositionFormData("filename", fileName);
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(ticketService.generateRegistrationTicket(id));
+                    .body(ticketService.generateRegistrationTicket(id, ticketType));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();

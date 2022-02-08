@@ -157,8 +157,15 @@ public class TicketService {
                 .build();
     }
 
-    public byte[] generateRegistrationTicket(String id) throws Exception {
-        String jasperBuildFileLocation = "/reports/jrxml/opd_registration_ticket_en.jrxml";
+    public byte[] generateRegistrationTicket(String id, String ticketType) throws Exception {
+        String jasperBuildFileLocation;
+        if (ticketType.equals("bn")) {
+            jasperBuildFileLocation = "/reports/jrxml/opd_registration_ticket_bn.jrxml";
+        } else if (ticketType.equals("en")) {
+            jasperBuildFileLocation = "/reports/jrxml/opd_registration_ticket_en.jrxml";
+        } else {
+            return new byte[0];
+        }
         TicketResponse ticketResponse = getTicketById(id);
         Map<String, Object> params = new HashMap<>();
         String somchLogo = ResourceUtils.getFile("classpath:reports/images/somch_logo.png").getAbsolutePath();
@@ -167,6 +174,7 @@ public class TicketService {
         params.put("somchLogo", ImageIO.read(new File(somchLogo)));
         params.put("eGenerationLogo", ImageIO.read(new File(eGenerationLogo)));
         params.put("marsLogo", ImageIO.read(new File(marsLogo)));
+        params.put("appointmentDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy"));
         params.put("preparedAt", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy, hh:mm a"));
         params.put("preparedBy", "system admin");
         return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(Collections.singleton(ticketResponse)));
