@@ -5,6 +5,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.dto.AppointmentRequest;
 import co.egen.somch.opd.dto.AppointmentResponse;
+import co.egen.somch.opd.dto.RoomStatusResponse;
 import co.egen.somch.opd.service.AppointmentService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,10 +13,14 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -33,7 +38,7 @@ public class AppointmentController {
     }
 
     @PostMapping()
-//    @PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<AppointmentResponse>> save(@Valid @RequestBody AppointmentRequest appointmentRequest) {
         try {
             return responseFactory.saveResponse(
@@ -48,7 +53,7 @@ public class AppointmentController {
     }
 
     @PutMapping("/{id}")
-//    @PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<AppointmentResponse>> update(
             @PathVariable("id") String id,
             @Valid @RequestBody AppointmentRequest appointmentRequest) {
@@ -65,7 +70,7 @@ public class AppointmentController {
     }
 
     @GetMapping("/{id}")
-//    @PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<AppointmentResponse>> getById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(appointmentService.getAppointmentById(id));
@@ -79,6 +84,7 @@ public class AppointmentController {
     }
 
     @GetMapping()
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Object>> getAll(@RequestParam(defaultValue = "0") Integer page,
                                                       @RequestParam(defaultValue = "10") Integer size) {
         try {
@@ -94,7 +100,7 @@ public class AppointmentController {
     }
 
     @GetMapping("ticketId/{ticketId}")
-//    @PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<List<AppointmentResponse>>> getAllByTicketId(@PathVariable("ticketId") String ticketId) {
         try {
             return responseFactory.getResponse(appointmentService.getAppointmentsByTicketId(ticketId));
@@ -106,6 +112,7 @@ public class AppointmentController {
             return responseFactory.errorResponse("Error");
         }
     }
+
 
     @GetMapping("/download-department-serial-slip/{id}")
     public ResponseEntity<?> getDepartmentSerialSlip(@PathVariable String id) {
@@ -121,6 +128,17 @@ public class AppointmentController {
             return responseFactory.notFound();
         } catch (Exception e) {
             log.error("Error in department serial slip {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+    @GetMapping("/room-status/date/{date}")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<Map<String, RoomStatusResponse>>> roomStatus(@PathVariable String date) {
+        try {
+                return responseFactory.getResponse(appointmentService.getAllRoomStatus(date));
+        } catch (Exception e) {
+            log.error("Error in getting active grant service unit list {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }

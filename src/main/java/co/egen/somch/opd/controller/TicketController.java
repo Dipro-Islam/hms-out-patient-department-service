@@ -8,6 +8,7 @@ import co.egen.somch.opd.dto.TicketResponse;
 import co.egen.somch.opd.service.TicketService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -27,7 +28,7 @@ public class TicketController {
     }
     
     @PostMapping()
-//    @PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<TicketResponse>> save(@Valid @RequestBody TicketRequest ticketRequest) {
         try {
             return responseFactory.saveResponse("ticket save success", ticketService.saveTicket(ticketRequest));
@@ -41,7 +42,7 @@ public class TicketController {
     }
 
     @PutMapping("/{id}")
-//    @PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<TicketResponse>> update(
             @PathVariable("id") String id,
             @Valid @RequestBody TicketRequest ticketRequest) {
@@ -58,6 +59,7 @@ public class TicketController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<TicketResponse>> getById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(ticketService.getTicketById(id));
@@ -71,6 +73,7 @@ public class TicketController {
     }
 
     @GetMapping()
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Object>> getAll(@RequestParam(defaultValue = "0") Integer page,
                                     @RequestParam(defaultValue = "10") Integer size) {
         try {

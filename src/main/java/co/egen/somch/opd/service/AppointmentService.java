@@ -1,18 +1,22 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.constant.AppointmentType;
 import co.egen.somch.opd.constant.TicketType;
 import co.egen.somch.opd.dto.AppointmentRequest;
 import co.egen.somch.opd.dto.AppointmentResponse;
+import co.egen.somch.opd.dto.AppointmentSearchDto;
+import co.egen.somch.opd.dto.RoomStatusResponse;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.repository.AppointmentRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
-import co.egen.somch.opd.service.common.ReportService;
+import co.egen.somch.opd.service.predicate.AppointmentPredicateService;
 import co.egen.somch.opd.service.transform.AppointmentTransform;
+import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
@@ -28,10 +32,12 @@ import org.springframework.util.ResourceUtils;
 import javax.imageio.ImageIO;
 import javax.persistence.EntityManager;
 import java.io.File;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.common.utill.DateUtility.getDate;
 import static co.egen.somch.common.utill.DateUtility.getDateTime;
 
 @Service
@@ -39,7 +45,7 @@ import static co.egen.somch.common.utill.DateUtility.getDateTime;
 @Slf4j
 public class AppointmentService {
     public static final String SI = "SI";
-    public static final String YYYY_MM_DD = "yyyy-MM-dd HH:mm:ss";
+    public static final String YYYY_MM_DD_TIME = "yyyy-MM-dd HH:mm:ss";
     private final EntityManager entityManager;
     private final EntityValidationService entityValidationService;
     private final AppointmentRepository appointmentRepository;
@@ -60,8 +66,8 @@ public class AppointmentService {
         if(ticket.getType().equals(TicketType.INVALID.getValue())){
             throw new RuntimeException("ticket is invalid");
         }
-        LocalDateTime dt = getDateTime(appointmentRequest.getAppointmentDate(), YYYY_MM_DD);
-        AppointmentResponse response = appointmentTransform.prepareAppointmentResponse(appointmentRequest, ticket, getSerialNo(appointmentRequest, dt), AppointmentType.PENDING.getValue());
+        LocalDateTime dt = getDateTime(appointmentRequest.getAppointmentDate(), YYYY_MM_DD_TIME);
+        AppointmentResponse response = appointmentTransform.prepareAppointmentResponse(appointmentRequest, ticket, getSerialNo(appointmentRequest, appointmentRequest.getAppointmentDate()), AppointmentType.PENDING.getValue());
         Appointment appointment = new ModelMapper().map(response, Appointment.class);
         appointment.setAppointmentDate(dt);
         appointment = appointmentRepository.save(appointment);
@@ -87,7 +93,7 @@ public class AppointmentService {
         appointmentOptional.ifPresent(a -> {
             a.setRoomId(appointmentRequest.getRoomId());
             a.setTicketId(appointmentRequest.getTicketId());
-            a.setAppointmentDate(getDateTime(appointmentRequest.getAppointmentDate(), YYYY_MM_DD));
+            a.setAppointmentDate(getDateTime(appointmentRequest.getAppointmentDate(), YYYY_MM_DD_TIME));
             a.setMajorComplaint(appointmentRequest.getMajorComplaint());
             a.setAppointmentStatus(appointmentType.getValue());
             ref.updatedAppointment = appointmentRepository.save(a);
@@ -124,9 +130,65 @@ public class AppointmentService {
                 .collect(Collectors.toList());
     }
 
-    private String getSerialNo(AppointmentRequest appointmentRequest, LocalDateTime dt) {
-        List<Appointment> appointmentList = appointmentRepository.findByRoomIdAndAppointmentDate(appointmentRequest.getRoomId(), dt);
-        return SI + (appointmentList.size() + 1);
+    public Map<String, RoomStatusResponse> getAllRoomStatus(String date) {
+        AppointmentSearchDto searchDto = AppointmentSearchDto.builder()
+                .appointmentDate(date)
+                .build();
+        Predicate predicate = AppointmentPredicateService.getAppointmentPredicate(searchDto);
+        Iterable<Appointment> iterable = appointmentRepository.findAll(predicate);
+        Iterator<Appointment> firstAppointmentList = iterable.iterator();
+        List<Appointment> list = new LinkedList<>();
+        firstAppointmentList.forEachRemaining(list::add);
+        return prepareRoomStatusResponseMap(iterable, list);
+    }
+
+    private Map<String, RoomStatusResponse> prepareRoomStatusResponseMap(Iterable<Appointment> iterable, List<Appointment> list) {
+        Map<String, RoomStatusResponse> responseMap = new HashMap<>();
+        for (int i = 0; i < list.size(); i++) {
+            Appointment firstAppointment = list.get(i);
+            Iterator<Appointment> secondAppointmentList = iterable.iterator();
+            int countOfWaiting = 0;
+            int countOfPrescribed = 0;
+            while (secondAppointmentList.hasNext()) {
+                Appointment secondAppointment = secondAppointmentList.next();
+                if (firstAppointment.getRoomId().equals(secondAppointment.getRoomId())) {
+                    if (secondAppointment.getAppointmentStatus().equals(AppointmentType.PENDING.getValue())) {
+                        countOfWaiting++;
+                        secondAppointmentList.remove();
+                    }
+                    if (!secondAppointment.getAppointmentStatus().equals(AppointmentType.PENDING.getValue()) &&
+                            !secondAppointment.getAppointmentStatus().equals(AppointmentType.ABSENT.getValue())) {
+                        countOfPrescribed++;
+                        secondAppointmentList.remove();
+                    }
+                }
+            }
+            if(responseMap.get(firstAppointment.getRoomId()) == null) {
+                responseMap.put(firstAppointment.getRoomId(), RoomStatusResponse.builder()
+                        .roomId(firstAppointment.getRoomId())
+                        .roomName(firstAppointment.getRoomName())
+                        .waitingPatientNo(countOfWaiting)
+                        .prescribedPatientNo(countOfPrescribed)
+                        .build());
+            }
+        }
+        return responseMap;
+    }
+
+    private String getSerialNo(AppointmentRequest appointmentRequest, String date) {
+        String[] dt = date.split(" ");
+        AppointmentSearchDto searchDto = AppointmentSearchDto.builder()
+                .roomId(appointmentRequest.getRoomId())
+                .appointmentDate(dt[0])
+                .build();
+        Predicate predicate = AppointmentPredicateService.getAppointmentPredicate(searchDto);
+        Iterable<Appointment> appointmentList = appointmentRepository.findAll(predicate);
+        StringBuilder sb = new StringBuilder(SI);
+        if (appointmentList instanceof Collection) {
+            int size = ((Collection<?>) appointmentList).size() + 1;
+            sb.append(size);
+        }
+        return sb.toString();
     }
 
     private boolean isAppointmentUsed(AppointmentType appointmentType) {
