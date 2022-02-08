@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.constant.AppointmentType;
 import co.egen.somch.opd.constant.TicketType;
@@ -11,7 +12,6 @@ import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.repository.AppointmentRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
-import co.egen.somch.opd.service.common.ReportService;
 import co.egen.somch.opd.service.transform.AppointmentTransform;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.extern.slf4j.Slf4j;
@@ -145,4 +145,5 @@ public class AppointmentService {
         params.put("preparedAt", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy, hh:mm a"));
         return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(Collections.singleton(appointment)));
     }
+    
 }

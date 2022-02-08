@@ -2,10 +2,9 @@ package co.egen.somch.opd.proxy.registration_service.support;
 
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
-import co.egen.somch.opd.proxy.registration_service.dto.DepartmentDto;
-import co.egen.somch.opd.proxy.registration_service.dto.PatientInfo;
-import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
-import co.egen.somch.opd.proxy.registration_service.dto.RoomDto;
+import co.egen.somch.opd.proxy.registration_service.dto.*;
+import org.springframework.data.domain.Page;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -30,25 +29,24 @@ public class RegistrationSupport {
     }
 
     public PatientInfo getPatientRegInfo(PatientRegistrationSearch patientRegistrationSearch) {
-        ApiResponse<Object> apiRes = registrationAPI.getPatientRegInfoByRegNo(patientRegistrationSearch).getBody();
-        LinkedHashMap data = (LinkedHashMap) apiRes.getData();
-        ArrayList<Object> content = (ArrayList<Object>) data.get("content");
-        LinkedHashMap obj = (LinkedHashMap) content.get(0);
-        String id = (String) obj.get("id");
-        LinkedHashMap registrationBasicDto = (LinkedHashMap) obj.get("registrationBasicDto");
-        String patientName = (String) registrationBasicDto.get("patientName");
-        String genderName = (String) registrationBasicDto.get("genderName");
-        Integer age = (Integer) registrationBasicDto.get("age");
-        LinkedHashMap registrationContactDto = (LinkedHashMap) obj.get("registrationContactDto");
-        String phoneNumber = (String) registrationContactDto.get("phoneNumber");
-        String presentAddressDistrict = (String) registrationContactDto.get("presentAddressDistrict");
-        String presentAddressUpazila = (String) registrationContactDto.get("presentAddressUpazila");
-        String presentAddressThana = (String) registrationContactDto.get("presentAddressThana");
-        String presentAddress = (String) registrationContactDto.get("presentAddress");
+        ApiResponse<Page<PatientRegInfoDto>> apiRes =
+            registrationAPI.getPatientRegInfoByRegNo(patientRegistrationSearch).getBody();
+    
+        PatientRegInfoDto patientRegInfoDto = apiRes.getData().getContent().get(0);
+        PatientRegInfoBasicDto patientRegInfoBasicDto = patientRegInfoDto.getPatientRegInfoBasicDto();
+        String patientName = patientRegInfoBasicDto.getPatientName();
+        String genderName = patientRegInfoBasicDto.getGenderName();
+        Integer ageInYear = patientRegInfoBasicDto.getAgeInYear();
+        
+        String phoneNumber = patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber();
+        String presentAddressDistrict =patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressDistrict();
+        String presentAddressUpazila = patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressUpazila();
+        String presentAddressThana = patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressThana();
+        String presentAddress = patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress();
         return PatientInfo.builder()
-                .id(id)
+                .id(patientRegInfoDto.getId())
                 .patientRegId(patientRegistrationSearch.getRegistrationNo())
-                .age(age)
+                .age(ageInYear)
                 .patientName(patientName)
                 .genderName(genderName)
                 .phoneNumber(phoneNumber)

@@ -2,9 +2,11 @@ package co.egen.somch.opd.proxy.registration_service;
 
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.opd.proxy.registration_service.dto.DepartmentDto;
+import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.dto.RoomDto;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,5 +26,6 @@ public interface RegistrationAPI {
 
     @PostMapping("/api/v1/registration/patient-reg-info/search")
     @PreAuthorize("hasAnyRole('system-admin')")
-    ResponseEntity<ApiResponse<Object>> getPatientRegInfoByRegNo(@RequestBody PatientRegistrationSearch searchDto);
+    ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> getPatientRegInfoByRegNo(
+        @RequestBody PatientRegistrationSearch searchDto);
 }
