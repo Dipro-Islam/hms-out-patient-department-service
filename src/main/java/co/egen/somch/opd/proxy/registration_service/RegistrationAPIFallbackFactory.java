@@ -11,7 +11,6 @@ import org.springframework.cloud.openfeign.FallbackFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
-import org.springframework.web.bind.annotation.RequestBody;
 
 @Component
 public class RegistrationAPIFallbackFactory implements FallbackFactory<RegistrationAPI> {

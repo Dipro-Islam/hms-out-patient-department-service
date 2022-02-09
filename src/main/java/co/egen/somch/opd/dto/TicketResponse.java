@@ -18,6 +18,7 @@ public class TicketResponse {
     
     private String patientRegId;
     private String patientName;
+    private String patientType;
 
     private Integer age;
     private String gender;

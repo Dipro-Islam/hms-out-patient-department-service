@@ -1,8 +1,10 @@
 package co.egen.somch.opd.controller.request_dto;
 
+import lombok.Builder;
 import lombok.Data;
 
 @Data
+@Builder
 public class AppointmentSearchDto {
 
     private String appointmentStartDate;
