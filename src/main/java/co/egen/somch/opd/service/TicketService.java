@@ -79,7 +79,8 @@ public class TicketService {
         AtomicReference<Integer> ticketType = new AtomicReference<>(TicketType.VALID.getValue());
         List<Appointment> appointmentList = appointmentRepository.findByTicketId(id);
         Optional<Appointment> appointmentOptional = appointmentList.stream()
-                .filter(t -> !t.getAppointmentStatus().equals(AppointmentType.PENDING.getValue())).findFirst();
+                .filter(t -> !t.getAppointmentStatus().equals(AppointmentType.PENDING.getValue())
+                        && !t.getAppointmentStatus().equals(AppointmentType.ABSENT.getValue())).findFirst();
         Optional.ofNullable(appointmentOptional);
         appointmentOptional.ifPresent(a -> {
             ticketType.set(TicketType.INVALID.getValue());
@@ -131,6 +132,7 @@ public class TicketService {
                 .upozila(patientInfo.getPresentAddressUpazila())
                 .thana(patientInfo.getPresentAddressThana())
                 .address(patientInfo.getPresentAddress())
+                .patientType("General")// todo need to call api
                 .build();
     }
 
@@ -153,6 +155,7 @@ public class TicketService {
                 .upozila(patientInfo.getPresentAddressUpazila())
                 .thana(patientInfo.getPresentAddressThana())
                 .address(patientInfo.getPresentAddress())
+                .patientType("General")// todo need to call api
                 .build();
     }
 

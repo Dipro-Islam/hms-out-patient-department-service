@@ -4,11 +4,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
 import co.egen.somch.opd.proxy.registration_service.dto.*;
 import org.springframework.data.domain.Page;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
-
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
 
 @Component
 public class RegistrationSupport {
@@ -30,23 +26,22 @@ public class RegistrationSupport {
 
     public PatientInfo getPatientRegInfo(PatientRegistrationSearch patientRegistrationSearch) {
         ApiResponse<Page<PatientRegInfoDto>> apiRes =
-            registrationAPI.getPatientRegInfoByRegNo(patientRegistrationSearch).getBody();
-    
+                registrationAPI.getPatientRegInfoByRegNo(patientRegistrationSearch).getBody();
         PatientRegInfoDto patientRegInfoDto = apiRes.getData().getContent().get(0);
         PatientRegInfoBasicDto patientRegInfoBasicDto = patientRegInfoDto.getPatientRegInfoBasicDto();
         String patientName = patientRegInfoBasicDto.getPatientName();
         String genderName = patientRegInfoBasicDto.getGenderName();
-        Integer ageInYear = patientRegInfoBasicDto.getAgeInYear();
-        
+        Integer age = getAge(patientRegInfoBasicDto.getAgeInYear(), patientRegInfoBasicDto.getAgeInMonth(),
+                patientRegInfoBasicDto.getAgeInDay());
         String phoneNumber = patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber();
-        String presentAddressDistrict =patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressDistrict();
+        String presentAddressDistrict = patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressDistrict();
         String presentAddressUpazila = patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressUpazila();
         String presentAddressThana = patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressThana();
         String presentAddress = patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress();
         return PatientInfo.builder()
                 .id(patientRegInfoDto.getId())
                 .patientRegId(patientRegistrationSearch.getRegistrationNo())
-                .age(ageInYear)
+                .age(age)
                 .patientName(patientName)
                 .genderName(genderName)
                 .phoneNumber(phoneNumber)
@@ -55,5 +50,14 @@ public class RegistrationSupport {
                 .presentAddressThana(presentAddressThana)
                 .presentAddress(presentAddress)
                 .build();
+    }
+
+    private Integer getAge(Integer year, Integer month, Integer day) {
+        if (year != null) {
+            return year;
+        } else if (month != null) {
+            return month;
+        }
+        return day;
     }
 }
