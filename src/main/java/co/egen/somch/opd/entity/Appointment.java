@@ -33,8 +33,17 @@ public class Appointment extends Auditable {
     @Column(name = "appointment_status")
     private Integer appointmentStatus;
 
-    @Column(name = "ticket_id")
-    private String ticketId;
+//    @Column(name = "ticket_id")
+//    private String ticketId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(
+            name = "ticket_id",
+            foreignKey = @ForeignKey(
+                    name = "opd_appointment_ticket_id_fk"
+            )
+    )
+    private Ticket ticket;
 
     @Column(name = "room_id")
     private String roomId;

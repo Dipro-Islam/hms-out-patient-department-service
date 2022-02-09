@@ -1,5 +1,6 @@
 package co.egen.somch.opd.proxy.registration_service.support;
 
+import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
 import co.egen.somch.opd.proxy.registration_service.dto.*;
@@ -32,7 +33,10 @@ public class RegistrationSupport {
         ApiResponse<Page<PatientRegInfoDto>> apiRes =
             registrationAPI.getPatientRegInfoByRegNo(patientRegistrationSearch).getBody();
     
-        PatientRegInfoDto patientRegInfoDto = apiRes.getData().getContent().get(0);
+        PatientRegInfoDto patientRegInfoDto = apiRes.getData().getContent()
+                .stream().findFirst()
+                .orElseThrow(()-> new NotFoundException(String
+                        .format("Patient not found with id [%s]", patientRegistrationSearch.getRegistrationNo())));
         PatientRegInfoBasicDto patientRegInfoBasicDto = patientRegInfoDto.getPatientRegInfoBasicDto();
         String patientName = patientRegInfoBasicDto.getPatientName();
         String genderName = patientRegInfoBasicDto.getGenderName();
