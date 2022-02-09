@@ -32,12 +32,10 @@ import org.springframework.util.ResourceUtils;
 import javax.imageio.ImageIO;
 import javax.persistence.EntityManager;
 import java.io.File;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.common.utill.DateUtility.getDate;
 import static co.egen.somch.common.utill.DateUtility.getDateTime;
 
 @Service

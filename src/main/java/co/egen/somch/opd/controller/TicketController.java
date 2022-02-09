@@ -7,12 +7,16 @@ import co.egen.somch.opd.dto.TicketRequest;
 import co.egen.somch.opd.dto.TicketResponse;
 import co.egen.somch.opd.service.TicketService;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.Objects;
+import java.util.UUID;
 
 @RestController
 @RequestMapping(path = "/ticket", produces = {"application/json"})
@@ -26,7 +30,7 @@ public class TicketController {
         this.responseFactory = responseFactory;
         this.ticketService = ticketService;
     }
-    
+
     @PostMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<TicketResponse>> save(@Valid @RequestBody TicketRequest ticketRequest) {
@@ -75,7 +79,7 @@ public class TicketController {
     @GetMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Object>> getAll(@RequestParam(defaultValue = "0") Integer page,
-                                    @RequestParam(defaultValue = "10") Integer size) {
+                                                      @RequestParam(defaultValue = "10") Integer size) {
         try {
             if (Objects.nonNull(page)) {
                 return responseFactory.getResponse(ticketService.getAllPagedTicket(page, size));
@@ -84,6 +88,25 @@ public class TicketController {
             }
         } catch (Exception e) {
             log.error("Error in getting all ticket {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+    @PreAuthorize("hasAnyRole('system-admin')")
+    @GetMapping("/download-registration-ticket/{id}/{ticketType}")
+    public ResponseEntity<?> getDepartmentSerialSlip(@PathVariable String id, @PathVariable String ticketType) {
+        try {
+            String fileName = UUID.randomUUID().toString().concat(".pdf");
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.setContentDispositionFormData("filename", fileName);
+            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+                    .body(ticketService.generateRegistrationTicket(id, ticketType));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound();
+        } catch (Exception e) {
+            log.error("Error in registration ticket {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }

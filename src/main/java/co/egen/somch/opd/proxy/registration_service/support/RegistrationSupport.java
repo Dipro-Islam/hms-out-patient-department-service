@@ -2,14 +2,9 @@ package co.egen.somch.opd.proxy.registration_service.support;
 
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
-import co.egen.somch.opd.proxy.registration_service.dto.DepartmentDto;
-import co.egen.somch.opd.proxy.registration_service.dto.PatientInfo;
-import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
-import co.egen.somch.opd.proxy.registration_service.dto.RoomDto;
+import co.egen.somch.opd.proxy.registration_service.dto.*;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
-
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
 
 @Component
 public class RegistrationSupport {
@@ -30,27 +25,21 @@ public class RegistrationSupport {
     }
 
     public PatientInfo getPatientRegInfo(PatientRegistrationSearch patientRegistrationSearch) {
-
-        ApiResponse<Object> apiRes = registrationAPI.getPatientRegInfoByRegNo(patientRegistrationSearch).getBody();
-        LinkedHashMap data = (LinkedHashMap) apiRes.getData();
-        ArrayList<Object> content = (ArrayList<Object>) data.get("content");
-        LinkedHashMap obj = (LinkedHashMap) content.get(0);
-        String id = (String) obj.get("id");
-        LinkedHashMap registrationBasicDto = (LinkedHashMap) obj.get("patientRegInfoBasicDto");
-        String patientName = (String) registrationBasicDto.get("patientName");
-        String genderName = (String) registrationBasicDto.get("genderName");
-        Integer year = (Integer) registrationBasicDto.get("ageInYear");
-        Integer month = (Integer) registrationBasicDto.get("ageInMonth");
-        Integer day = (Integer) registrationBasicDto.get("ageInDay");
-        Integer age = getAge(year, month, day);
-        LinkedHashMap registrationContactDto = (LinkedHashMap) obj.get("patientRegInfoContactDto");
-        String phoneNumber = (String) registrationContactDto.get("phoneNumber");
-        String presentAddressDistrict = (String) registrationContactDto.get("presentAddressDistrict");
-        String presentAddressUpazila = (String) registrationContactDto.get("presentAddressUpazila");
-        String presentAddressThana = (String) registrationContactDto.get("presentAddressThana");
-        String presentAddress = (String) registrationContactDto.get("presentAddress");
+        ApiResponse<Page<PatientRegInfoDto>> apiRes =
+                registrationAPI.getPatientRegInfoByRegNo(patientRegistrationSearch).getBody();
+        PatientRegInfoDto patientRegInfoDto = apiRes.getData().getContent().get(0);
+        PatientRegInfoBasicDto patientRegInfoBasicDto = patientRegInfoDto.getPatientRegInfoBasicDto();
+        String patientName = patientRegInfoBasicDto.getPatientName();
+        String genderName = patientRegInfoBasicDto.getGenderName();
+        Integer age = getAge(patientRegInfoBasicDto.getAgeInYear(), patientRegInfoBasicDto.getAgeInMonth(),
+                patientRegInfoBasicDto.getAgeInDay());
+        String phoneNumber = patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber();
+        String presentAddressDistrict = patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressDistrict();
+        String presentAddressUpazila = patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressUpazila();
+        String presentAddressThana = patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressThana();
+        String presentAddress = patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress();
         return PatientInfo.builder()
-                .id(id)
+                .id(patientRegInfoDto.getId())
                 .patientRegId(patientRegistrationSearch.getRegistrationNo())
                 .age(age)
                 .patientName(patientName)
@@ -64,14 +53,11 @@ public class RegistrationSupport {
     }
 
     private Integer getAge(Integer year, Integer month, Integer day) {
-        Integer age = 0;
         if (year != null) {
-            age = year;
+            return year;
         } else if (month != null) {
-            age = month;
-        } else {
-            age = day;
+            return month;
         }
-        return age;
+        return day;
     }
 }
