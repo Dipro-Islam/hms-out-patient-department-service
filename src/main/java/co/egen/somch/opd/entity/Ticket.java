@@ -20,7 +20,7 @@ public class Ticket extends Auditable {
     
     private Integer price;
     
-    @Column(name = "patientRegId")
+    @Column(name = "patient_reg_id")
     private String patientRegId;
     
     @Column(name = "department_id")

@@ -3,8 +3,7 @@ package co.egen.somch.opd.service;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
-import co.egen.somch.opd.constant.AppointmentType;
-import co.egen.somch.opd.constant.TicketType;
+import co.egen.somch.opd.constant.*;
 import co.egen.somch.opd.dto.AppointmentRequest;
 import co.egen.somch.opd.dto.AppointmentResponse;
 import co.egen.somch.opd.dto.AppointmentSearchDto;
@@ -105,10 +104,15 @@ public class AppointmentService {
     public Page<AppointmentResponse> searchAppointment(AppointmentSearchDto searchDto){
         Predicate predicate = getAppointmentPredicate(searchDto);
         Pageable pageable;
-        if(Objects.nonNull(searchDto.getSortParam())) {
-            Sort sortCriteria = Sort.by(searchDto.getSortParam()).ascending();
+        if (Objects.nonNull(searchDto.getSortKey())) {
+            Sort sortCriteria;
+            if (searchDto.getSortOrder().equals(SortOrder.DESC.getParamSortOrder())) {
+                sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).descending();
+            } else {
+                sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).ascending();
+            }
             pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(), sortCriteria); // todo prepare sortOrder, sortCriteria from constant
-        }else {
+        } else {
             pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
         }
         Page<Appointment> resultPageList = appointmentRepository.findAll(predicate, pageable);
@@ -127,11 +131,18 @@ public class AppointmentService {
         return prepareRoomStatusResponseMap(iterable, list);
     }
 
+    private String convertToSortKey(String key) {
+        String sortKey;
+        sortKey = AppointmentSortKey.sortKeyMap.get(key);
+        if (sortKey != null ) {
+            return sortKey;
+        }
+        return null;
+    }
+
     private Map<String, RoomStatusResponse> prepareRoomStatusResponseMap(Iterable<Appointment> iterable, List<Appointment> list) {
         Map<String, RoomStatusResponse> responseMap = new HashMap<>();
-//        for (int i = 0; i < list.size(); i++) {
         for (Appointment firstAppointment: list) {
-//            Appointment firstAppointment = list.get(i);
             Iterator<Appointment> secondAppointmentList = iterable.iterator();
             int countOfWaiting = 0;
             int countOfPrescribed = 0;

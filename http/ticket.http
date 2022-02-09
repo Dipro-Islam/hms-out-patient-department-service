@@ -10,7 +10,9 @@ Authorization: Bearer {{access_token}}
 
 {
   "page":0,
-  "size":10
+  "size":10,
+  "sortKey":"ticket.patientRegId",
+  "sortOrder":"ascending"
 }
 
 ###

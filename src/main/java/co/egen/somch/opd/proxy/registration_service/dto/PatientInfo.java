@@ -25,6 +25,7 @@ public class PatientInfo {
     private String maritalStatusId;
     private String maritalStatusName;
     private String registrationType;
+    private String patientType;
     private String phoneNumber;
     private String nationalityId;
     private String nationalityName;

@@ -35,7 +35,7 @@ public class TicketTransform {
                 .upozila(patientInfo.getPresentAddressUpazila())
                 .thana(patientInfo.getPresentAddressThana())
                 .address(patientInfo.getPresentAddress())
-                .patientType("General") // todo need to call api
+                .patientType(patientInfo.getPatientType()) // todo need to check
                 .build();
     }
 
@@ -58,7 +58,7 @@ public class TicketTransform {
                 .upozila(patientInfo.getPresentAddressUpazila())
                 .thana(patientInfo.getPresentAddressThana())
                 .address(patientInfo.getPresentAddress())
-                .patientType("General") // todo need to call api
+                .patientType(patientInfo.getPatientType()) // todo need to check
                 .build();
     }
 }

@@ -49,6 +49,7 @@ public class RegistrationSupport {
                 .presentAddressUpazila(presentAddressUpazila)
                 .presentAddressThana(presentAddressThana)
                 .presentAddress(presentAddress)
+                .patientType(patientRegInfoBasicDto.getPatientTypeEnumValue())
                 .build();
     }
 

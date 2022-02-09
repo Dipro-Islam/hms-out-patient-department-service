@@ -4,6 +4,8 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.constant.AppointmentType;
+import co.egen.somch.opd.constant.SortOrder;
+import co.egen.somch.opd.constant.TicketSortKey;
 import co.egen.somch.opd.constant.TicketType;
 import co.egen.somch.opd.dto.AppointmentSearchDto;
 import co.egen.somch.opd.dto.TicketRequest;
@@ -99,13 +101,18 @@ public class TicketService {
         return new PageImpl<>(resultList);
     }
 
-    public Page<TicketResponse> searchTicket(TicketSearchDto searchDto){
+    public Page<TicketResponse> searchTicket(TicketSearchDto searchDto) {
         Predicate predicate = getTicketPredicate(searchDto);
         Pageable pageable;
-        if(Objects.nonNull(searchDto.getSortParam())) {
-            Sort sortCriteria = Sort.by(searchDto.getSortParam()).ascending();
+        if (Objects.nonNull(searchDto.getSortKey())) {
+            Sort sortCriteria;
+            if (searchDto.getSortOrder().equals(SortOrder.DESC.getParamSortOrder())) {
+                sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).descending();
+            } else {
+                sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).ascending();
+            }
             pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(), sortCriteria); // todo prepare sortOrder, sortCriteria from constant
-        }else {
+        } else {
             pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
         }
         Page<Ticket> resultPageList = ticketRepository.findAll(predicate, pageable);
@@ -136,5 +143,14 @@ public class TicketService {
         params.put("preparedAt", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy, hh:mm a"));
         params.put("preparedBy", "system admin");
         return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(Collections.singleton(ticketResponse)));
+    }
+
+    private String convertToSortKey(String key) {
+        String sortKey;
+        sortKey = TicketSortKey.sortKeyMap.get(key);
+        if (sortKey != null ) {
+            return sortKey;
+        }
+        return null;
     }
 }

@@ -11,6 +11,6 @@ public class TicketSearchDto {
     private Integer ticketType;
     private Integer page;
     private Integer size = 10;
-    private String sortParam;
+    private String sortKey;
     private String sortOrder;
 }
