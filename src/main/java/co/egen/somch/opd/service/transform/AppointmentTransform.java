@@ -46,14 +46,14 @@ public class AppointmentTransform {
     }
 
     public AppointmentResponse prepareAppointmentResponse(Appointment appointment) {
-        Ticket ticket = entityValidationService.validateTicket(appointment.getTicketId());
+        Ticket ticket = entityValidationService.validateTicket(appointment.getTicket().getId());
         PatientInfo patientInfo = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
                 .registrationNo(ticket.getPatientRegId())
                 .build());
         return AppointmentResponse.builder()
                 .id(appointment.getId())
                 .serialNo(appointment.getSerialNo())
-                .ticketId(appointment.getTicketId())
+                .ticketId(appointment.getTicket().getId())
                 .roomId(appointment.getRoomId())
                 .roomName(registrationSupport.getRoomName(appointment.getRoomId()))
                 .majorComplaint(appointment.getMajorComplaint())
