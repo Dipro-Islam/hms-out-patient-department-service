@@ -1,6 +1,7 @@
 package co.egen.somch.opd.proxy.registration_service;
 
 import co.egen.somch.common.model.ApiResponse;
+import co.egen.somch.opd.proxy.configuration.ProxyConfiguration;
 import co.egen.somch.opd.proxy.registration_service.dto.DepartmentDto;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
@@ -15,7 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 @FeignClient(name = "registration-service", fallbackFactory  = RegistrationAPIFallbackFactory.class,
-configuration = RegistrationServiceProxyConfiguration.class)
+configuration = ProxyConfiguration.class)
 public interface RegistrationAPI {
     @GetMapping("/api/v1/registration/room/{id}")
     ResponseEntity<ApiResponse<RoomDto>> getRoomById(@PathVariable("id") String id);

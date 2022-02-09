@@ -5,10 +5,12 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.dto.AppointmentRequest;
 import co.egen.somch.opd.dto.AppointmentResponse;
+import co.egen.somch.opd.dto.AppointmentSearchDto;
 import co.egen.somch.opd.dto.RoomStatusResponse;
 import co.egen.somch.opd.service.AppointmentService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -17,9 +19,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
@@ -83,36 +82,20 @@ public class AppointmentController {
         }
     }
 
-    @GetMapping()
+    @PostMapping("/search")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Object>> getAll(@RequestParam(defaultValue = "0") Integer page,
-                                                      @RequestParam(defaultValue = "10") Integer size) {
+    public ResponseEntity<ApiResponse<Page<AppointmentResponse>>> searchAppointment(@RequestBody AppointmentSearchDto searchDto) {
         try {
-            if (Objects.nonNull(page)) {
-                return responseFactory.getResponse(appointmentService.getAllPagedAppointment(page, size));
+            if (Objects.nonNull(searchDto.getPage())) {
+                return responseFactory.getResponse(appointmentService.searchAppointment(searchDto));
             } else {
                 return responseFactory.getResponse(appointmentService.getAllAppointmentList());
             }
         } catch (Exception e) {
-            log.error("Error in getting active grant service unit list {}", e.getMessage());
+            log.error("Error in getting appointments info {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
-
-    @GetMapping("ticketId/{ticketId}")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<List<AppointmentResponse>>> getAllByTicketId(@PathVariable("ticketId") String ticketId) {
-        try {
-            return responseFactory.getResponse(appointmentService.getAppointmentsByTicketId(ticketId));
-        } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in getting appointments info by ticketId {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-
 
     @GetMapping("/download-department-serial-slip/{id}")
     public ResponseEntity<?> getDepartmentSerialSlip(@PathVariable String id) {

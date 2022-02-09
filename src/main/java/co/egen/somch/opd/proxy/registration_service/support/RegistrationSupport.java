@@ -27,7 +27,7 @@ public class RegistrationSupport {
     public PatientInfo getPatientRegInfo(PatientRegistrationSearch patientRegistrationSearch) {
         ApiResponse<Page<PatientRegInfoDto>> apiRes =
                 registrationAPI.getPatientRegInfoByRegNo(patientRegistrationSearch).getBody();
-        PatientRegInfoDto patientRegInfoDto = apiRes.getData().getContent().get(0);
+        PatientRegInfoDto patientRegInfoDto = apiRes.getData().getContent().get(0);// todo empty check
         PatientRegInfoBasicDto patientRegInfoBasicDto = patientRegInfoDto.getPatientRegInfoBasicDto();
         String patientName = patientRegInfoBasicDto.getPatientName();
         String genderName = patientRegInfoBasicDto.getGenderName();

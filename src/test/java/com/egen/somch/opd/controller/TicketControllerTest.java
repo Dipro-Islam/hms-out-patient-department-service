@@ -5,12 +5,14 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.TicketController;
 import co.egen.somch.opd.dto.TicketRequest;
 import co.egen.somch.opd.dto.TicketResponse;
+import co.egen.somch.opd.dto.TicketSearchDto;
 import co.egen.somch.opd.service.TicketService;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.http.ResponseEntity;
 
@@ -77,13 +79,14 @@ public class TicketControllerTest {
 
     @Test
     public void getAllTicketWithPageTest() {
-        when(ticketService.getAllPagedTicket(anyInt(), anyInt())).thenReturn(pagedData);
+        when(ticketService.searchTicket(any())).thenReturn(pagedData);
         when(responseFactory.getResponse(any())).thenReturn(res);
 
-        ResponseEntity<ApiResponse<Object>> response = ticketController.getAll(0, 10);
+        ResponseEntity<ApiResponse<Page<TicketResponse>>> response = ticketController.searchTicket(TicketSearchDto
+                .builder().page(0).size(10).build());
 
         assertNotNull(response);
-        verify(ticketService, times(1)).getAllPagedTicket(anyInt(), anyInt());
+        verify(ticketService, times(1)).searchTicket(any());
         verify(responseFactory, times(1)).getResponse(any());
     }
 
@@ -91,10 +94,12 @@ public class TicketControllerTest {
     public void getAllTicketTest() {
         List<TicketResponse> list = new ArrayList<>();
         list.add(prepareTicketResponse());
-        when(ticketService.getAllTicketList()).thenReturn(list);
+        Page<TicketResponse> pagedRes = new PageImpl<>(list);
+        when(ticketService.getAllTicketList()).thenReturn(pagedRes);
         when(responseFactory.getResponse(any())).thenReturn(res);
 
-        ResponseEntity<ApiResponse<Object>> response = ticketController.getAll(null, 10);
+        ResponseEntity<ApiResponse<Page<TicketResponse>>> response = ticketController.searchTicket(TicketSearchDto
+                .builder().page(null).size(10).build());
 
         assertNotNull(response);
         verify(ticketService, times(1)).getAllTicketList();

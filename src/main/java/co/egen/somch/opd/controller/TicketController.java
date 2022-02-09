@@ -5,8 +5,10 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.dto.TicketRequest;
 import co.egen.somch.opd.dto.TicketResponse;
+import co.egen.somch.opd.dto.TicketSearchDto;
 import co.egen.somch.opd.service.TicketService;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -76,13 +78,12 @@ public class TicketController {
         }
     }
 
-    @GetMapping()
+    @PostMapping("/search")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Object>> getAll(@RequestParam(defaultValue = "0") Integer page,
-                                                      @RequestParam(defaultValue = "10") Integer size) {
+    public ResponseEntity<ApiResponse<Page<TicketResponse>>> searchTicket(@RequestBody TicketSearchDto searchDto) {
         try {
-            if (Objects.nonNull(page)) {
-                return responseFactory.getResponse(ticketService.getAllPagedTicket(page, size));
+            if (Objects.nonNull(searchDto.getPage())) {
+                return responseFactory.getResponse(ticketService.searchTicket(searchDto));
             } else {
                 return responseFactory.getResponse(ticketService.getAllTicketList());
             }

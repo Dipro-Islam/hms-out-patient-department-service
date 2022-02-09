@@ -21,14 +21,16 @@ public class AppointmentPredicateService {
 
         BooleanBuilder builder = new BooleanBuilder();
 
-        LocalDateTime startDate = getDateTime(searchDto.getAppointmentDate().trim() + START_TIME, YYYY_MM_DD_TIME);
-        LocalDateTime endDate = getDateTime(searchDto.getAppointmentDate().trim() + END_TIME, YYYY_MM_DD_TIME);
-
         if(Objects.nonNull(searchDto.getAppointmentDate())) {
+            LocalDateTime startDate = getDateTime(searchDto.getAppointmentDate().trim() + START_TIME, YYYY_MM_DD_TIME);
+            LocalDateTime endDate = getDateTime(searchDto.getAppointmentDate().trim() + END_TIME, YYYY_MM_DD_TIME);
             builder.and(appointment.appointmentDate.between(startDate, endDate));
         }
         if(!StringUtils.isEmpty(searchDto.getRoomId())) {
             builder.and(appointment.roomId.eq(searchDto.getRoomId()));
+        }
+        if(!StringUtils.isEmpty(searchDto.getTicketId())) {
+            builder.and(appointment.ticketId.eq(searchDto.getTicketId()));
         }
         return builder;
     }

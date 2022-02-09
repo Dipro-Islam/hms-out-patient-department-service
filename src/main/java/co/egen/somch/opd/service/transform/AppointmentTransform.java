@@ -2,15 +2,23 @@ package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.opd.dto.AppointmentRequest;
 import co.egen.somch.opd.dto.AppointmentResponse;
+import co.egen.somch.opd.dto.AppointmentSearchDto;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientInfo;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
+import co.egen.somch.opd.repository.AppointmentRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
+import com.querydsl.core.types.Predicate;
 import org.springframework.stereotype.Component;
 
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+
 import static co.egen.somch.common.utill.DateUtility.getStringFromDateTime;
+import static co.egen.somch.opd.service.predicate.AppointmentPredicateService.getAppointmentPredicate;
 
 @Component
 public class AppointmentTransform {
@@ -18,13 +26,17 @@ public class AppointmentTransform {
 
     private final RegistrationSupport registrationSupport;
     private final EntityValidationService entityValidationService;
+    private final AppointmentRepository appointmentRepository;
 
-    public AppointmentTransform(RegistrationSupport registrationSupport, EntityValidationService entityValidationService) {
+    public AppointmentTransform(RegistrationSupport registrationSupport, EntityValidationService entityValidationService,
+                                AppointmentRepository appointmentRepository) {
         this.registrationSupport = registrationSupport;
         this.entityValidationService = entityValidationService;
+        this.appointmentRepository = appointmentRepository;
     }
 
-    public AppointmentResponse prepareAppointmentResponse(AppointmentRequest appointmentRequest, Ticket ticket, String serialNo, Integer appointmentStatus) {
+    public AppointmentResponse prepareAppointmentResponse(AppointmentRequest appointmentRequest, Ticket ticket,
+                                                          String serialNo, Integer appointmentStatus) {
         PatientInfo patientInfo = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
                 .registrationNo(ticket.getPatientRegId())
                 .build());
@@ -66,5 +78,17 @@ public class AppointmentTransform {
                 .departmentId(ticket.getDepartmentId())
                 .departmentName(registrationSupport.getDepartmentName(ticket.getDepartmentId()))
                 .build();
+    }
+
+    public Iterable<Appointment> retrieveAppointments(AppointmentSearchDto searchDto) {
+        Predicate predicate = getAppointmentPredicate(searchDto);
+        return appointmentRepository.findAll(predicate);
+    }
+
+    public List<Appointment> convertToAppointmentList(Iterable<Appointment> iterable) {
+        Iterator<Appointment> appointmentList = iterable.iterator();
+        List<Appointment> list = new LinkedList<>();
+        appointmentList.forEachRemaining(list::add);
+        return list;
     }
 }
