@@ -67,6 +67,6 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ### room status
-GET http://localhost:9009/opd-service/api/v1/opd/appointment/room-status/date/2022-02-02
+GET http://localhost:9009/opd-service/api/v1/opd/appointment/room-status/startDate/2022-02-02/endDate/2022-02-02
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
