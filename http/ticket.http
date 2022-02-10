@@ -4,14 +4,35 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ###
-GET http://localhost:9009/opd-service/api/v1/opd/ticket?page=0&size=10
+POST http://localhost:9009/opd-service/api/v1/opd/ticket/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
+{
+  "page":0,
+  "size":10,
+  "sortKey":"ticket.patientRegId",
+  "sortOrder":"ascending"
+}
+
 ###
-GET http://localhost:9009/opd-service/api/v1/opd/ticket
+POST http://localhost:9009/opd-service/api/v1/opd/ticket/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+{
+  "size":10
+}
+
+###
+POST http://localhost:9009/opd-service/api/v1/opd/ticket/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "ticketType":0,
+  "page":0
+}
 
 ####
 PUT http://localhost:9009/opd-service/api/v1/opd/ticket/a5c25cfb-9f43-43c8-94e0-7ba6a1dda7f0

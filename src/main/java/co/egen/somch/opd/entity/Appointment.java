@@ -1,8 +1,8 @@
 package co.egen.somch.opd.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.Data;
-import lombok.ToString;
+import lombok.Getter;
+import lombok.Setter;
 import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -11,8 +11,8 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "opd_appointment")
-@ToString
-@Data
+@Getter
+@Setter
 public class Appointment extends Auditable {
     @Id
     @GeneratedValue(generator = "uuid")
@@ -32,9 +32,6 @@ public class Appointment extends Auditable {
 
     @Column(name = "appointment_status")
     private Integer appointmentStatus;
-
-//    @Column(name = "ticket_id")
-//    private String ticketId;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(

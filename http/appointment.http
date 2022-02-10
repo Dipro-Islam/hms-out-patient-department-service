@@ -4,14 +4,25 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ###
-GET http://localhost:9009/opd-service/api/v1/opd/appointment?page=0&size=10
+POST http://localhost:9009/opd-service/api/v1/opd/appointment/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
+{
+  "page":0,
+  "size":10,
+  "sortKey":"appointment.serialNo",
+  "sortOrder":"ascending"
+}
+
 ###
-GET http://localhost:9009/opd-service/api/v1/opd/appointment
+POST http://localhost:9009/opd-service/api/v1/opd/appointment/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+{
+  "size":10
+}
 
 ###
 PUT http://localhost:9009/opd-service/api/v1/opd/appointment/802e7d39-82bf-4298-9dff-c8189403c3ae
@@ -40,9 +51,15 @@ Authorization: Bearer {{access_token}}
 }
 
 ###
-GET http://localhost:9009/opd-service/api/v1/opd/appointment/ticketId/a5c25cfb-9f43-43c8-94e0-7ba6a1dda7f0
+POST http://localhost:9009/opd-service/api/v1/opd/appointment/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+{
+  "ticketId":"2f536ddb-2f0a-45c7-9431-cad259abfc9f",
+  "page": 0
+}
+
 
 ### download department serial slip
 GET http://localhost:9009/opd-service/api/v1/opd/appointment/download-department-serial-slip/29dc42f0-401b-41e0-adb8-44cc94a4eb83

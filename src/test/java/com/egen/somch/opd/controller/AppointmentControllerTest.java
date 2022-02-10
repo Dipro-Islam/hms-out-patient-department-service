@@ -3,14 +3,16 @@ package com.egen.somch.opd.controller;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.AppointmentController;
-import co.egen.somch.opd.dto.AppointmentRequest;
-import co.egen.somch.opd.dto.AppointmentResponse;
+import co.egen.somch.opd.controller.request_dto.AppointmentRequest;
+import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
+import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.service.AppointmentService;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.http.ResponseEntity;
 
@@ -78,13 +80,15 @@ public class AppointmentControllerTest {
 
     @Test
     public void getAllAppointmentWithPageTest() {
-        when(appointmentService.getAllPagedAppointment(anyInt(), anyInt())).thenReturn(pagedData);
+        when(appointmentService.searchAppointment(any())).thenReturn(pagedData);
         when(responseFactory.getResponse(any())).thenReturn(res);
 
-        ResponseEntity<ApiResponse<Object>> response = appointmentController.getAll(0, 10);
+        ResponseEntity<ApiResponse<Page<AppointmentResponse>>> response = appointmentController.searchAppointment(
+                AppointmentSearchDto.builder()
+                .page(0).size(10).build());
 
         assertNotNull(response);
-        verify(appointmentService, times(1)).getAllPagedAppointment(anyInt(), anyInt());
+        verify(appointmentService, times(1)).searchAppointment(any());
         verify(responseFactory, times(1)).getResponse(any());
     }
 
@@ -92,10 +96,12 @@ public class AppointmentControllerTest {
     public void getAllAppointmentTest() {
         List<AppointmentResponse> list = new ArrayList<>();
         list.add(prepareAppointmentResponse());
-        when(appointmentService.getAllAppointmentList()).thenReturn(list);
+        Page<AppointmentResponse> pagedRes = new PageImpl<>(list);
+        when(appointmentService.getAllAppointmentList()).thenReturn(pagedRes);
         when(responseFactory.getResponse(any())).thenReturn(res);
 
-        ResponseEntity<ApiResponse<Object>> response = appointmentController.getAll(null, 10);
+        ResponseEntity<ApiResponse<Page<AppointmentResponse>>> response = appointmentController.searchAppointment(AppointmentSearchDto.builder()
+                .page(null).size(10).build());
 
         assertNotNull(response);
         verify(appointmentService, times(1)).getAllAppointmentList();
@@ -106,13 +112,15 @@ public class AppointmentControllerTest {
     public void getAllByTicketIdTest() {
         List<AppointmentResponse> list = new ArrayList<>();
         list.add(prepareAppointmentResponse());
-        when(appointmentService.getAppointmentsByTicketId(anyString())).thenReturn(list);
+        Page<AppointmentResponse> pagedRes = new PageImpl<>(list);
+        when(appointmentService.searchAppointment(any())).thenReturn(pagedRes);
         when(responseFactory.getResponse(any())).thenReturn(res);
 
-        ResponseEntity<ApiResponse<List<AppointmentResponse>>> response = appointmentController.getAllByTicketId("ticketId");
+        ResponseEntity<ApiResponse<Page<AppointmentResponse>>> response = appointmentController.searchAppointment(
+                AppointmentSearchDto.builder().ticketId("ticketId").page(0).build());
 
         assertNotNull(response);
-        verify(appointmentService, times(1)).getAppointmentsByTicketId(anyString());
+        verify(appointmentService, times(1)).searchAppointment(any());
         verify(responseFactory, times(1)).getResponse(any());
     }
 

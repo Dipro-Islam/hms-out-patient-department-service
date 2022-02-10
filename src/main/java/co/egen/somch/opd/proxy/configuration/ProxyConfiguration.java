@@ -1,4 +1,4 @@
-package co.egen.somch.opd.proxy.registration_service;
+package co.egen.somch.opd.proxy.configuration;
 
 import co.egen.somch.common.interceptor.AuthInterceptor;
 import org.springframework.cloud.openfeign.support.PageJacksonModule;
@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-public class RegistrationServiceProxyConfiguration {
+public class ProxyConfiguration {
 
     @Bean
     AuthInterceptor authFeign() {

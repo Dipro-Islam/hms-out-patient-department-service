@@ -28,7 +28,7 @@ public class RegistrationSupport {
     public PatientInfo getPatientRegInfo(PatientRegistrationSearch patientRegistrationSearch) {
         ApiResponse<Page<PatientRegInfoDto>> apiRes =
             registrationAPI.getPatientRegInfoByRegNo(patientRegistrationSearch).getBody();
-    
+
         PatientRegInfoDto patientRegInfoDto = apiRes.getData().getContent()
                 .stream().findFirst()
                 .orElseThrow(()-> new NotFoundException(String
@@ -55,6 +55,7 @@ public class RegistrationSupport {
                 .presentAddressUpazila(presentAddressUpazila)
                 .presentAddressThana(presentAddressThana)
                 .presentAddress(presentAddress)
+                .patientType(patientRegInfoBasicDto.getPatientTypeEnumValue())
                 .build();
     }
 

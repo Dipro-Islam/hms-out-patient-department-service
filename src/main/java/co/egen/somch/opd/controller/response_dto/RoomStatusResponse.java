@@ -1,4 +1,4 @@
-package co.egen.somch.opd.dto;
+package co.egen.somch.opd.controller.response_dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
