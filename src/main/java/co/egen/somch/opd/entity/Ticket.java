@@ -32,7 +32,7 @@ public class Ticket extends Auditable {
     @Column(name = "ticket_type")
     private Integer type;
 
-    @OneToMany(mappedBy = "ticketId",fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "ticket",fetch = FetchType.LAZY)
     private List<Appointment> appointmentList;
 
 }

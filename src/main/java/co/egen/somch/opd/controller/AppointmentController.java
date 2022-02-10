@@ -3,6 +3,7 @@ package co.egen.somch.opd.controller;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.dto.AppointmentRequest;
 import co.egen.somch.opd.dto.AppointmentResponse;
 import co.egen.somch.opd.dto.AppointmentSearchDto;
@@ -111,6 +112,21 @@ public class AppointmentController {
             return responseFactory.notFound();
         } catch (Exception e) {
             log.error("Error in department serial slip {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+    @PostMapping("/search")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<?> search(@Valid @RequestBody AppointmentSearchDto searchDto) {
+        try {
+
+            return responseFactory.getResponse(appointmentService.searchAppointedPatient(searchDto));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            log.error("Error in save appointment {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }

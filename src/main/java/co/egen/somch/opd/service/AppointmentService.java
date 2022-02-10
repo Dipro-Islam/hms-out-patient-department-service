@@ -3,33 +3,40 @@ package co.egen.somch.opd.service;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
-import co.egen.somch.opd.constant.*;
+import co.egen.somch.opd.constant.AppointmentType;
+import co.egen.somch.opd.constant.TicketType;
 import co.egen.somch.opd.dto.AppointmentRequest;
 import co.egen.somch.opd.dto.AppointmentResponse;
 import co.egen.somch.opd.dto.AppointmentSearchDto;
 import co.egen.somch.opd.dto.RoomStatusResponse;
 import co.egen.somch.opd.entity.Appointment;
+import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.repository.AppointmentRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
+import co.egen.somch.opd.service.predicate.AppointmentPredicateService;
 import co.egen.somch.opd.service.transform.AppointmentTransform;
 import com.querydsl.core.types.Predicate;
+import com.querydsl.jpa.impl.JPAQuery;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.modelmapper.ModelMapper;
-import org.springframework.data.domain.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ResourceUtils;
 
 import javax.imageio.ImageIO;
+import javax.persistence.EntityManager;
 import java.io.File;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.DateUtility.getDateTime;
-import static co.egen.somch.opd.service.predicate.AppointmentPredicateService.getAppointmentPredicate;
 
 @Service
 @Transactional
@@ -37,13 +44,15 @@ import static co.egen.somch.opd.service.predicate.AppointmentPredicateService.ge
 public class AppointmentService {
     public static final String SI = "SI";
     public static final String YYYY_MM_DD_TIME = "yyyy-MM-dd HH:mm:ss";
+    private final EntityManager entityManager;
     private final EntityValidationService entityValidationService;
     private final AppointmentRepository appointmentRepository;
     private final AppointmentTransform appointmentTransform;
     private final ReportService reportService;
 
-    public AppointmentService(EntityValidationService entityValidationService,
+    public AppointmentService(EntityManager entityManager, EntityValidationService entityValidationService,
                               AppointmentRepository appointmentRepository, AppointmentTransform appointmentTransform, ReportService reportService) {
+        this.entityManager = entityManager;
         this.entityValidationService = entityValidationService;
         this.appointmentRepository = appointmentRepository;
         this.appointmentTransform = appointmentTransform;
@@ -81,7 +90,7 @@ public class AppointmentService {
         AppointmentType appointmentType = AppointmentType.parse(appointmentRequest.getAppointmentStatus());
         appointmentOptional.ifPresent(a -> {
             a.setRoomId(appointmentRequest.getRoomId());
-            a.setTicketId(appointmentRequest.getTicketId());
+            a.setTicket(entityValidationService.validateTicket(appointmentRequest.getTicketId()));
             a.setAppointmentDate(getDateTime(appointmentRequest.getAppointmentDate(), YYYY_MM_DD_TIME));
             a.setMajorComplaint(appointmentRequest.getMajorComplaint());
             a.setAppointmentStatus(appointmentType.getValue());
@@ -124,7 +133,7 @@ public class AppointmentService {
 
     public Map<String, RoomStatusResponse> getAllRoomStatus(String date) {
         AppointmentSearchDto searchDto = AppointmentSearchDto.builder()
-                .appointmentDate(date)
+                .appointmentStartDate(date)
                 .build();
         Iterable<Appointment> iterable = appointmentTransform.retrieveAppointments(searchDto);
         List<Appointment> list = appointmentTransform.convertToAppointmentList(iterable);
@@ -175,8 +184,8 @@ public class AppointmentService {
     private String getSerialNo(AppointmentRequest appointmentRequest, String date) {
         String[] dt = date.split(" ");
         AppointmentSearchDto searchDto = AppointmentSearchDto.builder()
-                .roomId(appointmentRequest.getRoomId())
-                .appointmentDate(dt[0])
+//                .roomId(appointmentRequest.getRoomId())
+//                .appointmentDate(dt[0])
                 .build();
         Iterable<Appointment> appointmentList = appointmentTransform.retrieveAppointments(searchDto);
         StringBuilder sb = new StringBuilder(SI);
@@ -203,4 +212,48 @@ public class AppointmentService {
         params.put("preparedAt", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy, hh:mm a"));
         return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(Collections.singleton(appointment)));
     }
+
+
+    public Page<AppointmentResponse> searchAppointedPatient(AppointmentSearchDto searchDto) {
+
+        final QAppointment qAppointment = QAppointment.appointment;
+        final QTicket qTicket = QTicket.ticket;
+
+        Predicate predicate = AppointmentPredicateService.getPatientAppointmentSearchPredicate(searchDto);
+
+        Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(),
+                Sort.by("appointmentDate").ascending());
+
+        final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
+        query.from(qAppointment)
+                .leftJoin(qAppointment.ticket, qTicket)
+                .where(predicate)
+                .orderBy(qAppointment.appointmentDate.asc())
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+
+        var resultList = query.fetch().stream()
+                .map(itm-> {
+                    var patientInfo = registrationSupport
+                            .getPatientRegInfo(PatientRegistrationSearch.builder()
+                                    .registrationNo(itm.getTicket().getPatientRegId())
+                                    .build());
+                    System.out.println(patientInfo);
+                    var  rest = new AppointmentResponse();
+                    BeanUtils.copyProperties(itm, rest);
+                    var ticket = itm.getTicket();
+                    BeanUtils.copyProperties(ticket, rest);
+                    BeanUtils.copyProperties(patientInfo, rest);
+                    rest.setTicketId(ticket.getId());
+                    rest.setGender(patientInfo.getGenderName());
+                    rest.setAppointmentDate(DateUtility
+                            .getStringFromDateTime(itm.getAppointmentDate(), "dd/MM/yyyy"));
+                    return rest;
+                }).collect(Collectors.toList());
+
+        return new PageImpl<>(resultList, pageable, query.stream().count());
+
+
+    }
+
 }
