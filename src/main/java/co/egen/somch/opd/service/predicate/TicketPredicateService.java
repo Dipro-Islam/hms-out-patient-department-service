@@ -1,6 +1,6 @@
 package co.egen.somch.opd.service.predicate;
 
-import co.egen.somch.opd.dto.TicketSearchDto;
+import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.entity.QTicket;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;

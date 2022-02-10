@@ -1,7 +1,7 @@
 package co.egen.somch.opd.entity;
 
-import lombok.Data;
-import lombok.ToString;
+import lombok.Getter;
+import lombok.Setter;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
@@ -9,8 +9,8 @@ import java.util.List;
 
 @Entity
 @Table(name = "opd_ticket")
-@ToString
-@Data
+@Getter
+@Setter
 public class Ticket extends Auditable {
     
     @Id

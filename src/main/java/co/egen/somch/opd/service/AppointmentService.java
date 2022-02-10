@@ -1,17 +1,21 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
+import co.egen.somch.opd.constant.AppointmentSortKey;
 import co.egen.somch.opd.constant.AppointmentType;
+import co.egen.somch.opd.constant.SortOrder;
 import co.egen.somch.opd.constant.TicketType;
-import co.egen.somch.opd.dto.AppointmentRequest;
-import co.egen.somch.opd.dto.AppointmentResponse;
-import co.egen.somch.opd.dto.AppointmentSearchDto;
-import co.egen.somch.opd.dto.RoomStatusResponse;
+import co.egen.somch.opd.controller.request_dto.AppointmentRequest;
+import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
+import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
+import co.egen.somch.opd.controller.response_dto.RoomStatusResponse;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QAppointment;
+import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
+import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
+import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.AppointmentRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.predicate.AppointmentPredicateService;
@@ -21,10 +25,8 @@ import com.querydsl.jpa.impl.JPAQuery;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.modelmapper.ModelMapper;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
+import org.springframework.beans.BeanUtils;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ResourceUtils;
@@ -37,6 +39,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.DateUtility.getDateTime;
+import static co.egen.somch.opd.service.predicate.AppointmentPredicateService.getAppointmentPredicate;
 
 @Service
 @Transactional
@@ -44,19 +47,22 @@ import static co.egen.somch.common.utill.DateUtility.getDateTime;
 public class AppointmentService {
     public static final String SI = "SI";
     public static final String YYYY_MM_DD_TIME = "yyyy-MM-dd HH:mm:ss";
+    public static final String DD_MM_YYYY = "dd/MM/yyyy";
     private final EntityManager entityManager;
     private final EntityValidationService entityValidationService;
     private final AppointmentRepository appointmentRepository;
     private final AppointmentTransform appointmentTransform;
     private final ReportService reportService;
+    private final RegistrationSupport registrationSupport;
 
     public AppointmentService(EntityManager entityManager, EntityValidationService entityValidationService,
-                              AppointmentRepository appointmentRepository, AppointmentTransform appointmentTransform, ReportService reportService) {
+                              AppointmentRepository appointmentRepository, AppointmentTransform appointmentTransform, ReportService reportService, RegistrationSupport registrationSupport) {
         this.entityManager = entityManager;
         this.entityValidationService = entityValidationService;
         this.appointmentRepository = appointmentRepository;
         this.appointmentTransform = appointmentTransform;
         this.reportService = reportService;
+        this.registrationSupport = registrationSupport;
     }
 
     public AppointmentResponse saveAppointment(AppointmentRequest appointmentRequest) {
@@ -79,28 +85,23 @@ public class AppointmentService {
     }
 
     public AppointmentResponse updateAppointmentById(String id, AppointmentRequest appointmentRequest) {
-        Optional<Appointment> appointmentOptional = appointmentRepository.findById(id);
-        if (appointmentOptional.isEmpty()) {
-            throw new NotFoundException(String
-                    .format("Appointment not found with id [%s]", id));
-        }
+        Appointment appointment = entityValidationService.validateAppointment(id);
         var ref = new Object() {
             Appointment updatedAppointment;
         };
         AppointmentType appointmentType = AppointmentType.parse(appointmentRequest.getAppointmentStatus());
-        appointmentOptional.ifPresent(a -> {
-            a.setRoomId(appointmentRequest.getRoomId());
-            a.setTicket(entityValidationService.validateTicket(appointmentRequest.getTicketId()));
-            a.setAppointmentDate(getDateTime(appointmentRequest.getAppointmentDate(), YYYY_MM_DD_TIME));
-            a.setMajorComplaint(appointmentRequest.getMajorComplaint());
-            a.setAppointmentStatus(appointmentType.getValue());
-            ref.updatedAppointment = appointmentRepository.save(a);
-        });
+        appointment.setRoomId(appointmentRequest.getRoomId());
+        appointment.setTicket(entityValidationService.validateTicket(appointmentRequest.getTicketId()));
+        appointment.setAppointmentDate(getDateTime(appointmentRequest.getAppointmentDate(), YYYY_MM_DD_TIME));
+        appointment.setMajorComplaint(appointmentRequest.getMajorComplaint());
+        appointment.setAppointmentStatus(appointmentType.getValue());
+        ref.updatedAppointment = appointmentRepository.save(appointment);
+
         if(isAppointmentUsed(appointmentType)){
             Ticket ticket = entityValidationService.validateTicket(appointmentRequest.getTicketId());
             ticket.setType(TicketType.INVALID.getValue());
         }
-        return  new ModelMapper().map(ref.updatedAppointment, AppointmentResponse.class);
+        return appointmentTransform.prepareAppointmentResponse(ref.updatedAppointment);
     }
 
     public Page<AppointmentResponse> getAllAppointmentList() {
@@ -133,7 +134,7 @@ public class AppointmentService {
 
     public Map<String, RoomStatusResponse> getAllRoomStatus(String date) {
         AppointmentSearchDto searchDto = AppointmentSearchDto.builder()
-                .appointmentStartDate(date)
+                .appointmentDate(date)
                 .build();
         Iterable<Appointment> iterable = appointmentTransform.retrieveAppointments(searchDto);
         List<Appointment> list = appointmentTransform.convertToAppointmentList(iterable);
@@ -141,12 +142,7 @@ public class AppointmentService {
     }
 
     private String convertToSortKey(String key) {
-        String sortKey;
-        sortKey = AppointmentSortKey.sortKeyMap.get(key);
-        if (sortKey != null ) {
-            return sortKey;
-        }
-        return null;
+        return AppointmentSortKey.sortKeyMap.get(key);
     }
 
     private Map<String, RoomStatusResponse> prepareRoomStatusResponseMap(Iterable<Appointment> iterable, List<Appointment> list) {
@@ -184,8 +180,8 @@ public class AppointmentService {
     private String getSerialNo(AppointmentRequest appointmentRequest, String date) {
         String[] dt = date.split(" ");
         AppointmentSearchDto searchDto = AppointmentSearchDto.builder()
-//                .roomId(appointmentRequest.getRoomId())
-//                .appointmentDate(dt[0])
+                .roomId(appointmentRequest.getRoomId())
+                .appointmentDate(dt[0])
                 .build();
         Iterable<Appointment> appointmentList = appointmentTransform.retrieveAppointments(searchDto);
         StringBuilder sb = new StringBuilder(SI);
@@ -247,7 +243,7 @@ public class AppointmentService {
                     rest.setTicketId(ticket.getId());
                     rest.setGender(patientInfo.getGenderName());
                     rest.setAppointmentDate(DateUtility
-                            .getStringFromDateTime(itm.getAppointmentDate(), "dd/MM/yyyy"));
+                            .getStringFromDateTime(itm.getAppointmentDate(), DD_MM_YYYY));
                     return rest;
                 }).collect(Collectors.toList());
 

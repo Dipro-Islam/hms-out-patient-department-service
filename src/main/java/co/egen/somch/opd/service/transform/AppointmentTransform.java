@@ -1,8 +1,8 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.opd.dto.AppointmentRequest;
-import co.egen.somch.opd.dto.AppointmentResponse;
-import co.egen.somch.opd.dto.AppointmentSearchDto;
+import co.egen.somch.opd.controller.request_dto.AppointmentRequest;
+import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
+import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientInfo;

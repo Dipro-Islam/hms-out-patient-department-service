@@ -7,10 +7,10 @@ import co.egen.somch.opd.constant.AppointmentType;
 import co.egen.somch.opd.constant.SortOrder;
 import co.egen.somch.opd.constant.TicketSortKey;
 import co.egen.somch.opd.constant.TicketType;
-import co.egen.somch.opd.dto.AppointmentSearchDto;
-import co.egen.somch.opd.dto.TicketRequest;
-import co.egen.somch.opd.dto.TicketResponse;
-import co.egen.somch.opd.dto.TicketSearchDto;
+import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
+import co.egen.somch.opd.controller.request_dto.TicketRequest;
+import co.egen.somch.opd.controller.response_dto.TicketResponse;
+import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.repository.TicketRepository;
@@ -146,11 +146,6 @@ public class TicketService {
     }
 
     private String convertToSortKey(String key) {
-        String sortKey;
-        sortKey = TicketSortKey.sortKeyMap.get(key);
-        if (sortKey != null ) {
-            return sortKey;
-        }
-        return null;
+        return TicketSortKey.sortKeyMap.get(key);
     }
 }
