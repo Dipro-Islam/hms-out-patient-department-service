@@ -132,14 +132,10 @@ public class AppointmentService {
         return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
     }
 
-    public Map<String, RoomStatusResponse> getAllRoomStatus(String startDate, String endDate) {
-        if(Objects.isNull(endDate)){
-            endDate = startDate;
+    public Map<String, RoomStatusResponse> getAllRoomStatus(AppointmentSearchDto searchDto) {
+        if(Objects.isNull(searchDto.getAppointmentEndDate())){
+            searchDto.setAppointmentEndDate(searchDto.getAppointmentStartDate());
         }
-        AppointmentSearchDto searchDto = AppointmentSearchDto.builder()
-                .appointmentStartDate(startDate)
-                .appointmentEndDate(endDate)
-                .build();
         Iterable<Appointment> iterable = appointmentTransform.retrieveAppointments(searchDto);
         List<Appointment> list = appointmentTransform.convertToAppointmentList(iterable);
         return prepareRoomStatusResponseMap(iterable, list);
