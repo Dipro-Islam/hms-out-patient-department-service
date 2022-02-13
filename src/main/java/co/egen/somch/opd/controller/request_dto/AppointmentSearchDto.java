@@ -9,7 +9,8 @@ import lombok.*;
 @Builder
 public class AppointmentSearchDto {
     private String roomId;
-    private String appointmentDate;
+    private String appointmentStartDate;
+    private String appointmentEndDate;
     private String ticketId;
     private Integer page = 0;
     private Integer size = 10;

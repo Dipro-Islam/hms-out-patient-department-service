@@ -15,16 +15,8 @@ public class AppointmentPredicateService {
     private static final QAppointment qAppointment = QAppointment.appointment;
 
     public static Predicate getAppointmentPredicate (AppointmentSearchDto searchDto) {
-
         BooleanBuilder builder = new BooleanBuilder();
-
-        if(Objects.nonNull(searchDto.getAppointmentDate())) {
-            LocalDateTime startDate = LocalDateTime
-                    .of(LocalDate.parse(searchDto.getAppointmentDate()), LocalTime.of(0, 0, 1));
-            LocalDateTime endDate = LocalDateTime
-                    .of(LocalDate.parse(searchDto.getAppointmentDate()), LocalTime.of(23, 59, 59));
-            builder.and(qAppointment.appointmentDate.between(startDate, endDate));
-        }
+        addAppointmentStartAndEndDate(searchDto, builder);
         if(!StringUtils.isEmpty(searchDto.getRoomId())) {
             builder.and(qAppointment.roomId.eq(searchDto.getRoomId()));
         }
@@ -32,18 +24,8 @@ public class AppointmentPredicateService {
     }
 
     public static Predicate getPatientAppointmentSearchPredicate(AppointmentSearchDto searchDto) {
-
-
         BooleanBuilder builder = new BooleanBuilder();
-
-        if (Objects.nonNull(searchDto.getAppointmentDate())) {
-            LocalDateTime startDate = LocalDateTime
-                    .of(LocalDate.parse(searchDto.getAppointmentDate()), LocalTime.of(0, 0, 1));
-            LocalDateTime endDate = LocalDateTime
-                    .of(LocalDate.parse(searchDto.getAppointmentDate()), LocalTime.of(23, 59, 59));
-
-            builder.and(qAppointment.appointmentDate.between(startDate, endDate));
-        }
+        addAppointmentStartAndEndDate(searchDto, builder);
         if (!StringUtils.isEmpty(searchDto.getDepartment())) {
             builder.and(qAppointment.ticket.departmentName.containsIgnoreCase(searchDto.getDepartment()));
         }
@@ -65,5 +47,15 @@ public class AppointmentPredicateService {
         builder.and(qAppointment.enabled.eq(Boolean.TRUE));
 
         return builder.and(orBuilder);
+    }
+
+    private static void addAppointmentStartAndEndDate(AppointmentSearchDto searchDto, BooleanBuilder builder) {
+        if (Objects.nonNull(searchDto.getAppointmentStartDate()) && Objects.nonNull(searchDto.getAppointmentEndDate())) {
+            LocalDateTime startDate = LocalDateTime
+                    .of(LocalDate.parse(searchDto.getAppointmentStartDate()), LocalTime.of(0, 0, 1));
+            LocalDateTime endDate = LocalDateTime
+                    .of(LocalDate.parse(searchDto.getAppointmentEndDate()), LocalTime.of(23, 59, 59));
+            builder.and(qAppointment.appointmentDate.between(startDate, endDate));
+        }
     }
 }
