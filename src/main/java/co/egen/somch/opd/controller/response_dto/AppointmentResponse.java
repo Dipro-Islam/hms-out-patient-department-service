@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class AppointmentResponse {
     private String id;
-    private String serialNo;
+    private Integer serialNo;
     private String appointmentDate;
     private String patientRegId;
     private String patientName;

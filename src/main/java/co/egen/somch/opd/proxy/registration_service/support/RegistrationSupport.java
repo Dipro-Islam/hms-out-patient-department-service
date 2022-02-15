@@ -32,7 +32,7 @@ public class RegistrationSupport {
         PatientRegInfoDto patientRegInfoDto = apiRes.getData().getContent()
                 .stream().findFirst()
                 .orElseThrow(()-> new NotFoundException(String
-                        .format("Patient not found with id [%s]", patientRegistrationSearch.getRegistrationNo())));
+                        .format("Patient not found with id [%s]", patientRegistrationSearch.getPatientRegId())));
 
         PatientRegInfoBasicDto patientRegInfoBasicDto = patientRegInfoDto.getPatientRegInfoBasicDto();
         String patientName = patientRegInfoBasicDto.getPatientName();
@@ -46,7 +46,7 @@ public class RegistrationSupport {
         String presentAddress = patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress();
         return PatientInfo.builder()
                 .id(patientRegInfoDto.getId())
-                .patientRegId(patientRegistrationSearch.getRegistrationNo())
+                .patientRegId(patientRegistrationSearch.getPatientRegId())
                 .age(age)
                 .patientName(patientName)
                 .genderName(genderName)

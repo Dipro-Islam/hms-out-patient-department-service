@@ -20,7 +20,7 @@ public class Appointment extends Auditable {
     private String id;
 
     @Column(name = "serial_no")
-    private String serialNo;
+    private Integer serialNo;
 
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     @JsonFormat(pattern = "yyyy-MM-dd hh:mm")

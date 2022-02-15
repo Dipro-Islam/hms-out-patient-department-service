@@ -10,8 +10,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PatientRegistrationSearch {
-    private String registrationNo;
+    private String patientRegId;
     
     private Integer page;
-    private Integer size = 10;
 }
