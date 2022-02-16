@@ -36,9 +36,10 @@ public class AppointmentTransform {
     }
 
     public AppointmentResponse prepareAppointmentResponse(AppointmentRequest appointmentRequest, Ticket ticket,
-                                                          String serialNo, Integer appointmentStatus) {
+                                                          Integer serialNo, Integer appointmentStatus) {
         PatientInfo patientInfo = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
-                .registrationNo(ticket.getPatientRegId())
+                .patientRegId(ticket.getPatientRegId())
+                .page(0)
                 .build());
         return AppointmentResponse.builder()
                 .serialNo(serialNo)
@@ -60,7 +61,8 @@ public class AppointmentTransform {
     public AppointmentResponse prepareAppointmentResponse(Appointment appointment) {
         Ticket ticket = entityValidationService.validateTicket(appointment.getTicket().getId());
         PatientInfo patientInfo = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
-                .registrationNo(ticket.getPatientRegId())
+                .patientRegId(ticket.getPatientRegId())
+                .page(0)
                 .build());
         return AppointmentResponse.builder()
                 .id(appointment.getId())

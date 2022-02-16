@@ -19,7 +19,7 @@ public class TicketTransform {
 
     public TicketResponse prepareTicketResponse(TicketRequest ticketRequest) {
         PatientInfo patientInfo = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
-                .registrationNo(ticketRequest.getPatientRegId())
+                .patientRegId(ticketRequest.getPatientRegId())
                 .build());
         return TicketResponse.builder()
                 .departmentId(ticketRequest.getDepartmentId())
@@ -41,7 +41,7 @@ public class TicketTransform {
 
     public TicketResponse prepareTicketResponse(Ticket ticket, Integer ticketType) {
         PatientInfo patientInfo = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
-                .registrationNo(ticket.getPatientRegId())
+                .patientRegId(ticket.getPatientRegId())
                 .build());
         return TicketResponse.builder()
                 .id(ticket.getId())

@@ -130,7 +130,7 @@ public class AppointmentControllerTest {
                 .gender("male")
                 .departmentId("departmentId")
                 .age(30)
-                .serialNo("SI01")
+                .serialNo(1)
                 .appointmentStatus(1)
                 .roomName("room-01")
                 .patientName("patientName")

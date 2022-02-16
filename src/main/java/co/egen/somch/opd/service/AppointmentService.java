@@ -45,7 +45,6 @@ import static co.egen.somch.opd.service.predicate.AppointmentPredicateService.ge
 @Transactional
 @Slf4j
 public class AppointmentService {
-    public static final String SI = "SI";
     public static final String YYYY_MM_DD_TIME = "yyyy-MM-dd HH:mm:ss";
     public static final String DD_MM_YYYY = "dd/MM/yyyy";
     private final EntityManager entityManager;
@@ -113,18 +112,7 @@ public class AppointmentService {
 
     public Page<AppointmentResponse> searchAppointment(AppointmentSearchDto searchDto){
         Predicate predicate = getAppointmentPredicate(searchDto);
-        Pageable pageable;
-        if (Objects.nonNull(searchDto.getSortKey())) {
-            Sort sortCriteria;
-            if (searchDto.getSortOrder().equals(SortOrder.DESC.getParamSortOrder())) {
-                sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).descending();
-            } else {
-                sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).ascending();
-            }
-            pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(), sortCriteria); // todo prepare sortOrder, sortCriteria from constant
-        } else {
-            pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
-        }
+        Pageable pageable = getPageable(searchDto);
         Page<Appointment> resultPageList = appointmentRepository.findAll(predicate, pageable);
         var resultList = resultPageList.getContent().stream()
                 .map(appointmentTransform::prepareAppointmentResponse)
@@ -177,7 +165,7 @@ public class AppointmentService {
         return responseMap;
     }
 
-    private String getSerialNo(AppointmentRequest appointmentRequest, String date) {
+    private Integer getSerialNo(AppointmentRequest appointmentRequest, String date) {
         String[] dt = date.split(" ");
         AppointmentSearchDto searchDto = AppointmentSearchDto.builder()
                 .roomId(appointmentRequest.getRoomId())
@@ -185,12 +173,10 @@ public class AppointmentService {
                 .appointmentEndDate(dt[0])
                 .build();
         Iterable<Appointment> appointmentList = appointmentTransform.retrieveAppointments(searchDto);
-        StringBuilder sb = new StringBuilder(SI);
         if (appointmentList instanceof Collection) {
-            int size = ((Collection<?>) appointmentList).size() + 1;
-            sb.append(size);
+            return ((Collection<?>) appointmentList).size() + 1;
         }
-        return sb.toString();
+        return 0;
     }
 
     private boolean isAppointmentUsed(AppointmentType appointmentType) {
@@ -233,7 +219,7 @@ public class AppointmentService {
                 .map(itm-> {
                     var patientInfo = registrationSupport
                             .getPatientRegInfo(PatientRegistrationSearch.builder()
-                                    .registrationNo(itm.getTicket().getPatientRegId())
+                                    .patientRegId(itm.getTicket().getPatientRegId())
                                     .build());
                     System.out.println(patientInfo);
                     var  rest = new AppointmentResponse();
@@ -253,4 +239,19 @@ public class AppointmentService {
 
     }
 
+    private Pageable getPageable(AppointmentSearchDto searchDto) {
+        Pageable pageable;
+        if (Objects.nonNull(searchDto.getSortKey())) {
+            Sort sortCriteria;
+            if (searchDto.getSortOrder().equals(SortOrder.DESC.getParamSortOrder())) {
+                sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).descending();
+            } else {
+                sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).ascending();
+            }
+            pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(), sortCriteria);
+        } else {
+            pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
+        }
+        return pageable;
+    }
 }

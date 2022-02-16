@@ -103,18 +103,7 @@ public class TicketService {
 
     public Page<TicketResponse> searchTicket(TicketSearchDto searchDto) {
         Predicate predicate = getTicketPredicate(searchDto);
-        Pageable pageable;
-        if (Objects.nonNull(searchDto.getSortKey())) {
-            Sort sortCriteria;
-            if (searchDto.getSortOrder().equals(SortOrder.DESC.getParamSortOrder())) {
-                sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).descending();
-            } else {
-                sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).ascending();
-            }
-            pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(), sortCriteria); // todo prepare sortOrder, sortCriteria from constant
-        } else {
-            pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
-        }
+        Pageable pageable = getPageable(searchDto);
         Page<Ticket> resultPageList = ticketRepository.findAll(predicate, pageable);
         var resultList = resultPageList.getContent().stream()
                 .map(t -> ticketTransform.prepareTicketResponse(t, t.getType()))
@@ -147,5 +136,21 @@ public class TicketService {
 
     private String convertToSortKey(String key) {
         return TicketSortKey.sortKeyMap.get(key);
+    }
+
+    private Pageable getPageable(TicketSearchDto searchDto) {
+        Pageable pageable;
+        if (Objects.nonNull(searchDto.getSortKey())) {
+            Sort sortCriteria;
+            if (searchDto.getSortOrder().equals(SortOrder.DESC.getParamSortOrder())) {
+                sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).descending();
+            } else {
+                sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).ascending();
+            }
+            pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(), sortCriteria);
+        } else {
+            pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
+        }
+        return pageable;
     }
 }

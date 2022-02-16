@@ -17,12 +17,12 @@ public class RegistrationSupport {
 
     public String getRoomName(String roomId) {
         ApiResponse<RoomDto> obj = registrationAPI.getRoomById(roomId).getBody();
-        return obj != null ? obj.getData().getName() : null;
+        return obj.getData() != null ? obj.getData().getName() : null;
     }
 
     public String getDepartmentName(String departmentId) {
         ApiResponse<DepartmentDto> obj = registrationAPI.getDepartmentById(departmentId).getBody();
-        return obj != null ? obj.getData().getName() : null;
+        return obj.getData() != null ? obj.getData().getName() : null;
     }
 
     public PatientInfo getPatientRegInfo(PatientRegistrationSearch patientRegistrationSearch) {
@@ -32,7 +32,7 @@ public class RegistrationSupport {
         PatientRegInfoDto patientRegInfoDto = apiRes.getData().getContent()
                 .stream().findFirst()
                 .orElseThrow(()-> new NotFoundException(String
-                        .format("Patient not found with id [%s]", patientRegistrationSearch.getRegistrationNo())));
+                        .format("Patient not found with id [%s]", patientRegistrationSearch.getPatientRegId())));
 
         PatientRegInfoBasicDto patientRegInfoBasicDto = patientRegInfoDto.getPatientRegInfoBasicDto();
         String patientName = patientRegInfoBasicDto.getPatientName();
@@ -46,7 +46,7 @@ public class RegistrationSupport {
         String presentAddress = patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress();
         return PatientInfo.builder()
                 .id(patientRegInfoDto.getId())
-                .patientRegId(patientRegistrationSearch.getRegistrationNo())
+                .patientRegId(patientRegistrationSearch.getPatientRegId())
                 .age(age)
                 .patientName(patientName)
                 .genderName(genderName)
