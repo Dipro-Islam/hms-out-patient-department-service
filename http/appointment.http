@@ -43,8 +43,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "ticketId":"a5c25cfb-9f43-43c8-94e0-7ba6a1dda7f0",
-  "roomId":"92be4021-66c9-41ff-a4af-f1604240f6d5",
+  "ticketId":"28ec4c48-adb0-45c0-8562-d916faac9e89",
+  "roomId":"3cd23a41-377e-4f7d-946b-34ff9f4a3d3a",
   "majorComplaint":"I have headache",
   "appointmentDate":"2022-02-02 11:00:00",
   "appointmentStatus":0

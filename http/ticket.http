@@ -51,8 +51,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "patientRegId":"R01220100001",
-  "departmentId":"32b74ab8-a24c-44aa-9609-ba93d2fd59d1",
+  "patientRegId":"R01220200001",
+  "departmentId":"310b4618-2f3b-4b94-87c5-c31ec5f1ab28",
   "price":"10"
 }
 

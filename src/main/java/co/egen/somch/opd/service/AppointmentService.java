@@ -112,18 +112,7 @@ public class AppointmentService {
 
     public Page<AppointmentResponse> searchAppointment(AppointmentSearchDto searchDto){
         Predicate predicate = getAppointmentPredicate(searchDto);
-        Pageable pageable;
-        if (Objects.nonNull(searchDto.getSortKey())) {
-            Sort sortCriteria;
-            if (searchDto.getSortOrder().equals(SortOrder.DESC.getParamSortOrder())) {
-                sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).descending();
-            } else {
-                sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).ascending();
-            }
-            pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(), sortCriteria); // todo prepare sortOrder, sortCriteria from constant
-        } else {
-            pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
-        }
+        Pageable pageable = getPageable(searchDto);
         Page<Appointment> resultPageList = appointmentRepository.findAll(predicate, pageable);
         var resultList = resultPageList.getContent().stream()
                 .map(appointmentTransform::prepareAppointmentResponse)
@@ -250,4 +239,19 @@ public class AppointmentService {
 
     }
 
+    private Pageable getPageable(AppointmentSearchDto searchDto) {
+        Pageable pageable;
+        if (Objects.nonNull(searchDto.getSortKey())) {
+            Sort sortCriteria;
+            if (searchDto.getSortOrder().equals(SortOrder.DESC.getParamSortOrder())) {
+                sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).descending();
+            } else {
+                sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).ascending();
+            }
+            pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(), sortCriteria);
+        } else {
+            pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
+        }
+        return pageable;
+    }
 }

@@ -17,12 +17,12 @@ public class RegistrationSupport {
 
     public String getRoomName(String roomId) {
         ApiResponse<RoomDto> obj = registrationAPI.getRoomById(roomId).getBody();
-        return obj != null ? obj.getData().getName() : null;
+        return obj.getData() != null ? obj.getData().getName() : null;
     }
 
     public String getDepartmentName(String departmentId) {
         ApiResponse<DepartmentDto> obj = registrationAPI.getDepartmentById(departmentId).getBody();
-        return obj != null ? obj.getData().getName() : null;
+        return obj.getData() != null ? obj.getData().getName() : null;
     }
 
     public PatientInfo getPatientRegInfo(PatientRegistrationSearch patientRegistrationSearch) {
