@@ -85,7 +85,6 @@ public class TicketService {
             ticketType.set(TicketType.INVALID.getValue());
         });
         ticketOptional.ifPresent(t -> {
-            t.setDepartmentId(ticketRequest.getDepartmentId());
             t.setPatientRegId(ticketRequest.getPatientRegId());
             t.setType(ticketType.get());
             t.setPrice(ticketRequest.getPrice());

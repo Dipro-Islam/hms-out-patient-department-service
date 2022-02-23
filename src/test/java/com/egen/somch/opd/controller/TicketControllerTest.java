@@ -44,7 +44,6 @@ public class TicketControllerTest {
 
         ResponseEntity<ApiResponse<TicketResponse>> response = ticketController.save(TicketRequest.builder()
                 .patientRegId("patientRegId")
-                .departmentId("departmentId")
                 .price(10)
                 .build());
 
@@ -116,8 +115,6 @@ public class TicketControllerTest {
                 .district("dhaka")
                 .phone("+088 10101010101")
                 .type(0)
-                .departmentName("departmentName")
-                .departmentId("departmentId")
                 .patientRegId("patientRegId")
                 .patientName("patientName")
                 .price(10)

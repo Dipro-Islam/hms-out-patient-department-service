@@ -89,6 +89,7 @@ public class AppointmentService {
             Appointment updatedAppointment;
         };
         AppointmentType appointmentType = AppointmentType.parse(appointmentRequest.getAppointmentStatus());
+        appointment.setDepartmentId(appointmentRequest.getDepartmentId());
         appointment.setRoomId(appointmentRequest.getRoomId());
         appointment.setTicket(entityValidationService.validateTicket(appointmentRequest.getTicketId()));
         appointment.setAppointmentDate(getDateTime(appointmentRequest.getAppointmentDate(), YYYY_MM_DD_TIME));
