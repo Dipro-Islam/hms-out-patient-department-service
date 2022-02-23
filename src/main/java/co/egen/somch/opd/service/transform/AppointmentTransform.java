@@ -53,8 +53,8 @@ public class AppointmentTransform {
                 .patientName(patientInfo.getPatientName())
                 .age(patientInfo.getAge())
                 .gender(patientInfo.getGenderName())
-                .departmentId(ticket.getDepartmentId())
-                .departmentName(registrationSupport.getDepartmentName(ticket.getDepartmentId()))
+                .departmentId(appointmentRequest.getDepartmentId())
+                .departmentName(registrationSupport.getDepartmentName(appointmentRequest.getDepartmentId()))
                 .build();
     }
 
@@ -77,8 +77,8 @@ public class AppointmentTransform {
                 .patientName(patientInfo.getPatientName())
                 .age(patientInfo.getAge())
                 .gender(patientInfo.getGenderName())
-                .departmentId(ticket.getDepartmentId())
-                .departmentName(registrationSupport.getDepartmentName(ticket.getDepartmentId()))
+                .departmentId(appointment.getDepartmentId())
+                .departmentName(registrationSupport.getDepartmentName(appointment.getDepartmentId()))
                 .build();
     }
 

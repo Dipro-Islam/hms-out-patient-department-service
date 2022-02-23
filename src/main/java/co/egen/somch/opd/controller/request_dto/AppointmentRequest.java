@@ -15,6 +15,8 @@ public class AppointmentRequest {
     @NotBlank
     private String ticketId;
     @NotBlank
+    private String departmentId;
+    @NotBlank
     private String roomId;
     @NotBlank
     private String majorComplaint;

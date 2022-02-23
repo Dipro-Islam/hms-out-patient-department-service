@@ -22,10 +22,8 @@ public class TicketTransform {
                 .patientRegId(ticketRequest.getPatientRegId())
                 .build());
         return TicketResponse.builder()
-                .departmentId(ticketRequest.getDepartmentId())
                 .patientRegId(ticketRequest.getPatientRegId())
                 .price(ticketRequest.getPrice())
-                .departmentName(registrationSupport.getDepartmentName(ticketRequest.getDepartmentId()))
                 .patientName(patientInfo.getPatientName())
                 .age(patientInfo.getAge())
                 .type(TicketType.VALID.getValue())
@@ -35,7 +33,7 @@ public class TicketTransform {
                 .upozila(patientInfo.getPresentAddressUpazila())
                 .thana(patientInfo.getPresentAddressThana())
                 .address(patientInfo.getPresentAddress())
-                .patientType(patientInfo.getPatientType()) // todo need to check
+                .patientType(patientInfo.getPatientType())
                 .build();
     }
 
@@ -45,11 +43,9 @@ public class TicketTransform {
                 .build());
         return TicketResponse.builder()
                 .id(ticket.getId())
-                .departmentId(ticket.getDepartmentId())
                 .patientRegId(ticket.getPatientRegId())
                 .price(ticket.getPrice())
                 .type(ticketType)
-                .departmentName(ticket.getDepartmentName())
                 .patientName(patientInfo.getPatientName())
                 .age(patientInfo.getAge())
                 .gender(patientInfo.getGenderName())
@@ -58,7 +54,7 @@ public class TicketTransform {
                 .upozila(patientInfo.getPresentAddressUpazila())
                 .thana(patientInfo.getPresentAddressThana())
                 .address(patientInfo.getPresentAddress())
-                .patientType(patientInfo.getPatientType()) // todo need to check
+                .patientType(patientInfo.getPatientType())
                 .build();
     }
 }

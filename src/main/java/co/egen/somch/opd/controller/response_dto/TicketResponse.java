@@ -28,7 +28,5 @@ public class TicketResponse {
     private String thana;
     private String address;
 
-    private String departmentId;
-    private String departmentName;
     private Integer type;
 }

@@ -42,6 +42,12 @@ public class Appointment extends Auditable {
     )
     private Ticket ticket;
 
+    @Column(name = "department_id")
+    private String departmentId;
+
+    @Column(name = "department_name")
+    private String departmentName;
+
     @Column(name = "room_id")
     private String roomId;
 

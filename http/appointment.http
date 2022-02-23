@@ -1,5 +1,5 @@
 ###
-GET http://localhost:9009/opd-service/api/v1/opd/appointment/802e7d39-82bf-4298-9dff-c8189403c3ae
+GET http://localhost:9009/opd-service/api/v1/opd/appointment/b290b537-a01e-45d2-a07b-4023332726db
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -25,12 +25,13 @@ Authorization: Bearer {{access_token}}
 }
 
 ###
-PUT http://localhost:9009/opd-service/api/v1/opd/appointment/802e7d39-82bf-4298-9dff-c8189403c3ae
+PUT http://localhost:9009/opd-service/api/v1/opd/appointment/b290b537-a01e-45d2-a07b-4023332726db
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "ticketId":"a5c25cfb-9f43-43c8-94e0-7ba6a1dda7f0",
+  "ticketId":"28ec4c48-adb0-45c0-8562-d916faac9e89",
+  "departmentId":"310b4618-2f3b-4b94-87c5-c31ec5f1ab28",
   "roomId":"48e4e05c-af01-4d81-bce2-e949620194bc",
   "majorComplaint":"I have headache",
   "appointmentDate":"2022-01-31 12:30:00",
@@ -44,6 +45,7 @@ Authorization: Bearer {{access_token}}
 
 {
   "ticketId":"28ec4c48-adb0-45c0-8562-d916faac9e89",
+  "departmentId":"310b4618-2f3b-4b94-87c5-c31ec5f1ab28",
   "roomId":"3cd23a41-377e-4f7d-946b-34ff9f4a3d3a",
   "majorComplaint":"I have headache",
   "appointmentDate":"2022-02-02 11:00:00",
