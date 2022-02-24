@@ -24,4 +24,5 @@ public class AppointmentResponse {
     private String roomId;
     private String roomName;
     private Integer appointmentStatus;
+    private String phoneNumber;
 }

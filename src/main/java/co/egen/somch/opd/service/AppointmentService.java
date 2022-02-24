@@ -114,22 +114,13 @@ public class AppointmentService {
     }
 
     public Page<AppointmentResponse> searchAppointment(AppointmentSearchDto searchDto){
-        List<AppointmentResponse> responseList;
         Predicate predicate = getAppointmentPredicate(searchDto);
         Pageable pageable = getPageable(searchDto);
         Page<Appointment> resultPageList = appointmentRepository.findAll(predicate, pageable);
         List<AppointmentResponse> resultList = resultPageList.getContent().stream()
                 .map(appointmentTransform::prepareAppointmentResponse)
                 .collect(Collectors.toList());
-        if(!StringUtils.isEmpty(searchDto.getPatientName())) {
-            PatientInfo patientInfo = registrationSupport
-                    .getPatientRegInfo(PatientRegistrationSearch.builder()
-                            .patientRegId(searchDto.getPatientRegId())
-                            .build());
-            responseList = resultList.stream().filter(a -> !a.getPatientName().equals(patientInfo.getPatientName())).collect(Collectors.toList());
-        } else {
-            responseList = resultList;
-        }
+        List<AppointmentResponse> responseList = filterAppointmentResponseByPatientNameAndPhoneNumber(searchDto, resultList);
         return new PageImpl<>(responseList, pageable, responseList.size());
     }
 
@@ -266,5 +257,19 @@ public class AppointmentService {
             pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
         }
         return pageable;
+    }
+
+    private List<AppointmentResponse> filterAppointmentResponseByPatientNameAndPhoneNumber(AppointmentSearchDto searchDto, List<AppointmentResponse> resultList) {
+        if(!StringUtils.isEmpty(searchDto.getPatientName()) && !StringUtils.isEmpty(searchDto.getPhoneNumber())){
+            return resultList.stream().filter(a -> a.getPatientName().equals(searchDto.getPatientName())
+                    && a.getPhoneNumber().equals(searchDto.getPhoneNumber())).collect(Collectors.toList());
+        }
+        else if(!StringUtils.isEmpty(searchDto.getPatientName())) {
+            return resultList.stream().filter(a -> a.getPatientName().equals(searchDto.getPatientName())).collect(Collectors.toList());
+        }
+        else if(!StringUtils.isEmpty(searchDto.getPhoneNumber())) {
+            return resultList.stream().filter(a -> a.getPhoneNumber().equals(searchDto.getPhoneNumber())).collect(Collectors.toList());
+        }
+        return resultList;
     }
 }

@@ -21,7 +21,7 @@ public class AppointmentSearchDto {
     private String patientRegId;
     private String patientName;
     private String departmentName;
-    private String phoneNo;
+    private String phoneNumber;
     private String roomName;
     private String searchTerm;
 }
