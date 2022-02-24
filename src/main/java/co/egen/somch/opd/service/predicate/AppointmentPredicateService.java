@@ -17,27 +17,21 @@ public class AppointmentPredicateService {
     public static Predicate getAppointmentPredicate (AppointmentSearchDto searchDto) {
         BooleanBuilder builder = new BooleanBuilder();
         addAppointmentStartAndEndDate(searchDto, builder);
-        if(!StringUtils.isEmpty(searchDto.getRoomId())) {
-            builder.and(qAppointment.roomId.eq(searchDto.getRoomId()));
-        }
-        if(!StringUtils.isEmpty(searchDto.getTicketId())) {
-            builder.and(qAppointment.ticket.id.eq(searchDto.getTicketId()));
-        }
+        addRoomId(searchDto, builder);
+        addTicketId(searchDto, builder);
+        addAppointmentStatus(searchDto, builder);
+        addPatientRegId(searchDto, builder);
+        addDepartmentName(searchDto, builder);
+        addRoomName(searchDto, builder);
         return builder;
     }
 
     public static Predicate getPatientAppointmentSearchPredicate(AppointmentSearchDto searchDto) {
         BooleanBuilder builder = new BooleanBuilder();
         addAppointmentStartAndEndDate(searchDto, builder);
-        if (!StringUtils.isEmpty(searchDto.getDepartment())) {
-            builder.and(qAppointment.departmentName.containsIgnoreCase(searchDto.getDepartment()));
-        }
-        if (!StringUtils.isEmpty(searchDto.getRegistrationNo())) {
-            builder.and(qAppointment.ticket.patientRegId.containsIgnoreCase(searchDto.getRegistrationNo()));
-        }
-        if (!StringUtils.isEmpty(searchDto.getRoomNo())) {
-            builder.and(qAppointment.roomName.containsIgnoreCase(searchDto.getRoomNo()));
-        }
+        addDepartmentName(searchDto, builder);
+        addPatientRegId(searchDto, builder);
+        addRoomName(searchDto, builder);
 
         BooleanBuilder orBuilder = new BooleanBuilder();
         if (!StringUtils.isEmpty(searchDto.getSearchTerm())) {
@@ -59,6 +53,42 @@ public class AppointmentPredicateService {
             LocalDateTime endDate = LocalDateTime
                     .of(LocalDate.parse(searchDto.getAppointmentEndDate()), LocalTime.of(23, 59, 59));
             builder.and(qAppointment.appointmentDate.between(startDate, endDate));
+        }
+    }
+
+    private static void addRoomName(AppointmentSearchDto searchDto, BooleanBuilder builder) {
+        if (!StringUtils.isEmpty(searchDto.getRoomName())) {
+            builder.and(qAppointment.roomName.containsIgnoreCase(searchDto.getRoomName()));
+        }
+    }
+
+    private static void addDepartmentName(AppointmentSearchDto searchDto, BooleanBuilder builder) {
+        if (!StringUtils.isEmpty(searchDto.getDepartmentName())) {
+            builder.and(qAppointment.departmentName.containsIgnoreCase(searchDto.getDepartmentName()));
+        }
+    }
+
+    private static void addPatientRegId(AppointmentSearchDto searchDto, BooleanBuilder builder) {
+        if(!StringUtils.isEmpty(searchDto.getPatientRegId())) {
+            builder.and(qAppointment.ticket.patientRegId.eq(searchDto.getPatientRegId()));
+        }
+    }
+
+    private static void addAppointmentStatus(AppointmentSearchDto searchDto, BooleanBuilder builder) {
+        if(Objects.nonNull(searchDto.getAppointmentStatus())) {
+            builder.and(qAppointment.appointmentStatus.eq(searchDto.getAppointmentStatus()));
+        }
+    }
+
+    private static void addTicketId(AppointmentSearchDto searchDto, BooleanBuilder builder) {
+        if(!StringUtils.isEmpty(searchDto.getTicketId())) {
+            builder.and(qAppointment.ticket.id.eq(searchDto.getTicketId()));
+        }
+    }
+
+    private static void addRoomId(AppointmentSearchDto searchDto, BooleanBuilder builder) {
+        if(!StringUtils.isEmpty(searchDto.getRoomId())) {
+            builder.and(qAppointment.roomId.eq(searchDto.getRoomId()));
         }
     }
 }

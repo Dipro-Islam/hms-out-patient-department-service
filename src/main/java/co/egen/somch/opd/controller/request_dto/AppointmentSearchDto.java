@@ -16,10 +16,12 @@ public class AppointmentSearchDto {
     private Integer size = 10;
     private String sortKey;
     private String sortOrder;
+    private Integer appointmentStatus;
 
-    private String department;
-    private String registrationNo;
+    private String patientRegId;
+    private String patientName;
+    private String departmentName;
     private String phoneNo;
-    private String roomNo;
+    private String roomName;
     private String searchTerm;
 }
