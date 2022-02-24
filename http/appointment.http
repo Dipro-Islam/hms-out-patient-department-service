@@ -31,11 +31,12 @@ Authorization: Bearer {{access_token}}
 
 {
   "size":10,
-  "patientName": "Ferdous Wahid",
+  "patientName": "Ferdous Wahid Bonny",
   "departmentName": "eye",
   "roomName": "room-1020",
   "appointmentStatus": 1,
-  "patientRegId": "R01220200002"
+  "patientRegId": "R01220200002",
+  "phoneNumber": "324242"
 }
 
 ###
