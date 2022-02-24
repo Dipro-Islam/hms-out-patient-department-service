@@ -14,6 +14,7 @@ import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
+import co.egen.somch.opd.proxy.registration_service.dto.PatientInfo;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.AppointmentRepository;
@@ -24,6 +25,7 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.lang3.StringUtils;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.*;
@@ -112,13 +114,23 @@ public class AppointmentService {
     }
 
     public Page<AppointmentResponse> searchAppointment(AppointmentSearchDto searchDto){
+        List<AppointmentResponse> responseList;
         Predicate predicate = getAppointmentPredicate(searchDto);
         Pageable pageable = getPageable(searchDto);
         Page<Appointment> resultPageList = appointmentRepository.findAll(predicate, pageable);
-        var resultList = resultPageList.getContent().stream()
+        List<AppointmentResponse> resultList = resultPageList.getContent().stream()
                 .map(appointmentTransform::prepareAppointmentResponse)
                 .collect(Collectors.toList());
-        return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
+        if(!StringUtils.isEmpty(searchDto.getPatientName())) {
+            PatientInfo patientInfo = registrationSupport
+                    .getPatientRegInfo(PatientRegistrationSearch.builder()
+                            .patientRegId(searchDto.getPatientRegId())
+                            .build());
+            responseList = resultList.stream().filter(a -> !a.getPatientName().equals(patientInfo.getPatientName())).collect(Collectors.toList());
+        } else {
+            responseList = resultList;
+        }
+        return new PageImpl<>(responseList, pageable, responseList.size());
     }
 
     public Map<String, RoomStatusResponse> getAllRoomStatus(AppointmentSearchDto searchDto) {

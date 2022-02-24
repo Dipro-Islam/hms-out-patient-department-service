@@ -24,6 +24,20 @@ Authorization: Bearer {{access_token}}
   "size":10
 }
 
+### appointmentStatus
+POST http://localhost:9009/opd-service/api/v1/opd/appointment/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "size":10,
+  "patientName": "Ferdous Wahid",
+  "departmentName": "eye",
+  "roomName": "room-1020",
+  "appointmentStatus": 1,
+  "patientRegId": "R01220200002"
+}
+
 ###
 PUT http://localhost:9009/opd-service/api/v1/opd/appointment/b290b537-a01e-45d2-a07b-4023332726db
 Content-Type: application/json
