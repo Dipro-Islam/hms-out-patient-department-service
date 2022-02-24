@@ -114,7 +114,7 @@ public class AppointmentService {
     }
 
     public Page<AppointmentResponse> searchAppointment(AppointmentSearchDto searchDto){
-        List<AppointmentResponse> responseList = new ArrayList<>();
+        List<AppointmentResponse> responseList;
         Predicate predicate = getAppointmentPredicate(searchDto);
         Pageable pageable = getPageable(searchDto);
         Page<Appointment> resultPageList = appointmentRepository.findAll(predicate, pageable);
@@ -127,6 +127,8 @@ public class AppointmentService {
                             .patientRegId(searchDto.getPatientRegId())
                             .build());
             responseList = resultList.stream().filter(a -> !a.getPatientName().equals(patientInfo.getPatientName())).collect(Collectors.toList());
+        } else {
+            responseList = resultList;
         }
         return new PageImpl<>(responseList, pageable, responseList.size());
     }
