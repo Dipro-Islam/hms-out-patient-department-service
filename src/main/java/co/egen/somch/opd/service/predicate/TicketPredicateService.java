@@ -16,6 +16,9 @@ public class TicketPredicateService {
         if(Objects.nonNull(searchDto.getTicketType())) {
             builder.and(ticket.type.eq(searchDto.getTicketType()));
         }
+        if(Objects.nonNull(searchDto.getPatientRegId())) {
+            builder.and(ticket.patientRegId.containsIgnoreCase(searchDto.getPatientRegId()));
+        }
         return builder;
     }
 }

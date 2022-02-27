@@ -8,9 +8,10 @@ import lombok.*;
 @NoArgsConstructor
 @Builder
 public class TicketSearchDto {
-    private Integer ticketType;
-    private Integer page;
-    private Integer size = 10;
-    private String sortKey;
-    private String sortOrder;
+  private Integer ticketType;
+  private String patientRegId;
+  private Integer page;
+  private Integer size = 10;
+  private String sortKey;
+  private String sortOrder;
 }
