@@ -8,7 +8,6 @@ import lombok.*;
 @NoArgsConstructor
 @Builder
 public class AppointmentSearchDto {
-    private String roomId;
     private String appointmentStartDate;
     private String appointmentEndDate;
     private String ticketId;
@@ -24,4 +23,5 @@ public class AppointmentSearchDto {
     private String phoneNumber;
     private String roomName;
     private String searchTerm;
+    private String[] roomIds;
 }
