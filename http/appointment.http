@@ -92,3 +92,14 @@ Authorization: Bearer {{access_token}}
   "appointmentStartDate":"2022-02-02",
   "appointmentEndDate":"2022-02-02"
 }
+
+### room and date wise
+POST http://localhost:9009/opd-service/api/v1/opd/appointment/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "appointmentStartDate":"2022-02-02",
+  "appointmentEndDate":"2022-02-02",
+  "roomIds":["8b7bd1db-f1fc-4c43-8846-106280972c14","3cd23a41-377e-4f7d-946b-34ff9f4a3d3a"]
+}

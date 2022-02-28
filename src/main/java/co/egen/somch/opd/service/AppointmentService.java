@@ -14,7 +14,6 @@ import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
-import co.egen.somch.opd.proxy.registration_service.dto.PatientInfo;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.AppointmentRepository;
@@ -172,7 +171,7 @@ public class AppointmentService {
     private Integer getSerialNo(AppointmentRequest appointmentRequest, String date) {
         String[] dt = date.split(" ");
         AppointmentSearchDto searchDto = AppointmentSearchDto.builder()
-                .roomId(appointmentRequest.getRoomId())
+                .roomIds(new String[]{appointmentRequest.getRoomId()})
                 .appointmentStartDate(dt[0])
                 .appointmentEndDate(dt[0])
                 .build();

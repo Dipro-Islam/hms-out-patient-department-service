@@ -17,7 +17,7 @@ public class AppointmentPredicateService {
     public static Predicate getAppointmentPredicate (AppointmentSearchDto searchDto) {
         BooleanBuilder builder = new BooleanBuilder();
         addAppointmentStartAndEndDate(searchDto, builder);
-        addRoomId(searchDto, builder);
+        addRoomIds(searchDto, builder);
         addTicketId(searchDto, builder);
         addAppointmentStatus(searchDto, builder);
         addPatientRegId(searchDto, builder);
@@ -86,9 +86,9 @@ public class AppointmentPredicateService {
         }
     }
 
-    private static void addRoomId(AppointmentSearchDto searchDto, BooleanBuilder builder) {
-        if(!StringUtils.isEmpty(searchDto.getRoomId())) {
-            builder.and(qAppointment.roomId.eq(searchDto.getRoomId()));
+    private static void addRoomIds(AppointmentSearchDto searchDto, BooleanBuilder builder) {
+        if(Objects.nonNull(searchDto.getRoomIds())) {
+            builder.and(qAppointment.roomId.in(searchDto.getRoomIds()));
         }
     }
 }
