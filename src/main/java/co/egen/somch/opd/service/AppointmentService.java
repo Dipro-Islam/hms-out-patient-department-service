@@ -132,61 +132,6 @@ public class AppointmentService {
         return prepareRoomStatusResponseMap(iterable, list);
     }
 
-    private String convertToSortKey(String key) {
-        return AppointmentSortKey.sortKeyMap.get(key);
-    }
-
-    private Map<String, RoomStatusResponse> prepareRoomStatusResponseMap(Iterable<Appointment> iterable, List<Appointment> list) {
-        Map<String, RoomStatusResponse> responseMap = new HashMap<>();
-        for (Appointment firstAppointment: list) {
-            Iterator<Appointment> secondAppointmentList = iterable.iterator();
-            int countOfWaiting = 0;
-            int countOfPrescribed = 0;
-            while (secondAppointmentList.hasNext()) {
-                Appointment secondAppointment = secondAppointmentList.next();
-                if (firstAppointment.getRoomId().equals(secondAppointment.getRoomId())) {
-                    if (secondAppointment.getAppointmentStatus().equals(AppointmentType.PENDING.getValue())) {
-                        countOfWaiting++;
-                        secondAppointmentList.remove();
-                    }
-                    if (!secondAppointment.getAppointmentStatus().equals(AppointmentType.PENDING.getValue()) &&
-                            !secondAppointment.getAppointmentStatus().equals(AppointmentType.ABSENT.getValue())) {
-                        countOfPrescribed++;
-                        secondAppointmentList.remove();
-                    }
-                }
-            }
-            if(responseMap.get(firstAppointment.getRoomId()) == null) {
-                responseMap.put(firstAppointment.getRoomId(), RoomStatusResponse.builder()
-                        .roomId(firstAppointment.getRoomId())
-                        .roomName(firstAppointment.getRoomName())
-                        .waitingPatientNo(countOfWaiting)
-                        .prescribedPatientNo(countOfPrescribed)
-                        .build());
-            }
-        }
-        return responseMap;
-    }
-
-    private Integer getSerialNo(AppointmentRequest appointmentRequest, String date) {
-        String[] dt = date.split(" ");
-        AppointmentSearchDto searchDto = AppointmentSearchDto.builder()
-                .roomIds(new String[]{appointmentRequest.getRoomId()})
-                .appointmentStartDate(dt[0])
-                .appointmentEndDate(dt[0])
-                .build();
-        Iterable<Appointment> appointmentList = appointmentTransform.retrieveAppointments(searchDto);
-        if (appointmentList instanceof Collection) {
-            return ((Collection<?>) appointmentList).size() + 1;
-        }
-        return 0;
-    }
-
-    private boolean isAppointmentUsed(AppointmentType appointmentType) {
-        return !appointmentType.getValue().equals(AppointmentType.PENDING.getValue())
-                && !appointmentType.getValue().equals(AppointmentType.ABSENT.getValue());
-    }
-
     public byte[] generateDepartmentSerialSlip(String id) throws Exception {
         String jasperBuildFileLocation = "/reports/jrxml/opd_department_serial_slip_bn.jrxml";
         AppointmentResponse appointment = getAppointmentById(id);
@@ -240,6 +185,61 @@ public class AppointmentService {
         return new PageImpl<>(resultList, pageable, query.stream().count());
 
 
+    }
+
+    private String convertToSortKey(String key) {
+        return AppointmentSortKey.sortKeyMap.get(key);
+    }
+
+    private Map<String, RoomStatusResponse> prepareRoomStatusResponseMap(Iterable<Appointment> iterable, List<Appointment> list) {
+        Map<String, RoomStatusResponse> responseMap = new HashMap<>();
+        for (Appointment firstAppointment: list) {
+            Iterator<Appointment> secondAppointmentList = iterable.iterator();
+            int countOfWaiting = 0;
+            int countOfPrescribed = 0;
+            while (secondAppointmentList.hasNext()) {
+                Appointment secondAppointment = secondAppointmentList.next();
+                if (firstAppointment.getRoomId().equals(secondAppointment.getRoomId())) {
+                    if (secondAppointment.getAppointmentStatus().equals(AppointmentType.PENDING.getValue())) {
+                        countOfWaiting++;
+                        secondAppointmentList.remove();
+                    }
+                    if (!secondAppointment.getAppointmentStatus().equals(AppointmentType.PENDING.getValue()) &&
+                            !secondAppointment.getAppointmentStatus().equals(AppointmentType.ABSENT.getValue())) {
+                        countOfPrescribed++;
+                        secondAppointmentList.remove();
+                    }
+                }
+            }
+            if(responseMap.get(firstAppointment.getRoomId()) == null) {
+                responseMap.put(firstAppointment.getRoomId(), RoomStatusResponse.builder()
+                        .roomId(firstAppointment.getRoomId())
+                        .roomName(firstAppointment.getRoomName())
+                        .waitingPatientNo(countOfWaiting)
+                        .prescribedPatientNo(countOfPrescribed)
+                        .build());
+            }
+        }
+        return responseMap;
+    }
+
+    private Integer getSerialNo(AppointmentRequest appointmentRequest, String date) {
+        String[] dt = date.split(" ");
+        AppointmentSearchDto searchDto = AppointmentSearchDto.builder()
+                .roomIds(new String[]{appointmentRequest.getRoomId()})
+                .appointmentStartDate(dt[0])
+                .appointmentEndDate(dt[0])
+                .build();
+        Iterable<Appointment> appointmentList = appointmentTransform.retrieveAppointments(searchDto);
+        if (appointmentList instanceof Collection) {
+            return ((Collection<?>) appointmentList).size() + 1;
+        }
+        return 0;
+    }
+
+    private boolean isAppointmentUsed(AppointmentType appointmentType) {
+        return !appointmentType.getValue().equals(AppointmentType.PENDING.getValue())
+                && !appointmentType.getValue().equals(AppointmentType.ABSENT.getValue());
     }
 
     private Pageable getPageable(AppointmentSearchDto searchDto) {

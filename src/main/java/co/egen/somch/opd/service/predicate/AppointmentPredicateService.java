@@ -49,7 +49,7 @@ public class AppointmentPredicateService {
     private static void addAppointmentStartAndEndDate(AppointmentSearchDto searchDto, BooleanBuilder builder) {
         if (Objects.nonNull(searchDto.getAppointmentStartDate()) && Objects.nonNull(searchDto.getAppointmentEndDate())) {
             LocalDateTime startDate = LocalDateTime
-                    .of(LocalDate.parse(searchDto.getAppointmentStartDate()), LocalTime.of(0, 0, 1));
+                    .of(LocalDate.parse(searchDto.getAppointmentStartDate()), LocalTime.of(0, 0, 0));
             LocalDateTime endDate = LocalDateTime
                     .of(LocalDate.parse(searchDto.getAppointmentEndDate()), LocalTime.of(23, 59, 59));
             builder.and(qAppointment.appointmentDate.between(startDate, endDate));
