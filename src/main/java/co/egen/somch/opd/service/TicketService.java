@@ -1,25 +1,24 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
-import co.egen.somch.opd.constant.AppointmentType;
-import co.egen.somch.opd.constant.SortOrder;
-import co.egen.somch.opd.constant.TicketSortKey;
-import co.egen.somch.opd.constant.TicketType;
-import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
-import co.egen.somch.opd.controller.request_dto.TicketRequest;
-import co.egen.somch.opd.controller.response_dto.TicketResponse;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
-import co.egen.somch.opd.entity.Appointment;
+import co.egen.somch.opd.controller.response_dto.TicketResponse;
+import co.egen.somch.opd.dto.TicketDto;
 import co.egen.somch.opd.entity.Ticket;
+import co.egen.somch.opd.enums.SortOrder;
+import co.egen.somch.opd.enums.TicketSortKey;
+import co.egen.somch.opd.enums.TicketType;
+import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
+import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
+import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.TicketRepository;
+import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.transform.AppointmentTransform;
 import co.egen.somch.opd.service.transform.TicketTransform;
 import com.querydsl.core.types.Predicate;
+import lombok.AllArgsConstructor;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,51 +28,55 @@ import javax.imageio.ImageIO;
 import java.io.File;
 import java.time.LocalDateTime;
 import java.util.*;
-import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.predicate.TicketPredicateService.getTicketPredicate;
 
 @Service
 @Transactional
+@AllArgsConstructor
 public class TicketService {
 
-    private final TicketRepository ticketRepository;
-    private final TicketTransform ticketTransform;
-    private final ReportService reportService;
-    private final AppointmentTransform appointmentTransform;
+  private final TicketRepository ticketRepository;
+  private final RegistrationSupport registrationSupport;
+  private final ReportService reportService;
+  private final AppointmentTransform appointmentTransform;
+  private final EntityValidationService entityValidationService;
 
-    @Autowired
-    public TicketService(TicketRepository ticketRepository, TicketTransform ticketTransform,
-                         ReportService reportService, AppointmentTransform appointmentTransform) {
-        this.ticketRepository = ticketRepository;
-        this.ticketTransform = ticketTransform;
-        this.reportService = reportService;
-        this.appointmentTransform = appointmentTransform;
+  public TicketResponse saveTicket(TicketDto ticketDto) {
+    var patientRegInfoDto = this.getPatientRegInfoDto(
+      PatientRegistrationSearch.builder()
+        .patientRegId(ticketDto.getPatientRegId()).build()
+    );
+
+    ticketDto
+      .setTicketTypeEnumKey(TicketType.VALID)
+      .setTicketTypeEnumValue(TicketType.VALID.getValue());
+
+    Ticket ticket = TicketTransform.prepareTicket(new Ticket(), ticketDto);
+    ticket = ticketRepository.save(ticket);
+
+    return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
+  }
+
+    public TicketResponse getTicketById(String id){
+      var ticket = entityValidationService.validateTicket(id);
+      var patientRegInfoDto = this.getPatientRegInfoDto(
+        PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
+      );
+        return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
     }
 
-    public TicketResponse saveTicket(TicketRequest ticketRequest) {
-        TicketResponse response = ticketTransform.prepareTicketResponse(ticketRequest);
-        Ticket ticket = ticketRepository.save(new ModelMapper().map(response, Ticket.class));
-        response.setId(ticket.getId());
-        return response;
-    }
+    public TicketResponse updateTicketById(String id, TicketDto ticketDto) {
+      var ticket = entityValidationService.validateTicket(id);
 
-    public TicketResponse getTicketById(String id) throws Exception {
-        Ticket ticket = ticketRepository.findById(id).orElseThrow(() -> new Exception("Ticket not found"));
-        return ticketTransform.prepareTicketResponse(ticket, ticket.getType());
-    }
+      var patientRegInfoDto = this.getPatientRegInfoDto(
+        PatientRegistrationSearch.builder().patientRegId(ticketDto.getPatientRegId()).build()
+      );
 
-    public TicketResponse updateTicketById(String id, TicketRequest ticketRequest) {
-        Optional<Ticket> ticketOptional = ticketRepository.findById(id);
-        if (ticketOptional.isEmpty()) {
-            throw new NotFoundException(String
-                    .format("Ticket not found with id [%s]", id));
-        }
-        var ref = new Object() {
-            Ticket updatedTicket;
-        };
-        AtomicReference<Integer> ticketType = new AtomicReference<>(TicketType.VALID.getValue());
+
+      /*
+       AtomicReference<Integer> ticketType = new AtomicReference<>(TicketType.VALID.getValue());
         AppointmentSearchDto searchDto = AppointmentSearchDto.builder().ticketId(id).build();
         Iterable<Appointment> iterable = appointmentTransform.retrieveAppointments(searchDto);
         List<Appointment> appointmentList = appointmentTransform.convertToAppointmentList(iterable);
@@ -83,34 +86,49 @@ public class TicketService {
         Optional.ofNullable(appointmentOptional);
         appointmentOptional.ifPresent(a -> {
             ticketType.set(TicketType.INVALID.getValue());
-        });
-        ticketOptional.ifPresent(t -> {
-            t.setPatientRegId(ticketRequest.getPatientRegId());
-            t.setType(ticketType.get());
-            t.setPrice(ticketRequest.getPrice());
-            ref.updatedTicket = ticketRepository.save(t);
-        });
-        return ticketTransform.prepareTicketResponse(ref.updatedTicket, ref.updatedTicket.getType());
+        });*/
+
+      ticket.setPatientRegId(ticketDto.getPatientRegId());
+      ticket.setTicketTypeEnumKey(ticketDto.getTicketTypeEnumKey());
+      ticket.setTicketTypeEnumValue(ticketDto.getTicketTypeEnumKey() != null ? ticketDto.getTicketTypeEnumKey().getValue() : null);
+      ticket.setPrice(ticketDto.getPrice());
+      ticket = ticketRepository.save(ticket);
+
+      return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
     }
 
-    public Page<TicketResponse> getAllTicketList() {
-        List<TicketResponse> resultList= ticketRepository.findAll().stream()
-                .map(t -> ticketTransform.prepareTicketResponse(t, t.getType()))
-                .collect(Collectors.toList());
-        return new PageImpl<>(resultList);
-    }
+  public Page<TicketResponse> searchTicket(TicketSearchDto searchDto) {
+    Predicate predicate = getTicketPredicate(searchDto);
+    Pageable pageable = getPageable(searchDto);
+    Page<Ticket> ticketPage = ticketRepository.findAll(predicate, pageable);
+    var patientRegIdList = ticketPage.getContent().stream()
+      .map(ticket -> ticket.getPatientRegId()).collect(Collectors.toList());
+    var patientRegInfoDtoList = this.getPatientRegInfoList(
+      PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
+    );
+    var resultList =  ticketPage.getContent().stream()
+      .map(ticket -> this.prepareTicketResponseDto(ticket, patientRegInfoDtoList))
+      .collect(Collectors.toList());
 
-    public Page<TicketResponse> searchTicket(TicketSearchDto searchDto) {
-        Predicate predicate = getTicketPredicate(searchDto);
-        Pageable pageable = getPageable(searchDto);
-        Page<Ticket> resultPageList = ticketRepository.findAll(predicate, pageable);
-        var resultList = resultPageList.getContent().stream()
-                .map(t -> ticketTransform.prepareTicketResponse(t, t.getType()))
-                .collect(Collectors.toList());
-        return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
-    }
+    return new PageImpl<>(resultList, pageable, ticketPage.getTotalElements());
+  }
 
-    public byte[] generateRegistrationTicket(String id, String ticketType) throws Exception {
+  private TicketResponse prepareTicketResponseDto(Ticket ticket, List<PatientRegInfoDto> patientRegInfoDtoList) {
+    var patientRegInfoDto = patientRegInfoDtoList.stream()
+      .filter(prid -> Objects.equals(prid.getPatientRegInfoBasicDto().getPatientRegId(),ticket.getPatientRegId()))
+      .findFirst().get();
+    return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
+  }
+
+  public PatientRegInfoDto getPatientRegInfoDto( PatientRegistrationSearch patientRegistrationSearch){
+    return registrationSupport.getPatientRegInfo(patientRegistrationSearch);
+  }
+
+  public List<PatientRegInfoDto> getPatientRegInfoList( PatientRegistrationSearch patientRegistrationSearch){
+    return registrationSupport.getPatientRegInfoList(patientRegistrationSearch);
+  }
+
+  public byte[] generateRegistrationTicket(String id, String ticketType) throws Exception {
         String jasperBuildFileLocation;
         if (ticketType.equals("bn")) {
             jasperBuildFileLocation = "/reports/jrxml/opd_registration_ticket_bn.jrxml";

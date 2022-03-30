@@ -4,34 +4,37 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+
 @Getter
 @Setter
 @ToString
 public class PatientRegInfoContactDto {
 
-    private String phoneNumber;
-    private String email;
-    private Long presentDivisionId;
-    private Long presentDistrictId;
-    private Long presentUpazilaId;
-    private Long presentThanaId;
-    private String presentAddr;
+  private String phoneNumber;
+  private String email;
+  private String passportNumber;
+  private String birthCertificateNumber;
 
-    private Long permanentDivisionId;
-    private Long permanentDistrictId;
-    private Long permanentUpazilaId;
-    private Long permanentThanaId;
-    private String passportNumber;
-    
-    private String presentAddressDivision;
-    private String presentAddressDistrict;
-    private String presentAddressUpazila;
-    private String presentAddressThana;
-    private String presentAddress;
+  private String presentDivisionId;
+  private String presentDistrictId;
+  private String presentUpazilaId;
+  private String presentThanaId;
 
-    private String permanentAddressDivision;
-    private String permanentAddressDistrict;
-    private String permanentAddressUpazila;
-    private String permanentAddressThana;
-    private String permanentAddress;
+  private String presentAddressDivision;
+  private String presentAddressDistrict;
+  private String presentAddressUpazila;
+  private String presentAddressThana;
+  private String presentAddress;
+
+  private String permanentDivisionId;
+  private String permanentDistrictId;
+  private String permanentUpazilaId;
+  private String permanentThanaId;
+
+  private String permanentAddressDivision;
+  private String permanentAddressDistrict;
+  private String permanentAddressUpazila;
+  private String permanentAddressThana;
+  private String permanentAddress;
 }
+

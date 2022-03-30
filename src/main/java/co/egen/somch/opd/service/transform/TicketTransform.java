@@ -1,60 +1,119 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.opd.constant.TicketType;
-import co.egen.somch.opd.controller.request_dto.TicketRequest;
 import co.egen.somch.opd.controller.response_dto.TicketResponse;
+import co.egen.somch.opd.dto.TicketDto;
 import co.egen.somch.opd.entity.Ticket;
-import co.egen.somch.opd.proxy.registration_service.dto.PatientInfo;
-import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
-import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
-import org.springframework.stereotype.Component;
+import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
 
-@Component
+
 public class TicketTransform {
-    private final RegistrationSupport registrationSupport;
 
-    public TicketTransform(RegistrationSupport registrationSupport) {
-        this.registrationSupport = registrationSupport;
-    }
+  public static TicketResponse prepareTicketResponse(Ticket ticket, PatientRegInfoDto patientRegInfoDto) {
+    return TicketResponse.builder()
+      .id(ticket.getId())
+      .price(ticket.getPrice())
+      .patientRegId(ticket.getPatientRegId())
+      .ticketTypeEnumKey(ticket.getTicketTypeEnumKey())
+      .ticketTypeEnumValue(ticket.getTicketTypeEnumKey() != null ? ticket.getTicketTypeEnumKey().getValue() : null)
+      .createdDate(ticket.getCreatedDate())
+      .patientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
+      .phoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())
+      .dob(patientRegInfoDto.getPatientRegInfoBasicDto().getDob())
+      .ageInDay(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay())
+      .ageInMonth(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth())
+      .ageInYear(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear())
+      .genderId(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderId())
+      .genderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())
+      .bloodGroupId(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupId())
+      .bloodGroupName(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupName())
+      .patientTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumKey())
+      .patientTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumValue())
+      .registrationTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getRegistrationTypeEnumKey())
+      .registrationTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getRegistrationTypeEnumValue())
+      .patientRelationTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey())
+      .patientRelationTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumValue())
+      .presentAddressDivision(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressDivision())
+      .presentAddressDistrict(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressDistrict())
+      .presentAddressUpazila(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressUpazila())
+      .presentAddressThana(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressThana())
+      .presentAddress(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress())
+      .presentDivisionId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDivisionId())
+      .presentDistrictId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDistrictId())
+      .presentUpazilaId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentUpazilaId())
+      .presentThanaId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentThanaId())
+      .permanentDivisionId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentDivisionId())
+      .permanentDistrictId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentDistrictId())
+      .permanentUpazilaId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentUpazilaId())
+      .permanentThanaId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentThanaId())
+      .permanentAddressDivision(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDivision())
+      .permanentAddressDistrict(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDistrict())
+      .permanentAddressUpazila(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressUpazila())
+      .permanentAddressThana(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressThana())
+      .permanentAddress(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddress())
+      .build();
+  }
 
-    public TicketResponse prepareTicketResponse(TicketRequest ticketRequest) {
-        PatientInfo patientInfo = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
-                .patientRegId(ticketRequest.getPatientRegId())
-                .build());
-        return TicketResponse.builder()
-                .patientRegId(ticketRequest.getPatientRegId())
-                .price(ticketRequest.getPrice())
-                .patientName(patientInfo.getPatientName())
-                .age(patientInfo.getAge())
-                .type(TicketType.VALID.getValue())
-                .gender(patientInfo.getGenderName())
-                .phone(patientInfo.getPhoneNumber())
-                .district(patientInfo.getPermanentAddressDistrict())
-                .upozila(patientInfo.getPresentAddressUpazila())
-                .thana(patientInfo.getPresentAddressThana())
-                .address(patientInfo.getPresentAddress())
-                .patientType(patientInfo.getPatientType())
-                .build();
-    }
 
-    public TicketResponse prepareTicketResponse(Ticket ticket, Integer ticketType) {
-        PatientInfo patientInfo = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
-                .patientRegId(ticket.getPatientRegId())
-                .build());
-        return TicketResponse.builder()
-                .id(ticket.getId())
-                .patientRegId(ticket.getPatientRegId())
-                .price(ticket.getPrice())
-                .type(ticketType)
-                .patientName(patientInfo.getPatientName())
-                .age(patientInfo.getAge())
-                .gender(patientInfo.getGenderName())
-                .phone(patientInfo.getPhoneNumber())
-                .district(patientInfo.getPermanentAddressDistrict())
-                .upozila(patientInfo.getPresentAddressUpazila())
-                .thana(patientInfo.getPresentAddressThana())
-                .address(patientInfo.getPresentAddress())
-                .patientType(patientInfo.getPatientType())
-                .build();
-    }
+  public static TicketResponse prepareTicketResponse(TicketDto ticketDto, PatientRegInfoDto patientRegInfoDto) {
+    return TicketResponse.builder()
+      .id(ticketDto.getId())
+      .price(ticketDto.getPrice())
+      .patientRegId(ticketDto.getPatientRegId())
+      .ticketTypeEnumKey(ticketDto.getTicketTypeEnumKey())
+      .ticketTypeEnumValue(ticketDto.getTicketTypeEnumKey() != null ? ticketDto.getTicketTypeEnumKey().getValue() : null)
+      //.createdDate()
+      .patientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
+      .phoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())
+      .dob(patientRegInfoDto.getPatientRegInfoBasicDto().getDob())
+      .ageInDay(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay())
+      .ageInMonth(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth())
+      .ageInYear(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear())
+      .genderId(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderId())
+      .genderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())
+      .bloodGroupId(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupId())
+      .bloodGroupName(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupName())
+      .patientTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumKey())
+      .patientTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumValue())
+      .registrationTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getRegistrationTypeEnumKey())
+      .registrationTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getRegistrationTypeEnumValue())
+      .patientRelationTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey())
+      .patientRelationTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumValue())
+      .presentAddressDivision(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressDivision())
+      .presentAddressDistrict(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressDistrict())
+      .presentAddressUpazila(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressUpazila())
+      .presentAddressThana(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressThana())
+      .presentAddress(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress())
+      .presentDivisionId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDivisionId())
+      .presentDistrictId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDistrictId())
+      .presentUpazilaId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentUpazilaId())
+      .presentThanaId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentThanaId())
+      .permanentDivisionId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentDivisionId())
+      .permanentDistrictId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentDistrictId())
+      .permanentUpazilaId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentUpazilaId())
+      .permanentThanaId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentThanaId())
+      .permanentAddressDivision(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDivision())
+      .permanentAddressDistrict(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDistrict())
+      .permanentAddressUpazila(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressUpazila())
+      .permanentAddressThana(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressThana())
+      .permanentAddress(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddress())
+      .build();
+  }
+
+  public static Ticket prepareTicket(Ticket ticket, TicketDto ticketDto) {
+    ticket.setId(ticketDto.getId())
+      .setPrice(ticketDto.getPrice())
+      .setPatientRegId(ticketDto.getPatientRegId())
+      .setTicketTypeEnumKey(ticketDto.getTicketTypeEnumKey())
+      .setTicketTypeEnumValue(ticketDto.getTicketTypeEnumValue());
+    return ticket;
+  }
+
+  public static TicketDto prepareTicketDto(Ticket ticket, TicketDto ticketDto) {
+    ticketDto.setId(ticket.getId())
+      .setPrice(ticket.getPrice())
+      .setPatientRegId(ticket.getPatientRegId())
+      .setTicketTypeEnumKey(ticket.getTicketTypeEnumKey())
+      .setTicketTypeEnumValue(ticket.getTicketTypeEnumValue());
+    return ticketDto;
+  }
 }

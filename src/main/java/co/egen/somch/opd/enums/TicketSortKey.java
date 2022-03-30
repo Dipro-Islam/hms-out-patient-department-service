@@ -1,4 +1,4 @@
-package co.egen.somch.opd.constant;
+package co.egen.somch.opd.enums;
 
 import java.util.HashMap;
 import java.util.Map;

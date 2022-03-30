@@ -2,10 +2,10 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
-import co.egen.somch.opd.constant.AppointmentSortKey;
-import co.egen.somch.opd.constant.AppointmentType;
-import co.egen.somch.opd.constant.SortOrder;
-import co.egen.somch.opd.constant.TicketType;
+import co.egen.somch.opd.enums.AppointmentSortKey;
+import co.egen.somch.opd.enums.AppointmentType;
+import co.egen.somch.opd.enums.SortOrder;
+import co.egen.somch.opd.enums.TicketType;
 import co.egen.somch.opd.controller.request_dto.AppointmentRequest;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
@@ -67,7 +67,7 @@ public class AppointmentService {
 
     public AppointmentResponse saveAppointment(AppointmentRequest appointmentRequest) {
         Ticket ticket = entityValidationService.validateTicket(appointmentRequest.getTicketId());
-        if(ticket.getType().equals(TicketType.INVALID.getValue())){
+        if(ticket.getTicketTypeEnumKey().equals(TicketType.INVALID)){
             throw new RuntimeException("ticket is invalid");
         }
         LocalDateTime dt = getDateTime(appointmentRequest.getAppointmentDate(), YYYY_MM_DD_TIME);
@@ -100,7 +100,7 @@ public class AppointmentService {
 
         if(isAppointmentUsed(appointmentType)){
             Ticket ticket = entityValidationService.validateTicket(appointmentRequest.getTicketId());
-            ticket.setType(TicketType.INVALID.getValue());
+            ticket.setTicketTypeEnumKey(TicketType.INVALID);
         }
         return appointmentTransform.prepareAppointmentResponse(ref.updatedAppointment);
     }
@@ -176,7 +176,7 @@ public class AppointmentService {
                     BeanUtils.copyProperties(ticket, rest);
                     BeanUtils.copyProperties(patientInfo, rest);
                     rest.setTicketId(ticket.getId());
-                    rest.setGender(patientInfo.getGenderName());
+                    //rest.setGender(patientInfo.getGenderName());
                     rest.setAppointmentDate(DateUtility
                             .getStringFromDateTime(itm.getAppointmentDate(), DD_MM_YYYY));
                     return rest;

@@ -37,10 +37,11 @@ public class AppointmentTransform {
 
     public AppointmentResponse prepareAppointmentResponse(AppointmentRequest appointmentRequest, Ticket ticket,
                                                           Integer serialNo, Integer appointmentStatus) {
-        PatientInfo patientInfo = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
+        PatientInfo patientInfo = new PatientInfo();
+        /*registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
                 .patientRegId(ticket.getPatientRegId())
                 .page(0)
-                .build());
+                .build())*/;
         return AppointmentResponse.builder()
                 .serialNo(serialNo)
                 .ticketId(appointmentRequest.getTicketId())
@@ -51,7 +52,7 @@ public class AppointmentTransform {
                 .appointmentStatus(appointmentStatus)
                 .patientRegId(ticket.getPatientRegId())
                 .patientName(patientInfo.getPatientName())
-                .age(patientInfo.getAge())
+                //.age(patientInfo.getAge())
                 .gender(patientInfo.getGenderName())
                 .departmentId(appointmentRequest.getDepartmentId())
                 .departmentName(registrationSupport.getDepartmentName(appointmentRequest.getDepartmentId()))
@@ -61,10 +62,13 @@ public class AppointmentTransform {
 
     public AppointmentResponse prepareAppointmentResponse(Appointment appointment) {
         Ticket ticket = entityValidationService.validateTicket(appointment.getTicket().getId());
-        PatientInfo patientInfo = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
+      PatientInfo patientInfo = new PatientInfo();
+
+      /*registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
                 .patientRegId(ticket.getPatientRegId())
                 .page(0)
-                .build());
+                .build());*/
+
         return AppointmentResponse.builder()
                 .id(appointment.getId())
                 .serialNo(appointment.getSerialNo())
@@ -76,7 +80,7 @@ public class AppointmentTransform {
                 .appointmentStatus(appointment.getAppointmentStatus())
                 .patientRegId(ticket.getPatientRegId())
                 .patientName(patientInfo.getPatientName())
-                .age(patientInfo.getAge())
+                //.age(patientInfo.getAge())
                 .gender(patientInfo.getGenderName())
                 .departmentId(appointment.getDepartmentId())
                 .departmentName(registrationSupport.getDepartmentName(appointment.getDepartmentId()))
