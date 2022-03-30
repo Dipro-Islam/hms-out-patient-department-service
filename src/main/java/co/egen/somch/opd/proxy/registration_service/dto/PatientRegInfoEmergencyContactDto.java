@@ -1,5 +1,6 @@
 package co.egen.somch.opd.proxy.registration_service.dto;
 
+import co.egen.somch.opd.enums.PatientRelationTypeEnum;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -9,8 +10,9 @@ import lombok.ToString;
 @ToString
 public class PatientRegInfoEmergencyContactDto {
 
-    private String contactName;
-    private String phoneNumber;
-    private String relationship;
-    private String address;
+  private String contactName;
+  private String phoneNumber;
+  private PatientRelationTypeEnum emergencyContractRelationshipEnumKey;
+  private String emergencyContractRelationshipEnumValue;
+  private String address;
 }

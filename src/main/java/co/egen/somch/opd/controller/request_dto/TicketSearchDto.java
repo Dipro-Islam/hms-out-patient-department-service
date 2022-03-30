@@ -1,6 +1,14 @@
 package co.egen.somch.opd.controller.request_dto;
 
+import co.egen.somch.opd.enums.TicketType;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -8,9 +16,24 @@ import lombok.*;
 @NoArgsConstructor
 @Builder
 public class TicketSearchDto {
-  private Integer ticketType;
+
+  @Enumerated(EnumType.STRING)
+  private TicketType ticketTypeEnumKey;
+
   private String patientRegId;
-  private Integer page;
+  private String phoneNumber;
+
+  private String ticketId;
+
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate fromDate;
+
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate toDate;
+
+  private Integer page = 0;
   private Integer size = 10;
   private String sortKey;
   private String sortOrder;

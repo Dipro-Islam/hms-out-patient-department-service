@@ -1,4 +1,4 @@
-package co.egen.somch.opd.constant;
+package co.egen.somch.opd.enums;
 
 public enum SortOrder {
     ASC("ascending"),
