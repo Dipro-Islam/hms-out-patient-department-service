@@ -23,7 +23,19 @@ public class Ticket extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
+  @Column(name = "ticket_id")
+  private String ticketId;
+
   private Double price;
+
+  @Column(name = "department_id")
+  private String departmentId;
+
+  @Column(name = "department_name")
+  private String departmentName;
+
+  @Column(name = "chief_complain", length = 350)
+  private String chiefComplain;
 
   @Column(name = "patient_reg_id")
   private String patientRegId;

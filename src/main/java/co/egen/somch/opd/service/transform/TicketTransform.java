@@ -11,7 +11,11 @@ public class TicketTransform {
   public static TicketResponse prepareTicketResponse(Ticket ticket, PatientRegInfoDto patientRegInfoDto) {
     return TicketResponse.builder()
       .id(ticket.getId())
+      .ticketId(ticket.getTicketId())
       .price(ticket.getPrice())
+      .departmentId(ticket.getDepartmentId())
+      .departmentName(ticket.getDepartmentName())
+      .chiefComplain(ticket.getChiefComplain())
       .patientRegId(ticket.getPatientRegId())
       .ticketTypeEnumKey(ticket.getTicketTypeEnumKey())
       .ticketTypeEnumValue(ticket.getTicketTypeEnumKey() != null ? ticket.getTicketTypeEnumKey().getValue() : null)
@@ -57,7 +61,11 @@ public class TicketTransform {
   public static TicketResponse prepareTicketResponse(TicketDto ticketDto, PatientRegInfoDto patientRegInfoDto) {
     return TicketResponse.builder()
       .id(ticketDto.getId())
+      .ticketId(ticketDto.getTicketId())
       .price(ticketDto.getPrice())
+      .departmentId(ticketDto.getDepartmentId())
+      .departmentName(ticketDto.getDepartmentName())
+      .chiefComplain(ticketDto.getChiefComplain())
       .patientRegId(ticketDto.getPatientRegId())
       .ticketTypeEnumKey(ticketDto.getTicketTypeEnumKey())
       .ticketTypeEnumValue(ticketDto.getTicketTypeEnumKey() != null ? ticketDto.getTicketTypeEnumKey().getValue() : null)
@@ -101,7 +109,11 @@ public class TicketTransform {
 
   public static Ticket prepareTicket(Ticket ticket, TicketDto ticketDto) {
     ticket.setId(ticketDto.getId())
+      .setTicketId(ticketDto.getTicketId())
       .setPrice(ticketDto.getPrice())
+      .setDepartmentId(ticketDto.getDepartmentId())
+      .setDepartmentName(ticketDto.getDepartmentName())
+      .setChiefComplain(ticketDto.getChiefComplain())
       .setPatientRegId(ticketDto.getPatientRegId())
       .setTicketTypeEnumKey(ticketDto.getTicketTypeEnumKey())
       .setTicketTypeEnumValue(ticketDto.getTicketTypeEnumValue());
@@ -110,7 +122,11 @@ public class TicketTransform {
 
   public static TicketDto prepareTicketDto(Ticket ticket, TicketDto ticketDto) {
     ticketDto.setId(ticket.getId())
+      .setTicketId(ticket.getTicketId())
       .setPrice(ticket.getPrice())
+      .setDepartmentId(ticket.getDepartmentId())
+      .setDepartmentName(ticket.getDepartmentName())
+      .setChiefComplain(ticket.getChiefComplain())
       .setPatientRegId(ticket.getPatientRegId())
       .setTicketTypeEnumKey(ticket.getTicketTypeEnumKey())
       .setTicketTypeEnumValue(ticket.getTicketTypeEnumValue());

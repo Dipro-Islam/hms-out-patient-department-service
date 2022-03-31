@@ -19,7 +19,12 @@ import javax.validation.constraints.NotEmpty;
 @Accessors(chain = true)
 public class TicketDto {
   private String id;
+
+  private String ticketId;
   private Double price;
+  private String departmentId;
+  private String departmentName;
+  private String chiefComplain;
 
   @NotEmpty
   private String patientRegId;
