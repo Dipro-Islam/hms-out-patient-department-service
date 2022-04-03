@@ -26,6 +26,7 @@ import org.springframework.util.ResourceUtils;
 
 import javax.imageio.ImageIO;
 import java.io.File;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -50,6 +51,7 @@ public class TicketService {
     );
 
     ticketDto
+      .setTicketId(this.generateTicketId())
       .setTicketTypeEnumKey(TicketType.VALID)
       .setTicketTypeEnumValue(TicketType.VALID.getValue());
 
@@ -59,7 +61,14 @@ public class TicketService {
     return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
   }
 
-    public TicketResponse getTicketById(String id){
+  private String generateTicketId() {
+    //todo: need to implement ticket id generate algorithm with distributed lock
+    long currentUnixTimestamp = Instant.now().getEpochSecond();
+    System.out.println(currentUnixTimestamp);
+    return String.valueOf(currentUnixTimestamp);
+  }
+
+  public TicketResponse getTicketById(String id){
       var ticket = entityValidationService.validateTicket(id);
       var patientRegInfoDto = this.getPatientRegInfoDto(
         PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
@@ -101,8 +110,14 @@ public class TicketService {
     Predicate predicate = getTicketPredicate(searchDto);
     Pageable pageable = getPageable(searchDto);
     Page<Ticket> ticketPage = ticketRepository.findAll(predicate, pageable);
+
     var patientRegIdList = ticketPage.getContent().stream()
-      .map(ticket -> ticket.getPatientRegId()).collect(Collectors.toList());
+      .map(ticket -> ticket.getPatientRegId())
+      .distinct().collect(Collectors.toList());
+
+    //System.out.println(patientRegIdList.stream().count());
+    //patientRegIdList.stream().forEach(System.out::println);
+
     var patientRegInfoDtoList = this.getPatientRegInfoList(
       PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
     );

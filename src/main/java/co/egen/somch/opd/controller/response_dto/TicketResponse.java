@@ -24,7 +24,12 @@ import java.time.LocalDateTime;
 public class TicketResponse {
 
   private String id;
+  private String ticketId;
   private Double price;
+  private String departmentId;
+  private String departmentName;
+  private String chiefComplain;
+
   private String patientRegId;
 
   @Enumerated(EnumType.STRING)
