@@ -1,13 +1,17 @@
 package co.egen.somch.opd.entity;
 
 import co.egen.somch.opd.enums.TicketType;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
@@ -36,6 +40,10 @@ public class Ticket extends Auditable {
 
   @Column(name = "chief_complain", length = 350)
   private String chiefComplain;
+
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate ticketDate;
 
   @Column(name = "patient_reg_id")
   private String patientRegId;

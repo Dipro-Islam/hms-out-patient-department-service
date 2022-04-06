@@ -78,14 +78,14 @@ public class TicketControllerTest {
 
     @Test
     public void getAllTicketWithPageTest() {
-        when(ticketService.searchTicket(any())).thenReturn(pagedData);
+        when(ticketService.searchTicketPage(any())).thenReturn(pagedData);
         when(responseFactory.getResponse(any())).thenReturn(res);
 
         ResponseEntity<ApiResponse<Page<TicketResponse>>> response = ticketController.searchTicket(TicketSearchDto
                 .builder().page(0).size(10).build());
 
         assertNotNull(response);
-        verify(ticketService, times(1)).searchTicket(any());
+        verify(ticketService, times(1)).searchTicketPage(any());
         verify(responseFactory, times(1)).getResponse(any());
     }
 

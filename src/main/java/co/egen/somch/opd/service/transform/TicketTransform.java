@@ -5,6 +5,8 @@ import co.egen.somch.opd.dto.TicketDto;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
 
+import java.time.LocalDate;
+
 
 public class TicketTransform {
 
@@ -16,6 +18,7 @@ public class TicketTransform {
       .departmentId(ticket.getDepartmentId())
       .departmentName(ticket.getDepartmentName())
       .chiefComplain(ticket.getChiefComplain())
+      .ticketDate(ticket.getTicketDate())
       .patientRegId(ticket.getPatientRegId())
       .ticketTypeEnumKey(ticket.getTicketTypeEnumKey())
       .ticketTypeEnumValue(ticket.getTicketTypeEnumKey() != null ? ticket.getTicketTypeEnumKey().getValue() : null)
@@ -66,6 +69,7 @@ public class TicketTransform {
       .departmentId(ticketDto.getDepartmentId())
       .departmentName(ticketDto.getDepartmentName())
       .chiefComplain(ticketDto.getChiefComplain())
+      .ticketDate(ticketDto.getTicketDate())
       .patientRegId(ticketDto.getPatientRegId())
       .ticketTypeEnumKey(ticketDto.getTicketTypeEnumKey())
       .ticketTypeEnumValue(ticketDto.getTicketTypeEnumKey() != null ? ticketDto.getTicketTypeEnumKey().getValue() : null)
@@ -114,6 +118,7 @@ public class TicketTransform {
       .setDepartmentId(ticketDto.getDepartmentId())
       .setDepartmentName(ticketDto.getDepartmentName())
       .setChiefComplain(ticketDto.getChiefComplain())
+      .setTicketDate(ticketDto.getTicketDate() != null ? ticketDto.getTicketDate() : LocalDate.now())
       .setPatientRegId(ticketDto.getPatientRegId())
       .setTicketTypeEnumKey(ticketDto.getTicketTypeEnumKey())
       .setTicketTypeEnumValue(ticketDto.getTicketTypeEnumValue());
@@ -127,6 +132,7 @@ public class TicketTransform {
       .setDepartmentId(ticket.getDepartmentId())
       .setDepartmentName(ticket.getDepartmentName())
       .setChiefComplain(ticket.getChiefComplain())
+      .setTicketDate(ticket.getTicketDate() != null ? ticket.getTicketDate() : LocalDate.now())
       .setPatientRegId(ticket.getPatientRegId())
       .setTicketTypeEnumKey(ticket.getTicketTypeEnumKey())
       .setTicketTypeEnumValue(ticket.getTicketTypeEnumValue());

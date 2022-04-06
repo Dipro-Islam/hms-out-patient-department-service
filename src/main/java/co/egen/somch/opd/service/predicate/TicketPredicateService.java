@@ -5,8 +5,6 @@ import co.egen.somch.opd.entity.QTicket;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 
-import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.Objects;
 
 public class TicketPredicateService {
@@ -21,19 +19,26 @@ public class TicketPredicateService {
     if (Objects.nonNull(searchDto.getPatientRegId())) {
       builder.and(ticket.patientRegId.containsIgnoreCase(searchDto.getPatientRegId()));
     }
+    if(null != searchDto.getPatientRegIdList() && !searchDto.getPatientRegIdList().isEmpty()) {
+      builder.and(ticket.patientRegId.in(searchDto.getPatientRegIdList()));
+    }
+    if (Objects.nonNull(searchDto.getDepartmentId())) {
+      builder.and(ticket.departmentId.containsIgnoreCase(searchDto.getDepartmentId()));
+    }
+    if (Objects.nonNull(searchDto.getDepartmentName())) {
+      builder.and(ticket.departmentName.containsIgnoreCase(searchDto.getDepartmentName()));
+    }
     if (Objects.nonNull(searchDto.getTicketId())) {
-      builder.and(ticket.id.containsIgnoreCase(searchDto.getTicketId()));
+      builder.and(ticket.ticketId.containsIgnoreCase(searchDto.getTicketId()));
+    }
+    if(null != searchDto.getTicketIdList() && !searchDto.getTicketIdList().isEmpty()) {
+      builder.and(ticket.ticketId.in(searchDto.getTicketIdList()));
+    }
+    if (Objects.nonNull(searchDto.getFromDate()) && Objects.nonNull(searchDto.getToDate())) {
+      builder.and(ticket.ticketDate.between(searchDto.getFromDate(), searchDto.getToDate()));
     }
 
-    if (Objects.nonNull(searchDto.getFromDate())
-      && Objects.nonNull(searchDto.getToDate())) {
-
-      LocalDateTime startOfDay = LocalDateTime.of(searchDto.getFromDate(), LocalTime.MIN);
-      LocalDateTime endOfDay = LocalDateTime.of(searchDto.getToDate(), LocalTime.MAX);
-
-      builder.and(ticket.createdDate.between(startOfDay, endOfDay));
-    }
-
+    builder.and(ticket.enabled.eq(true));
     return builder;
   }
 }
