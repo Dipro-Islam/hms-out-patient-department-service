@@ -3,9 +3,9 @@ package com.egen.somch.opd.controller;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.AppointmentController;
-import co.egen.somch.opd.controller.request_dto.AppointmentRequest;
-import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
+import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
+import co.egen.somch.opd.dto.AppointmentDto;
 import co.egen.somch.opd.service.AppointmentService;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -41,10 +41,10 @@ public class AppointmentControllerTest {
         when(appointmentService.saveAppointment(any())).thenReturn(prepareAppointmentResponse());
         when(responseFactory.saveResponse(any(), any())).thenReturn(res);
 
-        ResponseEntity<?> response = appointmentController.save(AppointmentRequest.builder()
-                .appointmentDate("2022-01-31")
-                .appointmentStatus(0)
-                .majorComplaint("headache")
+        ResponseEntity<?> response = appointmentController.save(AppointmentDto.builder()
+                //.appointmentDate("2022-01-31")
+                //.appointmentStatus(0)
+                //.majorComplaint("headache")
                 .roomId("roomId")
                 .ticketId("ticketId")
                 .build());
@@ -71,7 +71,7 @@ public class AppointmentControllerTest {
         when(appointmentService.updateAppointmentById(anyString(), any())).thenReturn(prepareAppointmentResponse());
         when(responseFactory.updateResponse(anyString(),any())).thenReturn(res);
 
-        ResponseEntity<ApiResponse<AppointmentResponse>> response = appointmentController.update("id", new AppointmentRequest());
+        ResponseEntity<ApiResponse<AppointmentResponse>> response = appointmentController.update("id", new AppointmentDto());
 
         assertNotNull(response);
         verify(appointmentService, times(1)).updateAppointmentById(anyString(), any());
@@ -131,7 +131,7 @@ public class AppointmentControllerTest {
                 .departmentId("departmentId")
                 .age(30)
                 .serialNo(1)
-                .appointmentStatus(1)
+                //.appointmentStatus(1)
                 .roomName("room-01")
                 .patientName("patientName")
                 .departmentName("Eye")

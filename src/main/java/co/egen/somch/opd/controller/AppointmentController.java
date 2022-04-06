@@ -3,10 +3,10 @@ package co.egen.somch.opd.controller;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.opd.controller.request_dto.AppointmentRequest;
-import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
+import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
 import co.egen.somch.opd.controller.response_dto.RoomStatusResponse;
+import co.egen.somch.opd.dto.AppointmentDto;
 import co.egen.somch.opd.service.AppointmentService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,10 +38,10 @@ public class AppointmentController {
 
     @PostMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<AppointmentResponse>> save(@Valid @RequestBody AppointmentRequest appointmentRequest) {
+    public ResponseEntity<ApiResponse<AppointmentResponse>> save(@Valid @RequestBody AppointmentDto appointmentDto) {
         try {
             return responseFactory.saveResponse(
-                    "appointment save success", appointmentService.saveAppointment(appointmentRequest));
+                    "appointment save success", appointmentService.saveAppointment(appointmentDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -55,9 +55,9 @@ public class AppointmentController {
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<AppointmentResponse>> update(
             @PathVariable("id") String id,
-            @Valid @RequestBody AppointmentRequest appointmentRequest) {
+            @Valid @RequestBody AppointmentDto appointmentDto) {
         try {
-            return responseFactory.updateResponse("Successfully Updated", appointmentService.updateAppointmentById(id, appointmentRequest));
+            return responseFactory.updateResponse("Successfully Updated", appointmentService.updateAppointmentById(id, appointmentDto));
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());

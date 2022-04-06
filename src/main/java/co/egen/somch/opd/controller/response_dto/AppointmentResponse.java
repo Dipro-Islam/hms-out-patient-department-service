@@ -23,6 +23,6 @@ public class AppointmentResponse {
     private String ticketId;
     private String roomId;
     private String roomName;
-    private Integer appointmentStatus;
+    private String appointmentStatus;
     private String phoneNumber;
 }
