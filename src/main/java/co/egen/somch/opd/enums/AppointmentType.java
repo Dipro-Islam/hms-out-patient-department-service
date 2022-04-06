@@ -1,27 +1,32 @@
 package co.egen.somch.opd.enums;
 
-import java.util.Arrays;
-import java.util.Optional;
+import org.javatuples.Pair;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public enum AppointmentType {
-    PENDING(0),
-    REFERRED(1),
-    ABSENT(2),
-    COMPLETED(3),
-    REJECTED(4);
+  PENDING("pending"),
+  REFERRED("referred"),
+  ABSENT("absent"),
+  COMPLETED("completed"),
+  REJECTED("rejected");
 
-    private final Integer value;
+  private final String value;
 
-    AppointmentType(Integer value){
-        this.value=value;
+  AppointmentType(String value) {
+    this.value = value;
+  }
+
+  public String getValue() {
+    return value;
+  }
+
+  public static List<Pair<String, String>> getEnumListWithKeyAndValue() {
+    List<Pair<String, String>> list = new ArrayList<Pair<String, String>>();
+    for (AppointmentType item : AppointmentType.values()) {
+      list.add(new Pair<>(item.toString(), item.getValue()));
     }
-
-    public Integer getValue() {
-        return value;
-    }
-
-    public static AppointmentType parse(Integer id) {
-       Optional<AppointmentType> optional = Arrays.stream(AppointmentType.values()).filter(item-> item.value.equals(id)).findFirst();
-        return optional.orElse(null);
-    }
+    return list;
+  }
 }

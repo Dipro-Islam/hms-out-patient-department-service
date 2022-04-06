@@ -26,6 +26,8 @@ public class TicketDto {
 
   private String ticketId;
   private Double price;
+
+  @NotEmpty
   private String departmentId;
   private String departmentName;
   private String chiefComplain;

@@ -1,0 +1,51 @@
+package co.egen.somch.opd.dto;
+
+import co.egen.somch.opd.enums.AppointmentType;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.experimental.Accessors;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
+import java.time.LocalDate;
+
+@Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+@Accessors(chain = true)
+public class AppointmentDto {
+
+  private String id;
+  private Integer serialNo;
+
+  @NotNull
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate appointmentDate;
+
+  @Enumerated(EnumType.STRING)
+  private AppointmentType appointmentStatus;
+
+  @NotEmpty
+  private TicketDto ticket;
+  private String ticketId;
+
+  @NotEmpty
+  private String departmentId;
+  private String departmentName;
+
+  @NotEmpty
+  private String doctorId;
+  private String doctorName;
+
+  @NotEmpty
+  private String roomId;
+  private String roomName;
+}

@@ -1,5 +1,6 @@
 package co.egen.somch.opd.entity;
 
+import co.egen.somch.opd.enums.AppointmentType;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
@@ -7,6 +8,7 @@ import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -14,43 +16,46 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 public class Appointment extends Auditable {
-    @Id
-    @GeneratedValue(generator = "uuid")
-    @GenericGenerator(name = "uuid", strategy = "uuid2")
-    private String id;
 
-    @Column(name = "serial_no")
-    private Integer serialNo;
+  @Id
+  @GeneratedValue(generator = "uuid")
+  @GenericGenerator(name = "uuid", strategy = "uuid2")
+  private String id;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd hh:mm")
-    @Column(name = "appointment_date")
-    private LocalDateTime appointmentDate;
+  @Column(name = "serial_no")
+  private Integer serialNo;
 
-    @Column(name = "major_complaint")
-    private String majorComplaint;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  @Column(name = "appointment_date")
+  private LocalDate appointmentDate;
 
-    @Column(name = "appointment_status")
-    private Integer appointmentStatus;
+  @Column(name = "appointment_status")
+  @Enumerated(EnumType.STRING)
+  private AppointmentType appointmentStatus;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(
-            name = "ticket_id",
-            foreignKey = @ForeignKey(
-                    name = "opd_appointment_ticket_id_fk"
-            )
-    )
-    private Ticket ticket;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "ticket_id", foreignKey = @ForeignKey(name = "fk_opd_appointment_ticket_id"))
+  private Ticket ticket;
 
-    @Column(name = "department_id")
-    private String departmentId;
+  @Column(name = "ticket_id", insertable = false, updatable = false)
+  private String ticketId;
 
-    @Column(name = "department_name")
-    private String departmentName;
+  @Column(name = "department_id")
+  private String departmentId;
 
-    @Column(name = "room_id")
-    private String roomId;
+  @Column(name = "department_name")
+  private String departmentName;
 
-    @Column(name = "room_name")
-    private String roomName;
+  @Column(name = "doctor_id")
+  private String doctorId;
+
+  @Column(name = "doctor_name")
+  private String doctorName;
+
+  @Column(name = "room_id")
+  private String roomId;
+
+  @Column(name = "room_name")
+  private String roomName;
 }
