@@ -5,10 +5,12 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import javax.persistence.Column;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Getter
 @Setter
@@ -21,9 +23,14 @@ public class TicketSearchDto {
   private TicketType ticketTypeEnumKey;
 
   private String patientRegId;
+  private List<String> patientRegIdList;
   private String phoneNumber;
 
+  private String departmentId;
+  private String departmentName;
+
   private String ticketId;
+  private List<String> ticketIdList;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
@@ -33,8 +40,9 @@ public class TicketSearchDto {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate toDate;
 
-  private Integer page = 0;
+  private Integer page;
   private Integer size = 10;
+
   private String sortKey;
   private String sortOrder;
 }

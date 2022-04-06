@@ -50,7 +50,14 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "patientRegId":"R01220200001",
-  "price":"10"
+  "ticketId":"T01220200001"
 }
 
+####
+POST http://localhost:9009/opd-service/api/v1/opd/ticket/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "size":10
+}

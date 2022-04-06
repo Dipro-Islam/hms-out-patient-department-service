@@ -17,6 +17,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.Objects;
 import java.util.UUID;
 
 @RestController
@@ -83,7 +84,12 @@ public class TicketController {
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<TicketResponse>>> searchTicket(@RequestBody TicketSearchDto searchDto) {
     try {
-      return responseFactory.getResponse(ticketService.searchTicket(searchDto));
+      if (Objects.nonNull(searchDto.getPage())) {
+        return responseFactory.getResponse(ticketService.searchTicketPage(searchDto));
+      } else {
+        return responseFactory.getResponse(ticketService.searchTicketList(searchDto));
+      }
+
     } catch (Exception e) {
       log.error("Error in getting all ticket {}", e.getMessage());
       return responseFactory.errorResponse("Error");

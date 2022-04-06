@@ -27,9 +27,11 @@ import org.springframework.util.ResourceUtils;
 import javax.imageio.ImageIO;
 import java.io.File;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 import static co.egen.somch.opd.service.predicate.TicketPredicateService.getTicketPredicate;
 
@@ -65,7 +67,7 @@ public class TicketService {
     //todo: need to implement ticket id generate algorithm with distributed lock
     long currentUnixTimestamp = Instant.now().getEpochSecond();
     System.out.println(currentUnixTimestamp);
-    return String.valueOf(currentUnixTimestamp);
+    return "T"+currentUnixTimestamp;
   }
 
   public TicketResponse getTicketById(String id){
@@ -97,26 +99,28 @@ public class TicketService {
             ticketType.set(TicketType.INVALID.getValue());
         });*/
 
-      ticket.setPatientRegId(ticketDto.getPatientRegId());
+      ticket.setPrice(ticketDto.getPrice());
+      ticket.setDepartmentId(ticketDto.getDepartmentId());
+      ticket.setDepartmentName(ticketDto.getDepartmentName());
+      ticket.setChiefComplain(ticketDto.getChiefComplain());
+      ticket.setTicketDate(ticketDto.getTicketDate() != null ? ticketDto.getTicketDate() : LocalDate.now());
       ticket.setTicketTypeEnumKey(ticketDto.getTicketTypeEnumKey());
       ticket.setTicketTypeEnumValue(ticketDto.getTicketTypeEnumKey() != null ? ticketDto.getTicketTypeEnumKey().getValue() : null);
-      ticket.setPrice(ticketDto.getPrice());
+
       ticket = ticketRepository.save(ticket);
 
       return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
     }
 
-  public Page<TicketResponse> searchTicket(TicketSearchDto searchDto) {
+  public Page<TicketResponse> searchTicketPage(TicketSearchDto searchDto) {
     Predicate predicate = getTicketPredicate(searchDto);
     Pageable pageable = getPageable(searchDto);
     Page<Ticket> ticketPage = ticketRepository.findAll(predicate, pageable);
 
     var patientRegIdList = ticketPage.getContent().stream()
       .map(ticket -> ticket.getPatientRegId())
-      .distinct().collect(Collectors.toList());
-
-    //System.out.println(patientRegIdList.stream().count());
-    //patientRegIdList.stream().forEach(System.out::println);
+      .distinct()
+      .collect(Collectors.toList());
 
     var patientRegInfoDtoList = this.getPatientRegInfoList(
       PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
@@ -126,6 +130,29 @@ public class TicketService {
       .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, ticketPage.getTotalElements());
+  }
+
+  public Page<TicketResponse> searchTicketList(TicketSearchDto searchDto) {
+
+    Predicate predicate = getTicketPredicate(searchDto);
+    List<Ticket> ticketList = StreamSupport.stream(
+      ticketRepository.findAll(predicate).spliterator(), false
+      )
+      .collect(Collectors.toList());
+
+    var patientRegIdList = ticketList.stream()
+      .map(ticket -> ticket.getPatientRegId())
+      .distinct()
+      .collect(Collectors.toList());
+
+    var patientRegInfoDtoList = this.getPatientRegInfoList(
+      PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
+    );
+    var resultList =  ticketList.stream()
+      .map(ticket -> this.prepareTicketResponseDto(ticket, patientRegInfoDtoList))
+      .collect(Collectors.toList());
+
+    return new PageImpl<>(resultList);
   }
 
   private TicketResponse prepareTicketResponseDto(Ticket ticket, List<PatientRegInfoDto> patientRegInfoDtoList) {
@@ -185,4 +212,6 @@ public class TicketService {
         }
         return pageable;
     }
+
+
 }

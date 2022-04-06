@@ -1,16 +1,18 @@
 package co.egen.somch.opd.enums;
 
 public enum TicketType {
-    VALID("Valid"),
-    INVALID("Invalid");
+  //todo: if update this please update the value in Backend enum as well
 
-    private final String value;
+  VALID("Valid"),
+  INVALID("Invalid");
 
-    TicketType(String value){
-        this.value=value;
-    }
+  private final String value;
 
-    public String getValue() {
-        return value;
-    }
+  TicketType(String value) {
+    this.value = value;
+  }
+
+  public String getValue() {
+    return value;
+  }
 }
