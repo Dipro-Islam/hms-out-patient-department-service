@@ -8,7 +8,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Component
 public class RegistrationSupport {
@@ -45,6 +44,12 @@ public class RegistrationSupport {
             registrationAPI.getPatientRegInfoByRegNo(patientRegistrationSearch).getBody();
 
         return apiRes.getData().getContent();
+    }
+
+    public List<EmployeeDepartmentProjection> getAllEmployeeDepartmentByEmployeeId() {
+      ApiResponse<List<EmployeeDepartmentProjection>> apiRes =
+            registrationAPI.getAllEmployeeDepartmentByEmployeeId().getBody();
+        return apiRes.getData();
     }
 
 }

@@ -17,9 +17,9 @@ import java.time.LocalDate;
 
 @Data
 @Builder
-@AllArgsConstructor
-@NoArgsConstructor
 @Accessors(chain = true)
+@NoArgsConstructor
+@AllArgsConstructor
 public class AppointmentDto {
 
   private String id;
@@ -33,8 +33,8 @@ public class AppointmentDto {
   @Enumerated(EnumType.STRING)
   private AppointmentType appointmentStatus;
 
-  @NotEmpty
   private TicketDto ticket;
+  @NotEmpty
   private String ticketId;
 
   @NotEmpty
@@ -48,4 +48,8 @@ public class AppointmentDto {
   @NotEmpty
   private String roomId;
   private String roomName;
+
+  public AppointmentDto(String id) {
+    this.id = id;
+  }
 }

@@ -2,8 +2,8 @@ package co.egen.somch.opd.entity;
 
 import co.egen.somch.opd.enums.AppointmentType;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
+import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -13,8 +13,11 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "opd_appointment")
-@Getter
-@Setter
+@Data
+@Builder
+@Accessors(chain = true)
+@NoArgsConstructor
+@AllArgsConstructor
 public class Appointment extends Auditable {
 
   @Id
@@ -58,4 +61,8 @@ public class Appointment extends Auditable {
 
   @Column(name = "room_name")
   private String roomName;
+
+  public Appointment(String id) {
+    this.id = id;
+  }
 }

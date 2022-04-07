@@ -2,15 +2,14 @@ package co.egen.somch.opd.proxy.registration_service;
 
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.opd.proxy.registration_service.dto.DepartmentDto;
-import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
-import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
-import co.egen.somch.opd.proxy.registration_service.dto.RoomDto;
+import co.egen.somch.opd.proxy.registration_service.dto.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.openfeign.FallbackFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
+
+import java.util.List;
 
 @Component
 public class RegistrationAPIFallbackFactory implements FallbackFactory<RegistrationAPI> {
@@ -39,6 +38,11 @@ public class RegistrationAPIFallbackFactory implements FallbackFactory<Registrat
             public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> getPatientRegInfoByRegNo(
                 PatientRegistrationSearch searchDto) {
                 return responseFactory.errorResponse("patientInfo of Registration-service  ERROR");
+            }
+
+            @Override
+            public ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> getAllEmployeeDepartmentByEmployeeId(){
+                return responseFactory.errorResponse("EmployeeDepartment of Registration-service  ERROR");
             }
         };
     }

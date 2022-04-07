@@ -5,7 +5,6 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
-import co.egen.somch.opd.controller.response_dto.RoomStatusResponse;
 import co.egen.somch.opd.dto.AppointmentDto;
 import co.egen.somch.opd.service.AppointmentService;
 import lombok.extern.slf4j.Slf4j;
@@ -19,7 +18,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
-import java.util.Map;
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -51,7 +50,7 @@ public class AppointmentController {
         }
     }
 
-    @PutMapping("/{id}")
+/*    @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<AppointmentResponse>> update(
             @PathVariable("id") String id,
@@ -66,7 +65,7 @@ public class AppointmentController {
             log.error("Error in updating appointment {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
-    }
+    }*/
 
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
@@ -86,18 +85,24 @@ public class AppointmentController {
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Page<AppointmentResponse>>> searchAppointment(@RequestBody AppointmentSearchDto searchDto) {
         try {
-            if (Objects.nonNull(searchDto.getPage())) {
-                return responseFactory.getResponse(appointmentService.searchAppointment(searchDto));
-            } else {
-                return responseFactory.getResponse(appointmentService.getAllAppointmentList());
-            }
+          var departmentIdList = appointmentService.getAllDepartmentForLoginEmployee();
+          if(departmentIdList.size() == 0){
+            return responseFactory.getResponse(null);
+          }
+          searchDto.setDepartmentIdList(departmentIdList);
+
+          if (Objects.nonNull(searchDto.getPage())) {
+              return responseFactory.getResponse(appointmentService.searchAppointment(searchDto));
+          } else {
+              return responseFactory.getResponse(appointmentService.getAllAppointmentList(searchDto));
+          }
         } catch (Exception e) {
             log.error("Error in getting appointments info {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
 
-    @PostMapping("/search-appointed-patient")
+/*    @PostMapping("/search-appointed-patient")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> searchAppointedPatient(@Valid @RequestBody AppointmentSearchDto searchDto) {
         try {
@@ -109,7 +114,7 @@ public class AppointmentController {
             log.error("Error in save appointment {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
-    }
+    }*/
 
 
     @GetMapping("/download-department-serial-slip/{id}")
@@ -130,7 +135,7 @@ public class AppointmentController {
         }
     }
 
-    @PostMapping("/room-status")
+/*    @PostMapping("/room-status")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Map<String, RoomStatusResponse>>> roomStatus(@Valid @RequestBody AppointmentSearchDto searchDto) {
         try {
@@ -143,5 +148,5 @@ public class AppointmentController {
             log.error("Error in getting active grant service unit list {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
-    }
+    }*/
 }
