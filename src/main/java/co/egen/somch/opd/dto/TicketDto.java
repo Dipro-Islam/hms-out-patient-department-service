@@ -18,9 +18,9 @@ import java.time.LocalDateTime;
 
 @Data
 @Builder
-@AllArgsConstructor
-@NoArgsConstructor
 @Accessors(chain = true)
+@NoArgsConstructor
+@AllArgsConstructor
 public class TicketDto {
   private String id;
 
@@ -43,4 +43,8 @@ public class TicketDto {
   private TicketType ticketTypeEnumKey;
 
   private String ticketTypeEnumValue;
+
+  public TicketDto(String id) {
+    this.id = id;
+  }
 }

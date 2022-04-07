@@ -2,9 +2,7 @@ package co.egen.somch.opd.entity;
 
 import co.egen.somch.opd.enums.TicketType;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -16,10 +14,11 @@ import java.util.List;
 
 @Entity
 @Table(name = "opd_ticket")
-@Getter
-@Setter
-@NoArgsConstructor
+@Data
+@Builder
 @Accessors(chain = true)
+@NoArgsConstructor
+@AllArgsConstructor
 public class Ticket extends Auditable {
 
   @Id
@@ -58,4 +57,7 @@ public class Ticket extends Auditable {
   @OneToMany(mappedBy = "ticket", fetch = FetchType.LAZY)
   private List<Appointment> appointmentList;
 
+  public Ticket(String id) {
+    this.id = id;
+  }
 }

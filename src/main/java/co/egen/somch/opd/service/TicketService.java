@@ -14,7 +14,6 @@ import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearc
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.TicketRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
-import co.egen.somch.opd.service.transform.AppointmentTransform;
 import co.egen.somch.opd.service.transform.TicketTransform;
 import com.querydsl.core.types.Predicate;
 import lombok.AllArgsConstructor;
@@ -43,7 +42,6 @@ public class TicketService {
   private final TicketRepository ticketRepository;
   private final RegistrationSupport registrationSupport;
   private final ReportService reportService;
-  private final AppointmentTransform appointmentTransform;
   private final EntityValidationService entityValidationService;
 
   public TicketResponse saveTicket(TicketDto ticketDto) {
@@ -213,5 +211,14 @@ public class TicketService {
         return pageable;
     }
 
+
+  public boolean ticketValidityCheck(Ticket ticket) {
+    //todo need to rewrite the service to check ticket Validity
+    //Ticket ticket = entityValidationService.validateTicket(ticketId);
+    if (Objects.equals(ticket.getTicketTypeEnumKey(), TicketType.VALID)){
+      return true;
+    }
+    return false;
+  }
 
 }

@@ -1,6 +1,12 @@
 package co.egen.somch.opd.controller.request_dto;
 
+import co.egen.somch.opd.enums.AppointmentType;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.time.LocalDate;
+import java.util.List;
 
 @Getter
 @Setter
@@ -8,20 +14,36 @@ import lombok.*;
 @NoArgsConstructor
 @Builder
 public class AppointmentSearchDto {
-    private String appointmentStartDate;
-    private String appointmentEndDate;
-    private String ticketId;
-    private Integer page = 0;
-    private Integer size = 10;
-    private String sortKey;
-    private String sortOrder;
-    private Integer appointmentStatus;
 
-    private String patientRegId;
-    private String patientName;
-    private String departmentName;
-    private String phoneNumber;
-    private String roomName;
-    private String searchTerm;
-    private String[] roomIds;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate startDate;
+
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate endDate;
+
+  private Integer serialNo;
+  private String ticketId;
+  private List<String> ticketIdList;
+  private AppointmentType appointmentStatus;
+
+  private String phoneNumber;
+  private String patientRegId;
+
+  private List<String> departmentIdList;
+  private String departmentId;
+  private String departmentName;
+
+  private String doctorId;
+  private String doctorName;
+
+  private List<String> roomIdList;
+  private String roomId;
+  private String roomName;
+
+  private Integer page;
+  private Integer size = 10;
+  private String sortKey;
+  private String sortOrder;
 }
