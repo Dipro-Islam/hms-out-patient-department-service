@@ -110,3 +110,9 @@ Authorization: Bearer {{access_token}}
 
 {
 }
+
+
+###
+GET http://localhost:9009/api/v1/opd/appointment/appointmentRoomSummery/department/9904c2cb-22b9-46f2-9b8f-f4a6812ec1ec
+Content-Type: application/json
+Authorization: Bearer {{access_token}}

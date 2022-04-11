@@ -41,6 +41,7 @@ public class AppointmentSearchDto {
   private List<String> roomIdList;
   private String roomId;
   private String roomName;
+  private String searchTerm;
 
   private Integer page;
   private Integer size = 10;
