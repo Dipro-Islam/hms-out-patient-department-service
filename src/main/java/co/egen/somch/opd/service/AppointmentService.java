@@ -222,6 +222,48 @@ public class AppointmentService {
       .collect(Collectors.toList());
   }
 
+
+  public List<AppointmentRoomSummery> appointmentRoomSummery(String departmentId) {
+
+    final QAppointment appointment = QAppointment.appointment;
+    final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
+    var appointmentList = query.from(appointment)
+      .where(
+        appointment.departmentId.eq(departmentId)
+          .and(appointment.appointmentDate.eq(LocalDate.now()))
+      )
+      .fetch();
+
+    var groupByRoom = appointmentList.stream()
+      .collect(Collectors.groupingBy(item -> item.getRoomId()));
+
+    var result = groupByRoom.entrySet().stream()
+      .map(itm->{
+
+        var groupByDoctor = itm.getValue().stream()
+          .collect(Collectors.groupingBy(item -> item.getDoctorId()));
+
+        return groupByDoctor.entrySet().stream()
+          .map(abc->{
+            var groupByStatus = abc.getValue().stream()
+              .collect(Collectors.groupingBy(item -> item.getAppointmentStatus()));
+
+            var totalPending = groupByStatus.containsKey(AppointmentType.Pending) ? groupByStatus.get(AppointmentType.Pending).size() : 0;
+            var totalPrescribed = groupByStatus.containsKey(AppointmentType.Prescribed) ? groupByStatus.get(AppointmentType.Prescribed).size() : 0;
+
+            return AppointmentRoomSummery.builder()
+              .roomId(itm.getKey())
+              .doctorId(abc.getKey())
+              .totalPending(totalPending)
+              .totalPrescribed(totalPrescribed)
+              .build();
+          }).collect(Collectors.toList());
+
+      }).collect(Collectors.toList());
+
+    return result.stream().flatMap(item-> item.stream()).collect(Collectors.toList());
+  }
+
 /*    public Map<String, RoomStatusResponse> getAllRoomStatus(AppointmentSearchDto searchDto) {
         if(Objects.isNull(searchDto.getAppointmentEndDate())){
             searchDto.setAppointmentEndDate(searchDto.getAppointmentStartDate());
@@ -345,39 +387,7 @@ public class AppointmentService {
     return pageable;
   }
 
-  public List<AppointmentRoomSummery> appointmentRoomSummery(String departmentId) {
 
-    final QAppointment appointment = QAppointment.appointment;
-    final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
-    var appointmentList = query.from(appointment)
-      .where(
-        appointment.departmentId.eq(departmentId)
-          .and(appointment.appointmentDate.eq(LocalDate.now()))
-      )
-      .fetch();
-
-    var groupByRoom = appointmentList.stream()
-      .collect(Collectors.groupingBy(item -> item.getRoomId()));
-
-    var result = groupByRoom.entrySet().stream()
-      .map(itm->{
-
-        var groupByStatus = itm.getValue().stream()
-          .collect(Collectors.groupingBy(item -> item.getAppointmentStatus()));
-
-        var totalPending = groupByStatus.containsKey(AppointmentType.Pending) ? groupByStatus.get(AppointmentType.Pending).size() : 0;
-        var totalPrescribed = groupByStatus.containsKey(AppointmentType.Prescribed) ? groupByStatus.get(AppointmentType.Prescribed).size() : 0;
-
-        return AppointmentRoomSummery.builder()
-          .roomId(itm.getKey())
-          .totalPending(totalPending)
-          .totalPrescribed(totalPrescribed)
-          .build();
-
-      }).collect(Collectors.toList());
-
-    return result;
-  }
 
 /*    private List<AppointmentResponse> filterAppointmentResponseByPatientNameAndPhoneNumber(AppointmentSearchDto searchDto, List<AppointmentResponse> resultList) {
         if(!StringUtils.isEmpty(searchDto.getPatientName()) && !StringUtils.isEmpty(searchDto.getPhoneNumber())){

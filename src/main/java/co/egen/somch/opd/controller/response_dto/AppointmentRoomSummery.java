@@ -25,6 +25,7 @@ import java.time.LocalDateTime;
 @Accessors(chain = true)
 public class AppointmentRoomSummery {
   private String roomId;
+  private String doctorId;
   private int totalPending;
   private int totalPrescribed;
 
