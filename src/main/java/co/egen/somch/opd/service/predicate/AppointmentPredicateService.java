@@ -20,7 +20,7 @@ public class AppointmentPredicateService {
     if (Objects.nonNull(searchDto.getStartDate()) && Objects.nonNull(searchDto.getEndDate())) {
       builder.and(appointment.appointmentDate.between(searchDto.getStartDate(), searchDto.getEndDate()));
     } else {
-      if (StringUtils.isEmpty(searchDto.getTicketId())) {
+      if (StringUtils.isEmpty(searchDto.getTicketId()) && StringUtils.isEmpty(searchDto.getPatientRegId())) {
         builder.and(appointment.appointmentDate.eq(LocalDate.now()));
       }
     }
@@ -28,10 +28,10 @@ public class AppointmentPredicateService {
       builder.and(appointment.serialNo.eq(searchDto.getSerialNo()));
     }
     if (!StringUtils.isEmpty(searchDto.getTicketId())) {
-      builder.and(ticket.ticketId.containsIgnoreCase(searchDto.getTicketId()));
+      builder.and(appointment.ticketId.containsIgnoreCase(searchDto.getTicketId()));
     }
     if (null != searchDto.getTicketIdList() && !searchDto.getTicketIdList().isEmpty()) {
-      builder.and(ticket.ticketId.in(searchDto.getTicketIdList()));
+      builder.and(appointment.ticketId.in(searchDto.getTicketIdList()));
     }
     if (Objects.nonNull(searchDto.getAppointmentStatus())) {
       builder.and(appointment.appointmentStatus.eq(searchDto.getAppointmentStatus()));
@@ -64,7 +64,17 @@ public class AppointmentPredicateService {
       builder.and(appointment.roomName.containsIgnoreCase(searchDto.getRoomName()));
     }
     builder.and(appointment.enabled.eq(true));
-    return builder;
+
+    BooleanBuilder orBuilder = new BooleanBuilder();
+    if(!StringUtils.isEmpty(searchDto.getSearchTerm())) {
+      String searchTerm = searchDto.getSearchTerm();
+      orBuilder.or(appointment.ticketId.containsIgnoreCase(searchTerm));
+      orBuilder.or(appointment.departmentName.containsIgnoreCase(searchTerm));
+      orBuilder.or(appointment.doctorName.containsIgnoreCase(searchTerm));
+      orBuilder.or(appointment.roomName.containsIgnoreCase(searchTerm));
+      orBuilder.or(ticket.patientRegId.containsIgnoreCase(searchTerm));
+    }
+    return builder.and(orBuilder);
   }
 
 /*    public static Predicate getPatientAppointmentSearchPredicate(AppointmentSearchDto searchDto) {

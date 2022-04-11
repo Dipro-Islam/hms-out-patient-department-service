@@ -5,6 +5,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
+import co.egen.somch.opd.controller.response_dto.AppointmentRoomSummery;
 import co.egen.somch.opd.dto.AppointmentDto;
 import co.egen.somch.opd.service.AppointmentService;
 import lombok.extern.slf4j.Slf4j;
@@ -101,6 +102,25 @@ public class AppointmentController {
             return responseFactory.errorResponse("Error");
         }
     }
+
+  @GetMapping("/appointmentRoomSummery/department/{departmentId}")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<List<AppointmentRoomSummery>>> appointmentRoomSummery(
+    @PathVariable String departmentId) {
+    try {
+      return responseFactory.getResponse(
+        appointmentService.appointmentRoomSummery(departmentId)
+      );
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in getting appointmentRoomSummery by departmentId {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
 
 /*    @PostMapping("/search-appointed-patient")
     @PreAuthorize("hasAnyRole('system-admin')")
