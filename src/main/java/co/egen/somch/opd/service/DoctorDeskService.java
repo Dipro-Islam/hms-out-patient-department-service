@@ -1,8 +1,8 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.utill.DateUtility;
-import co.egen.somch.opd.controller.response_dto.DoctorDeskDepartmentRest;
-import co.egen.somch.opd.controller.response_dto.DoctorDeskRoomRest;
+import co.egen.somch.opd.controller.response_dto.DoctorDeskDepartmentResponse;
+import co.egen.somch.opd.controller.response_dto.DoctorDeskRoomResponse;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.repository.AppointmentRepository;
 import lombok.AllArgsConstructor;
@@ -12,7 +12,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
@@ -23,7 +22,7 @@ public class DoctorDeskService {
     private AppointmentRepository appointmentRepository;
 
 
-    public List<DoctorDeskDepartmentRest> getDoctorDeskStatus(String doctorId) {
+    public List<DoctorDeskDepartmentResponse> getDoctorDeskStatus(String doctorId) {
 
 //        var appointmentDate =  LocalDate.now();
         var appointmentDate =  LocalDate.of(2022,4,12);
@@ -49,14 +48,14 @@ public class DoctorDeskService {
                             .collect(Collectors.groupingBy(Appointment::getRoomId));
                     var roomList = roomMapGroup.entrySet()
                             .stream()
-                            .map(room -> DoctorDeskRoomRest.builder()
+                            .map(room -> DoctorDeskRoomResponse.builder()
                                     .doctorName(itm.getValue().stream()
                                             .map(doc -> doc.getDoctorName()).findFirst().orElseThrow())
                                     .roomNumber(roomMap.get(room.getKey()))
                                     .totalPatient(room.getValue().size())
                                     .build()).collect(Collectors.toList());
 
-                    return DoctorDeskDepartmentRest.builder()
+                    return DoctorDeskDepartmentResponse.builder()
                             .departmentName(departmentMap.get(itm.getKey()))
                             .totalRoom(roomList.size())
                             .date(DateUtility.getStringFromDate(LocalDate.now(), "dd-MM-yyyy"))
@@ -64,7 +63,7 @@ public class DoctorDeskService {
                             .totalPatient(roomList.stream()
                                     .mapToInt(pat -> pat.getTotalPatient()).sum())
                             .build();
-                }).sorted(Comparator.comparing(DoctorDeskDepartmentRest::getDepartmentName))
+                }).sorted(Comparator.comparing(DoctorDeskDepartmentResponse::getDepartmentName))
                 .collect(Collectors.toList());
     }
 }

@@ -3,7 +3,7 @@ package co.egen.somch.opd.controller;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.opd.controller.response_dto.DoctorDeskDepartmentRest;
+import co.egen.somch.opd.controller.response_dto.DoctorDeskDepartmentResponse;
 import co.egen.somch.opd.service.DoctorDeskService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -28,7 +28,7 @@ public class DoctorDeskController {
 
     @GetMapping
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<List<DoctorDeskDepartmentRest>>> getDoctorDeskStatus(Principal principal) {
+    public ResponseEntity<ApiResponse<List<DoctorDeskDepartmentResponse>>> getDoctorDeskStatus(Principal principal) {
 
         try {
             //todo: configure doctor as user
