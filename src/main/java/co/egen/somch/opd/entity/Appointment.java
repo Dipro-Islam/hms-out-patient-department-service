@@ -12,7 +12,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "opd_appointment")
+@Table(name = "opd_patient_appointment")
 @Data
 @Builder
 @Accessors(chain = true)
