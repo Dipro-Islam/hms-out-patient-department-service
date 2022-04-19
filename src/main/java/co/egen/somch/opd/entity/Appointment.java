@@ -65,4 +65,6 @@ public class Appointment extends Auditable {
   public Appointment(String id) {
     this.id = id;
   }
+
+  //todo: need to update opd service(department, doctor, room in appointment) when update in registration service
 }
