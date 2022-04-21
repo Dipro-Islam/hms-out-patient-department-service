@@ -19,28 +19,32 @@ import java.time.LocalDateTime;
 @EntityListeners(AuditingEntityListener.class)
 public class Auditable {
 
-    @CreatedBy
-    @Column(name = "created_by", updatable = false)
-    protected String createdBy;
+  @CreatedBy
+  @Column(name = "created_by", updatable = false)
+  protected String createdBy;
 
-    @CreatedDate
-    //@Temporal(TemporalType.TIMESTAMP)
-    @Column(name = "created_at", updatable = false)
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    protected LocalDateTime createdDate;
+  @CreatedDate
+  //@Temporal(TemporalType.TIMESTAMP)
+  @Column(name = "created_at", updatable = false)
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  protected LocalDateTime createdDate;
 
-    @LastModifiedBy
-    @Column(name = "update_by", insertable = false)
-    protected String lastModifiedBy;
+  @LastModifiedBy
+  @Column(name = "update_by", insertable = false)
+  protected String lastModifiedBy;
 
-    @LastModifiedDate
-    //@Temporal(TemporalType.TIMESTAMP)
-    @Column(name = "update_at")
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    protected LocalDateTime lastModifiedDate;
+  @LastModifiedDate
+  //@Temporal(TemporalType.TIMESTAMP)
+  @Column(name = "update_at")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  protected LocalDateTime lastModifiedDate;
 
-    @Column(name = "enabled", nullable = false)
-    protected Boolean enabled = true;
+  @Column(name = "enabled", nullable = false)
+  protected Boolean enabled = true;
+
+  @Column(name = "hospital_id")
+  protected String hospitalId;
+
 }

@@ -25,6 +25,9 @@ public class Appointment extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
+  @Column(name = "appointment_id")
+  private String appointmentId;
+
   @Column(name = "serial_no")
   private Integer serialNo;
 
@@ -61,6 +64,15 @@ public class Appointment extends Auditable {
 
   @Column(name = "room_name")
   private String roomName;
+
+  @Column(name = "chief_complain", length = 350)
+  private String chiefComplain;
+
+  @Column(name = "priority_id")
+  private String priorityId;
+
+  @Column(name = "priority_details")
+  private String priorityDetail;
 
   public Appointment(String id) {
     this.id = id;
