@@ -1,10 +1,17 @@
 #######################################################
 #         Cloud Properties                            #
 #######################################################
+
 eureka:
+  instance:
+    instanceId: opd-service
+    hostname: 116.68.206.155
+    preferIpAddress: false
+
   client:
     serviceUrl:
-      defaultZone: http://116.68.206.155:9011/eureka/
+      defaultZone: http://116.68.206.155:9011/eureka
+
 
 hystrix:
   shareSecurityContext: true
