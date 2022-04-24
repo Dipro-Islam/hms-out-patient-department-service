@@ -1,14 +1,34 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.opd.dto.LookupDto;
+import co.egen.somch.opd.dto.OpdLookupDto;
 import co.egen.somch.opd.entity.OpdLookup;
 
+import java.util.Objects;
+
 public class LookupTransform {
-    public static LookupDto prepareLookupDto(OpdLookup lookup, LookupDto lookupDto) {
-         lookupDto.setId(lookup.getId());
-         lookupDto.setName(lookup.getName());
-         lookupDto.setDescription(lookup.getDescription());
-         lookupDto.setParentId(lookup.getParentOpdLookupId());
-         return lookupDto;
+
+    public static OpdLookupDto prepareLookupDto(OpdLookup lookup, OpdLookupDto lookupDto) {
+      return lookupDto
+         .setId(lookup.getId())
+         .setName(lookup.getName())
+         .setDescription(lookup.getDescription())
+          .setParentOpdLookup(
+              Objects.nonNull(lookup.getParentOpdLookup()) ?
+                  LookupTransform.prepareLookupDto(lookup.getParentOpdLookup(), new OpdLookupDto()) : null
+          )
+         .setParentOpdLookupId(lookup.getParentOpdLookupId());
     }
+
+    public static OpdLookup prepareLookup(OpdLookup lookup, OpdLookupDto lookupDto) {
+      return lookup
+         .setId(lookupDto.getId())
+         .setName(lookupDto.getName())
+         .setDescription(lookupDto.getDescription())
+          .setParentOpdLookup(
+              Objects.nonNull(lookupDto.getParentOpdLookup()) ?
+                  LookupTransform.prepareLookup(new OpdLookup(),lookupDto.getParentOpdLookup()) : null
+          )
+         .setParentOpdLookupId(lookupDto.getParentOpdLookupId());
+    }
+
 }

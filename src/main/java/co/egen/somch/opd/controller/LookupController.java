@@ -4,7 +4,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.LookupSearchDto;
-import co.egen.somch.opd.dto.LookupDto;
+import co.egen.somch.opd.dto.OpdLookupDto;
 import co.egen.somch.opd.service.LookupService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -29,7 +29,7 @@ public class LookupController {
 
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<LookupDto>> getById(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<OpdLookupDto>> getById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(lookupService.getLookupById(id));
         } catch (NotFoundException e) {
@@ -43,7 +43,7 @@ public class LookupController {
 
     @PostMapping("/search")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Page<LookupDto>>> searchLookup(@RequestBody LookupSearchDto searchDto) {
+    public ResponseEntity<ApiResponse<Page<OpdLookupDto>>> searchLookup(@RequestBody LookupSearchDto searchDto) {
         try {
             if (Objects.nonNull(searchDto.getPage())) {
                 return responseFactory.getResponse(lookupService.searchLookupPage(searchDto));

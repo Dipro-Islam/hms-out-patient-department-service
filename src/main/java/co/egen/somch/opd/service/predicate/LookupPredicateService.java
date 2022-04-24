@@ -4,8 +4,7 @@ import co.egen.somch.opd.controller.request_dto.LookupSearchDto;
 import co.egen.somch.opd.entity.QOpdLookup;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
-
-import java.util.Objects;
+import org.apache.commons.lang3.StringUtils;
 
 public class LookupPredicateService {
     private static final QOpdLookup lookup = QOpdLookup.opdLookup;
@@ -13,10 +12,10 @@ public class LookupPredicateService {
     public static Predicate getLookupPredicate(LookupSearchDto searchDto) {
         BooleanBuilder builder = new BooleanBuilder();
 
-        if (Objects.nonNull(searchDto.getName())) {
+        if (!StringUtils.isEmpty(searchDto.getName())) {
             builder.and(lookup.name.eq(searchDto.getName()));
         }
-        if (Objects.nonNull(searchDto.getParentId())) {
+        if (!StringUtils.isEmpty(searchDto.getParentId())) {
             builder.and(lookup.parentOpdLookupId.eq(searchDto.getParentId()));
         }
 
