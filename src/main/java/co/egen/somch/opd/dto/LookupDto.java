@@ -1,4 +1,4 @@
-package co.egen.somch.opd.controller.response_dto;
+package co.egen.somch.opd.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class LookupResponse {
+public class LookupDto {
     private String id;
     private String name;
     private String description;
