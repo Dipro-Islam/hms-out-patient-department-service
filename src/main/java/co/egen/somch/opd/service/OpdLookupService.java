@@ -1,12 +1,12 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.opd.controller.request_dto.LookupSearchDto;
+import co.egen.somch.opd.controller.request_dto.OpdLookupSearchDto;
 import co.egen.somch.opd.dto.OpdLookupDto;
 import co.egen.somch.opd.entity.OpdLookup;
 import co.egen.somch.opd.entity.QOpdLookup;
 import co.egen.somch.opd.enums.LookupSortKey;
 import co.egen.somch.opd.enums.SortOrder;
-import co.egen.somch.opd.repository.LookupRepository;
+import co.egen.somch.opd.repository.OpdLookupRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -20,14 +20,14 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.predicate.LookupPredicateService.getLookupPredicate;
-import static co.egen.somch.opd.service.transform.LookupTransform.prepareLookupDto;
+import static co.egen.somch.opd.service.predicate.OpdLookupPredicateService.getLookupPredicate;
+import static co.egen.somch.opd.service.transform.OpdLookupTransform.prepareLookupDto;
 
 @Service
 @Transactional
 @AllArgsConstructor
-public class LookupService {
-    private final LookupRepository lookupRepository;
+public class OpdLookupService {
+    private final OpdLookupRepository lookupRepository;
     private final EntityValidationService entityValidationService;
     private final EntityManager entityManager;
 
@@ -47,7 +47,7 @@ public class LookupService {
         return prepareLookupDto(lookup, new OpdLookupDto());
     }
 
-    public Page<OpdLookupDto> searchLookupPage(LookupSearchDto searchDto) {
+    public Page<OpdLookupDto> searchLookupPage(OpdLookupSearchDto searchDto) {
         Predicate predicate = getLookupPredicate(searchDto);
         Pageable pageable = getPageable(searchDto);
 
@@ -69,7 +69,7 @@ public class LookupService {
         return new PageImpl<>(resultList, pageable, query.fetchCount());
     }
 
-    public Page<OpdLookupDto> searchLookupList(LookupSearchDto searchDto) {
+    public Page<OpdLookupDto> searchLookupList(OpdLookupSearchDto searchDto) {
         Predicate predicate = getLookupPredicate(searchDto);
 
         final QOpdLookup ol = QOpdLookup.opdLookup;
@@ -88,7 +88,7 @@ public class LookupService {
         return new PageImpl<>(resultList);
     }
 
-    private Pageable getPageable(LookupSearchDto searchDto) {
+    private Pageable getPageable(OpdLookupSearchDto searchDto) {
         Pageable pageable;
         if (Objects.nonNull(searchDto.getSortKey())) {
             Sort sortCriteria;

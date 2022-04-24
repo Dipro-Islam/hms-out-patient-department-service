@@ -5,7 +5,7 @@ import co.egen.somch.opd.entity.OpdLookup;
 
 import java.util.Objects;
 
-public class LookupTransform {
+public class OpdLookupTransform {
 
     public static OpdLookupDto prepareLookupDto(OpdLookup lookup, OpdLookupDto lookupDto) {
       return lookupDto
@@ -14,7 +14,7 @@ public class LookupTransform {
          .setDescription(lookup.getDescription())
           .setParentOpdLookup(
               Objects.nonNull(lookup.getParentOpdLookup()) ?
-                  LookupTransform.prepareLookupDto(lookup.getParentOpdLookup(), new OpdLookupDto()) : null
+                  OpdLookupTransform.prepareLookupDto(lookup.getParentOpdLookup(), new OpdLookupDto()) : null
           )
          .setParentOpdLookupId(lookup.getParentOpdLookupId());
     }
@@ -26,7 +26,7 @@ public class LookupTransform {
          .setDescription(lookupDto.getDescription())
           .setParentOpdLookup(
               Objects.nonNull(lookupDto.getParentOpdLookup()) ?
-                  LookupTransform.prepareLookup(new OpdLookup(),lookupDto.getParentOpdLookup()) : null
+                  OpdLookupTransform.prepareLookup(new OpdLookup(),lookupDto.getParentOpdLookup()) : null
           )
          .setParentOpdLookupId(lookupDto.getParentOpdLookupId());
     }

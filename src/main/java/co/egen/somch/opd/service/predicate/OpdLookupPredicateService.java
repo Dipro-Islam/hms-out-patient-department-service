@@ -1,15 +1,15 @@
 package co.egen.somch.opd.service.predicate;
 
-import co.egen.somch.opd.controller.request_dto.LookupSearchDto;
+import co.egen.somch.opd.controller.request_dto.OpdLookupSearchDto;
 import co.egen.somch.opd.entity.QOpdLookup;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
-public class LookupPredicateService {
+public class OpdLookupPredicateService {
     private static final QOpdLookup lookup = QOpdLookup.opdLookup;
 
-    public static Predicate getLookupPredicate(LookupSearchDto searchDto) {
+    public static Predicate getLookupPredicate(OpdLookupSearchDto searchDto) {
         BooleanBuilder builder = new BooleanBuilder();
 
         if (!StringUtils.isEmpty(searchDto.getName())) {

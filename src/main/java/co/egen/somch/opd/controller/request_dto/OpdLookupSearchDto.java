@@ -7,7 +7,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class LookupSearchDto {
+public class OpdLookupSearchDto {
     private String name;
     private String parentId;
     private Integer page;

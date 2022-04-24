@@ -6,5 +6,5 @@ import org.springframework.data.querydsl.QuerydslPredicateExecutor;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface LookupRepository extends JpaRepository<OpdLookup, String>, QuerydslPredicateExecutor<OpdLookup> {
+public interface OpdLookupRepository extends JpaRepository<OpdLookup, String>, QuerydslPredicateExecutor<OpdLookup> {
 }

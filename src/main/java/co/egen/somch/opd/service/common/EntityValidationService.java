@@ -5,7 +5,7 @@ import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.OpdLookup;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.repository.AppointmentRepository;
-import co.egen.somch.opd.repository.LookupRepository;
+import co.egen.somch.opd.repository.OpdLookupRepository;
 import co.egen.somch.opd.repository.TicketRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -16,10 +16,10 @@ import java.util.Objects;
 public class EntityValidationService {
     private final TicketRepository ticketRepository;
     private final AppointmentRepository appointmentRepository;
-    private final LookupRepository lookupRepository;
+    private final OpdLookupRepository lookupRepository;
 
     @Autowired
-    public EntityValidationService(TicketRepository ticketRepository, AppointmentRepository appointmentRepository, LookupRepository lookupRepository) {
+    public EntityValidationService(TicketRepository ticketRepository, AppointmentRepository appointmentRepository, OpdLookupRepository lookupRepository) {
         this.ticketRepository = ticketRepository;
         this.appointmentRepository = appointmentRepository;
         this.lookupRepository = lookupRepository;
