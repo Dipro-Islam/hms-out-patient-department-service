@@ -9,9 +9,11 @@ import co.egen.somch.opd.enums.SortOrder;
 import co.egen.somch.opd.repository.OpdLookupRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
+import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.*;
+import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -54,8 +56,9 @@ public class OpdLookupService {
         final QOpdLookup ol = QOpdLookup.opdLookup;
         final QOpdLookup olp = new QOpdLookup("olp");
         final JPAQuery<OpdLookup> query = new JPAQuery<>(entityManager);
-
-        var lookupList = query.from(ol)
+        Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(OpdLookup.class));
+        var lookupList = querydsl.applySorting(pageable.getSort(), query)
+            .from(ol)
             .leftJoin(ol.parentOpdLookup, olp)
             .where(predicate)
             .limit(pageable.getPageSize())
