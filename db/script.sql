@@ -60,7 +60,7 @@ CREATE TABLE public.opd_setup_lookup_department (
 );
 
 
-CREATE TABLE public.opd_dynamicgroup (
+CREATE TABLE public.opd_dynamicgroup ( /* what is the purpose of this table */
      id uuid NOT NULL,
      dynamicgroup_name varchar(200) NULL,
      dynamicgroup_description varchar(200) NULL,
@@ -80,7 +80,7 @@ CREATE TABLE public.opd_dynamicgroup (
      CONSTRAINT opd_dynamicgroup_pkey PRIMARY KEY (id)
 );
 
-CREATE TABLE public.opd_dynamicgroup_details (
+CREATE TABLE public.opd_dynamicgroup_details ( /* what is the purpose of this table */
              id uuid NOT NULL,
              dynamicgroup_id uuid NULL,
              details_text varchar(200) NULL,
@@ -103,9 +103,9 @@ CREATE TABLE public.opd_dynamicgroup_details (
              CONSTRAINT opd_dynamicgroup_details_pkey PRIMARY KEY (id)
 );
 
-CREATE TABLE public.opd_dynamicgroup_details_list (
+CREATE TABLE public.opd_dynamicgroup_details_list ( /* what is the purpose of this table */
                   id uuid NOT NULL,
-                  dynamicgroup_details_id uuid NULL,
+                  dynamicgroup_details_id uuid NULL, /* what does it means */
                   details_text varchar(200) NULL,
                   details_text_description varchar(200) NULL,
                   serial_no int4 NULL,
@@ -124,9 +124,9 @@ CREATE TABLE public.opd_dynamicgroup_details_list (
                   CONSTRAINT opd_dynamicgroup_details_list_pkey PRIMARY KEY (id)
 );
 
-CREATE TABLE public.opd_dynamicgroup_su (
+CREATE TABLE public.opd_dynamicgroup_su ( /* what is the purpose of this table */
         id uuid NOT NULL,
-        dynamicgroup_id uuid NULL,
+        dynamicgroup_id uuid NULL, /* what does it means */
         department_id uuid NULL,
         serial_no int4 NULL,
         enabled boolean NULL,
@@ -192,9 +192,9 @@ CREATE TABLE public.opd_drug_drug_interact (
 
 CREATE TABLE public.opd_itemtype (
  id uuid NOT NULL,
- parent_itemtype_id uuid NULL,
- item_type_name varchar(50) NULL,
- itemtype_uid varchar(200) NULL,
+ parent_itemtype_id uuid NULL, /* what does it means */
+ item_type_name varchar(50) NULL, /* what does it means */
+ itemtype_uid varchar(200) NULL, /* what does it means */
  serial_no char(60) NULL,
  enabled boolean NULL,
  au_entry_by uuid NOT NULL,
@@ -217,8 +217,8 @@ CREATE TABLE public.opd_patient_appointment (
             department_id uuid NULL,
             department_name varchar(200) NULL,
             room_id uuid NULL,
-            priority_id uuid NULL,
-            priority_details varchar(200) NULL,
+            priority_id uuid NULL, /* why it is in appointment */
+            priority_details varchar(200) NULL, /* why it is in appointment */
             room_name varchar(200) NULL,
             age varchar(50) NULL,
             appointment_date timestamp NULL,
@@ -262,7 +262,7 @@ CREATE TABLE public.opd_prescription (
      ward_name varchar(200) NULL,
      ward_id uuid NULL,
      continue_ind int4 NULL,
-     prescription_continue_id uuid NULL,
+     prescription_continue_id uuid NULL, /* what does it means */
      reffered_prescription_ind int4 NULL,
      reffered_prescription_id uuid NULL,
      note varchar(4000) NULL,
@@ -280,7 +280,7 @@ CREATE TABLE public.opd_prescription (
      followup_days_monitor_unit varchar(60) NULL,
      disposal_duration int4 NULL,
      disposal_monitor_unit varchar(60) NULL,
-     sms_send_indicator int4 NULL,
+     sms_send_indicator int4 NULL, /* why it is in prescription */
      reffered_hospital_name varchar(200) NULL,
      reffered_hospital_id uuid NULL,
      care_of varchar(200) NULL,
@@ -303,7 +303,7 @@ CREATE TABLE public.opd_prescription_details (
              id uuid NOT NULL,
              prescription_id uuid NULL,
              adimission_id uuid NULL,
-             head_id bpchar(60) NULL,
+             head_id bpchar(60) NULL, /* what does it means */
              prescrition_data varchar(500) NULL,
              findings varchar(500) NULL,
              quantity varchar(500) NULL,
@@ -333,6 +333,7 @@ CREATE TABLE public.opd_prescription_details (
 CREATE TABLE public.opd_prescription_medicine (
               id uuid NOT NULL,
               prescription_id uuid NULL,
+    /* why there is no patient id */
               adimission_id uuid NULL,
               item_id uuid NULL,
               item_name varchar(500) NULL,
@@ -354,7 +355,7 @@ CREATE TABLE public.opd_prescription_medicine (
               mix_medicine_indicator int4 NULL,
               doctor_id uuid NULL,
               doctor_name varchar(200) NULL,
-              ipd_nurse_entry_indicator int4 NULL,
+              ipd_nurse_entry_indicator int4 NULL,  /* why these time value in vitals */
               nurse_person_id uuid NULL,
               nurse_name varchar(200) NULL,
               single_medicine_quantity_ind int4 NULL,
@@ -362,8 +363,8 @@ CREATE TABLE public.opd_prescription_medicine (
               additional_note varchar(500) NULL,
               mix_med_group_no int4 NULL,
               mix_med_group_sequence int4 NULL,
-              ot_note_type varchar(60) NULL,
-              ot_request_id uuid NULL,
+              ot_note_type varchar(60) NULL, /* why these time value in vitals */
+              ot_request_id uuid NULL, /* why these time value in vitals */
               enabled bool NULL,
               au_entry_by uuid NOT NULL,
               au_entry_at timestamp NOT NULL,
@@ -382,6 +383,7 @@ CREATE TABLE public.opd_prescription_medicine (
 CREATE TABLE public.opd_transctional_prescription_eye (
                       id uuid NOT NULL,
                       prescription_id uuid NULL,
+    /* why there is no patient id */
                       adimission_id uuid NULL,
                       axis_left_daily_value varchar(500) NULL,
                       axis_right_daily_value varchar(500) NULL,
@@ -422,16 +424,17 @@ CREATE TABLE public.opd_transctional_prescription_eye (
 CREATE TABLE public.opd_physical_findings  (
            id uuid NOT NULL,
            prescription_id uuid NULL,
+           /* why there is no patient id */
            adimission_id uuid NULL,
-           dynamicgroup_id uuid NULL,
-           dynamicgroup_text varchar(500) NULL,
-           dynamicgroup_details_id uuid NULL,
-           dynamicgroup_details_txt varchar(500) NULL,
-           dynamicgroup_details_list_id uuid NULL,
-           dyngroupdtl_list_txt varchar(500) NULL,
+           dynamicgroup_id uuid NULL, /* what does it means */
+           dynamicgroup_text varchar(500) NULL, /* what does it means */
+           dynamicgroup_details_id uuid NULL, /* what does it means */
+           dynamicgroup_details_txt varchar(500) NULL, /* what does it means */
+           dynamicgroup_details_list_id uuid NULL, /* what does it means */
+           dyngroupdtl_list_txt varchar(500) NULL, /* what does it means */
            Serial_no int4 NULL,
            eye_indicator int4 NULL,
-           other_value varchar(500) NULL,
+           other_value varchar(500) NULL, /* what does it means */
            enabled bool NULL,
            au_entry_by uuid NOT NULL,
            au_entry_at timestamp NOT NULL,
@@ -446,27 +449,31 @@ CREATE TABLE public.opd_physical_findings  (
            CONSTRAINT opd_physical_findings_pkey PRIMARY KEY (id)
 );
 
-CREATE TABLE public.opd_patient_vitals (
+CREATE TABLE public.opd_patient_vitals (  /* can we change table name as opd_prescription_vitals */
        id uuid NOT NULL,
        prescription_id uuid NULL,
-       adimission_id uuid NULL,
+       patient_id uuid NULL, /* tahmina apu say this */
+       adimission_id uuid NULL, /* why it is in vitals, is it appointment_id?
+                                   where is patient reg id ?
+                                   doctor_id is not in vitals? */
+                                   /* IPD info */
        height_value varchar(200) NULL,
        weight_value varchar(200) NULL,
        temprature_value float8 NULL,
+       temprature_value_time timestamp NULL, /* why these time value in vitals */
        pulse_value float8 NULL,
        blood_pressure_value_sys float8 NULL,
        blood_pressure_value_dia float8 NULL,
-       chief_complaints varchar(200) NULL,
+       chief_complaints_id uuid NULL, /* why it is in vitals */ /* bgb theke copy */ /* can be remove*/
+       chief_complaints varchar(200) NULL, /* why it is in vitals */ /* bgb theke copy */ /* can be remove*/
        blood_glucose_value float8 NULL,
        blood_glucose_time timestamp NULL,
        blood_glucose_monitor_unit_name varchar(200) NULL,
-       past_medicine_history varchar(200) NULL,
+       past_medicine_history varchar(200) NULL, /* why it is in vitals */ /* bgb theke copy */ /* can be remove*/
        heart_rate float8 NULL,
        heart_rate_time timestamp NULL,
-       temprature_value_time timestamp NULL,
-       blood_pressure_value_time timestamp NULL,
        blood_pressure_value float8 NULL,
-       chief_complaints_id uuid NULL,
+       blood_pressure_value_time timestamp NULL,
        pulse_type int4 NULL,
        enabled bool NULL,
        au_entry_by uuid NOT NULL,
@@ -483,18 +490,18 @@ CREATE TABLE public.opd_patient_vitals (
 );
 
 
-CREATE TABLE public.opd_patient_allergies (
+CREATE TABLE public.opd_patient_allergies ( /* can we change table name as opd_prescription_allergies */
           id uuid NOT NULL,
-          patient_id uuid NULL,
-          date_of_allergies date NULL,
-          doctor_id uuid NULL,
-          prescription_id uuid NULL,
-          allergie_id uuid NULL,
-          allergies_name varchar(200) NULL, 
+          patient_id uuid NULL,
+          date_of_allergies date NULL, /* what does it means */
+          doctor_id uuid NULL,  /* why it is in allergies */
+          prescription_id uuid NULL,
+          allergie_id uuid NULL,
+          allergies_name varchar(200) NULL,
           allergies_severity_id uuid NULL,
           allergies_severity_text varchar(200) NULL,
-          severity_text varchar(200) NULL,
-          remarks varchar(200) NULL,
+          severity_text varchar(200) NULL,
+          remarks varchar(200) NULL,
           enabled bool NULL,
           au_entry_by uuid NOT NULL,
           au_entry_at timestamp NOT NULL,
@@ -513,11 +520,11 @@ CREATE TABLE public.opd_patient_allergies (
 
 CREATE TABLE public.opd_setup_favorite (
        id uuid NOT NULL,
-       opd_favorite_name varchar(50) NULL,
-       department_id uuid NULL,
+       opd_favorite_name varchar(50) NULL, /* what does it means */
+       department_id uuid NULL, /* why it is in favorite */
        doctor_id uuid NULL,
-       favourite_item_id uuid NULL,
-       favourite_value varchar(500) NULL,
+       favourite_item_id uuid NULL, /* what does it means */
+       favourite_value varchar(500) NULL, /* what does it means */
        brand_name_id uuid NULL,
        dosage varchar(500) NULL,
        duration varchar(500) NULL,
@@ -527,8 +534,8 @@ CREATE TABLE public.opd_setup_favorite (
        item_quantity float8  NULL,
        strength varchar(500) NULL,
        brand_name_unique_id varchar(500) NULL,
-       lookup_id uuid NULL,
-       department_status int4 NULL,
+       lookup_id uuid NULL, /* why it is in favorite */
+       department_status int4 NULL, /* why it is in favorite */
        generic_barcode varchar(200) NULL,
        enabled bool NULL,
        au_entry_by uuid NOT NULL,
@@ -548,19 +555,19 @@ CREATE TABLE public.opd_setup_favorite (
 
 CREATE TABLE public.opd_setup_template (
        id uuid NOT NULL,
-       template_link varchar(200) NULL,
+       template_link varchar(200) NULL, /* what does it means */
        template_name varchar(200) NOT NULL,
        template_type varchar(200) NULL,
        department_id uuid NULL,
-       doctor_room_log_id uuid NULL,
-       ipd_indicator int4 NULL,
+       doctor_room_log_id uuid NULL, /* why it is in template */
+       ipd_indicator int4 NULL, /* why it is in template */
        dental_treatement varchar(200) NULL,
-       discharge_indicator int4 NULL,
-       ot_note_indicator int4 NULL,
+       discharge_indicator int4 NULL,  /* why it is in template, is patient admitted in OPD?  */
+       ot_note_indicator int4 NULL, /* why it is in template */
        discharge_note varchar(200) NULL,
-       pre_ot_note varchar(200) NULL,
-       post_ot_note varchar(200) NULL,
-       global_indicator int4 NULL,
+       pre_ot_note varchar(200) NULL, /* why it is in template */
+       post_ot_note varchar(200) NULL, /* why it is in template */
+       global_indicator int4 NULL, /* what does it means */
        enabled bool NULL,
        au_entry_by uuid NOT NULL,
        au_entry_at timestamp NOT NULL,
@@ -580,16 +587,16 @@ CREATE TABLE public.opd_setup_template (
 
 CREATE TABLE public.opd_setup_template_details (
                id uuid NOT NULL,
-               duration varchar(200) NULL,
-               follow_up_date date NULL,
-               head_id uuid NULL,
-               in_report_serial varchar(200) NULL,
+               duration varchar(200) NULL, /* why it is in template details*/
+               follow_up_date date NULL, /* why it is in template details*/
+               head_id uuid NULL, /* what does it means */
+               in_report_serial varchar(200) NULL, /* what does it means */
                prescrition_data varchar(200) NULL,
                prescrition_data_type int4 NULL,
                template_id uuid NULL,
-               findings varchar(500) NULL,
-               quantity varchar(500) NULL,
-               lookuplist_uid varchar(200) NULL,
+               findings varchar(500) NULL, /* why it is in template details*/
+               quantity varchar(500) NULL, /* why it is in template details*/
+               lookuplist_uid varchar(200) NULL, /* what does it means */
                enabled bool NULL,
                au_entry_by uuid NOT NULL,
                au_entry_at timestamp NOT NULL,
@@ -606,7 +613,7 @@ CREATE TABLE public.opd_setup_template_details (
 
 
 
-CREATE TABLE public.opd_setup_template_medicine (
+CREATE TABLE public.opd_setup_template_medicine ( /* what is the purpose of this table */
                 id uuid NOT NULL,
                 brand_name varchar(200) NULL,
                 dosage varchar(200) NULL,
@@ -628,8 +635,8 @@ CREATE TABLE public.opd_setup_template_medicine (
                 mix_medicine_indicator int4 NULL,
                 single_medicine_quantity_indicator int4 NULL,
                 pack_type varchar(50) NULL,
-                multi_dose_indicator int4 NULL,
-                brand_name_unique_id uuid NULL,
+                multi_dose_indicator int4 NULL,
+                brand_name_unique_id uuid NULL,
                 additional_note varchar(500) NULL,
                 enabled bool NULL,
                 au_entry_by uuid NOT NULL,
@@ -676,7 +683,7 @@ CREATE TABLE public.opd_patient_drug_dissease_interact (
                        drug_dissease_interact_id uuid NULL,
                        drug_dissease_interact_item_id uuid NULL,
                        drug_name varchar(200) NULL,
-                       dissease_opd_lookuplist_id uuid NULL,
+                       dissease_opd_lookuplist_id uuid NULL,  /* what does it means */
                        dissease_name varchar(200) NULL,
                        interaction_alert_msg varchar(200) NULL,
                        severiaty_ind int4 NULL,
@@ -738,7 +745,7 @@ CREATE TABLE public.opd_packtype_map_with_dose (
 );
 
 
-CREATE TABLE public.opd_serviceitem (
+CREATE TABLE public.opd_serviceitem (  /* what is the purpose of this table */
     id uuid NOT NULL,
     item_uid varchar(50) NULL,
     item_name varchar(500) NOT NULL,
