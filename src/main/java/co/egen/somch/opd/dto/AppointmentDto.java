@@ -1,6 +1,6 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.enums.AppointmentType;
+import co.egen.somch.opd.enums.AppointmentStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -23,6 +23,7 @@ import java.time.LocalDate;
 public class AppointmentDto {
 
   private String id;
+  private String appointmentId;
   private Integer serialNo;
 
   @NotNull
@@ -31,7 +32,7 @@ public class AppointmentDto {
   private LocalDate appointmentDate;
 
   @Enumerated(EnumType.STRING)
-  private AppointmentType appointmentStatus;
+  private AppointmentStatus appointmentStatus;
 
   private TicketDto ticket;
   @NotEmpty
@@ -48,6 +49,10 @@ public class AppointmentDto {
   @NotEmpty
   private String roomId;
   private String roomName;
+
+  private String chiefComplain;
+  private String priorityId;
+  private String priorityDetail;
 
   public AppointmentDto(String id) {
     this.id = id;

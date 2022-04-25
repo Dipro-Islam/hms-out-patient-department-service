@@ -1,15 +1,17 @@
 package co.egen.somch.opd.entity;
 
-import co.egen.somch.opd.enums.AppointmentType;
+import co.egen.somch.opd.enums.AppointmentStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "opd_patient_appointment")
@@ -38,7 +40,7 @@ public class Appointment extends Auditable {
 
   @Column(name = "appointment_status")
   @Enumerated(EnumType.STRING)
-  private AppointmentType appointmentStatus;
+  private AppointmentStatus appointmentStatus;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "ticket_id", foreignKey = @ForeignKey(name = "fk_opd_appointment_ticket_id"))
@@ -65,7 +67,7 @@ public class Appointment extends Auditable {
   @Column(name = "room_name")
   private String roomName;
 
-  @Column(name = "chief_complain", length = 350)
+  @Column(name = "chief_complain", length = 500)
   private String chiefComplain;
 
   @Column(name = "priority_id")

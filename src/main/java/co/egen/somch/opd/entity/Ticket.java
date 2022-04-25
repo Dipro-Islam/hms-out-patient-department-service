@@ -1,6 +1,6 @@
 package co.egen.somch.opd.entity;
 
-import co.egen.somch.opd.enums.TicketType;
+import co.egen.somch.opd.enums.TicketStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import lombok.experimental.Accessors;
@@ -37,7 +37,7 @@ public class Ticket extends Auditable {
   @Column(name = "department_name")
   private String departmentName;
 
-  @Column(name = "chief_complain", length = 350)
+  @Column(name = "chief_complain", length = 500)
   private String chiefComplain;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
@@ -49,10 +49,7 @@ public class Ticket extends Auditable {
 
   @Column(name = "ticket_type")
   @Enumerated(EnumType.STRING)
-  private TicketType ticketTypeEnumKey;
-
-  @Column(name = "ticket_type_enum_value")
-  private String ticketTypeEnumValue;
+  private TicketStatus ticketStatus;
 
   @OneToMany(mappedBy = "ticket", fetch = FetchType.LAZY)
   private List<Appointment> appointmentList;

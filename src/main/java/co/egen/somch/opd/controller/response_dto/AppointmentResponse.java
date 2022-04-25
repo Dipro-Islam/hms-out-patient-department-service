@@ -1,8 +1,7 @@
 package co.egen.somch.opd.controller.response_dto;
 
 import co.egen.somch.opd.dto.TicketDto;
-import co.egen.somch.opd.entity.Ticket;
-import co.egen.somch.opd.enums.AppointmentType;
+import co.egen.somch.opd.enums.AppointmentStatus;
 import co.egen.somch.opd.enums.PatientRelationTypeEnum;
 import co.egen.somch.opd.enums.PatientTypeEnum;
 import co.egen.somch.opd.enums.RegistrationTypeEnum;
@@ -14,7 +13,8 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import javax.persistence.*;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -28,12 +28,18 @@ public class AppointmentResponse {
   private String id;
   private Integer serialNo;
 
+  private String appointmentId;
+  private String chiefComplain;
+  private String priorityId;
+  private String priorityDetail;
+
+
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate appointmentDate;
 
   @Enumerated(EnumType.STRING)
-  private AppointmentType appointmentStatus;
+  private AppointmentStatus appointmentStatus;
 
   private TicketDto ticket;
   private String ticketId;

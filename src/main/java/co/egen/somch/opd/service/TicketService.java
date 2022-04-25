@@ -8,7 +8,7 @@ import co.egen.somch.opd.dto.TicketDto;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.enums.SortOrder;
 import co.egen.somch.opd.enums.TicketSortKey;
-import co.egen.somch.opd.enums.TicketType;
+import co.egen.somch.opd.enums.TicketStatus;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
@@ -52,8 +52,7 @@ public class TicketService {
 
     ticketDto
       .setTicketId(this.generateTicketId())
-      .setTicketTypeEnumKey(TicketType.VALID)
-      .setTicketTypeEnumValue(TicketType.VALID.getValue());
+      .setTicketStatus(TicketStatus.Valid);
 
     Ticket ticket = TicketTransform.prepareTicket(new Ticket(), ticketDto);
     ticket = ticketRepository.save(ticket);
@@ -102,8 +101,7 @@ public class TicketService {
       ticket.setDepartmentName(ticketDto.getDepartmentName());
       ticket.setChiefComplain(ticketDto.getChiefComplain());
       ticket.setTicketDate(ticketDto.getTicketDate() != null ? ticketDto.getTicketDate() : LocalDate.now());
-      ticket.setTicketTypeEnumKey(ticketDto.getTicketTypeEnumKey());
-      ticket.setTicketTypeEnumValue(ticketDto.getTicketTypeEnumKey() != null ? ticketDto.getTicketTypeEnumKey().getValue() : null);
+      ticket.setTicketStatus(ticketDto.getTicketStatus());
 
       ticket = ticketRepository.save(ticket);
 
@@ -215,7 +213,7 @@ public class TicketService {
   public boolean ticketValidityCheck(Ticket ticket) {
     //todo need to rewrite the service to check ticket Validity
     //Ticket ticket = entityValidationService.validateTicket(ticketId);
-    if (Objects.equals(ticket.getTicketTypeEnumKey(), TicketType.VALID)){
+    if (Objects.equals(ticket.getTicketStatus(), TicketStatus.Valid)){
       return true;
     }
     return false;
