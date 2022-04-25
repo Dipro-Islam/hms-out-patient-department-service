@@ -20,8 +20,7 @@ public class TicketTransform {
       .chiefComplain(ticket.getChiefComplain())
       .ticketDate(ticket.getTicketDate())
       .patientRegId(ticket.getPatientRegId())
-      .ticketTypeEnumKey(ticket.getTicketTypeEnumKey())
-      .ticketTypeEnumValue(ticket.getTicketTypeEnumKey() != null ? ticket.getTicketTypeEnumKey().getValue() : null)
+      .ticketStatus(ticket.getTicketStatus())
       .createdDate(ticket.getCreatedDate())
       .patientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
       .phoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())
@@ -71,8 +70,7 @@ public class TicketTransform {
       .chiefComplain(ticketDto.getChiefComplain())
       .ticketDate(ticketDto.getTicketDate())
       .patientRegId(ticketDto.getPatientRegId())
-      .ticketTypeEnumKey(ticketDto.getTicketTypeEnumKey())
-      .ticketTypeEnumValue(ticketDto.getTicketTypeEnumKey() != null ? ticketDto.getTicketTypeEnumKey().getValue() : null)
+      .ticketStatus(ticketDto.getTicketStatus())
       //.createdDate()
       .patientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
       .phoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())
@@ -120,8 +118,7 @@ public class TicketTransform {
       .setChiefComplain(ticketDto.getChiefComplain())
       .setTicketDate(ticketDto.getTicketDate() != null ? ticketDto.getTicketDate() : LocalDate.now())
       .setPatientRegId(ticketDto.getPatientRegId())
-      .setTicketTypeEnumKey(ticketDto.getTicketTypeEnumKey())
-      .setTicketTypeEnumValue(ticketDto.getTicketTypeEnumValue());
+      .setTicketStatus(ticketDto.getTicketStatus());
     return ticket;
   }
 
@@ -134,8 +131,7 @@ public class TicketTransform {
       .setChiefComplain(ticket.getChiefComplain())
       .setTicketDate(ticket.getTicketDate() != null ? ticket.getTicketDate() : LocalDate.now())
       .setPatientRegId(ticket.getPatientRegId())
-      .setTicketTypeEnumKey(ticket.getTicketTypeEnumKey())
-      .setTicketTypeEnumValue(ticket.getTicketTypeEnumValue());
+      .setTicketStatus(ticket.getTicketStatus());
     return ticketDto;
   }
 }

@@ -1,6 +1,6 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.enums.AppointmentType;
+import co.egen.somch.opd.enums.AppointmentStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -31,7 +31,7 @@ public class AppointmentDto {
   private LocalDate appointmentDate;
 
   @Enumerated(EnumType.STRING)
-  private AppointmentType appointmentStatus;
+  private AppointmentStatus appointmentStatus;
 
   private TicketDto ticket;
   @NotEmpty

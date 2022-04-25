@@ -11,9 +11,8 @@ import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.enums.AppointmentSortKey;
-import co.egen.somch.opd.enums.AppointmentType;
+import co.egen.somch.opd.enums.AppointmentStatus;
 import co.egen.somch.opd.enums.SortOrder;
-import co.egen.somch.opd.proxy.registration_service.dto.EmployeeDepartmentProjection;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
@@ -71,7 +70,7 @@ public class AppointmentService {
           PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
         );
         appointmentDto.setSerialNo(this.getAppointmentSerialNo(appointmentDto));
-        appointmentDto.setAppointmentStatus(AppointmentType.Pending);
+        appointmentDto.setAppointmentStatus(AppointmentStatus.Pending);
 
         Appointment appointment = AppointmentTransform.prepareAppointment(new Appointment(), appointmentDto);
         appointment.setTicket(ticket);
@@ -248,8 +247,8 @@ public class AppointmentService {
             var groupByStatus = abc.getValue().stream()
               .collect(Collectors.groupingBy(item -> item.getAppointmentStatus()));
 
-            var totalPending = groupByStatus.containsKey(AppointmentType.Pending) ? groupByStatus.get(AppointmentType.Pending).size() : 0;
-            var totalPrescribed = groupByStatus.containsKey(AppointmentType.Prescribed) ? groupByStatus.get(AppointmentType.Prescribed).size() : 0;
+            var totalPending = groupByStatus.containsKey(AppointmentStatus.Pending) ? groupByStatus.get(AppointmentStatus.Pending).size() : 0;
+            var totalPrescribed = groupByStatus.containsKey(AppointmentStatus.Prescribed) ? groupByStatus.get(AppointmentStatus.Prescribed).size() : 0;
 
             return AppointmentRoomSummery.builder()
               .roomId(itm.getKey())
@@ -366,9 +365,9 @@ public class AppointmentService {
     }
 */
 
-  private boolean isAppointmentUsed(AppointmentType appointmentType) {
-    return !appointmentType.equals(AppointmentType.Pending)
-      && !appointmentType.equals(AppointmentType.Absent);
+  private boolean isAppointmentUsed(AppointmentStatus appointmentType) {
+    return !appointmentType.equals(AppointmentStatus.Pending)
+      && !appointmentType.equals(AppointmentStatus.Absent);
   }
 
   private Pageable getPageable(AppointmentSearchDto searchDto) {

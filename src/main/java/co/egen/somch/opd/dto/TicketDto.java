@@ -1,6 +1,6 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.enums.TicketType;
+import co.egen.somch.opd.enums.TicketStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,12 +9,10 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import javax.persistence.Column;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import javax.validation.constraints.NotEmpty;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 @Data
 @Builder
@@ -40,9 +38,7 @@ public class TicketDto {
   private String patientRegId;
 
   @Enumerated(EnumType.STRING)
-  private TicketType ticketTypeEnumKey;
-
-  private String ticketTypeEnumValue;
+  private TicketStatus ticketStatus;
 
   public TicketDto(String id) {
     this.id = id;

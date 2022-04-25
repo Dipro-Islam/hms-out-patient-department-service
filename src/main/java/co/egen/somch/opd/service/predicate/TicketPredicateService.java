@@ -13,8 +13,8 @@ public class TicketPredicateService {
   public static Predicate getTicketPredicate(TicketSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
 
-    if (Objects.nonNull(searchDto.getTicketTypeEnumKey())) {
-      builder.and(ticket.ticketTypeEnumKey.eq(searchDto.getTicketTypeEnumKey()));
+    if (Objects.nonNull(searchDto.getTicketStatus())) {
+      builder.and(ticket.ticketStatus.eq(searchDto.getTicketStatus()));
     }
     if (Objects.nonNull(searchDto.getPatientRegId())) {
       builder.and(ticket.patientRegId.containsIgnoreCase(searchDto.getPatientRegId()));
