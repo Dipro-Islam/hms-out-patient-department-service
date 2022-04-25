@@ -23,6 +23,8 @@ public class AppointmentSearchDto {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate endDate;
 
+  private String appointmentId;
+
   private Integer serialNo;
   private String ticketId;
   private List<String> ticketIdList;

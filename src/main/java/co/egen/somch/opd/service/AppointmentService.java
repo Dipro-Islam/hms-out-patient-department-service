@@ -2,6 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
+import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
 import co.egen.somch.opd.controller.response_dto.AppointmentRoomSummery;
@@ -33,6 +34,7 @@ import javax.persistence.EntityManager;
 import java.io.File;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -69,6 +71,9 @@ public class AppointmentService {
         var patientRegInfoDto = this.getPatientRegInfoDto(
           PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
         );
+
+        //todo: need to implement with distributed lock
+        appointmentDto.setAppointmentId(this.generateAppointmentId());
         appointmentDto.setSerialNo(this.getAppointmentSerialNo(appointmentDto));
         appointmentDto.setAppointmentStatus(AppointmentStatus.Pending);
 
@@ -80,6 +85,38 @@ public class AppointmentService {
       } else {
         throw new RuntimeException("Ticket is invalid");
       }
+    }
+  }
+
+  private String generateAppointmentId() {
+    //todo: need to implement with distributed lock
+    synchronized (this) {
+      LocalDate localDate = LocalDate.now();
+      String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
+      String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
+      String appointmentValue = "S" + "01" + year + month;
+      var appointmentDb = this.getFirstTicketByTicketId(appointmentValue);
+      String appointmentIdAuto;
+      if (null != appointmentDb) {
+        appointmentIdAuto = appointmentValue + StringUtil.joinerStringLastPartIncrement(appointmentDb.getAppointmentId(), 7, 1);
+      } else {
+        appointmentIdAuto = appointmentValue + StringUtil.intToZeroAddedString(1, 7);
+      }
+      return appointmentIdAuto;
+    }
+
+  }
+
+  private Appointment getFirstTicketByTicketId(String appointmentValue) {
+    synchronized (this) {
+      final QAppointment appointment = QAppointment.appointment;
+      final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
+      return  query.from(appointment)
+        .where(
+          appointment.appointmentId.like("%" + appointmentValue + "%")
+        )
+        .orderBy(appointment.appointmentId.desc())
+        .fetchFirst();
     }
   }
 

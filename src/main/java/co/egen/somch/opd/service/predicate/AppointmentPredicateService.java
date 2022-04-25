@@ -20,9 +20,14 @@ public class AppointmentPredicateService {
     if (Objects.nonNull(searchDto.getStartDate()) && Objects.nonNull(searchDto.getEndDate())) {
       builder.and(appointment.appointmentDate.between(searchDto.getStartDate(), searchDto.getEndDate()));
     } else {
-      if (StringUtils.isEmpty(searchDto.getTicketId()) && StringUtils.isEmpty(searchDto.getPatientRegId())) {
+      if (StringUtils.isEmpty(searchDto.getTicketId())
+        && StringUtils.isEmpty(searchDto.getPatientRegId())
+        && StringUtils.isEmpty(searchDto.getAppointmentId())) {
         builder.and(appointment.appointmentDate.eq(LocalDate.now()));
       }
+    }
+    if (!StringUtils.isEmpty(searchDto.getAppointmentId())) {
+      builder.and(appointment.appointmentId.containsIgnoreCase(searchDto.getAppointmentId()));
     }
     if (Objects.nonNull(searchDto.getSerialNo())) {
       builder.and(appointment.serialNo.eq(searchDto.getSerialNo()));
@@ -68,6 +73,7 @@ public class AppointmentPredicateService {
     BooleanBuilder orBuilder = new BooleanBuilder();
     if(!StringUtils.isEmpty(searchDto.getSearchTerm())) {
       String searchTerm = searchDto.getSearchTerm();
+      orBuilder.or(appointment.appointmentId.containsIgnoreCase(searchTerm));
       orBuilder.or(appointment.ticketId.containsIgnoreCase(searchTerm));
       orBuilder.or(appointment.departmentName.containsIgnoreCase(searchTerm));
       orBuilder.or(appointment.doctorName.containsIgnoreCase(searchTerm));
