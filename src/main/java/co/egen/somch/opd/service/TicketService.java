@@ -2,9 +2,11 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
+import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.controller.response_dto.TicketResponse;
 import co.egen.somch.opd.dto.TicketDto;
+import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.enums.SortOrder;
 import co.egen.somch.opd.enums.TicketSortKey;
@@ -16,6 +18,7 @@ import co.egen.somch.opd.repository.TicketRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.transform.TicketTransform;
 import com.querydsl.core.types.Predicate;
+import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.springframework.data.domain.*;
@@ -24,10 +27,12 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ResourceUtils;
 
 import javax.imageio.ImageIO;
+import javax.persistence.EntityManager;
 import java.io.File;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
@@ -39,32 +44,60 @@ import static co.egen.somch.opd.service.predicate.TicketPredicateService.getTick
 @AllArgsConstructor
 public class TicketService {
 
+  private final EntityManager entityManager;
   private final TicketRepository ticketRepository;
   private final RegistrationSupport registrationSupport;
   private final ReportService reportService;
   private final EntityValidationService entityValidationService;
 
   public TicketResponse saveTicket(TicketDto ticketDto) {
-    var patientRegInfoDto = this.getPatientRegInfoDto(
-      PatientRegistrationSearch.builder()
-        .patientRegId(ticketDto.getPatientRegId()).build()
-    );
+    synchronized (this) {
+      var patientRegInfoDto = this.getPatientRegInfoDto(
+        PatientRegistrationSearch.builder()
+          .patientRegId(ticketDto.getPatientRegId()).build()
+      );
+      ticketDto
+        .setTicketId(this.generateTicketId())
+        .setTicketStatus(TicketStatus.Valid);
 
-    ticketDto
-      .setTicketId(this.generateTicketId())
-      .setTicketStatus(TicketStatus.Valid);
-
-    Ticket ticket = TicketTransform.prepareTicket(new Ticket(), ticketDto);
-    ticket = ticketRepository.save(ticket);
-
-    return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
+      Ticket ticket = TicketTransform.prepareTicket(new Ticket(), ticketDto);
+      ticket = ticketRepository.save(ticket);
+      return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
+    }
   }
 
   private String generateTicketId() {
-    //todo: need to implement ticket id generate algorithm with distributed lock
-    long currentUnixTimestamp = Instant.now().getEpochSecond();
-    System.out.println(currentUnixTimestamp);
-    return "T"+currentUnixTimestamp;
+    //todo: need to implement with distributed lock
+
+    synchronized (this) {
+      LocalDate localDate = LocalDate.now();
+      String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
+      String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
+      String ticketValue = "T" + "01" + year + month;
+      var ticketDb = this.getFirstTicketByTicketId(ticketValue);
+      String ticketIdAuto;
+      if (null != ticketDb) {
+        ticketIdAuto = ticketValue + StringUtil.joinerStringLastPartIncrement(ticketDb.getTicketId(), 7, 1);
+      } else {
+        ticketIdAuto = ticketValue + StringUtil.intToZeroAddedString(1, 7);
+      }
+      return ticketIdAuto;
+    }
+
+  }
+
+  private Ticket getFirstTicketByTicketId(String ticketValue) {
+    synchronized (this) {
+      final QTicket ticket = QTicket.ticket;
+      final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
+
+      return query.from(ticket)
+        .where(
+          ticket.ticketId.like("%" + ticketValue + "%")
+        )
+        .orderBy(ticket.ticketId.desc())
+        .fetchFirst();
+    }
   }
 
   public TicketResponse getTicketById(String id){
