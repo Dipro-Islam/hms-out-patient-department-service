@@ -1,6 +1,6 @@
 package co.egen.somch.opd.controller.request_dto;
 
-import co.egen.somch.opd.enums.AppointmentType;
+import co.egen.somch.opd.enums.AppointmentStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -26,7 +26,7 @@ public class AppointmentSearchDto {
   private Integer serialNo;
   private String ticketId;
   private List<String> ticketIdList;
-  private AppointmentType appointmentStatus;
+  private AppointmentStatus appointmentStatus;
 
   private String phoneNumber;
   private String patientRegId;

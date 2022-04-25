@@ -1,8 +1,7 @@
 package co.egen.somch.opd.controller.response_dto;
 
 import co.egen.somch.opd.dto.TicketDto;
-import co.egen.somch.opd.entity.Ticket;
-import co.egen.somch.opd.enums.AppointmentType;
+import co.egen.somch.opd.enums.AppointmentStatus;
 import co.egen.somch.opd.enums.PatientRelationTypeEnum;
 import co.egen.somch.opd.enums.PatientTypeEnum;
 import co.egen.somch.opd.enums.RegistrationTypeEnum;
@@ -33,7 +32,7 @@ public class AppointmentResponse {
   private LocalDate appointmentDate;
 
   @Enumerated(EnumType.STRING)
-  private AppointmentType appointmentStatus;
+  private AppointmentStatus appointmentStatus;
 
   private TicketDto ticket;
   private String ticketId;
