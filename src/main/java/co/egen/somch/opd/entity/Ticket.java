@@ -51,9 +51,6 @@ public class Ticket extends Auditable {
   @Enumerated(EnumType.STRING)
   private TicketStatus ticketStatus;
 
-  @Column(name = "ticket_type_enum_value")
-  private String ticketTypeEnumValue;
-
   @OneToMany(mappedBy = "ticket", fetch = FetchType.LAZY)
   private List<Appointment> appointmentList;
 

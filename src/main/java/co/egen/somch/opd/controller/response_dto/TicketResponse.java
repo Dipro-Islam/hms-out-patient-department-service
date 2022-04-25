@@ -1,5 +1,6 @@
 package co.egen.somch.opd.controller.response_dto;
 
+import co.egen.somch.opd.dto.AppointmentDto;
 import co.egen.somch.opd.enums.PatientRelationTypeEnum;
 import co.egen.somch.opd.enums.PatientTypeEnum;
 import co.egen.somch.opd.enums.RegistrationTypeEnum;
@@ -16,6 +17,7 @@ import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @Builder
@@ -38,6 +40,8 @@ public class TicketResponse {
 
   @Enumerated(EnumType.STRING)
   private TicketStatus ticketStatus;
+
+  private List<AppointmentDto> appointmentList;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
