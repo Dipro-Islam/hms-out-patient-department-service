@@ -13,7 +13,8 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import javax.persistence.*;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -26,6 +27,12 @@ public class AppointmentResponse {
 
   private String id;
   private Integer serialNo;
+
+  private String appointmentId;
+  private String chiefComplain;
+  private String priorityId;
+  private String priorityDetail;
+
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")

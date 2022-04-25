@@ -23,6 +23,7 @@ import java.time.LocalDate;
 public class AppointmentDto {
 
   private String id;
+  private String appointmentId;
   private Integer serialNo;
 
   @NotNull
@@ -48,6 +49,10 @@ public class AppointmentDto {
   @NotEmpty
   private String roomId;
   private String roomName;
+
+  private String chiefComplain;
+  private String priorityId;
+  private String priorityDetail;
 
   public AppointmentDto(String id) {
     this.id = id;
