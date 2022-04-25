@@ -3,7 +3,7 @@ package co.egen.somch.opd.controller.response_dto;
 import co.egen.somch.opd.enums.PatientRelationTypeEnum;
 import co.egen.somch.opd.enums.PatientTypeEnum;
 import co.egen.somch.opd.enums.RegistrationTypeEnum;
-import co.egen.somch.opd.enums.TicketType;
+import co.egen.somch.opd.enums.TicketStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -37,8 +37,7 @@ public class TicketResponse {
   private String patientRegId;
 
   @Enumerated(EnumType.STRING)
-  private TicketType ticketTypeEnumKey;
-  private String ticketTypeEnumValue;
+  private TicketStatus ticketStatus;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")

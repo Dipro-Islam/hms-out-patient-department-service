@@ -129,27 +129,6 @@ CREATE TABLE public.opd_drug_drug_interact (
            CONSTRAINT opd_drug_drug_interact_pkey PRIMARY KEY (id)
 );
 
-CREATE TABLE public.opd_itemtype (
- id uuid NOT NULL,
- parent_itemtype_id uuid NULL,
- item_type_name varchar(50) NULL,
- itemtype_uid varchar(200) NULL,
- serial_no char(60) NULL,
- enabled boolean NULL,
- au_entry_by uuid NOT NULL,
- au_entry_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
- au_entry_session varchar(200) NOT NULL,
- au_entry_hospital_id uuid NOT NULL DEFAULT 1,
- au_update_by uuid NULL,
- au_update_at timestamp NULL,
- au_update_session varchar(200) NULL,
- au_update_hospital_id uuid NULL,
- au_sync_hospital_id uuid NULL,
- au_sync_at timestamp NULL,
- CONSTRAINT opd_itemtype_pkey PRIMARY KEY (itemtype_id)
-);
-
-
 
 CREATE TABLE public.opd_prescription (
      id uuid NOT NULL,
@@ -405,6 +384,7 @@ CREATE TABLE public.opd_patient_allergies (
           allergies_severity_text varchar(200) NULL,
           severity_text varchar(200) NULL,
           remarks varchar(200) NULL,
+
           enabled bool NULL,
           au_entry_by uuid NOT NULL,
           au_entry_at timestamp NOT NULL,
@@ -440,6 +420,7 @@ CREATE TABLE public.opd_setup_favorite (
        lookup_id uuid NULL,
        department_status int4 NULL,
        generic_barcode varchar(200) NULL,
+
        enabled bool NULL,
        au_entry_by uuid NOT NULL,
        au_entry_at timestamp NOT NULL,
@@ -556,27 +537,6 @@ CREATE TABLE public.opd_setup_template_medicine (
 );
 
 
-
-CREATE TABLE public.opd_setup_allergies (
-        id bpchar(60) NOT NULL,
-        category_allergies varchar(200) NULL,
-        allergies_name varchar(200) NULL,
-        enabled bool NULL,
-        au_entry_by uuid NOT NULL,
-        au_entry_at timestamp NOT NULL,
-        au_entry_session varchar(200) NOT NULL,
-        au_entry_hospital_id uuid NOT NULL,
-        au_update_by uuid NULL,
-        au_update_at timestamp NULL,
-        au_update_session varchar(200) NULL,
-        au_update_hospital_id uuid NULL,
-        au_sync_hospital_id uuid NULL,
-        au_sync_at timestamp NULL,
-        CONSTRAINT opd_setup_allergies_pkey PRIMARY KEY (id)
-);
-
-
-
 CREATE TABLE public.opd_patient_drug_dissease_interact (
                        id uuid NOT NULL,
                        patient_id uuid NULL,
@@ -606,27 +566,6 @@ CREATE TABLE public.opd_patient_drug_dissease_interact (
 
 );
 
-
-
-CREATE TABLE public.opd_doctor_room_inout_log (
-              id uuid NOT NULL,
-              user_id uuid NULL,
-              room_id uuid NULL,
-              department_id uuid NULL,
-              inout_status int4 NULL,
-              enabled bool NULL,
-              au_entry_by uuid NOT NULL,
-              au_entry_at timestamp NOT NULL,
-              au_entry_session varchar(200) NOT NULL,
-              au_entry_hospital_id uuid NOT NULL,
-              au_update_by uuid NULL,
-              au_update_at timestamp NULL,
-              au_update_session varchar(200) NULL,
-              au_update_hospital_id uuid NULL,
-              au_sync_hospital_id uuid NULL,
-              au_sync_at timestamp NULL,
-              CONSTRAINT opd_doctor_room_inout_log_pkey PRIMARY KEY (id)
-);
 
 CREATE TABLE public.opd_packtype_map_with_dose (
                id uuid NOT NULL,
