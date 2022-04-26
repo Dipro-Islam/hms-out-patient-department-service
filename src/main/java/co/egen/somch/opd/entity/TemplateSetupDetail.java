@@ -13,7 +13,7 @@ import java.time.LocalDate;
 
 
 @Entity
-@Table(name = "opd_setup_template_detail")
+@Table(name = "opd_template_setup_detail")
 @Data
 @Builder
 @Accessors(chain = true)

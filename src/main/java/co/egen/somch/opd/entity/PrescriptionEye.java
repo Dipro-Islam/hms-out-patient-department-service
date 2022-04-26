@@ -10,7 +10,7 @@ import org.hibernate.annotations.GenericGenerator;
 import javax.persistence.*;
 
 @Entity
-@Table(name = "opd_transctional_prescription_eye_info") // transctional spelling mistake : should be transactional
+@Table(name = "opd_prescription_eye")
 @Data
 @Builder
 @Accessors(chain = true)

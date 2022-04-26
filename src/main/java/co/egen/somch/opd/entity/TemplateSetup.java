@@ -12,7 +12,7 @@ import javax.validation.constraints.Size;
 
 
 @Entity
-@Table(name = "opd_setup_template")
+@Table(name = "opd_template_setup")
 @Data
 @Builder
 @Accessors(chain = true)
