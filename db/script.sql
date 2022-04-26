@@ -40,7 +40,7 @@ CREATE TABLE public.opd_setup_lookup_details (
              CONSTRAINT opd_setup_lookup_details_pkey PRIMARY KEY (id)
 );
 
-CREATE TABLE public.opd_setup_lookup_department (
+CREATE TABLE public.opd_setup_lookup_department ( /* what is the purpose of this table */
                 id uuid NOT NULL,
                 lookup_details_id uuid NULL,
                 department_id uuid NULL,
@@ -60,7 +60,7 @@ CREATE TABLE public.opd_setup_lookup_department (
 );
 
 
-CREATE TABLE public.opd_dynamicgroup ( /* what is the purpose of this table */
+CREATE TABLE public.opd_dynamicgroup (
      id uuid NOT NULL,
      dynamicgroup_name varchar(200) NULL,
      dynamicgroup_description varchar(200) NULL,
@@ -80,7 +80,7 @@ CREATE TABLE public.opd_dynamicgroup ( /* what is the purpose of this table */
      CONSTRAINT opd_dynamicgroup_pkey PRIMARY KEY (id)
 );
 
-CREATE TABLE public.opd_dynamicgroup_details ( /* what is the purpose of this table */
+CREATE TABLE public.opd_dynamicgroup_details (
              id uuid NOT NULL,
              dynamicgroup_id uuid NULL,
              details_text varchar(200) NULL,
@@ -103,7 +103,7 @@ CREATE TABLE public.opd_dynamicgroup_details ( /* what is the purpose of this ta
              CONSTRAINT opd_dynamicgroup_details_pkey PRIMARY KEY (id)
 );
 
-CREATE TABLE public.opd_dynamicgroup_details_list ( /* what is the purpose of this table */
+CREATE TABLE public.opd_dynamicgroup_details_list (
                   id uuid NOT NULL,
                   dynamicgroup_details_id uuid NULL, /* what does it means */
                   details_text varchar(200) NULL,
@@ -171,7 +171,7 @@ CREATE TABLE public.opd_drug_drug_interact (
            id char(60) NOT NULL,
            drug_item_id int8 NOT NULL,
            drug_name varchar(200) NOT NULL,
-           interact_drug_item_no_fk int8 NOT NULL,
+           interact_drug_item_no_fk int8 NOT NULL, /* relationship */
            interact_drug_name varchar(200) NOT NULL,
            interaction_alert_msg varchar(200) NULL,
            severiaty_ind int4 NULL,
@@ -190,7 +190,7 @@ CREATE TABLE public.opd_drug_drug_interact (
            CONSTRAINT opd_drug_drug_interact_pkey PRIMARY KEY (id)
 );
 
-CREATE TABLE public.opd_itemtype (
+CREATE TABLE public.opd_itemtype ( /* what is item. example ? */
  id uuid NOT NULL,
  parent_itemtype_id uuid NULL, /* what does it means */
  item_type_name varchar(50) NULL, /* what does it means */
@@ -217,8 +217,8 @@ CREATE TABLE public.opd_patient_appointment (
             department_id uuid NULL,
             department_name varchar(200) NULL,
             room_id uuid NULL,
-            priority_id uuid NULL, /* why it is in appointment */
-            priority_details varchar(200) NULL, /* why it is in appointment */
+            priority_id uuid NULL, /* todo need to add */
+            priority_details varchar(200) NULL,  /* todo need to add */
             room_name varchar(200) NULL,
             age varchar(50) NULL,
             appointment_date timestamp NULL,
@@ -253,7 +253,7 @@ CREATE TABLE public.opd_prescription (
      gender varchar(200) NULL,
      department_id uuid NULL,
      department_name varchar(200) NULL,
-     ipd_indicator uuid NULL,
+     ipd_indicator uuid NULL, /* why it is in opd prescription */
      room_name varchar(500) NULL,
      room_id uuid NULL,
      admission_id uuid NULL,
@@ -262,24 +262,24 @@ CREATE TABLE public.opd_prescription (
      ward_name varchar(200) NULL,
      ward_id uuid NULL,
      continue_ind int4 NULL,
-     prescription_continue_id uuid NULL, /* what does it means */
+     prescription_continue_id uuid NULL, /* what is continue_ind, prescription_continue_id, reffered_prescription_ind, reffered_prescription_id? */
      reffered_prescription_ind int4 NULL,
      reffered_prescription_id uuid NULL,
      note varchar(4000) NULL,
-     disposal varchar(400) NULL,
+     disposal varchar(400) NULL, /* what does it mean? */
      reffered_doctor_id uuid NULL,
      reffered_department_id uuid NULL,
-     diagnosys varchar(2000) NULL,
-     chief_complaints varchar(2000) NULL,
+     diagnosys varchar(2000) NULL, /* lookup/setup */
+     chief_complaints varchar(2000) NULL, /* lookup/setup */
      medication varchar(2000) NULL,
      prescription_status varchar(200) NULL,
      manual_prescription_date date NULL,
      place_of_prescription varchar(200) NULL,
      followup_date date NULL,
      followup_days int4 NULL,
-     followup_days_monitor_unit varchar(60) NULL,
-     disposal_duration int4 NULL,
-     disposal_monitor_unit varchar(60) NULL,
+     followup_days_monitor_unit varchar(60) NULL, /* what does it mean? */
+     disposal_duration int4 NULL, /* what does it mean? */
+     disposal_monitor_unit varchar(60) NULL, /* what does it mean? */
      sms_send_indicator int4 NULL, /* why it is in prescription */
      reffered_hospital_name varchar(200) NULL,
      reffered_hospital_id uuid NULL,
@@ -302,7 +302,7 @@ CREATE TABLE public.opd_prescription (
 CREATE TABLE public.opd_prescription_details (
              id uuid NOT NULL,
              prescription_id uuid NULL,
-             adimission_id uuid NULL,
+             adimission_id uuid NULL,  /* ipd adimission_id why it is in details */
              head_id bpchar(60) NULL, /* what does it means */
              prescrition_data varchar(500) NULL,
              findings varchar(500) NULL,

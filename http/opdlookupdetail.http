@@ -1,0 +1,44 @@
+###
+GET http://localhost:9009/opd-service/api/v1/opd/lookup-detail/1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###
+GET http://localhost:9009/opd-service/api/v1/opd/lookup-detail/4
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###
+POST http://localhost:9009/opd-service/api/v1/opd/lookup-detail/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page":0,
+  "size":10,
+  "defaultIndicator":true,
+  "sortKey":"lookupDetail.name",
+  "sortOrder":"ascending"
+}
+
+###
+POST http://localhost:9009/opd-service/api/v1/opd/lookup-detail/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "defaultIndicator":true,
+  "size":10
+}
+
+###
+POST http://localhost:9009/opd-service/api/v1/opd/lookup-detail/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "defaultIndicator":true,
+  "name":"headache",
+  "page":0
+}
+
