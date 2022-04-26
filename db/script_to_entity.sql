@@ -1,86 +1,6 @@
 
-CREATE TABLE public.opd_dynamicgroup (
-     id uuid NOT NULL,
-     dynamicgroup_name varchar(200) NULL,
-     dynamicgroup_description varchar(200) NULL,
-     serial_no int4 NULL,
-     dynamicgroup_type varchar(200) NULL,
-     enabled boolean NULL,
-     au_entry_by uuid NOT NULL,
-     au_entry_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-     au_entry_session varchar(200) NOT NULL,
-     au_entry_hospital_id uuid NOT NULL,
-     au_update_by uuid NULL,
-     au_update_at timestamp NULL,
-     au_update_session varchar(200) NULL,
-     au_update_hospital_id uuid NULL,
-     au_sync_hospital_id uuid NULL,
-     au_sync_at timestamp NULL,
-     CONSTRAINT opd_dynamicgroup_pkey PRIMARY KEY (id)
-);
 
-CREATE TABLE public.opd_dynamicgroup_details (
-             id uuid NOT NULL,
-             dynamicgroup_id uuid NULL,
-             details_text varchar(200) NULL,
-             text_description varchar(200) NULL,
-             serial_no int4 NULL,
-             default_indicator int4 NULL,
-             value_type_indicator int4 NULL,
-             dynamicgroup_details_parent_id uuid NULL,
-             enabled boolean NULL,
-             au_entry_by uuid NOT NULL,
-             au_entry_at timestamp(0) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-             au_entry_session varchar(200) NOT NULL,
-             au_entry_hospital_id uuid NOT NULL,
-             au_update_by uuid NULL,
-             au_update_at timestamp(0) NULL,
-             au_update_session varchar(200) NULL,
-             au_update_hospital_id uuid NULL,
-             au_sync_hospital_id uuid NULL,
-             au_sync_at timestamp(0) NULL,
-             CONSTRAINT opd_dynamicgroup_details_pkey PRIMARY KEY (id)
-);
 
-CREATE TABLE public.opd_dynamicgroup_details_list (
-                  id uuid NOT NULL,
-                  dynamicgroup_details_id uuid NULL,
-                  details_text varchar(200) NULL,
-                  details_text_description varchar(200) NULL,
-                  serial_no int4 NULL,
-                  default_indicator int4 NULL,
-                  enabled boolean NULL,
-                  au_entry_by uuid NOT NULL,
-                  au_entry_at timestamp(0) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-                  au_entry_session varchar(200) NOT NULL,
-                  au_entry_hospital_id uuid NOT NULL,
-                  au_update_by uuid NULL,
-                  au_update_at timestamp(0) NULL,
-                  au_update_session varchar(200) NULL,
-                  au_update_hospital_id uuid NULL,
-                  au_sync_hospital_id uuid NULL,
-                  au_sync_at timestamp(0) NULL,
-                  CONSTRAINT opd_dynamicgroup_details_list_pkey PRIMARY KEY (id)
-);
-
-CREATE TABLE public.opd_dynamicgroup_su (
-        id uuid NOT NULL,
-        dynamicgroup_id uuid NULL,
-        department_id uuid NULL,
-        serial_no int4 NULL,
-        enabled boolean NULL,
-        au_entry_by uuid NOT NULL,
-        au_entry_at timestamp(0) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        au_entry_session varchar(200) NOT NULL,
-        au_entry_hospital_id uuid NOT NULL,
-        au_update_by uuid NULL,
-        au_update_at timestamp(0) NULL,
-        au_update_session varchar(200) NULL,
-        au_update_hospital_id uuid NULL,
-        au_sync_hospital_id uuid NULL,
-        au_sync_at timestamp(0) NULL,
-        CONSTRAINT opd_dynamicgroup_su_pkey PRIMARY KEY (id)
-);
 
 
 CREATE TABLE public.opd_drug_dissease_interact (
@@ -253,6 +173,7 @@ CREATE TABLE public.opd_prescription_medicine (
               mix_med_group_sequence int4 NULL,
               ot_note_type varchar(60) NULL,
               ot_request_id uuid NULL,
+
               enabled bool NULL,
               au_entry_by uuid NOT NULL,
               au_entry_at timestamp NOT NULL,
