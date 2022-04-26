@@ -13,7 +13,7 @@ import javax.validation.constraints.Size;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "opd_serviceitem")
+@Table(name = "opd_item_detail")
 @Data
 @Builder
 @Accessors(chain = true)
