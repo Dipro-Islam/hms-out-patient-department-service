@@ -13,7 +13,7 @@ public class OpdLookupPredicateService {
         BooleanBuilder builder = new BooleanBuilder();
 
         if (!StringUtils.isEmpty(searchDto.getName())) {
-            builder.and(lookup.name.eq(searchDto.getName()));
+            builder.and(lookup.name.containsIgnoreCase(searchDto.getName()));
         }
         if (!StringUtils.isEmpty(searchDto.getParentId())) {
             builder.and(lookup.parentOpdLookupId.eq(searchDto.getParentId()));
