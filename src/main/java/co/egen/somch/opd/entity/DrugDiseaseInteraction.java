@@ -8,6 +8,7 @@ import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
+import java.util.List;
 
 
 @Entity
@@ -33,10 +34,8 @@ public class DrugDiseaseInteraction extends Auditable {
     @Column(name = "drug_item_id", insertable = false, updatable = false)
     private String drugItemId;
 
-
     @Column(name = "drug_name")
     private String drugName;
-
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "disease_id",
@@ -58,7 +57,7 @@ public class DrugDiseaseInteraction extends Auditable {
     @Column(name = "severity_text")
     private String severityText ;
 
-
-
+  @OneToMany(mappedBy = "drugDiseaseInteraction", fetch = FetchType.LAZY)
+  private List<PatientDrugDiseasesInteraction> patientDrugDiseasesInteractionList;
 
 }

@@ -9,6 +9,7 @@ import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
+import java.util.List;
 
 @Entity
 @Table(name = "opd_dynamic_group_detail_relation")
@@ -42,4 +43,7 @@ public class DynamicGroupDetailRelation extends Auditable {
 
   @Column(name = "default_indicator")
   private Boolean defaultIndicator;
+
+  @OneToMany(mappedBy = "dynamicGroupDetailRelation", fetch = FetchType.LAZY)
+  private List<PhysicalFinding> physicalFindingList;
 }

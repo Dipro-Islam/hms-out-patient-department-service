@@ -11,114 +11,124 @@ import org.hibernate.annotations.GenericGenerator;
 import javax.persistence.*;
 
 @Entity
-@Table(name = "opd_prescription_medicine_info")
+@Table(name = "opd_prescription_medicine")
 @Data
 @Builder
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-
 public class PrescriptionMedicine extends Auditable {
 
-    @Id
-    @GeneratedValue(generator = "uuid")
-    @GenericGenerator(name = "uuid", strategy = "uuid2")
-    private String id;
+  @Id
+  @GeneratedValue(generator = "uuid")
+  @GenericGenerator(name = "uuid", strategy = "uuid2")
+  private String id;
 
-    @Column(name = "prescription_id")
-    private String prescriptionId; //todo
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_medicine_prescription_id"))
+  private Prescription prescription;
 
-    @Column(name = "admission_id")
-    private String admissionId;
+  @Column(name = "prescription_id", insertable = false, updatable = false)
+  private String prescriptionId;
 
-    @Column(name = "item_id")
-    private String itemId;
+  @Column(name = "admission_id")
+  private String admissionId;
 
-    @Column(name = "item_name")
-    private String itemName;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "item_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_medicine_item_id"))
+  private ItemDetail itemDetail;
 
-    @Column(name = "pack_type")
-    private String packType;
+  @Column(name = "item_id", insertable = false, updatable = false)
+  private String itemDetailId;
 
-    @Column(name = "dosage")
-    private String dosage;
+  @Column(name = "item_name")
+  private String itemName;
 
-    @Column(name = "duration")
-    private String duration;
+  @Column(name = "pack_type")
+  private String packType;
 
-    @Column(name = "brand_id")
-    private String brandId;
+  @Column(name = "dosage", length = 1000)
+  private String dosage;
 
-    @Column(name = "brand_name")
-    private String brandName;
+  @Column(name = "duration", length = 1000)
+  private String duration;
 
-    @Column(name = "in_report_serial")
-    private String inReportSerial;
+  @Column(name = "brand_id")
+  private String brandId;
 
-    @Column(name = "quantity")
-    private String quantity;
+  @Column(name = "brand_name")
+  private String brandName;
 
-    @Column(name = "medicine_comment")
-    private String medicineComment;
+  @Column(name = "in_report_serial")
+  private String inReportSerial;
 
-    @Column(name = "relation_with_meal")
-    private String relationWithMeal;
+  @Column(name = "quantity")
+  private String quantity;
 
-    @Column(name = "route")
-    private String route;
+  @Column(name = "medicine_comment")
+  private String medicineComment;
 
-    @Column(name = "strength")
-    private String strength;
+  @Column(name = "relation_with_meal")
+  private String relationWithMeal;
 
-    @Column(name = "continue_indicator")
-    private String continueIndicator;
+  @Column(name = "route")
+  private String route;
 
-    @Column(name = "duration_comment")
-    private String durationComment;
+  @Column(name = "strength")
+  private String strength;
 
-    @Column(name = "duration_monitor_unit")
-    private String durationMonitorUnit;
+  @Column(name = "continue_indicator")
+  private String continueIndicator;
 
-    @Column(name = "medicine_status")
-    private String medicineStatus;
+  @Column(name = "duration_comment")
+  private String durationComment;
 
-    @Column(name = "mix_medicine_indicator")
-    private String mixMedicineIndicator;
+  @Column(name = "duration_measurement_unit")
+  private String durationMeasurementUnit;
 
-    @Column(name = "doctor_id")
-    private String doctorId;  // todo
+  @Column(name = "medicine_delivery_status")
+  private String medicineDeliveryStatus;
 
-    @Column(name = "doctor_name")
-    private String doctorName;
+  @Column(name = "mix_medicine_indicator")
+  private String mixMedicineIndicator;
 
-    @Column(name = "ipd_nurse_entry_indicator")
-    private String ipdNurseEntryIndicator;
+  @Column(name = "mix_medicine_group")
+  private String mixMedicineGroup;
 
-    @Column(name = "nurse_person_id")
-    private String nursePersonId; // todo
+  @Column(name = "doctor_id")
+  private String doctorId;
 
-    @Column(name = "nurse_name")
-    private String nurseName;
+  @Column(name = "doctor_name")
+  private String doctorName;
 
-    @Column(name = "single_medicine_quantity_ind")
-    private String singleMedicineQuantityInd;
+  @Column(name = "nurse_entry_indicator")
+  private String nurseEntryIndicator;
 
-    @Column(name = "multi_dose_indicator")
-    private String multiDoseIndicator;
+  @Column(name = "nurse_id")
+  private String nurseId;
 
-    @Column(name = "additional_note")
-    private String additionalNote;
+  @Column(name = "nurse_name")
+  private String nurseName;
 
-    @Column(name = "mix_med_group_no")
-    private String mixMedGroupNo;
+  @Column(name = "single_medicine_quantity_ind")
+  private String singleMedicineQuantityInd;
 
-    @Column(name = "mix_med_group_sequence")
-    private String mixMedGroupSequence;
+  @Column(name = "multi_dose_indicator")
+  private String multiDoseIndicator;
 
-    @Column(name = "ot_note_type")
-    private String otNoteType;
+  @Column(name = "additional_note")
+  private String additionalNote;
 
-    @Column(name = "ot_request_id")
-    private String otRequestId;
+  @Column(name = "mix_med_group_no")
+  private String mixMedGroupNo;
+
+  @Column(name = "mix_med_group_sequence")
+  private String mixMedGroupSequence;
+
+  @Column(name = "ot_note_type")
+  private String otNoteType;
+
+  @Column(name = "ot_request_id")
+  private String otRequestId;
 
 }

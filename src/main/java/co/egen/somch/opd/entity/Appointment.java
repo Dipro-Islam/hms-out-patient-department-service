@@ -12,6 +12,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 @Table(name = "opd_patient_appointment")
@@ -81,4 +82,10 @@ public class Appointment extends Auditable {
   }
 
   //todo: need to update opd service(department, doctor, room in appointment) when update in registration service
+
+  @OneToMany(mappedBy = "appointment", fetch = FetchType.LAZY)
+  private List<Prescription> prescriptionList;
+
+
+
 }

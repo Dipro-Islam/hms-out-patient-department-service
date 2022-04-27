@@ -37,5 +37,8 @@ public class OpdLookupDetailDepartment extends Auditable {
   @Column(name = "department_name")
   private String departmentName;
 
+  @Column(name = "default_indicator")
+  private Boolean defaultIndicator;
+
   //todo: need to update opd service(department) when update in registration service
 }

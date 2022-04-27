@@ -9,6 +9,7 @@ import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
 import javax.validation.constraints.Size;
+import java.util.List;
 
 
 @Entity
@@ -26,49 +27,47 @@ public class TemplateSetup extends Auditable {
 	private String id;
 	
 	@Column(name = "template_link")
-	@Size(max = 200)
 	private String templateLink;
 	
-	@Column(name = "template_name")
-	@Size(max = 200)
-	private String templateName;
+	@Column(name = "name")
+	private String name;
 	
 	@Column(name = "template_type")
-	@Size(max = 200)
 	private String templateType;
 	
 	@Column(name = "department_id")
 	private String departmentId;
 	
 	@Column(name = "doctor_room_log_id")
-	private String doctorRoomLogId;
+	private String doctorRoomLogId;//todo: need to add relation?
 	
 	@Column(name = "ipd_indicator")
-	private Integer ipdIndicator;
+	private Boolean ipdIndicator;
 	
 	@Column(name = "dental_treatment")
-	@Size(max = 200)
 	private String dentalTreatment;
 	
 	@Column(name = "discharge_indicator")
-	private Integer dischargeIndicator;
+	private Boolean dischargeIndicator;
 	
 	@Column(name = "ot_note_indicator")
-	private Integer otNoteIndicator;
+	private Boolean otNoteIndicator;
 	
-	@Column(name = "discharge_note")
-	@Size(max = 200)
+	@Column(name = "discharge_note", length = 500)
 	private String dischargeNote;
 	
-	@Column(name = "pre_ot_note")
-	@Size(max = 200)
+	@Column(name = "pre_ot_note", length = 500)
 	private String preOtNote;
 	
-	@Column(name = "post_ot_note")
-	@Size(max = 200)
+	@Column(name = "post_ot_note", length = 500)
 	private String postOtNote;
 	
 	@Column(name = "global_indicator")
-	private Integer globalIndicator;
-	
+	private Boolean globalIndicator;
+
+  @OneToMany(mappedBy = "templateSetup", fetch = FetchType.LAZY)
+  private List<TemplateSetupDetail> templateSetupDetailList;
+
+  @OneToMany(mappedBy = "templateSetup", fetch = FetchType.LAZY)
+  private List<TemplateSetupMedicine> templateSetupMedicineList;
 }

@@ -8,6 +8,7 @@ import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
+import java.util.List;
 
 @Entity
 @Table(name = "opd_allergy")
@@ -29,4 +30,6 @@ public class AllergySetup extends Auditable {
   @Column(name = "category_allergy")
   private String categoryAllergy;
 
+  @OneToMany(mappedBy = "allergySetup", fetch = FetchType.LAZY)
+  private List<PatientAllergy> patientAllergyList;
 }

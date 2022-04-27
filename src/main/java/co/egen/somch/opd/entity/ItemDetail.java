@@ -11,6 +11,7 @@ import org.hibernate.annotations.GenericGenerator;
 import javax.persistence.*;
 import javax.validation.constraints.Size;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "opd_item_detail")
@@ -25,20 +26,14 @@ public class ItemDetail {
 	@GeneratedValue(generator = "uuid")
 	@GenericGenerator(name = "uuid", strategy = "uuid2")
 	private String id;
-	
-	@Column(name = "item_uid")
-	@Size(max = 50)
-	private String itemUid;
-	
-	@Column(name = "item_name", columnDefinition="text")
-	@Size(max = 500)
+
+	@Column(name = "item_name", length = 500)
 	private String itemName;
 	
 	@Column(name = "department_id")
 	private String departmentId;
 	
 	@Column(name = "active_status")
-	@Size(max = 60)
 	private String activeStatus;
 	
 	@Column(name = "sales_price")
@@ -129,7 +124,6 @@ public class ItemDetail {
 	private Integer daycareInd;
 	
 	@Column(name = "test_short_name")
-	@Size(max = 60)
 	private String testShortName;
 
 	@Column(name = "sam_id")
@@ -147,8 +141,7 @@ public class ItemDetail {
 	@Column(name = "test_method", columnDefinition="text")
 	private String testMethod;
 
-	@Column(name = "report_header")
-	@Size(max = 500)
+	@Column(name = "report_header", length = 500)
 	private String reportHeader;
 
 	@Column(name = "note", columnDefinition="text")
@@ -167,7 +160,6 @@ public class ItemDetail {
 	private String scInstructions;
 
 	@Column(name = "sc_min_volume")
-	@Size(max = 50)
 	private String scMinVolume;
 
 	@Column(name = "report_group")
@@ -195,7 +187,6 @@ public class ItemDetail {
 	private String woConsdSample;
 
 	@Column(name = "package_type")
-	@Size(max = 3)
 	private String packageType;
 
 	@Column(name = "default_discount_pct")
@@ -223,21 +214,18 @@ public class ItemDetail {
 	private Integer vacInfAgeBelow;
 
 	@Column(name = "vac_inf_age_below_type")
-	@Size(max = 60)
 	private String vacInfAgeBelowType;
 
 	@Column(name = "vac_inf_age_high")
 	private Integer vacInfAgeHigh;
 
 	@Column(name = "vac_inf_age_high_type")
-	@Size(max = 60)
 	private String vacInfAgeHighType;
 
 	@Column(name = "vac_chd_age_below")
 	private Integer vacChdAgeBelow;
 
 	@Column(name = "vac_chd_age_below_type")
-	@Size(max = 60)
 	private String vacChdAgeBelowType;
 
 	@Column(name = "vac_chd_age_high")
@@ -256,7 +244,6 @@ public class ItemDetail {
 	private Integer vacAdlAgeHigh;
 
 	@Column(name = "vac_adl_age_high_type")
-	@Size(max = 60)
 	private String vacAdlAgeHighType;
 
 	@Column(name = "daycare_service_type")
@@ -278,7 +265,6 @@ public class ItemDetail {
 	private LocalDateTime pkgExpDt;
 
 	@Column(name = "pkg_type_c_g")
-	@Size(max = 60)
 	private String pkgTypeCG;
 
 	@Column(name = "pkg_out_lh")
@@ -327,7 +313,6 @@ public class ItemDetail {
 	private Integer uocNo;
 
 	@Column(name = "sp_type")
-	@Size(max = 60)
 	private String spType;
 
 	@Column(name = "lvl_no")
@@ -337,15 +322,12 @@ public class ItemDetail {
 	private Integer initialPrice;
 
 	@Column(name = "brand")
-	@Size(max = 50)
 	private String brand;
 
 	@Column(name = "model_info")
-	@Size(max = 50)
 	private String modelInfo;
 
 	@Column(name = "origin")
-	@Size(max = 50)
 	private String origin;
 
 	@Column(name = "cost_per")
@@ -376,7 +358,6 @@ public class ItemDetail {
 	private Integer wastageInd;
 
 	@Column(name = "batch_issue_type")
-	@Size(max = 60)
 	private String batchIssueType;
 
 	@Column(name = "pur_account_id")
@@ -401,7 +382,6 @@ public class ItemDetail {
 	private Integer pdUnitOfMeasureId;
 
 	@Column(name = "pack_id")
-	@Size(max = 60)
 	private String packId;
 
 	@Column(name = "reference_company_no")
@@ -423,7 +403,6 @@ public class ItemDetail {
 	private Double discountPer;
 
 	@Column(name = "hs_code")
-	@Size(max = 100)
 	private String hsCode;
 
 	@Column(name = "trade_item_ind")
@@ -469,30 +448,24 @@ public class ItemDetail {
 	private Integer exceptionalItemInd;
 
 	@Column(name = "item_uom_name")
-	@Size(max = 200)
 	private String itemUomName;
 
 	@Column(name = "item_type")
-	@Size(max = 200)
 	private String itemType;
 
 	@Column(name = "su_name")
-	@Size(max = 200)
 	private String suName;
 
 	@Column(name = "item_category")
-	@Size(max = 100)
 	private String itemCategory;
 
 	@Column(name = "pack_type")
-	@Size(max = 50)
 	private String packType;
 
 	@Column(name = "generic_name", columnDefinition = "text")
 	private String genericName;
 
 	@Column(name = "route_name")
-	@Size(max = 30)
 	private String routeName;
 
 	@Column(name = "route_name_nls")
@@ -520,9 +493,24 @@ public class ItemDetail {
 	private Integer medPower;
 
 	@Column(name = "med_unit")
-	@Size(max = 20)
 	private String medUnit;
 
+  @OneToMany(mappedBy = "itemDetail", fetch = FetchType.LAZY)
+  private List<PrescriptionMedicine> prescriptionMedicineList;
 
+  @OneToMany(mappedBy = "itemDetail", fetch = FetchType.LAZY)
+  private List<TemplateSetupMedicine> templateSetupMedicineList;
+
+  @OneToMany(mappedBy = "itemDetail", fetch = FetchType.LAZY)
+  private List<DrugDiseaseInteraction> drugDiseaseInteractionList;
+
+  @OneToMany(mappedBy = "itemDetailDrug", fetch = FetchType.LAZY)
+  private List<DrugDrugInteraction> drugDrugInteractionListDrug;
+
+  @OneToMany(mappedBy = "itemDetailInteractDrug", fetch = FetchType.LAZY)
+  private List<DrugDrugInteraction> drugDrugInteractionListInteractDrug;
+
+  @OneToMany(mappedBy = "itemDetail", fetch = FetchType.LAZY)
+  private List<PatientDrugDiseasesInteraction> patientDrugDiseasesInteractionList;
 
 }

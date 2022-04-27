@@ -8,6 +8,7 @@ import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
+import java.util.List;
 
 @Entity
 @Table(name = "opd_lookup")
@@ -36,4 +37,6 @@ public class OpdLookup extends Auditable {
   @Column(name = "parent_id", insertable = false, updatable = false)
   private String parentOpdLookupId;
 
+  @OneToMany(mappedBy = "opdLookup", fetch = FetchType.LAZY)
+  private List<OpdLookupDetail> opdLookupDetailList;
 }

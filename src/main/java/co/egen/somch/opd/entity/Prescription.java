@@ -1,5 +1,6 @@
 package co.egen.somch.opd.entity;
 
+import co.egen.somch.opd.enums.PrescriptionStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -10,6 +11,8 @@ import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
+import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 @Table(name = "opd_prescription")
@@ -19,136 +22,174 @@ import javax.persistence.*;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Prescription extends Auditable {
-    @Id
-    @GeneratedValue(generator = "uuid")
-    @GenericGenerator(name = "uuid", strategy = "uuid2")
-    private String id;
+  @Id
+  @GeneratedValue(generator = "uuid")
+  @GenericGenerator(name = "uuid", strategy = "uuid2")
+  private String id;
 
-    @Column(name = "prescription_uid")
-    private String prescriptionUID;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "appointment_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_appointment_id"))
+  private Appointment appointment;
 
-    @Column(name = "appointment_id")
-    private String appointmentId;  // todo
+  @Column(name = "appointment_id", insertable = false, updatable = false)
+  private String appointmentId;
 
-    @Column(name = "doctor_id")
-    private String doctorId;  // todo
+  @Column(name = "doctor_id")
+  private String doctorId;
 
-    @Column(name = "doctor_name")
-    private String doctorName;
+  @Column(name = "doctor_name")
+  private String doctorName;
 
-    @Column(name = "patient_id")
-    private String patientId;   // todo
+  @Column(name = "patient_id")
+  private String patientId;
 
-    @Column(name = "patient_name")
-    private String patientName;
+  @Column(name = "patient_name")
+  private String patientName;
 
-    @Column(name = "age")
-    private String age;
+  @Column(name = "dob")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate dob;
 
-    @Column(name = "gender")
-    private String gender;
+  @Column(name = "gender")
+  private String gender;
 
-    @Column(name = "department_id")
-    private String departmentId;  // todo
+  @Column(name = "department_id")
+  private String departmentId;
 
-    @Column(name = "department_name")
-    private String departmentName;
+  @Column(name = "department_name")
+  private String departmentName;
 
-    @Column(name = "ipd_indicator")
-    private Integer ipdIndicator;
+  @Column(name = "ipd_indicator")
+  private Integer ipdIndicator;
 
-    @Column(name = "room_name")
-    private String roomName;
+  @Column(name = "room_name")
+  private String roomName;
 
-    @Column(name = "room_id")
-    private String roomId;  // to do
+  @Column(name = "room_id")
+  private String roomId;
 
-    @Column(name = "admission_id")
-    private String admissionId;  // todo
+  @Column(name = "admission_id")
+  private String admissionId;
 
-    @Column(name = "bed_id")
-    private String bedId;  // to do
+  @Column(name = "bed_id")
+  private String bedId;
 
-    @Column(name = "bed_name")
-    private String bedName;
+  @Column(name = "bed_name")
+  private String bedName;
 
-    @Column(name = "ward_name")
-    private String wardName;
+  @Column(name = "ward_name")
+  private String wardName;
 
-    @Column(name = "ward_id")
-    private String wardId;  // todo
+  @Column(name = "ward_id")
+  private String wardId;
 
-    @Column(name = "continue_ind")
-    private Integer continueInd;
+  @Column(name = "continue_indicator")
+  private Integer continueIndicator;
 
-    @Column(name = "prescription_continue_id")
-    private String prescriptionContinueId; // todo
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "prescription_continue_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_prescription_continue_id"))
+  private Prescription prescriptionContinue;
 
-    @Column(name = "referred_prescription_ind")
-    private Integer referredPrescriptionInd;
+  @Column(name = "prescription_continue_id", insertable = false, updatable = false)
+  private String prescriptionContinueId;
 
-    @Column(name = "referred_prescription_id")
-    private String referredPrescriptionId; // todo
+  @Column(name = "referred_prescription_indicator")
+  private Integer referredPrescriptionIndicator;
 
-    @Column(name = "note")
-    private String note;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "referred_prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_referred_prescription_id"))
+  private Prescription referredPrescription;
 
-    @Column(name = "disposal")
-    private String disposal;
+  @Column(name = "referred_prescription_id", insertable = false, updatable = false)
+  private String referredPrescriptionId;
 
-    @Column(name = "referred_doctor_id")
-    private String referredDoctorId;  // todo
+  @Column(name = "note")
+  private String note;
 
-    @Column(name = "referred_department_id")
-    private String referredDepartmentId; // todo
+  @Column(name = "disposal")
+  private String disposal;
 
-    @Column(name = "diagnosis")
-    private String diagnosis;
+  @Column(name = "referred_doctor_id")
+  private String referredDoctorId;
 
-    @Column(name = "chief_complaints")
-    private String chiefComplaints;
+  @Column(name = "referred_doctor_name")
+  private String referredDoctorName;
 
-    @Column(name = "medication")
-    private String medication;
+  @Column(name = "referred_department_id")
+  private String referredDepartmentId;
 
-    @Column(name = "prescription_status")
-    private String prescriptionStatus;
+  @Column(name = "referred_department_name")
+  private String referredDepartmentName;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    @Column(name = "manualPrescriptionDate")
-    private String manualPrescriptionDate;
+  @Column(name = "diagnosis")
+  private String diagnosis;
 
-    @Column(name = "place_of_prescription")
-    private String placeOfPrescription;
+  @Column(name = "chief_complaints")
+  private String chiefComplaints;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    @Column(name = "followup_date")
-    private String followupDate;
+  @Column(name = "medication")
+  private String medication;
 
-    @Column(name = "followup_days")
-    private Integer followupDays;
+  @Column(name = "prescription_status", nullable = false)
+  @Enumerated(EnumType.STRING)
+  private PrescriptionStatus prescriptionStatus;
 
-    @Column(name = "followup_days_monitor_unit")
-    private String followupDaysMonitorUnit;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  @Column(name = "manualPrescriptionDate")
+  private String manualPrescriptionDate;
 
-    @Column(name = "disposal_duration")
-    private Integer disposalDuration;
+  @Column(name = "place_of_prescription")
+  private String placeOfPrescription;
 
-    @Column(name = "disposal_monitor_unit")
-    private String disposalMonitorUnit;
+  @Column(name = "followup_date")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private String followupDate;
 
-    @Column(name = "sms_send_indicator")
-    private Integer smsSendIndicator;
+  @Column(name = "followup_duration")
+  private Integer followup_duration;
 
-    @Column(name = "referred_hospital_name")
-    private String referredHospitalName;
+  @Column(name = "followup_measurement_unit")
+  private String followupMeasurementUnit;
 
-    @Column(name = "referred_hospital_id")
-    private String referredHospitalId;
+  @Column(name = "disposal_duration")
+  private Integer disposalDuration;
 
-    @Column(name = "care_of")
-    private String careOf;
+  @Column(name = "disposal_measurement_unit")
+  private String disposalMeasurementUnit;
 
+  @Column(name = "sms_send_indicator")
+  private Integer smsSendIndicator;
+
+  @Column(name = "referred_hospital_name")
+  private String referredHospitalName;
+
+  @Column(name = "referred_hospital_id")
+  private String referredHospitalId;
+
+  @Column(name = "care_of")
+  private String careOf;
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PrescriptionDetail> prescriptionDetailList;
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PrescriptionMedicine> prescriptionMedicineList;
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PrescriptionEye> prescriptionEyeList;
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PhysicalFinding> physicalFindingList;
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PatientVital> patientVitalList;
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PatientAllergy> patientAllergyList;
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PatientDrugDiseasesInteraction> patientDrugDiseasesInteractionList;
 }

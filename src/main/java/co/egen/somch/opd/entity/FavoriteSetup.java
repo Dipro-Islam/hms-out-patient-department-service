@@ -8,10 +8,10 @@ import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
-import javax.validation.constraints.Size;
+
 
 @Entity
-@Table(name = "opd_setup_favorite")
+@Table(name = "opd_favorite_setup")
 @Data
 @Builder
 @Accessors(chain = true)
@@ -24,54 +24,50 @@ public class FavoriteSetup extends Auditable {
 	@GenericGenerator(name = "uuid", strategy = "uuid2")
 	private String id;
 
-	@Column(name = "opd_favorite_name")
-	@Size(max = 50)
-	private String opdFavoriteName;
+	@Column(name = "name")
+	private String name;
 
 	@Column(name = "department_id")
 	private String departmentId;
+
+	@Column(name = "department_name")
+	private String departmentName;
 
 	@Column(name = "doctor_id")
 	private String doctorId;
 
 	@Column(name = "favourite_item_id")
-	private String favouriteItemId;
+	private String favouriteItemId;//lookup
 
-	@Column(name = "favourite_value", columnDefinition="text")
-	@Size(max = 500)
+	@Column(name = "favourite_value", length = 500)
 	private String favouriteValue;
 
 	@Column(name = "brand_name_id")
-	private String brandNameId;
+	private String brandNameId;// todo relation?
 
-	@Column(name = "dosage", columnDefinition="text")
-	@Size(max = 500)
+	@Column(name = "dosage", length = 1000)
 	private String dosage;
 
-	@Column(name = "duration", columnDefinition="text")
-	@Size(max = 500)
+	@Column(name = "duration", length = 1000)
 	private String duration;
 
-	@Column(name = "medicine_instruction", columnDefinition="text")
-	@Size(max = 500)
+	@Column(name = "medicine_instruction", length = 500)
 	private String medicineInstruction;
 
-	@Column(name = "route", columnDefinition="text")
-	@Size(max = 500)
+	@Column(name = "route", length = 500)
 	private String route;
 
 	@Column(name = "continue_indicator")
-	private Integer continueIndicator;
+	private Boolean continueIndicator;
 
 	@Column(name = "item_quantity")
 	private Double itemQuantity;
 
-	@Column(name = "strength", columnDefinition="text")
-	@Size(max = 500)
+	@Column(name = "strength", length = 500)
 	private String strength;
 
-	@Column(name = "brand_name_unique_id", columnDefinition="text")
-	@Size(max = 500)
+  //todo: maybe need to remove
+	@Column(name = "brand_name_unique_id", length = 500)
 	private String brand_name_unique_id;
 
 	@Column(name = "lookup_id")
@@ -81,9 +77,8 @@ public class FavoriteSetup extends Auditable {
 	private Integer departmentStatus;
 
 	@Column(name = "generic_barcode")
-	@Size(max = 200)
 	private String genericBarcode;
 
+  //Prescription_favourite_uid
 
-	
 }

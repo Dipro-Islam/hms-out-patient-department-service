@@ -18,81 +18,85 @@ import javax.persistence.*;
 @AllArgsConstructor
 public class PrescriptionEye extends Auditable {
 
-    @Id
-    @GeneratedValue(generator = "uuid")
-    @GenericGenerator(name = "uuid", strategy = "uuid2")
-    private String id;
+  @Id
+  @GeneratedValue(generator = "uuid")
+  @GenericGenerator(name = "uuid", strategy = "uuid2")
+  private String id;
 
-    @Column(name = "prescription_id")
-    private String prescription_id; // todo
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_eye_prescription_id"))
+  private Prescription prescription;
 
-    @Column(name = "admission_id")
-    private String admission_id;  // todo
+  @Column(name = "prescription_id", insertable = false, updatable = false)
+  private String prescriptionId;
 
-    @Column(name = "axis_left_daily_value")
-    private String axisLeftDailyValue;
+  @Column(name = "admission_id")
+  private String admission_id;
 
-    @Column(name = "axis_right_daily_value")
-    private String axisRightDailyValue;
+  @Column(name = "axis_left_daily_value")
+  private String axisLeftDailyValue;
 
-    @Column(name = "cylinder_lens_left_daily_value")
-    private String cylinderLensLeftDailyValue;
+  @Column(name = "axis_right_daily_value")
+  private String axisRightDailyValue;
 
-    @Column(name = "cylinder_lens_right_daily_value")
-    private String cylinderLensRightDailyValue;
+  @Column(name = "cylinder_lens_left_daily_value")
+  private String cylinderLensLeftDailyValue;
 
-    @Column(name = "spheric_lens_left_daily_value")
-    private String sphericLensLeftDailyValue;
+  @Column(name = "cylinder_lens_right_daily_value")
+  private String cylinderLensRightDailyValue;
 
-    @Column(name = "spheric_lens_right_daily_value")
-    private String sphericLensRightDailyValue;
+  @Column(name = "spheric_lens_left_daily_value")
+  private String sphericLensLeftDailyValue;
 
-    @Column(name = "visual_acuity_left_daily_value")
-    private String visualAcuityLeftDailyValue;
+  @Column(name = "spheric_lens_right_daily_value")
+  private String sphericLensRightDailyValue;
 
-    @Column(name = "visual_acuity_right_daily_value")
-    private String visualAcuityRightDailyValue;
+  @Column(name = "visual_acuity_left_daily_value")
+  private String visualAcuityLeftDailyValue;
 
-    @Column(name = "axis_left_normal_value")
-    private String axisLeftNormalValue;
+  @Column(name = "visual_acuity_right_daily_value")
+  private String visualAcuityRightDailyValue;
 
-    @Column(name = "axis_right_normal_value")
-    private String axisRightNormalValue;
+  @Column(name = "axis_left_normal_value")
+  private String axisLeftNormalValue;
 
-    @Column(name = "cylinder_lens_left_normal_value")
-    private String cylinderLensLeftNormalValue;
+  @Column(name = "axis_right_normal_value")
+  private String axisRightNormalValue;
 
-    @Column(name = "cylinder_lens_right_normal_value")
-    private String cylinderLensRightNormalValue;
+  @Column(name = "cylinder_lens_left_normal_value")
+  private String cylinderLensLeftNormalValue;
 
-    @Column(name = "spheric_lens_left_normal_value")
-    private String sphericLensLeftNormalValue;
+  @Column(name = "cylinder_lens_right_normal_value")
+  private String cylinderLensRightNormalValue;
 
-    @Column(name = "spheric_lens_right_normal_value")
-    private String sphericLensRightNormalValue;
+  @Column(name = "spheric_lens_left_normal_value")
+  private String sphericLensLeftNormalValue;
 
-    @Column(name = "visual_acuity_left_normal_value")
-    private String visualAcuityLeftNormalValue;
+  @Column(name = "spheric_lens_right_normal_value")
+  private String sphericLensRightNormalValue;
 
-    @Column(name = "visual_acuity_right_normal_value")
-    private String visualAcuityRightNormalValue;
+  @Column(name = "visual_acuity_left_normal_value")
+  private String visualAcuityLeftNormalValue;
 
-    @Column(name = "add_left")
-    private String addLeft;
+  @Column(name = "visual_acuity_right_normal_value")
+  private String visualAcuityRightNormalValue;
 
-    @Column(name = "add_right")
-    private String addRight;
+  @Column(name = "add_left")
+  private String addLeft;
 
-    @Column(name = "indicator")
-    private Integer indicator;
+  @Column(name = "add_right")
+  private String addRight;
 
-    @Column(name = "remarks_txt")
-    private String remarksTxt;
+  @Column(name = "indicator")
+  private Integer indicator;
 
-    @Column(name = "glass_type")
-    private String glassType;
+  @Column(name = "remarks", length = 550)
+  private String remarks;
 
-    @Column(name = "usage_type")
-    private String usageType;
+  @Column(name = "glass_type")
+  private String glassType; //lookup
+
+  @Column(name = "usage_type")
+  private String usageType;
 
 }

@@ -10,7 +10,6 @@ import org.hibernate.annotations.GenericGenerator;
 import javax.persistence.*;
 import java.util.List;
 
-
 @Entity
 @Table(name = "opd_lookup_detail")
 @Data
