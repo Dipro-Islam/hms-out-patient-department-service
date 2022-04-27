@@ -109,7 +109,7 @@ public class PrescriptionMedicine extends Auditable {
     @Column(name = "additional_note")
     private String additionalNote;
 
-    @Column(name = "additional_note")
+    @Column(name = "mix_med_group_no")
     private String mixMedGroupNo;
 
     @Column(name = "mix_med_group_sequence")
