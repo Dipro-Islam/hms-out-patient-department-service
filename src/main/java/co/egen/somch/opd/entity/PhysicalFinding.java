@@ -19,42 +19,59 @@ import javax.persistence.*;
 @AllArgsConstructor
 public class PhysicalFinding extends Auditable {
 
-    @Id
-    @GeneratedValue(generator = "uuid")
-    @GenericGenerator(name = "uuid", strategy = "uuid2")
-    private String id;
+  @Id
+  @GeneratedValue(generator = "uuid")
+  @GenericGenerator(name = "uuid", strategy = "uuid2")
+  private String id;
 
-    @Column(name = "prescription_id")
-    private String prescription_id;  // todo
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_physical_finding_info_prescription_id"))
+  private Prescription prescription;
 
-    @Column(name = "admission_id")
-    private String admission_id; // todo
+  @Column(name = "prescription_id", insertable = false, updatable = false)
+  private String prescriptionId;
 
-    @Column(name = "dynamic_group_id")
-    private String dynamicGroupId;
+  @Column(name = "admission_id")
+  private String admission_id;
 
-    @Column(name = "dynamic_group_text")
-    private String dynamicGroupText;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "dynamic_group_id", foreignKey = @ForeignKey(name = "fk_opd_physical_finding_info_dynamic_group_id"))
+  private DynamicGroup dynamicGroup;
 
-    @Column(name = "dynamic_group_details_id")
-    private String dynamicGroup_details_id; // todo
+  @Column(name = "dynamic_group_id", insertable = false, updatable = false)
+  private String dynamicGroupId;
 
-    @Column(name = "dynamic_group_details_txt")
-    private String dynamicGroupDetailsTxt;
+  @Column(name = "dynamic_group_name")
+  private String dynamicGroupName;
 
-    @Column(name = "dynamic_group_details_list_id")
-    private String dynamicGroup_details_list_id; // todo
 
-    @Column(name = "dyn_group_dtl_list_txt")
-    private String dynGroupDtlListTxt;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "dynamic_group_detail_id", foreignKey = @ForeignKey(name = "fk_opd_physical_finding_info_dynamic_group_detail_id"))
+  private DynamicGroupDetail dynamicGroupDetail;
 
-    @Column(name = "serial_no")
-    private String serialNo;
+  @Column(name = "dynamic_group_detail_id", insertable = false, updatable = false)
+  private String dynamicGroupDetailId;
 
-    @Column(name = "eye_indicator")
-    private String eyeIndicator;
+  @Column(name = "dynamic_group_detail_name")
+  private String dynamicGroupDetailsName;
 
-    @Column(name = "other_value")
-    private String otherValue;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "dynamic_group_detail_relation_id", foreignKey = @ForeignKey(name = "fk_opd_physical_finding_info_dynamic_group_detail_relation_id"))
+  private DynamicGroupDetailRelation dynamicGroupDetailRelation;
+
+  @Column(name = "dynamic_group_detail_relation_id", insertable = false, updatable = false)
+  private String dynamicGroupDetailRelationId;
+
+  @Column(name = "dynamic_group_detail_relation_name")
+  private String dynamicGroupDetailRelationName;
+
+  @Column(name = "serial_no")
+  private String serialNo;
+
+  @Column(name = "eye_indicator")
+  private String eyeIndicator;
+
+  @Column(name = "other_value")
+  private String otherValue;
 
 }

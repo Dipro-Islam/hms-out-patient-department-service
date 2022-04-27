@@ -27,23 +27,23 @@ public class DoctorRoomLog extends Auditable {
   private String id;
 
   //todo this user_id will be employee id
-  @Column(name = "user_id")
-  private String userId;
+/*  @Column(name = "user_id")
+  private String userId;*/
 
-/*  @Column(name = "employee_id")
-  private String employeeId;*/
+  @Column(name = "employee_id")
+  private String employeeId;
 
   @Column(name = "room_id")
   private String roomId;
 
-/*  @Column(name = "room_name")
-  private String roomName;*/
+  @Column(name = "room_name")
+  private String roomName;
 
   @Column(name = "department_id")
   private String departmentId;
 
-/*  @Column(name = "department_name")
-  private String departmentName;*/
+  @Column(name = "department_name")
+  private String departmentName;
 
   @Column(name = "inout_status")
   @Enumerated(EnumType.STRING)

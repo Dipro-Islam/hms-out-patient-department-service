@@ -1,5 +1,6 @@
 package co.egen.somch.opd.entity;
 
+import co.egen.somch.opd.enums.OtNoteType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -18,48 +19,53 @@ import javax.persistence.*;
 @AllArgsConstructor
 public class PrescriptionDetail extends Auditable {
 
-    @Id
-    @GeneratedValue(generator = "uuid")
-    @GenericGenerator(name = "uuid", strategy = "uuid2")
-    private String id;
+  @Id
+  @GeneratedValue(generator = "uuid")
+  @GenericGenerator(name = "uuid", strategy = "uuid2")
+  private String id;
 
-    @Column(name = "prescription_id")
-    private String prescriptionId;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_detail_prescription_id"))
+  private Prescription prescription;
 
-    @Column(name = "admission_id")
-    private String admissionId;
+  @Column(name = "prescription_id", insertable = false, updatable = false)
+  private String prescriptionId;
 
-    @Column(name = "head_id")
-    private String headId;
+  @Column(name = "admission_id")
+  private String admissionId;
 
-    @Column(name = "prescription_data")
-    private String prescriptionData;
+  @Column(name = "head_id")
+  private String key; //department, Opd_service_item, Opd_setup_detail, reg_lookup-detail
 
-    @Column(name = "finding")
-    private String finding;
+  @Column(name = "prescription_data")
+  private String value;
 
-    @Column(name = "quantity")
-    private String quantity;
+  @Column(name = "finding")
+  private String finding;
 
-    @Column(name = "billing_indicator")
-    private String billingIndicator;
+  @Column(name = "quantity")
+  private String quantity;
 
-    @Column(name = "dental_treatment_step")
-    private String dentalTreatmentStep;
+  @Column(name = "billing_indicator")
+  private String billingIndicator;
 
-    @Column(name = "report_delivery_status")
-    private String reportDeliveryStatus;
+  @Column(name = "dental_treatment_step")
+  private String dentalTreatmentStep;
 
-    @Column(name = "dental_treatment_plan")
-    private String dentalTreatmentPlan;
+  @Column(name = "report_delivery_status")
+  private Boolean reportDeliveryStatus;
 
-    @Column(name = "ot_note_type")
-    private String otNoteType;
+  @Column(name = "dental_treatment_plan")
+  private String dentalTreatmentPlan;
 
-    @Column(name = "ot_request_id")
-    private String otRequestId;
+  @Column(name = "ot_note_type")
+  @Enumerated(EnumType.STRING)
+  private OtNoteType otNoteType;
 
-    @Column(name = "update_prescription_data")
-    private String updatePrescriptionData;
+  @Column(name = "ot_request_id")
+  private String otRequestId;
+
+  @Column(name = "update_prescription_data")
+  private String updatePrescriptionData;
 
 }

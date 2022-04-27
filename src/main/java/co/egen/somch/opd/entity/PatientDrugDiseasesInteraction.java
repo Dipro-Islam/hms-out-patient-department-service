@@ -1,11 +1,13 @@
 package co.egen.somch.opd.entity;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
 import java.time.LocalDate;
@@ -28,6 +30,8 @@ public class PatientDrugDiseasesInteraction extends Auditable {
     private String patientId;
 
     @Column(name = "date_of_drug_disease")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate dateOfDrugDisease;
 
     @Column(name = "identified_doctor")
@@ -41,7 +45,6 @@ public class PatientDrugDiseasesInteraction extends Auditable {
 
     @Column(name = "prescription_id", insertable = false, updatable = false)
     private String prescriptionId;
-
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "drug_disease_interact_id",
@@ -72,14 +75,11 @@ public class PatientDrugDiseasesInteraction extends Auditable {
     @Column(name = "disease_opd_lookup_detail_id", insertable = false, updatable = false)
     private String opdLookupDetailId;
 
-
     @Column(name = "diseases_name")
     private String diseasesName;
 
-
     @Column(name = "severity_text")
     private String severityText;
-
 
     @Column(name = "interaction_alert_message")
     private String interactionAlertMessage;

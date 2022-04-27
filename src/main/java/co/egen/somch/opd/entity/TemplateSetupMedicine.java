@@ -8,17 +8,15 @@ import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
-import javax.validation.constraints.Max;
-import javax.validation.constraints.Size;
 
 @Entity
-@Table(name = "opd_setup_template_medicine")
+@Table(name = "opd_template_setup_medicine")
 @Data
 @Builder
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class MedicineTemplateSetup extends Auditable {
+public class TemplateSetupMedicine extends Auditable {
 	
 	@Id
 	@GeneratedValue(generator = "uuid")
@@ -26,26 +24,26 @@ public class MedicineTemplateSetup extends Auditable {
 	private String id;
 
 	@Column(name = "brand_name")
-	@Size(max = 200)
 	private String brandName;
 
-	@Column(name = "dosage")
-	@Size(max = 200)
+	@Column(name = "dosage", length = 1000)
 	private String dosage;
 
-	@Column(name = "duration")
-	@Size(max = 200)
+	@Column(name = "duration", length = 1000)
 	private String duration;
 
 	@Column(name = "generic_name")
-	@Size(max = 200)
 	private String genericName;
 
 	@Column(name = "in_report_serial")
 	private Integer inReportSerial;
 
-	@Column(name = "item_id")
-	private String itemId;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "item_id", foreignKey = @ForeignKey(name = "fk_opd_template_setup_medicine_item_id"))
+  private ItemDetail itemDetail;
+
+  @Column(name = "item_id", insertable = false, updatable = false)
+  private String itemDetailId;
 
 	@Column(name = "item_quantity")
 	private Double itemQuantity;
@@ -56,33 +54,29 @@ public class MedicineTemplateSetup extends Auditable {
 	@Column(name = "prescription_data_type")
 	private Integer prescriptionDataType;
 
-	@Column(name = "reference_id")
-	private String referenceId;
-
-	@Column(name = "relation_with_meal", columnDefinition="text")
-	@Size(max = 500)
+	@Column(name = "relation_with_meal", length = 500)
 	private String relationWithMeal;
 
-	@Column(name = "route", columnDefinition="text")
-	@Size(max = 500)
+	@Column(name = "route", length = 500)
 	private String route;
 
-	@Column(name = "strength", columnDefinition="text")
-	@Size(max = 500)
+	@Column(name = "strength", length = 500)
 	private String strength;
 
-	@Column(name = "template_id")
-	private String templateId;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "template_id", foreignKey = @ForeignKey(name = "fk_opd_template_setup_medicine_template_id"))
+  private TemplateSetup templateSetup;
+
+  @Column(name = "template_id", insertable = false, updatable = false)
+  private String templateSetupId;
 
 	@Column(name = "continue_indicator")
-	private Integer continueIndicator;
+	private Boolean continueIndicator;
 
-	@Column(name = "duration_comment", columnDefinition="text")
-	@Size(max = 500)
+	@Column(name = "duration_comment", length = 500)
 	private String durationComment;
 
-	@Column(name = "duration_monitor_unit", columnDefinition="text")
-	@Size(max = 500)
+	@Column(name = "duration_monitor_unit", length = 500)
 	private String durationMonitorUnit;
 	
 	@Column(name = "mix_medicine_indicator")
@@ -92,17 +86,15 @@ public class MedicineTemplateSetup extends Auditable {
 	private Integer singleMedicineQuantityIndicator;
 	
 	@Column(name = "pack_type")
-	@Size(max = 50)
 	private String packType;
 	
 	@Column(name = "multi_dose_indicator")
 	private Integer multiDoseIndicator;
 	
 	@Column(name = "brand_name_unique_id")
-	private Integer brandNameUniqueId;
+	private Integer brandNameUniqueId; //brand barcode
 
-	@Column(name = "additional_note", columnDefinition="text")
-	@Size(max = 500)
+	@Column(name = "additional_note", length = 800)
 	private String additionalNote;
 	
 }

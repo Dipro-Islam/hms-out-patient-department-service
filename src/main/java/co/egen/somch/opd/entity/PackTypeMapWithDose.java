@@ -42,6 +42,5 @@ public class PackTypeMapWithDose extends Auditable {
 	
 	@Column(name = "serial_no")
 	private Integer serialNo;
-	
-	
+
 }

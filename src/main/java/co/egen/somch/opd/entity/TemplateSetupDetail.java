@@ -1,11 +1,13 @@
 package co.egen.somch.opd.entity;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
 import javax.validation.constraints.Size;
@@ -27,10 +29,11 @@ public class TemplateSetupDetail extends Auditable {
 	private String id;
 
 	@Column(name = "duration")
-	@Size(max = 200)
 	private String duration;
 
 	@Column(name = "follow_up_date")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
 	private LocalDate followUpDate;
 
 	@Column(name = "head_id")
@@ -45,20 +48,22 @@ public class TemplateSetupDetail extends Auditable {
 	@Column(name = "prescription_data_type")
 	private Integer prescriptionDataType;
 
-	@Column(name = "template_id")
-	private String templateId;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "template_id", foreignKey = @ForeignKey(name = "fk_opd_template_setup_detail_template_id"))
+  private TemplateSetup templateSetup;
 
-	@Column(name = "findings", columnDefinition="text")
-	@Size(max = 500)
-	private String findings;
+  @Column(name = "template_id", insertable = false, updatable = false)
+  private String templateSetupId;
 
-	@Column(name = "quantity", columnDefinition="text")
-	@Size(max = 500)
+	@Column(name = "finding", length = 500)
+	private String finding;
+
+	@Column(name = "quantity", length = 500)
 	private String quantity;
 	
+/*
 	@Column(name = "lookuplist_uid")
 	private String lookupListUid;
+*/
 
-
-	
 }

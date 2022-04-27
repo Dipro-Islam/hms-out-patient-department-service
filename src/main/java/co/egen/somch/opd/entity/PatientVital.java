@@ -1,12 +1,14 @@
 package co.egen.somch.opd.entity;
 
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
 import javax.validation.constraints.Size;
@@ -21,70 +23,84 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class PatientVital extends Auditable {
 
-    @Id
-    @GeneratedValue(generator = "uuid")
-    @GenericGenerator(name = "uuid", strategy = "uuid2")
-    private String id;
+  @Id
+  @GeneratedValue(generator = "uuid")
+  @GenericGenerator(name = "uuid", strategy = "uuid2")
+  private String id;
 
-    @Column(name = "prescription_id")
-    private String prescriptionId;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_patient_vital_prescription_id"))
+  private Prescription prescription;
 
-    @Column(name = "admission_id")
-    private String admissionId;
+  @Column(name = "prescription_id", insertable = false, updatable = false)
+  private String prescriptionId;
 
-    @Column(name = "height_value")
-    @Size(max = 200)
-    private String heightValue;
+  @Column(name = "admission_id")
+  private String admissionId;
 
-    @Column(name = "weight_value")
-    private String weightValue;
+  @Column(name = "height_value")
+  private String heightValue;
 
-    @Column(name = "temperature_value")
-    private Double temperatureValue;
+  @Column(name = "weight_value")
+  private String weightValue;
 
-    @Column(name = "pulse_value")
-    private Double pulseValue;
+  @Column(name = "temperature_value")
+  private Double temperatureValue;
 
-    @Column(name = "blood_pressure_value_sys")
-    private Double bloodPressureValueSys;
+  @Column(name = "pulse_value")
+  private Double pulseValue;
 
-    @Column(name = "blood_pressure_value_dia")
-    private Double bloodPressureValueDia;
+  @Column(name = "blood_pressure_value_sys")
+  private Double bloodPressureValueSys;
 
-    @Column(name = "chief_complaints")
-    private String chiefComplaints;
+  @Column(name = "blood_pressure_value_dia")
+  private Double bloodPressureValueDia;
 
-    @Column(name = "blood_glucose_value")
-    private Double bloodGlucoseValue;
+  @Column(name = "blood_glucose_value")
+  private Double bloodGlucoseValue;
 
-    @Column(name = "blood_glucose_time")
-    private LocalDateTime bloodGlucoseTime;
+  @Column(name = "blood_glucose_time")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime bloodGlucoseTime;
 
-    @Column(name = "blood_glucose_monitor_unit_name")
-    @Size(max = 200)
-    private String bloodGlucoseMonitorUnitName;
+  @Column(name = "blood_glucose_measurement_unit")
+  private String bloodGlucoseMeasurementUnit;
 
-    @Column(name = "past_medicine_history")
-    @Size(max = 200)
-    private String pastMedicineHistory;
+  @Column(name = "past_medicine_history", length = 500)
+  private String pastMedicineHistory;
 
-    @Column(name = "heart_rate")
-    private Double heartRate;
+  @Column(name = "heart_rate")
+  private Double heartRate;
 
-    @Column(name = "heart_rate_time")
-    private LocalDateTime heartRateTime;
+  @Column(name = "heart_rate_time")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime heartRateTime;
 
-    @Column(name = "temperature_value_time")
-    private LocalDateTime temperatureValueTime;
-    
-    @Column(name = "blood_pressure_value_time")
-    private LocalDateTime bloodPressureValueTime;
-    
-    @Column(name = "blood_pressure_value")
-    private Double bloodPressureValue;
+  @Column(name = "temperature_value_time")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime temperatureValueTime;
 
-    @Column(name = "pulse_type")
-    private Integer pulseType;
+  @Column(name = "blood_pressure_value_time")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime bloodPressureValueTime;
 
+  @Column(name = "blood_pressure_value")
+  private Double bloodPressureValue;
+
+  @Column(name = "chief_complaint_id")
+  private String chiefComplaintId;
+
+  @Column(name = "chief_complaints")
+  private String chiefComplaints;
+
+  @Column(name = "pulse_type")
+  private String pulseType;
+
+  @Column(name = "pulse_type_name")
+  private String pulseTypeName;
 
 }
