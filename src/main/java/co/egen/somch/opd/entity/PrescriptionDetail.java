@@ -35,10 +35,10 @@ public class PrescriptionDetail extends Auditable {
   private String admissionId;
 
   @Column(name = "head_id")
-  private String key; //department, Opd_service_item, Opd_setup_detail, reg_lookup-detail
+  private String headId; //department, Opd_service_item, Opd_setup_detail, reg_lookup-detail
 
   @Column(name = "prescription_data")
-  private String value;
+  private String prescriptionData;
 
   @Column(name = "finding")
   private String finding;
