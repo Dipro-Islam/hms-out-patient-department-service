@@ -16,10 +16,10 @@ public class AllergySetupPredicateService {
       builder.and(allergySetup.id.eq(searchDto.getId()));
     }
     if (!StringUtils.isEmpty(searchDto.getName())) {
-      builder.and(allergySetup.name.eq(searchDto.getName()));
+      builder.and(allergySetup.name.containsIgnoreCase(searchDto.getName()));
     }
     if (!StringUtils.isEmpty(searchDto.getCategoryAllergy())) {
-      builder.and(allergySetup.categoryAllergy.eq(searchDto.getCategoryAllergy()));
+      builder.and(allergySetup.categoryAllergy.containsIgnoreCase(searchDto.getCategoryAllergy()));
     }
 
     builder.and(allergySetup.enabled.eq(true));

@@ -10,53 +10,58 @@ import java.util.Objects;
 
 @Service
 public class EntityValidationService {
-    private final TicketRepository ticketRepository;
-    private final AppointmentRepository appointmentRepository;
-    private final OpdLookupRepository lookupRepository;
-    private final OpdLookupDetailRepository lookupDetailRepository;
-    private final AllergySetupRepository allergySetupRepository;
+  @Autowired
+  private TicketRepository ticketRepository;
+  @Autowired
+  private AppointmentRepository appointmentRepository;
+  @Autowired
+  private OpdLookupRepository lookupRepository;
+  @Autowired
+  private OpdLookupDetailRepository lookupDetailRepository;
+  @Autowired
+  private AllergySetupRepository allergySetupRepository;
+  @Autowired
+  private DoctorRoomLogRepository doctorRoomLogRepository;
 
-    @Autowired
-    public EntityValidationService(TicketRepository ticketRepository, AppointmentRepository appointmentRepository, OpdLookupRepository lookupRepository, OpdLookupDetailRepository lookupDetailRepository, AllergySetupRepository allergySetupRepository) {
-        this.ticketRepository = ticketRepository;
-        this.appointmentRepository = appointmentRepository;
-        this.lookupRepository = lookupRepository;
-        this.lookupDetailRepository = lookupDetailRepository;
-        this.allergySetupRepository = allergySetupRepository;
-    }
+  public Ticket validateTicket(String id) {
+    Objects.requireNonNull(id);
+    return ticketRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException(String
+            .format("Ticket not found with id: [%s]", id)));
+  }
 
-    public Ticket validateTicket(String id) {
-        Objects.requireNonNull(id);
-        return ticketRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException(String
-                        .format("Ticket not found with id: [%s]", id)));
-    }
+  public Appointment validateAppointment(String id) {
+    Objects.requireNonNull(id);
+    return appointmentRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException(String
+            .format("Appointment not found with id: [%s]", id)));
+  }
 
-    public Appointment validateAppointment(String id) {
-        Objects.requireNonNull(id);
-        return appointmentRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException(String
-                        .format("Appointment not found with id: [%s]", id)));
-    }
+  public OpdLookup validateLookup(String id) {
+    Objects.requireNonNull(id);
+    return lookupRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException(String
+            .format("Lookup not found with id: [%s]", id)));
+  }
 
-    public OpdLookup validateLookup(String id) {
-        Objects.requireNonNull(id);
-        return lookupRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException(String
-                        .format("Lookup not found with id: [%s]", id)));
-    }
+  public OpdLookupDetail validateLookupDetail(String id) {
+    Objects.requireNonNull(id);
+    return lookupDetailRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException(String
+            .format("LookupDetail not found with id: [%s]", id)));
+  }
 
-    public OpdLookupDetail validateLookupDetail(String id) {
-        Objects.requireNonNull(id);
-        return lookupDetailRepository.findById(id)
-            .orElseThrow(() -> new NotFoundException(String
-                .format("LookupDetail not found with id: [%s]", id)));
-    }
+  public AllergySetup validateAllergySetup(String id) {
+    Objects.requireNonNull(id);
+    return allergySetupRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException(String
+            .format("AllergySetup not found with id: [%s]", id)));
+  }
 
-    public AllergySetup validateAllergySetup(String id) {
-        Objects.requireNonNull(id);
-        return allergySetupRepository.findById(id)
-            .orElseThrow(() -> new NotFoundException(String
-                .format("AllergySetup not found with id: [%s]", id)));
-    }
+  public DoctorRoomLog validateDoctorRoomLog(String id) {
+    Objects.requireNonNull(id);
+    return doctorRoomLogRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException(String
+            .format("DoctorRoomLog not found with id: [%s]", id)));
+  }
 }
