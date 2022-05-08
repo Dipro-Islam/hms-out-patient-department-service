@@ -1,15 +1,15 @@
 ###
-GET http://localhost:9009/opd-service/api/v1/opd/lookup-detail/1
+GET http://localhost:9009/api/v1/opd/lookup-detail/1
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ###
-GET http://localhost:9009/opd-service/api/v1/opd/lookup-detail/4
+GET http://localhost:9009/api/v1/opd/lookup-detail/4
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ###
-POST http://localhost:9009/opd-service/api/v1/opd/lookup-detail/search
+POST http://localhost:9009/api/v1/opd/lookup-detail/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -22,7 +22,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ###
-POST http://localhost:9009/opd-service/api/v1/opd/lookup-detail/search
+POST http://localhost:9009/api/v1/opd/lookup-detail/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -33,7 +33,7 @@ Authorization: Bearer {{access_token}}
 
 
 ###
-POST http://localhost:9009/opd-service/api/v1/opd/lookup-detail/search
+POST http://localhost:9009/api/v1/opd/lookup-detail/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 

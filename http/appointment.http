@@ -1,10 +1,10 @@
 ###
-GET http://localhost:9009/opd-service/api/v1/opd/appointment/b290b537-a01e-45d2-a07b-4023332726db
+GET http://localhost:9009/api/v1/opd/appointment/b290b537-a01e-45d2-a07b-4023332726db
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ###
-POST http://localhost:9009/opd-service/api/v1/opd/appointment/search
+POST http://localhost:9009/api/v1/opd/appointment/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -16,7 +16,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ###
-POST http://localhost:9009/opd-service/api/v1/opd/appointment/search
+POST http://localhost:9009/api/v1/opd/appointment/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -25,7 +25,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ### appointmentStatus
-POST http://localhost:9009/opd-service/api/v1/opd/appointment/search
+POST http://localhost:9009/api/v1/opd/appointment/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -40,7 +40,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ###
-PUT http://localhost:9009/opd-service/api/v1/opd/appointment/b290b537-a01e-45d2-a07b-4023332726db
+PUT http://localhost:9009/api/v1/opd/appointment/b290b537-a01e-45d2-a07b-4023332726db
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -54,7 +54,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ###
-POST http://localhost:9009/opd-service/api/v1/opd/appointment
+POST http://localhost:9009/api/v1/opd/appointment
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -68,7 +68,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ###
-POST http://localhost:9009/opd-service/api/v1/opd/appointment/search
+POST http://localhost:9009/api/v1/opd/appointment/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -79,12 +79,12 @@ Authorization: Bearer {{access_token}}
 
 
 ### download department serial slip
-GET http://localhost:9009/opd-service/api/v1/opd/appointment/download-department-serial-slip/29dc42f0-401b-41e0-adb8-44cc94a4eb83
+GET http://localhost:9009/api/v1/opd/appointment/download-department-serial-slip/29dc42f0-401b-41e0-adb8-44cc94a4eb83
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ### room status
-POST http://localhost:9009/opd-service/api/v1/opd/appointment/room-status
+POST http://localhost:9009/api/v1/opd/appointment/room-status
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -94,7 +94,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ### room and date wise
-POST http://localhost:9009/opd-service/api/v1/opd/appointment/search
+POST http://localhost:9009/api/v1/opd/appointment/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
