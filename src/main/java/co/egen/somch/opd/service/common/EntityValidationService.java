@@ -24,6 +24,8 @@ public class EntityValidationService {
   private DoctorRoomLogRepository doctorRoomLogRepository;
   @Autowired
   private DrugDiseaseInteractionRepository drugDiseaseInteractionRepository;
+  @Autowired
+  private DrugDrugInteractionRepository drugDrugInteractionRepository;
 
   public Ticket validateTicket(String id) {
     Objects.requireNonNull(id);
@@ -72,5 +74,12 @@ public class EntityValidationService {
     return drugDiseaseInteractionRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
             .format("DrugDiseaseInteraction not found with id: [%s]", id)));
+  }
+
+  public DrugDrugInteraction validateDrugDrugInteraction(String id) {
+    Objects.requireNonNull(id);
+    return drugDrugInteractionRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException(String
+            .format("DrugDrugInteraction not found with id: [%s]", id)));
   }
 }
