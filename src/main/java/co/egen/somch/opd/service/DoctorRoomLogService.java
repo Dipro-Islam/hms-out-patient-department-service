@@ -34,12 +34,12 @@ public class DoctorRoomLogService {
     this.entityManager = entityManager;
   }
 
-  public DoctorRoomLogDto getAllergySetupById(String id) {
+  public DoctorRoomLogDto getDoctorRoomLogById(String id) {
     var doctorRoomLog = entityValidationService.validateDoctorRoomLog(id);
     return prepareDoctorRoomLogResponse(doctorRoomLog, new DoctorRoomLogDto());
   }
 
-  public Page<DoctorRoomLogDto> searchAllergySetupPage(DoctorRoomLogSearchDto searchDto) {
+  public Page<DoctorRoomLogDto> searchDoctorRoomLogPage(DoctorRoomLogSearchDto searchDto) {
     Predicate predicate = getDoctorRoomLogPredicate(searchDto);
     Pageable pageable = getPageable(searchDto);
 
@@ -60,7 +60,7 @@ public class DoctorRoomLogService {
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
-  public Page<DoctorRoomLogDto> searchAllergySetupList(DoctorRoomLogSearchDto searchDto) {
+  public Page<DoctorRoomLogDto> searchDoctorRoomLogList(DoctorRoomLogSearchDto searchDto) {
     Predicate predicate = getDoctorRoomLogPredicate(searchDto);
 
     final QDoctorRoomLog drl = QDoctorRoomLog.doctorRoomLog;

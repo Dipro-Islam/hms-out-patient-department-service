@@ -32,7 +32,7 @@ public class DoctorRoomLogController {
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<DoctorRoomLogDto>> getById(@PathVariable("id") String id) {
     try {
-      return responseFactory.getResponse(doctorRoomLogService.getAllergySetupById(id));
+      return responseFactory.getResponse(doctorRoomLogService.getDoctorRoomLogById(id));
     } catch (NotFoundException e) {
       log.warn("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
@@ -44,12 +44,12 @@ public class DoctorRoomLogController {
 
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<DoctorRoomLogDto>>> searchTicket(@RequestBody DoctorRoomLogSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<DoctorRoomLogDto>>> searchDoctorRoomLog(@RequestBody DoctorRoomLogSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
-        return responseFactory.getResponse(doctorRoomLogService.searchAllergySetupPage(searchDto));
+        return responseFactory.getResponse(doctorRoomLogService.searchDoctorRoomLogPage(searchDto));
       } else {
-        return responseFactory.getResponse(doctorRoomLogService.searchAllergySetupList(searchDto));
+        return responseFactory.getResponse(doctorRoomLogService.searchDoctorRoomLogList(searchDto));
       }
 
     } catch (Exception e) {

@@ -1,7 +1,5 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.entity.ItemDetail;
-import co.egen.somch.opd.entity.OpdLookupDetail;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -15,10 +13,10 @@ import lombok.experimental.Accessors;
 @AllArgsConstructor
 public class DrugDiseaseInteractionDto {
   private String id;
-  private ItemDetail itemDetail;
+  private ItemDetailDto itemDetailDto;
   private String drugItemId;
   private String drugName;
-  private OpdLookupDetail opdLookupDetail;
+  private OpdLookupDetailDto opdLookupDetailDto;
   private String diseaseId;
   private String diseaseName;
   private String interactionAlertMessage;
