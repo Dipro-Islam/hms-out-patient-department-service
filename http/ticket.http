@@ -1,10 +1,10 @@
 ###
-GET http://localhost:9009/opd-service/api/v1/opd/ticket/0286d0e9-0f67-486b-8437-fd7488f818c8
+GET http://localhost:9009/api/v1/opd/ticket/0286d0e9-0f67-486b-8437-fd7488f818c8
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ###
-POST http://localhost:9009/opd-service/api/v1/opd/ticket/search
+POST http://localhost:9009/api/v1/opd/ticket/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -16,7 +16,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ###
-POST http://localhost:9009/opd-service/api/v1/opd/ticket/search
+POST http://localhost:9009/api/v1/opd/ticket/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -25,7 +25,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ###
-POST http://localhost:9009/opd-service/api/v1/opd/ticket/search
+POST http://localhost:9009/api/v1/opd/ticket/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -35,7 +35,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ####
-PUT http://localhost:9009/opd-service/api/v1/opd/ticket/0286d0e9-0f67-486b-8437-fd7488f818c8
+PUT http://localhost:9009/api/v1/opd/ticket/0286d0e9-0f67-486b-8437-fd7488f818c8
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -45,7 +45,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ####
-POST http://localhost:9009/opd-service/api/v1/opd/ticket
+POST http://localhost:9009/api/v1/opd/ticket
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -54,7 +54,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ####
-POST http://localhost:9009/opd-service/api/v1/opd/ticket/search
+POST http://localhost:9009/api/v1/opd/ticket/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 

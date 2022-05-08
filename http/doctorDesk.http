@@ -1,6 +1,6 @@
 
 
 ### getDoctorDeskStatus
-GET http://localhost:9009/opd-service/api/v1/opd/doctor-desk
+GET http://localhost:9009/api/v1/opd/doctor-desk
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
