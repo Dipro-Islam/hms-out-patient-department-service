@@ -1,14 +1,8 @@
 package co.egen.somch.opd.service.common;
 
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.opd.entity.Appointment;
-import co.egen.somch.opd.entity.OpdLookup;
-import co.egen.somch.opd.entity.OpdLookupDetail;
-import co.egen.somch.opd.entity.Ticket;
-import co.egen.somch.opd.repository.AppointmentRepository;
-import co.egen.somch.opd.repository.OpdLookupDetailRepository;
-import co.egen.somch.opd.repository.OpdLookupRepository;
-import co.egen.somch.opd.repository.TicketRepository;
+import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -20,13 +14,15 @@ public class EntityValidationService {
     private final AppointmentRepository appointmentRepository;
     private final OpdLookupRepository lookupRepository;
     private final OpdLookupDetailRepository lookupDetailRepository;
+    private final AllergySetupRepository allergySetupRepository;
 
     @Autowired
-    public EntityValidationService(TicketRepository ticketRepository, AppointmentRepository appointmentRepository, OpdLookupRepository lookupRepository, OpdLookupDetailRepository lookupDetailRepository) {
+    public EntityValidationService(TicketRepository ticketRepository, AppointmentRepository appointmentRepository, OpdLookupRepository lookupRepository, OpdLookupDetailRepository lookupDetailRepository, AllergySetupRepository allergySetupRepository) {
         this.ticketRepository = ticketRepository;
         this.appointmentRepository = appointmentRepository;
         this.lookupRepository = lookupRepository;
         this.lookupDetailRepository = lookupDetailRepository;
+        this.allergySetupRepository = allergySetupRepository;
     }
 
     public Ticket validateTicket(String id) {
@@ -55,5 +51,12 @@ public class EntityValidationService {
         return lookupDetailRepository.findById(id)
             .orElseThrow(() -> new NotFoundException(String
                 .format("LookupDetail not found with id: [%s]", id)));
+    }
+
+    public AllergySetup validateAllergySetup(String id) {
+        Objects.requireNonNull(id);
+        return allergySetupRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException(String
+                .format("AllergySetup not found with id: [%s]", id)));
     }
 }

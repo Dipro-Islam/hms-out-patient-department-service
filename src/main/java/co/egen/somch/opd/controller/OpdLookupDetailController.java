@@ -35,7 +35,7 @@ public class OpdLookupDetailController {
       log.warn("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
     } catch (Exception e) {
-      log.error("Error in getting lookup info by id {}", e.getMessage());
+      log.error("Error in getting lookup detail info by id {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
@@ -51,7 +51,7 @@ public class OpdLookupDetailController {
       }
 
     } catch (Exception e) {
-      log.error("Error in getting all lookup {}", e.getMessage());
+      log.error("Error in getting all lookup detail {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
