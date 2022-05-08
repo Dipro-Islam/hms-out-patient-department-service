@@ -44,7 +44,7 @@ public class AllergySetupController {
 
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<AllergySetupDto>>> searchTicket(@RequestBody AllergySetupSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<AllergySetupDto>>> searchAllergySetup(@RequestBody AllergySetupSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(allergySetupService.searchAllergySetupPage(searchDto));
