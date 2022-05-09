@@ -45,7 +45,7 @@ public class PrescriptionMedicineDto {
   private String multiDoseIndicator;
   private String additionalNote;
   private String mixMedGroupNo;
-  private String mixMedGroupSeq;
+  private String mixMedGroupSequence;
   private String otNoteType;
   private String otRequestId;
 }
