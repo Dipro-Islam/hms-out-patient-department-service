@@ -33,7 +33,7 @@ public class PatientAllergy extends Auditable {
   @Column(name = "date_of_allergy")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
-  protected LocalDate allergyDate;
+  private LocalDate allergyDate;
 
   @Column(name = "doctor_id")
   private String doctorId;

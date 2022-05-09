@@ -14,9 +14,6 @@ public class FavoriteSetupPredicateService {
   public static Predicate getFavoriteSetupPredicate(FavoriteSetupSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
 
-    if (!StringUtils.isEmpty(searchDto.getId())) {
-      builder.and(favoriteSetup.id.eq(searchDto.getId()));
-    }
     if (!StringUtils.isEmpty(searchDto.getName())) {
       builder.and(favoriteSetup.name.containsIgnoreCase(searchDto.getName()));
     }

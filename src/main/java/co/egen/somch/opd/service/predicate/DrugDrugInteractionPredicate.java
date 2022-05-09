@@ -12,9 +12,6 @@ public class DrugDrugInteractionPredicate {
   public static Predicate getDrugDrugInteractionPredicate(DrugDrugInteractionSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
 
-    if (!StringUtils.isEmpty(searchDto.getId())) {
-      builder.and(drugDrugInteraction.id.eq(searchDto.getId()));
-    }
     if (!StringUtils.isEmpty(searchDto.getItemDetailDrugId())) {
       builder.and(drugDrugInteraction.itemDetailDrugId.eq(searchDto.getItemDetailDrugId()));
     }

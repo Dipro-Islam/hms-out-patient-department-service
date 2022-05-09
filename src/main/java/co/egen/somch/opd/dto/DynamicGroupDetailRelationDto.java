@@ -14,7 +14,7 @@ import lombok.experimental.Accessors;
 @AllArgsConstructor
 public class DynamicGroupDetailRelationDto {
   private String id;
-  private DynamicGroupDetail dynamicGroupDetail;
+  private DynamicGroupDetailDto dynamicGroupDetailDto;
   private String dynamicGroupDetailId;
   private String detailText;
   private String description;

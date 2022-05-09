@@ -12,7 +12,6 @@ import lombok.experimental.Accessors;
 @NoArgsConstructor
 @AllArgsConstructor
 public class AllergySetupSearchDto {
-  private String id;
   private String name;
   private String categoryAllergy;
 

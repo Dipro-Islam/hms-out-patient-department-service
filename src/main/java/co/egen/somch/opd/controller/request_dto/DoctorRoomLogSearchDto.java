@@ -16,7 +16,6 @@ import javax.persistence.Enumerated;
 @NoArgsConstructor
 @AllArgsConstructor
 public class DoctorRoomLogSearchDto {
-  private String id;
   private String employeeId;
   private String roomId;
   private String roomName;

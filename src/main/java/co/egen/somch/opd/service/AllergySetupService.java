@@ -10,7 +10,7 @@ import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
-import lombok.extern.slf4j.Slf4j;
+import lombok.AllArgsConstructor;
 import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
@@ -26,15 +26,10 @@ import static co.egen.somch.opd.service.transform.AllergySetupTransform.prepareA
 
 @Service
 @Transactional
-@Slf4j
+@AllArgsConstructor
 public class AllergySetupService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
-
-  public AllergySetupService(EntityValidationService entityValidationService, EntityManager entityManager) {
-    this.entityValidationService = entityValidationService;
-    this.entityManager = entityManager;
-  }
 
   public AllergySetupDto getAllergySetupById(String id) {
     var allergySetup = entityValidationService.validateAllergySetup(id);

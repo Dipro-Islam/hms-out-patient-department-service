@@ -14,9 +14,6 @@ public class DoctorRoomLogPredicateService {
   public static Predicate getDoctorRoomLogPredicate(DoctorRoomLogSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
 
-    if (!StringUtils.isEmpty(searchDto.getId())) {
-      builder.and(doctorRoomLog.id.eq(searchDto.getId()));
-    }
     if (!StringUtils.isEmpty(searchDto.getEmployeeId())) {
       builder.and(doctorRoomLog.employeeId.eq(searchDto.getEmployeeId()));
     }

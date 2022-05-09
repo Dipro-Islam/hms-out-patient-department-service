@@ -4,8 +4,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum AllergySetupSortKey {
-  NAME("allergy_setup.name", "name"),
-  CATEGORY_ALLERGY("allergy_setup.categoryAllergy", "categoryAllergy");
+  NAME("allergySetup.name", "name"),
+  CATEGORY_ALLERGY("allergySetup.categoryAllergy", "categoryAllergy");
 
   private String paramSortKey;
 

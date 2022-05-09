@@ -16,11 +16,11 @@ public class OpdLookupDetailTransform {
         .setOpdLookupId(lookupDetail.getOpdLookupId())
         .setParentOpdLookupDetailId(lookupDetail.getParentOpdLookupDetailId())
         .setDefaultIndicator(lookupDetail.getDefaultIndicator())
-        .setOpdLookup(
+        .setOpdLookupDto(
             Objects.nonNull(lookupDetail.getOpdLookup()) ?
                 OpdLookupTransform.prepareLookupDto(lookupDetail.getOpdLookup(), new OpdLookupDto()) : null
         )
-        .setParentOpdLookupDetail(
+        .setParentOpdLookupDetailDto(
             Objects.nonNull(lookupDetail.getParentOpdLookupDetail()) ?
                 OpdLookupDetailTransform.prepareLookupDetailDto(lookupDetail.getParentOpdLookupDetail(), new OpdLookupDetailDto()) : null
         );

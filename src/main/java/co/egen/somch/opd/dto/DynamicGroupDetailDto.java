@@ -15,13 +15,13 @@ import lombok.experimental.Accessors;
 @AllArgsConstructor
 public class DynamicGroupDetailDto {
   private String id;
-  private DynamicGroup dynamicGroup;
+  private DynamicGroupDto dynamicGroupDto;
   private String dynamicGroupId;
   private String detailText;
   private String description;
   private Integer serialNo;
   private Boolean defaultIndicator;
   private Boolean valueTypeIndicator;
-  private DynamicGroupDetail parentDynamicGroupDetail;
+  private DynamicGroupDetailDto parentDynamicGroupDetailDto;
   private String parentDynamicGroupDetailId;
 }

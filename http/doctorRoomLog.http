@@ -11,7 +11,7 @@ Authorization: Bearer {{access_token}}
 {
   "page":0,
   "size":10,
-  "sortKey":"doctor_room_log.roomName",
+  "sortKey":"doctorRoomLog.roomName",
   "sortOrder":"ascending"
 }
 
