@@ -57,7 +57,7 @@ public class FavoriteSetupPredicateService {
       builder.and(favoriteSetup.strength.containsIgnoreCase(searchDto.getStrength()));
     }
     if (!StringUtils.isEmpty(searchDto.getBrandNameUniqueId())) {
-      builder.and(favoriteSetup.brand_name_unique_id.eq(searchDto.getBrandNameUniqueId()));
+      builder.and(favoriteSetup.brandNameUniqueId.eq(searchDto.getBrandNameUniqueId()));
     }
     if (!StringUtils.isEmpty(searchDto.getLookupId())) {
       builder.and(favoriteSetup.lookupId.eq(searchDto.getLookupId()));
