@@ -68,7 +68,7 @@ public class FavoriteSetup extends Auditable {
 
   //todo: maybe need to remove
 	@Column(name = "brand_name_unique_id", length = 500)
-	private String brand_name_unique_id;
+	private String brandNameUniqueId;
 
 	@Column(name = "lookup_id")
 	private String lookupId;

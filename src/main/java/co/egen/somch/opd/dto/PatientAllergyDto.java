@@ -1,7 +1,5 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.entity.AllergySetup;
-import co.egen.somch.opd.entity.Prescription;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -24,9 +22,9 @@ public class PatientAllergyDto {
   @JsonFormat(pattern = "yyyy-MM-dd")
   protected LocalDate allergyDate;
   private String doctorId;
-  private Prescription prescription;
+  private PrescriptionDto prescriptionDto;
   private String prescriptionId;
-  private AllergySetup allergySetup;
+  private AllergySetupDto allergySetupDto;
   private String allergySetupId;
   private String allergyName;
   private String allergySeverityId;

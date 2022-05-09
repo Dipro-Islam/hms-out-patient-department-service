@@ -1,7 +1,5 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.entity.ItemDetail;
-import co.egen.somch.opd.entity.Prescription;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -15,10 +13,10 @@ import lombok.experimental.Accessors;
 @AllArgsConstructor
 public class PrescriptionMedicineDto {
   private String id;
-  private Prescription prescription;
+  private PrescriptionDto prescriptionDto;
   private String prescriptionId;
   private String admissionId;
-  private ItemDetail itemDetail;
+  private ItemDetailDto itemDetailDto;
   private String itemDetailId;
   private String itemName;
   private String packType;

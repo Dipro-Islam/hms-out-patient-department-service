@@ -1,6 +1,5 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.entity.OpdLookupDetail;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,7 +13,7 @@ import lombok.experimental.Accessors;
 @AllArgsConstructor
 public class OpdLookupDetailDepartmentDto {
   private String id;
-  private OpdLookupDetail opdLookupDetail;
+  private OpdLookupDetailDto opdLookupDetailDto;
   private String opdLookupDetailId;
   private String departmentId;
   private String departmentName;

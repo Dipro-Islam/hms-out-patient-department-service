@@ -1,0 +1,39 @@
+###
+GET http://localhost:9009/api/v1/opd/favorite-setup/1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###
+POST http://localhost:9009/api/v1/opd/favorite-setup/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "continueIndicator": true,
+  "page":0,
+  "size":10,
+  "sortKey":"favorite_setup.name",
+  "sortOrder":"ascending"
+}
+
+###
+POST http://localhost:9009/api/v1/opd/favorite-setup/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "continueIndicator": true,
+  "size":10
+}
+
+###
+POST http://localhost:9009/api/v1/opd/favorite-setup/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "continueIndicator": true,
+  "name":"Napa",
+  "page":0
+}
+

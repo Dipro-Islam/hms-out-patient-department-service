@@ -27,7 +27,7 @@ public class FavoriteSetupDto {
   private Boolean continueIndicator;
   private Double itemQuantity;
   private String strength;
-  private String brand_name_unique_id;
+  private String brandNameUniqueId;
   private String lookupId;
   private Integer departmentStatus;
   private String genericBarcode;

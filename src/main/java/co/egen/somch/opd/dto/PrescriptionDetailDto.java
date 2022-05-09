@@ -1,6 +1,5 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.enums.OtNoteType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -18,7 +17,7 @@ import javax.persistence.Enumerated;
 @AllArgsConstructor
 public class PrescriptionDetailDto {
   private String id;
-  private Prescription prescription;
+  private PrescriptionDto prescriptionDto;
   private String prescriptionId;
   private String admissionId;
   private String headId; //department, Opd_service_item, Opd_setup_detail, reg_lookup-detail

@@ -1,6 +1,5 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.entity.TemplateSetup;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -26,7 +25,7 @@ public class TemplateSetupDetailDto {
   private String inReportSerial;
   private String prescriptionData;
   private Integer prescriptionDataType;
-  private TemplateSetup templateSetup;
+  private TemplateSetupDto templateSetupDto;
   private String templateSetupId;
   private String finding;
   private String quantity;

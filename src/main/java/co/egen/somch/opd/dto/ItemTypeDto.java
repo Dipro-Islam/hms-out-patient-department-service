@@ -1,6 +1,5 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.entity.ItemType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,7 +13,7 @@ import lombok.experimental.Accessors;
 @AllArgsConstructor
 public class ItemTypeDto {
   private String id;
-  private ItemType parentItemType;
+  private ItemTypeDto parentItemTypeDto;
   private String parentId;
   private String name;
   private Integer serialNo;

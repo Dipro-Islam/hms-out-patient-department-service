@@ -15,6 +15,6 @@ public class OpdLookupDto {
   private String id;
   private String name;
   private String description;
-  private OpdLookupDto parentOpdLookup;
+  private OpdLookupDto parentOpdLookupDto;
   private String parentOpdLookupId;
 }
