@@ -33,70 +33,70 @@ public class PrescriptionEye extends Auditable {
   @Column(name = "admission_id")
   private String admission_id;
 
-  @Column(name = "axis_left_daily_value")
+  @Column(name = "axis_left_daily_value", length = 500)
   private String axisLeftDailyValue;
 
-  @Column(name = "axis_right_daily_value")
+  @Column(name = "axis_right_daily_value", length = 500)
   private String axisRightDailyValue;
 
-  @Column(name = "cylinder_lens_left_daily_value")
+  @Column(name = "cylinder_lens_left_daily_value", length = 500)
   private String cylinderLensLeftDailyValue;
 
-  @Column(name = "cylinder_lens_right_daily_value")
+  @Column(name = "cylinder_lens_right_daily_value", length = 500)
   private String cylinderLensRightDailyValue;
 
-  @Column(name = "spheric_lens_left_daily_value")
+  @Column(name = "spheric_lens_left_daily_value", length = 500)
   private String sphericLensLeftDailyValue;
 
-  @Column(name = "spheric_lens_right_daily_value")
+  @Column(name = "spheric_lens_right_daily_value", length = 500)
   private String sphericLensRightDailyValue;
 
-  @Column(name = "visual_acuity_left_daily_value")
+  @Column(name = "visual_acuity_left_daily_value", length = 500)
   private String visualAcuityLeftDailyValue;
 
-  @Column(name = "visual_acuity_right_daily_value")
+  @Column(name = "visual_acuity_right_daily_value", length = 500)
   private String visualAcuityRightDailyValue;
 
-  @Column(name = "axis_left_normal_value")
+  @Column(name = "axis_left_normal_value", length = 500)
   private String axisLeftNormalValue;
 
-  @Column(name = "axis_right_normal_value")
+  @Column(name = "axis_right_normal_value", length = 500)
   private String axisRightNormalValue;
 
-  @Column(name = "cylinder_lens_left_normal_value")
+  @Column(name = "cylinder_lens_left_normal_value", length = 500)
   private String cylinderLensLeftNormalValue;
 
-  @Column(name = "cylinder_lens_right_normal_value")
+  @Column(name = "cylinder_lens_right_normal_value", length = 500)
   private String cylinderLensRightNormalValue;
 
-  @Column(name = "spheric_lens_left_normal_value")
+  @Column(name = "spheric_lens_left_normal_value", length = 500)
   private String sphericLensLeftNormalValue;
 
-  @Column(name = "spheric_lens_right_normal_value")
+  @Column(name = "spheric_lens_right_normal_value", length = 500)
   private String sphericLensRightNormalValue;
 
-  @Column(name = "visual_acuity_left_normal_value")
+  @Column(name = "visual_acuity_left_normal_value", length = 500)
   private String visualAcuityLeftNormalValue;
 
-  @Column(name = "visual_acuity_right_normal_value")
+  @Column(name = "visual_acuity_right_normal_value", length = 500)
   private String visualAcuityRightNormalValue;
 
-  @Column(name = "add_left")
+  @Column(name = "add_left", length = 500)
   private String addLeft;
 
-  @Column(name = "add_right")
+  @Column(name = "add_right", length = 500)
   private String addRight;
 
   @Column(name = "indicator")
   private Integer indicator;
 
-  @Column(name = "remarks", length = 550)
-  private String remarks;
+  @Column(name = "remarks_txt", length = 500)
+  private String remarksTxt;
 
-  @Column(name = "glass_type")
-  private String glassType; //lookup
+  @Column(name = "glass_type", length = 500)
+  private String glassType;
 
-  @Column(name = "usage_type")
+  @Column(name = "usage_type", length = 500)
   private String usageType;
 
 }

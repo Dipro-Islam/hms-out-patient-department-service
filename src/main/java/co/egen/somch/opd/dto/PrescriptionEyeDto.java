@@ -35,7 +35,7 @@ public class PrescriptionEyeDto {
   private String addLeft;
   private String addRight;
   private Integer indicator;
-  private String remarks;
+  private String remarksTxt;
   private String glassType;
   private String usageType;
 }
