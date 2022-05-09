@@ -34,6 +34,8 @@ public class EntityValidationService {
   private OpdLookupDetailDepartmentRepository opdLookupDetailDepartmentRepository;
   @Autowired
   private OpdLookupDetailRelationRepository opdLookupDetailRelationRepository;
+  @Autowired
+  private PackTypeMapWithDoseRepository packTypeMapWithDoseRepository;
 
   public Ticket validateTicket(String id) {
     Objects.requireNonNull(id);
@@ -117,5 +119,12 @@ public class EntityValidationService {
     return opdLookupDetailRelationRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
             .format("LookupDetailRelation not found with id: [%s]", id)));
+  }
+
+  public PackTypeMapWithDose validatePackTypeMapWithDose(String id) {
+    Objects.requireNonNull(id);
+    return packTypeMapWithDoseRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException(String
+            .format("PackTypeMapWithDose not found with id: [%s]", id)));
   }
 }
