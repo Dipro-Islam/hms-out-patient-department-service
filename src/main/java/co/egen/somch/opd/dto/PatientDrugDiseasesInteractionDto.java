@@ -26,14 +26,14 @@ public class PatientDrugDiseasesInteractionDto {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate dateOfDrugDisease;
   private String identifiedDoctor;
-  private Prescription prescription;
+  private PrescriptionDto prescriptionDto;
   private String prescriptionId;
-  private DrugDiseaseInteraction drugDiseaseInteraction;
+  private DrugDiseaseInteractionDto drugDiseaseInteractionDto;
   private String drugDiseaseInteractionId;
-  private ItemDetail itemDetail;
+  private ItemDetailDto itemDetailDto;
   private String itemDetailId;
   private String drugName;
-  private OpdLookupDetail opdLookupDetail;
+  private OpdLookupDetailDto opdLookupDetailDto;
   private String opdLookupDetailId;
   private String diseasesName;
   private String severityText;

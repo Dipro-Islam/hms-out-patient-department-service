@@ -26,7 +26,7 @@ public class TemplateSetupDetailDto {
   private String inReportSerial;
   private String prescriptionData;
   private Integer prescriptionDataType;
-  private TemplateSetup templateSetup;
+  private TemplateSetupDto templateSetupDto;
   private String templateSetupId;
   private String finding;
   private String quantity;

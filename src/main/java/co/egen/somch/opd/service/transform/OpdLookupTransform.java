@@ -12,7 +12,7 @@ public class OpdLookupTransform {
          .setId(lookup.getId())
          .setName(lookup.getName())
          .setDescription(lookup.getDescription())
-          .setParentOpdLookup(
+          .setParentOpdLookupDto(
               Objects.nonNull(lookup.getParentOpdLookup()) ?
                   OpdLookupTransform.prepareLookupDto(lookup.getParentOpdLookup(), new OpdLookupDto()) : null
           )
@@ -25,8 +25,8 @@ public class OpdLookupTransform {
          .setName(lookupDto.getName())
          .setDescription(lookupDto.getDescription())
           .setParentOpdLookup(
-              Objects.nonNull(lookupDto.getParentOpdLookup()) ?
-                  OpdLookupTransform.prepareLookup(new OpdLookup(),lookupDto.getParentOpdLookup()) : null
+              Objects.nonNull(lookupDto.getParentOpdLookupDto()) ?
+                  OpdLookupTransform.prepareLookup(new OpdLookup(),lookupDto.getParentOpdLookupDto()) : null
           )
          .setParentOpdLookupId(lookupDto.getParentOpdLookupId());
     }

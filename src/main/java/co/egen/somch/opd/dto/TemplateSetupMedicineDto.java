@@ -20,7 +20,7 @@ public class TemplateSetupMedicineDto {
   private String duration;
   private String genericName;
   private Integer inReportSerial;
-  private ItemDetail itemDetail;
+  private ItemDetailDto itemDetailDto;
   private String itemDetailId;
   private Double itemQuantity;
   private String medicineComment;
@@ -28,7 +28,7 @@ public class TemplateSetupMedicineDto {
   private String relationWithMeal;
   private String route;
   private String strength;
-  private TemplateSetup templateSetup;
+  private TemplateSetupDto templateSetupDto;
   private String templateSetupId;
   private Boolean continueIndicator;
   private String durationComment;

@@ -15,10 +15,10 @@ import lombok.experimental.Accessors;
 @AllArgsConstructor
 public class PrescriptionMedicineDto {
   private String id;
-  private Prescription prescription;
+  private PrescriptionDto prescriptionDto;
   private String prescriptionId;
   private String admissionId;
-  private ItemDetail itemDetail;
+  private ItemDetailDto itemDetailDto;
   private String itemDetailId;
   private String itemName;
   private String packType;

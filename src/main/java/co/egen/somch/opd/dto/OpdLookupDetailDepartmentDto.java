@@ -14,7 +14,7 @@ import lombok.experimental.Accessors;
 @AllArgsConstructor
 public class OpdLookupDetailDepartmentDto {
   private String id;
-  private OpdLookupDetail opdLookupDetail;
+  private OpdLookupDetailDto opdLookupDetailDto;
   private String opdLookupDetailId;
   private String departmentId;
   private String departmentName;

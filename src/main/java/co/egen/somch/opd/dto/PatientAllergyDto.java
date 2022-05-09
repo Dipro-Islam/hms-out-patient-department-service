@@ -24,9 +24,9 @@ public class PatientAllergyDto {
   @JsonFormat(pattern = "yyyy-MM-dd")
   protected LocalDate allergyDate;
   private String doctorId;
-  private Prescription prescription;
+  private PrescriptionDto prescriptionDto;
   private String prescriptionId;
-  private AllergySetup allergySetup;
+  private AllergySetupDto allergySetupDto;
   private String allergySetupId;
   private String allergyName;
   private String allergySeverityId;

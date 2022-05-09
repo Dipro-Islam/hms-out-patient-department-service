@@ -14,9 +14,9 @@ import lombok.experimental.Accessors;
 @AllArgsConstructor
 public class PackTypeMapWithDoseDto {
   private String id;
-  private OpdLookupDetail opdLookupDetailDose;
+  private OpdLookupDetailDto opdLookupDetailDoseDto;
   private String opdLookupDetailDoseId;
-  private OpdLookupDetail opdLookupDetailPackType;
+  private OpdLookupDetailDto opdLookupDetailPackTypeDto;
   private String opdLookupDetailPackTypeId;
   private Integer serialNo;
 }

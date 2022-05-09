@@ -14,7 +14,7 @@ import lombok.experimental.Accessors;
 @AllArgsConstructor
 public class PrescriptionEyeDto {
   private String id;
-  private Prescription prescription;
+  private PrescriptionDto prescriptionDto;
   private String prescriptionId;
   private String admission_id;
   private String axisLeftDailyValue;

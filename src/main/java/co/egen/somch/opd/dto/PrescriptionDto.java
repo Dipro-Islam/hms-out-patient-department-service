@@ -22,7 +22,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 public class PrescriptionDto {
   private String id;
-  private Appointment appointment;
+  private AppointmentDto appointmentDto;
   private String appointmentId;
   private String doctorId;
   private String doctorName;
@@ -43,10 +43,10 @@ public class PrescriptionDto {
   private String wardName;
   private String wardId;
   private Integer continueIndicator;
-  private Prescription prescriptionContinue;
+  private PrescriptionDto prescriptionContinueDto;
   private String prescriptionContinueId;
   private Integer referredPrescriptionIndicator;
-  private Prescription referredPrescription;
+  private PrescriptionDto referredPrescriptionDto;
   private String referredPrescriptionId;
   private String note;
   private String disposal;

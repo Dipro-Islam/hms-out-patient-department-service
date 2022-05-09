@@ -14,7 +14,7 @@ import lombok.experimental.Accessors;
 @AllArgsConstructor
 public class ItemTypeDto {
   private String id;
-  private ItemType parentItemType;
+  private ItemTypeDto parentItemTypeDto;
   private String parentId;
   private String name;
   private Integer serialNo;
