@@ -22,6 +22,9 @@ public class PrescriptionDto {
   private String id;
   private AppointmentDto appointmentDto;
   private String appointmentId;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate prescriptionDate;
   private String doctorId;
   private String doctorName;
   private String patientId;
@@ -64,7 +67,7 @@ public class PrescriptionDto {
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
   private String followupDate;
-  private Integer followup_duration;
+  private Integer followupDays;
   private String followupMeasurementUnit;
   private Integer disposalDuration;
   private String disposalMeasurementUnit;

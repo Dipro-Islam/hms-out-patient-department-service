@@ -61,7 +61,7 @@ public class ItemDetailDto {
   private String brand;
   private String modelInfo;
   private String origin;
-  private Integer expireable;
+  private Integer expirable;
   private String batchIssueType;
   private String purAccountId;
   private String purRetAccountId;

@@ -167,8 +167,8 @@ public class ItemDetail {
   @Column(name = "origin", length = 200)
   private String origin;
 
-  @Column(name = "expireable")
-  private Integer expireable;
+  @Column(name = "expirable")
+  private Integer expirable;
 
   @Column(name = "batch_issue_type", length = 200)
   private String batchIssueType;

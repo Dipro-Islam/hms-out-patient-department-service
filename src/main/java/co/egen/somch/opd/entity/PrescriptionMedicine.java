@@ -41,22 +41,22 @@ public class PrescriptionMedicine extends Auditable {
   @Column(name = "item_id", insertable = false, updatable = false)
   private String itemDetailId;
 
-  @Column(name = "item_name")
+  @Column(name = "item_name", length = 500)
   private String itemName;
 
-  @Column(name = "pack_type")
+  @Column(name = "pack_type", length = 50)
   private String packType;
 
-  @Column(name = "dosage", length = 1000)
+  @Column(name = "dosage", length = 500)
   private String dosage;
 
-  @Column(name = "duration", length = 1000)
+  @Column(name = "duration", length = 500)
   private String duration;
 
   @Column(name = "brand_id")
   private String brandId;
 
-  @Column(name = "brand_name")
+  @Column(name = "brand_name", length = 500)
   private String brandName;
 
   @Column(name = "in_report_serial")
@@ -65,25 +65,25 @@ public class PrescriptionMedicine extends Auditable {
   @Column(name = "quantity")
   private String quantity;
 
-  @Column(name = "medicine_comment")
+  @Column(name = "medicine_comment", length = 500)
   private String medicineComment;
 
-  @Column(name = "relation_with_meal")
+  @Column(name = "relation_with_meal", length = 500)
   private String relationWithMeal;
 
-  @Column(name = "route")
+  @Column(name = "route", length = 500)
   private String route;
 
-  @Column(name = "strength")
+  @Column(name = "strength", length = 500)
   private String strength;
 
   @Column(name = "continue_indicator")
   private String continueIndicator;
 
-  @Column(name = "duration_comment")
+  @Column(name = "duration_comment", length = 500)
   private String durationComment;
 
-  @Column(name = "duration_measurement_unit")
+  @Column(name = "duration_measurement_unit", length = 500)
   private String durationMeasurementUnit;
 
   @Column(name = "medicine_delivery_status")
@@ -92,13 +92,13 @@ public class PrescriptionMedicine extends Auditable {
   @Column(name = "mix_medicine_indicator")
   private String mixMedicineIndicator;
 
-  @Column(name = "mix_medicine_group")
+  @Column(name = "mix_medicine_group", length = 500)
   private String mixMedicineGroup;
 
   @Column(name = "doctor_id")
   private String doctorId;
 
-  @Column(name = "doctor_name")
+  @Column(name = "doctor_name", length = 100)
   private String doctorName;
 
   @Column(name = "nurse_entry_indicator")
@@ -107,25 +107,25 @@ public class PrescriptionMedicine extends Auditable {
   @Column(name = "nurse_id")
   private String nurseId;
 
-  @Column(name = "nurse_name")
+  @Column(name = "nurse_name", length = 100)
   private String nurseName;
 
-  @Column(name = "single_medicine_quantity_ind")
-  private String singleMedicineQuantityInd;
+  @Column(name = "single_medicine_quantity_indicator")
+  private String singleMedicineQuantityIndicator;
 
   @Column(name = "multi_dose_indicator")
   private String multiDoseIndicator;
 
-  @Column(name = "additional_note")
+  @Column(name = "additional_note", length = 500)
   private String additionalNote;
 
   @Column(name = "mix_med_group_no")
   private String mixMedGroupNo;
 
-  @Column(name = "mix_med_group_sequence")
-  private String mixMedGroupSequence;
+  @Column(name = "mix_med_group_seq")
+  private String mixMedGroupSeq;
 
-  @Column(name = "ot_note_type")
+  @Column(name = "ot_note_type", length = 50)
   private String otNoteType;
 
   @Column(name = "ot_request_id")

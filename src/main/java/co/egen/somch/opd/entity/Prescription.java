@@ -34,16 +34,21 @@ public class Prescription extends Auditable {
   @Column(name = "appointment_id", insertable = false, updatable = false)
   private String appointmentId;
 
+  @Column(name = "prescription_date")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate prescriptionDate;
+
   @Column(name = "doctor_id")
   private String doctorId;
 
-  @Column(name = "doctor_name")
+  @Column(name = "doctor_name", length = 100)
   private String doctorName;
 
   @Column(name = "patient_id")
   private String patientId;
 
-  @Column(name = "patient_name")
+  @Column(name = "patient_name", length = 100)
   private String patientName;
 
   @Column(name = "dob")
@@ -51,19 +56,19 @@ public class Prescription extends Auditable {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate dob;
 
-  @Column(name = "gender")
+  @Column(name = "gender", length = 30)
   private String gender;
 
   @Column(name = "department_id")
   private String departmentId;
 
-  @Column(name = "department_name")
+  @Column(name = "department_name", length = 200)
   private String departmentName;
 
   @Column(name = "ipd_indicator")
   private Integer ipdIndicator;
 
-  @Column(name = "room_name")
+  @Column(name = "room_name", length = 200)
   private String roomName;
 
   @Column(name = "room_id")
@@ -75,10 +80,10 @@ public class Prescription extends Auditable {
   @Column(name = "bed_id")
   private String bedId;
 
-  @Column(name = "bed_name")
+  @Column(name = "bed_name", length = 200)
   private String bedName;
 
-  @Column(name = "ward_name")
+  @Column(name = "ward_name", length = 200)
   private String wardName;
 
   @Column(name = "ward_id")
@@ -104,31 +109,31 @@ public class Prescription extends Auditable {
   @Column(name = "referred_prescription_id", insertable = false, updatable = false)
   private String referredPrescriptionId;
 
-  @Column(name = "note")
+  @Column(name = "note", length = 4000)
   private String note;
 
-  @Column(name = "disposal")
+  @Column(name = "disposal", length = 200)
   private String disposal;
 
   @Column(name = "referred_doctor_id")
   private String referredDoctorId;
 
-  @Column(name = "referred_doctor_name")
+  @Column(name = "referred_doctor_name", length = 50)
   private String referredDoctorName;
 
   @Column(name = "referred_department_id")
   private String referredDepartmentId;
 
-  @Column(name = "referred_department_name")
+  @Column(name = "referred_department_name", length = 2000)
   private String referredDepartmentName;
 
-  @Column(name = "diagnosis")
+  @Column(name = "diagnosis", length = 2000)
   private String diagnosis;
 
-  @Column(name = "chief_complaints")
+  @Column(name = "chief_complaints", length = 2000)
   private String chiefComplaints;
 
-  @Column(name = "medication")
+  @Column(name = "medication", length = 2000)
   private String medication;
 
   @Column(name = "prescription_status", nullable = false)
@@ -140,7 +145,7 @@ public class Prescription extends Auditable {
   @Column(name = "manualPrescriptionDate")
   private String manualPrescriptionDate;
 
-  @Column(name = "place_of_prescription")
+  @Column(name = "place_of_prescription", length = 20)
   private String placeOfPrescription;
 
   @Column(name = "followup_date")
@@ -148,28 +153,28 @@ public class Prescription extends Auditable {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private String followupDate;
 
-  @Column(name = "followup_duration")
-  private Integer followup_duration;
+  @Column(name = "followup_days")
+  private Integer followupDays;
 
-  @Column(name = "followup_measurement_unit")
+  @Column(name = "followup_measurement_unit", length = 20)
   private String followupMeasurementUnit;
 
   @Column(name = "disposal_duration")
   private Integer disposalDuration;
 
-  @Column(name = "disposal_measurement_unit")
+  @Column(name = "disposal_measurement_unit", length = 50)
   private String disposalMeasurementUnit;
 
   @Column(name = "sms_send_indicator")
   private Integer smsSendIndicator;
 
-  @Column(name = "referred_hospital_name")
+  @Column(name = "referred_hospital_name", length = 200)
   private String referredHospitalName;
 
   @Column(name = "referred_hospital_id")
   private String referredHospitalId;
 
-  @Column(name = "care_of")
+  @Column(name = "care_of", length = 200)
   private String careOf;
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
