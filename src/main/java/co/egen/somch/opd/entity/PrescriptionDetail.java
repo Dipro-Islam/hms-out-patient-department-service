@@ -37,25 +37,25 @@ public class PrescriptionDetail extends Auditable {
   @Column(name = "head_id")
   private String headId; //department, Opd_service_item, Opd_setup_detail, reg_lookup-detail
 
-  @Column(name = "prescription_data")
+  @Column(name = "prescription_data", length = 500)
   private String prescriptionData;
 
-  @Column(name = "finding")
+  @Column(name = "finding", length = 500)
   private String finding;
 
-  @Column(name = "quantity")
+  @Column(name = "quantity", length = 500)
   private String quantity;
 
   @Column(name = "billing_indicator")
-  private String billingIndicator;
+  private Integer billingIndicator;
 
   @Column(name = "dental_treatment_step")
-  private String dentalTreatmentStep;
+  private Integer dentalTreatmentStep;
 
-  @Column(name = "report_delivery_status")
-  private Boolean reportDeliveryStatus;
+  @Column(name = "report_delivery_status", length = 20)
+  private String reportDeliveryStatus;
 
-  @Column(name = "dental_treatment_plan")
+  @Column(name = "dental_treatment_plan", length = 2000)
   private String dentalTreatmentPlan;
 
   @Column(name = "ot_note_type")
@@ -65,7 +65,7 @@ public class PrescriptionDetail extends Auditable {
   @Column(name = "ot_request_id")
   private String otRequestId;
 
-  @Column(name = "update_prescription_data")
+  @Column(name = "update_prescription_data", length = 500)
   private String updatePrescriptionData;
 
 }

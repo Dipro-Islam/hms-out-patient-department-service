@@ -41,11 +41,11 @@ public class PrescriptionMedicineDto {
   private String nurseEntryIndicator;
   private String nurseId;
   private String nurseName;
-  private String singleMedicineQuantityInd;
+  private String singleMedicineQuantityIndicator;
   private String multiDoseIndicator;
   private String additionalNote;
   private String mixMedGroupNo;
-  private String mixMedGroupSequence;
+  private String mixMedGroupSeq;
   private String otNoteType;
   private String otRequestId;
 }
