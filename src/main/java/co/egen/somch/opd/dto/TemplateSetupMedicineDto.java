@@ -1,7 +1,5 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.entity.ItemDetail;
-import co.egen.somch.opd.entity.TemplateSetup;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

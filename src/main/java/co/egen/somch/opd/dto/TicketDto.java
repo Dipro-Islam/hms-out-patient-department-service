@@ -1,6 +1,5 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.enums.TicketStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;

@@ -1,9 +1,5 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.entity.DrugDiseaseInteraction;
-import co.egen.somch.opd.entity.ItemDetail;
-import co.egen.somch.opd.entity.OpdLookupDetail;
-import co.egen.somch.opd.entity.Prescription;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

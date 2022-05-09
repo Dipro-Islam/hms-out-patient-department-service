@@ -1,9 +1,5 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.entity.DynamicGroup;
-import co.egen.somch.opd.entity.DynamicGroupDetail;
-import co.egen.somch.opd.entity.DynamicGroupDetailRelation;
-import co.egen.somch.opd.entity.Prescription;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

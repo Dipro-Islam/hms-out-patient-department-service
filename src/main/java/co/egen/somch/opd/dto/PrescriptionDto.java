@@ -1,7 +1,5 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.entity.Appointment;
-import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.enums.PrescriptionStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
