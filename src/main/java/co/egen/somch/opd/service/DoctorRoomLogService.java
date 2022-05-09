@@ -10,6 +10,7 @@ import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
+import lombok.AllArgsConstructor;
 import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
@@ -25,14 +26,10 @@ import static co.egen.somch.opd.service.transform.DoctorRoomLogTransform.prepare
 
 @Service
 @Transactional
+@AllArgsConstructor
 public class DoctorRoomLogService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
-
-  public DoctorRoomLogService(EntityValidationService entityValidationService, EntityManager entityManager) {
-    this.entityValidationService = entityValidationService;
-    this.entityManager = entityManager;
-  }
 
   public DoctorRoomLogDto getDoctorRoomLogById(String id) {
     var doctorRoomLog = entityValidationService.validateDoctorRoomLog(id);

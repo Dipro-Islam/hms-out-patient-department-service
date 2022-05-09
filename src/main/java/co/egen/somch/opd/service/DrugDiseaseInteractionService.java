@@ -12,7 +12,7 @@ import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
-import lombok.extern.slf4j.Slf4j;
+import lombok.AllArgsConstructor;
 import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
@@ -28,15 +28,10 @@ import static co.egen.somch.opd.service.transform.DrugDiseaseInteractionTransfor
 
 @Service
 @Transactional
-@Slf4j
+@AllArgsConstructor
 public class DrugDiseaseInteractionService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
-
-  public DrugDiseaseInteractionService(EntityValidationService entityValidationService, EntityManager entityManager) {
-    this.entityValidationService = entityValidationService;
-    this.entityManager = entityManager;
-  }
 
   public DrugDiseaseInteractionDto getDrugDiseaseInteractionById(String id) {
     var drugDiseaseInteraction = entityValidationService.validateDrugDiseaseInteraction(id);
