@@ -68,7 +68,7 @@ public class FavoriteSetupPredicateService {
     if (!StringUtils.isEmpty(searchDto.getGenericBarcode())) {
       builder.and(favoriteSetup.genericBarcode.containsIgnoreCase(searchDto.getGenericBarcode()));
     }
-    if (searchDto.getContinueIndicator()) {
+    if (Objects.nonNull(searchDto.getContinueIndicator()) && searchDto.getContinueIndicator()) {
       builder.and(favoriteSetup.continueIndicator.eq(true));
     } else {
       builder.and(favoriteSetup.continueIndicator.eq(false));

@@ -9,9 +9,10 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
+  "continueIndicator": true,
   "page":0,
   "size":10,
-  "sortKey":"allergy_setup.name",
+  "sortKey":"favorite_setup.name",
   "sortOrder":"ascending"
 }
 
