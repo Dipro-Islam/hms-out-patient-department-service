@@ -12,9 +12,6 @@ public class AllergySetupPredicateService {
   public static Predicate getAllergySetupPredicate(AllergySetupSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
 
-    if (!StringUtils.isEmpty(searchDto.getId())) {
-      builder.and(allergySetup.id.eq(searchDto.getId()));
-    }
     if (!StringUtils.isEmpty(searchDto.getName())) {
       builder.and(allergySetup.name.containsIgnoreCase(searchDto.getName()));
     }

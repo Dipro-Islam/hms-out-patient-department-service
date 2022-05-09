@@ -16,9 +16,9 @@ public class OpdLookupDetailDto {
   private String name;
   private String description;
   private Integer serialNo;
-  private OpdLookupDto opdLookup;
+  private OpdLookupDto opdLookupDto;
   private String opdLookupId;
-  private OpdLookupDetailDto parentOpdLookupDetail;
+  private OpdLookupDetailDto parentOpdLookupDetailDto;
   private String parentOpdLookupDetailId;
   private Boolean defaultIndicator;
 }

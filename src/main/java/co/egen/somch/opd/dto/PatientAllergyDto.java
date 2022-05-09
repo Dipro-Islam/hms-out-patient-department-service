@@ -20,7 +20,7 @@ public class PatientAllergyDto {
   private String patientId;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
-  protected LocalDate allergyDate;
+  private LocalDate allergyDate;
   private String doctorId;
   private PrescriptionDto prescriptionDto;
   private String prescriptionId;

@@ -14,9 +14,6 @@ public class ItemTypePredicateService {
   public static Predicate getItemTypePredicate(ItemTypeSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
 
-    if (!StringUtils.isEmpty(searchDto.getId())) {
-      builder.and(itemType.id.eq(searchDto.getId()));
-    }
     if (!StringUtils.isEmpty(searchDto.getName())) {
       builder.and(itemType.name.containsIgnoreCase(searchDto.getName()));
     }

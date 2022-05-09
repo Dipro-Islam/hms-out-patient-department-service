@@ -1,6 +1,5 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.entity.DynamicGroup;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,7 +13,7 @@ import lombok.experimental.Accessors;
 @AllArgsConstructor
 public class DynamicGroupDepartmentDto {
   private String id;
-  private DynamicGroup dynamicGroup;
+  private DynamicGroupDto dynamicGroupDto;
   private String dynamicGroupId;
   private Integer serialNo;
   private String departmentId;

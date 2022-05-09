@@ -4,9 +4,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum ItemTypeSortKey {
-  NAME("item_type.name", "name"),
-  SERIAL_NO("item_type.serialNo", "serialNo"),
-  PARENT_ID("item_type.parentId", "parentId");
+  NAME("itemType.name", "name"),
+  SERIAL_NO("itemType.serialNo", "serialNo"),
+  PARENT_ID("itemType.parentId", "parentId");
 
   private String paramSortKey;
 

@@ -4,9 +4,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum DoctorRoomLogSortKey {
-  ROOM_NAME("doctor_room_log.roomName", "roomName"),
-  DEPARTMENT_NAME("doctor_room_log.departmentName", "departmentName"),
-  IN_OUT_STATUS("doctor_room_log.inoutStatus", "inoutStatus");
+  ROOM_NAME("doctorRoomLog.roomName", "roomName"),
+  DEPARTMENT_NAME("doctorRoomLog.departmentName", "departmentName"),
+  IN_OUT_STATUS("doctorRoomLog.inoutStatus", "inoutStatus");
 
   private String paramSortKey;
 

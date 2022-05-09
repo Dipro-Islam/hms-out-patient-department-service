@@ -11,7 +11,7 @@ Authorization: Bearer {{access_token}}
 {
   "page":0,
   "size":10,
-  "sortKey":"allergy_setup.name",
+  "sortKey":"allergySetup.name",
   "sortOrder":"ascending"
 }
 

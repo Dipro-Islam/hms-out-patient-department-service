@@ -8,6 +8,7 @@ import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
+import java.util.List;
 
 
 @Entity
@@ -38,4 +39,8 @@ public class ItemType extends Auditable {
 
   @Column(name = "serial_no")
   private Integer serialNo;
+
+
+  @OneToMany(mappedBy = "itemType", fetch = FetchType.LAZY)
+  private List<ItemDetail> itemDetailList;
 }

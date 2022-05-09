@@ -8,7 +8,6 @@ import lombok.*;
 @NoArgsConstructor
 @Builder
 public class FavoriteSetupSearchDto {
-  private String id;
   private String name;
   private String departmentId;
   private String departmentName;

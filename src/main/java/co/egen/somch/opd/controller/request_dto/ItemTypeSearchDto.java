@@ -8,7 +8,6 @@ import lombok.*;
 @NoArgsConstructor
 @Builder
 public class ItemTypeSearchDto {
-  private String id;
   private String parentId;
   private String name;
   private Integer serialNo;

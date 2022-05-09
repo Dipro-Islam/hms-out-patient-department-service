@@ -11,7 +11,7 @@ Authorization: Bearer {{access_token}}
 {
   "page":0,
   "size":10,
-  "sortKey":"item_type.name",
+  "sortKey":"itemType.name",
   "sortOrder":"ascending"
 }
 

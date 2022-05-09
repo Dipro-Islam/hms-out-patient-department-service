@@ -8,7 +8,6 @@ import lombok.*;
 @NoArgsConstructor
 @Builder
 public class DrugDrugInteractionSearchDto {
-  private String id;
   private String itemDetailDrugId;
   private String drugName;
   private String itemDetailInteractDrugId;
