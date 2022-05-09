@@ -1,0 +1,45 @@
+###
+GET http://localhost:9009/api/v1/opd/lookup-detail-relation/1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###
+GET http://localhost:9009/api/v1/opd/lookup-detail-relation/4
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###
+POST http://localhost:9009/api/v1/opd/lookup-detail-relation/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page":0,
+  "size":10,
+  "defaultIndicator":true,
+  "sortKey":"lookupDetailRelation.opdLookupDetailOneId",
+  "sortOrder":"ascending"
+}
+
+###
+POST http://localhost:9009/api/v1/opd/lookup-detail-relation/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "defaultIndicator":true,
+  "size":10
+}
+
+
+###
+POST http://localhost:9009/api/v1/opd/lookup-detail-relation/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "defaultIndicator":true,
+  "opdLookupDetailOneId":"1",
+  "page":0
+}
+

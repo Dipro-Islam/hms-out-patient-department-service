@@ -1,6 +1,5 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.entity.ItemType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -15,7 +14,7 @@ import lombok.experimental.Accessors;
 public class ItemDetailDto {
   private String id;
   private String itemName;
-  private ItemType itemType;
+  private ItemTypeDto itemTypeDto;
   private String itemTypeId;
   private String departmentId;
   private String activeStatus;
