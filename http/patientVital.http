@@ -1,0 +1,36 @@
+###
+GET http://localhost:9009/api/v1/opd/patient-vital/1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###
+POST http://localhost:9009/api/v1/opd/patient-vital/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page":0,
+  "size":10,
+  "sortKey":"patientVital.heightValue",
+  "sortOrder":"ascending"
+}
+
+###
+POST http://localhost:9009/api/v1/opd/patient-vital/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "size":10
+}
+
+###
+POST http://localhost:9009/api/v1/opd/patient-vital/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "chiefComplaints":"headache",
+  "page":0
+}
+
