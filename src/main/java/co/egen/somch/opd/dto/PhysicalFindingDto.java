@@ -15,13 +15,13 @@ public class PhysicalFindingDto {
   private String id;
   private PrescriptionDto prescriptionDto;
   private String prescriptionId;
-  private String admission_id;
+  private String admissionId;
   private DynamicGroupDto dynamicGroupDto;
   private String dynamicGroupId;
   private String dynamicGroupName;
   private DynamicGroupDetailDto dynamicGroupDetailDto;
   private String dynamicGroupDetailId;
-  private String dynamicGroupDetailsName;
+  private String dynamicGroupDetailName;
   private DynamicGroupDetailRelationDto dynamicGroupDetailRelationDto;
   private String dynamicGroupDetailRelationId;
   private String dynamicGroupDetailRelationName;
