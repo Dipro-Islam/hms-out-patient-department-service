@@ -32,7 +32,7 @@ public class PhysicalFinding extends Auditable {
   private String prescriptionId;
 
   @Column(name = "admission_id")
-  private String admission_id;
+  private String admissionId;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "dynamic_group_id", foreignKey = @ForeignKey(name = "fk_opd_physical_finding_info_dynamic_group_id"))
@@ -53,7 +53,7 @@ public class PhysicalFinding extends Auditable {
   private String dynamicGroupDetailId;
 
   @Column(name = "dynamic_group_detail_name")
-  private String dynamicGroupDetailsName;
+  private String dynamicGroupDetailName;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "dynamic_group_detail_relation_id", foreignKey = @ForeignKey(name = "fk_opd_physical_finding_info_dynamic_group_detail_relation_id"))
