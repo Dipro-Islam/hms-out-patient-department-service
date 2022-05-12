@@ -6,6 +6,8 @@ import co.egen.somch.opd.entity.FavoriteSetup;
 import co.egen.somch.opd.entity.QFavoriteSetup;
 import co.egen.somch.opd.enums.FavoriteSetupSortKey;
 import co.egen.somch.opd.enums.SortOrder;
+import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
+import co.egen.somch.opd.repository.FavoriteSetupRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
@@ -22,7 +24,8 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.predicate.FavoriteSetupPredicateService.getFavoriteSetupPredicate;
-import static co.egen.somch.opd.service.transform.FavoriteSetupTransform.prepareFavoriteSetupResponse;
+import static co.egen.somch.opd.service.transform.FavoriteSetupTransform.prepareFavoriteSetup;
+import static co.egen.somch.opd.service.transform.FavoriteSetupTransform.prepareFavoriteSetupDto;
 
 @Service
 @Transactional
@@ -30,10 +33,58 @@ import static co.egen.somch.opd.service.transform.FavoriteSetupTransform.prepare
 public class FavoriteSetupService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
+  private final RegistrationSupport registrationSupport;
+  private final FavoriteSetupRepository favoriteSetupRepository;
 
   public FavoriteSetupDto getFavoriteSetupById(String id) {
     var favoriteSetup = entityValidationService.validateFavoriteSetup(id);
-    return prepareFavoriteSetupResponse(favoriteSetup, new FavoriteSetupDto());
+    return prepareFavoriteSetupDto(favoriteSetup, new FavoriteSetupDto());
+  }
+
+  public FavoriteSetupDto saveFavoriteSetup(FavoriteSetupDto favoriteSetupDto) {
+    String departmentName = registrationSupport.getDepartmentName(favoriteSetupDto.getDepartmentId());
+    favoriteSetupDto.setDepartmentName(departmentName);
+    FavoriteSetup favoriteSetup = prepareFavoriteSetup(new FavoriteSetup(), favoriteSetupDto);
+    favoriteSetupRepository.save(favoriteSetup);
+    return prepareFavoriteSetupDto(favoriteSetup, favoriteSetupDto);
+  }
+
+  public FavoriteSetupDto updateFavoriteSetupById(String id, FavoriteSetupDto favoriteSetupDto) {
+    FavoriteSetup favoriteSetup = entityValidationService.validateFavoriteSetup(id);
+    var ref = new Object() {
+      FavoriteSetup updatedFavoriteSetup;
+    };
+    if (Objects.nonNull(favoriteSetup)) {
+      favoriteSetup.setName(favoriteSetupDto.getName());
+      favoriteSetup.setDepartmentId(favoriteSetupDto.getDepartmentId());
+      favoriteSetup.setDepartmentName(registrationSupport.getDepartmentName(favoriteSetupDto.getDepartmentId()));
+      favoriteSetup.setDoctorId(favoriteSetupDto.getDoctorId());
+      favoriteSetup.setFavouriteItemId(favoriteSetupDto.getFavouriteItemId());
+      favoriteSetup.setFavouriteValue(favoriteSetupDto.getFavouriteValue());
+      favoriteSetup.setBrandNameId(favoriteSetupDto.getBrandNameId());
+      favoriteSetup.setDosage(favoriteSetupDto.getDosage());
+      favoriteSetup.setDuration(favoriteSetupDto.getDuration());
+      favoriteSetup.setMedicineInstruction(favoriteSetupDto.getMedicineInstruction());
+      favoriteSetup.setRoute(favoriteSetupDto.getRoute());
+      favoriteSetup.setContinueIndicator(favoriteSetupDto.getContinueIndicator());
+      favoriteSetup.setItemQuantity(favoriteSetupDto.getItemQuantity());
+      favoriteSetup.setStrength(favoriteSetupDto.getStrength());
+      favoriteSetup.setBrandNameUniqueId(favoriteSetupDto.getBrandNameUniqueId());
+      favoriteSetup.setLookupId(favoriteSetupDto.getLookupId());
+      favoriteSetup.setDepartmentStatus(favoriteSetupDto.getDepartmentStatus());
+      favoriteSetup.setGenericBarcode(favoriteSetupDto.getGenericBarcode());
+      favoriteSetup.setEnabled(true);
+      ref.updatedFavoriteSetup = favoriteSetupRepository.save(favoriteSetup);
+    }
+    return prepareFavoriteSetupDto(ref.updatedFavoriteSetup, new FavoriteSetupDto());
+  }
+
+  public void disableFavoriteSetup(String id) {
+    FavoriteSetup favoriteSetup = entityValidationService.validateFavoriteSetup(id);
+    if (Objects.nonNull(favoriteSetup)) {
+      favoriteSetup.setEnabled(false);
+      favoriteSetupRepository.save(favoriteSetup);
+    }
   }
 
   public Page<FavoriteSetupDto> searchFavoriteSetupPage(FavoriteSetupSearchDto searchDto) {
@@ -51,7 +102,7 @@ public class FavoriteSetupService {
         .fetch();
 
     List<FavoriteSetupDto> resultList = favoriteSetupList.stream()
-        .map(favoriteSetup -> prepareFavoriteSetupResponse(favoriteSetup, new FavoriteSetupDto()))
+        .map(favoriteSetup -> prepareFavoriteSetupDto(favoriteSetup, new FavoriteSetupDto()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -68,7 +119,7 @@ public class FavoriteSetupService {
         .fetch();
 
     List<FavoriteSetupDto> resultList = favoriteSetupList.stream()
-        .map(favoriteSetup -> prepareFavoriteSetupResponse(favoriteSetup, new FavoriteSetupDto()))
+        .map(favoriteSetup -> prepareFavoriteSetupDto(favoriteSetup, new FavoriteSetupDto()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
