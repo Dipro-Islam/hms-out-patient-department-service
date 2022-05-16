@@ -81,7 +81,7 @@ public class FavoriteSetupController {
       log.warn("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
     } catch (Exception e) {
-      log.error("Error in getting allergy setup info by id {}", e.getMessage());
+      log.error("Error in getting favorite setup info by id {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
@@ -97,7 +97,7 @@ public class FavoriteSetupController {
       }
 
     } catch (Exception e) {
-      log.error("Error in getting all allergy setup {}", e.getMessage());
+      log.error("Error in getting all favorite setup {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }

@@ -44,6 +44,8 @@ public class EntityValidationService {
   private PatientVitalRepository patientVitalRepository;
   @Autowired
   private PhysicalFindingRepository physicalFindingRepository;
+  @Autowired
+  private PrescriptionRepository prescriptionRepository;
 
   public Ticket validateTicket(String id) {
     Objects.requireNonNull(id);
@@ -162,5 +164,12 @@ public class EntityValidationService {
     return physicalFindingRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
             .format("PhysicalFinding not found with id: [%s]", id)));
+  }
+
+  public Prescription validatePrescription(String id) {
+    Objects.requireNonNull(id);
+    return prescriptionRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException(String
+            .format("Prescription not found with id: [%s]", id)));
   }
 }

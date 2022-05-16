@@ -53,8 +53,4 @@ public class AppointmentDto {
   private String chiefComplain;
   private String priorityId;
   private String priorityDetail;
-
-  public AppointmentDto(String id) {
-    this.id = id;
-  }
 }
