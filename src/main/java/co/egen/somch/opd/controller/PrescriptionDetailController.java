@@ -88,7 +88,7 @@ public class PrescriptionDetailController {
 
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<PrescriptionDetailDto>>> searchPrescription(@RequestBody PrescriptionDetailSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<PrescriptionDetailDto>>> searchPrescriptionDetail(@RequestBody PrescriptionDetailSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(prescriptionDetailService.searchPrescriptionDetailPage(searchDto));
