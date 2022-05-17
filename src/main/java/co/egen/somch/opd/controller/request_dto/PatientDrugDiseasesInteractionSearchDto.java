@@ -11,7 +11,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class PatientDrugDiseasesInteractionSearchDto {
+public class PatientDrugDiseasesInteractionSearchDto implements Searchable {
   private String patientId;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")

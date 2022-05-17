@@ -7,7 +7,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class PrescriptionEyeSearchDto {
+public class PrescriptionEyeSearchDto implements Searchable {
   private String prescriptionId;
   private String admissionId;
   private String axisLeftDailyValue;

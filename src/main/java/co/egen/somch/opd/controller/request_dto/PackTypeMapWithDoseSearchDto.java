@@ -7,7 +7,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class PackTypeMapWithDoseSearchDto {
+public class PackTypeMapWithDoseSearchDto implements Searchable {
   private String opdLookupDetailDoseId;
   private String opdLookupDetailPackTypeId;
   private Integer serialNo;

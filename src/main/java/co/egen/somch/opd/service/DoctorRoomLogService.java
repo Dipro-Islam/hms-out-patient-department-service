@@ -5,22 +5,23 @@ import co.egen.somch.opd.dto.DoctorRoomLogDto;
 import co.egen.somch.opd.entity.DoctorRoomLog;
 import co.egen.somch.opd.entity.QDoctorRoomLog;
 import co.egen.somch.opd.enums.DoctorRoomLogSortKey;
-import co.egen.somch.opd.enums.SortOrder;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
-import org.springframework.data.domain.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.opd.service.common.Ulits.getPageable;
 import static co.egen.somch.opd.service.predicate.DoctorRoomLogPredicateService.getDoctorRoomLogPredicate;
 import static co.egen.somch.opd.service.transform.DoctorRoomLogTransform.prepareDoctorRoomLogResponse;
 
@@ -38,7 +39,7 @@ public class DoctorRoomLogService {
 
   public Page<DoctorRoomLogDto> searchDoctorRoomLogPage(DoctorRoomLogSearchDto searchDto) {
     Predicate predicate = getDoctorRoomLogPredicate(searchDto);
-    Pageable pageable = getPageable(searchDto);
+    Pageable pageable = getPageable(searchDto, DoctorRoomLogSortKey.sortKeyMap);
 
     final QDoctorRoomLog drl = QDoctorRoomLog.doctorRoomLog;
     final JPAQuery<DoctorRoomLog> query = new JPAQuery<>(entityManager);
@@ -72,25 +73,5 @@ public class DoctorRoomLogService {
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
-  }
-
-  private Pageable getPageable(DoctorRoomLogSearchDto searchDto) {
-    Pageable pageable;
-    if (Objects.nonNull(searchDto.getSortKey())) {
-      Sort sortCriteria;
-      if (searchDto.getSortOrder().equals(SortOrder.DESC.getParamSortOrder())) {
-        sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).descending();
-      } else {
-        sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).ascending();
-      }
-      pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(), sortCriteria);
-    } else {
-      pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
-    }
-    return pageable;
-  }
-
-  private String convertToSortKey(String key) {
-    return DoctorRoomLogSortKey.sortKeyMap.get(key);
   }
 }

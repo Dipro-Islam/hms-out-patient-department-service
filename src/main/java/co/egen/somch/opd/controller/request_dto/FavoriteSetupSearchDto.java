@@ -7,7 +7,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class FavoriteSetupSearchDto {
+public class FavoriteSetupSearchDto implements Searchable {
   private String name;
   private String departmentId;
   private String departmentName;

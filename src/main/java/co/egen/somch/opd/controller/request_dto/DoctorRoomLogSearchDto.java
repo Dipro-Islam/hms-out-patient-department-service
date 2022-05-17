@@ -15,7 +15,7 @@ import javax.persistence.Enumerated;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class DoctorRoomLogSearchDto {
+public class DoctorRoomLogSearchDto implements Searchable {
   private String employeeId;
   private String roomId;
   private String roomName;

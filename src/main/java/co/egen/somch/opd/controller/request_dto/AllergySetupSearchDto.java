@@ -11,7 +11,7 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class AllergySetupSearchDto {
+public class AllergySetupSearchDto implements Searchable {
   private String name;
   private String categoryAllergy;
 
