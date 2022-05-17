@@ -15,7 +15,7 @@ public class PrescriptionEyeDto {
   private String id;
   private PrescriptionDto prescriptionDto;
   private String prescriptionId;
-  private String admission_id;
+  private String admissionId;
   private String axisLeftDailyValue;
   private String axisRightDailyValue;
   private String cylinderLensLeftDailyValue;

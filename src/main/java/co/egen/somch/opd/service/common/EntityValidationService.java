@@ -48,6 +48,8 @@ public class EntityValidationService {
   private PrescriptionRepository prescriptionRepository;
   @Autowired
   private PrescriptionDetailRepository prescriptionDetailRepository;
+  @Autowired
+  private PrescriptionEyeRepository prescriptionEyeRepository;
 
   public Ticket validateTicket(String id) {
     Objects.requireNonNull(id);
@@ -182,4 +184,10 @@ public class EntityValidationService {
             .format("PrescriptionDetail not found with id: [%s]", id)));
   }
 
+  public PrescriptionEye validatePrescriptionEye(String id) {
+    Objects.requireNonNull(id);
+    return prescriptionEyeRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException(String
+            .format("PrescriptionEye not found with id: [%s]", id)));
+  }
 }

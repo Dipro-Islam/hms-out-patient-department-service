@@ -31,7 +31,7 @@ public class PrescriptionEye extends Auditable {
   private String prescriptionId;
 
   @Column(name = "admission_id")
-  private String admission_id;
+  private String admissionId;
 
   @Column(name = "axis_left_daily_value", length = 500)
   private String axisLeftDailyValue;

@@ -1,0 +1,71 @@
+package co.egen.somch.opd.service.transform;
+
+import co.egen.somch.opd.dto.PrescriptionDto;
+import co.egen.somch.opd.dto.PrescriptionEyeDto;
+import co.egen.somch.opd.entity.PrescriptionEye;
+
+import java.util.Objects;
+
+public class PrescriptionEyeTransform {
+  public static PrescriptionEyeDto preparePrescriptionEyeDto(PrescriptionEye prescriptionEye, PrescriptionEyeDto.PrescriptionEyeDtoBuilder prescriptionEyeDto) {
+    return prescriptionEyeDto
+        .id(prescriptionEye.getId())
+        .prescriptionDto(Objects.nonNull(prescriptionEye.getPrescription()) ?
+            PrescriptionTransform.preparePrescriptionDto(prescriptionEye.getPrescription(), new PrescriptionDto()) : null)
+        .prescriptionId(prescriptionEye.getPrescriptionId())
+        .admissionId(prescriptionEye.getAdmissionId())
+        .axisLeftDailyValue(prescriptionEye.getAxisLeftDailyValue())
+        .axisRightDailyValue(prescriptionEye.getAxisRightDailyValue())
+        .cylinderLensLeftDailyValue(prescriptionEye.getCylinderLensLeftDailyValue())
+        .cylinderLensRightDailyValue(prescriptionEye.getCylinderLensRightDailyValue())
+        .sphericLensLeftDailyValue(prescriptionEye.getSphericLensLeftDailyValue())
+        .sphericLensRightDailyValue(prescriptionEye.getSphericLensRightDailyValue())
+        .visualAcuityLeftDailyValue(prescriptionEye.getVisualAcuityLeftDailyValue())
+        .visualAcuityRightDailyValue(prescriptionEye.getVisualAcuityRightDailyValue())
+        .axisLeftNormalValue(prescriptionEye.getAxisLeftNormalValue())
+        .axisRightNormalValue(prescriptionEye.getAxisRightNormalValue())
+        .cylinderLensLeftNormalValue(prescriptionEye.getCylinderLensLeftNormalValue())
+        .cylinderLensRightNormalValue(prescriptionEye.getCylinderLensRightNormalValue())
+        .sphericLensLeftNormalValue(prescriptionEye.getSphericLensLeftNormalValue())
+        .sphericLensRightNormalValue(prescriptionEye.getSphericLensRightNormalValue())
+        .visualAcuityLeftNormalValue(prescriptionEye.getVisualAcuityLeftNormalValue())
+        .visualAcuityRightNormalValue(prescriptionEye.getVisualAcuityRightNormalValue())
+        .addLeft(prescriptionEye.getAddLeft())
+        .addRight(prescriptionEye.getAddRight())
+        .indicator(prescriptionEye.getIndicator())
+        .remarksTxt(prescriptionEye.getRemarksTxt())
+        .glassType(prescriptionEye.getGlassType())
+        .usageType(prescriptionEye.getUsageType())
+        .build();
+  }
+
+  public static PrescriptionEye preparePrescriptionEye(PrescriptionEye.PrescriptionEyeBuilder prescriptionEye, PrescriptionEyeDto prescriptionEyeDto) {
+    return prescriptionEye
+        .id(prescriptionEyeDto.getId())
+        .prescriptionId(prescriptionEyeDto.getPrescriptionId())
+        .admissionId(prescriptionEyeDto.getAdmissionId())
+        .axisLeftDailyValue(prescriptionEyeDto.getAxisLeftDailyValue())
+        .axisRightDailyValue(prescriptionEyeDto.getAxisRightDailyValue())
+        .cylinderLensLeftDailyValue(prescriptionEyeDto.getCylinderLensLeftDailyValue())
+        .cylinderLensRightDailyValue(prescriptionEyeDto.getCylinderLensRightDailyValue())
+        .sphericLensLeftDailyValue(prescriptionEyeDto.getSphericLensLeftDailyValue())
+        .sphericLensRightDailyValue(prescriptionEyeDto.getSphericLensRightDailyValue())
+        .visualAcuityLeftDailyValue(prescriptionEyeDto.getVisualAcuityLeftDailyValue())
+        .visualAcuityRightDailyValue(prescriptionEyeDto.getVisualAcuityRightDailyValue())
+        .axisLeftNormalValue(prescriptionEyeDto.getAxisLeftNormalValue())
+        .axisRightNormalValue(prescriptionEyeDto.getAxisRightNormalValue())
+        .cylinderLensLeftNormalValue(prescriptionEyeDto.getCylinderLensLeftNormalValue())
+        .cylinderLensRightNormalValue(prescriptionEyeDto.getCylinderLensRightNormalValue())
+        .sphericLensLeftNormalValue(prescriptionEyeDto.getSphericLensLeftNormalValue())
+        .sphericLensRightNormalValue(prescriptionEyeDto.getSphericLensRightNormalValue())
+        .visualAcuityLeftNormalValue(prescriptionEyeDto.getVisualAcuityLeftNormalValue())
+        .visualAcuityRightNormalValue(prescriptionEyeDto.getVisualAcuityRightNormalValue())
+        .addLeft(prescriptionEyeDto.getAddLeft())
+        .addRight(prescriptionEyeDto.getAddRight())
+        .indicator(prescriptionEyeDto.getIndicator())
+        .remarksTxt(prescriptionEyeDto.getRemarksTxt())
+        .glassType(prescriptionEyeDto.getGlassType())
+        .usageType(prescriptionEyeDto.getUsageType())
+        .build();
+  }
+}
