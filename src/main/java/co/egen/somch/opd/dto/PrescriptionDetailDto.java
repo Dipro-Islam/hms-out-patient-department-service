@@ -24,9 +24,9 @@ public class PrescriptionDetailDto {
   private String prescriptionData;
   private String finding;
   private String quantity;
-  private String billingIndicator;
-  private String dentalTreatmentStep;
-  private Boolean reportDeliveryStatus;
+  private Integer billingIndicator;
+  private Integer dentalTreatmentStep;
+  private String reportDeliveryStatus;
   private String dentalTreatmentPlan;
   @Enumerated(EnumType.STRING)
   private OtNoteType otNoteType;

@@ -8,7 +8,6 @@ import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.enums.PrescriptionSortKey;
 import co.egen.somch.opd.enums.SortOrder;
-import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.PrescriptionRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
@@ -35,7 +34,6 @@ import static co.egen.somch.opd.service.transform.PrescriptionTransform.prepareP
 public class PrescriptionService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
-  private final RegistrationSupport registrationSupport;
   private final PrescriptionRepository prescriptionRepository;
 
   public PrescriptionResponse savePrescription(PrescriptionDto prescriptionDto) {
