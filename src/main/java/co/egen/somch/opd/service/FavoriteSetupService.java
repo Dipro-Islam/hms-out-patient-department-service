@@ -45,7 +45,7 @@ public class FavoriteSetupService {
     String departmentName = registrationSupport.getDepartmentName(favoriteSetupDto.getDepartmentId());
     favoriteSetupDto.setDepartmentName(departmentName);
     FavoriteSetup favoriteSetup = prepareFavoriteSetup(new FavoriteSetup(), favoriteSetupDto);
-    favoriteSetupRepository.save(favoriteSetup);
+    favoriteSetup = favoriteSetupRepository.save(favoriteSetup);
     return prepareFavoriteSetupDto(favoriteSetup, favoriteSetupDto);
   }
 
