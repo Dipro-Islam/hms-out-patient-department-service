@@ -7,22 +7,23 @@ import co.egen.somch.opd.entity.QAllergySetup;
 import co.egen.somch.opd.entity.QPatientAllergy;
 import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.enums.PatientAllergySortKey;
-import co.egen.somch.opd.enums.SortOrder;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
-import org.springframework.data.domain.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.opd.service.common.Ulits.getPageable;
 import static co.egen.somch.opd.service.predicate.PatientAllergyPredicateService.getPatientAllergyPredicate;
 import static co.egen.somch.opd.service.transform.PatientAllergyTransform.preparePatientAllergyDto;
 
@@ -53,7 +54,7 @@ public class PatientAllergyService {
 
   public Page<PatientAllergyDto> searchPatientAllergy(PatientAllergySearchDto searchDto) {
     Predicate predicate = getPatientAllergyPredicate(searchDto);
-    Pageable pageable = getPageable(searchDto);
+    Pageable pageable = getPageable(searchDto, PatientAllergySortKey.sortKeyMap);
 
     final QPatientAllergy pa = QPatientAllergy.patientAllergy;
     final QPrescription p = new QPrescription("p");
@@ -95,25 +96,5 @@ public class PatientAllergyService {
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
-  }
-
-  private Pageable getPageable(PatientAllergySearchDto searchDto) {
-    Pageable pageable;
-    if (Objects.nonNull(searchDto.getSortKey())) {
-      Sort sortCriteria;
-      if (searchDto.getSortOrder().equals(SortOrder.DESC.getParamSortOrder())) {
-        sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).descending();
-      } else {
-        sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).ascending();
-      }
-      pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(), sortCriteria);
-    } else {
-      pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
-    }
-    return pageable;
-  }
-
-  private String convertToSortKey(String key) {
-    return PatientAllergySortKey.sortKeyMap.get(key);
   }
 }

@@ -8,7 +8,6 @@ import co.egen.somch.opd.controller.response_dto.TicketResponse;
 import co.egen.somch.opd.dto.TicketDto;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
-import co.egen.somch.opd.enums.SortOrder;
 import co.egen.somch.opd.enums.TicketSortKey;
 import co.egen.somch.opd.enums.TicketStatus;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
@@ -21,7 +20,9 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.springframework.data.domain.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ResourceUtils;
@@ -29,7 +30,6 @@ import org.springframework.util.ResourceUtils;
 import javax.imageio.ImageIO;
 import javax.persistence.EntityManager;
 import java.io.File;
-import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -37,6 +37,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
+import static co.egen.somch.opd.service.common.Ulits.getPageable;
 import static co.egen.somch.opd.service.predicate.TicketPredicateService.getTicketPredicate;
 
 @Service
@@ -53,12 +54,12 @@ public class TicketService {
   public TicketResponse saveTicket(TicketDto ticketDto) {
     synchronized (this) {
       var patientRegInfoDto = this.getPatientRegInfoDto(
-        PatientRegistrationSearch.builder()
-          .patientRegId(ticketDto.getPatientRegId()).build()
+          PatientRegistrationSearch.builder()
+              .patientRegId(ticketDto.getPatientRegId()).build()
       );
       ticketDto
-        .setTicketId(this.generateTicketId())
-        .setTicketStatus(TicketStatus.Valid);
+          .setTicketId(this.generateTicketId())
+          .setTicketStatus(TicketStatus.Valid);
 
       Ticket ticket = TicketTransform.prepareTicket(new Ticket(), ticketDto);
       ticket = ticketRepository.save(ticket);
@@ -92,28 +93,28 @@ public class TicketService {
       final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
 
       return query.from(ticket)
-        .where(
-          ticket.ticketId.like("%" + ticketValue + "%")
-        )
-        .orderBy(ticket.ticketId.desc())
-        .fetchFirst();
+          .where(
+              ticket.ticketId.like("%" + ticketValue + "%")
+          )
+          .orderBy(ticket.ticketId.desc())
+          .fetchFirst();
     }
   }
 
-  public TicketResponse getTicketById(String id){
-      var ticket = entityValidationService.validateTicket(id);
-      var patientRegInfoDto = this.getPatientRegInfoDto(
+  public TicketResponse getTicketById(String id) {
+    var ticket = entityValidationService.validateTicket(id);
+    var patientRegInfoDto = this.getPatientRegInfoDto(
         PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
-      );
-        return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
-    }
+    );
+    return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
+  }
 
-    public TicketResponse updateTicketById(String id, TicketDto ticketDto) {
-      var ticket = entityValidationService.validateTicket(id);
+  public TicketResponse updateTicketById(String id, TicketDto ticketDto) {
+    var ticket = entityValidationService.validateTicket(id);
 
-      var patientRegInfoDto = this.getPatientRegInfoDto(
+    var patientRegInfoDto = this.getPatientRegInfoDto(
         PatientRegistrationSearch.builder().patientRegId(ticketDto.getPatientRegId()).build()
-      );
+    );
 
 
       /*
@@ -129,34 +130,34 @@ public class TicketService {
             ticketType.set(TicketType.INVALID.getValue());
         });*/
 
-      ticket.setPrice(ticketDto.getPrice());
-      ticket.setDepartmentId(ticketDto.getDepartmentId());
-      ticket.setDepartmentName(ticketDto.getDepartmentName());
-      ticket.setChiefComplain(ticketDto.getChiefComplain());
-      ticket.setTicketDate(ticketDto.getTicketDate() != null ? ticketDto.getTicketDate() : LocalDate.now());
-      ticket.setTicketStatus(ticketDto.getTicketStatus());
+    ticket.setPrice(ticketDto.getPrice());
+    ticket.setDepartmentId(ticketDto.getDepartmentId());
+    ticket.setDepartmentName(ticketDto.getDepartmentName());
+    ticket.setChiefComplain(ticketDto.getChiefComplain());
+    ticket.setTicketDate(ticketDto.getTicketDate() != null ? ticketDto.getTicketDate() : LocalDate.now());
+    ticket.setTicketStatus(ticketDto.getTicketStatus());
 
-      ticket = ticketRepository.save(ticket);
+    ticket = ticketRepository.save(ticket);
 
-      return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
-    }
+    return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
+  }
 
   public Page<TicketResponse> searchTicketPage(TicketSearchDto searchDto) {
     Predicate predicate = getTicketPredicate(searchDto);
-    Pageable pageable = getPageable(searchDto);
+    Pageable pageable = getPageable(searchDto, TicketSortKey.sortKeyMap);
     Page<Ticket> ticketPage = ticketRepository.findAll(predicate, pageable);
 
     var patientRegIdList = ticketPage.getContent().stream()
-      .map(ticket -> ticket.getPatientRegId())
-      .distinct()
-      .collect(Collectors.toList());
+        .map(ticket -> ticket.getPatientRegId())
+        .distinct()
+        .collect(Collectors.toList());
 
     var patientRegInfoDtoList = this.getPatientRegInfoList(
-      PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
+        PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
     );
-    var resultList =  ticketPage.getContent().stream()
-      .map(ticket -> this.prepareTicketResponseDto(ticket, patientRegInfoDtoList))
-      .collect(Collectors.toList());
+    var resultList = ticketPage.getContent().stream()
+        .map(ticket -> this.prepareTicketResponseDto(ticket, patientRegInfoDtoList))
+        .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, ticketPage.getTotalElements());
   }
@@ -165,88 +166,67 @@ public class TicketService {
 
     Predicate predicate = getTicketPredicate(searchDto);
     List<Ticket> ticketList = StreamSupport.stream(
-      ticketRepository.findAll(predicate).spliterator(), false
-      )
-      .collect(Collectors.toList());
+            ticketRepository.findAll(predicate).spliterator(), false
+        )
+        .collect(Collectors.toList());
 
     var patientRegIdList = ticketList.stream()
-      .map(ticket -> ticket.getPatientRegId())
-      .distinct()
-      .collect(Collectors.toList());
+        .map(ticket -> ticket.getPatientRegId())
+        .distinct()
+        .collect(Collectors.toList());
 
     var patientRegInfoDtoList = this.getPatientRegInfoList(
-      PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
+        PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
     );
-    var resultList =  ticketList.stream()
-      .map(ticket -> this.prepareTicketResponseDto(ticket, patientRegInfoDtoList))
-      .collect(Collectors.toList());
+    var resultList = ticketList.stream()
+        .map(ticket -> this.prepareTicketResponseDto(ticket, patientRegInfoDtoList))
+        .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
   }
 
   private TicketResponse prepareTicketResponseDto(Ticket ticket, List<PatientRegInfoDto> patientRegInfoDtoList) {
     var patientRegInfoDto = patientRegInfoDtoList.stream()
-      .filter(prid -> Objects.equals(prid.getPatientRegInfoBasicDto().getPatientRegId(),ticket.getPatientRegId()))
-      .findFirst().get();
+        .filter(prid -> Objects.equals(prid.getPatientRegInfoBasicDto().getPatientRegId(), ticket.getPatientRegId()))
+        .findFirst().get();
     return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
   }
 
-  public PatientRegInfoDto getPatientRegInfoDto( PatientRegistrationSearch patientRegistrationSearch){
+  public PatientRegInfoDto getPatientRegInfoDto(PatientRegistrationSearch patientRegistrationSearch) {
     return registrationSupport.getPatientRegInfo(patientRegistrationSearch);
   }
 
-  public List<PatientRegInfoDto> getPatientRegInfoList( PatientRegistrationSearch patientRegistrationSearch){
+  public List<PatientRegInfoDto> getPatientRegInfoList(PatientRegistrationSearch patientRegistrationSearch) {
     return registrationSupport.getPatientRegInfoList(patientRegistrationSearch);
   }
 
   public byte[] generateRegistrationTicket(String id, String ticketType) throws Exception {
-        String jasperBuildFileLocation;
-        if (ticketType.equals("bn")) {
-            jasperBuildFileLocation = "/reports/jrxml/opd_registration_ticket_bn.jrxml";
-        } else if (ticketType.equals("en")) {
-            jasperBuildFileLocation = "/reports/jrxml/opd_registration_ticket_en.jrxml";
-        } else {
-            return new byte[0];
-        }
-        TicketResponse ticketResponse = getTicketById(id);
-        Map<String, Object> params = new HashMap<>();
-        String somchLogo = ResourceUtils.getFile("classpath:reports/images/somch_logo.png").getAbsolutePath();
-        String eGenerationLogo = ResourceUtils.getFile("classpath:reports/images/eGeneration.png").getAbsolutePath();
-        String marsLogo = ResourceUtils.getFile("classpath:reports/images/mars.png").getAbsolutePath();
-        params.put("somchLogo", ImageIO.read(new File(somchLogo)));
-        params.put("eGenerationLogo", ImageIO.read(new File(eGenerationLogo)));
-        params.put("marsLogo", ImageIO.read(new File(marsLogo)));
-        params.put("appointmentDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy"));
-        params.put("preparedAt", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy, hh:mm a"));
-        params.put("preparedBy", "system admin");
-        return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(Collections.singleton(ticketResponse)));
+    String jasperBuildFileLocation;
+    if (ticketType.equals("bn")) {
+      jasperBuildFileLocation = "/reports/jrxml/opd_registration_ticket_bn.jrxml";
+    } else if (ticketType.equals("en")) {
+      jasperBuildFileLocation = "/reports/jrxml/opd_registration_ticket_en.jrxml";
+    } else {
+      return new byte[0];
     }
-
-    private String convertToSortKey(String key) {
-        return TicketSortKey.sortKeyMap.get(key);
-    }
-
-    private Pageable getPageable(TicketSearchDto searchDto) {
-        Pageable pageable;
-        if (Objects.nonNull(searchDto.getSortKey())) {
-            Sort sortCriteria;
-            if (searchDto.getSortOrder().equals(SortOrder.DESC.getParamSortOrder())) {
-                sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).descending();
-            } else {
-                sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).ascending();
-            }
-            pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(), sortCriteria);
-        } else {
-            pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
-        }
-        return pageable;
-    }
-
+    TicketResponse ticketResponse = getTicketById(id);
+    Map<String, Object> params = new HashMap<>();
+    String somchLogo = ResourceUtils.getFile("classpath:reports/images/somch_logo.png").getAbsolutePath();
+    String eGenerationLogo = ResourceUtils.getFile("classpath:reports/images/eGeneration.png").getAbsolutePath();
+    String marsLogo = ResourceUtils.getFile("classpath:reports/images/mars.png").getAbsolutePath();
+    params.put("somchLogo", ImageIO.read(new File(somchLogo)));
+    params.put("eGenerationLogo", ImageIO.read(new File(eGenerationLogo)));
+    params.put("marsLogo", ImageIO.read(new File(marsLogo)));
+    params.put("appointmentDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy"));
+    params.put("preparedAt", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy, hh:mm a"));
+    params.put("preparedBy", "system admin");
+    return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(Collections.singleton(ticketResponse)));
+  }
 
   public boolean ticketValidityCheck(Ticket ticket) {
     //todo need to rewrite the service to check ticket Validity
     //Ticket ticket = entityValidationService.validateTicket(ticketId);
-    if (Objects.equals(ticket.getTicketStatus(), TicketStatus.Valid)){
+    if (Objects.equals(ticket.getTicketStatus(), TicketStatus.Valid)) {
       return true;
     }
     return false;

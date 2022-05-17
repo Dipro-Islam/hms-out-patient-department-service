@@ -7,7 +7,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class ItemTypeSearchDto {
+public class ItemTypeSearchDto implements Searchable {
   private String parentId;
   private String name;
   private Integer serialNo;

@@ -15,7 +15,7 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class TicketSearchDto {
+public class TicketSearchDto implements Searchable {
 
   @Enumerated(EnumType.STRING)
   private TicketStatus ticketStatus;

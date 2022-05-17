@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class PatientVitalSearchDto {
+public class PatientVitalSearchDto implements Searchable {
   private String prescriptionId;
   private String admissionId;
   private String heightValue;

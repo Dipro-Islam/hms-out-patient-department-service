@@ -7,14 +7,15 @@ import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.enums.PrescriptionSortKey;
-import co.egen.somch.opd.enums.SortOrder;
 import co.egen.somch.opd.repository.PrescriptionRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
-import org.springframework.data.domain.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,6 +25,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.opd.service.common.Ulits.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionPredicateService.getPrescriptionPredicate;
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.preparePrescription;
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.preparePrescriptionResponse;
@@ -127,7 +129,7 @@ public class PrescriptionService {
 
   public Page<PrescriptionResponse> searchPrescriptionPage(PrescriptionSearchDto searchDto) {
     Predicate predicate = getPrescriptionPredicate(searchDto);
-    Pageable pageable = getPageable(searchDto);
+    Pageable pageable = getPageable(searchDto, PrescriptionSortKey.sortKeyMap);
 
     final QPrescription p = QPrescription.prescription;
     final QAppointment ap = QAppointment.appointment;
@@ -173,25 +175,5 @@ public class PrescriptionService {
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
-  }
-
-  private Pageable getPageable(PrescriptionSearchDto searchDto) {
-    Pageable pageable;
-    if (Objects.nonNull(searchDto.getSortKey())) {
-      Sort sortCriteria;
-      if (searchDto.getSortOrder().equals(SortOrder.DESC.getParamSortOrder())) {
-        sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).descending();
-      } else {
-        sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).ascending();
-      }
-      pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(), sortCriteria);
-    } else {
-      pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
-    }
-    return pageable;
-  }
-
-  private String convertToSortKey(String key) {
-    return PrescriptionSortKey.sortKeyMap.get(key);
   }
 }

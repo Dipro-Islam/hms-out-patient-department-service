@@ -7,7 +7,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class DrugDrugInteractionSearchDto {
+public class DrugDrugInteractionSearchDto implements Searchable {
   private String itemDetailDrugId;
   private String drugName;
   private String itemDetailInteractDrugId;

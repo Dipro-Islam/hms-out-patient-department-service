@@ -12,7 +12,7 @@ import javax.persistence.Enumerated;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class PrescriptionDetailSearchDto {
+public class PrescriptionDetailSearchDto implements Searchable {
   private String prescriptionId;
   private String admissionId;
   private String headId;

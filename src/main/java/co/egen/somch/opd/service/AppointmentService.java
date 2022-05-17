@@ -13,7 +13,6 @@ import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.enums.AppointmentSortKey;
 import co.egen.somch.opd.enums.AppointmentStatus;
-import co.egen.somch.opd.enums.SortOrder;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
@@ -24,7 +23,9 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.springframework.data.domain.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ResourceUtils;
@@ -38,6 +39,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.opd.service.common.Ulits.getPageable;
 import static co.egen.somch.opd.service.predicate.AppointmentPredicateService.getAppointmentPredicate;
 
 @Service
@@ -202,7 +204,7 @@ public class AppointmentService {
 
   public Page<AppointmentResponse> searchAppointment(AppointmentSearchDto searchDto) {
     Predicate predicate = getAppointmentPredicate(searchDto);
-    Pageable pageable = getPageable(searchDto);
+    Pageable pageable = getPageable(searchDto, AppointmentSortKey.sortKeyMap);
 
     final QAppointment appointment = QAppointment.appointment;
     final QTicket ticket = QTicket.ticket;
@@ -351,11 +353,6 @@ public class AppointmentService {
 
     }
 */
-
-  private String convertToSortKey(String key) {
-    return AppointmentSortKey.sortKeyMap.get(key);
-  }
-
    /* private Map<String, RoomStatusResponse> prepareRoomStatusResponseMap(Iterable<Appointment> iterable, List<Appointment> list) {
         Map<String, RoomStatusResponse> responseMap = new HashMap<>();
         for (Appointment firstAppointment: list) {
@@ -393,24 +390,6 @@ public class AppointmentService {
     return !appointmentType.equals(AppointmentStatus.Pending)
         && !appointmentType.equals(AppointmentStatus.Absent);
   }
-
-  private Pageable getPageable(AppointmentSearchDto searchDto) {
-    Pageable pageable;
-    if (Objects.nonNull(searchDto.getSortKey())) {
-      Sort sortCriteria;
-      if (searchDto.getSortOrder().equals(SortOrder.DESC.getParamSortOrder())) {
-        sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).descending();
-      } else {
-        sortCriteria = Sort.by(convertToSortKey(searchDto.getSortKey())).ascending();
-      }
-      pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(), sortCriteria);
-    } else {
-      pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
-    }
-    return pageable;
-  }
-
-
 
 /*    private List<AppointmentResponse> filterAppointmentResponseByPatientNameAndPhoneNumber(AppointmentSearchDto searchDto, List<AppointmentResponse> resultList) {
         if(!StringUtils.isEmpty(searchDto.getPatientName()) && !StringUtils.isEmpty(searchDto.getPhoneNumber())){

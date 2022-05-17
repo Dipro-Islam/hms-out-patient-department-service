@@ -7,7 +7,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class OpdLookupDetailDepartmentSearchDto {
+public class OpdLookupDetailDepartmentSearchDto implements Searchable {
   private String opdLookupDetailId;
   private String departmentId;
   private String departmentName;
