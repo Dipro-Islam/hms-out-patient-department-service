@@ -1,0 +1,36 @@
+###
+GET http://localhost:9009/api/v1/opd/prescription-medicine/1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###
+POST http://localhost:9009/api/v1/opd/prescription-medicine/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page":0,
+  "size":10,
+  "sortKey":"prescriptionMedicine.prescriptionId",
+  "sortOrder":"ascending"
+}
+
+###
+POST http://localhost:9009/api/v1/opd/prescription-medicine/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "size":10
+}
+
+###
+POST http://localhost:9009/api/v1/opd/prescription-medicine/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "prescriptionId":"ABC",
+  "page":0
+}
+
