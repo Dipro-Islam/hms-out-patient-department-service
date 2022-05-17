@@ -7,23 +7,24 @@ import co.egen.somch.opd.entity.OpdLookupDetail;
 import java.util.Objects;
 
 public class OpdLookupDetailTransform {
-  public static OpdLookupDetailDto prepareLookupDetailDto(OpdLookupDetail lookupDetail, OpdLookupDetailDto lookupDetailDto) {
-    return lookupDetailDto
-        .setId(lookupDetail.getId())
-        .setName(lookupDetail.getName())
-        .setDescription(lookupDetail.getDescription())
-        .setSerialNo(lookupDetail.getSerialNo())
-        .setOpdLookupId(lookupDetail.getOpdLookupId())
-        .setParentOpdLookupDetailId(lookupDetail.getParentOpdLookupDetailId())
-        .setDefaultIndicator(lookupDetail.getDefaultIndicator())
-        .setOpdLookupDto(
+  public static OpdLookupDetailDto prepareLookupDetailDto(OpdLookupDetail lookupDetail, OpdLookupDetailDto.OpdLookupDetailDtoBuilder builderDto) {
+    return builderDto
+        .id(lookupDetail.getId())
+        .name(lookupDetail.getName())
+        .description(lookupDetail.getDescription())
+        .serialNo(lookupDetail.getSerialNo())
+        .opdLookupId(lookupDetail.getOpdLookupId())
+        .parentOpdLookupDetailId(lookupDetail.getParentOpdLookupDetailId())
+        .defaultIndicator(lookupDetail.getDefaultIndicator())
+        .opdLookupDto(
             Objects.nonNull(lookupDetail.getOpdLookup()) ?
-                OpdLookupTransform.prepareLookupDto(lookupDetail.getOpdLookup(), new OpdLookupDto()) : null
+                OpdLookupTransform.prepareLookupDto(lookupDetail.getOpdLookup(), OpdLookupDto.builder()) : null
         )
-        .setParentOpdLookupDetailDto(
+        .parentOpdLookupDetailDto(
             Objects.nonNull(lookupDetail.getParentOpdLookupDetail()) ?
-                OpdLookupDetailTransform.prepareLookupDetailDto(lookupDetail.getParentOpdLookupDetail(), new OpdLookupDetailDto()) : null
-        );
+                OpdLookupDetailTransform.prepareLookupDetailDto(lookupDetail.getParentOpdLookupDetail(), OpdLookupDetailDto.builder()) : null
+        )
+        .build();
   }
 
   /*public static OpdLookupDetailDto prepareLookupDetail(OpdLookupDetail lookup, OpdLookupDetailDto lookupDto) {

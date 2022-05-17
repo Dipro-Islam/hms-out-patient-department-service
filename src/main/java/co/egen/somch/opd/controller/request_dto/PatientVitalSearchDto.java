@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class PatientVitalSearchDto implements Searchable {
+public class PatientVitalSearchDto extends SearchDto {
   private String prescriptionId;
   private String admissionId;
   private String heightValue;
@@ -53,8 +53,4 @@ public class PatientVitalSearchDto implements Searchable {
   private String chiefComplaints;
   private String pulseType;
   private String pulseTypeName;
-  private Integer page;
-  private Integer size = 10;
-  private String sortKey;
-  private String sortOrder;
 }

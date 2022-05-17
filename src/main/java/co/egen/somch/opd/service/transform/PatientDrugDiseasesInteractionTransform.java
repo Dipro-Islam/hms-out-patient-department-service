@@ -28,7 +28,7 @@ public class PatientDrugDiseasesInteractionTransform {
         )
         .setDrugDiseaseInteractionDto(
             Objects.nonNull(patientDrugDiseasesInteraction.getDrugDiseaseInteraction()) ?
-                DrugDiseaseInteractionTransform.prepareDrugDiseaseInteractionResponse(patientDrugDiseasesInteraction.getDrugDiseaseInteraction(), new DrugDiseaseInteractionDto()) : null
+                DrugDiseaseInteractionTransform.prepareDrugDiseaseInteractionResponse(patientDrugDiseasesInteraction.getDrugDiseaseInteraction(), DrugDiseaseInteractionDto.builder()) : null
         )
         .setItemDetailDto(
             Objects.nonNull(patientDrugDiseasesInteraction.getItemDetail()) ?
@@ -36,7 +36,7 @@ public class PatientDrugDiseasesInteractionTransform {
         )
         .setOpdLookupDetailDto(
             Objects.nonNull(patientDrugDiseasesInteraction.getOpdLookupDetail()) ?
-                OpdLookupDetailTransform.prepareLookupDetailDto(patientDrugDiseasesInteraction.getOpdLookupDetail(), new OpdLookupDetailDto()) : null
+                OpdLookupDetailTransform.prepareLookupDetailDto(patientDrugDiseasesInteraction.getOpdLookupDetail(), OpdLookupDetailDto.builder()) : null
         );
   }
 }

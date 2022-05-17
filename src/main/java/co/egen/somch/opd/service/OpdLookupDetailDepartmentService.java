@@ -22,7 +22,7 @@ import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.common.Ulits.getPageable;
+import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.OpdLookupDetailDepartmentPredicateService.getLookupDetailDepartmentPredicate;
 import static co.egen.somch.opd.service.transform.OpdLookupDetailDepartmentTransform.prepareLookupDetailDepartmentDto;
 
@@ -46,7 +46,7 @@ public class OpdLookupDetailDepartmentService {
             .and(oldd.id.eq(id)))
         .fetchFirst();
 
-    return prepareLookupDetailDepartmentDto(lookupDetailDepartment, new OpdLookupDetailDepartmentDto());
+    return prepareLookupDetailDepartmentDto(lookupDetailDepartment, OpdLookupDetailDepartmentDto.builder());
   }
 
   public Page<OpdLookupDetailDepartmentDto> searchLookupDetailDepartmentPage(OpdLookupDetailDepartmentSearchDto searchDto) {
@@ -66,7 +66,7 @@ public class OpdLookupDetailDepartmentService {
         .fetch();
 
     List<OpdLookupDetailDepartmentDto> resultList = lookupDetailDepartmentList.stream()
-        .map(lookupDetailDepartment -> prepareLookupDetailDepartmentDto(lookupDetailDepartment, new OpdLookupDetailDepartmentDto()))
+        .map(lookupDetailDepartment -> prepareLookupDetailDepartmentDto(lookupDetailDepartment, OpdLookupDetailDepartmentDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -85,7 +85,7 @@ public class OpdLookupDetailDepartmentService {
         .fetch();
 
     List<OpdLookupDetailDepartmentDto> resultList = lookupDetailDepartmentList.stream()
-        .map(lookupDetailDepartment -> prepareLookupDetailDepartmentDto(lookupDetailDepartment, new OpdLookupDetailDepartmentDto()))
+        .map(lookupDetailDepartment -> prepareLookupDetailDepartmentDto(lookupDetailDepartment, OpdLookupDetailDepartmentDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

@@ -14,7 +14,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class PrescriptionSearchDto implements Searchable {
+public class PrescriptionSearchDto extends SearchDto {
   private String appointmentId;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
@@ -79,8 +79,4 @@ public class PrescriptionSearchDto implements Searchable {
   private String referredHospitalName;
   private String referredHospitalId;
   private String careOf;
-  private Integer page;
-  private Integer size = 10;
-  private String sortKey;
-  private String sortOrder;
 }

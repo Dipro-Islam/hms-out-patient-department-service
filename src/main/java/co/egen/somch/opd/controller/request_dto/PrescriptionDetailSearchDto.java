@@ -1,7 +1,6 @@
 package co.egen.somch.opd.controller.request_dto;
 
 import co.egen.somch.opd.enums.OtNoteType;
-import io.swagger.models.auth.In;
 import lombok.*;
 
 import javax.persistence.EnumType;
@@ -12,7 +11,7 @@ import javax.persistence.Enumerated;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class PrescriptionDetailSearchDto implements Searchable {
+public class PrescriptionDetailSearchDto extends SearchDto {
   private String prescriptionId;
   private String admissionId;
   private String headId;
@@ -27,8 +26,4 @@ public class PrescriptionDetailSearchDto implements Searchable {
   private OtNoteType otNoteType;
   private String otRequestId;
   private String updatePrescriptionData;
-  private Integer page;
-  private Integer size = 10;
-  private String sortKey;
-  private String sortOrder;
 }

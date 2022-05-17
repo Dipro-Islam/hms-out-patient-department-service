@@ -22,7 +22,7 @@ import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.common.Ulits.getPageable;
+import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.PatientVitalPredicateService.getPatientVitalPredicate;
 import static co.egen.somch.opd.service.transform.PatientVitalTransform.preparePatientVitalDto;
 

@@ -11,7 +11,7 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class PhysicalFindingSearchDto implements Searchable {
+public class PhysicalFindingSearchDto extends SearchDto {
   private String prescriptionId;
   private String admissionId;
   private String dynamicGroupId;
@@ -23,8 +23,4 @@ public class PhysicalFindingSearchDto implements Searchable {
   private String serialNo;
   private String eyeIndicator;
   private String otherValue;
-  private Integer page;
-  private Integer size = 10;
-  private String sortKey;
-  private String sortOrder;
 }

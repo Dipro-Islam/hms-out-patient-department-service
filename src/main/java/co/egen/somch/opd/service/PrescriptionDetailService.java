@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.common.Ulits.getPageable;
+import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionDetailPredicateService.getPrescriptionDetailPredicate;
 import static co.egen.somch.opd.service.transform.PrescriptionDetailTransform.preparePrescriptionDetail;
 import static co.egen.somch.opd.service.transform.PrescriptionDetailTransform.preparePrescriptionDetailDto;

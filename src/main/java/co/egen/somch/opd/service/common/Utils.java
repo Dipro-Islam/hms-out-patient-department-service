@@ -1,6 +1,6 @@
 package co.egen.somch.opd.service.common;
 
-import co.egen.somch.opd.controller.request_dto.Searchable;
+import co.egen.somch.opd.controller.request_dto.SearchDto;
 import co.egen.somch.opd.enums.SortOrder;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -9,8 +9,8 @@ import org.springframework.data.domain.Sort;
 import java.util.Map;
 import java.util.Objects;
 
-public class Ulits {
-  public static Pageable getPageable(Searchable searchDto, Map<String, String> sortKeyMap) {
+public class Utils {
+  public static Pageable getPageable(SearchDto searchDto, Map<String, String> sortKeyMap) {
     Pageable pageable;
     if (Objects.nonNull(searchDto.getSortKey())) {
       Sort sortCriteria;

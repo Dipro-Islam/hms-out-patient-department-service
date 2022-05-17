@@ -11,7 +11,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class PatientAllergySearchDto implements Searchable {
+public class PatientAllergySearchDto extends SearchDto {
   private String patientId;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
@@ -27,8 +27,4 @@ public class PatientAllergySearchDto implements Searchable {
   private String allergySeverityText;
   private String severityText;
   private String remarks;
-  private Integer page;
-  private Integer size = 10;
-  private String sortKey;
-  private String sortOrder;
 }

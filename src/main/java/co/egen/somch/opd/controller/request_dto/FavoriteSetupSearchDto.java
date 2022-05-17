@@ -7,7 +7,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class FavoriteSetupSearchDto implements Searchable {
+public class FavoriteSetupSearchDto extends SearchDto {
   private String name;
   private String departmentId;
   private String departmentName;
@@ -26,8 +26,4 @@ public class FavoriteSetupSearchDto implements Searchable {
   private String lookupId;
   private Integer departmentStatus;
   private String genericBarcode;
-  private Integer page;
-  private Integer size = 10;
-  private String sortKey;
-  private String sortOrder;
 }

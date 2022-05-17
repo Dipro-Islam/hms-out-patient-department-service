@@ -23,7 +23,7 @@ import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.common.Ulits.getPageable;
+import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.DrugDiseaseInteractionPredicate.getDrugDiseaseInteractionPredicate;
 import static co.egen.somch.opd.service.transform.DrugDiseaseInteractionTransform.prepareDrugDiseaseInteractionResponse;
 
@@ -36,7 +36,7 @@ public class DrugDiseaseInteractionService {
 
   public DrugDiseaseInteractionDto getDrugDiseaseInteractionById(String id) {
     var drugDiseaseInteraction = entityValidationService.validateDrugDiseaseInteraction(id);
-    return prepareDrugDiseaseInteractionResponse(drugDiseaseInteraction, new DrugDiseaseInteractionDto());
+    return prepareDrugDiseaseInteractionResponse(drugDiseaseInteraction, DrugDiseaseInteractionDto.builder());
   }
 
   public Page<DrugDiseaseInteractionDto> searchDrugDiseaseInteractionPage(DrugDiseaseInteractionSearchDto searchDto) {
@@ -58,7 +58,7 @@ public class DrugDiseaseInteractionService {
         .fetch();
 
     List<DrugDiseaseInteractionDto> resultList = drugDiseaseInteractionList.stream()
-        .map(diseaseInteraction -> prepareDrugDiseaseInteractionResponse(diseaseInteraction, new DrugDiseaseInteractionDto()))
+        .map(diseaseInteraction -> prepareDrugDiseaseInteractionResponse(diseaseInteraction, DrugDiseaseInteractionDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -79,7 +79,7 @@ public class DrugDiseaseInteractionService {
         .fetch();
 
     List<DrugDiseaseInteractionDto> resultList = drugDiseaseInteractionList.stream()
-        .map(drugDiseaseInteraction -> prepareDrugDiseaseInteractionResponse(drugDiseaseInteraction, new DrugDiseaseInteractionDto()))
+        .map(drugDiseaseInteraction -> prepareDrugDiseaseInteractionResponse(drugDiseaseInteraction, DrugDiseaseInteractionDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

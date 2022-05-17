@@ -15,7 +15,7 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class TicketSearchDto implements Searchable {
+public class TicketSearchDto extends SearchDto {
 
   @Enumerated(EnumType.STRING)
   private TicketStatus ticketStatus;
@@ -37,10 +37,4 @@ public class TicketSearchDto implements Searchable {
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate toDate;
-
-  private Integer page;
-  private Integer size = 10;
-
-  private String sortKey;
-  private String sortOrder;
 }

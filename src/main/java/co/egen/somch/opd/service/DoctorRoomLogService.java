@@ -21,7 +21,7 @@ import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.common.Ulits.getPageable;
+import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.DoctorRoomLogPredicateService.getDoctorRoomLogPredicate;
 import static co.egen.somch.opd.service.transform.DoctorRoomLogTransform.prepareDoctorRoomLogResponse;
 
@@ -34,7 +34,7 @@ public class DoctorRoomLogService {
 
   public DoctorRoomLogDto getDoctorRoomLogById(String id) {
     var doctorRoomLog = entityValidationService.validateDoctorRoomLog(id);
-    return prepareDoctorRoomLogResponse(doctorRoomLog, new DoctorRoomLogDto());
+    return prepareDoctorRoomLogResponse(doctorRoomLog, DoctorRoomLogDto.builder());
   }
 
   public Page<DoctorRoomLogDto> searchDoctorRoomLogPage(DoctorRoomLogSearchDto searchDto) {
@@ -52,7 +52,7 @@ public class DoctorRoomLogService {
         .fetch();
 
     List<DoctorRoomLogDto> resultList = doctorRoomLogList.stream()
-        .map(doctorRoomLog -> prepareDoctorRoomLogResponse(doctorRoomLog, new DoctorRoomLogDto()))
+        .map(doctorRoomLog -> prepareDoctorRoomLogResponse(doctorRoomLog, DoctorRoomLogDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -69,7 +69,7 @@ public class DoctorRoomLogService {
         .fetch();
 
     List<DoctorRoomLogDto> resultList = doctorRoomLogList.stream()
-        .map(doctorRoomLog -> prepareDoctorRoomLogResponse(doctorRoomLog, new DoctorRoomLogDto()))
+        .map(doctorRoomLog -> prepareDoctorRoomLogResponse(doctorRoomLog, DoctorRoomLogDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

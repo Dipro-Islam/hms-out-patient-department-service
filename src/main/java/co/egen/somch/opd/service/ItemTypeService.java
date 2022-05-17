@@ -21,7 +21,7 @@ import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.common.Ulits.getPageable;
+import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.ItemTypePredicateService.getItemTypePredicate;
 import static co.egen.somch.opd.service.transform.ItemTypeTransform.prepareItemTypeDto;
 
@@ -45,7 +45,7 @@ public class ItemTypeService {
             .and(it.id.eq(id)))
         .fetchFirst();
 
-    return prepareItemTypeDto(itemType, new ItemTypeDto());
+    return prepareItemTypeDto(itemType, ItemTypeDto.builder());
   }
 
   public Page<ItemTypeDto> searchItemTypePage(ItemTypeSearchDto searchDto) {
@@ -65,7 +65,7 @@ public class ItemTypeService {
         .fetch();
 
     List<ItemTypeDto> resultList = itemTypeList.stream()
-        .map(itemType -> prepareItemTypeDto(itemType, new ItemTypeDto()))
+        .map(itemType -> prepareItemTypeDto(itemType, ItemTypeDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -84,7 +84,7 @@ public class ItemTypeService {
         .fetch();
 
     List<ItemTypeDto> resultList = itemTypeList.stream()
-        .map(itemType -> prepareItemTypeDto(itemType, new ItemTypeDto()))
+        .map(itemType -> prepareItemTypeDto(itemType, ItemTypeDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

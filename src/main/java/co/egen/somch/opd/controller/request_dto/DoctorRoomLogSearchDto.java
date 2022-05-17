@@ -15,7 +15,7 @@ import javax.persistence.Enumerated;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class DoctorRoomLogSearchDto implements Searchable {
+public class DoctorRoomLogSearchDto extends SearchDto {
   private String employeeId;
   private String roomId;
   private String roomName;
@@ -23,10 +23,4 @@ public class DoctorRoomLogSearchDto implements Searchable {
   private String departmentName;
   @Enumerated(EnumType.STRING)
   private InOutStatus inoutStatus;
-
-  private Integer page;
-  private Integer size = 10;
-
-  private String sortKey;
-  private String sortOrder;
 }

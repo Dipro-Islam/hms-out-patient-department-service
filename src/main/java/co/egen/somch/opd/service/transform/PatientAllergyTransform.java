@@ -27,7 +27,7 @@ public class PatientAllergyTransform {
         )
         .setAllergySetupDto(
             Objects.nonNull(patientAllergy.getAllergySetup()) ?
-                AllergySetupTransform.prepareAllergySetupResponse(patientAllergy.getAllergySetup(), new AllergySetupDto()) : null
+                AllergySetupTransform.prepareAllergySetupResponse(patientAllergy.getAllergySetup(), AllergySetupDto.builder()) : null
         );
   }
 }

@@ -21,7 +21,7 @@ import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.common.Ulits.getPageable;
+import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.AllergySetupPredicateService.getAllergySetupPredicate;
 import static co.egen.somch.opd.service.transform.AllergySetupTransform.prepareAllergySetupResponse;
 
@@ -34,7 +34,7 @@ public class AllergySetupService {
 
   public AllergySetupDto getAllergySetupById(String id) {
     var allergySetup = entityValidationService.validateAllergySetup(id);
-    return prepareAllergySetupResponse(allergySetup, new AllergySetupDto());
+    return prepareAllergySetupResponse(allergySetup, AllergySetupDto.builder());
   }
 
   public Page<AllergySetupDto> searchAllergySetupPage(AllergySetupSearchDto searchDto) {
@@ -52,7 +52,7 @@ public class AllergySetupService {
         .fetch();
 
     List<AllergySetupDto> resultList = allergySetupList.stream()
-        .map(allergySetup -> prepareAllergySetupResponse(allergySetup, new AllergySetupDto()))
+        .map(allergySetup -> prepareAllergySetupResponse(allergySetup, AllergySetupDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -69,7 +69,7 @@ public class AllergySetupService {
         .fetch();
 
     List<AllergySetupDto> resultList = allergySetupList.stream()
-        .map(allergySetup -> prepareAllergySetupResponse(allergySetup, new AllergySetupDto()))
+        .map(allergySetup -> prepareAllergySetupResponse(allergySetup, AllergySetupDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

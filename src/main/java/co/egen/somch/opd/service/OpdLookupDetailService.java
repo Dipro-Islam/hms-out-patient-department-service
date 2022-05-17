@@ -23,7 +23,7 @@ import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.common.Ulits.getPageable;
+import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.OpdLookupDetailPredicateService.getLookupDetailPredicate;
 import static co.egen.somch.opd.service.transform.OpdLookupDetailTransform.prepareLookupDetailDto;
 
@@ -50,7 +50,7 @@ public class OpdLookupDetailService {
             .and(old.id.eq(id)))
         .fetchFirst();
 
-    return prepareLookupDetailDto(lookupDetail, new OpdLookupDetailDto());
+    return prepareLookupDetailDto(lookupDetail, OpdLookupDetailDto.builder());
   }
 
   public Page<OpdLookupDetailDto> searchLookupDetailPage(OpdLookupDetailSearchDto searchDto) {
@@ -73,7 +73,7 @@ public class OpdLookupDetailService {
         .fetch();
 
     List<OpdLookupDetailDto> resultList = lookupDetailList.stream()
-        .map(lookupDetail -> prepareLookupDetailDto(lookupDetail, new OpdLookupDetailDto()))
+        .map(lookupDetail -> prepareLookupDetailDto(lookupDetail, OpdLookupDetailDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -94,7 +94,7 @@ public class OpdLookupDetailService {
         .fetch();
 
     List<OpdLookupDetailDto> resultList = lookupDetailList.stream()
-        .map(lookupDetail -> prepareLookupDetailDto(lookupDetail, new OpdLookupDetailDto()))
+        .map(lookupDetail -> prepareLookupDetailDto(lookupDetail, OpdLookupDetailDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
