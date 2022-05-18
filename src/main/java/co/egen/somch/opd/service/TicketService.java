@@ -8,6 +8,7 @@ import co.egen.somch.opd.controller.response_dto.TicketResponse;
 import co.egen.somch.opd.dto.TicketDto;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
+import co.egen.somch.opd.enums.SortOrder;
 import co.egen.somch.opd.enums.TicketSortKey;
 import co.egen.somch.opd.enums.TicketStatus;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
@@ -20,9 +21,7 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ResourceUtils;
@@ -146,7 +145,9 @@ public class TicketService {
 
   public Page<TicketResponse> searchTicketPage(TicketSearchDto searchDto) {
     Predicate predicate = getTicketPredicate(searchDto);
-    Pageable pageable = getPageable(searchDto, TicketSortKey.sortKeyMap);
+    Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(),
+      Sort.by("createdDate").descending());
+
     Page<Ticket> ticketPage = ticketRepository.findAll(predicate, pageable);
 
     var patientRegIdList = ticketPage.getContent().stream()
