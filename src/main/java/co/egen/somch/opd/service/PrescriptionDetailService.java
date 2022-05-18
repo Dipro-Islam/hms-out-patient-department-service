@@ -38,9 +38,9 @@ public class PrescriptionDetailService {
   private final PrescriptionDetailRepository prescriptionDetailRepository;
 
   public PrescriptionDetailDto savePrescriptionDetail(PrescriptionDetailDto prescriptionDetailDto) {
-    PrescriptionDetail prescriptionDetail = preparePrescriptionDetail(new PrescriptionDetail(), prescriptionDetailDto);
+    PrescriptionDetail prescriptionDetail = preparePrescriptionDetail(PrescriptionDetail.builder(), prescriptionDetailDto);
     prescriptionDetail = prescriptionDetailRepository.save(prescriptionDetail);
-    return preparePrescriptionDetailDto(prescriptionDetail, new PrescriptionDetailDto());
+    return preparePrescriptionDetailDto(prescriptionDetail, PrescriptionDetailDto.builder());
   }
 
   public PrescriptionDetailDto updatePrescriptionDetailById(String id, PrescriptionDetailDto prescriptionDetailDto) {
@@ -64,7 +64,7 @@ public class PrescriptionDetailService {
       prescriptionDetail.setEnabled(true);
       ref.updatedPrescriptionDetail = prescriptionDetailRepository.save(prescriptionDetail);
     }
-    return preparePrescriptionDetailDto(ref.updatedPrescriptionDetail, new PrescriptionDetailDto());
+    return preparePrescriptionDetailDto(ref.updatedPrescriptionDetail, PrescriptionDetailDto.builder());
   }
 
   public void disablePrescriptionDetail(String id) {
@@ -88,7 +88,7 @@ public class PrescriptionDetailService {
             .and(pd.id.eq(id)))
         .fetchFirst();
 
-    return preparePrescriptionDetailDto(prescriptionDetail, new PrescriptionDetailDto());
+    return preparePrescriptionDetailDto(prescriptionDetail, PrescriptionDetailDto.builder());
   }
 
   public Page<PrescriptionDetailDto> searchPrescriptionDetailPage(PrescriptionDetailSearchDto searchDto) {
@@ -108,7 +108,7 @@ public class PrescriptionDetailService {
         .fetch();
 
     List<PrescriptionDetailDto> resultList = prescriptionDetailList.stream()
-        .map(prescriptionDetail -> preparePrescriptionDetailDto(prescriptionDetail, new PrescriptionDetailDto()))
+        .map(prescriptionDetail -> preparePrescriptionDetailDto(prescriptionDetail, PrescriptionDetailDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -127,7 +127,7 @@ public class PrescriptionDetailService {
         .fetch();
 
     List<PrescriptionDetailDto> resultList = prescriptionDetailList.stream()
-        .map(prescriptionDetail -> preparePrescriptionDetailDto(prescriptionDetail, new PrescriptionDetailDto()))
+        .map(prescriptionDetail -> preparePrescriptionDetailDto(prescriptionDetail, PrescriptionDetailDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

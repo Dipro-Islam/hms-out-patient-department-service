@@ -50,7 +50,7 @@ public class PhysicalFindingService {
             .and(pa.id.eq(id)))
         .fetchFirst();
 
-    return preparePhysicalFindingDto(physicalFinding, new PhysicalFindingDto());
+    return preparePhysicalFindingDto(physicalFinding, PhysicalFindingDto.builder());
   }
 
   public Page<PhysicalFindingDto> searchPhysicalFinding(PhysicalFindingSearchDto searchDto) {
@@ -77,7 +77,7 @@ public class PhysicalFindingService {
         .fetch();
 
     List<PhysicalFindingDto> resultList = physicalFindingList.stream()
-        .map(physicalFinding -> preparePhysicalFindingDto(physicalFinding, new PhysicalFindingDto()))
+        .map(physicalFinding -> preparePhysicalFindingDto(physicalFinding, PhysicalFindingDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -102,7 +102,7 @@ public class PhysicalFindingService {
         .fetch();
 
     List<PhysicalFindingDto> resultList = physicalFindingList.stream()
-        .map(physicalFinding -> preparePhysicalFindingDto(physicalFinding, new PhysicalFindingDto()))
+        .map(physicalFinding -> preparePhysicalFindingDto(physicalFinding, PhysicalFindingDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

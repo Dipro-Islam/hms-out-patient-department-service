@@ -49,7 +49,7 @@ public class PatientAllergyService {
             .and(pa.id.eq(id)))
         .fetchFirst();
 
-    return preparePatientAllergyDto(patientAllergy, new PatientAllergyDto());
+    return preparePatientAllergyDto(patientAllergy, PatientAllergyDto.builder());
   }
 
   public Page<PatientAllergyDto> searchPatientAllergy(PatientAllergySearchDto searchDto) {
@@ -71,7 +71,7 @@ public class PatientAllergyService {
         .fetch();
 
     List<PatientAllergyDto> resultList = patientAllergyList.stream()
-        .map(patientAllergy -> preparePatientAllergyDto(patientAllergy, new PatientAllergyDto()))
+        .map(patientAllergy -> preparePatientAllergyDto(patientAllergy, PatientAllergyDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -92,7 +92,7 @@ public class PatientAllergyService {
         .fetch();
 
     List<PatientAllergyDto> resultList = patientAllergyList.stream()
-        .map(patientAllergy -> preparePatientAllergyDto(patientAllergy, new PatientAllergyDto()))
+        .map(patientAllergy -> preparePatientAllergyDto(patientAllergy, PatientAllergyDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

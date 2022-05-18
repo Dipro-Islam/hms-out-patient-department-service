@@ -109,28 +109,32 @@ public class TicketTransform {
                 .build();
     }
 
-    public static Ticket prepareTicket(Ticket ticket, TicketDto ticketDto) {
-        return ticket.setId(ticketDto.getId())
-                .setTicketId(ticketDto.getTicketId())
-                .setPrice(ticketDto.getPrice())
-                .setDepartmentId(ticketDto.getDepartmentId())
-                .setDepartmentName(ticketDto.getDepartmentName())
-                .setChiefComplain(ticketDto.getChiefComplain())
-                .setTicketDate(ticketDto.getTicketDate() != null ? ticketDto.getTicketDate() : LocalDate.now())
-                .setPatientRegId(ticketDto.getPatientRegId())
-                .setTicketStatus(ticketDto.getTicketStatus());
+    public static Ticket prepareTicket(Ticket.TicketBuilder builder, TicketDto ticketDto) {
+        return builder
+            .id(ticketDto.getId())
+            .ticketId(ticketDto.getTicketId())
+            .price(ticketDto.getPrice())
+            .departmentId(ticketDto.getDepartmentId())
+            .departmentName(ticketDto.getDepartmentName())
+            .chiefComplain(ticketDto.getChiefComplain())
+            .ticketDate(ticketDto.getTicketDate() != null ? ticketDto.getTicketDate() : LocalDate.now())
+            .patientRegId(ticketDto.getPatientRegId())
+            .ticketStatus(ticketDto.getTicketStatus())
+            .build();
 
     }
 
-    public static TicketDto prepareTicketDto(Ticket ticket, TicketDto ticketDto) {
-        return ticketDto.setId(ticket.getId())
-                .setTicketId(ticket.getTicketId())
-                .setPrice(ticket.getPrice())
-                .setDepartmentId(ticket.getDepartmentId())
-                .setDepartmentName(ticket.getDepartmentName())
-                .setChiefComplain(ticket.getChiefComplain())
-                .setTicketDate(ticket.getTicketDate() != null ? ticket.getTicketDate() : LocalDate.now())
-                .setPatientRegId(ticket.getPatientRegId())
-                .setTicketStatus(ticket.getTicketStatus());
+    public static TicketDto prepareTicketDto(Ticket ticket, TicketDto.TicketDtoBuilder builderDto) {
+        return builderDto
+            .id(ticket.getId())
+            .ticketId(ticket.getTicketId())
+            .price(ticket.getPrice())
+            .departmentId(ticket.getDepartmentId())
+            .departmentName(ticket.getDepartmentName())
+            .chiefComplain(ticket.getChiefComplain())
+            .ticketDate(ticket.getTicketDate() != null ? ticket.getTicketDate() : LocalDate.now())
+            .patientRegId(ticket.getPatientRegId())
+            .ticketStatus(ticket.getTicketStatus())
+            .build();
     }
 }

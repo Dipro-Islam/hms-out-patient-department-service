@@ -46,7 +46,7 @@ public class PatientVitalService {
             .and(pa.id.eq(id)))
         .fetchFirst();
 
-    return preparePatientVitalDto(patientVital, new PatientVitalDto());
+    return preparePatientVitalDto(patientVital, PatientVitalDto.builder());
   }
 
   public Page<PatientVitalDto> searchPatientVital(PatientVitalSearchDto searchDto) {
@@ -66,7 +66,7 @@ public class PatientVitalService {
         .fetch();
 
     List<PatientVitalDto> resultList = patientVitalList.stream()
-        .map(patientVital -> preparePatientVitalDto(patientVital, new PatientVitalDto()))
+        .map(patientVital -> preparePatientVitalDto(patientVital, PatientVitalDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -85,7 +85,7 @@ public class PatientVitalService {
         .fetch();
 
     List<PatientVitalDto> resultList = patientVitalList.stream()
-        .map(patientVital -> preparePatientVitalDto(patientVital, new PatientVitalDto()))
+        .map(patientVital -> preparePatientVitalDto(patientVital, PatientVitalDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

@@ -8,41 +8,43 @@ import co.egen.somch.opd.entity.PrescriptionDetail;
 import java.util.Objects;
 
 public class PrescriptionDetailTransform {
-  public static PrescriptionDetailDto preparePrescriptionDetailDto(PrescriptionDetail prescriptionDetail, PrescriptionDetailDto prescriptionDetailDto) {
-    return prescriptionDetailDto
-        .setId(prescriptionDetail.getId())
-        .setPrescriptionDto(Objects.nonNull(prescriptionDetail.getPrescription()) ?
-            PrescriptionTransform.preparePrescriptionDto(prescriptionDetail.getPrescription(), new PrescriptionDto()) : null)
-        .setPrescriptionId(prescriptionDetail.getPrescriptionId())
-        .setAdmissionId(prescriptionDetail.getAdmissionId())
-        .setHeadId(prescriptionDetail.getHeadId())
-        .setPrescriptionData(prescriptionDetail.getPrescriptionData())
-        .setFinding(prescriptionDetail.getFinding())
-        .setQuantity(prescriptionDetail.getQuantity())
-        .setBillingIndicator(prescriptionDetail.getBillingIndicator())
-        .setDentalTreatmentStep(prescriptionDetail.getDentalTreatmentStep())
-        .setReportDeliveryStatus(prescriptionDetail.getReportDeliveryStatus())
-        .setOtNoteType(prescriptionDetail.getOtNoteType())
-        .setOtRequestId(prescriptionDetail.getOtRequestId())
-        .setUpdatePrescriptionData(prescriptionDetail.getUpdatePrescriptionData());
+  public static PrescriptionDetailDto preparePrescriptionDetailDto(PrescriptionDetail prescriptionDetail, PrescriptionDetailDto.PrescriptionDetailDtoBuilder builderDto) {
+    return builderDto
+        .id(prescriptionDetail.getId())
+        .prescriptionDto(Objects.nonNull(prescriptionDetail.getPrescription()) ?
+            PrescriptionTransform.preparePrescriptionDto(prescriptionDetail.getPrescription(), PrescriptionDto.builder()) : null)
+        .prescriptionId(prescriptionDetail.getPrescriptionId())
+        .admissionId(prescriptionDetail.getAdmissionId())
+        .headId(prescriptionDetail.getHeadId())
+        .prescriptionData(prescriptionDetail.getPrescriptionData())
+        .finding(prescriptionDetail.getFinding())
+        .quantity(prescriptionDetail.getQuantity())
+        .billingIndicator(prescriptionDetail.getBillingIndicator())
+        .dentalTreatmentStep(prescriptionDetail.getDentalTreatmentStep())
+        .reportDeliveryStatus(prescriptionDetail.getReportDeliveryStatus())
+        .otNoteType(prescriptionDetail.getOtNoteType())
+        .otRequestId(prescriptionDetail.getOtRequestId())
+        .updatePrescriptionData(prescriptionDetail.getUpdatePrescriptionData())
+        .build();
   }
 
-  public static PrescriptionDetail preparePrescriptionDetail(PrescriptionDetail prescriptionDetail, PrescriptionDetailDto prescriptionDetailDto) {
-    return prescriptionDetail
-        .setId(prescriptionDetailDto.getId())
-        .setPrescription(Objects.nonNull(prescriptionDetailDto.getPrescriptionDto()) ?
-            PrescriptionTransform.preparePrescription(new Prescription(), prescriptionDetailDto.getPrescriptionDto()) : null)
-        .setPrescriptionId(prescriptionDetailDto.getPrescriptionId())
-        .setAdmissionId(prescriptionDetailDto.getAdmissionId())
-        .setHeadId(prescriptionDetailDto.getHeadId())
-        .setPrescriptionData(prescriptionDetailDto.getPrescriptionData())
-        .setFinding(prescriptionDetailDto.getFinding())
-        .setQuantity(prescriptionDetailDto.getQuantity())
-        .setBillingIndicator(prescriptionDetailDto.getBillingIndicator())
-        .setDentalTreatmentStep(prescriptionDetailDto.getDentalTreatmentStep())
-        .setReportDeliveryStatus(prescriptionDetailDto.getReportDeliveryStatus())
-        .setOtNoteType(prescriptionDetailDto.getOtNoteType())
-        .setOtRequestId(prescriptionDetailDto.getOtRequestId())
-        .setUpdatePrescriptionData(prescriptionDetailDto.getUpdatePrescriptionData());
+  public static PrescriptionDetail preparePrescriptionDetail(PrescriptionDetail.PrescriptionDetailBuilder builder, PrescriptionDetailDto prescriptionDetailDto) {
+    return builder
+        .id(prescriptionDetailDto.getId())
+        .prescription(Objects.nonNull(prescriptionDetailDto.getPrescriptionDto()) ?
+            PrescriptionTransform.preparePrescription(Prescription.builder(), prescriptionDetailDto.getPrescriptionDto()) : null)
+        .prescriptionId(prescriptionDetailDto.getPrescriptionId())
+        .admissionId(prescriptionDetailDto.getAdmissionId())
+        .headId(prescriptionDetailDto.getHeadId())
+        .prescriptionData(prescriptionDetailDto.getPrescriptionData())
+        .finding(prescriptionDetailDto.getFinding())
+        .quantity(prescriptionDetailDto.getQuantity())
+        .billingIndicator(prescriptionDetailDto.getBillingIndicator())
+        .dentalTreatmentStep(prescriptionDetailDto.getDentalTreatmentStep())
+        .reportDeliveryStatus(prescriptionDetailDto.getReportDeliveryStatus())
+        .otNoteType(prescriptionDetailDto.getOtNoteType())
+        .otRequestId(prescriptionDetailDto.getOtRequestId())
+        .updatePrescriptionData(prescriptionDetailDto.getUpdatePrescriptionData())
+        .build();
   }
 }

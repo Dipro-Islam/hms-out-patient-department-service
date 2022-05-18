@@ -15,18 +15,14 @@ public class Utils {
     if (Objects.nonNull(searchDto.getSortKey())) {
       Sort sortCriteria;
       if (searchDto.getSortOrder().equals(SortOrder.DESC.getParamSortOrder())) {
-        sortCriteria = Sort.by(convertToSortKey(sortKeyMap, searchDto.getSortKey())).descending();
+        sortCriteria = Sort.by(sortKeyMap.get(searchDto.getSortKey())).descending();
       } else {
-        sortCriteria = Sort.by(convertToSortKey(sortKeyMap, searchDto.getSortKey())).ascending();
+        sortCriteria = Sort.by(sortKeyMap.get(searchDto.getSortKey())).ascending();
       }
       pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(), sortCriteria);
     } else {
       pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
     }
     return pageable;
-  }
-
-  public static String convertToSortKey(Map<String, String> sortKeyMap, String key) {
-    return sortKeyMap.get(key);
   }
 }

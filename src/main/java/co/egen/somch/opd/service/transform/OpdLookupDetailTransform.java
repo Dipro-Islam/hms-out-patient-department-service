@@ -26,16 +26,4 @@ public class OpdLookupDetailTransform {
         )
         .build();
   }
-
-  /*public static OpdLookupDetailDto prepareLookupDetail(OpdLookupDetail lookup, OpdLookupDetailDto lookupDto) {
-    return lookup
-        .setId(lookupDto.getId())
-        .setName(lookupDto.getName())
-        .setDescription(lookupDto.getDescription())
-        .setParentOpdLookup(
-            Objects.nonNull(lookupDto.getParentOpdLookup()) ?
-                OpdLookupTransform.prepareLookup(new OpdLookup(),lookupDto.getParentOpdLookup()) : null
-        )
-        .setParentOpdLookupId(lookupDto.getParentOpdLookupId());
-  }*/
 }

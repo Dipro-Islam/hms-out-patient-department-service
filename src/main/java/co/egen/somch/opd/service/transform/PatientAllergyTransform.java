@@ -8,26 +8,27 @@ import co.egen.somch.opd.entity.PatientAllergy;
 import java.util.Objects;
 
 public class PatientAllergyTransform {
-  public static PatientAllergyDto preparePatientAllergyDto(PatientAllergy patientAllergy, PatientAllergyDto patientAllergyDto) {
-    return patientAllergyDto
-        .setId(patientAllergy.getId())
-        .setPatientId(patientAllergy.getPatientId())
-        .setAllergyDate(patientAllergy.getAllergyDate())
-        .setDoctorId(patientAllergy.getDoctorId())
-        .setPrescriptionId(patientAllergy.getPrescriptionId())
-        .setAllergySetupId(patientAllergy.getAllergySetupId())
-        .setAllergyName(patientAllergy.getAllergyName())
-        .setAllergySeverityId(patientAllergy.getAllergySeverityId())
-        .setAllergySeverityText(patientAllergy.getAllergySeverityText())
-        .setSeverityText(patientAllergy.getSeverityText())
-        .setRemarks(patientAllergy.getRemarks())
-        .setPrescriptionDto(
+  public static PatientAllergyDto preparePatientAllergyDto(PatientAllergy patientAllergy, PatientAllergyDto.PatientAllergyDtoBuilder builderDto) {
+    return builderDto
+        .id(patientAllergy.getId())
+        .patientId(patientAllergy.getPatientId())
+        .allergyDate(patientAllergy.getAllergyDate())
+        .doctorId(patientAllergy.getDoctorId())
+        .prescriptionId(patientAllergy.getPrescriptionId())
+        .allergySetupId(patientAllergy.getAllergySetupId())
+        .allergyName(patientAllergy.getAllergyName())
+        .allergySeverityId(patientAllergy.getAllergySeverityId())
+        .allergySeverityText(patientAllergy.getAllergySeverityText())
+        .severityText(patientAllergy.getSeverityText())
+        .remarks(patientAllergy.getRemarks())
+        .prescriptionDto(
             Objects.nonNull(patientAllergy.getPrescription()) ?
-                PrescriptionTransform.preparePrescriptionDto(patientAllergy.getPrescription(), new PrescriptionDto()) : null
+                PrescriptionTransform.preparePrescriptionDto(patientAllergy.getPrescription(), PrescriptionDto.builder()) : null
         )
-        .setAllergySetupDto(
+        .allergySetupDto(
             Objects.nonNull(patientAllergy.getAllergySetup()) ?
                 AllergySetupTransform.prepareAllergySetupResponse(patientAllergy.getAllergySetup(), AllergySetupDto.builder()) : null
-        );
+        )
+        .build();
   }
 }

@@ -7,11 +7,11 @@ import co.egen.somch.opd.entity.PrescriptionEye;
 import java.util.Objects;
 
 public class PrescriptionEyeTransform {
-  public static PrescriptionEyeDto preparePrescriptionEyeDto(PrescriptionEye prescriptionEye, PrescriptionEyeDto.PrescriptionEyeDtoBuilder prescriptionEyeDto) {
-    return prescriptionEyeDto
+  public static PrescriptionEyeDto preparePrescriptionEyeDto(PrescriptionEye prescriptionEye, PrescriptionEyeDto.PrescriptionEyeDtoBuilder builderDto) {
+    return builderDto
         .id(prescriptionEye.getId())
         .prescriptionDto(Objects.nonNull(prescriptionEye.getPrescription()) ?
-            PrescriptionTransform.preparePrescriptionDto(prescriptionEye.getPrescription(), new PrescriptionDto()) : null)
+            PrescriptionTransform.preparePrescriptionDto(prescriptionEye.getPrescription(), PrescriptionDto.builder()) : null)
         .prescriptionId(prescriptionEye.getPrescriptionId())
         .admissionId(prescriptionEye.getAdmissionId())
         .axisLeftDailyValue(prescriptionEye.getAxisLeftDailyValue())
@@ -39,8 +39,8 @@ public class PrescriptionEyeTransform {
         .build();
   }
 
-  public static PrescriptionEye preparePrescriptionEye(PrescriptionEye.PrescriptionEyeBuilder prescriptionEye, PrescriptionEyeDto prescriptionEyeDto) {
-    return prescriptionEye
+  public static PrescriptionEye preparePrescriptionEye(PrescriptionEye.PrescriptionEyeBuilder builder, PrescriptionEyeDto prescriptionEyeDto) {
+    return builder
         .id(prescriptionEyeDto.getId())
         .prescriptionId(prescriptionEyeDto.getPrescriptionId())
         .admissionId(prescriptionEyeDto.getAdmissionId())
