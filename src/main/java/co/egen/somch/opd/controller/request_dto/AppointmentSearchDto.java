@@ -13,7 +13,7 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class AppointmentSearchDto implements Searchable {
+public class AppointmentSearchDto extends SearchDto {
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
@@ -44,9 +44,4 @@ public class AppointmentSearchDto implements Searchable {
   private String roomId;
   private String roomName;
   private String searchTerm;
-
-  private Integer page;
-  private Integer size = 10;
-  private String sortKey;
-  private String sortOrder;
 }

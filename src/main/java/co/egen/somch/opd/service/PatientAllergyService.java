@@ -23,7 +23,7 @@ import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.common.Ulits.getPageable;
+import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.PatientAllergyPredicateService.getPatientAllergyPredicate;
 import static co.egen.somch.opd.service.transform.PatientAllergyTransform.preparePatientAllergyDto;
 
@@ -49,7 +49,7 @@ public class PatientAllergyService {
             .and(pa.id.eq(id)))
         .fetchFirst();
 
-    return preparePatientAllergyDto(patientAllergy, new PatientAllergyDto());
+    return preparePatientAllergyDto(patientAllergy, PatientAllergyDto.builder());
   }
 
   public Page<PatientAllergyDto> searchPatientAllergy(PatientAllergySearchDto searchDto) {
@@ -71,7 +71,7 @@ public class PatientAllergyService {
         .fetch();
 
     List<PatientAllergyDto> resultList = patientAllergyList.stream()
-        .map(patientAllergy -> preparePatientAllergyDto(patientAllergy, new PatientAllergyDto()))
+        .map(patientAllergy -> preparePatientAllergyDto(patientAllergy, PatientAllergyDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -92,7 +92,7 @@ public class PatientAllergyService {
         .fetch();
 
     List<PatientAllergyDto> resultList = patientAllergyList.stream()
-        .map(patientAllergy -> preparePatientAllergyDto(patientAllergy, new PatientAllergyDto()))
+        .map(patientAllergy -> preparePatientAllergyDto(patientAllergy, PatientAllergyDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

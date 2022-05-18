@@ -22,7 +22,7 @@ import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.common.Ulits.getPageable;
+import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.PatientVitalPredicateService.getPatientVitalPredicate;
 import static co.egen.somch.opd.service.transform.PatientVitalTransform.preparePatientVitalDto;
 
@@ -46,7 +46,7 @@ public class PatientVitalService {
             .and(pa.id.eq(id)))
         .fetchFirst();
 
-    return preparePatientVitalDto(patientVital, new PatientVitalDto());
+    return preparePatientVitalDto(patientVital, PatientVitalDto.builder());
   }
 
   public Page<PatientVitalDto> searchPatientVital(PatientVitalSearchDto searchDto) {
@@ -66,7 +66,7 @@ public class PatientVitalService {
         .fetch();
 
     List<PatientVitalDto> resultList = patientVitalList.stream()
-        .map(patientVital -> preparePatientVitalDto(patientVital, new PatientVitalDto()))
+        .map(patientVital -> preparePatientVitalDto(patientVital, PatientVitalDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -85,7 +85,7 @@ public class PatientVitalService {
         .fetch();
 
     List<PatientVitalDto> resultList = patientVitalList.stream()
-        .map(patientVital -> preparePatientVitalDto(patientVital, new PatientVitalDto()))
+        .map(patientVital -> preparePatientVitalDto(patientVital, PatientVitalDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

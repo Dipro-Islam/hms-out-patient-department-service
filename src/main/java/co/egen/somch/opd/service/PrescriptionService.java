@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.common.Ulits.getPageable;
+import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionPredicateService.getPrescriptionPredicate;
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.preparePrescription;
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.preparePrescriptionResponse;
@@ -39,9 +39,9 @@ public class PrescriptionService {
   private final PrescriptionRepository prescriptionRepository;
 
   public PrescriptionResponse savePrescription(PrescriptionDto prescriptionDto) {
-    Prescription prescription = preparePrescription(new Prescription(), prescriptionDto);
+    Prescription prescription = preparePrescription(Prescription.builder(), prescriptionDto);
     prescription = prescriptionRepository.save(prescription);
-    return preparePrescriptionResponse(prescription, new PrescriptionResponse());
+    return preparePrescriptionResponse(prescription, PrescriptionResponse.builder());
   }
 
   public PrescriptionResponse updatePrescriptionById(String id, PrescriptionDto prescriptionDto) {
@@ -96,7 +96,7 @@ public class PrescriptionService {
       prescription.setEnabled(true);
       ref.updatedPrescription = prescriptionRepository.save(prescription);
     }
-    return preparePrescriptionResponse(ref.updatedPrescription, new PrescriptionResponse());
+    return preparePrescriptionResponse(ref.updatedPrescription, PrescriptionResponse.builder());
   }
 
   public void disablePrescription(String id) {
@@ -124,7 +124,7 @@ public class PrescriptionService {
             .and(p.id.eq(id)))
         .fetchFirst();
 
-    return preparePrescriptionResponse(prescription, new PrescriptionResponse());
+    return preparePrescriptionResponse(prescription, PrescriptionResponse.builder());
   }
 
   public Page<PrescriptionResponse> searchPrescriptionPage(PrescriptionSearchDto searchDto) {
@@ -148,7 +148,7 @@ public class PrescriptionService {
         .fetch();
 
     List<PrescriptionResponse> resultList = prescriptionList.stream()
-        .map(prescription -> preparePrescriptionResponse(prescription, new PrescriptionResponse()))
+        .map(prescription -> preparePrescriptionResponse(prescription, PrescriptionResponse.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -171,7 +171,7 @@ public class PrescriptionService {
         .fetch();
 
     List<PrescriptionResponse> resultList = prescriptionList.stream()
-        .map(prescription -> preparePrescriptionResponse(prescription, new PrescriptionResponse()))
+        .map(prescription -> preparePrescriptionResponse(prescription, PrescriptionResponse.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

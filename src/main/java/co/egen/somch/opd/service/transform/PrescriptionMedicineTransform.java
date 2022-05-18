@@ -8,11 +8,11 @@ import co.egen.somch.opd.entity.PrescriptionMedicine;
 import java.util.Objects;
 
 public class PrescriptionMedicineTransform {
-  public static PrescriptionMedicineDto preparePrescriptionMedicineDto(PrescriptionMedicine prescriptionMedicine, PrescriptionMedicineDto.PrescriptionMedicineDtoBuilder dtoBuilder) {
-    return dtoBuilder
+  public static PrescriptionMedicineDto preparePrescriptionMedicineDto(PrescriptionMedicine prescriptionMedicine, PrescriptionMedicineDto.PrescriptionMedicineDtoBuilder builderDto) {
+    return builderDto
         .id(prescriptionMedicine.getId())
         .prescriptionDto(Objects.nonNull(prescriptionMedicine.getPrescription()) ?
-            PrescriptionTransform.preparePrescriptionDto(prescriptionMedicine.getPrescription(), new PrescriptionDto()) : null)
+            PrescriptionTransform.preparePrescriptionDto(prescriptionMedicine.getPrescription(), PrescriptionDto.builder()) : null)
         .prescriptionId(prescriptionMedicine.getPrescriptionId())
         .admissionId(prescriptionMedicine.getAdmissionId())
         .itemDetailId(prescriptionMedicine.getItemDetailId())

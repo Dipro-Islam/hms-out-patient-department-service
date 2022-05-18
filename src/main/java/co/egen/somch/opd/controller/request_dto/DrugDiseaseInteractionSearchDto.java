@@ -7,7 +7,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class DrugDiseaseInteractionSearchDto implements Searchable {
+public class DrugDiseaseInteractionSearchDto extends SearchDto {
   private String drugItemId;
   private String drugName;
   private String diseaseId;
@@ -15,8 +15,4 @@ public class DrugDiseaseInteractionSearchDto implements Searchable {
   private String interactionAlertMessage;
   private String severityIndicator;
   private String severityText;
-  private Integer page;
-  private Integer size = 10;
-  private String sortKey;
-  private String sortOrder;
 }

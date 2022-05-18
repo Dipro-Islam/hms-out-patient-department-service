@@ -37,8 +37,10 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
-import static co.egen.somch.opd.service.common.Ulits.getPageable;
+import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.TicketPredicateService.getTicketPredicate;
+import static co.egen.somch.opd.service.transform.TicketTransform.prepareTicket;
+import static co.egen.somch.opd.service.transform.TicketTransform.prepareTicketResponse;
 
 @Service
 @Transactional
@@ -61,9 +63,9 @@ public class TicketService {
           .setTicketId(this.generateTicketId())
           .setTicketStatus(TicketStatus.Valid);
 
-      Ticket ticket = TicketTransform.prepareTicket(new Ticket(), ticketDto);
+      Ticket ticket = prepareTicket(Ticket.builder(), ticketDto);
       ticket = ticketRepository.save(ticket);
-      return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
+      return prepareTicketResponse(ticket, patientRegInfoDto);
     }
   }
 
@@ -106,7 +108,7 @@ public class TicketService {
     var patientRegInfoDto = this.getPatientRegInfoDto(
         PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
     );
-    return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
+    return prepareTicketResponse(ticket, patientRegInfoDto);
   }
 
   public TicketResponse updateTicketById(String id, TicketDto ticketDto) {
@@ -139,7 +141,7 @@ public class TicketService {
 
     ticket = ticketRepository.save(ticket);
 
-    return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
+    return prepareTicketResponse(ticket, patientRegInfoDto);
   }
 
   public Page<TicketResponse> searchTicketPage(TicketSearchDto searchDto) {
@@ -189,7 +191,7 @@ public class TicketService {
     var patientRegInfoDto = patientRegInfoDtoList.stream()
         .filter(prid -> Objects.equals(prid.getPatientRegInfoBasicDto().getPatientRegId(), ticket.getPatientRegId()))
         .findFirst().get();
-    return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
+    return prepareTicketResponse(ticket, patientRegInfoDto);
   }
 
   public PatientRegInfoDto getPatientRegInfoDto(PatientRegistrationSearch patientRegistrationSearch) {

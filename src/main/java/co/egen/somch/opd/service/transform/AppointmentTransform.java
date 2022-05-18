@@ -23,7 +23,7 @@ public class AppointmentTransform {
                 .serialNo(appointment.getSerialNo())
                 .appointmentDate(appointment.getAppointmentDate())
                 .appointmentStatus(appointment.getAppointmentStatus())
-                .ticket(TicketTransform.prepareTicketDto(appointment.getTicket(), new TicketDto()))
+                .ticket(TicketTransform.prepareTicketDto(appointment.getTicket(), TicketDto.builder()))
                 .ticketId(appointment.getTicketId())
                 .departmentId(appointment.getDepartmentId())
                 .departmentName(appointment.getDepartmentName())
@@ -71,44 +71,46 @@ public class AppointmentTransform {
                 .build();
     }
 
-    public static Appointment prepareAppointment(Appointment appointment, AppointmentDto appointmentDto) {
-        return appointment
-                .setId(appointmentDto.getId())
-                .setAppointmentId(appointmentDto.getAppointmentId())
-                .setSerialNo(appointmentDto.getSerialNo())
-                .setAppointmentDate(appointmentDto.getAppointmentDate())
-                .setAppointmentStatus(appointmentDto.getAppointmentStatus())
-                .setTicket(new Ticket(appointmentDto.getTicketId()))
-                .setTicketId(appointmentDto.getTicketId())
-                .setDepartmentId(appointmentDto.getDepartmentId())
-                .setDepartmentName(appointmentDto.getDepartmentName())
-                .setDoctorId(appointmentDto.getDoctorId())
-                .setDoctorName(appointmentDto.getDoctorName())
-                .setRoomId(appointmentDto.getRoomId())
-                .setRoomName(appointmentDto.getRoomName())
-                .setChiefComplain(appointmentDto.getChiefComplain())
-                .setPriorityId(appointmentDto.getPriorityId())
-                .setPriorityDetail(appointmentDto.getPriorityDetail());
+    public static Appointment prepareAppointment(Appointment.AppointmentBuilder builder, AppointmentDto appointmentDto) {
+        return builder
+            .id(appointmentDto.getId())
+            .appointmentId(appointmentDto.getAppointmentId())
+            .serialNo(appointmentDto.getSerialNo())
+            .appointmentDate(appointmentDto.getAppointmentDate())
+            .appointmentStatus(appointmentDto.getAppointmentStatus())
+            .ticket(new Ticket(appointmentDto.getTicketId()))
+            .ticketId(appointmentDto.getTicketId())
+            .departmentId(appointmentDto.getDepartmentId())
+            .departmentName(appointmentDto.getDepartmentName())
+            .doctorId(appointmentDto.getDoctorId())
+            .doctorName(appointmentDto.getDoctorName())
+            .roomId(appointmentDto.getRoomId())
+            .roomName(appointmentDto.getRoomName())
+            .chiefComplain(appointmentDto.getChiefComplain())
+            .priorityId(appointmentDto.getPriorityId())
+            .priorityDetail(appointmentDto.getPriorityDetail())
+            .build();
     }
 
-    public static AppointmentDto prepareAppointmentDto(Appointment appointment, AppointmentDto appointmentDto) {
-        return appointmentDto
-                .setId(appointment.getId())
-                .setAppointmentId(appointmentDto.getAppointmentId())
-                .setSerialNo(appointment.getSerialNo())
-                .setAppointmentDate(appointment.getAppointmentDate())
-                .setAppointmentStatus(appointment.getAppointmentStatus())
-                .setTicket(TicketTransform.prepareTicketDto(appointment.getTicket(), new TicketDto()))
-                .setTicketId(appointment.getTicketId())
-                .setDepartmentId(appointment.getDepartmentId())
-                .setDepartmentName(appointment.getDepartmentName())
-                .setDoctorId(appointment.getDoctorId())
-                .setDoctorName(appointment.getDoctorName())
-                .setRoomId(appointment.getRoomId())
-                .setRoomName(appointment.getRoomName())
-                .setChiefComplain(appointmentDto.getChiefComplain())
-                .setPriorityId(appointmentDto.getPriorityId())
-                .setPriorityDetail(appointmentDto.getPriorityDetail());
+    public static AppointmentDto prepareAppointmentDto(Appointment appointment, AppointmentDto.AppointmentDtoBuilder builderDto) {
+        return builderDto
+            .id(appointment.getId())
+            .appointmentId(appointment.getAppointmentId())
+            .serialNo(appointment.getSerialNo())
+            .appointmentDate(appointment.getAppointmentDate())
+            .appointmentStatus(appointment.getAppointmentStatus())
+            .ticket(TicketTransform.prepareTicketDto(appointment.getTicket(), TicketDto.builder()))
+            .ticketId(appointment.getTicketId())
+            .departmentId(appointment.getDepartmentId())
+            .departmentName(appointment.getDepartmentName())
+            .doctorId(appointment.getDoctorId())
+            .doctorName(appointment.getDoctorName())
+            .roomId(appointment.getRoomId())
+            .roomName(appointment.getRoomName())
+            .chiefComplain(appointment.getChiefComplain())
+            .priorityId(appointment.getPriorityId())
+            .priorityDetail(appointment.getPriorityDetail())
+            .build();
     }
 
 

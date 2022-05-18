@@ -7,11 +7,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class OpdLookupSearchDto implements Searchable {
+public class OpdLookupSearchDto extends SearchDto {
     private String name;
     private String parentId;
-    private Integer page;
-    private Integer size = 10;
-    private String sortKey;
-    private String sortOrder;
 }

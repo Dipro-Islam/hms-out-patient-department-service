@@ -1,17 +1,17 @@
 package co.egen.somch.opd.controller.request_dto;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.experimental.Accessors;
 
-@Getter
-@Setter
-@AllArgsConstructor
-@NoArgsConstructor
+@Data
 @Builder
-public class OpdLookupDetailRelationSearchDto implements Searchable {
+@Accessors(chain = true)
+@NoArgsConstructor
+@AllArgsConstructor
+public class OpdLookupDetailRelationSearchDto extends SearchDto {
   private String opdLookupDetailOneId;
   private String opdLookupDetailManyId;
-  private Integer page;
-  private Integer size = 10;
-  private String sortKey;
-  private String sortOrder;
 }

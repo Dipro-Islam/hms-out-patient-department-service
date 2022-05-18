@@ -7,7 +7,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class PrescriptionMedicineSearchDto implements Searchable {
+public class PrescriptionMedicineSearchDto extends SearchDto {
   private String prescriptionId;
   private String admissionId;
   private String itemDetailId;
@@ -41,8 +41,4 @@ public class PrescriptionMedicineSearchDto implements Searchable {
   private String mixMedGroupSequence;
   private String otNoteType;
   private String otRequestId;
-  private Integer page;
-  private Integer size = 10;
-  private String sortKey;
-  private String sortOrder;
 }

@@ -39,8 +39,9 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.common.Ulits.getPageable;
+import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.AppointmentPredicateService.getAppointmentPredicate;
+import static co.egen.somch.opd.service.transform.AppointmentTransform.prepareAppointment;
 
 @Service
 @Transactional
@@ -66,7 +67,7 @@ public class AppointmentService {
         appointmentDto.setSerialNo(this.getAppointmentSerialNo(appointmentDto));
         appointmentDto.setAppointmentStatus(AppointmentStatus.Pending);
 
-        Appointment appointment = AppointmentTransform.prepareAppointment(new Appointment(), appointmentDto);
+        Appointment appointment = prepareAppointment(Appointment.builder(), appointmentDto);
         appointment.setTicket(ticket);
         appointmentRepository.save(appointment);
 

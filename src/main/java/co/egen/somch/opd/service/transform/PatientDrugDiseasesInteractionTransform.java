@@ -7,36 +7,37 @@ import java.util.Objects;
 
 public class PatientDrugDiseasesInteractionTransform {
   public static PatientDrugDiseasesInteractionDto preparePatientDrugDiseasesInteractionDto(PatientDrugDiseasesInteraction patientDrugDiseasesInteraction,
-                                                                                           PatientDrugDiseasesInteractionDto patientDrugDiseasesInteractionDto) {
-    return patientDrugDiseasesInteractionDto
-        .setId(patientDrugDiseasesInteraction.getId())
-        .setPatientId(patientDrugDiseasesInteraction.getPatientId())
-        .setDateOfDrugDisease(patientDrugDiseasesInteraction.getDateOfDrugDisease())
-        .setIdentifiedDoctor(patientDrugDiseasesInteraction.getIdentifiedDoctor())
-        .setPrescriptionId(patientDrugDiseasesInteraction.getPrescriptionId())
-        .setDrugDiseaseInteractionId(patientDrugDiseasesInteraction.getDrugDiseaseInteractionId())
-        .setItemDetailId(patientDrugDiseasesInteraction.getItemDetailId())
-        .setDrugName(patientDrugDiseasesInteraction.getDrugName())
-        .setOpdLookupDetailId(patientDrugDiseasesInteraction.getOpdLookupDetailId())
-        .setDiseasesName(patientDrugDiseasesInteraction.getDiseasesName())
-        .setSeverityText(patientDrugDiseasesInteraction.getSeverityText())
-        .setInteractionAlertMessage(patientDrugDiseasesInteraction.getInteractionAlertMessage())
-        .setSeverityIndicator(patientDrugDiseasesInteraction.getSeverityIndicator())
-        .setPrescriptionDto(
+                                                                                           PatientDrugDiseasesInteractionDto.PatientDrugDiseasesInteractionDtoBuilder builderDto) {
+    return builderDto
+        .id(patientDrugDiseasesInteraction.getId())
+        .patientId(patientDrugDiseasesInteraction.getPatientId())
+        .dateOfDrugDisease(patientDrugDiseasesInteraction.getDateOfDrugDisease())
+        .identifiedDoctor(patientDrugDiseasesInteraction.getIdentifiedDoctor())
+        .prescriptionId(patientDrugDiseasesInteraction.getPrescriptionId())
+        .drugDiseaseInteractionId(patientDrugDiseasesInteraction.getDrugDiseaseInteractionId())
+        .itemDetailId(patientDrugDiseasesInteraction.getItemDetailId())
+        .drugName(patientDrugDiseasesInteraction.getDrugName())
+        .opdLookupDetailId(patientDrugDiseasesInteraction.getOpdLookupDetailId())
+        .diseasesName(patientDrugDiseasesInteraction.getDiseasesName())
+        .severityText(patientDrugDiseasesInteraction.getSeverityText())
+        .interactionAlertMessage(patientDrugDiseasesInteraction.getInteractionAlertMessage())
+        .severityIndicator(patientDrugDiseasesInteraction.getSeverityIndicator())
+        .prescriptionDto(
             Objects.nonNull(patientDrugDiseasesInteraction.getPrescription()) ?
-                PrescriptionTransform.preparePrescriptionDto(patientDrugDiseasesInteraction.getPrescription(), new PrescriptionDto()) : null
+                PrescriptionTransform.preparePrescriptionDto(patientDrugDiseasesInteraction.getPrescription(), PrescriptionDto.builder()) : null
         )
-        .setDrugDiseaseInteractionDto(
+        .drugDiseaseInteractionDto(
             Objects.nonNull(patientDrugDiseasesInteraction.getDrugDiseaseInteraction()) ?
-                DrugDiseaseInteractionTransform.prepareDrugDiseaseInteractionResponse(patientDrugDiseasesInteraction.getDrugDiseaseInteraction(), new DrugDiseaseInteractionDto()) : null
+                DrugDiseaseInteractionTransform.prepareDrugDiseaseInteractionResponse(patientDrugDiseasesInteraction.getDrugDiseaseInteraction(), DrugDiseaseInteractionDto.builder()) : null
         )
-        .setItemDetailDto(
+        .itemDetailDto(
             Objects.nonNull(patientDrugDiseasesInteraction.getItemDetail()) ?
                 ItemDetailTransform.prepareItemDetailResponse(patientDrugDiseasesInteraction.getItemDetail(), new ItemDetailDto()) : null
         )
-        .setOpdLookupDetailDto(
+        .opdLookupDetailDto(
             Objects.nonNull(patientDrugDiseasesInteraction.getOpdLookupDetail()) ?
-                OpdLookupDetailTransform.prepareLookupDetailDto(patientDrugDiseasesInteraction.getOpdLookupDetail(), new OpdLookupDetailDto()) : null
-        );
+                OpdLookupDetailTransform.prepareLookupDetailDto(patientDrugDiseasesInteraction.getOpdLookupDetail(), OpdLookupDetailDto.builder()) : null
+        )
+        .build();
   }
 }

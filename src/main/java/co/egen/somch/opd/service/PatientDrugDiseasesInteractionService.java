@@ -20,7 +20,7 @@ import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.common.Ulits.getPageable;
+import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.PatientDrugDiseasesInteractionPredicateService.getPatientDrugDiseasesInteractionPredicate;
 import static co.egen.somch.opd.service.transform.PatientDrugDiseasesInteractionTransform.preparePatientDrugDiseasesInteractionDto;
 
@@ -50,7 +50,7 @@ public class PatientDrugDiseasesInteractionService {
             .and(pa.id.eq(id)))
         .fetchFirst();
 
-    return preparePatientDrugDiseasesInteractionDto(patientDrugDiseasesInteraction, new PatientDrugDiseasesInteractionDto());
+    return preparePatientDrugDiseasesInteractionDto(patientDrugDiseasesInteraction, PatientDrugDiseasesInteractionDto.builder());
   }
 
   public Page<PatientDrugDiseasesInteractionDto> searchPatientDrugDiseases(PatientDrugDiseasesInteractionSearchDto searchDto) {
@@ -76,7 +76,7 @@ public class PatientDrugDiseasesInteractionService {
         .fetch();
 
     List<PatientDrugDiseasesInteractionDto> resultList = patientDrugDiseasesInteractionList.stream()
-        .map(patientDrugDiseasesInteraction -> preparePatientDrugDiseasesInteractionDto(patientDrugDiseasesInteraction, new PatientDrugDiseasesInteractionDto()))
+        .map(patientDrugDiseasesInteraction -> preparePatientDrugDiseasesInteractionDto(patientDrugDiseasesInteraction, PatientDrugDiseasesInteractionDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -101,7 +101,7 @@ public class PatientDrugDiseasesInteractionService {
         .fetch();
 
     List<PatientDrugDiseasesInteractionDto> resultList = patientDrugDiseasesInteractionList.stream()
-        .map(patientDrugDiseasesInteraction -> preparePatientDrugDiseasesInteractionDto(patientDrugDiseasesInteraction, new PatientDrugDiseasesInteractionDto()))
+        .map(patientDrugDiseasesInteraction -> preparePatientDrugDiseasesInteractionDto(patientDrugDiseasesInteraction, PatientDrugDiseasesInteractionDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

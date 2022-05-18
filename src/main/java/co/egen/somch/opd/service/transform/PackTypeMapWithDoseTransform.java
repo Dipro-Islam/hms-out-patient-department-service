@@ -7,19 +7,20 @@ import co.egen.somch.opd.entity.PackTypeMapWithDose;
 import java.util.Objects;
 
 public class PackTypeMapWithDoseTransform {
-  public static PackTypeMapWithDoseDto preparePackTypeMapWithDoseDto(PackTypeMapWithDose packTypeMapWithDose, PackTypeMapWithDoseDto packTypeMapWithDoseDto) {
-    return packTypeMapWithDoseDto
-        .setId(packTypeMapWithDose.getId())
-        .setOpdLookupDetailDoseId(packTypeMapWithDose.getOpdLookupDetailDoseId())
-        .setOpdLookupDetailPackTypeId(packTypeMapWithDose.getOpdLookupDetailPackTypeId())
-        .setOpdLookupDetailDoseDto(
+  public static PackTypeMapWithDoseDto preparePackTypeMapWithDoseDto(PackTypeMapWithDose packTypeMapWithDose, PackTypeMapWithDoseDto.PackTypeMapWithDoseDtoBuilder builderDto) {
+    return builderDto
+        .id(packTypeMapWithDose.getId())
+        .opdLookupDetailDoseId(packTypeMapWithDose.getOpdLookupDetailDoseId())
+        .opdLookupDetailPackTypeId(packTypeMapWithDose.getOpdLookupDetailPackTypeId())
+        .opdLookupDetailDoseDto(
             Objects.nonNull(packTypeMapWithDose.getOpdLookupDetailDose()) ?
-                OpdLookupDetailTransform.prepareLookupDetailDto(packTypeMapWithDose.getOpdLookupDetailDose(), new OpdLookupDetailDto()) : null
+                OpdLookupDetailTransform.prepareLookupDetailDto(packTypeMapWithDose.getOpdLookupDetailDose(), OpdLookupDetailDto.builder()) : null
         )
-        .setOpdLookupDetailPackTypeDto(
+        .opdLookupDetailPackTypeDto(
             Objects.nonNull(packTypeMapWithDose.getOpdLookupDetailPackType()) ?
-                OpdLookupDetailTransform.prepareLookupDetailDto(packTypeMapWithDose.getOpdLookupDetailPackType(), new OpdLookupDetailDto()) : null
+                OpdLookupDetailTransform.prepareLookupDetailDto(packTypeMapWithDose.getOpdLookupDetailPackType(), OpdLookupDetailDto.builder()) : null
         )
-        .setSerialNo(packTypeMapWithDose.getSerialNo());
+        .serialNo(packTypeMapWithDose.getSerialNo())
+        .build();
   }
 }

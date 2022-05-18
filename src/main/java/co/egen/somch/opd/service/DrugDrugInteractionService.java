@@ -22,7 +22,7 @@ import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.common.Ulits.getPageable;
+import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.DrugDrugInteractionPredicate.getDrugDrugInteractionPredicate;
 import static co.egen.somch.opd.service.transform.DrugDrugInteractionTransform.prepareDrugDrugInteractionResponse;
 
@@ -35,7 +35,7 @@ public class DrugDrugInteractionService {
 
   public DrugDrugInteractionDto getDrugDrugInteractionById(String id) {
     var drugDrugInteraction = entityValidationService.validateDrugDrugInteraction(id);
-    return prepareDrugDrugInteractionResponse(drugDrugInteraction, new DrugDrugInteractionDto());
+    return prepareDrugDrugInteractionResponse(drugDrugInteraction, DrugDrugInteractionDto.builder());
   }
 
   public Page<DrugDrugInteractionDto> searchDrugDrugInteractionPage(DrugDrugInteractionSearchDto searchDto) {
@@ -57,7 +57,7 @@ public class DrugDrugInteractionService {
         .fetch();
 
     List<DrugDrugInteractionDto> resultList = drugDrugInteractionList.stream()
-        .map(drugDrugInteraction -> prepareDrugDrugInteractionResponse(drugDrugInteraction, new DrugDrugInteractionDto()))
+        .map(drugDrugInteraction -> prepareDrugDrugInteractionResponse(drugDrugInteraction, DrugDrugInteractionDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -78,7 +78,7 @@ public class DrugDrugInteractionService {
         .fetch();
 
     List<DrugDrugInteractionDto> resultList = drugDrugInteractionList.stream()
-        .map(drugDrugInteraction -> prepareDrugDrugInteractionResponse(drugDrugInteraction, new DrugDrugInteractionDto()))
+        .map(drugDrugInteraction -> prepareDrugDrugInteractionResponse(drugDrugInteraction, DrugDrugInteractionDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

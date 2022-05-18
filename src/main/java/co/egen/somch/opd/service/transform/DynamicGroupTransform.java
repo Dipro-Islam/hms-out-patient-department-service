@@ -5,6 +5,6 @@ import co.egen.somch.opd.entity.DynamicGroup;
 
 public class DynamicGroupTransform {
   public static DynamicGroupDto prepareDynamicGroupDto(DynamicGroup dynamicGroup, DynamicGroupDto dynamicGroupDto) {
-    return dynamicGroupDto;
+    return dynamicGroupDto;//todo set data
   }
 }

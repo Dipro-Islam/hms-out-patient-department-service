@@ -8,23 +8,24 @@ import co.egen.somch.opd.entity.DrugDiseaseInteraction;
 import java.util.Objects;
 
 public class DrugDiseaseInteractionTransform {
-  public static DrugDiseaseInteractionDto prepareDrugDiseaseInteractionResponse(DrugDiseaseInteraction diseaseInteraction, DrugDiseaseInteractionDto drugDiseaseInteractionDto) {
-    return drugDiseaseInteractionDto
-        .setId(diseaseInteraction.getId())
-        .setDrugItemId(diseaseInteraction.getDrugItemId())
-        .setDrugName(diseaseInteraction.getDrugName())
-        .setDiseaseId(diseaseInteraction.getDiseaseId())
-        .setDiseaseName(diseaseInteraction.getDiseaseName())
-        .setInteractionAlertMessage(diseaseInteraction.getInteractionAlertMessage())
-        .setSeverityIndicator(diseaseInteraction.getSeverityIndicator())
-        .setSeverityText(diseaseInteraction.getSeverityText())
-        .setItemDetailDto(
+  public static DrugDiseaseInteractionDto prepareDrugDiseaseInteractionResponse(DrugDiseaseInteraction diseaseInteraction, DrugDiseaseInteractionDto.DrugDiseaseInteractionDtoBuilder builderDto) {
+    return builderDto
+        .id(diseaseInteraction.getId())
+        .drugItemId(diseaseInteraction.getDrugItemId())
+        .drugName(diseaseInteraction.getDrugName())
+        .diseaseId(diseaseInteraction.getDiseaseId())
+        .diseaseName(diseaseInteraction.getDiseaseName())
+        .interactionAlertMessage(diseaseInteraction.getInteractionAlertMessage())
+        .severityIndicator(diseaseInteraction.getSeverityIndicator())
+        .severityText(diseaseInteraction.getSeverityText())
+        .itemDetailDto(
             Objects.nonNull(diseaseInteraction.getItemDetail()) ?
                 ItemDetailTransform.prepareItemDetailResponse(diseaseInteraction.getItemDetail(), new ItemDetailDto()) : null
         )
-        .setOpdLookupDetailDto(
+        .opdLookupDetailDto(
             Objects.nonNull(diseaseInteraction.getOpdLookupDetail()) ?
-                OpdLookupDetailTransform.prepareLookupDetailDto(diseaseInteraction.getOpdLookupDetail(), new OpdLookupDetailDto()) : null
-        );
+                OpdLookupDetailTransform.prepareLookupDetailDto(diseaseInteraction.getOpdLookupDetail(), OpdLookupDetailDto.builder()) : null
+        )
+        .build();
   }
 }

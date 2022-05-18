@@ -7,23 +7,24 @@ import co.egen.somch.opd.entity.DrugDrugInteraction;
 import java.util.Objects;
 
 public class DrugDrugInteractionTransform {
-  public static DrugDrugInteractionDto prepareDrugDrugInteractionResponse(DrugDrugInteraction drugDrugInteraction, DrugDrugInteractionDto drugDrugInteractionDto) {
-    return drugDrugInteractionDto
-        .setId(drugDrugInteraction.getId())
-        .setItemDetailDrugId(drugDrugInteraction.getItemDetailDrugId())
-        .setDrugName(drugDrugInteraction.getDrugName())
-        .setItemDetailInteractDrugId(drugDrugInteraction.getItemDetailInteractDrugId())
-        .setInteractDrugName(drugDrugInteraction.getInteractDrugName())
-        .setInteractionAlertMsg(drugDrugInteraction.getInteractionAlertMsg())
-        .setSeverityInd(drugDrugInteraction.getSeverityInd())
-        .setSeverityText(drugDrugInteraction.getSeverityText())
-        .setItemDetailDrugDto(
+  public static DrugDrugInteractionDto prepareDrugDrugInteractionResponse(DrugDrugInteraction drugDrugInteraction, DrugDrugInteractionDto.DrugDrugInteractionDtoBuilder builderDto) {
+    return builderDto
+        .id(drugDrugInteraction.getId())
+        .itemDetailDrugId(drugDrugInteraction.getItemDetailDrugId())
+        .drugName(drugDrugInteraction.getDrugName())
+        .itemDetailInteractDrugId(drugDrugInteraction.getItemDetailInteractDrugId())
+        .interactDrugName(drugDrugInteraction.getInteractDrugName())
+        .interactionAlertMsg(drugDrugInteraction.getInteractionAlertMsg())
+        .severityInd(drugDrugInteraction.getSeverityInd())
+        .severityText(drugDrugInteraction.getSeverityText())
+        .itemDetailDrugDto(
             Objects.nonNull(drugDrugInteraction.getItemDetailDrug()) ?
                 ItemDetailTransform.prepareItemDetailResponse(drugDrugInteraction.getItemDetailDrug(), new ItemDetailDto()) : null
         )
-        .setItemDetailInteractDrugDto(
+        .itemDetailInteractDrugDto(
             Objects.nonNull(drugDrugInteraction.getItemDetailInteractDrug()) ?
                 ItemDetailTransform.prepareItemDetailResponse(drugDrugInteraction.getItemDetailInteractDrug(), new ItemDetailDto()) : null
-        );
+        )
+        .build();
   }
 }

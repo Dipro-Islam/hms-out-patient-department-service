@@ -7,18 +7,19 @@ import co.egen.somch.opd.entity.OpdLookupDetailRelation;
 import java.util.Objects;
 
 public class OpdLookupDetailRelationTransform {
-  public static OpdLookupDetailRelationDto prepareLookupDetailRelationDto(OpdLookupDetailRelation lookupDetailRelation, OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
-    return opdLookupDetailRelationDto
-        .setId(lookupDetailRelation.getId())
-        .setOpdLookupDetailOneId(lookupDetailRelation.getOpdLookupDetailOneId())
-        .setOpdLookupDetailManyId(lookupDetailRelation.getOpdLookupDetailManyId())
-        .setOpdLookupDetailOneDto(
+  public static OpdLookupDetailRelationDto prepareLookupDetailRelationDto(OpdLookupDetailRelation lookupDetailRelation, OpdLookupDetailRelationDto.OpdLookupDetailRelationDtoBuilder builderDto) {
+    return builderDto
+        .id(lookupDetailRelation.getId())
+        .opdLookupDetailOneId(lookupDetailRelation.getOpdLookupDetailOneId())
+        .opdLookupDetailManyId(lookupDetailRelation.getOpdLookupDetailManyId())
+        .opdLookupDetailOneDto(
             Objects.nonNull(lookupDetailRelation.getOpdLookupDetailOne()) ?
-                OpdLookupDetailTransform.prepareLookupDetailDto(lookupDetailRelation.getOpdLookupDetailOne(), new OpdLookupDetailDto()) : null
+                OpdLookupDetailTransform.prepareLookupDetailDto(lookupDetailRelation.getOpdLookupDetailOne(), OpdLookupDetailDto.builder()) : null
         )
-        .setOpdLookupDetailManyDto(
+        .opdLookupDetailManyDto(
             Objects.nonNull(lookupDetailRelation.getOpdLookupDetailMany()) ?
-                OpdLookupDetailTransform.prepareLookupDetailDto(lookupDetailRelation.getOpdLookupDetailMany(), new OpdLookupDetailDto()) : null
-        );
+                OpdLookupDetailTransform.prepareLookupDetailDto(lookupDetailRelation.getOpdLookupDetailMany(), OpdLookupDetailDto.builder()) : null
+        )
+        .build();
   }
 }

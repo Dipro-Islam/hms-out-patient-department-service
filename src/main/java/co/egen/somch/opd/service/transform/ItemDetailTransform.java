@@ -6,6 +6,6 @@ import co.egen.somch.opd.entity.ItemDetail;
 public class ItemDetailTransform {
   public static ItemDetailDto prepareItemDetailResponse(ItemDetail itemDetail, ItemDetailDto itemDetailDto) {
     return itemDetailDto
-        .setId(itemDetail.getId());
+        .setId(itemDetail.getId());//todo set data
   }
 }

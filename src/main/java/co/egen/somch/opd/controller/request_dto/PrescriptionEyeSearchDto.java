@@ -7,7 +7,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class PrescriptionEyeSearchDto implements Searchable {
+public class PrescriptionEyeSearchDto extends SearchDto {
   private String prescriptionId;
   private String admissionId;
   private String axisLeftDailyValue;
@@ -32,8 +32,4 @@ public class PrescriptionEyeSearchDto implements Searchable {
   private String remarksTxt;
   private String glassType;
   private String usageType;
-  private Integer page;
-  private Integer size = 10;
-  private String sortKey;
-  private String sortOrder;
 }

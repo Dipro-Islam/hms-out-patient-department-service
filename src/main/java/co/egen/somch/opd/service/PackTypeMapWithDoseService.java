@@ -22,7 +22,7 @@ import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.common.Ulits.getPageable;
+import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.PackTypeMapWithDosePredicateService.getPackTypeMapWithDosePredicate;
 import static co.egen.somch.opd.service.transform.PackTypeMapWithDoseTransform.preparePackTypeMapWithDoseDto;
 
@@ -48,7 +48,7 @@ public class PackTypeMapWithDoseService {
             .and(ptmd.id.eq(id)))
         .fetchFirst();
 
-    return preparePackTypeMapWithDoseDto(packTypeMapWithDose, new PackTypeMapWithDoseDto());
+    return preparePackTypeMapWithDoseDto(packTypeMapWithDose, PackTypeMapWithDoseDto.builder());
   }
 
   public Page<PackTypeMapWithDoseDto> searchPackTypeMapWithDosePage(PackTypeMapWithDoseSearchDto searchDto) {
@@ -70,7 +70,7 @@ public class PackTypeMapWithDoseService {
         .fetch();
 
     List<PackTypeMapWithDoseDto> resultList = packTypeMapWithDoseList.stream()
-        .map(packTypeMapWithDose -> preparePackTypeMapWithDoseDto(packTypeMapWithDose, new PackTypeMapWithDoseDto()))
+        .map(packTypeMapWithDose -> preparePackTypeMapWithDoseDto(packTypeMapWithDose, PackTypeMapWithDoseDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -91,7 +91,7 @@ public class PackTypeMapWithDoseService {
         .fetch();
 
     List<PackTypeMapWithDoseDto> resultList = packTypeMapWithDoseList.stream()
-        .map(packTypeMapWithDose -> preparePackTypeMapWithDoseDto(packTypeMapWithDose, new PackTypeMapWithDoseDto()))
+        .map(packTypeMapWithDose -> preparePackTypeMapWithDoseDto(packTypeMapWithDose, PackTypeMapWithDoseDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

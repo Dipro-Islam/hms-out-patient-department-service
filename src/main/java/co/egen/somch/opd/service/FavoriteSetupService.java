@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.common.Ulits.getPageable;
+import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.FavoriteSetupPredicateService.getFavoriteSetupPredicate;
 import static co.egen.somch.opd.service.transform.FavoriteSetupTransform.prepareFavoriteSetup;
 import static co.egen.somch.opd.service.transform.FavoriteSetupTransform.prepareFavoriteSetupDto;
@@ -40,15 +40,15 @@ public class FavoriteSetupService {
 
   public FavoriteSetupDto getFavoriteSetupById(String id) {
     var favoriteSetup = entityValidationService.validateFavoriteSetup(id);
-    return prepareFavoriteSetupDto(favoriteSetup, new FavoriteSetupDto());
+    return prepareFavoriteSetupDto(favoriteSetup, FavoriteSetupDto.builder());
   }
 
   public FavoriteSetupDto saveFavoriteSetup(FavoriteSetupDto favoriteSetupDto) {
     String departmentName = registrationSupport.getDepartmentName(favoriteSetupDto.getDepartmentId());
     favoriteSetupDto.setDepartmentName(departmentName);
-    FavoriteSetup favoriteSetup = prepareFavoriteSetup(new FavoriteSetup(), favoriteSetupDto);
+    FavoriteSetup favoriteSetup = prepareFavoriteSetup(FavoriteSetup.builder(), favoriteSetupDto);
     favoriteSetup = favoriteSetupRepository.save(favoriteSetup);
-    return prepareFavoriteSetupDto(favoriteSetup, favoriteSetupDto);
+    return prepareFavoriteSetupDto(favoriteSetup, FavoriteSetupDto.builder());
   }
 
   public FavoriteSetupDto updateFavoriteSetupById(String id, FavoriteSetupDto favoriteSetupDto) {
@@ -78,7 +78,7 @@ public class FavoriteSetupService {
       favoriteSetup.setEnabled(true);
       ref.updatedFavoriteSetup = favoriteSetupRepository.save(favoriteSetup);
     }
-    return prepareFavoriteSetupDto(ref.updatedFavoriteSetup, new FavoriteSetupDto());
+    return prepareFavoriteSetupDto(ref.updatedFavoriteSetup, FavoriteSetupDto.builder());
   }
 
   public void disableFavoriteSetup(String id) {
@@ -104,7 +104,7 @@ public class FavoriteSetupService {
         .fetch();
 
     List<FavoriteSetupDto> resultList = favoriteSetupList.stream()
-        .map(favoriteSetup -> prepareFavoriteSetupDto(favoriteSetup, new FavoriteSetupDto()))
+        .map(favoriteSetup -> prepareFavoriteSetupDto(favoriteSetup, FavoriteSetupDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -121,7 +121,7 @@ public class FavoriteSetupService {
         .fetch();
 
     List<FavoriteSetupDto> resultList = favoriteSetupList.stream()
-        .map(favoriteSetup -> prepareFavoriteSetupDto(favoriteSetup, new FavoriteSetupDto()))
+        .map(favoriteSetup -> prepareFavoriteSetupDto(favoriteSetup, FavoriteSetupDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
