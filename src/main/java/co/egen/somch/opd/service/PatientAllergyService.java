@@ -6,7 +6,7 @@ import co.egen.somch.opd.entity.PatientAllergy;
 import co.egen.somch.opd.entity.QAllergySetup;
 import co.egen.somch.opd.entity.QPatientAllergy;
 import co.egen.somch.opd.entity.QPrescription;
-import co.egen.somch.opd.enums.PatientAllergySortKey;
+import co.egen.somch.opd.service.enums.PatientAllergySortKey;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;

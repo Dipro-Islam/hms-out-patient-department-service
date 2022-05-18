@@ -1,12 +1,11 @@
-package co.egen.somch.opd.enums;
+package co.egen.somch.opd.service.enums;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public enum ItemTypeSortKey {
-  NAME("itemType.name", "name"),
-  SERIAL_NO("itemType.serialNo", "serialNo"),
-  PARENT_ID("itemType.parentId", "parentId");
+public enum AllergySetupSortKey {
+  NAME("allergySetup.name", "name"),
+  CATEGORY_ALLERGY("allergySetup.categoryAllergy", "categoryAllergy");
 
   private String paramSortKey;
 
@@ -14,7 +13,7 @@ public enum ItemTypeSortKey {
 
   public static Map<String, String> sortKeyMap = new HashMap<>();
 
-  ItemTypeSortKey(String paramSortKey, String querySortKey) {
+  AllergySetupSortKey(String paramSortKey, String querySortKey) {
     this.paramSortKey = paramSortKey;
     this.querySortKey = querySortKey;
   }
@@ -28,7 +27,7 @@ public enum ItemTypeSortKey {
   }
 
   static {
-    ItemTypeSortKey[] sortKeys = ItemTypeSortKey.values();
+    AllergySetupSortKey[] sortKeys = AllergySetupSortKey.values();
     for (int i = 0; i < sortKeys.length; i++) {
       sortKeyMap.put(sortKeys[i].getParamSortKey(), sortKeys[i].getQuerySortKey());
     }

@@ -4,7 +4,7 @@ import co.egen.somch.opd.controller.request_dto.ItemTypeSearchDto;
 import co.egen.somch.opd.dto.ItemTypeDto;
 import co.egen.somch.opd.entity.ItemType;
 import co.egen.somch.opd.entity.QItemType;
-import co.egen.somch.opd.enums.ItemTypeSortKey;
+import co.egen.somch.opd.service.enums.ItemTypeSortKey;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;

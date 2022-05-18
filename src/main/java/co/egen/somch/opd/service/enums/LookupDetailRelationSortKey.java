@@ -1,12 +1,11 @@
-package co.egen.somch.opd.enums;
+package co.egen.somch.opd.service.enums;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public enum DoctorRoomLogSortKey {
-  ROOM_NAME("doctorRoomLog.roomName", "roomName"),
-  DEPARTMENT_NAME("doctorRoomLog.departmentName", "departmentName"),
-  IN_OUT_STATUS("doctorRoomLog.inoutStatus", "inoutStatus");
+public enum LookupDetailRelationSortKey {
+  OPD_LOOKUP_DETAIL_ONE_ID("lookupDetailRelation.opdLookupDetailOneId", "opdLookupDetailOneId"),
+  OPD_LOOKUP_DETAIL_MANY_ID("lookupDetailRelation.opdLookupDetailManyId", "opdLookupDetailManyId");
 
   private String paramSortKey;
 
@@ -14,7 +13,7 @@ public enum DoctorRoomLogSortKey {
 
   public static Map<String, String> sortKeyMap = new HashMap<>();
 
-  DoctorRoomLogSortKey(String paramSortKey, String querySortKey) {
+  LookupDetailRelationSortKey(String paramSortKey, String querySortKey) {
     this.paramSortKey = paramSortKey;
     this.querySortKey = querySortKey;
   }
@@ -28,7 +27,7 @@ public enum DoctorRoomLogSortKey {
   }
 
   static {
-    DoctorRoomLogSortKey[] sortKeys = DoctorRoomLogSortKey.values();
+    LookupDetailRelationSortKey[] sortKeys = LookupDetailRelationSortKey.values();
     for (int i = 0; i < sortKeys.length; i++) {
       sortKeyMap.put(sortKeys[i].getParamSortKey(), sortKeys[i].getQuerySortKey());
     }

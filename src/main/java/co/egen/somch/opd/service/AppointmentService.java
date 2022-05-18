@@ -11,7 +11,7 @@ import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
-import co.egen.somch.opd.enums.AppointmentSortKey;
+import co.egen.somch.opd.service.enums.AppointmentSortKey;
 import co.egen.somch.opd.enums.AppointmentStatus;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;

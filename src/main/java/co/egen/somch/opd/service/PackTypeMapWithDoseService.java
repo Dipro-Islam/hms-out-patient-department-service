@@ -5,7 +5,7 @@ import co.egen.somch.opd.dto.PackTypeMapWithDoseDto;
 import co.egen.somch.opd.entity.PackTypeMapWithDose;
 import co.egen.somch.opd.entity.QOpdLookupDetail;
 import co.egen.somch.opd.entity.QPackTypeMapWithDose;
-import co.egen.somch.opd.enums.PackTypeMapWithDoseSortKey;
+import co.egen.somch.opd.service.enums.PackTypeMapWithDoseSortKey;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;

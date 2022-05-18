@@ -3,7 +3,7 @@ package co.egen.somch.opd.service;
 import co.egen.somch.opd.controller.request_dto.PhysicalFindingSearchDto;
 import co.egen.somch.opd.dto.PhysicalFindingDto;
 import co.egen.somch.opd.entity.*;
-import co.egen.somch.opd.enums.PhysicalFindingSortKey;
+import co.egen.somch.opd.service.enums.PhysicalFindingSortKey;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;

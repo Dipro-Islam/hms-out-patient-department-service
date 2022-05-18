@@ -4,7 +4,7 @@ import co.egen.somch.opd.controller.request_dto.AllergySetupSearchDto;
 import co.egen.somch.opd.dto.AllergySetupDto;
 import co.egen.somch.opd.entity.AllergySetup;
 import co.egen.somch.opd.entity.QAllergySetup;
-import co.egen.somch.opd.enums.AllergySetupSortKey;
+import co.egen.somch.opd.service.enums.AllergySetupSortKey;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;

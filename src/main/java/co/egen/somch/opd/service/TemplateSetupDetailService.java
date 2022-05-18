@@ -5,7 +5,7 @@ import co.egen.somch.opd.dto.TemplateSetupDetailDto;
 import co.egen.somch.opd.entity.QTemplateSetup;
 import co.egen.somch.opd.entity.QTemplateSetupDetail;
 import co.egen.somch.opd.entity.TemplateSetupDetail;
-import co.egen.somch.opd.enums.TemplateSetupDetailSortKey;
+import co.egen.somch.opd.service.enums.TemplateSetupDetailSortKey;
 import co.egen.somch.opd.repository.TemplateSetupDetailRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;

@@ -5,7 +5,7 @@ import co.egen.somch.opd.dto.PrescriptionDetailDto;
 import co.egen.somch.opd.entity.PrescriptionDetail;
 import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.entity.QPrescriptionDetail;
-import co.egen.somch.opd.enums.PrescriptionDetailSortKey;
+import co.egen.somch.opd.service.enums.PrescriptionDetailSortKey;
 import co.egen.somch.opd.repository.PrescriptionDetailRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
