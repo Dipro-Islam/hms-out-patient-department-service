@@ -1,14 +1,12 @@
-package co.egen.somch.opd.enums;
+package co.egen.somch.opd.service.enums;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public enum DrugDrugInteractionSortKey {
-  DRUG_NAME("drugDrug.drugName", "drugName"),
-  DISEASE_NAME("drugDrug.interactDrugName", "interactDrugName"),
-  INTERACTION_ALERT_MESSAGE("drugDrug.interactionAlertMsg", "interactionAlertMsg"),
-  SEVERITY_INDICATOR("drugDrug.severityInd", "severityInd"),
-  SEVERITY_TEXT("drugDrug.severityText", "severityText");
+public enum DoctorRoomLogSortKey {
+  ROOM_NAME("doctorRoomLog.roomName", "roomName"),
+  DEPARTMENT_NAME("doctorRoomLog.departmentName", "departmentName"),
+  IN_OUT_STATUS("doctorRoomLog.inoutStatus", "inoutStatus");
 
   private String paramSortKey;
 
@@ -16,7 +14,7 @@ public enum DrugDrugInteractionSortKey {
 
   public static Map<String, String> sortKeyMap = new HashMap<>();
 
-  DrugDrugInteractionSortKey(String paramSortKey, String querySortKey) {
+  DoctorRoomLogSortKey(String paramSortKey, String querySortKey) {
     this.paramSortKey = paramSortKey;
     this.querySortKey = querySortKey;
   }
@@ -30,7 +28,7 @@ public enum DrugDrugInteractionSortKey {
   }
 
   static {
-    DrugDrugInteractionSortKey[] sortKeys = DrugDrugInteractionSortKey.values();
+    DoctorRoomLogSortKey[] sortKeys = DoctorRoomLogSortKey.values();
     for (int i = 0; i < sortKeys.length; i++) {
       sortKeyMap.put(sortKeys[i].getParamSortKey(), sortKeys[i].getQuerySortKey());
     }

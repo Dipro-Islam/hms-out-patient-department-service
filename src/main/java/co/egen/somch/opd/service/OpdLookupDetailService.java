@@ -5,7 +5,7 @@ import co.egen.somch.opd.dto.OpdLookupDetailDto;
 import co.egen.somch.opd.entity.OpdLookupDetail;
 import co.egen.somch.opd.entity.QOpdLookup;
 import co.egen.somch.opd.entity.QOpdLookupDetail;
-import co.egen.somch.opd.enums.LookupDetailSortKey;
+import co.egen.somch.opd.service.enums.LookupDetailSortKey;
 import co.egen.somch.opd.repository.OpdLookupRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;

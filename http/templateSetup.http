@@ -1,0 +1,36 @@
+###
+GET http://localhost:9009/api/v1/opd/template-setup/1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###
+POST http://localhost:9009/api/v1/opd/template-setup/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page":0,
+  "size":10,
+  "sortKey":"templateSetup.name",
+  "sortOrder":"ascending"
+}
+
+###
+POST http://localhost:9009/api/v1/opd/template-setup/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "size":10
+}
+
+###
+POST http://localhost:9009/api/v1/opd/template-setup/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name":"dust",
+  "page":0
+}
+

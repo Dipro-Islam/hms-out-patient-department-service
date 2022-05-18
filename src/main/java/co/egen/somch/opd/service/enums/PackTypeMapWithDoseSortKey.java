@@ -1,11 +1,12 @@
-package co.egen.somch.opd.enums;
+package co.egen.somch.opd.service.enums;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public enum LookupDetailRelationSortKey {
-  OPD_LOOKUP_DETAIL_ONE_ID("lookupDetailRelation.opdLookupDetailOneId", "opdLookupDetailOneId"),
-  OPD_LOOKUP_DETAIL_MANY_ID("lookupDetailRelation.opdLookupDetailManyId", "opdLookupDetailManyId");
+public enum PackTypeMapWithDoseSortKey {
+  OPD_LOOKUP_DETAIL_DOSE_ID("packTypeMapDose.opdLookupDetailDoseId", "opdLookupDetailDoseId"),
+  OPD_LOOKUP_DETAIL_PACK_TYPE_ID("packTypeMapDose.opdLookupDetailPackTypeId", "opdLookupDetailPackTypeId"),
+  serial_No("packTypeMapDose.serialNo", "serialNo");
 
   private String paramSortKey;
 
@@ -13,7 +14,7 @@ public enum LookupDetailRelationSortKey {
 
   public static Map<String, String> sortKeyMap = new HashMap<>();
 
-  LookupDetailRelationSortKey(String paramSortKey, String querySortKey) {
+  PackTypeMapWithDoseSortKey(String paramSortKey, String querySortKey) {
     this.paramSortKey = paramSortKey;
     this.querySortKey = querySortKey;
   }
@@ -27,7 +28,7 @@ public enum LookupDetailRelationSortKey {
   }
 
   static {
-    LookupDetailRelationSortKey[] sortKeys = LookupDetailRelationSortKey.values();
+    PackTypeMapWithDoseSortKey[] sortKeys = PackTypeMapWithDoseSortKey.values();
     for (int i = 0; i < sortKeys.length; i++) {
       sortKeyMap.put(sortKeys[i].getParamSortKey(), sortKeys[i].getQuerySortKey());
     }

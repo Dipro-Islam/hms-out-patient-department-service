@@ -5,7 +5,7 @@ import co.egen.somch.opd.dto.PatientVitalDto;
 import co.egen.somch.opd.entity.PatientVital;
 import co.egen.somch.opd.entity.QPatientVital;
 import co.egen.somch.opd.entity.QPrescription;
-import co.egen.somch.opd.enums.PatientVitalSortKey;
+import co.egen.somch.opd.service.enums.PatientVitalSortKey;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;

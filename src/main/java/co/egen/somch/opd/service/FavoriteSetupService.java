@@ -4,7 +4,7 @@ import co.egen.somch.opd.controller.request_dto.FavoriteSetupSearchDto;
 import co.egen.somch.opd.dto.FavoriteSetupDto;
 import co.egen.somch.opd.entity.FavoriteSetup;
 import co.egen.somch.opd.entity.QFavoriteSetup;
-import co.egen.somch.opd.enums.FavoriteSetupSortKey;
+import co.egen.somch.opd.service.enums.FavoriteSetupSortKey;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.FavoriteSetupRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;

@@ -6,7 +6,7 @@ import co.egen.somch.opd.entity.DrugDiseaseInteraction;
 import co.egen.somch.opd.entity.QDrugDiseaseInteraction;
 import co.egen.somch.opd.entity.QItemDetail;
 import co.egen.somch.opd.entity.QOpdLookupDetail;
-import co.egen.somch.opd.enums.DrugDiseaseInteractionSortKey;
+import co.egen.somch.opd.service.enums.DrugDiseaseInteractionSortKey;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
