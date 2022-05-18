@@ -20,7 +20,7 @@ public class DrugDiseaseInteractionTransform {
         .severityText(diseaseInteraction.getSeverityText())
         .itemDetailDto(
             Objects.nonNull(diseaseInteraction.getItemDetail()) ?
-                ItemDetailTransform.prepareItemDetailResponse(diseaseInteraction.getItemDetail(), new ItemDetailDto()) : null
+                ItemDetailTransform.prepareItemDetailResponse(diseaseInteraction.getItemDetail(), ItemDetailDto.builder()) : null
         )
         .opdLookupDetailDto(
             Objects.nonNull(diseaseInteraction.getOpdLookupDetail()) ?
