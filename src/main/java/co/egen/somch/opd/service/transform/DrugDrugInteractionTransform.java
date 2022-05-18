@@ -19,11 +19,11 @@ public class DrugDrugInteractionTransform {
         .severityText(drugDrugInteraction.getSeverityText())
         .itemDetailDrugDto(
             Objects.nonNull(drugDrugInteraction.getItemDetailDrug()) ?
-                ItemDetailTransform.prepareItemDetailResponse(drugDrugInteraction.getItemDetailDrug(), new ItemDetailDto()) : null
+                ItemDetailTransform.prepareItemDetailResponse(drugDrugInteraction.getItemDetailDrug(), ItemDetailDto.builder()) : null
         )
         .itemDetailInteractDrugDto(
             Objects.nonNull(drugDrugInteraction.getItemDetailInteractDrug()) ?
-                ItemDetailTransform.prepareItemDetailResponse(drugDrugInteraction.getItemDetailInteractDrug(), new ItemDetailDto()) : null
+                ItemDetailTransform.prepareItemDetailResponse(drugDrugInteraction.getItemDetailInteractDrug(), ItemDetailDto.builder()) : null
         )
         .build();
   }

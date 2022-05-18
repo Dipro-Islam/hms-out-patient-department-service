@@ -5,6 +5,11 @@ import co.egen.somch.opd.entity.PhysicalFinding;
 
 import java.util.Objects;
 
+import static co.egen.somch.opd.service.transform.DynamicGroupDetailRelationTransform.prepareDynamicGroupDetailRelationDto;
+import static co.egen.somch.opd.service.transform.DynamicGroupDetailTransform.prepareDynamicGroupDetailDto;
+import static co.egen.somch.opd.service.transform.DynamicGroupTransform.prepareDynamicGroupDto;
+import static co.egen.somch.opd.service.transform.PrescriptionTransform.preparePrescriptionDto;
+
 public class PhysicalFindingTransform {
   public static PhysicalFindingDto preparePhysicalFindingDto(PhysicalFinding physicalFinding, PhysicalFindingDto.PhysicalFindingDtoBuilder builderDto) {
     return builderDto
@@ -22,19 +27,19 @@ public class PhysicalFindingTransform {
         .otherValue(physicalFinding.getOtherValue())
         .prescriptionDto(
             Objects.nonNull(physicalFinding.getPrescription()) ?
-                PrescriptionTransform.preparePrescriptionDto(physicalFinding.getPrescription(), PrescriptionDto.builder()) : null
+                preparePrescriptionDto(physicalFinding.getPrescription(), PrescriptionDto.builder()) : null
         )
         .dynamicGroupDto(
             Objects.nonNull(physicalFinding.getDynamicGroup()) ?
-                DynamicGroupTransform.prepareDynamicGroupDto(physicalFinding.getDynamicGroup(), new DynamicGroupDto()) : null
+                prepareDynamicGroupDto(physicalFinding.getDynamicGroup(), DynamicGroupDto.builder()) : null
         )
         .dynamicGroupDetailDto(
             Objects.nonNull(physicalFinding.getDynamicGroupDetail()) ?
-                DynamicGroupDetailTransform.prepareDynamicGroupDetailDto(physicalFinding.getDynamicGroupDetail(), new DynamicGroupDetailDto()) : null
+                prepareDynamicGroupDetailDto(physicalFinding.getDynamicGroupDetail(), DynamicGroupDetailDto.builder()) : null
         )
         .dynamicGroupDetailRelationDto(
             Objects.nonNull(physicalFinding.getPrescription()) ?
-                DynamicGroupDetailRelationTransform.prepareDynamicGroupDetailRelationDto(physicalFinding.getDynamicGroupDetailRelation(), new DynamicGroupDetailRelationDto()) : null
+                prepareDynamicGroupDetailRelationDto(physicalFinding.getDynamicGroupDetailRelation(), DynamicGroupDetailRelationDto.builder()) : null
         )
         .build();
   }

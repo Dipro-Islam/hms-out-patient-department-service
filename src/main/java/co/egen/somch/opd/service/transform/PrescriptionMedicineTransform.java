@@ -17,7 +17,7 @@ public class PrescriptionMedicineTransform {
         .admissionId(prescriptionMedicine.getAdmissionId())
         .itemDetailId(prescriptionMedicine.getItemDetailId())
         .itemDetailDto(Objects.nonNull(prescriptionMedicine.getItemDetail()) ?
-            ItemDetailTransform.prepareItemDetailResponse(prescriptionMedicine.getItemDetail(), new ItemDetailDto()) : null)
+            ItemDetailTransform.prepareItemDetailResponse(prescriptionMedicine.getItemDetail(), ItemDetailDto.builder()) : null)
         .itemName(prescriptionMedicine.getItemName())
         .packType(prescriptionMedicine.getPackType())
         .dosage(prescriptionMedicine.getDosage())

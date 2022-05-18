@@ -32,7 +32,7 @@ public class PatientDrugDiseasesInteractionTransform {
         )
         .itemDetailDto(
             Objects.nonNull(patientDrugDiseasesInteraction.getItemDetail()) ?
-                ItemDetailTransform.prepareItemDetailResponse(patientDrugDiseasesInteraction.getItemDetail(), new ItemDetailDto()) : null
+                ItemDetailTransform.prepareItemDetailResponse(patientDrugDiseasesInteraction.getItemDetail(), ItemDetailDto.builder()) : null
         )
         .opdLookupDetailDto(
             Objects.nonNull(patientDrugDiseasesInteraction.getOpdLookupDetail()) ?
