@@ -5,8 +5,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 @Getter
@@ -16,6 +14,5 @@ import java.util.Map;
 public class SearchDto {
   public Integer page;
   public Integer size = 10;
-  public List<String> sortKeys;
-  public String sortOrder;
+  public Map<String, String> sortKeyOrderMap;
 }

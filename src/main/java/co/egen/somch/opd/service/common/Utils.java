@@ -12,37 +12,21 @@ import java.util.Map;
 import java.util.Objects;
 
 public class Utils {
-  /*public static Pageable getPageable(SearchDto searchDto, Map<String, String> sortKeyMap) {
-    Pageable pageable;
-    if (Objects.nonNull(searchDto.getSortKey())) {
-      Sort sortCriteria;
-      if (searchDto.getSortOrder().equals(SortOrder.DESC.getParamSortOrder())) {
-        sortCriteria = Sort.by(sortKeyMap.get(searchDto.getSortKey())).descending();
-      } else {
-        sortCriteria = Sort.by(sortKeyMap.get(searchDto.getSortKey())).ascending();
-      }
-      pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(), sortCriteria);
-    } else {
-      pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
-    }
-    return pageable;
-  }*/
-
   public static Pageable getPageable(SearchDto searchDto, Map<String, String> sortKeyMap) {
     Pageable pageable;
-    if (Objects.nonNull(searchDto.getSortKeys())) {
-      Sort sortCriteria;
-      List<String> columnKeys = new ArrayList<>();
-      for(String key : searchDto.sortKeys){
-        columnKeys.add(sortKeyMap.get(key));
-      }
-
-      if (searchDto.getSortOrder().equals(SortOrder.DESC.getParamSortOrder())) {
-        sortCriteria = Sort.by(columnKeys.toArray(String[]::new)).descending(); //todo multiple properties in by
-      } else {
-        sortCriteria = Sort.by(columnKeys.toArray(String[]::new)).ascending(); //todo multiple properties in by
-      }
-      pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(), sortCriteria);
+    if (Objects.nonNull(searchDto.getSortKeyOrderMap())) {
+      List<Sort.Order> sorts = new ArrayList<>();
+      searchDto.getSortKeyOrderMap().forEach((key, order) -> {
+        String property = sortKeyMap.get(key);
+        if (Objects.nonNull(property)) {
+          if (order.equals(SortOrder.DESC.getParamSortOrder())) {
+            sorts.add(new Sort.Order(Sort.Direction.DESC, property));
+          } else {
+            sorts.add(new Sort.Order(Sort.Direction.ASC, property));
+          }
+        }
+      });
+      pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(), Sort.by(sorts));
     } else {
       pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
     }
