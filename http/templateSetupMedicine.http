@@ -1,0 +1,35 @@
+###
+GET http://localhost:9009/api/v1/opd/template-setup-medicine/1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###
+POST http://localhost:9009/api/v1/opd/template-setup-medicine/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page":0,
+  "size":10,
+  "sortKeyOrderMap": {"brandName":"asc"}
+}
+
+###
+POST http://localhost:9009/api/v1/opd/template-setup-medicine/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "size":10
+}
+
+###
+POST http://localhost:9009/api/v1/opd/template-setup-medicine/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "brandName":"Napa",
+  "page":0
+}
+

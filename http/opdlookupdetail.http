@@ -17,7 +17,7 @@ Authorization: Bearer {{access_token}}
   "page":0,
   "size":10,
   "defaultIndicator":true,
-  "sortKeyOrderMap": {"lookupDetail.name":"asc"}
+  "sortKeyOrderMap": {"name":"asc"}
 }
 
 ###

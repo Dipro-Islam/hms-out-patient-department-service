@@ -4,12 +4,12 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum PhysicalFindingSortKey {
-  DYNAMIC_GROUP_NAME("physicalFinding.dynamicGroupName", "dynamicGroupName"),
-  DYNAMIC_GROUP_DETAIL_NAME("physicalFinding.dynamicGroupDetailName", "dynamicGroupDetailName"),
-  DYNAMIC_GROUP_DETAIL_RELATION_NAME("physicalFinding.dynamicGroupDetailRelationName", "dynamicGroupDetailRelationName"),
-  SERIAL_NO("physicalFinding.serialNo", "serialNo"),
-  EYE_INDICATOR("physicalFinding.eyeIndicator", "eyeIndicator"),
-  OTHER_VALUE("physicalFinding.otherValue", "otherValue");
+  DYNAMIC_GROUP_NAME("dynamicGroupName", "dynamicGroupName"),
+  DYNAMIC_GROUP_DETAIL_NAME("dynamicGroupDetailName", "dynamicGroupDetailName"),
+  DYNAMIC_GROUP_DETAIL_RELATION_NAME("dynamicGroupDetailRelationName", "dynamicGroupDetailRelationName"),
+  SERIAL_NO("serialNo", "serialNo"),
+  EYE_INDICATOR("eyeIndicator", "eyeIndicator"),
+  OTHER_VALUE("otherValue", "otherValue");
 
   private String paramSortKey;
 

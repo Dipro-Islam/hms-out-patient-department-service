@@ -6,6 +6,8 @@ import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
+import java.util.Objects;
+
 public class TemplateSetupMedicinePredicateService {
   private static final QTemplateSetupMedicine templateSetupMedicine = QTemplateSetupMedicine.templateSetupMedicine;
 
@@ -13,36 +15,71 @@ public class TemplateSetupMedicinePredicateService {
     BooleanBuilder builder = new BooleanBuilder();
 
     if (!StringUtils.isEmpty(searchDto.getBrandName())) {
-      builder.and(templateSetupMedicine.brandName.eq(searchDto.getBrandName()));
+      builder.and(templateSetupMedicine.brandName.containsIgnoreCase(searchDto.getBrandName()));
     }
-//todo set properties
-//    if (!StringUtils.isEmpty(searchDto.getDuration())) {
-//      builder.and(templateSetupMedicine.duration.eq(searchDto.getDuration()));
-//    }
-//    if (Objects.nonNull(searchDto.getFollowUpDateFrom()) && Objects.nonNull(searchDto.getFollowUpDateTo())) {
-//      builder.and(templateSetupMedicine.followUpDate.between(searchDto.getFollowUpDateFrom(), searchDto.getFollowUpDateTo()));
-//    }
-//    if (!StringUtils.isEmpty(searchDto.getHeadId())) {
-//      builder.and(templateSetupMedicine.headId.eq(searchDto.getHeadId()));
-//    }
-//    if (!StringUtils.isEmpty(searchDto.getInReportSerial())) {
-//      builder.and(templateSetupMedicine.inReportSerial.eq(searchDto.getInReportSerial()));
-//    }
-//    if (!StringUtils.isEmpty(searchDto.getPrescriptionData())) {
-//      builder.and(templateSetupMedicine.prescriptionData.containsIgnoreCase(searchDto.getPrescriptionData()));
-//    }
-//    if (Objects.nonNull(searchDto.getPrescriptionDataType())) {
-//      builder.and(templateSetupMedicine.prescriptionDataType.eq(searchDto.getPrescriptionDataType()));
-//    }
-//    if (Objects.nonNull(searchDto.getTemplateSetupId())) {
-//      builder.and(templateSetupMedicine.templateSetupId.eq(searchDto.getTemplateSetupId()));
-//    }
-//    if (!StringUtils.isEmpty(searchDto.getFinding())) {
-//      builder.and(templateSetupMedicine.finding.containsIgnoreCase(searchDto.getFinding()));
-//    }
-//    if (Objects.nonNull(searchDto.getQuantity())) {
-//      builder.and(templateSetupMedicine.quantity.eq(searchDto.getQuantity()));
-//    }
+    if (!StringUtils.isEmpty(searchDto.getDosage())) {
+      builder.and(templateSetupMedicine.dosage.containsIgnoreCase(searchDto.getDosage()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getDuration())) {
+      builder.and(templateSetupMedicine.duration.eq(searchDto.getDuration()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getGenericName())) {
+      builder.and(templateSetupMedicine.genericName.containsIgnoreCase(searchDto.getGenericName()));
+    }
+    if (Objects.nonNull(searchDto.getInReportSerial())) {
+      builder.and(templateSetupMedicine.inReportSerial.eq(searchDto.getInReportSerial()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getItemDetailId())) {
+      builder.and(templateSetupMedicine.itemDetailId.eq(searchDto.getItemDetailId()));
+    }
+    if (Objects.nonNull(searchDto.getItemQuantity())) {
+      builder.and(templateSetupMedicine.itemQuantity.eq(searchDto.getItemQuantity()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getMedicineComment())) {
+      builder.and(templateSetupMedicine.medicineComment.containsIgnoreCase(searchDto.getMedicineComment()));
+    }
+    if (Objects.nonNull(searchDto.getPrescriptionDataType())) {
+      builder.and(templateSetupMedicine.prescriptionDataType.eq(searchDto.getPrescriptionDataType()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getRelationWithMeal())) {
+      builder.and(templateSetupMedicine.relationWithMeal.eq(searchDto.getRelationWithMeal()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getRoute())) {
+      builder.and(templateSetupMedicine.route.eq(searchDto.getRoute()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getStrength())) {
+      builder.and(templateSetupMedicine.strength.eq(searchDto.getStrength()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getTemplateSetupId())) {
+      builder.and(templateSetupMedicine.templateSetupId.eq(searchDto.getTemplateSetupId()));
+    }
+    if (Objects.nonNull(searchDto.getContinueIndicator())) {
+      builder.and(templateSetupMedicine.continueIndicator.eq(searchDto.getContinueIndicator()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getDurationComment())) {
+      builder.and(templateSetupMedicine.durationComment.eq(searchDto.getDurationComment()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getDurationMonitorUnit())) {
+      builder.and(templateSetupMedicine.durationMonitorUnit.eq(searchDto.getDurationMonitorUnit()));
+    }
+    if (Objects.nonNull(searchDto.getMixMedicineIndicator())) {
+      builder.and(templateSetupMedicine.mixMedicineIndicator.eq(searchDto.getMixMedicineIndicator()));
+    }
+    if (Objects.nonNull(searchDto.getSingleMedicineQuantityIndicator())) {
+      builder.and(templateSetupMedicine.singleMedicineQuantityIndicator.eq(searchDto.getSingleMedicineQuantityIndicator()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPackType())) {
+      builder.and(templateSetupMedicine.packType.eq(searchDto.getPackType()));
+    }
+    if (Objects.nonNull(searchDto.getMultiDoseIndicator())) {
+      builder.and(templateSetupMedicine.multiDoseIndicator.eq(searchDto.getMultiDoseIndicator()));
+    }
+    if (Objects.nonNull(searchDto.getBrandNameUniqueId())) {
+      builder.and(templateSetupMedicine.brandNameUniqueId.eq(searchDto.getBrandNameUniqueId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getAdditionalNote())) {
+      builder.and(templateSetupMedicine.additionalNote.eq(searchDto.getAdditionalNote()));
+    }
 
     builder.and(templateSetupMedicine.enabled.eq(true));
     return builder;

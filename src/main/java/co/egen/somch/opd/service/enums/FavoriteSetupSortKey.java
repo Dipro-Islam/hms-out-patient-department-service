@@ -4,18 +4,18 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum FavoriteSetupSortKey {
-  NAME("favoriteSetup.name", "name"),
-  DEPARTMENT_NAME("favoriteSetup.departmentName", "departmentName"),
-  FAVOURITE_VALUE("favoriteSetup.favouriteValue", "favouriteValue"),
-  DOSAGE("favoriteSetup.dosage", "dosage"),
-  DURATION("favoriteSetup.duration", "duration"),
-  MEDICINE_INSTRUCTION("favoriteSetup.medicineInstruction", "medicineInstruction"),
-  ROUTE("favoriteSetup.route", "route"),
-  CONTINUE_INDICATOR("favoriteSetup.continueIndicator", "continueIndicator"),
-  ITEM_QUANTITY("favoriteSetup.itemQuantity", "itemQuantity"),
-  STRENGTH("favoriteSetup.strength", "strength"),
-  DEPARTMENT_STATUS("favoriteSetup.departmentStatus", "departmentStatus"),
-  GENERIC_BARCODE("favoriteSetup.genericBarcode", "genericBarcode");
+  NAME("name", "name"),
+  DEPARTMENT_NAME("departmentName", "departmentName"),
+  FAVOURITE_VALUE("favouriteValue", "favouriteValue"),
+  DOSAGE("dosage", "dosage"),
+  DURATION("duration", "duration"),
+  MEDICINE_INSTRUCTION("medicineInstruction", "medicineInstruction"),
+  ROUTE("route", "route"),
+  CONTINUE_INDICATOR("continueIndicator", "continueIndicator"),
+  ITEM_QUANTITY("itemQuantity", "itemQuantity"),
+  STRENGTH("strength", "strength"),
+  DEPARTMENT_STATUS("departmentStatus", "departmentStatus"),
+  GENERIC_BARCODE("genericBarcode", "genericBarcode");
 
   private String paramSortKey;
 

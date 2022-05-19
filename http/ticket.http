@@ -11,7 +11,7 @@ Authorization: Bearer {{access_token}}
 {
   "page":0,
   "size":10,
-  "sortKeyOrderMap": {"ticket.departmentName":"asc"}
+  "sortKeyOrderMap": {"departmentName":"asc"}
 }
 
 ###

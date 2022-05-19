@@ -4,11 +4,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum LookupDetailSortKey {
-  NAME("lookupDetail.name", "name"),
-  SERIAL_NO("lookupDetail.serialNo", "serialNo"),
-  OPD_LOOKUP_ID("lookupDetail.opdLookupId", "opdLookupId"),
-  PARENT_OPD_LOOKUP_DETAIL_ID("lookupDetail.parentOpdLookupDetailId", "parentOpdLookupDetailId"),
-  DEFAULT_INDICATOR("lookupDetail.defaultIndicator", "defaultIndicator");
+  NAME("name", "name"),
+  SERIAL_NO("serialNo", "serialNo"),
+  OPD_LOOKUP_ID("opdLookupId", "opdLookupId"),
+  PARENT_OPD_LOOKUP_DETAIL_ID("parentOpdLookupDetailId", "parentOpdLookupDetailId"),
+  DEFAULT_INDICATOR("defaultIndicator", "defaultIndicator");
 
   private String paramSortKey;
 

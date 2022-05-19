@@ -4,10 +4,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum LookupDetailDepartmentSortKey {
-  OPD_LOOKUP_DETAIL_ID("lookupDetailDepartment.opdLookupDetailId", "opdLookupDetailId"),
-  DEPARTMENT_ID("lookupDetailDepartment.departmentId", "departmentId"),
-  DEPARTMENT_NAME("lookupDetailDepartment.departmentName", "departmentName"),
-  DEFAULT_INDICATOR("lookupDetailDepartment.defaultIndicator", "defaultIndicator");
+  OPD_LOOKUP_DETAIL_ID("opdLookupDetailId", "opdLookupDetailId"),
+  DEPARTMENT_ID("departmentId", "departmentId"),
+  DEPARTMENT_NAME("departmentName", "departmentName"),
+  DEFAULT_INDICATOR("defaultIndicator", "defaultIndicator");
 
   private String paramSortKey;
 

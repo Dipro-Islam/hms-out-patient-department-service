@@ -4,19 +4,19 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum TemplateSetupSortKey {
-  TEMPLATE_LINK("templateSetup.templateLink", "templateLink"),
-  NAME("templateSetup.name", "name"),
-  TEMPLATE_TYPE("templateSetup.templateType", "templateType"),
-  DEPARTMENT_ID("templateSetup.departmentId", "departmentId"),
-  DOCTOR_ROOM_LOG_ID("templateSetup.doctorRoomLogId", "doctorRoomLogId"),
-  IPD_INDICATOR("templateSetup.ipdIndicator", "ipdIndicator"),
-  DENTAL_TREATMENT("templateSetup.dentalTreatment", "dentalTreatment"),
-  DISCHARGE_INDICATOR("templateSetup.dischargeIndicator", "dischargeIndicator"),
-  OT_NOTE_INDICATOR("templateSetup.otNoteIndicator", "otNoteIndicator"),
-  DISCHARGE_NOTE("templateSetup.dischargeNote", "dischargeNote"),
-  PRE_OT_NOTE("templateSetup.preOtNote", "preOtNote"),
-  POST_OT_NOTE("templateSetup.postOtNote", "postOtNote"),
-  GLOBAL_INDICATOR("templateSetup.globalIndicator", "globalIndicator");
+  TEMPLATE_LINK("templateLink", "templateLink"),
+  NAME("name", "name"),
+  TEMPLATE_TYPE("templateType", "templateType"),
+  DEPARTMENT_ID("departmentId", "departmentId"),
+  DOCTOR_ROOM_LOG_ID("doctorRoomLogId", "doctorRoomLogId"),
+  IPD_INDICATOR("ipdIndicator", "ipdIndicator"),
+  DENTAL_TREATMENT("dentalTreatment", "dentalTreatment"),
+  DISCHARGE_INDICATOR("dischargeIndicator", "dischargeIndicator"),
+  OT_NOTE_INDICATOR("otNoteIndicator", "otNoteIndicator"),
+  DISCHARGE_NOTE("dischargeNote", "dischargeNote"),
+  PRE_OT_NOTE("preOtNote", "preOtNote"),
+  POST_OT_NOTE("postOtNote", "postOtNote"),
+  GLOBAL_INDICATOR("globalIndicator", "globalIndicator");
 
   private String paramSortKey;
 
