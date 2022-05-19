@@ -92,26 +92,63 @@ Authorization: Bearer {{access_token}}
   "appointmentEndDate":"2022-02-02"
 }
 
-### room and date wise
-POST http://localhost:9009/api/v1/opd/appointment/search
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
-
-{
-  "appointmentStartDate":"2022-02-02",
-  "appointmentEndDate":"2022-02-02",
-  "roomIds":["8b7bd1db-f1fc-4c43-8846-106280972c14","3cd23a41-377e-4f7d-946b-34ff9f4a3d3a"]
-}
-### room and date wise
-POST http://localhost:9009/api/v1/opd/appointment/search
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
-
-{
-}
-
 
 ###
 GET http://localhost:9009/api/v1/opd/appointment/appointmentRoomSummery/department/9904c2cb-22b9-46f2-9b8f-f4a6812ec1ec
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+### save
+POST http://localhost:9009/api/v1/opd/appointment
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "id": null,
+  "appointmentId": null,
+  "serialNo": null,
+  "appointmentDate": "2022-05-19",
+  "ticketTicketId": "T0122040000001",
+  "ticketId": "102ec9ba-f903-454d-be84-98399fda1610",
+  "departmentId": "9904c2cb-22b9-46f2-9b8f-f4a6812ec1ec",
+  "departmentName": "Medicine",
+  "doctorId": "32b0a1c7-deb5-4abf-8273-4b708dac0ace",
+  "doctorName": "Haroon Kadwani",
+  "roomId": "f06de804-916d-43c5-9671-ce76d445a8ff",
+  "roomName": "R-302",
+  "age": "1M 25D",
+  "patientRegId": "R012203000011",
+  "chiefComplain": "testing",
+  "priorityId": null,
+  "priorityDetail": null
+}
+
+
+###
+POST http://localhost:9009/api/v1/opd/appointment/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "size": 10,
+  "startDate": "2022-05-01",
+  "endDate": "2022-05-19",
+  "serialNo": null,
+  "appointmentId": null,
+  "ticketId": null,
+  "ticketIdList": null,
+  "appointmentStatus": null,
+  "phoneNumber": null,
+  "patientRegId": null,
+  "departmentIdList": null,
+  "departmentId": null,
+  "departmentName": null,
+  "doctorId": null,
+  "doctorName": null,
+  "roomIdList": null,
+  "roomId": null,
+  "roomName": null,
+  "searchTerm": null,
+  "name": null,
+  "page": 0
+}
