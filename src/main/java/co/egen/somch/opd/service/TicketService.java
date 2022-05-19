@@ -8,6 +8,7 @@ import co.egen.somch.opd.controller.response_dto.TicketResponse;
 import co.egen.somch.opd.dto.TicketDto;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
+
 import co.egen.somch.opd.enums.TicketStatus;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
