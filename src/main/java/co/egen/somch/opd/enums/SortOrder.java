@@ -1,8 +1,8 @@
 package co.egen.somch.opd.enums;
 
 public enum SortOrder {
-    ASC("ascending"),
-    DESC("descending");
+    ASC("asc"),
+    DESC("desc");
 
     private String paramSortOrder;
 
