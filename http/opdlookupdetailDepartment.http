@@ -17,8 +17,7 @@ Authorization: Bearer {{access_token}}
   "page":0,
   "size":10,
   "defaultIndicator":true,
-  "sortKey":"lookupDetailDepartment.departmentName",
-  "sortOrder":"ascending"
+  "sortKeyOrderMap": {"lookupDetailDepartment.departmentName":"asc"}
 }
 
 ###

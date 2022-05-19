@@ -17,8 +17,7 @@ Authorization: Bearer {{access_token}}
   "page":0,
   "size":10,
   "defaultIndicator":true,
-  "sortKey":"lookupDetailRelation.opdLookupDetailOneId",
-  "sortOrder":"ascending"
+  "sortKeyOrderMap": {"lookupDetailRelation.opdLookupDetailOneId":"asc"}
 }
 
 ###

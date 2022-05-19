@@ -7,10 +7,7 @@ import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
 import co.egen.somch.opd.controller.response_dto.AppointmentRoomSummery;
 import co.egen.somch.opd.dto.AppointmentDto;
-import co.egen.somch.opd.entity.Appointment;
-import co.egen.somch.opd.entity.QAppointment;
-import co.egen.somch.opd.entity.QTicket;
-import co.egen.somch.opd.entity.Ticket;
+import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.service.enums.AppointmentSortKey;
 import co.egen.somch.opd.enums.AppointmentStatus;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
@@ -20,12 +17,14 @@ import co.egen.somch.opd.repository.AppointmentRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.transform.AppointmentTransform;
 import com.querydsl.core.types.Predicate;
+import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ResourceUtils;
@@ -210,13 +209,15 @@ public class AppointmentService {
     final QAppointment appointment = QAppointment.appointment;
     final QTicket ticket = QTicket.ticket;
     final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
-    query.from(appointment)
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Appointment.class));
+    var appointmentList = querydsl.applySorting(pageable.getSort(), query)
+        .from(appointment)
         .leftJoin(appointment.ticket, ticket)
         .where(predicate)
         .limit(pageable.getPageSize())
-        .offset(pageable.getOffset());
+        .offset(pageable.getOffset())
+        .fetch();
 
-    var appointmentList = query.fetch();
     var patientRegIdList = appointmentList.stream()
         .map(apnt -> apnt.getTicket().getPatientRegId())
         .distinct()

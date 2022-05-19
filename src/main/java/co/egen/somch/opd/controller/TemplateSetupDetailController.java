@@ -33,12 +33,12 @@ public class TemplateSetupDetailController {
   public ResponseEntity<ApiResponse<TemplateSetupDetailDto>> save(@Valid @RequestBody TemplateSetupDetailDto templateSetupDetailDto) {
     try {
       return responseFactory.saveResponse(
-          "prescription save success", templateSetupDetailService.saveTemplateSetupDetail(templateSetupDetailDto));
+          "template setup detail save success", templateSetupDetailService.saveTemplateSetupDetail(templateSetupDetailDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
     } catch (Exception e) {
-      log.error("Error in save template setup {}", e.getMessage());
+      log.error("Error in save template setup detail {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
@@ -53,7 +53,7 @@ public class TemplateSetupDetailController {
       return responseFactory.notFound(e.getMessage());
     } catch (Exception e) {
       e.printStackTrace();
-      log.error("Error in updating template setup {}", e.getMessage());
+      log.error("Error in updating template setup detail {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
@@ -68,7 +68,7 @@ public class TemplateSetupDetailController {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
     } catch (Exception e) {
-      log.error("Error in template setup {}", e.getMessage());
+      log.error("Error in template setup detail {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
@@ -82,7 +82,7 @@ public class TemplateSetupDetailController {
       log.warn("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
     } catch (Exception e) {
-      log.error("Error in getting template setup by id {}", e.getMessage());
+      log.error("Error in getting template setup detail by id {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
@@ -98,7 +98,7 @@ public class TemplateSetupDetailController {
       }
 
     } catch (Exception e) {
-      log.error("Error in getting all template setup {}", e.getMessage());
+      log.error("Error in getting all template setup detail {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }

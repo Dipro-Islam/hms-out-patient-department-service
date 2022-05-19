@@ -32,7 +32,7 @@ public class TemplateSetupController {
   public ResponseEntity<ApiResponse<TemplateSetupDto>> save(@Valid @RequestBody TemplateSetupDto templateSetupDto) {
     try {
       return responseFactory.saveResponse(
-          "prescription save success", templateSetupService.saveTemplateSetup(templateSetupDto));
+          "template setup save success", templateSetupService.saveTemplateSetup(templateSetupDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());

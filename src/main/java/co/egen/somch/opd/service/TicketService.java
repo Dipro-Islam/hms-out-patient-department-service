@@ -8,18 +8,22 @@ import co.egen.somch.opd.controller.response_dto.TicketResponse;
 import co.egen.somch.opd.dto.TicketDto;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
-
 import co.egen.somch.opd.enums.TicketStatus;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.TicketRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
+import co.egen.somch.opd.service.enums.TicketSortKey;
 import com.querydsl.core.types.Predicate;
+import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.springframework.data.domain.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ResourceUtils;
@@ -143,12 +147,19 @@ public class TicketService {
 
   public Page<TicketResponse> searchTicketPage(TicketSearchDto searchDto) {
     Predicate predicate = getTicketPredicate(searchDto);
-    Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(),
-      Sort.by("createdDate").descending());
+    Pageable pageable = getPageable(searchDto, TicketSortKey.sortKeyMap);
 
-    Page<Ticket> ticketPage = ticketRepository.findAll(predicate, pageable);
+    final QTicket t = QTicket.ticket;
+    final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Ticket.class));
+    var ticketList = querydsl.applySorting(pageable.getSort(), query)
+        .from(t)
+        .where(predicate)
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset())
+        .fetch();
 
-    var patientRegIdList = ticketPage.getContent().stream()
+    var patientRegIdList = ticketList.stream()
         .map(ticket -> ticket.getPatientRegId())
         .distinct()
         .collect(Collectors.toList());
@@ -156,11 +167,11 @@ public class TicketService {
     var patientRegInfoDtoList = this.getPatientRegInfoList(
         PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
     );
-    var resultList = ticketPage.getContent().stream()
+    var resultList = ticketList.stream()
         .map(ticket -> this.prepareTicketResponseDto(ticket, patientRegInfoDtoList))
         .collect(Collectors.toList());
 
-    return new PageImpl<>(resultList, pageable, ticketPage.getTotalElements());
+    return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
   public Page<TicketResponse> searchTicketList(TicketSearchDto searchDto) {

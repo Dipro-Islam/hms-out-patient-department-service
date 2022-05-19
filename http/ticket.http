@@ -1,5 +1,5 @@
 ###
-GET http://localhost:9009/api/v1/opd/ticket/0286d0e9-0f67-486b-8437-fd7488f818c8
+GET http://localhost:9009/api/v1/opd/ticket/db6f7413-b97b-41ab-9471-81f4d6bb464d
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -11,8 +11,7 @@ Authorization: Bearer {{access_token}}
 {
   "page":0,
   "size":10,
-  "sortKey":"ticket.patientRegId",
-  "sortOrder":"ascending"
+  "sortKeyOrderMap": {"ticket.departmentName":"asc"}
 }
 
 ###
