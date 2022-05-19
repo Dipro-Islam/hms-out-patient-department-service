@@ -19,7 +19,7 @@ public class Utils {
       searchDto.getSortKeyOrderMap().forEach((key, order) -> {
         String property = sortKeyMap.get(key);
         if (Objects.nonNull(property)) {
-          if (order.equals(SortOrder.DESC.getParamSortOrder())) {
+          if (SortOrder.DESC.getParamSortOrder().equalsIgnoreCase(order)) {
             sorts.add(new Sort.Order(Sort.Direction.DESC, property));
           } else {
             sorts.add(new Sort.Order(Sort.Direction.ASC, property));
