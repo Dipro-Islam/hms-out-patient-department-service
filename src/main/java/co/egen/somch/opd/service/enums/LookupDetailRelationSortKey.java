@@ -4,8 +4,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum LookupDetailRelationSortKey {
-  OPD_LOOKUP_DETAIL_ONE_ID("lookupDetailRelation.opdLookupDetailOneId", "opdLookupDetailOneId"),
-  OPD_LOOKUP_DETAIL_MANY_ID("lookupDetailRelation.opdLookupDetailManyId", "opdLookupDetailManyId");
+  OPD_LOOKUP_DETAIL_ONE_ID("opdLookupDetailOneId", "opdLookupDetailOneId"),
+  OPD_LOOKUP_DETAIL_MANY_ID("opdLookupDetailManyId", "opdLookupDetailManyId");
 
   private String paramSortKey;
 

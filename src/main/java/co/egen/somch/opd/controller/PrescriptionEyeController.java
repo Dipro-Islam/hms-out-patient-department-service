@@ -32,7 +32,7 @@ public class PrescriptionEyeController {
   public ResponseEntity<ApiResponse<PrescriptionEyeDto>> save(@Valid @RequestBody PrescriptionEyeDto prescriptionEyeDto) {
     try {
       return responseFactory.saveResponse(
-          "prescription save success", prescriptionEyeService.savePrescriptionEye(prescriptionEyeDto));
+          "prescription eye save success", prescriptionEyeService.savePrescriptionEye(prescriptionEyeDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());

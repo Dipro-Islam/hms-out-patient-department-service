@@ -4,14 +4,14 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum TicketSortKey {
-    ID("ticket.id", "id"),
-    TICKET_ID("ticket.ticketId", "ticketId"),
-    PATIENT_REG_ID("ticket.patientRegId", "patientRegId"),
-    DEPARTMENT_ID("ticket.departmentId", "departmentId"),
-    DEPARTMENT_NAME("ticket.departmentName", "departmentName"),
-    TYPE("ticket.type", "type"),
-    CREATED_DATE("ticket.createdDate", "createdDate"),
-    LAST_MODIFIED_DATE("ticket.lastModifiedDate", "lastModifiedDate");
+    ID("id", "id"),
+    TICKET_ID("ticketId", "ticketId"),
+    PATIENT_REG_ID("patientRegId", "patientRegId"),
+    DEPARTMENT_ID("departmentId", "departmentId"),
+    DEPARTMENT_NAME("departmentName", "departmentName"),
+    TYPE("type", "type"),
+    CREATED_DATE("createdDate", "createdDate"),
+    LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
     private String paramSortKey;
 

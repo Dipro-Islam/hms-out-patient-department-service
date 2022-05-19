@@ -1,5 +1,5 @@
 ###
-GET http://localhost:9009/api/v1/opd/appointment/b290b537-a01e-45d2-a07b-4023332726db
+GET http://localhost:9009/api/v1/opd/appointment/7d1e61bf-e2fc-4f27-9ada-44927dce45cd
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -11,8 +11,7 @@ Authorization: Bearer {{access_token}}
 {
   "page":0,
   "size":10,
-  "sortKey":"appointment.serialNo",
-  "sortOrder":"ascending"
+  "sortKeyOrderMap": {"serialNo":"asc"}
 }
 
 ###

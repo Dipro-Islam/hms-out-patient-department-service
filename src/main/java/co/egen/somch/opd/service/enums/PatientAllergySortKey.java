@@ -4,10 +4,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum PatientAllergySortKey {
-  ALLERGY_NAME("patientAllergy.allergyName", "allergyName"),
-  ALLERGY_SEVERITY_TEXT("patientAllergy.allergySeverityText", "allergySeverityText"),
-  SEVERITY_TEXT("patientAllergy.severityText", "severityText"),
-  REMARKS("patientAllergy.remarks", "remarks");
+  ALLERGY_NAME("allergyName", "allergyName"),
+  ALLERGY_SEVERITY_TEXT("allergySeverityText", "allergySeverityText"),
+  SEVERITY_TEXT("severityText", "severityText"),
+  REMARKS("remarks", "remarks");
 
   private String paramSortKey;
 

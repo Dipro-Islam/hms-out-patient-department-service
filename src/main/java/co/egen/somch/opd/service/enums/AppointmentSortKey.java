@@ -4,15 +4,15 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum AppointmentSortKey {
-    ID("appointment.id", "id"),
-    SERIAL_NO("appointment.serialNo", "serialNo"),
-    APPOINTMENT_DATE("appointment.appointmentDate", "appointmentDate"),
-    APPOINTMENT_STATUS("appointment.appointmentStatus", "appointmentStatus"),
-    TICKET_ID("appointment.ticketId", "ticketId"),
-    ROOM_ID("appointment.roomId", "roomId"),
-    ROOM_NAME("appointment.roomName", "roomName"),
-    CREATED_DATE("appointment.createdDate", "createdDate"),
-    LAST_MODIFIED_DATE("appointment.lastModifiedDate", "lastModifiedDate");
+    ID("id", "id"),
+    SERIAL_NO("serialNo", "serialNo"),
+    APPOINTMENT_DATE("appointmentDate", "appointmentDate"),
+    APPOINTMENT_STATUS("appointmentStatus", "appointmentStatus"),
+    TICKET_ID("ticketId", "ticketId"),
+    ROOM_ID("roomId", "roomId"),
+    ROOM_NAME("roomName", "roomName"),
+    CREATED_DATE("createdDate", "createdDate"),
+    LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
     private String paramSortKey;
 

@@ -56,6 +56,8 @@ public class EntityValidationService {
   private TemplateSetupRepository templateSetupRepository;
   @Autowired
   private TemplateSetupDetailRepository templateSetupDetailRepository;
+  @Autowired
+  private TemplateSetupMedicineRepository templateSetupMedicineRepository;
 
   public Ticket validateTicket(String id) {
     Objects.requireNonNull(id);
@@ -216,5 +218,12 @@ public class EntityValidationService {
     return templateSetupDetailRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
             .format("TemplateSetupDetail not found with id: [%s]", id)));
+  }
+
+  public TemplateSetupMedicine validateTemplateSetupMedicine(String id) {
+    Objects.requireNonNull(id);
+    return templateSetupMedicineRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException(String
+            .format("TemplateSetupMedicine not found with id: [%s]", id)));
   }
 }

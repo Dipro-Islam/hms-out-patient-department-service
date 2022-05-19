@@ -4,8 +4,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum LookupSortKey {
-    NAME("lookup.name", "name"),
-    PARENT_ID("lookup.parentId", "parentId");
+    NAME("name", "name"),
+    PARENT_ID("parentId", "parentId");
 
     private String paramSortKey;
 

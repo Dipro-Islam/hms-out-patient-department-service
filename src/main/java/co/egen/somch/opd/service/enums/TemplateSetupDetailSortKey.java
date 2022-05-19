@@ -4,15 +4,15 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum TemplateSetupDetailSortKey {
-  DURATION("templateSetupDetail.duration", "duration"),
-  FOLLOW_UP_DATE_FROM("templateSetupDetail.followUpDateFrom", "followUpDate"),
-  HEAD_ID("templateSetupDetail.headId", "headId"),
-  IN_REPORT_SERIAL("templateSetupDetail.inReportSerial", "inReportSerial"),
-  PRESCRIPTION_DATA("templateSetupDetail.prescriptionData", "prescriptionData"),
-  PRESCRIPTION_DATA_TYPE("templateSetupDetail.prescriptionDataType", "prescriptionDataType"),
-  TEMPLATE_SETUP_ID("templateSetupDetail.templateSetupId", "templateSetupId"),
-  FINDING("templateSetupDetail.finding", "finding"),
-  QUANTITY("templateSetupDetail.quantity", "quantity");
+  DURATION("duration", "duration"),
+  FOLLOW_UP_DATE_FROM("followUpDateFrom", "followUpDate"),
+  HEAD_ID("headId", "headId"),
+  IN_REPORT_SERIAL("inReportSerial", "inReportSerial"),
+  PRESCRIPTION_DATA("prescriptionData", "prescriptionData"),
+  PRESCRIPTION_DATA_TYPE("prescriptionDataType", "prescriptionDataType"),
+  TEMPLATE_SETUP_ID("templateSetupId", "templateSetupId"),
+  FINDING("finding", "finding"),
+  QUANTITY("quantity", "quantity");
 
   private String paramSortKey;
 

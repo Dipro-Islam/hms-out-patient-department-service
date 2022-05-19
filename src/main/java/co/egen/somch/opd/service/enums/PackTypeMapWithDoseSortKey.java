@@ -4,9 +4,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum PackTypeMapWithDoseSortKey {
-  OPD_LOOKUP_DETAIL_DOSE_ID("packTypeMapDose.opdLookupDetailDoseId", "opdLookupDetailDoseId"),
-  OPD_LOOKUP_DETAIL_PACK_TYPE_ID("packTypeMapDose.opdLookupDetailPackTypeId", "opdLookupDetailPackTypeId"),
-  serial_No("packTypeMapDose.serialNo", "serialNo");
+  OPD_LOOKUP_DETAIL_DOSE_ID("opdLookupDetailDoseId", "opdLookupDetailDoseId"),
+  OPD_LOOKUP_DETAIL_PACK_TYPE_ID("opdLookupDetailPackTypeId", "opdLookupDetailPackTypeId"),
+  serial_No("serialNo", "serialNo");
 
   private String paramSortKey;
 

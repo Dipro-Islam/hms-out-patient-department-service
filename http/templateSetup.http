@@ -11,8 +11,7 @@ Authorization: Bearer {{access_token}}
 {
   "page":0,
   "size":10,
-  "sortKey":"templateSetup.name",
-  "sortOrder":"ascending"
+  "sortKeyOrderMap": {"name":"asc"}
 }
 
 ###

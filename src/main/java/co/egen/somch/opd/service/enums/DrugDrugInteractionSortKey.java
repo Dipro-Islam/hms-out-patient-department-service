@@ -4,11 +4,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum DrugDrugInteractionSortKey {
-  DRUG_NAME("drugDrug.drugName", "drugName"),
-  DISEASE_NAME("drugDrug.interactDrugName", "interactDrugName"),
-  INTERACTION_ALERT_MESSAGE("drugDrug.interactionAlertMsg", "interactionAlertMsg"),
-  SEVERITY_INDICATOR("drugDrug.severityInd", "severityInd"),
-  SEVERITY_TEXT("drugDrug.severityText", "severityText");
+  DRUG_NAME("drugName", "drugName"),
+  DISEASE_NAME("interactDrugName", "interactDrugName"),
+  INTERACTION_ALERT_MESSAGE("interactionAlertMsg", "interactionAlertMsg"),
+  SEVERITY_INDICATOR("severityInd", "severityInd"),
+  SEVERITY_TEXT("severityText", "severityText");
 
   private String paramSortKey;
 

@@ -4,19 +4,19 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum PatientVitalSortKey {
-  HEIGHT_VALUE("patientVital.heightValue", "heightValue"),
-  WEIGHT_VALUE("patientVital.weightValue", "weightValue"),
-  TEMPERATURE_VALUE("patientVital.temperatureValue", "temperatureValue"),
-  PULSE_VALUE("patientVital.pulseValue", "pulseValue"),
-  BLOOD_PRESSURE_VALUE_SYS("patientVital.bloodPressureValueSys", "bloodPressureValueSys"),
-  BLOOD_PRESSURE_VALUE_DIA("patientVital.bloodPressureValueDia", "bloodPressureValueDia"),
-  BLOOD_GLUCOSE_VALUE("patientVital.bloodGlucoseValue", "bloodGlucoseValue"),
-  HEART_RATE("patientVital.heartRate", "heartRate"),
-  BLOOD_PRESSURE_VALUE("patientVital.bloodPressureValue", "bloodPressureValue"),
-  CHIEF_COMPLAINTS("patientVital.chiefComplaints", "chiefComplaints"),
-  PULSE_TYPE("patientVital.pulseType", "pulseType"),
-  PULSE_TYPE_NAME("patientVital.pulseTypeName", "pulseTypeName"),
-  PAST_MEDICINE_HISTORY("patientVital.pastMedicineHistory", "pastMedicineHistory");
+  HEIGHT_VALUE("heightValue", "heightValue"),
+  WEIGHT_VALUE("weightValue", "weightValue"),
+  TEMPERATURE_VALUE("temperatureValue", "temperatureValue"),
+  PULSE_VALUE("pulseValue", "pulseValue"),
+  BLOOD_PRESSURE_VALUE_SYS("bloodPressureValueSys", "bloodPressureValueSys"),
+  BLOOD_PRESSURE_VALUE_DIA("bloodPressureValueDia", "bloodPressureValueDia"),
+  BLOOD_GLUCOSE_VALUE("bloodGlucoseValue", "bloodGlucoseValue"),
+  HEART_RATE("heartRate", "heartRate"),
+  BLOOD_PRESSURE_VALUE("bloodPressureValue", "bloodPressureValue"),
+  CHIEF_COMPLAINTS("chiefComplaints", "chiefComplaints"),
+  PULSE_TYPE("pulseType", "pulseType"),
+  PULSE_TYPE_NAME("pulseTypeName", "pulseTypeName"),
+  PAST_MEDICINE_HISTORY("pastMedicineHistory", "pastMedicineHistory");
 
   private String paramSortKey;
 

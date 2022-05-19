@@ -11,8 +11,7 @@ Authorization: Bearer {{access_token}}
 {
   "page":0,
   "size":10,
-  "sortKey":"prescription.patientName",
-  "sortOrder":"ascending"
+  "sortKeyOrderMap": {"patientName":"asc"}
 }
 
 ###
