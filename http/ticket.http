@@ -59,5 +59,16 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "size":10
+  "size": 10,
+  "ticketTypeEnumKey": null,
+  "patientRegId": null,
+  "patientRegIdList": null,
+  "phoneNumber": null,
+  "departmentId": null,
+  "departmentName": null,
+  "ticketId": null,
+  "ticketIdList": null,
+  "fromDate": null,
+  "toDate": null,
+  "page": 0
 }
