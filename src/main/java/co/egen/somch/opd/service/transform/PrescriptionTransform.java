@@ -118,6 +118,8 @@ public class PrescriptionTransform {
         .referredHospitalId(prescription.getReferredHospitalId())
         .referredHospitalName(prescription.getReferredHospitalName())
         .careOf(prescription.getCareOf())
+        .createdDate(prescription.getCreatedDate())
+        .lastModifiedDate(prescription.getLastModifiedDate())
         .build();
   }
 

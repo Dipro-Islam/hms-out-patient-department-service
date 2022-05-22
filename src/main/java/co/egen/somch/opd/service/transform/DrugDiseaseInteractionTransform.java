@@ -26,6 +26,8 @@ public class DrugDiseaseInteractionTransform {
             Objects.nonNull(diseaseInteraction.getOpdLookupDetail()) ?
                 OpdLookupDetailTransform.prepareLookupDetailDto(diseaseInteraction.getOpdLookupDetail(), OpdLookupDetailDto.builder()) : null
         )
+        .createdDate(diseaseInteraction.getCreatedDate())
+        .lastModifiedDate(diseaseInteraction.getLastModifiedDate())
         .build();
   }
 }

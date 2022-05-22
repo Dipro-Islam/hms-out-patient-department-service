@@ -18,6 +18,8 @@ public class OpdLookupDetailDepartmentTransform {
             Objects.nonNull(lookupDetailDepartment.getOpdLookupDetail()) ?
                 OpdLookupDetailTransform.prepareLookupDetailDto(lookupDetailDepartment.getOpdLookupDetail(), OpdLookupDetailDto.builder()) : null
         )
+        .createdDate(lookupDetailDepartment.getCreatedDate())
+        .lastModifiedDate(lookupDetailDepartment.getLastModifiedDate())
         .build();
   }
 }

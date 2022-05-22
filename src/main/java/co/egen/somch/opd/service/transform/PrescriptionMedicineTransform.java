@@ -48,6 +48,8 @@ public class PrescriptionMedicineTransform {
         .mixMedGroupSequence(prescriptionMedicine.getMixMedGroupSequence())
         .otNoteType(prescriptionMedicine.getOtNoteType())
         .otRequestId(prescriptionMedicine.getOtRequestId())
+        .createdDate(prescriptionMedicine.getCreatedDate())
+        .lastModifiedDate(prescriptionMedicine.getLastModifiedDate())
         .build();
   }
 

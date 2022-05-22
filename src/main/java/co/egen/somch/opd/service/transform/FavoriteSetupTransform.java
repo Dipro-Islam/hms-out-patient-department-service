@@ -25,6 +25,8 @@ public class FavoriteSetupTransform {
         .lookupId(favoriteSetup.getLookupId())
         .departmentStatus(favoriteSetup.getDepartmentStatus())
         .genericBarcode(favoriteSetup.getGenericBarcode())
+        .createdDate(favoriteSetup.getCreatedDate())
+        .lastModifiedDate(favoriteSetup.getLastModifiedDate())
         .build();
   }
 

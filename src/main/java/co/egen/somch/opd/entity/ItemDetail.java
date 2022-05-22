@@ -18,7 +18,7 @@ import java.util.List;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class ItemDetail {
+public class ItemDetail extends Auditable {
 
   @Id
   @GeneratedValue(generator = "uuid")

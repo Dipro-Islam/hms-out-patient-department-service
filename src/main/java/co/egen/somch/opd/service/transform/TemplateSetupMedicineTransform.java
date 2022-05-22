@@ -40,6 +40,8 @@ public class TemplateSetupMedicineTransform {
         .multiDoseIndicator(templateSetupMedicine.getMultiDoseIndicator())
         .brandNameUniqueId(templateSetupMedicine.getBrandNameUniqueId())
         .additionalNote(templateSetupMedicine.getAdditionalNote())
+        .createdDate(templateSetupMedicine.getCreatedDate())
+        .lastModifiedDate(templateSetupMedicine.getLastModifiedDate())
         .build();
   }
 

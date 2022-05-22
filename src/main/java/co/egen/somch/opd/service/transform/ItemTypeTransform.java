@@ -16,6 +16,8 @@ public class ItemTypeTransform {
             Objects.nonNull(itemType.getParentItemType()) ?
                 ItemTypeTransform.prepareItemTypeDto(itemType.getParentItemType(), ItemTypeDto.builder()) : null
         )
+        .createdDate(itemType.getCreatedDate())
+        .lastModifiedDate(itemType.getLastModifiedDate())
         .build();
   }
 }

@@ -19,6 +19,8 @@ public class DynamicGroupDetailRelationTransform {
         .description(dynamicGroupDetailRelation.getDescription())
         .serialNo(dynamicGroupDetailRelation.getSerialNo())
         .defaultIndicator(dynamicGroupDetailRelation.getDefaultIndicator())
+        .createdDate(dynamicGroupDetailRelation.getCreatedDate())
+        .lastModifiedDate(dynamicGroupDetailRelation.getLastModifiedDate())
         .build();
   }
 }

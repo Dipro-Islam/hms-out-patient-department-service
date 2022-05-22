@@ -33,6 +33,8 @@ public class PatientVitalTransform {
             Objects.nonNull(patientVital.getPrescription()) ?
                 PrescriptionTransform.preparePrescriptionDto(patientVital.getPrescription(), PrescriptionDto.builder()) : null
         )
+        .createdDate(patientVital.getCreatedDate())
+        .lastModifiedDate(patientVital.getLastModifiedDate())
         .build();
   }
 }

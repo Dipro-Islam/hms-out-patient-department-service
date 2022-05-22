@@ -20,6 +20,8 @@ public class OpdLookupDetailRelationTransform {
             Objects.nonNull(lookupDetailRelation.getOpdLookupDetailMany()) ?
                 OpdLookupDetailTransform.prepareLookupDetailDto(lookupDetailRelation.getOpdLookupDetailMany(), OpdLookupDetailDto.builder()) : null
         )
+        .createdDate(lookupDetailRelation.getCreatedDate())
+        .lastModifiedDate(lookupDetailRelation.getLastModifiedDate())
         .build();
   }
 }

@@ -22,6 +22,7 @@ public class TicketTransform {
                 .patientRegId(ticket.getPatientRegId())
                 .ticketStatus(ticket.getTicketStatus())
                 .createdDate(ticket.getCreatedDate())
+                .lastModifiedDate(ticket.getLastModifiedDate())
                 .patientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
                 .phoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())
                 .dob(patientRegInfoDto.getPatientRegInfoBasicDto().getDob())
