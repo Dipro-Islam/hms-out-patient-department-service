@@ -72,6 +72,8 @@ public class ItemDetailTransform {
         .otDuration(itemDetail.getOtDuration())
         .medicinePower(itemDetail.getMedicinePower())
         .medicineUnit(itemDetail.getMedicineUnit())
+        .createdDate(itemDetail.getCreatedDate())
+        .lastModifiedDate(itemDetail.getLastModifiedDate())
         .build();
   }
 }

@@ -41,6 +41,8 @@ public class PhysicalFindingTransform {
             Objects.nonNull(physicalFinding.getPrescription()) ?
                 prepareDynamicGroupDetailRelationDto(physicalFinding.getDynamicGroupDetailRelation(), DynamicGroupDetailRelationDto.builder()) : null
         )
+        .createdDate(physicalFinding.getCreatedDate())
+        .lastModifiedDate(physicalFinding.getLastModifiedDate())
         .build();
   }
 }

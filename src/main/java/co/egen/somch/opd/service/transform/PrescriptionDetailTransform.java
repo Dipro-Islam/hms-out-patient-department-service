@@ -25,6 +25,8 @@ public class PrescriptionDetailTransform {
         .otNoteType(prescriptionDetail.getOtNoteType())
         .otRequestId(prescriptionDetail.getOtRequestId())
         .updatePrescriptionData(prescriptionDetail.getUpdatePrescriptionData())
+        .createdDate(prescriptionDetail.getCreatedDate())
+        .lastModifiedDate(prescriptionDetail.getLastModifiedDate())
         .build();
   }
 

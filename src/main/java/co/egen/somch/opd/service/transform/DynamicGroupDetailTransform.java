@@ -23,6 +23,8 @@ public class DynamicGroupDetailTransform {
         .parentDynamicGroupDetailDto(Objects.nonNull(dynamicGroupDetail.getParentDynamicGroupDetail()) ?
             prepareDynamicGroupDetailDto(dynamicGroupDetail.getParentDynamicGroupDetail(), DynamicGroupDetailDto.builder()) : null)
         .parentDynamicGroupDetailId(dynamicGroupDetail.getParentDynamicGroupDetailId())
+        .createdDate(dynamicGroupDetail.getCreatedDate())
+        .lastModifiedDate(dynamicGroupDetail.getLastModifiedDate())
         .build();
   }
 }

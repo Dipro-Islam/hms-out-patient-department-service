@@ -24,6 +24,8 @@ public class OpdLookupDetailTransform {
             Objects.nonNull(lookupDetail.getParentOpdLookupDetail()) ?
                 OpdLookupDetailTransform.prepareLookupDetailDto(lookupDetail.getParentOpdLookupDetail(), OpdLookupDetailDto.builder()) : null
         )
+        .createdDate(lookupDetail.getCreatedDate())
+        .lastModifiedDate(lookupDetail.getLastModifiedDate())
         .build();
   }
 }

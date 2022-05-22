@@ -29,6 +29,8 @@ public class PatientAllergyTransform {
             Objects.nonNull(patientAllergy.getAllergySetup()) ?
                 AllergySetupTransform.prepareAllergySetupResponse(patientAllergy.getAllergySetup(), AllergySetupDto.builder()) : null
         )
+        .createdDate(patientAllergy.getCreatedDate())
+        .lastModifiedDate(patientAllergy.getLastModifiedDate())
         .build();
   }
 }

@@ -21,6 +21,8 @@ public class PackTypeMapWithDoseTransform {
                 OpdLookupDetailTransform.prepareLookupDetailDto(packTypeMapWithDose.getOpdLookupDetailPackType(), OpdLookupDetailDto.builder()) : null
         )
         .serialNo(packTypeMapWithDose.getSerialNo())
+        .createdDate(packTypeMapWithDose.getCreatedDate())
+        .lastModifiedDate(packTypeMapWithDose.getLastModifiedDate())
         .build();
   }
 }

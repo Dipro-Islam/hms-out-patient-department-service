@@ -36,6 +36,8 @@ public class PrescriptionEyeTransform {
         .remarksTxt(prescriptionEye.getRemarksTxt())
         .glassType(prescriptionEye.getGlassType())
         .usageType(prescriptionEye.getUsageType())
+        .createdDate(prescriptionEye.getCreatedDate())
+        .lastModifiedDate(prescriptionEye.getLastModifiedDate())
         .build();
   }
 

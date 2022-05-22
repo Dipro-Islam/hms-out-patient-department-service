@@ -9,6 +9,8 @@ public class AllergySetupTransform {
         .id(allergySetup.getId())
         .name(allergySetup.getName())
         .categoryAllergy(allergySetup.getCategoryAllergy())
+        .createdDate(allergySetup.getCreatedDate())
+        .lastModifiedDate(allergySetup.getLastModifiedDate())
         .build();
   }
 }

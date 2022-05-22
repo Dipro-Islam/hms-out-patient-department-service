@@ -20,6 +20,8 @@ public class TemplateSetupTransform {
         .preOtNote(templateSetup.getPreOtNote())
         .postOtNote(templateSetup.getPostOtNote())
         .globalIndicator(templateSetup.getGlobalIndicator())
+        .createdDate(templateSetup.getCreatedDate())
+        .lastModifiedDate(templateSetup.getLastModifiedDate())
         .build();
   }
 

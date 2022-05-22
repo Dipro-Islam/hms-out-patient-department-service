@@ -1,14 +1,17 @@
 package co.egen.somch.opd.dto;
 
 import co.egen.somch.opd.enums.OtNoteType;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
+import java.time.LocalDateTime;
 
 @Data
 @Builder
@@ -32,4 +35,10 @@ public class PrescriptionDetailDto {
   private OtNoteType otNoteType;
   private String otRequestId;
   private String updatePrescriptionData;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  protected LocalDateTime createdDate;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  protected LocalDateTime lastModifiedDate;
 }

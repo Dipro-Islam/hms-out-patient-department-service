@@ -21,6 +21,8 @@ public class TemplateSetupDetailTransform {
         .templateSetupId(templateSetupDetail.getTemplateSetupId())
         .finding(templateSetupDetail.getFinding())
         .quantity(templateSetupDetail.getQuantity())
+        .createdDate(templateSetupDetail.getCreatedDate())
+        .lastModifiedDate(templateSetupDetail.getLastModifiedDate())
         .build();
   }
 

@@ -11,6 +11,8 @@ public class DynamicGroupTransform {
         .serialNo(dynamicGroup.getSerialNo())
         .description(dynamicGroup.getDescription())
         .dynamicGroupType(dynamicGroup.getDynamicGroupType())
+        .createdDate(dynamicGroup.getCreatedDate())
+        .lastModifiedDate(dynamicGroup.getLastModifiedDate())
         .build();
   }
 }

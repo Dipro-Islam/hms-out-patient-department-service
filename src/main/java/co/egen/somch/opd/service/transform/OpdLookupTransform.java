@@ -16,6 +16,8 @@ public class OpdLookupTransform {
                   OpdLookupTransform.prepareLookupDto(lookup.getParentOpdLookup(), OpdLookupDto.builder()) : null
           )
          .parentOpdLookupId(lookup.getParentOpdLookupId())
+          .createdDate(lookup.getCreatedDate())
+          .lastModifiedDate(lookup.getLastModifiedDate())
           .build();
     }
 }

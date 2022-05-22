@@ -25,6 +25,8 @@ public class DrugDrugInteractionTransform {
             Objects.nonNull(drugDrugInteraction.getItemDetailInteractDrug()) ?
                 ItemDetailTransform.prepareItemDetailResponse(drugDrugInteraction.getItemDetailInteractDrug(), ItemDetailDto.builder()) : null
         )
+        .createdDate(drugDrugInteraction.getCreatedDate())
+        .lastModifiedDate(drugDrugInteraction.getLastModifiedDate())
         .build();
   }
 }
