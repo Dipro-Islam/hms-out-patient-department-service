@@ -13,7 +13,6 @@ import java.util.Objects;
 
 public class Utils {
   public static Pageable getPageable(SearchDto searchDto, Map<String, String> sortKeyMap) {
-    Pageable pageable;
     if (Objects.nonNull(searchDto.getSortKeyOrderMap())) {
       List<Sort.Order> sorts = new ArrayList<>();
       searchDto.getSortKeyOrderMap().forEach((key, order) -> {
@@ -26,10 +25,9 @@ public class Utils {
           }
         }
       });
-      pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(), Sort.by(sorts));
+      return PageRequest.of(searchDto.getPage(), searchDto.getSize(), Sort.by(sorts));
     } else {
-      pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
+      return PageRequest.of(searchDto.getPage(), searchDto.getSize());
     }
-    return pageable;
   }
 }
