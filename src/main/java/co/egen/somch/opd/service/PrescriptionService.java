@@ -50,7 +50,8 @@ public class PrescriptionService {
       Prescription updatedPrescription;
     };
     if (Objects.nonNull(prescription)) {
-      prescription.setAppointmentId(prescriptionDto.getAppointmentId());
+      prescription.setPrescriptionNcId(prescriptionDto.getPrescriptionNcId());
+      prescription.setAppointmentId(prescriptionDto.getAppointmentNcId());
       prescription.setPrescriptionDate(prescriptionDto.getPrescriptionDate());
       prescription.setDoctorId(prescriptionDto.getDoctorId());
       prescription.setDoctorName(prescriptionDto.getDoctorName());

@@ -8,6 +8,7 @@ import lombok.*;
 @NoArgsConstructor
 @Builder
 public class PrescriptionEyeSearchDto extends SearchDto {
+  private String prescriptionNcId;
   private String prescriptionId;
   private String admissionId;
   private String axisLeftDailyValue;

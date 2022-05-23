@@ -22,6 +22,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class PrescriptionResponse {
   private String id;
+  private String prescriptionNcId;
   private AppointmentDto appointmentDto;
   private String appointmentId;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)

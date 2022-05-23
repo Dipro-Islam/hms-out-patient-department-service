@@ -14,8 +14,11 @@ public class PrescriptionPredicateService {
   public static Predicate getPrescriptionPredicate(PrescriptionSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
 
-    if (!StringUtils.isEmpty(searchDto.getAppointmentId())) {
-      builder.and(prescription.appointmentId.eq(searchDto.getAppointmentId()));
+    if (!StringUtils.isEmpty(searchDto.getAppointmentNcId())) {
+      builder.and(prescription.appointmentId.eq(searchDto.getAppointmentNcId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPrescriptionNcId())) {
+      builder.and(prescription.prescriptionNcId.eq(searchDto.getPrescriptionNcId()));
     }
     if (Objects.nonNull(searchDto.getPrescriptionDateFrom()) && Objects.nonNull(searchDto.getPrescriptionDateTo())) {
       builder.and(prescription.prescriptionDate.between(searchDto.getPrescriptionDateFrom(), searchDto.getPrescriptionDateTo()));
@@ -53,8 +56,8 @@ public class PrescriptionPredicateService {
     if (!StringUtils.isEmpty(searchDto.getRoomName())) {
       builder.and(prescription.roomName.containsIgnoreCase(searchDto.getRoomName()));
     }
-    if (!StringUtils.isEmpty(searchDto.getAppointmentId())) {
-      builder.and(prescription.admissionId.eq(searchDto.getAppointmentId()));
+    if (!StringUtils.isEmpty(searchDto.getAppointmentNcId())) {
+      builder.and(prescription.admissionId.eq(searchDto.getAppointmentNcId()));
     }
     if (!StringUtils.isEmpty(searchDto.getBedId())) {
       builder.and(prescription.bedId.eq(searchDto.getBedId()));

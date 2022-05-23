@@ -11,6 +11,7 @@ public class PrescriptionMedicineTransform {
   public static PrescriptionMedicineDto preparePrescriptionMedicineDto(PrescriptionMedicine prescriptionMedicine, PrescriptionMedicineDto.PrescriptionMedicineDtoBuilder builderDto) {
     return builderDto
         .id(prescriptionMedicine.getId())
+        .prescriptionNcId(prescriptionMedicine.getPrescriptionNcId())
         .prescriptionDto(Objects.nonNull(prescriptionMedicine.getPrescription()) ?
             PrescriptionTransform.preparePrescriptionDto(prescriptionMedicine.getPrescription(), PrescriptionDto.builder()) : null)
         .prescriptionId(prescriptionMedicine.getPrescriptionId())
@@ -56,6 +57,7 @@ public class PrescriptionMedicineTransform {
   public static PrescriptionMedicine preparePrescriptionMedicine(PrescriptionMedicine.PrescriptionMedicineBuilder builder, PrescriptionMedicineDto prescriptionMedicineDto) {
     return builder
         .id(prescriptionMedicineDto.getId())
+        .prescriptionNcId(prescriptionMedicineDto.getPrescriptionNcId())
         .prescriptionId(prescriptionMedicineDto.getPrescriptionId())
         .admissionId(prescriptionMedicineDto.getAdmissionId())
         .itemDetailId(prescriptionMedicineDto.getItemDetailId())

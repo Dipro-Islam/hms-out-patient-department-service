@@ -21,8 +21,9 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class PrescriptionDto {
   private String id;
+  private String prescriptionNcId;
   private AppointmentDto appointmentDto;
-  private String appointmentId;
+  private String appointmentNcId;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate prescriptionDate;

@@ -1,6 +1,7 @@
 CREATE TABLE public.opd_prescription
 (
     id                         uuid         NOT NULL,
+    prescription_nc_id         varchar(500) NULL,
     prescrition_date           varchar(500) NULL,
     appointment_id             uuid NULL,
     doctor_id                  uuid NULL,
@@ -58,6 +59,7 @@ CREATE TABLE public.opd_prescription
 CREATE TABLE public.opd_patient_vitals
 (
     id                              uuid         NOT NULL,
+    prescription_nc_id         varchar(500) NULL,
     prescription_id                 uuid NULL,
     adimission_id                   uuid NULL,
     height_value                    varchar(200) NULL,
@@ -92,6 +94,7 @@ CREATE TABLE public.opd_patient_vitals
 CREATE TABLE public.opd_patient_allergies
 (
     id                      uuid         NOT NULL,
+    prescription_nc_id         varchar(500) NULL,
     patient_id              uuid NULL,
     date_of_allergies       date NULL,
     doctor_id               uuid NULL,
@@ -119,6 +122,7 @@ CREATE TABLE public.opd_patient_allergies
 CREATE TABLE public.opd_patient_chronic_disease
 (
     id                            uuid         NOT NULL,
+    prescription_nc_id         varchar(500) NULL,
     patient_id                    uuid NULL,
     date_of_allergies             date NULL,
     doctor_id                     uuid NULL,
@@ -146,6 +150,7 @@ CREATE TABLE public.opd_patient_chronic_disease
 CREATE TABLE public.opd_prescription_chief_complaints
 (
     id                    uuid         NOT NULL,
+    prescription_nc_id         varchar(500) NULL,
     prescription_id       uuid NULL,
     chief_complaints_id   uuid NULL,
     chief_complaints      varchar(200) NULL,
@@ -168,6 +173,7 @@ CREATE TABLE public.opd_prescription_chief_complaints
 CREATE TABLE public.opd_prescription_past_histories
 (
     id                    uuid         NOT NULL,
+    prescription_nc_id         varchar(500) NULL,
     prescription_id       uuid NULL,
     past_history_id       uuid NULL,
     past_history          varchar(200) NULL,
@@ -190,6 +196,7 @@ CREATE TABLE public.opd_prescription_past_histories
 CREATE TABLE public.opd_prescription_diagnosis
 (
     id                    uuid         NOT NULL,
+    prescription_nc_id         varchar(500) NULL,
     prescription_id       uuid NULL,
     diagnosis_id          uuid NULL,
     diagnosis             varchar(200) NULL,
@@ -208,10 +215,10 @@ CREATE TABLE public.opd_prescription_diagnosis
     CONSTRAINT opd_prescription_provisional_diagnosis_pkey PRIMARY KEY (id)
 );
 
-
 CREATE TABLE public.opd_prescription_investigation
 (
     id                     uuid         NOT NULL,
+    prescription_nc_id         varchar(500) NULL,
     prescription_id        uuid NULL,
     investigation_id       uuid NULL,
     investigation_findings varchar(200) NULL,
@@ -233,6 +240,7 @@ CREATE TABLE public.opd_prescription_investigation
 CREATE TABLE public.opd_prescription_surgical_item
 (
     id                    uuid         NOT NULL,
+    prescription_nc_id         varchar(500) NULL,
     prescription_id       uuid NULL,
     surgical_item_id      uuid NULL,
     name                  varchar(200) NULL,
@@ -252,10 +260,10 @@ CREATE TABLE public.opd_prescription_surgical_item
     CONSTRAINT opd_prescription_surgical_item_pkey PRIMARY KEY (id)
 );
 
-
 CREATE TABLE public.opd_prescription_medication
 (
     id                    uuid         NOT NULL,
+    prescription_nc_id         varchar(500) NULL,
     prescription_id       uuid NULL,
     type_id               uuid NULL,
     generic_id            varchar(200) NULL,
@@ -282,7 +290,8 @@ CREATE TABLE public.opd_prescription_medication
 
 CREATE TABLE public.opd_patient_advices
 (
-    ó                     id uuid NOT NULL,
+    id                     id uuid NOT NULL,
+    prescription_nc_id         varchar(500) NULL,
     patient_id            uuid NULL,
     doctor_id             uuid NULL,
     prescription_id       uuid NULL,
@@ -304,6 +313,7 @@ CREATE TABLE public.opd_patient_advices
 CREATE TABLE public.opd_physical_findings
 (
     id                           uuid         NOT NULL,
+    prescription_nc_id         varchar(500) NULL,
     prescription_id              uuid NULL,
     adimission_id                uuid NULL,
     dynamicgroup_id              uuid NULL, /* what does it means */
@@ -329,10 +339,10 @@ CREATE TABLE public.opd_physical_findings
     CONSTRAINT opd_physical_findings_pkey PRIMARY KEY (id)
 );
 
-
 CREATE TABLE public.ipd_request
 (
     id                    uuid         NOT NULL,
+    prescription_nc_id         varchar(500) NULL,
     prescription_id       uuid NULL,
     doctor_id             uuid NULL,
     doctor_name           varchar(200) NULL,

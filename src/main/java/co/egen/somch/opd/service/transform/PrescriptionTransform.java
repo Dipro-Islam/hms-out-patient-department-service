@@ -14,9 +14,10 @@ public class PrescriptionTransform {
   public static PrescriptionDto preparePrescriptionDto(Prescription prescription, PrescriptionDto.PrescriptionDtoBuilder builderDto) {
     return builderDto
         .id(prescription.getId())
+        .prescriptionNcId(prescription.getPrescriptionNcId())
         .appointmentDto(Objects.nonNull(prescription.getAppointment()) ?
             prepareAppointmentDto(prescription.getAppointment(), AppointmentDto.builder()) : null)
-        .appointmentId(prescription.getAppointmentId())
+        .appointmentNcId(prescription.getAppointmentId())
         .prescriptionDate(prescription.getPrescriptionDate())
         .doctorId(prescription.getDoctorId())
         .doctorName(prescription.getDoctorName())
@@ -69,6 +70,7 @@ public class PrescriptionTransform {
   public static PrescriptionResponse preparePrescriptionResponse(Prescription prescription, PrescriptionResponse.PrescriptionResponseBuilder builderResponse) {
     return builderResponse
         .id(prescription.getId())
+        .prescriptionNcId(prescription.getPrescriptionNcId())
         .appointmentDto(Objects.nonNull(prescription.getAppointment()) ?
             prepareAppointmentDto(prescription.getAppointment(), AppointmentDto.builder()) : null)
         .appointmentId(prescription.getAppointmentId())
@@ -126,9 +128,10 @@ public class PrescriptionTransform {
   public static Prescription preparePrescription(Prescription.PrescriptionBuilder builder, PrescriptionDto prescriptionDto) {
     return builder
         .id(prescriptionDto.getId())
+        .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
         .appointment(Objects.nonNull(prescriptionDto.getAppointmentDto()) ?
             AppointmentTransform.prepareAppointment(Appointment.builder(), prescriptionDto.getAppointmentDto()) : null)
-        .appointmentId(prescriptionDto.getAppointmentId())
+        .appointmentId(prescriptionDto.getAppointmentNcId())
         .prescriptionDate(prescriptionDto.getPrescriptionDate())
         .doctorId(prescriptionDto.getDoctorId())
         .doctorName(prescriptionDto.getDoctorName())
