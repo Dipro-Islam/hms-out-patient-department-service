@@ -50,6 +50,7 @@ public class PrescriptionMedicineService {
       PrescriptionMedicine updatedPrescriptionMedicine;
     };
     if (Objects.nonNull(prescriptionMedicine)) {
+      prescriptionMedicine.setPrescriptionNcId(prescriptionMedicineDto.getPrescriptionNcId());
       prescriptionMedicine.setPrescriptionId(prescriptionMedicineDto.getPrescriptionId());
       prescriptionMedicine.setAdmissionId(prescriptionMedicineDto.getAdmissionId());
       prescriptionMedicine.setEnabled(true);

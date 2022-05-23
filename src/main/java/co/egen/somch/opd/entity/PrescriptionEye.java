@@ -23,6 +23,9 @@ public class PrescriptionEye extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
+  @Column(name = "prescription_nc_id")
+  private String prescriptionNcId;
+
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_eye_prescription_id"))
   private Prescription prescription;

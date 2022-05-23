@@ -17,6 +17,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class PrescriptionEyeDto {
   private String id;
+  private String prescriptionNcId;
   private PrescriptionDto prescriptionDto;
   private String prescriptionId;
   private String admissionId;

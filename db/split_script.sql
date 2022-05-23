@@ -208,7 +208,6 @@ CREATE TABLE public.opd_prescription_diagnosis
     CONSTRAINT opd_prescription_provisional_diagnosis_pkey PRIMARY KEY (id)
 );
 
-
 CREATE TABLE public.opd_prescription_investigation
 (
     id                     uuid         NOT NULL,
@@ -251,7 +250,6 @@ CREATE TABLE public.opd_prescription_surgical_item
     au_sync_at            timestamp NULL,
     CONSTRAINT opd_prescription_surgical_item_pkey PRIMARY KEY (id)
 );
-
 
 CREATE TABLE public.opd_prescription_medication
 (
@@ -328,7 +326,6 @@ CREATE TABLE public.opd_physical_findings
     au_sync_at                   timestamp NULL,
     CONSTRAINT opd_physical_findings_pkey PRIMARY KEY (id)
 );
-
 
 CREATE TABLE public.ipd_request
 (

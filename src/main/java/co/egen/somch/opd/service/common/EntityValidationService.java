@@ -3,61 +3,39 @@ package co.egen.somch.opd.service.common;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.*;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Objects;
 
 @Service
+@RequiredArgsConstructor
 public class EntityValidationService {
-  @Autowired
-  private TicketRepository ticketRepository;
-  @Autowired
-  private AppointmentRepository appointmentRepository;
-  @Autowired
-  private OpdLookupRepository lookupRepository;
-  @Autowired
-  private OpdLookupDetailRepository lookupDetailRepository;
-  @Autowired
-  private AllergySetupRepository allergySetupRepository;
-  @Autowired
-  private DoctorRoomLogRepository doctorRoomLogRepository;
-  @Autowired
-  private DrugDiseaseInteractionRepository drugDiseaseInteractionRepository;
-  @Autowired
-  private DrugDrugInteractionRepository drugDrugInteractionRepository;
-  @Autowired
-  private FavoriteSetupRepository favoriteSetupRepository;
-  @Autowired
-  private ItemTypeRepository itemTypeRepository;
-  @Autowired
-  private OpdLookupDetailDepartmentRepository opdLookupDetailDepartmentRepository;
-  @Autowired
-  private OpdLookupDetailRelationRepository opdLookupDetailRelationRepository;
-  @Autowired
-  private PackTypeMapWithDoseRepository packTypeMapWithDoseRepository;
-  @Autowired
-  private PatientAllergyRepository patientAllergyRepository;
-  @Autowired
-  private PatientDrugDiseasesInteractionRepository patientDrugDiseasesInteractionRepository;
-  @Autowired
-  private PatientVitalRepository patientVitalRepository;
-  @Autowired
-  private PhysicalFindingRepository physicalFindingRepository;
-  @Autowired
-  private PrescriptionRepository prescriptionRepository;
-  @Autowired
-  private PrescriptionDetailRepository prescriptionDetailRepository;
-  @Autowired
-  private PrescriptionEyeRepository prescriptionEyeRepository;
-  @Autowired
-  private PrescriptionMedicineRepository prescriptionMedicineRepository;
-  @Autowired
-  private TemplateSetupRepository templateSetupRepository;
-  @Autowired
-  private TemplateSetupDetailRepository templateSetupDetailRepository;
-  @Autowired
-  private TemplateSetupMedicineRepository templateSetupMedicineRepository;
+  private final TicketRepository ticketRepository;
+  private final AppointmentRepository appointmentRepository;
+  private final OpdLookupRepository lookupRepository;
+  private final OpdLookupDetailRepository lookupDetailRepository;
+  private final AllergySetupRepository allergySetupRepository;
+  private final DoctorRoomLogRepository doctorRoomLogRepository;
+  private final DrugDiseaseInteractionRepository drugDiseaseInteractionRepository;
+  private final DrugDrugInteractionRepository drugDrugInteractionRepository;
+  private final FavoriteSetupRepository favoriteSetupRepository;
+  private final ItemTypeRepository itemTypeRepository;
+  private final OpdLookupDetailDepartmentRepository opdLookupDetailDepartmentRepository;
+  private final OpdLookupDetailRelationRepository opdLookupDetailRelationRepository;
+  private final PackTypeMapWithDoseRepository packTypeMapWithDoseRepository;
+  private final PatientAllergyRepository patientAllergyRepository;
+  private final PatientDrugDiseasesInteractionRepository patientDrugDiseasesInteractionRepository;
+  private final PatientVitalRepository patientVitalRepository;
+  private final PhysicalFindingRepository physicalFindingRepository;
+  private final PrescriptionRepository prescriptionRepository;
+  private final PrescriptionDetailRepository prescriptionDetailRepository;
+  private final PrescriptionEyeRepository prescriptionEyeRepository;
+  private final PrescriptionMedicineRepository prescriptionMedicineRepository;
+  private final TemplateSetupRepository templateSetupRepository;
+  private final TemplateSetupDetailRepository templateSetupDetailRepository;
+  private final TemplateSetupMedicineRepository templateSetupMedicineRepository;
 
   public Ticket validateTicket(String id) {
     Objects.requireNonNull(id);

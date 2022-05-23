@@ -305,15 +305,15 @@ CREATE TABLE public.opd_prescription_details (
              adimission_id uuid NULL,
              head_id bpchar(60) NULL,
              prescrition_data varchar(500) NULL,
-             findings varchar(500) NULL,
-             quantity varchar(500) NULL,
-             billing_indicator int4 NULL,
-             dental_tretment_step int4 NULL,
-             report_delivery_status varchar(2000) NULL,
-             dental_tretment_plan int4 NULL,
-             ot_note_type varchar(500) NULL,
-             ot_request_id uuid NULL,
-             update_prescription_data varchar(500) NULL,
+             findings varchar(500) NULL, /* need to check */
+             quantity varchar(500) NULL, /* need to check */
+             billing_indicator int4 NULL, /* need to check */
+             dental_tretment_step int4 NULL, /* need to check */
+             report_delivery_status varchar(2000) NULL, /* need to check */
+             dental_tretment_plan int4 NULL, /* need to check */
+             ot_note_type varchar(500) NULL, /* need to check */
+             ot_request_id uuid NULL, /* need to check */
+             update_prescription_data varchar(500) NULL, /* need to check */
              enabled bool NULL,
              au_entry_by uuid NOT NULL,
              au_entry_at timestamp NOT NULL,

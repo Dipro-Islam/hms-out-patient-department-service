@@ -10,6 +10,7 @@ public class PrescriptionEyeTransform {
   public static PrescriptionEyeDto preparePrescriptionEyeDto(PrescriptionEye prescriptionEye, PrescriptionEyeDto.PrescriptionEyeDtoBuilder builderDto) {
     return builderDto
         .id(prescriptionEye.getId())
+        .prescriptionNcId(prescriptionEye.getPrescriptionNcId())
         .prescriptionDto(Objects.nonNull(prescriptionEye.getPrescription()) ?
             PrescriptionTransform.preparePrescriptionDto(prescriptionEye.getPrescription(), PrescriptionDto.builder()) : null)
         .prescriptionId(prescriptionEye.getPrescriptionId())
@@ -44,6 +45,7 @@ public class PrescriptionEyeTransform {
   public static PrescriptionEye preparePrescriptionEye(PrescriptionEye.PrescriptionEyeBuilder builder, PrescriptionEyeDto prescriptionEyeDto) {
     return builder
         .id(prescriptionEyeDto.getId())
+        .prescriptionNcId(prescriptionEyeDto.getPrescriptionNcId())
         .prescriptionId(prescriptionEyeDto.getPrescriptionId())
         .admissionId(prescriptionEyeDto.getAdmissionId())
         .axisLeftDailyValue(prescriptionEyeDto.getAxisLeftDailyValue())

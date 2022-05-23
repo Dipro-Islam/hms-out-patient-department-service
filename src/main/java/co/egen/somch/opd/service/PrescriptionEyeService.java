@@ -49,6 +49,7 @@ public class PrescriptionEyeService {
       PrescriptionEye updatedPrescriptionEye;
     };
     if (Objects.nonNull(prescriptionEye)) {
+      prescriptionEye.setPrescriptionNcId(prescriptionEyeDto.getPrescriptionNcId());
       prescriptionEye.setPrescriptionId(prescriptionEyeDto.getPrescriptionId());
       prescriptionEye.setAdmissionId(prescriptionEyeDto.getAdmissionId());
       prescriptionEye.setAxisLeftDailyValue(prescriptionEyeDto.getAxisLeftDailyValue());

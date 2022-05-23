@@ -15,7 +15,8 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @Builder
 public class PrescriptionSearchDto extends SearchDto {
-  private String appointmentId;
+  private String appointmentNcId;
+  private String prescriptionNcId;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate prescriptionDateFrom;
