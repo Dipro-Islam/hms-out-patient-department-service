@@ -8,6 +8,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -19,10 +20,10 @@ public class PrescriptionSearchDto extends SearchDto {
   private String prescriptionNcId;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
-  private LocalDate prescriptionDateFrom;
+  private LocalDateTime prescriptionDateFrom;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
-  private LocalDate prescriptionDateTo;
+  private LocalDateTime prescriptionDateTo;
   private String doctorId;
   private String doctorName;
   private String patientId;

@@ -1,13 +1,11 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.opd.dto.ItemDetailDto;
 import co.egen.somch.opd.dto.TemplateSetupDto;
 import co.egen.somch.opd.dto.TemplateSetupMedicineDto;
 import co.egen.somch.opd.entity.TemplateSetupMedicine;
 
 import java.util.Objects;
 
-import static co.egen.somch.opd.service.transform.ItemDetailTransform.prepareItemDetailResponse;
 import static co.egen.somch.opd.service.transform.TemplateSetupTransform.prepareTemplateSetupDto;
 
 public class TemplateSetupMedicineTransform {
@@ -19,8 +17,6 @@ public class TemplateSetupMedicineTransform {
         .duration(templateSetupMedicine.getDuration())
         .genericName(templateSetupMedicine.getGenericName())
         .inReportSerial(templateSetupMedicine.getInReportSerial())
-        .itemDetailDto(Objects.nonNull(templateSetupMedicine.getItemDetail()) ?
-            prepareItemDetailResponse(templateSetupMedicine.getItemDetail(), ItemDetailDto.builder()) : null)
         .itemDetailId(templateSetupMedicine.getItemDetailId())
         .itemQuantity(templateSetupMedicine.getItemQuantity())
         .medicineComment(templateSetupMedicine.getMedicineComment())

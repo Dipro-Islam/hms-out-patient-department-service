@@ -4,7 +4,6 @@ import co.egen.somch.opd.controller.request_dto.DrugDiseaseInteractionSearchDto;
 import co.egen.somch.opd.dto.DrugDiseaseInteractionDto;
 import co.egen.somch.opd.entity.DrugDiseaseInteraction;
 import co.egen.somch.opd.entity.QDrugDiseaseInteraction;
-import co.egen.somch.opd.entity.QItemDetail;
 import co.egen.somch.opd.entity.QOpdLookupDetail;
 import co.egen.somch.opd.service.enums.DrugDiseaseInteractionSortKey;
 import co.egen.somch.opd.service.common.EntityValidationService;
@@ -45,13 +44,11 @@ public class DrugDiseaseInteractionService {
 
     final QDrugDiseaseInteraction ddi = QDrugDiseaseInteraction.drugDiseaseInteraction;
     final QOpdLookupDetail old = QOpdLookupDetail.opdLookupDetail;
-    final QItemDetail itd = QItemDetail.itemDetail;
     final JPAQuery<DrugDiseaseInteraction> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(DrugDiseaseInteraction.class));
     var drugDiseaseInteractionList = querydsl.applySorting(pageable.getSort(), query)
         .from(ddi)
         .leftJoin(ddi.opdLookupDetail, old)
-        .leftJoin(ddi.itemDetail, itd)
         .where(predicate)
         .limit(pageable.getPageSize())
         .offset(pageable.getOffset())
@@ -69,12 +66,10 @@ public class DrugDiseaseInteractionService {
 
     final QDrugDiseaseInteraction ddi = QDrugDiseaseInteraction.drugDiseaseInteraction;
     final QOpdLookupDetail old = QOpdLookupDetail.opdLookupDetail;
-    final QItemDetail itd = QItemDetail.itemDetail;
     final JPAQuery<DrugDiseaseInteraction> query = new JPAQuery<>(entityManager);
 
     var drugDiseaseInteractionList = query.from(ddi)
         .leftJoin(ddi.opdLookupDetail, old)
-        .leftJoin(ddi.itemDetail, itd)
         .where(predicate)
         .fetch();
 

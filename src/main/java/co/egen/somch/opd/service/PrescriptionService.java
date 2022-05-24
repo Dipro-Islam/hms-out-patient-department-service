@@ -64,11 +64,6 @@ public class PrescriptionService {
       prescription.setIpdIndicator(prescriptionDto.getIpdIndicator());
       prescription.setRoomId(prescriptionDto.getRoomId());
       prescription.setRoomName(prescriptionDto.getRoomName());
-      prescription.setAdmissionId(prescriptionDto.getAdmissionId());
-      prescription.setBedId(prescriptionDto.getBedId());
-      prescription.setBedName(prescriptionDto.getBedName());
-      prescription.setWardId(prescriptionDto.getWardId());
-      prescription.setWardName(prescriptionDto.getWardName());
       prescription.setContinueIndicator(prescriptionDto.getContinueIndicator());
       prescription.setPrescriptionContinueId(prescriptionDto.getPrescriptionContinueId());
       prescription.setReferredPrescriptionIndicator(prescriptionDto.getReferredPrescriptionIndicator());
@@ -86,7 +81,6 @@ public class PrescriptionService {
       prescription.setManualPrescriptionDate(prescriptionDto.getManualPrescriptionDate());
       prescription.setPlaceOfPrescription(prescriptionDto.getPlaceOfPrescription());
       prescription.setFollowupDate(prescriptionDto.getFollowupDate());
-      prescription.setFollowupDays(prescriptionDto.getFollowupDays());
       prescription.setFollowupMeasurementUnit(prescriptionDto.getFollowupMeasurementUnit());
       prescription.setDisposalDuration(prescriptionDto.getDisposalDuration());
       prescription.setDisposalMeasurementUnit(prescriptionDto.getDisposalMeasurementUnit());

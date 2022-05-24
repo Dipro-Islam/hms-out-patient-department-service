@@ -2,7 +2,6 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.TemplateSetupMedicineSearchDto;
 import co.egen.somch.opd.dto.TemplateSetupMedicineDto;
-import co.egen.somch.opd.entity.QItemDetail;
 import co.egen.somch.opd.entity.QTemplateSetup;
 import co.egen.somch.opd.entity.QTemplateSetupMedicine;
 import co.egen.somch.opd.entity.TemplateSetupMedicine;
@@ -90,12 +89,10 @@ public class TemplateSetupMedicineService {
     entityValidationService.validateTemplateSetupMedicine(id);
 
     final QTemplateSetupMedicine tsm = QTemplateSetupMedicine.templateSetupMedicine;
-    final QItemDetail it = QItemDetail.itemDetail;
     final QTemplateSetup ts = QTemplateSetup.templateSetup;
     final JPAQuery<TemplateSetupMedicine> query = new JPAQuery<>(entityManager);
 
     var templateSetupMedicine = query.from(tsm)
-        .leftJoin(tsm.itemDetail, it)
         .leftJoin(tsm.templateSetup, ts)
         .where(tsm.enabled.eq(true)
             .and(tsm.id.eq(id)))
@@ -109,13 +106,11 @@ public class TemplateSetupMedicineService {
     Pageable pageable = getPageable(searchDto, TemplateSetupMedicineSortKey.sortKeyMap);
 
     final QTemplateSetupMedicine tsm = QTemplateSetupMedicine.templateSetupMedicine;
-    final QItemDetail it = QItemDetail.itemDetail;
     final QTemplateSetup ts = QTemplateSetup.templateSetup;
     final JPAQuery<TemplateSetupMedicine> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(TemplateSetupMedicine.class));
     var templateSetupMedicineList = querydsl.applySorting(pageable.getSort(), query)
         .from(tsm)
-        .leftJoin(tsm.itemDetail, it)
         .leftJoin(tsm.templateSetup, ts)
         .where(predicate)
         .limit(pageable.getPageSize())
@@ -133,12 +128,10 @@ public class TemplateSetupMedicineService {
     Predicate predicate = getTemplateSetupMedicinePredicate(searchDto);
 
     final QTemplateSetupMedicine tsm = QTemplateSetupMedicine.templateSetupMedicine;
-    final QItemDetail it = QItemDetail.itemDetail;
     final QTemplateSetup ts = QTemplateSetup.templateSetup;
     final JPAQuery<TemplateSetupMedicine> query = new JPAQuery<>(entityManager);
 
     var templateSetupMedicineList = query.from(tsm)
-        .leftJoin(tsm.itemDetail, it)
         .leftJoin(tsm.templateSetup, ts)
         .where(predicate)
         .fetch();

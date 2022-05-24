@@ -30,10 +30,6 @@ public class PatientDrugDiseasesInteractionTransform {
             Objects.nonNull(patientDrugDiseasesInteraction.getDrugDiseaseInteraction()) ?
                 DrugDiseaseInteractionTransform.prepareDrugDiseaseInteractionResponse(patientDrugDiseasesInteraction.getDrugDiseaseInteraction(), DrugDiseaseInteractionDto.builder()) : null
         )
-        .itemDetailDto(
-            Objects.nonNull(patientDrugDiseasesInteraction.getItemDetail()) ?
-                ItemDetailTransform.prepareItemDetailResponse(patientDrugDiseasesInteraction.getItemDetail(), ItemDetailDto.builder()) : null
-        )
         .opdLookupDetailDto(
             Objects.nonNull(patientDrugDiseasesInteraction.getOpdLookupDetail()) ?
                 OpdLookupDetailTransform.prepareLookupDetailDto(patientDrugDiseasesInteraction.getOpdLookupDetail(), OpdLookupDetailDto.builder()) : null

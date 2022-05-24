@@ -27,7 +27,7 @@ public class PrescriptionResponse {
   private String appointmentId;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
-  private LocalDate prescriptionDate;
+  private LocalDateTime prescriptionDate;
   private String doctorId;
   private String doctorName;
   private String patientId;

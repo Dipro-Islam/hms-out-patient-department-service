@@ -36,7 +36,7 @@ public class PrescriptionPredicateService {
       builder.and(prescription.patientName.containsIgnoreCase(searchDto.getPatientName()));
     }
     if (Objects.nonNull(searchDto.getDobFrom()) && Objects.nonNull(searchDto.getDobTo())) {
-      builder.and(prescription.prescriptionDate.between(searchDto.getDobFrom(), searchDto.getDobTo()));
+      builder.and(prescription.dob.between(searchDto.getDobFrom(), searchDto.getDobTo()));
     }
     if (Objects.nonNull(searchDto.getGender())) {
       builder.and(prescription.gender.eq(searchDto.getGender()));
@@ -55,21 +55,6 @@ public class PrescriptionPredicateService {
     }
     if (!StringUtils.isEmpty(searchDto.getRoomName())) {
       builder.and(prescription.roomName.containsIgnoreCase(searchDto.getRoomName()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getAppointmentNcId())) {
-      builder.and(prescription.admissionId.eq(searchDto.getAppointmentNcId()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getBedId())) {
-      builder.and(prescription.bedId.eq(searchDto.getBedId()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getBedName())) {
-      builder.and(prescription.bedName.containsIgnoreCase(searchDto.getBedName()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getWardId())) {
-      builder.and(prescription.wardId.eq(searchDto.getWardId()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getWardName())) {
-      builder.and(prescription.wardName.containsIgnoreCase(searchDto.getWardName()));
     }
     if (Objects.nonNull(searchDto.getContinueIndicator())) {
       builder.and(prescription.continueIndicator.eq(searchDto.getContinueIndicator()));
@@ -121,9 +106,6 @@ public class PrescriptionPredicateService {
     }
     if (Objects.nonNull(searchDto.getFollowupDateFrom()) && Objects.nonNull(searchDto.getFollowupDateTo())) {
       builder.and(prescription.followupDate.between(searchDto.getFollowupDateFrom(), searchDto.getFollowupDateTo()));
-    }
-    if (Objects.nonNull(searchDto.getFollowupDays())) {
-      builder.and(prescription.followupDays.eq(searchDto.getFollowupDays()));
     }
     if (!StringUtils.isEmpty(searchDto.getFollowupMeasurementUnit())) {
       builder.and(prescription.followupMeasurementUnit.eq(searchDto.getFollowupMeasurementUnit()));
