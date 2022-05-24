@@ -12,6 +12,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
@@ -38,9 +39,9 @@ public class Prescription extends Auditable {
   private String appointmentId;
 
   @Column(name = "prescription_date")
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  @JsonFormat(pattern = "yyyy-MM-dd")
-  private LocalDate prescriptionDate;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime prescriptionDate;
 
   @Column(name = "doctor_id")
   private String doctorId;
@@ -77,6 +78,7 @@ public class Prescription extends Auditable {
   @Column(name = "room_id")
   private String roomId;
 
+/*
   @Column(name = "admission_id")
   private String admissionId;
 
@@ -91,6 +93,7 @@ public class Prescription extends Auditable {
 
   @Column(name = "ward_id")
   private String wardId;
+  */
 
   @Column(name = "continue_indicator")
   private Integer continueIndicator;
@@ -112,7 +115,8 @@ public class Prescription extends Auditable {
   @Column(name = "referred_prescription_id", insertable = false, updatable = false)
   private String referredPrescriptionId;
 
-  @Column(name = "note", length = 4000)
+  @Column(name = "note")
+  @Lob
   private String note;
 
   @Column(name = "disposal", length = 200)
@@ -145,10 +149,10 @@ public class Prescription extends Auditable {
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
-  @Column(name = "manualPrescriptionDate")
+  @Column(name = "manual_prescription_date")
   private String manualPrescriptionDate;
 
-  @Column(name = "place_of_prescription", length = 20)
+  @Column(name = "place_of_prescription", length = 100)
   private String placeOfPrescription;
 
   @Column(name = "followup_date")
@@ -156,10 +160,10 @@ public class Prescription extends Auditable {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private String followupDate;
 
-  @Column(name = "followup_days")
-  private Integer followupDays;
+  @Column(name = "followup_duration")
+  private Integer followupDuration;
 
-  @Column(name = "followup_measurement_unit", length = 20)
+  @Column(name = "followup_measurement_unit", length = 50)
   private String followupMeasurementUnit;
 
   @Column(name = "disposal_duration")
@@ -171,13 +175,13 @@ public class Prescription extends Auditable {
   @Column(name = "sms_send_indicator")
   private Integer smsSendIndicator;
 
-  @Column(name = "referred_hospital_name", length = 200)
+  @Column(name = "referred_hospital_name")
   private String referredHospitalName;
 
   @Column(name = "referred_hospital_id")
   private String referredHospitalId;
 
-  @Column(name = "care_of", length = 200)
+  @Column(name = "care_of")
   private String careOf;
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)

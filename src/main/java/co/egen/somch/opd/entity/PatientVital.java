@@ -35,6 +35,9 @@ public class PatientVital extends Auditable {
   @Column(name = "prescription_id", insertable = false, updatable = false)
   private String prescriptionId;
 
+  @Column(name = "prescription_nc_id")
+  private String prescriptionNcId;
+
   @Column(name = "admission_id")
   private String admissionId;
 
