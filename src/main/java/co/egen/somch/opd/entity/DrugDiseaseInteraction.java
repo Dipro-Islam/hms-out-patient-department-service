@@ -26,12 +26,7 @@ public class DrugDiseaseInteraction extends Auditable {
     @GenericGenerator(name = "uuid", strategy = "uuid2")
     private String id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "drug_item_id",
-            foreignKey = @ForeignKey(name = "fk_opd_drug_diseases_interaction_drug_item_id"))
-    private ItemDetail itemDetail;
-
-    @Column(name = "drug_item_id", insertable = false, updatable = false)
+    @Column(name = "drug_item_id")
     private String drugItemId;
 
     @Column(name = "drug_name")

@@ -20,6 +20,7 @@ import java.time.LocalDateTime;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
+//todo: need to rewrite the entity
 public class IpdRequest extends Auditable {
 
   @Id

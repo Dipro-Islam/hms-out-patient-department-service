@@ -22,7 +22,6 @@ public class TemplateSetupMedicineDto {
   private String duration;
   private String genericName;
   private Integer inReportSerial;
-  private ItemDetailDto itemDetailDto;
   private String itemDetailId;
   private Double itemQuantity;
   private String medicineComment;

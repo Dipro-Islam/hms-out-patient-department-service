@@ -21,7 +21,6 @@ public class PrescriptionMedicineDto {
   private PrescriptionDto prescriptionDto;
   private String prescriptionId;
   private String admissionId;
-  private ItemDetailDto itemDetailDto;
   private String itemDetailId;
   private String itemName;
   private String packType;

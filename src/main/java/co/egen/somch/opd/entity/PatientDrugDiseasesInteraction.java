@@ -54,15 +54,8 @@ public class PatientDrugDiseasesInteraction extends Auditable {
     @Column(name = "drug_disease_interact_id", insertable = false, updatable = false)
     private String drugDiseaseInteractionId;
 
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "item_detail_id",
-            foreignKey = @ForeignKey(name = "fk_opd_patient_drug_disease_interaction_item_detail_id"))
-    private ItemDetail itemDetail;
-
-    @Column(name = "item_detail_id", insertable = false, updatable = false)
+    @Column(name = "item_detail_id")
     private String itemDetailId;
-
 
     @Column(name = "drug_name")
     private String drugName;

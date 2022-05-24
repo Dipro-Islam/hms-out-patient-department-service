@@ -38,11 +38,7 @@ public class TemplateSetupMedicine extends Auditable {
 	@Column(name = "in_report_serial")
 	private Integer inReportSerial;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "item_id", foreignKey = @ForeignKey(name = "fk_opd_template_setup_medicine_item_id"))
-  private ItemDetail itemDetail;
-
-  @Column(name = "item_id", insertable = false, updatable = false)
+  @Column(name = "item_id")
   private String itemDetailId;
 
 	@Column(name = "item_quantity")

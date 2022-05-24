@@ -24,9 +24,11 @@ public class PrescriptionDto {
   private String prescriptionNcId;
   private AppointmentDto appointmentDto;
   private String appointmentNcId;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  @JsonFormat(pattern = "yyyy-MM-dd")
-  private LocalDate prescriptionDate;
+
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime prescriptionDate;
+
   private String doctorId;
   private String doctorName;
   private String patientId;
