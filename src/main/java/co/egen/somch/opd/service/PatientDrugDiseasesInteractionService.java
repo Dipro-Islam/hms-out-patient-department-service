@@ -37,14 +37,12 @@ public class PatientDrugDiseasesInteractionService {
     final QPatientDrugDiseasesInteraction pa = QPatientDrugDiseasesInteraction.patientDrugDiseasesInteraction;
     final QPrescription p = new QPrescription("p");
     final QDrugDiseaseInteraction dd = new QDrugDiseaseInteraction("dd");
-    final QItemDetail itd = new QItemDetail("itd");
     final QOpdLookupDetail ld = new QOpdLookupDetail("ld");
     final JPAQuery<PatientDrugDiseasesInteraction> query = new JPAQuery<>(entityManager);
 
     var patientDrugDiseasesInteraction = query.from(pa)
         .leftJoin(pa.prescription, p)
         .leftJoin(pa.drugDiseaseInteraction, dd)
-        .leftJoin(pa.itemDetail, itd)
         .leftJoin(pa.opdLookupDetail, ld)
         .where(pa.enabled.eq(true)
             .and(pa.id.eq(id)))
@@ -60,7 +58,6 @@ public class PatientDrugDiseasesInteractionService {
     final QPatientDrugDiseasesInteraction pa = QPatientDrugDiseasesInteraction.patientDrugDiseasesInteraction;
     final QPrescription p = new QPrescription("p");
     final QDrugDiseaseInteraction dd = new QDrugDiseaseInteraction("dd");
-    final QItemDetail itd = new QItemDetail("itd");
     final QOpdLookupDetail ld = new QOpdLookupDetail("ld");
     final JPAQuery<PatientDrugDiseasesInteraction> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PatientDrugDiseasesInteraction.class));
@@ -68,7 +65,6 @@ public class PatientDrugDiseasesInteractionService {
         .from(pa)
         .leftJoin(pa.prescription, p)
         .leftJoin(pa.drugDiseaseInteraction, dd)
-        .leftJoin(pa.itemDetail, itd)
         .leftJoin(pa.opdLookupDetail, ld)
         .where(predicate)
         .limit(pageable.getPageSize())
@@ -88,14 +84,12 @@ public class PatientDrugDiseasesInteractionService {
     final QPatientDrugDiseasesInteraction pa = QPatientDrugDiseasesInteraction.patientDrugDiseasesInteraction;
     final QPrescription p = new QPrescription("p");
     final QDrugDiseaseInteraction dd = new QDrugDiseaseInteraction("dd");
-    final QItemDetail itd = new QItemDetail("itd");
     final QOpdLookupDetail ld = new QOpdLookupDetail("ld");
     final JPAQuery<PatientDrugDiseasesInteraction> query = new JPAQuery<>(entityManager);
 
     var patientDrugDiseasesInteractionList = query.from(pa)
         .leftJoin(pa.prescription, p)
         .leftJoin(pa.drugDiseaseInteraction, dd)
-        .leftJoin(pa.itemDetail, itd)
         .leftJoin(pa.opdLookupDetail, ld)
         .where(predicate)
         .fetch();

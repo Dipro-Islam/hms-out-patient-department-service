@@ -3,12 +3,11 @@ package co.egen.somch.opd.service;
 import co.egen.somch.opd.controller.request_dto.PrescriptionMedicineSearchDto;
 import co.egen.somch.opd.dto.PrescriptionMedicineDto;
 import co.egen.somch.opd.entity.PrescriptionMedicine;
-import co.egen.somch.opd.entity.QItemDetail;
 import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.entity.QPrescriptionMedicine;
-import co.egen.somch.opd.service.enums.PrescriptionMedicineSortKey;
 import co.egen.somch.opd.repository.PrescriptionMedicineRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
+import co.egen.somch.opd.service.enums.PrescriptionMedicineSortKey;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -72,12 +71,10 @@ public class PrescriptionMedicineService {
 
     final QPrescriptionMedicine pe = QPrescriptionMedicine.prescriptionMedicine;
     final QPrescription p = QPrescription.prescription;
-    final QItemDetail i = QItemDetail.itemDetail;
     final JPAQuery<PrescriptionMedicine> query = new JPAQuery<>(entityManager);
 
     var prescriptionMedicine = query.from(pe)
         .leftJoin(pe.prescription, p)
-        .leftJoin(pe.itemDetail, i)
         .where(pe.enabled.eq(true)
             .and(pe.id.eq(id)))
         .fetchFirst();
@@ -91,13 +88,11 @@ public class PrescriptionMedicineService {
 
     final QPrescriptionMedicine pe = QPrescriptionMedicine.prescriptionMedicine;
     final QPrescription p = QPrescription.prescription;
-    final QItemDetail i = QItemDetail.itemDetail;
     final JPAQuery<PrescriptionMedicine> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionMedicine.class));
     var prescriptionMedicineList = querydsl.applySorting(pageable.getSort(), query)
         .from(pe)
         .leftJoin(pe.prescription, p)
-        .leftJoin(pe.itemDetail, i)
         .where(predicate)
         .limit(pageable.getPageSize())
         .offset(pageable.getOffset())
@@ -115,12 +110,10 @@ public class PrescriptionMedicineService {
 
     final QPrescriptionMedicine pe = QPrescriptionMedicine.prescriptionMedicine;
     final QPrescription p = QPrescription.prescription;
-    final QItemDetail i = QItemDetail.itemDetail;
     final JPAQuery<PrescriptionMedicine> query = new JPAQuery<>(entityManager);
 
     var prescriptionMedicineList = query.from(pe)
         .leftJoin(pe.prescription, p)
-        .leftJoin(pe.itemDetail, i)
         .where(predicate)
         .fetch();
 

@@ -4,7 +4,6 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.*;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Objects;
@@ -21,7 +20,6 @@ public class EntityValidationService {
   private final DrugDiseaseInteractionRepository drugDiseaseInteractionRepository;
   private final DrugDrugInteractionRepository drugDrugInteractionRepository;
   private final FavoriteSetupRepository favoriteSetupRepository;
-  private final ItemTypeRepository itemTypeRepository;
   private final OpdLookupDetailDepartmentRepository opdLookupDetailDepartmentRepository;
   private final OpdLookupDetailRelationRepository opdLookupDetailRelationRepository;
   private final PackTypeMapWithDoseRepository packTypeMapWithDoseRepository;
@@ -98,13 +96,6 @@ public class EntityValidationService {
     return favoriteSetupRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
             .format("FavoriteSetup not found with id: [%s]", id)));
-  }
-
-  public ItemType validateItemType(String id) {
-    Objects.requireNonNull(id);
-    return itemTypeRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException(String
-            .format("ItemType not found with id: [%s]", id)));
   }
 
   public OpdLookupDetailDepartment validateOpdLookupDetailDepartment(String id) {

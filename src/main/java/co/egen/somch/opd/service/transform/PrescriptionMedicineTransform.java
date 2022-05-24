@@ -1,6 +1,5 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.opd.dto.ItemDetailDto;
 import co.egen.somch.opd.dto.PrescriptionDto;
 import co.egen.somch.opd.dto.PrescriptionMedicineDto;
 import co.egen.somch.opd.entity.PrescriptionMedicine;
@@ -17,8 +16,6 @@ public class PrescriptionMedicineTransform {
         .prescriptionId(prescriptionMedicine.getPrescriptionId())
         .admissionId(prescriptionMedicine.getAdmissionId())
         .itemDetailId(prescriptionMedicine.getItemDetailId())
-        .itemDetailDto(Objects.nonNull(prescriptionMedicine.getItemDetail()) ?
-            ItemDetailTransform.prepareItemDetailResponse(prescriptionMedicine.getItemDetail(), ItemDetailDto.builder()) : null)
         .itemName(prescriptionMedicine.getItemName())
         .packType(prescriptionMedicine.getPackType())
         .dosage(prescriptionMedicine.getDosage())

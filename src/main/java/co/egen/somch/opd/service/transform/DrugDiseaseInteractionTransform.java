@@ -1,7 +1,6 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.opd.dto.DrugDiseaseInteractionDto;
-import co.egen.somch.opd.dto.ItemDetailDto;
 import co.egen.somch.opd.dto.OpdLookupDetailDto;
 import co.egen.somch.opd.entity.DrugDiseaseInteraction;
 
@@ -18,10 +17,6 @@ public class DrugDiseaseInteractionTransform {
         .interactionAlertMessage(diseaseInteraction.getInteractionAlertMessage())
         .severityIndicator(diseaseInteraction.getSeverityIndicator())
         .severityText(diseaseInteraction.getSeverityText())
-        .itemDetailDto(
-            Objects.nonNull(diseaseInteraction.getItemDetail()) ?
-                ItemDetailTransform.prepareItemDetailResponse(diseaseInteraction.getItemDetail(), ItemDetailDto.builder()) : null
-        )
         .opdLookupDetailDto(
             Objects.nonNull(diseaseInteraction.getOpdLookupDetail()) ?
                 OpdLookupDetailTransform.prepareLookupDetailDto(diseaseInteraction.getOpdLookupDetail(), OpdLookupDetailDto.builder()) : null
