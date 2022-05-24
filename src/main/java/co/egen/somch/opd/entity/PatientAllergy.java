@@ -45,6 +45,9 @@ public class PatientAllergy extends Auditable {
   @Column(name = "prescription_id", insertable = false, updatable = false)
   private String prescriptionId;
 
+  @Column(name = "prescription_nc_id")
+  private String prescriptionNcId;
+
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "allergy_id", foreignKey = @ForeignKey(name = "fk_opd_patient_allergy_allergy_id"))
   private AllergySetup allergySetup;
