@@ -27,7 +27,6 @@ public class PatientDrugDiseasesInteractionDto {
   private String prescriptionId;
   private DrugDiseaseInteractionDto drugDiseaseInteractionDto;
   private String drugDiseaseInteractionId;
-  private ItemDetailDto itemDetailDto;
   private String itemDetailId;
   private String drugName;
   private OpdLookupDetailDto opdLookupDetailDto;

@@ -17,10 +17,8 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class DrugDrugInteractionDto {
   private String id;
-  private ItemDetailDto itemDetailDrugDto;
   private String itemDetailDrugId;
   private String drugName;
-  private ItemDetailDto itemDetailInteractDrugDto;
   private String itemDetailInteractDrugId;
   private String interactDrugName;
   private String interactionAlertMsg;

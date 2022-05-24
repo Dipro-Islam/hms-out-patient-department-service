@@ -37,11 +37,7 @@ public class PrescriptionMedicine extends Auditable {
   @Column(name = "admission_id")
   private String admissionId;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "item_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_medicine_item_id"))
-  private ItemDetail itemDetail;
-
-  @Column(name = "item_id", insertable = false, updatable = false)
+  @Column(name = "item_id")
   private String itemDetailId;
 
   @Column(name = "item_name", length = 500)
