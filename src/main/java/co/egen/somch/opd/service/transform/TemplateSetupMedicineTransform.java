@@ -68,4 +68,29 @@ public class TemplateSetupMedicineTransform {
         .additionalNote(templateSetupMedicineDto.getAdditionalNote())
         .build();
   }
+
+  public static void prepareTemplateSetupMedicine(TemplateSetupMedicine templateSetupMedicine, TemplateSetupMedicineDto templateSetupMedicineDto) {
+    templateSetupMedicine.setBrandName(templateSetupMedicineDto.getBrandName());
+    templateSetupMedicine.setDosage(templateSetupMedicineDto.getDosage());
+    templateSetupMedicine.setDuration(templateSetupMedicineDto.getDuration());
+    templateSetupMedicine.setGenericName(templateSetupMedicineDto.getGenericName());
+    templateSetupMedicine.setInReportSerial(templateSetupMedicineDto.getInReportSerial());
+    templateSetupMedicine.setItemDetailId(templateSetupMedicineDto.getItemDetailId());
+    templateSetupMedicine.setItemQuantity(templateSetupMedicineDto.getItemQuantity());
+    templateSetupMedicine.setMedicineComment(templateSetupMedicineDto.getMedicineComment());
+    templateSetupMedicine.setPrescriptionDataType(templateSetupMedicineDto.getPrescriptionDataType());
+    templateSetupMedicine.setRelationWithMeal(templateSetupMedicineDto.getRelationWithMeal());
+    templateSetupMedicine.setRoute(templateSetupMedicineDto.getRoute());
+    templateSetupMedicine.setStrength(templateSetupMedicineDto.getStrength());
+    templateSetupMedicine.setTemplateSetupId(templateSetupMedicineDto.getTemplateSetupId());
+    templateSetupMedicine.setContinueIndicator(templateSetupMedicineDto.getContinueIndicator());
+    templateSetupMedicine.setDurationComment(templateSetupMedicineDto.getDurationComment());
+    templateSetupMedicine.setDurationMonitorUnit(templateSetupMedicineDto.getDurationMonitorUnit());
+    templateSetupMedicine.setMixMedicineIndicator(templateSetupMedicineDto.getMixMedicineIndicator());
+    templateSetupMedicine.setSingleMedicineQuantityIndicator(templateSetupMedicineDto.getSingleMedicineQuantityIndicator());
+    templateSetupMedicine.setPackType(templateSetupMedicineDto.getPackType());
+    templateSetupMedicine.setMultiDoseIndicator(templateSetupMedicineDto.getMultiDoseIndicator());
+    templateSetupMedicine.setBrandNameUniqueId(templateSetupMedicineDto.getBrandNameUniqueId());
+    templateSetupMedicine.setAdditionalNote(templateSetupMedicineDto.getAdditionalNote());
+  }
 }

@@ -40,4 +40,16 @@ public class TemplateSetupDetailTransform {
         .quantity(templateSetupDetailDto.getQuantity())
         .build();
   }
+
+  public static void prepareTemplateSetupDetail(TemplateSetupDetail templateSetupDetail, TemplateSetupDetailDto templateSetupDetailDto) {
+    templateSetupDetail.setDuration(templateSetupDetailDto.getDuration());
+    templateSetupDetail.setFollowUpDate(templateSetupDetailDto.getFollowUpDate());
+    templateSetupDetail.setHeadId(templateSetupDetailDto.getHeadId());
+    templateSetupDetail.setInReportSerial(templateSetupDetailDto.getInReportSerial());
+    templateSetupDetail.setPrescriptionData(templateSetupDetailDto.getPrescriptionData());
+    templateSetupDetail.setPrescriptionDataType(templateSetupDetailDto.getPrescriptionDataType());
+    templateSetupDetail.setTemplateSetupId(templateSetupDetailDto.getTemplateSetupId());
+    templateSetupDetail.setFinding(templateSetupDetailDto.getFinding());
+    templateSetupDetail.setQuantity(templateSetupDetailDto.getQuantity());
+  }
 }

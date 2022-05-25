@@ -45,39 +45,8 @@ public class PrescriptionEyeService {
 
   public PrescriptionEyeDto updatePrescriptionEyeById(String id, PrescriptionEyeDto prescriptionEyeDto) {
     PrescriptionEye prescriptionEye = entityValidationService.validatePrescriptionEye(id);
-    var ref = new Object() {
-      PrescriptionEye updatedPrescriptionEye;
-    };
-    if (Objects.nonNull(prescriptionEye)) {
-      prescriptionEye.setPrescriptionNcId(prescriptionEyeDto.getPrescriptionNcId());
-      prescriptionEye.setPrescriptionId(prescriptionEyeDto.getPrescriptionId());
-      prescriptionEye.setAdmissionId(prescriptionEyeDto.getAdmissionId());
-      prescriptionEye.setAxisLeftDailyValue(prescriptionEyeDto.getAxisLeftDailyValue());
-      prescriptionEye.setAxisRightDailyValue(prescriptionEyeDto.getAxisRightDailyValue());
-      prescriptionEye.setCylinderLensLeftDailyValue(prescriptionEyeDto.getCylinderLensLeftDailyValue());
-      prescriptionEye.setCylinderLensRightDailyValue(prescriptionEyeDto.getCylinderLensRightDailyValue());
-      prescriptionEye.setSphericLensLeftDailyValue(prescriptionEyeDto.getSphericLensLeftDailyValue());
-      prescriptionEye.setSphericLensRightDailyValue(prescriptionEyeDto.getSphericLensRightDailyValue());
-      prescriptionEye.setVisualAcuityLeftDailyValue(prescriptionEyeDto.getVisualAcuityLeftDailyValue());
-      prescriptionEye.setVisualAcuityRightDailyValue(prescriptionEyeDto.getVisualAcuityRightDailyValue());
-      prescriptionEye.setAxisLeftNormalValue(prescriptionEyeDto.getAxisLeftNormalValue());
-      prescriptionEye.setAxisRightNormalValue(prescriptionEyeDto.getAxisRightNormalValue());
-      prescriptionEye.setCylinderLensLeftNormalValue(prescriptionEyeDto.getCylinderLensLeftNormalValue());
-      prescriptionEye.setCylinderLensRightNormalValue(prescriptionEyeDto.getCylinderLensRightNormalValue());
-      prescriptionEye.setSphericLensLeftNormalValue(prescriptionEyeDto.getSphericLensLeftNormalValue());
-      prescriptionEye.setSphericLensRightNormalValue(prescriptionEyeDto.getSphericLensRightNormalValue());
-      prescriptionEye.setVisualAcuityLeftNormalValue(prescriptionEyeDto.getVisualAcuityLeftNormalValue());
-      prescriptionEye.setVisualAcuityRightNormalValue(prescriptionEyeDto.getVisualAcuityRightNormalValue());
-      prescriptionEye.setAddLeft(prescriptionEyeDto.getAddLeft());
-      prescriptionEye.setAddRight(prescriptionEyeDto.getAddRight());
-      prescriptionEye.setIndicator(prescriptionEyeDto.getIndicator());
-      prescriptionEye.setRemarksTxt(prescriptionEyeDto.getRemarksTxt());
-      prescriptionEye.setGlassType(prescriptionEyeDto.getGlassType());
-      prescriptionEye.setUsageType(prescriptionEyeDto.getUsageType());
-      prescriptionEye.setEnabled(true);
-      ref.updatedPrescriptionEye = prescriptionEyeRepository.save(prescriptionEye);
-    }
-    return preparePrescriptionEyeDto(ref.updatedPrescriptionEye, PrescriptionEyeDto.builder());
+    preparePrescriptionEye(prescriptionEye, prescriptionEyeDto);
+    return preparePrescriptionEyeDto(prescriptionEyeRepository.save(prescriptionEye), PrescriptionEyeDto.builder());
   }
 
   public void disablePrescriptionEye(String id) {

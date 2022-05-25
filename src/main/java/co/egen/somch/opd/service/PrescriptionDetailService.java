@@ -45,26 +45,8 @@ public class PrescriptionDetailService {
 
   public PrescriptionDetailDto updatePrescriptionDetailById(String id, PrescriptionDetailDto prescriptionDetailDto) {
     PrescriptionDetail prescriptionDetail = entityValidationService.validatePrescriptionDetail(id);
-    var ref = new Object() {
-      PrescriptionDetail updatedPrescriptionDetail;
-    };
-    if (Objects.nonNull(prescriptionDetail)) {
-      prescriptionDetail.setPrescriptionId(prescriptionDetailDto.getPrescriptionId());
-      prescriptionDetail.setAdmissionId(prescriptionDetailDto.getAdmissionId());
-      prescriptionDetail.setHeadId(prescriptionDetailDto.getHeadId());
-      prescriptionDetail.setPrescriptionData(prescriptionDetailDto.getPrescriptionData());
-      prescriptionDetail.setFinding(prescriptionDetailDto.getFinding());
-      prescriptionDetail.setQuantity(prescriptionDetailDto.getQuantity());
-      prescriptionDetail.setBillingIndicator(prescriptionDetailDto.getBillingIndicator());
-      prescriptionDetail.setDentalTreatmentStep(prescriptionDetailDto.getDentalTreatmentStep());
-      prescriptionDetail.setReportDeliveryStatus(prescriptionDetailDto.getReportDeliveryStatus());
-      prescriptionDetail.setOtNoteType(prescriptionDetailDto.getOtNoteType());
-      prescriptionDetail.setOtRequestId(prescriptionDetailDto.getOtRequestId());
-      prescriptionDetail.setUpdatePrescriptionData(prescriptionDetailDto.getUpdatePrescriptionData());
-      prescriptionDetail.setEnabled(true);
-      ref.updatedPrescriptionDetail = prescriptionDetailRepository.save(prescriptionDetail);
-    }
-    return preparePrescriptionDetailDto(ref.updatedPrescriptionDetail, PrescriptionDetailDto.builder());
+    preparePrescriptionDetail(prescriptionDetail, prescriptionDetailDto);
+    return preparePrescriptionDetailDto(prescriptionDetailRepository.save(prescriptionDetail), PrescriptionDetailDto.builder());
   }
 
   public void disablePrescriptionDetail(String id) {

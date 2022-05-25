@@ -45,17 +45,8 @@ public class PrescriptionMedicineService {
 
   public PrescriptionMedicineDto updatePrescriptionMedicineById(String id, PrescriptionMedicineDto prescriptionMedicineDto) {
     PrescriptionMedicine prescriptionMedicine = entityValidationService.validatePrescriptionMedicine(id);
-    var ref = new Object() {
-      PrescriptionMedicine updatedPrescriptionMedicine;
-    };
-    if (Objects.nonNull(prescriptionMedicine)) {
-      prescriptionMedicine.setPrescriptionNcId(prescriptionMedicineDto.getPrescriptionNcId());
-      prescriptionMedicine.setPrescriptionId(prescriptionMedicineDto.getPrescriptionId());
-      prescriptionMedicine.setAdmissionId(prescriptionMedicineDto.getAdmissionId());
-      prescriptionMedicine.setEnabled(true);
-      ref.updatedPrescriptionMedicine = prescriptionMedicineRepository.save(prescriptionMedicine);
-    }
-    return preparePrescriptionMedicineDto(ref.updatedPrescriptionMedicine, PrescriptionMedicineDto.builder());
+    preparePrescriptionMedicine(prescriptionMedicine, prescriptionMedicineDto);
+    return preparePrescriptionMedicineDto(prescriptionMedicineRepository.save(prescriptionMedicine), PrescriptionMedicineDto.builder());
   }
 
   public void disablePrescriptionMedicine(String id) {
