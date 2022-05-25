@@ -49,4 +49,19 @@ public class PrescriptionDetailTransform {
         .updatePrescriptionData(prescriptionDetailDto.getUpdatePrescriptionData())
         .build();
   }
+
+  public static void preparePrescriptionDetail(PrescriptionDetail prescriptionDetail, PrescriptionDetailDto prescriptionDetailDto) {
+    prescriptionDetail.setPrescriptionId(prescriptionDetailDto.getPrescriptionId());
+    prescriptionDetail.setAdmissionId(prescriptionDetailDto.getAdmissionId());
+    prescriptionDetail.setHeadId(prescriptionDetailDto.getHeadId());
+    prescriptionDetail.setPrescriptionData(prescriptionDetailDto.getPrescriptionData());
+    prescriptionDetail.setFinding(prescriptionDetailDto.getFinding());
+    prescriptionDetail.setQuantity(prescriptionDetailDto.getQuantity());
+    prescriptionDetail.setBillingIndicator(prescriptionDetailDto.getBillingIndicator());
+    prescriptionDetail.setDentalTreatmentStep(prescriptionDetailDto.getDentalTreatmentStep());
+    prescriptionDetail.setReportDeliveryStatus(prescriptionDetailDto.getReportDeliveryStatus());
+    prescriptionDetail.setOtNoteType(prescriptionDetailDto.getOtNoteType());
+    prescriptionDetail.setOtRequestId(prescriptionDetailDto.getOtRequestId());
+    prescriptionDetail.setUpdatePrescriptionData(prescriptionDetailDto.getUpdatePrescriptionData());
+  }
 }

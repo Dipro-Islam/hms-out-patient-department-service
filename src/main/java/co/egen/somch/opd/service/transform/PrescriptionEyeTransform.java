@@ -72,4 +72,32 @@ public class PrescriptionEyeTransform {
         .usageType(prescriptionEyeDto.getUsageType())
         .build();
   }
+
+  public static void preparePrescriptionEye(PrescriptionEye prescriptionEye, PrescriptionEyeDto prescriptionEyeDto) {
+    prescriptionEye.setPrescriptionNcId(prescriptionEyeDto.getPrescriptionNcId());
+    prescriptionEye.setPrescriptionId(prescriptionEyeDto.getPrescriptionId());
+    prescriptionEye.setAdmissionId(prescriptionEyeDto.getAdmissionId());
+    prescriptionEye.setAxisLeftDailyValue(prescriptionEyeDto.getAxisLeftDailyValue());
+    prescriptionEye.setAxisRightDailyValue(prescriptionEyeDto.getAxisRightDailyValue());
+    prescriptionEye.setCylinderLensLeftDailyValue(prescriptionEyeDto.getCylinderLensLeftDailyValue());
+    prescriptionEye.setCylinderLensRightDailyValue(prescriptionEyeDto.getCylinderLensRightDailyValue());
+    prescriptionEye.setSphericLensLeftDailyValue(prescriptionEyeDto.getSphericLensLeftDailyValue());
+    prescriptionEye.setSphericLensRightDailyValue(prescriptionEyeDto.getSphericLensRightDailyValue());
+    prescriptionEye.setVisualAcuityLeftDailyValue(prescriptionEyeDto.getVisualAcuityLeftDailyValue());
+    prescriptionEye.setVisualAcuityRightDailyValue(prescriptionEyeDto.getVisualAcuityRightDailyValue());
+    prescriptionEye.setAxisLeftNormalValue(prescriptionEyeDto.getAxisLeftNormalValue());
+    prescriptionEye.setAxisRightNormalValue(prescriptionEyeDto.getAxisRightNormalValue());
+    prescriptionEye.setCylinderLensLeftNormalValue(prescriptionEyeDto.getCylinderLensLeftNormalValue());
+    prescriptionEye.setCylinderLensRightNormalValue(prescriptionEyeDto.getCylinderLensRightNormalValue());
+    prescriptionEye.setSphericLensLeftNormalValue(prescriptionEyeDto.getSphericLensLeftNormalValue());
+    prescriptionEye.setSphericLensRightNormalValue(prescriptionEyeDto.getSphericLensRightNormalValue());
+    prescriptionEye.setVisualAcuityLeftNormalValue(prescriptionEyeDto.getVisualAcuityLeftNormalValue());
+    prescriptionEye.setVisualAcuityRightNormalValue(prescriptionEyeDto.getVisualAcuityRightNormalValue());
+    prescriptionEye.setAddLeft(prescriptionEyeDto.getAddLeft());
+    prescriptionEye.setAddRight(prescriptionEyeDto.getAddRight());
+    prescriptionEye.setIndicator(prescriptionEyeDto.getIndicator());
+    prescriptionEye.setRemarksTxt(prescriptionEyeDto.getRemarksTxt());
+    prescriptionEye.setGlassType(prescriptionEyeDto.getGlassType());
+    prescriptionEye.setUsageType(prescriptionEyeDto.getUsageType());
+  }
 }

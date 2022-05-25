@@ -90,4 +90,41 @@ public class PrescriptionMedicineTransform {
         .otRequestId(prescriptionMedicineDto.getOtRequestId())
         .build();
   }
+
+  public static void preparePrescriptionMedicine(PrescriptionMedicine prescriptionMedicine, PrescriptionMedicineDto prescriptionMedicineDto) {
+    prescriptionMedicine.setPrescriptionNcId(prescriptionMedicineDto.getPrescriptionNcId());
+    prescriptionMedicine.setPrescriptionId(prescriptionMedicineDto.getPrescriptionId());
+    prescriptionMedicine.setAdmissionId(prescriptionMedicineDto.getAdmissionId());
+    prescriptionMedicine.setItemDetailId(prescriptionMedicineDto.getItemDetailId());
+    prescriptionMedicine.setItemName(prescriptionMedicineDto.getItemName());
+    prescriptionMedicine.setPackType(prescriptionMedicineDto.getPackType());
+    prescriptionMedicine.setDosage(prescriptionMedicineDto.getDosage());
+    prescriptionMedicine.setDuration(prescriptionMedicineDto.getDuration());
+    prescriptionMedicine.setBrandId(prescriptionMedicineDto.getBrandId());
+    prescriptionMedicine.setBrandName(prescriptionMedicineDto.getBrandName());
+    prescriptionMedicine.setInReportSerial(prescriptionMedicineDto.getInReportSerial());
+    prescriptionMedicine.setQuantity(prescriptionMedicineDto.getQuantity());
+    prescriptionMedicine.setMedicineComment(prescriptionMedicineDto.getMedicineComment());
+    prescriptionMedicine.setRelationWithMeal(prescriptionMedicineDto.getRelationWithMeal());
+    prescriptionMedicine.setRoute(prescriptionMedicineDto.getRoute());
+    prescriptionMedicine.setStrength(prescriptionMedicineDto.getStrength());
+    prescriptionMedicine.setContinueIndicator(prescriptionMedicineDto.getContinueIndicator());
+    prescriptionMedicine.setDurationComment(prescriptionMedicineDto.getDurationComment());
+    prescriptionMedicine.setDurationMeasurementUnit(prescriptionMedicineDto.getDurationMeasurementUnit());
+    prescriptionMedicine.setMedicineDeliveryStatus(prescriptionMedicineDto.getMedicineDeliveryStatus());
+    prescriptionMedicine.setMixMedicineIndicator(prescriptionMedicineDto.getMixMedicineIndicator());
+    prescriptionMedicine.setMixMedicineGroup(prescriptionMedicineDto.getMixMedicineGroup());
+    prescriptionMedicine.setDoctorId(prescriptionMedicineDto.getDoctorId());
+    prescriptionMedicine.setDoctorName(prescriptionMedicineDto.getDoctorName());
+    prescriptionMedicine.setNurseEntryIndicator(prescriptionMedicineDto.getNurseEntryIndicator());
+    prescriptionMedicine.setNurseId(prescriptionMedicineDto.getNurseId());
+    prescriptionMedicine.setNurseName(prescriptionMedicineDto.getNurseName());
+    prescriptionMedicine.setSingleMedicineQuantityIndicator(prescriptionMedicineDto.getSingleMedicineQuantityIndicator());
+    prescriptionMedicine.setMultiDoseIndicator(prescriptionMedicineDto.getMultiDoseIndicator());
+    prescriptionMedicine.setAdditionalNote(prescriptionMedicineDto.getAdditionalNote());
+    prescriptionMedicine.setMixMedGroupNo(prescriptionMedicineDto.getMixMedGroupNo());
+    prescriptionMedicine.setMixMedGroupSequence(prescriptionMedicineDto.getMixMedGroupSequence());
+    prescriptionMedicine.setOtNoteType(prescriptionMedicineDto.getOtNoteType());
+    prescriptionMedicine.setOtRequestId(prescriptionMedicineDto.getOtRequestId());
+  }
 }

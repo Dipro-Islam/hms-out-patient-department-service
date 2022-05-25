@@ -53,32 +53,9 @@ public class FavoriteSetupService {
 
   public FavoriteSetupDto updateFavoriteSetupById(String id, FavoriteSetupDto favoriteSetupDto) {
     FavoriteSetup favoriteSetup = entityValidationService.validateFavoriteSetup(id);
-    var ref = new Object() {
-      FavoriteSetup updatedFavoriteSetup;
-    };
-    if (Objects.nonNull(favoriteSetup)) {
-      favoriteSetup.setName(favoriteSetupDto.getName());
-      favoriteSetup.setDepartmentId(favoriteSetupDto.getDepartmentId());
-      favoriteSetup.setDepartmentName(registrationSupport.getDepartmentName(favoriteSetupDto.getDepartmentId()));
-      favoriteSetup.setDoctorId(favoriteSetupDto.getDoctorId());
-      favoriteSetup.setFavouriteItemId(favoriteSetupDto.getFavouriteItemId());
-      favoriteSetup.setFavouriteValue(favoriteSetupDto.getFavouriteValue());
-      favoriteSetup.setBrandNameId(favoriteSetupDto.getBrandNameId());
-      favoriteSetup.setDosage(favoriteSetupDto.getDosage());
-      favoriteSetup.setDuration(favoriteSetupDto.getDuration());
-      favoriteSetup.setMedicineInstruction(favoriteSetupDto.getMedicineInstruction());
-      favoriteSetup.setRoute(favoriteSetupDto.getRoute());
-      favoriteSetup.setContinueIndicator(favoriteSetupDto.getContinueIndicator());
-      favoriteSetup.setItemQuantity(favoriteSetupDto.getItemQuantity());
-      favoriteSetup.setStrength(favoriteSetupDto.getStrength());
-      favoriteSetup.setBrandNameUniqueId(favoriteSetupDto.getBrandNameUniqueId());
-      favoriteSetup.setLookupId(favoriteSetupDto.getLookupId());
-      favoriteSetup.setDepartmentStatus(favoriteSetupDto.getDepartmentStatus());
-      favoriteSetup.setGenericBarcode(favoriteSetupDto.getGenericBarcode());
-      favoriteSetup.setEnabled(true);
-      ref.updatedFavoriteSetup = favoriteSetupRepository.save(favoriteSetup);
-    }
-    return prepareFavoriteSetupDto(ref.updatedFavoriteSetup, FavoriteSetupDto.builder());
+    favoriteSetupDto.setDepartmentName(registrationSupport.getDepartmentName(favoriteSetupDto.getDepartmentId()));
+    prepareFavoriteSetup(favoriteSetup, favoriteSetupDto);
+    return prepareFavoriteSetupDto(favoriteSetupRepository.save(favoriteSetup), FavoriteSetupDto.builder());
   }
 
   public void disableFavoriteSetup(String id) {

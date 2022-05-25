@@ -43,4 +43,20 @@ public class TemplateSetupTransform {
         .globalIndicator(templateSetupDto.getGlobalIndicator())
         .build();
   }
+
+  public static void prepareTemplateSetup(TemplateSetup templateSetup, TemplateSetupDto templateSetupDto) {
+    templateSetup.setTemplateLink(templateSetupDto.getTemplateLink());
+    templateSetup.setName(templateSetupDto.getName());
+    templateSetup.setTemplateType(templateSetupDto.getTemplateType());
+    templateSetup.setDepartmentId(templateSetupDto.getDepartmentId());
+    templateSetup.setDoctorRoomLogId(templateSetupDto.getDoctorRoomLogId());
+    templateSetup.setIpdIndicator(templateSetupDto.getIpdIndicator());
+    templateSetup.setDentalTreatment(templateSetupDto.getDentalTreatment());
+    templateSetup.setDischargeIndicator(templateSetupDto.getDischargeIndicator());
+    templateSetup.setOtNoteIndicator(templateSetupDto.getOtNoteIndicator());
+    templateSetup.setDischargeNote(templateSetupDto.getDischargeNote());
+    templateSetup.setPreOtNote(templateSetupDto.getPreOtNote());
+    templateSetup.setPostOtNote(templateSetupDto.getPostOtNote());
+    templateSetup.setGlobalIndicator(templateSetupDto.getGlobalIndicator());
+  }
 }

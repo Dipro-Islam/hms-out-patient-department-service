@@ -45,23 +45,8 @@ public class TemplateSetupDetailService {
 
   public TemplateSetupDetailDto updateTemplateSetupDetailById(String id, TemplateSetupDetailDto templateSetupDetailDto) {
     TemplateSetupDetail templateSetupDetail = entityValidationService.validateTemplateSetupDetail(id);
-    var ref = new Object() {
-      TemplateSetupDetail updatedTemplateSetupDetail;
-    };
-    if (Objects.nonNull(templateSetupDetail)) {
-      templateSetupDetail.setDuration(templateSetupDetailDto.getDuration());
-      templateSetupDetail.setFollowUpDate(templateSetupDetailDto.getFollowUpDate());
-      templateSetupDetail.setHeadId(templateSetupDetailDto.getHeadId());
-      templateSetupDetail.setInReportSerial(templateSetupDetailDto.getInReportSerial());
-      templateSetupDetail.setPrescriptionData(templateSetupDetailDto.getPrescriptionData());
-      templateSetupDetail.setPrescriptionDataType(templateSetupDetailDto.getPrescriptionDataType());
-      templateSetupDetail.setTemplateSetupId(templateSetupDetailDto.getTemplateSetupId());
-      templateSetupDetail.setFinding(templateSetupDetailDto.getFinding());
-      templateSetupDetail.setQuantity(templateSetupDetailDto.getQuantity());
-      templateSetupDetail.setEnabled(true);
-      ref.updatedTemplateSetupDetail = templateSetupDetailRepository.save(templateSetupDetail);
-    }
-    return prepareTemplateSetupDetailDto(ref.updatedTemplateSetupDetail, TemplateSetupDetailDto.builder());
+    prepareTemplateSetupDetail(templateSetupDetail, templateSetupDetailDto);
+    return prepareTemplateSetupDetailDto(templateSetupDetailRepository.save(templateSetupDetail), TemplateSetupDetailDto.builder());
   }
 
   public void disableTemplateSetupDetail(String id) {
