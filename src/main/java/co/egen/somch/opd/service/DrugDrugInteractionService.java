@@ -4,6 +4,7 @@ import co.egen.somch.opd.controller.request_dto.DrugDrugInteractionSearchDto;
 import co.egen.somch.opd.dto.DrugDrugInteractionDto;
 import co.egen.somch.opd.entity.DrugDrugInteraction;
 import co.egen.somch.opd.entity.QDrugDrugInteraction;
+import co.egen.somch.opd.repository.DrugDrugInteractionRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.DrugDrugInteractionSortKey;
 import com.querydsl.core.types.Predicate;
@@ -31,6 +32,7 @@ import static co.egen.somch.opd.service.transform.DrugDrugInteractionTransform.p
 public class DrugDrugInteractionService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
+  private final DrugDrugInteractionRepository drugDrugInteractionRepository;
 
   public DrugDrugInteractionDto getDrugDrugInteractionById(String id) {
     var drugDrugInteraction = entityValidationService.validateDrugDrugInteraction(id);
@@ -41,21 +43,14 @@ public class DrugDrugInteractionService {
     Predicate predicate = getDrugDrugInteractionPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, DrugDrugInteractionSortKey.sortKeyMap);
 
-    final QDrugDrugInteraction ddi = QDrugDrugInteraction.drugDrugInteraction;
-    final JPAQuery<DrugDrugInteraction> query = new JPAQuery<>(entityManager);
-    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(DrugDrugInteraction.class));
-    var drugDrugInteractionList = querydsl.applySorting(pageable.getSort(), query)
-        .from(ddi)
-        .where(predicate)
-        .limit(pageable.getPageSize())
-        .offset(pageable.getOffset())
-        .fetch();
+    new Querydsl(entityManager, (new PathBuilderFactory()).create(DrugDrugInteraction.class));
+    var drugDrugInteractionList = drugDrugInteractionRepository.findAll(predicate, pageable);
 
     List<DrugDrugInteractionDto> resultList = drugDrugInteractionList.stream()
         .map(drugDrugInteraction -> prepareDrugDrugInteractionResponse(drugDrugInteraction, DrugDrugInteractionDto.builder()))
         .collect(Collectors.toList());
 
-    return new PageImpl<>(resultList, pageable, query.fetchCount());
+    return new PageImpl<>(resultList, pageable, drugDrugInteractionRepository.count(predicate));
   }
 
   public Page<DrugDrugInteractionDto> searchDrugDrugInteractionList(DrugDrugInteractionSearchDto searchDto) {
