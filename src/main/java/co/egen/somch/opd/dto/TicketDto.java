@@ -42,8 +42,4 @@ public class TicketDto {
   private TicketStatus ticketStatus;
 
   private List<AppointmentDto> appointmentList;
-
-  public TicketDto(String id) {
-    this.id = id;
-  }
 }
