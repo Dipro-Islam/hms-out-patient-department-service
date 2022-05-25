@@ -23,8 +23,8 @@ public class OpdLookupDto {
   private String parentOpdLookupId;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  protected LocalDateTime createdDate;
+  private LocalDateTime createdDate;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  protected LocalDateTime lastModifiedDate;
+  private LocalDateTime lastModifiedDate;
 }

@@ -93,21 +93,14 @@ public class FavoriteSetupService {
     Predicate predicate = getFavoriteSetupPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, FavoriteSetupSortKey.sortKeyMap);
 
-    final QFavoriteSetup fs = QFavoriteSetup.favoriteSetup;
-    final JPAQuery<FavoriteSetup> query = new JPAQuery<>(entityManager);
-    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(FavoriteSetup.class));
-    var favoriteSetupList = querydsl.applySorting(pageable.getSort(), query)
-        .from(fs)
-        .where(predicate)
-        .limit(pageable.getPageSize())
-        .offset(pageable.getOffset())
-        .fetch();
+    new Querydsl(entityManager, (new PathBuilderFactory()).create(FavoriteSetup.class));
+    var favoriteSetupList = favoriteSetupRepository.findAll(predicate, pageable);
 
     List<FavoriteSetupDto> resultList = favoriteSetupList.stream()
         .map(favoriteSetup -> prepareFavoriteSetupDto(favoriteSetup, FavoriteSetupDto.builder()))
         .collect(Collectors.toList());
 
-    return new PageImpl<>(resultList, pageable, query.fetchCount());
+    return new PageImpl<>(resultList, pageable, favoriteSetupRepository.count(predicate));
   }
 
   public Page<FavoriteSetupDto> searchFavoriteSetupList(FavoriteSetupSearchDto searchDto) {

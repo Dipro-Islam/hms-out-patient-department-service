@@ -4,6 +4,7 @@ import co.egen.somch.opd.controller.request_dto.AllergySetupSearchDto;
 import co.egen.somch.opd.dto.AllergySetupDto;
 import co.egen.somch.opd.entity.AllergySetup;
 import co.egen.somch.opd.entity.QAllergySetup;
+import co.egen.somch.opd.repository.AllergySetupRepository;
 import co.egen.somch.opd.service.enums.AllergySetupSortKey;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
@@ -31,6 +32,7 @@ import static co.egen.somch.opd.service.transform.AllergySetupTransform.prepareA
 public class AllergySetupService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
+  private final AllergySetupRepository allergySetupRepository;
 
   public AllergySetupDto getAllergySetupById(String id) {
     var allergySetup = entityValidationService.validateAllergySetup(id);
@@ -40,22 +42,12 @@ public class AllergySetupService {
   public Page<AllergySetupDto> searchAllergySetupPage(AllergySetupSearchDto searchDto) {
     Predicate predicate = getAllergySetupPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, AllergySetupSortKey.sortKeyMap);
-
-    final QAllergySetup as = QAllergySetup.allergySetup;
-    final JPAQuery<AllergySetup> query = new JPAQuery<>(entityManager);
-    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(AllergySetup.class));
-    var allergySetupList = querydsl.applySorting(pageable.getSort(), query)
-        .from(as)
-        .where(predicate)
-        .limit(pageable.getPageSize())
-        .offset(pageable.getOffset())
-        .fetch();
-
+    new Querydsl(entityManager, (new PathBuilderFactory()).create(AllergySetup.class));
+    var allergySetupList = allergySetupRepository.findAll(predicate, pageable);
     List<AllergySetupDto> resultList = allergySetupList.stream()
         .map(allergySetup -> prepareAllergySetupResponse(allergySetup, AllergySetupDto.builder()))
         .collect(Collectors.toList());
-
-    return new PageImpl<>(resultList, pageable, query.fetchCount());
+    return new PageImpl<>(resultList, pageable, allergySetupRepository.count(predicate));
   }
 
   public Page<AllergySetupDto> searchAllergySetupList(AllergySetupSearchDto searchDto) {

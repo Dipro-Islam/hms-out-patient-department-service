@@ -93,21 +93,14 @@ public class TemplateSetupService {
     Predicate predicate = getTemplateSetupPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, TemplateSetupSortKey.sortKeyMap);
 
-    final QTemplateSetup ts = QTemplateSetup.templateSetup;
-    final JPAQuery<TemplateSetup> query = new JPAQuery<>(entityManager);
-    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(TemplateSetup.class));
-    var templateSetupList = querydsl.applySorting(pageable.getSort(), query)
-        .from(ts)
-        .where(predicate)
-        .limit(pageable.getPageSize())
-        .offset(pageable.getOffset())
-        .fetch();
+    new Querydsl(entityManager, (new PathBuilderFactory()).create(TemplateSetup.class));
+    var templateSetupList = templateSetupRepository.findAll(predicate, pageable);
 
     List<TemplateSetupDto> resultList = templateSetupList.stream()
         .map(templateSetup -> prepareTemplateSetupDto(templateSetup, TemplateSetupDto.builder()))
         .collect(Collectors.toList());
 
-    return new PageImpl<>(resultList, pageable, query.fetchCount());
+    return new PageImpl<>(resultList, pageable, templateSetupRepository.count(predicate));
   }
 
   public Page<TemplateSetupDto> searchTemplateSetupList(TemplateSetupSearchDto searchDto) {
