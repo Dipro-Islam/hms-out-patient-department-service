@@ -61,7 +61,7 @@ public class PrescriptionDetailService {
     entityValidationService.validatePrescriptionDetail(id);
 
     final QPrescriptionDetail pd = QPrescriptionDetail.prescriptionDetail;
-    final QPrescription p = QPrescription.prescription;
+    final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionDetail> query = new JPAQuery<>(entityManager);
 
     var prescriptionDetail = query.from(pd)
@@ -78,7 +78,7 @@ public class PrescriptionDetailService {
     Pageable pageable = getPageable(searchDto, PrescriptionDetailSortKey.sortKeyMap);
 
     final QPrescriptionDetail pd = QPrescriptionDetail.prescriptionDetail;
-    final QPrescription p = QPrescription.prescription;
+    final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionDetail> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionDetail.class));
     var prescriptionDetailList = querydsl.applySorting(pageable.getSort(), query)
@@ -100,7 +100,7 @@ public class PrescriptionDetailService {
     Predicate predicate = getPrescriptionDetailPredicate(searchDto);
 
     final QPrescriptionDetail pd = QPrescriptionDetail.prescriptionDetail;
-    final QPrescription p = QPrescription.prescription;
+    final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionDetail> query = new JPAQuery<>(entityManager);
 
     var prescriptionDetailList = query.from(pd)

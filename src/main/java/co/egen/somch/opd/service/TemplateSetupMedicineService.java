@@ -61,7 +61,7 @@ public class TemplateSetupMedicineService {
     entityValidationService.validateTemplateSetupMedicine(id);
 
     final QTemplateSetupMedicine tsm = QTemplateSetupMedicine.templateSetupMedicine;
-    final QTemplateSetup ts = QTemplateSetup.templateSetup;
+    final QTemplateSetup ts = new QTemplateSetup("ts");
     final JPAQuery<TemplateSetupMedicine> query = new JPAQuery<>(entityManager);
 
     var templateSetupMedicine = query.from(tsm)
@@ -78,7 +78,7 @@ public class TemplateSetupMedicineService {
     Pageable pageable = getPageable(searchDto, TemplateSetupMedicineSortKey.sortKeyMap);
 
     final QTemplateSetupMedicine tsm = QTemplateSetupMedicine.templateSetupMedicine;
-    final QTemplateSetup ts = QTemplateSetup.templateSetup;
+    final QTemplateSetup ts = new QTemplateSetup("ts");
     final JPAQuery<TemplateSetupMedicine> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(TemplateSetupMedicine.class));
     var templateSetupMedicineList = querydsl.applySorting(pageable.getSort(), query)
@@ -100,7 +100,7 @@ public class TemplateSetupMedicineService {
     Predicate predicate = getTemplateSetupMedicinePredicate(searchDto);
 
     final QTemplateSetupMedicine tsm = QTemplateSetupMedicine.templateSetupMedicine;
-    final QTemplateSetup ts = QTemplateSetup.templateSetup;
+    final QTemplateSetup ts = new QTemplateSetup("ts");
     final JPAQuery<TemplateSetupMedicine> query = new JPAQuery<>(entityManager);
 
     var templateSetupMedicineList = query.from(tsm)

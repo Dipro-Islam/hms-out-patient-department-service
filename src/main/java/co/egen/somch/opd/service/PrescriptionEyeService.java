@@ -61,7 +61,7 @@ public class PrescriptionEyeService {
     entityValidationService.validatePrescriptionEye(id);
 
     final QPrescriptionEye pe = QPrescriptionEye.prescriptionEye;
-    final QPrescription p = QPrescription.prescription;
+    final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionEye> query = new JPAQuery<>(entityManager);
 
     var prescriptionEye = query.from(pe)
@@ -78,7 +78,7 @@ public class PrescriptionEyeService {
     Pageable pageable = getPageable(searchDto, PrescriptionEyeSortKey.sortKeyMap);
 
     final QPrescriptionEye pe = QPrescriptionEye.prescriptionEye;
-    final QPrescription p = QPrescription.prescription;
+    final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionEye> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionEye.class));
     var prescriptionEyeList = querydsl.applySorting(pageable.getSort(), query)
@@ -100,7 +100,7 @@ public class PrescriptionEyeService {
     Predicate predicate = getPrescriptionEyePredicate(searchDto);
 
     final QPrescriptionEye pe = QPrescriptionEye.prescriptionEye;
-    final QPrescription p = QPrescription.prescription;
+    final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionEye> query = new JPAQuery<>(entityManager);
 
     var prescriptionEyeList = query.from(pe)
