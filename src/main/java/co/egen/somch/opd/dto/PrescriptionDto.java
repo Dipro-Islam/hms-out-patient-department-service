@@ -1,5 +1,6 @@
 package co.egen.somch.opd.dto;
 
+import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.enums.PrescriptionStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
@@ -14,6 +15,7 @@ import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @Builder
@@ -26,9 +28,11 @@ public class PrescriptionDto {
   private String prescriptionNcId;
   private AppointmentDto appointmentDto;
   private String appointmentNcId;
+
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime prescriptionDate;
+
   private String prescribedById;
   private String prescribedByName;
   private String patientId;
@@ -51,8 +55,10 @@ public class PrescriptionDto {
   private String referredDepartmentName;
   private String referredHospitalId;
   private String referredHospitalName;
+
   @Enumerated(EnumType.STRING)
   private PrescriptionStatus prescriptionStatus;
+
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
   private String manualPrescriptionDate;
@@ -66,10 +72,30 @@ public class PrescriptionDto {
   private String followupDate;
   private String followupDurationUnitId;
   private String followupDurationUnitName;
+
+  private String familyHistory;
+  private String drugHistory;
+  private String personalHistory;
+  private String travelHistory;
+
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime createdDate;
+
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime lastModifiedDate;
+
+  private List<PrescriptionAdvice> prescriptionAdviceList;
+  private List<PrescriptionEye> prescriptionEyeList;
+  private List<PrescriptionPatientVital> prescriptionPatientVitalList;
+  private List<PrescriptionAllergy> prescriptionAllergyList;
+  private List<PrescriptionChiefComplaint> prescriptionChiefComplaintList;
+  private List<PrescriptionChronicDisease> prescriptionChronicDiseaseList;
+  private List<PrescriptionDiagnosis> prescriptionDiagnosisList;
+  private List<PrescriptionDose> prescriptionDoseList;
+  private List<PrescriptionInvestigation> prescriptionInvestigationList;
+  private List<PrescriptionMedication> prescriptionMedicationList;
+  private List<PrescriptionPatientPastHistory> prescriptionPatientPastHistoryList;
+  private List<PrescriptionProcedure> prescriptionProcedureList;
 }

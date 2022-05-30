@@ -45,7 +45,10 @@ public class PrescriptionPatientVitalDto {
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime bloodGlucoseTime;
-  private String bloodGlucoseMeasurementUnit;
+
+  private String bloodGlucoseMeasurementUnitId;
+  private String bloodGlucoseMeasurementUnitName;
+
   private Double heartRate;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
