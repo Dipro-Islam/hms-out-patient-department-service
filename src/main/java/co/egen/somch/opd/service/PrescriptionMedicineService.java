@@ -1,7 +1,6 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.PrescriptionMedicineSearchDto;
-import co.egen.somch.opd.dto.PrescriptionMedicineDto;
 import co.egen.somch.opd.entity.PrescriptionMedicine;
 import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.entity.QPrescriptionMedicine;
@@ -61,7 +60,7 @@ public class PrescriptionMedicineService {
     entityValidationService.validatePrescriptionMedicine(id);
 
     final QPrescriptionMedicine pe = QPrescriptionMedicine.prescriptionMedicine;
-    final QPrescription p = QPrescription.prescription;
+    final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionMedicine> query = new JPAQuery<>(entityManager);
 
     var prescriptionMedicine = query.from(pe)
@@ -78,7 +77,7 @@ public class PrescriptionMedicineService {
     Pageable pageable = getPageable(searchDto, PrescriptionMedicineSortKey.sortKeyMap);
 
     final QPrescriptionMedicine pe = QPrescriptionMedicine.prescriptionMedicine;
-    final QPrescription p = QPrescription.prescription;
+    final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionMedicine> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionMedicine.class));
     var prescriptionMedicineList = querydsl.applySorting(pageable.getSort(), query)
@@ -100,7 +99,7 @@ public class PrescriptionMedicineService {
     Predicate predicate = getPrescriptionMedicinePredicate(searchDto);
 
     final QPrescriptionMedicine pe = QPrescriptionMedicine.prescriptionMedicine;
-    final QPrescription p = QPrescription.prescription;
+    final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionMedicine> query = new JPAQuery<>(entityManager);
 
     var prescriptionMedicineList = query.from(pe)

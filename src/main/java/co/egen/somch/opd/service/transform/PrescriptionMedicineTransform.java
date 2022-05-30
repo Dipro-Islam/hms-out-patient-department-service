@@ -1,7 +1,6 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.opd.dto.PrescriptionDto;
-import co.egen.somch.opd.dto.PrescriptionMedicineDto;
 import co.egen.somch.opd.entity.PrescriptionMedicine;
 
 import java.util.Objects;

@@ -61,7 +61,7 @@ public class TemplateSetupDetailService {
     entityValidationService.validateTemplateSetupDetail(id);
 
     final QTemplateSetupDetail tsd = QTemplateSetupDetail.templateSetupDetail;
-    final QTemplateSetup ts = QTemplateSetup.templateSetup;
+    final QTemplateSetup ts = new QTemplateSetup("ts");
     final JPAQuery<TemplateSetupDetail> query = new JPAQuery<>(entityManager);
 
     var templateSetupDetail = query.from(tsd)
@@ -78,7 +78,7 @@ public class TemplateSetupDetailService {
     Pageable pageable = getPageable(searchDto, TemplateSetupDetailSortKey.sortKeyMap);
 
     final QTemplateSetupDetail tsd = QTemplateSetupDetail.templateSetupDetail;
-    final QTemplateSetup ts = QTemplateSetup.templateSetup;
+    final QTemplateSetup ts = new QTemplateSetup("ts");
     final JPAQuery<TemplateSetupDetail> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(TemplateSetupDetail.class));
     var templateSetupDetailList = querydsl.applySorting(pageable.getSort(), query)
@@ -100,7 +100,7 @@ public class TemplateSetupDetailService {
     Predicate predicate = getTemplateSetupDetailPredicate(searchDto);
 
     final QTemplateSetupDetail tsd = QTemplateSetupDetail.templateSetupDetail;
-    final QTemplateSetup ts = QTemplateSetup.templateSetup;
+    final QTemplateSetup ts = new QTemplateSetup("ts");
     final JPAQuery<TemplateSetupDetail> query = new JPAQuery<>(entityManager);
 
     var templateSetupDetailList = query.from(tsd)

@@ -62,9 +62,9 @@ public class PrescriptionService {
     entityValidationService.validatePrescription(id);
 
     final QPrescription p = QPrescription.prescription;
-    final QAppointment ap = QAppointment.appointment;
-    final QPrescription co = QPrescription.prescription;
-    final QPrescription rf = QPrescription.prescription;
+    final QAppointment ap = new QAppointment("ap");
+    final QPrescription co = new QPrescription("co");
+    final QPrescription rf = new QPrescription("rf");
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
 
     var prescription = query.from(p)
@@ -83,9 +83,9 @@ public class PrescriptionService {
     Pageable pageable = getPageable(searchDto, PrescriptionSortKey.sortKeyMap);
 
     final QPrescription p = QPrescription.prescription;
-    final QAppointment ap = QAppointment.appointment;
-    final QPrescription co = QPrescription.prescription;
-    final QPrescription rf = QPrescription.prescription;
+    final QAppointment ap = new QAppointment("ap");
+    final QPrescription co = new QPrescription("co");
+    final QPrescription rf = new QPrescription("rf");
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Prescription.class));
     var prescriptionList = querydsl.applySorting(pageable.getSort(), query)
@@ -109,9 +109,9 @@ public class PrescriptionService {
     Predicate predicate = getPrescriptionPredicate(searchDto);
 
     final QPrescription p = QPrescription.prescription;
-    final QAppointment ap = QAppointment.appointment;
-    final QPrescription co = QPrescription.prescription;
-    final QPrescription rf = QPrescription.prescription;
+    final QAppointment ap = new QAppointment("ap");
+    final QPrescription co = new QPrescription("co");
+    final QPrescription rf = new QPrescription("rf");
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
 
     var prescriptionList = query.from(p)

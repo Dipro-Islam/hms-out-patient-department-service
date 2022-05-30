@@ -15,26 +15,27 @@ import java.time.LocalDateTime;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class FavoriteSetupDto {
+public class PrescriptionMedicationDto {
   private String id;
-  private String name;
-  private String departmentId;
-  private String departmentName;
-  private String doctorId;
-  private String favouriteItemId;
-  private String favouriteValue;
-  private String brandNameId;
-  private String dosage;
-  private String duration;
-  private String medicineInstruction;
-  private String route;
-  private Boolean continueIndicator;
-  private Double itemQuantity;
-  private String strength;
-  private String brandNameUniqueId;
-  private String lookupId;
-  private Integer departmentStatus;
-  private String genericBarcode;
+  private String prescriptionNcId;
+  private PrescriptionDto prescriptionDto;
+  private String prescriptionId;
+  private String admissionId;
+  private String itemId;
+  private String itemName;
+  private String medicinePackTypeId;
+  private String medicinePackTypeName;
+  private String genericId;
+  private String genericName;
+  private String brandId;
+  private String brandName;
+  private String routeId;
+  private String routeName;
+  private String continueIndicator;
+  private String detailNote;
+  private Boolean mixDoseIndicator;
+  private String mixDoseReferenceId;
+  private String mixMedicationSequence;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime createdDate;

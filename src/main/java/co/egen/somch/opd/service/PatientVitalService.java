@@ -1,7 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.PatientVitalSearchDto;
-import co.egen.somch.opd.dto.PatientVitalDto;
+import co.egen.somch.opd.dto.PrescriptionPatientVitalDto;
 import co.egen.somch.opd.entity.PrescriptionPatientVital;
 import co.egen.somch.opd.entity.QPatientVital;
 import co.egen.somch.opd.entity.QPrescription;
@@ -33,7 +33,7 @@ public class PatientVitalService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
 
-  public PatientVitalDto getPatientVitalById(String id) {
+  public PrescriptionPatientVitalDto getPatientVitalById(String id) {
     entityValidationService.validatePatientVital(id);
 
     final QPatientVital pa = QPatientVital.patientVital;
@@ -46,10 +46,10 @@ public class PatientVitalService {
             .and(pa.id.eq(id)))
         .fetchFirst();
 
-    return preparePatientVitalDto(patientVital, PatientVitalDto.builder());
+    return preparePatientVitalDto(patientVital, PrescriptionPatientVitalDto.builder());
   }
 
-  public Page<PatientVitalDto> searchPatientVital(PatientVitalSearchDto searchDto) {
+  public Page<PrescriptionPatientVitalDto> searchPatientVital(PatientVitalSearchDto searchDto) {
     Predicate predicate = getPatientVitalPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PatientVitalSortKey.sortKeyMap);
 
@@ -65,14 +65,14 @@ public class PatientVitalService {
         .offset(pageable.getOffset())
         .fetch();
 
-    List<PatientVitalDto> resultList = patientVitalList.stream()
-        .map(patientVital -> preparePatientVitalDto(patientVital, PatientVitalDto.builder()))
+    List<PrescriptionPatientVitalDto> resultList = patientVitalList.stream()
+        .map(patientVital -> preparePatientVitalDto(patientVital, PrescriptionPatientVitalDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
-  public Page<PatientVitalDto> searchPatientVitalList(PatientVitalSearchDto searchDto) {
+  public Page<PrescriptionPatientVitalDto> searchPatientVitalList(PatientVitalSearchDto searchDto) {
     Predicate predicate = getPatientVitalPredicate(searchDto);
 
     final QPatientVital pa = QPatientVital.patientVital;
@@ -84,8 +84,8 @@ public class PatientVitalService {
         .where(predicate)
         .fetch();
 
-    List<PatientVitalDto> resultList = patientVitalList.stream()
-        .map(patientVital -> preparePatientVitalDto(patientVital, PatientVitalDto.builder()))
+    List<PrescriptionPatientVitalDto> resultList = patientVitalList.stream()
+        .map(patientVital -> preparePatientVitalDto(patientVital, PrescriptionPatientVitalDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

@@ -4,7 +4,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.FavoriteSetupSearchDto;
-import co.egen.somch.opd.dto.FavoriteSetupDto;
+import co.egen.somch.opd.dto.FavoriteDto;
 import co.egen.somch.opd.service.FavoriteSetupService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -29,7 +29,7 @@ public class FavoriteSetupController {
 
   @PostMapping()
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<FavoriteSetupDto>> save(@Valid @RequestBody FavoriteSetupDto favoriteSetupDto) {
+  public ResponseEntity<ApiResponse<FavoriteDto>> save(@Valid @RequestBody FavoriteDto favoriteSetupDto) {
     try {
       return responseFactory.saveResponse(
           "favorite setup save success", favoriteSetupService.saveFavoriteSetup(favoriteSetupDto));
@@ -44,7 +44,7 @@ public class FavoriteSetupController {
 
   @PutMapping("/{id}")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<FavoriteSetupDto>> update(@PathVariable("id") String id, @Valid @RequestBody FavoriteSetupDto favoriteSetupDto) {
+  public ResponseEntity<ApiResponse<FavoriteDto>> update(@PathVariable("id") String id, @Valid @RequestBody FavoriteDto favoriteSetupDto) {
     try {
       return responseFactory.updateResponse("Successfully Updated", favoriteSetupService.updateFavoriteSetupById(id, favoriteSetupDto));
     } catch (NotFoundException e) {
@@ -74,7 +74,7 @@ public class FavoriteSetupController {
 
   @GetMapping("/{id}")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<FavoriteSetupDto>> getById(@PathVariable("id") String id) {
+  public ResponseEntity<ApiResponse<FavoriteDto>> getById(@PathVariable("id") String id) {
     try {
       return responseFactory.getResponse(favoriteSetupService.getFavoriteSetupById(id));
     } catch (NotFoundException e) {
@@ -88,7 +88,7 @@ public class FavoriteSetupController {
 
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<FavoriteSetupDto>>> searchFavoriteSetup(@RequestBody FavoriteSetupSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<FavoriteDto>>> searchFavoriteSetup(@RequestBody FavoriteSetupSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(favoriteSetupService.searchFavoriteSetupPage(searchDto));

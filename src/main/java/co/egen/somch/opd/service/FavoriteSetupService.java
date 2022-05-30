@@ -1,7 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.FavoriteSetupSearchDto;
-import co.egen.somch.opd.dto.FavoriteSetupDto;
+import co.egen.somch.opd.dto.FavoriteDto;
 import co.egen.somch.opd.entity.Favorite;
 import co.egen.somch.opd.entity.QFavoriteSetup;
 import co.egen.somch.opd.service.enums.FavoriteSetupSortKey;
@@ -38,24 +38,24 @@ public class FavoriteSetupService {
   private final RegistrationSupport registrationSupport;
   private final FavoriteSetupRepository favoriteSetupRepository;
 
-  public FavoriteSetupDto getFavoriteSetupById(String id) {
+  public FavoriteDto getFavoriteSetupById(String id) {
     var favoriteSetup = entityValidationService.validateFavoriteSetup(id);
-    return prepareFavoriteSetupDto(favoriteSetup, FavoriteSetupDto.builder());
+    return prepareFavoriteSetupDto(favoriteSetup, FavoriteDto.builder());
   }
 
-  public FavoriteSetupDto saveFavoriteSetup(FavoriteSetupDto favoriteSetupDto) {
+  public FavoriteDto saveFavoriteSetup(FavoriteDto favoriteSetupDto) {
     String departmentName = registrationSupport.getDepartmentName(favoriteSetupDto.getDepartmentId());
     favoriteSetupDto.setDepartmentName(departmentName);
     Favorite favoriteSetup = prepareFavoriteSetup(Favorite.builder(), favoriteSetupDto);
     favoriteSetup = favoriteSetupRepository.save(favoriteSetup);
-    return prepareFavoriteSetupDto(favoriteSetup, FavoriteSetupDto.builder());
+    return prepareFavoriteSetupDto(favoriteSetup, FavoriteDto.builder());
   }
 
-  public FavoriteSetupDto updateFavoriteSetupById(String id, FavoriteSetupDto favoriteSetupDto) {
+  public FavoriteDto updateFavoriteSetupById(String id, FavoriteDto favoriteSetupDto) {
     Favorite favoriteSetup = entityValidationService.validateFavoriteSetup(id);
     favoriteSetupDto.setDepartmentName(registrationSupport.getDepartmentName(favoriteSetupDto.getDepartmentId()));
     prepareFavoriteSetup(favoriteSetup, favoriteSetupDto);
-    return prepareFavoriteSetupDto(favoriteSetupRepository.save(favoriteSetup), FavoriteSetupDto.builder());
+    return prepareFavoriteSetupDto(favoriteSetupRepository.save(favoriteSetup), FavoriteDto.builder());
   }
 
   public void disableFavoriteSetup(String id) {
@@ -66,21 +66,21 @@ public class FavoriteSetupService {
     }
   }
 
-  public Page<FavoriteSetupDto> searchFavoriteSetupPage(FavoriteSetupSearchDto searchDto) {
+  public Page<FavoriteDto> searchFavoriteSetupPage(FavoriteSetupSearchDto searchDto) {
     Predicate predicate = getFavoriteSetupPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, FavoriteSetupSortKey.sortKeyMap);
 
     new Querydsl(entityManager, (new PathBuilderFactory()).create(Favorite.class));
     var favoriteSetupList = favoriteSetupRepository.findAll(predicate, pageable);
 
-    List<FavoriteSetupDto> resultList = favoriteSetupList.stream()
-        .map(favoriteSetup -> prepareFavoriteSetupDto(favoriteSetup, FavoriteSetupDto.builder()))
+    List<FavoriteDto> resultList = favoriteSetupList.stream()
+        .map(favoriteSetup -> prepareFavoriteSetupDto(favoriteSetup, FavoriteDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, favoriteSetupRepository.count(predicate));
   }
 
-  public Page<FavoriteSetupDto> searchFavoriteSetupList(FavoriteSetupSearchDto searchDto) {
+  public Page<FavoriteDto> searchFavoriteSetupList(FavoriteSetupSearchDto searchDto) {
     Predicate predicate = getFavoriteSetupPredicate(searchDto);
 
     final QFavoriteSetup fs = QFavoriteSetup.favoriteSetup;
@@ -90,8 +90,8 @@ public class FavoriteSetupService {
         .where(predicate)
         .fetch();
 
-    List<FavoriteSetupDto> resultList = favoriteSetupList.stream()
-        .map(favoriteSetup -> prepareFavoriteSetupDto(favoriteSetup, FavoriteSetupDto.builder()))
+    List<FavoriteDto> resultList = favoriteSetupList.stream()
+        .map(favoriteSetup -> prepareFavoriteSetupDto(favoriteSetup, FavoriteDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

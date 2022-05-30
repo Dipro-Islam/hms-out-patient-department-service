@@ -4,7 +4,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PatientAllergySearchDto;
-import co.egen.somch.opd.dto.PatientAllergyDto;
+import co.egen.somch.opd.dto.PrescriptionAllergyDto;
 import co.egen.somch.opd.service.PatientAllergyService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -28,7 +28,7 @@ public class PatientAllergyController {
 
   @GetMapping("/{id}")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<PatientAllergyDto>> getById(@PathVariable("id") String id) {
+  public ResponseEntity<ApiResponse<PrescriptionAllergyDto>> getById(@PathVariable("id") String id) {
     try {
       return responseFactory.getResponse(patientAllergyService.getPatientAllergyById(id));
     } catch (NotFoundException e) {
@@ -42,7 +42,7 @@ public class PatientAllergyController {
 
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<PatientAllergyDto>>> searchPatientAllergy(@RequestBody PatientAllergySearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<PrescriptionAllergyDto>>> searchPatientAllergy(@RequestBody PatientAllergySearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(patientAllergyService.searchPatientAllergy(searchDto));
