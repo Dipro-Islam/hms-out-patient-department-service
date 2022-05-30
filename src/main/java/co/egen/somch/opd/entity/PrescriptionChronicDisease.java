@@ -11,7 +11,7 @@ import org.hibernate.annotations.GenericGenerator;
 import javax.persistence.*;
 
 @Entity
-@Table(name = "opd_patient_chronic_disease")
+@Table(name = "opd_prescription_chronic_disease")
 @Data
 @Builder
 @Accessors(chain = true)
@@ -25,7 +25,7 @@ public class PrescriptionChronicDisease extends Auditable {
   private String id;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_patient_chronic_disease_prescription_id"))
+  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_chronic_disease_prescription_id"))
   private Prescription prescription;
 
   @Column(name = "prescription_id", insertable = false, updatable = false)

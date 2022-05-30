@@ -52,7 +52,8 @@ public class DrugDiseaseInteraction extends Auditable {
     @Column(name = "severity_text")
     private String severityText ;
 
-  @OneToMany(mappedBy = "drugDiseaseInteraction", fetch = FetchType.LAZY)
+ /* @OneToMany(mappedBy = "drugDiseaseInteraction", fetch = FetchType.LAZY)
   private List<PatientDrugDiseasesInteraction> patientDrugDiseasesInteractionList;
+*/
 
 }

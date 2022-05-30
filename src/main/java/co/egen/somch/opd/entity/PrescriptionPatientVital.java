@@ -86,8 +86,11 @@ public class PrescriptionPatientVital extends Auditable {
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime bloodGlucoseTime;
 
-  @Column(name = "blood_glucose_measurement_unit")
-  private String bloodGlucoseMeasurementUnit;//lookup
+  @Column(name = "blood_glucose_measurement_unit_id")
+  private String bloodGlucoseMeasurementUnitId;//lookup
+
+  @Column(name = "blood_glucose_measurement_unit_name")
+  private String bloodGlucoseMeasurementUnitName;//lookup
 
   @Column(name = "heart_rate")
   private Integer heartRate;

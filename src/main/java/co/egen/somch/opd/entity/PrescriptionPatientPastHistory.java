@@ -25,7 +25,7 @@ public class PrescriptionPatientPastHistory extends Auditable {
   private String id;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_past_history_prescription_id"))
+  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_patient_past_history_prescription_id"))
   private Prescription prescription;
 
   @Column(name = "prescription_id", insertable = false, updatable = false)

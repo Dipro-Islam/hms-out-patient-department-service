@@ -37,8 +37,8 @@ public class DynamicGroup extends Auditable {
   @Column(name = "dynamic_group_type")
   private String dynamicGroupType;
 
-  @OneToMany(mappedBy = "dynamicGroup", fetch = FetchType.LAZY)
-  private List<PhysicalFinding> physicalFindingList;
+/*  @OneToMany(mappedBy = "dynamicGroup", fetch = FetchType.LAZY)
+  private List<PhysicalFinding> physicalFindingList;*/
 
   @OneToMany(mappedBy = "dynamicGroup", fetch = FetchType.LAZY)
   private List<DynamicGroupDetail> dynamicGroupDetailList;

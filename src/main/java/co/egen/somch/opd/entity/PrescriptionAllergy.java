@@ -63,7 +63,7 @@ public class PrescriptionAllergy extends Auditable {
   @Column(name = "allergy_severity_name")
   private String allergySeverityName; //lookup
 
-  @Column(name = "allergy_type")
+  @Column(name = "allergy_type" , nullable = false)
   @Enumerated(EnumType.STRING)
   private AllergyType allergyType;
 
