@@ -3,12 +3,12 @@ package co.egen.somch.opd.service.transform;
 import co.egen.somch.opd.dto.AllergySetupDto;
 import co.egen.somch.opd.dto.PatientAllergyDto;
 import co.egen.somch.opd.dto.PrescriptionDto;
-import co.egen.somch.opd.entity.PatientAllergy;
+import co.egen.somch.opd.entity.PrescriptionAllergy;
 
 import java.util.Objects;
 
 public class PatientAllergyTransform {
-  public static PatientAllergyDto preparePatientAllergyDto(PatientAllergy patientAllergy, PatientAllergyDto.PatientAllergyDtoBuilder builderDto) {
+  public static PatientAllergyDto preparePatientAllergyDto(PrescriptionAllergy patientAllergy, PatientAllergyDto.PatientAllergyDtoBuilder builderDto) {
     return builderDto
         .id(patientAllergy.getId())
         .patientId(patientAllergy.getPatientId())

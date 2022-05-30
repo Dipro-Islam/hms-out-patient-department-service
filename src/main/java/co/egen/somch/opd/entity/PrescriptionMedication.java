@@ -9,6 +9,7 @@ import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
+import java.util.List;
 
 @Entity
 @Table(name = "opd_prescription_medication")
@@ -17,7 +18,7 @@ import javax.persistence.*;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class PatientMedication extends Auditable {
+public class PrescriptionMedication extends Auditable {
 
   @Id
   @GeneratedValue(generator = "uuid")
@@ -37,54 +38,53 @@ public class PatientMedication extends Auditable {
   @Column(name = "admission_id")
   private String admissionId;
 
-  @Column(name = "type_id")
-  private String typeId; //lookup
+  @Column(name = "item_id")
+  private String itemId;//lookup
 
-  @Column(name = "type_name")
-  private String typeName; //lookup
+  @Column(name = "item_name")
+  private String itemName;//lookup
 
-  @Column(name = "generic_id")
-  private String generic_id; //setup
+  @Column(name = "medicine_pack_type_id")
+  private String medicinePackTypeId;
+
+  @Column(name = "medicine_pack_type_name")
+  private String medicinePackTypeName;
+
+  @Column(name = "generic_Id")
+  private String genericId;
 
   @Column(name = "generic_name")
-  private String generic_name; //setup
+  private String genericName;
 
   @Column(name = "brand_id")
-  private String brand_id; //setup
+  private String brandId;
 
   @Column(name = "brand_name")
-  private String brand_name; //setup
+  private String brandName;
 
   @Column(name = "route_id")
-  private String routeId; //lookup
+  private String routeId;
 
   @Column(name = "route_name")
-  private String routeName; //lookup
+  private String routeName;
 
-  @Column(name = "dose_id")
-  private String doseId; //lookup
+  @Column(name = "continue_indicator")
+  private Boolean continueIndicator;
 
-  @Column(name = "dose_name")
-  private String doseName; //lookup
+  @Column(name = "detail_note")
+  @Lob
+  private String detailNote;
 
-  @Column(name = "duration_id")
-  private String durationId; //lookup
+  @Column(name = "mix_dose_indicator")
+  private Boolean mixDoseIndicator;
 
-  @Column(name = "duration_name")
-  private String durationName; //lookup
+  @Column(name = "mix_dose_reference_id")
+  private String mixDoseReferenceId;
 
-  @Column(name = "quantity_id")
-  private String quantityId; //lookup
+  @Column(name = "mix_medication_sequence")
+  private String mixMedicationSequence;
 
-  @Column(name = "quantityName")
-  private String quantityName; //lookup
+  @OneToMany(mappedBy = "prescriptionMedication", fetch = FetchType.LAZY)
+  private List<PrescriptionMedicationDose> prescriptionMedicationDoseList;
 
-  @Column(name = "instruction_id")
-  private String instructionId; //lookup
-
-  @Column(name = "instruction_name")
-  private String instructionName; //lookup
-
-  @Column(name = "continue_ind")
-  private Boolean continue_ind;
 }

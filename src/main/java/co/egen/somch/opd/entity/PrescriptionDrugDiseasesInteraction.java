@@ -1,5 +1,5 @@
 package co.egen.somch.opd.entity;
-
+/*
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -18,8 +18,8 @@ import java.time.LocalDate;
 @Builder
 @Accessors(chain = true)
 @NoArgsConstructor
-@AllArgsConstructor
-public class PatientDrugDiseasesInteraction extends Auditable {
+@AllArgsConstructor*/
+/*public class PrescriptionDrugDiseasesInteraction extends Auditable {
 
     @Id
     @GeneratedValue(generator = "uuid")
@@ -80,4 +80,4 @@ public class PatientDrugDiseasesInteraction extends Auditable {
     @Column(name = "severity_indicator")
     private String severityIndicator;
 
-}
+}*/

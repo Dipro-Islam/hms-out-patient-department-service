@@ -1,0 +1,100 @@
+package co.egen.somch.opd.entity;
+
+
+import co.egen.somch.opd.enums.HeightType;
+import co.egen.somch.opd.enums.PulseType;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.experimental.Accessors;
+import org.hibernate.annotations.GenericGenerator;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import javax.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "opd_prescription_patient_vital")
+@Data
+@Builder
+@Accessors(chain = true)
+@NoArgsConstructor
+@AllArgsConstructor
+public class PrescriptionPatientVital extends Auditable {
+
+  @Id
+  @GeneratedValue(generator = "uuid")
+  @GenericGenerator(name = "uuid", strategy = "uuid2")
+  private String id;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_patient_vital_prescription_id"))
+  private Prescription prescription;
+
+  @Column(name = "prescription_id", insertable = false, updatable = false)
+  private String prescriptionId;
+
+  @Column(name = "prescription_nc_id")
+  private String prescriptionNcId;
+
+  @Column(name = "admission_id")
+  private String admissionId;
+
+  @Column(name = "height_cm")
+  private String heightCm;
+
+  @Column(name = "height_type")
+  @Enumerated(EnumType.STRING)
+  private HeightType heightType;
+
+  @Column(name = "weight")
+  private String weight;//kg
+
+  @Column(name = "temperature")
+  private Double temperature;// it's in :F
+
+  @Column(name = "temperature_time")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime temperatureTime;
+
+  @Column(name = "pulse_type")
+  @Enumerated(EnumType.STRING)
+  private PulseType pulseType;
+
+  @Column(name = "pulse")
+  private Integer pulse;
+
+  @Column(name = "blood_pressure_sys")
+  private Double bloodPressureSys;//high
+
+  @Column(name = "blood_pressure_dia")
+  private Double bloodPressureDia;//low
+
+  @Column(name = "blood_pressure_time")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime bloodPressureTime;
+
+  @Column(name = "blood_glucose_value")
+  private Double bloodGlucoseValue;
+
+  @Column(name = "blood_glucose_time")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime bloodGlucoseTime;
+
+  @Column(name = "blood_glucose_measurement_unit")
+  private String bloodGlucoseMeasurementUnit;//lookup
+
+  @Column(name = "heart_rate")
+  private Integer heartRate;
+
+  @Column(name = "heart_rate_time")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime heartRateTime;
+
+}

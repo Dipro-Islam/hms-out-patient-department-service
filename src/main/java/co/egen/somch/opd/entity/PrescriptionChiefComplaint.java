@@ -11,13 +11,13 @@ import org.hibernate.annotations.GenericGenerator;
 import javax.persistence.*;
 
 @Entity
-@Table(name = "opd_patient_advice")
+@Table(name = "opd_prescription_chief_complaint")
 @Data
 @Builder
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class PatientAdvice extends Auditable {
+public class PrescriptionChiefComplaint extends Auditable {
 
   @Id
   @GeneratedValue(generator = "uuid")
@@ -25,7 +25,7 @@ public class PatientAdvice extends Auditable {
   private String id;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_patient_advice_prescription_id"))
+  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_chief_complaint_prescription_id"))
   private Prescription prescription;
 
   @Column(name = "prescription_id", insertable = false, updatable = false)
@@ -37,9 +37,18 @@ public class PatientAdvice extends Auditable {
   @Column(name = "admission_id")
   private String admissionId;
 
-  @Column(name = "advice_id")
-  private String adviceId; //lookup
+  @Column(name = "chief_complaint_id")
+  private String chiefComplaintId; //lookup
 
-  @Column(name = "advice")
-  private String advice; //lookup
+  @Column(name = "chief_complaint")
+  private String chiefComplaint; //lookup
+
+  @Column(name = "duration")
+  private Double duration;
+
+  @Column(name = "duration_unit_id")
+  private String duration_unit_id; //lookup
+
+  @Column(name = "duration_unit")
+  private String duration_unit; //lookup
 }
