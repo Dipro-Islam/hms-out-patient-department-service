@@ -2,7 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.PatientVitalSearchDto;
 import co.egen.somch.opd.dto.PatientVitalDto;
-import co.egen.somch.opd.entity.PatientVital;
+import co.egen.somch.opd.entity.PrescriptionPatientVital;
 import co.egen.somch.opd.entity.QPatientVital;
 import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.service.enums.PatientVitalSortKey;
@@ -38,7 +38,7 @@ public class PatientVitalService {
 
     final QPatientVital pa = QPatientVital.patientVital;
     final QPrescription p = new QPrescription("p");
-    final JPAQuery<PatientVital> query = new JPAQuery<>(entityManager);
+    final JPAQuery<PrescriptionPatientVital> query = new JPAQuery<>(entityManager);
 
     var patientVital = query.from(pa)
         .leftJoin(pa.prescription, p)
@@ -55,8 +55,8 @@ public class PatientVitalService {
 
     final QPatientVital pa = QPatientVital.patientVital;
     final QPrescription p = new QPrescription("p");
-    final JPAQuery<PatientVital> query = new JPAQuery<>(entityManager);
-    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PatientVital.class));
+    final JPAQuery<PrescriptionPatientVital> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionPatientVital.class));
     var patientVitalList = querydsl.applySorting(pageable.getSort(), query)
         .from(pa)
         .leftJoin(pa.prescription, p)
@@ -77,7 +77,7 @@ public class PatientVitalService {
 
     final QPatientVital pa = QPatientVital.patientVital;
     final QPrescription p = new QPrescription("p");
-    final JPAQuery<PatientVital> query = new JPAQuery<>(entityManager);
+    final JPAQuery<PrescriptionPatientVital> query = new JPAQuery<>(entityManager);
 
     var patientVitalList = query.from(pa)
         .leftJoin(pa.prescription, p)

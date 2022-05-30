@@ -1,5 +1,5 @@
 package co.egen.somch.opd.entity;
-
+/*
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -7,8 +7,9 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
-import javax.persistence.*;
+import javax.persistence.*;*/
 
+/*
 
 @Entity
 @Table(name = "opd_physical_finding_info")
@@ -17,7 +18,7 @@ import javax.persistence.*;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class PhysicalFinding extends Auditable {
+public class PrescriptionPhysicalFinding extends Auditable {
 
   @Id
   @GeneratedValue(generator = "uuid")
@@ -79,3 +80,4 @@ public class PhysicalFinding extends Auditable {
   private String otherValue;
 
 }
+*/

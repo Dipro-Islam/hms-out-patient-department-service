@@ -2,7 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.PatientAllergySearchDto;
 import co.egen.somch.opd.dto.PatientAllergyDto;
-import co.egen.somch.opd.entity.PatientAllergy;
+import co.egen.somch.opd.entity.PrescriptionAllergy;
 import co.egen.somch.opd.entity.QAllergySetup;
 import co.egen.somch.opd.entity.QPatientAllergy;
 import co.egen.somch.opd.entity.QPrescription;
@@ -40,7 +40,7 @@ public class PatientAllergyService {
     final QPatientAllergy pa = QPatientAllergy.patientAllergy;
     final QPrescription p = new QPrescription("p");
     final QAllergySetup as = new QAllergySetup("as");
-    final JPAQuery<PatientAllergy> query = new JPAQuery<>(entityManager);
+    final JPAQuery<PrescriptionAllergy> query = new JPAQuery<>(entityManager);
 
     var patientAllergy = query.from(pa)
         .leftJoin(pa.prescription, p)
@@ -59,8 +59,8 @@ public class PatientAllergyService {
     final QPatientAllergy pa = QPatientAllergy.patientAllergy;
     final QPrescription p = new QPrescription("p");
     final QAllergySetup as = new QAllergySetup("as");
-    final JPAQuery<PatientAllergy> query = new JPAQuery<>(entityManager);
-    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PatientAllergy.class));
+    final JPAQuery<PrescriptionAllergy> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionAllergy.class));
     var patientAllergyList = querydsl.applySorting(pageable.getSort(), query)
         .from(pa)
         .leftJoin(pa.prescription, p)
@@ -83,7 +83,7 @@ public class PatientAllergyService {
     final QPatientAllergy pa = QPatientAllergy.patientAllergy;
     final QPrescription p = new QPrescription("p");
     final QAllergySetup as = new QAllergySetup("as");
-    final JPAQuery<PatientAllergy> query = new JPAQuery<>(entityManager);
+    final JPAQuery<PrescriptionAllergy> query = new JPAQuery<>(entityManager);
 
     var patientAllergyList = query.from(pa)
         .leftJoin(pa.prescription, p)

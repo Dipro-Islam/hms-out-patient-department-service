@@ -2,7 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.FavoriteSetupSearchDto;
 import co.egen.somch.opd.dto.FavoriteSetupDto;
-import co.egen.somch.opd.entity.FavoriteSetup;
+import co.egen.somch.opd.entity.Favorite;
 import co.egen.somch.opd.entity.QFavoriteSetup;
 import co.egen.somch.opd.service.enums.FavoriteSetupSortKey;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
@@ -46,20 +46,20 @@ public class FavoriteSetupService {
   public FavoriteSetupDto saveFavoriteSetup(FavoriteSetupDto favoriteSetupDto) {
     String departmentName = registrationSupport.getDepartmentName(favoriteSetupDto.getDepartmentId());
     favoriteSetupDto.setDepartmentName(departmentName);
-    FavoriteSetup favoriteSetup = prepareFavoriteSetup(FavoriteSetup.builder(), favoriteSetupDto);
+    Favorite favoriteSetup = prepareFavoriteSetup(Favorite.builder(), favoriteSetupDto);
     favoriteSetup = favoriteSetupRepository.save(favoriteSetup);
     return prepareFavoriteSetupDto(favoriteSetup, FavoriteSetupDto.builder());
   }
 
   public FavoriteSetupDto updateFavoriteSetupById(String id, FavoriteSetupDto favoriteSetupDto) {
-    FavoriteSetup favoriteSetup = entityValidationService.validateFavoriteSetup(id);
+    Favorite favoriteSetup = entityValidationService.validateFavoriteSetup(id);
     favoriteSetupDto.setDepartmentName(registrationSupport.getDepartmentName(favoriteSetupDto.getDepartmentId()));
     prepareFavoriteSetup(favoriteSetup, favoriteSetupDto);
     return prepareFavoriteSetupDto(favoriteSetupRepository.save(favoriteSetup), FavoriteSetupDto.builder());
   }
 
   public void disableFavoriteSetup(String id) {
-    FavoriteSetup favoriteSetup = entityValidationService.validateFavoriteSetup(id);
+    Favorite favoriteSetup = entityValidationService.validateFavoriteSetup(id);
     if (Objects.nonNull(favoriteSetup)) {
       favoriteSetup.setEnabled(false);
       favoriteSetupRepository.save(favoriteSetup);
@@ -70,7 +70,7 @@ public class FavoriteSetupService {
     Predicate predicate = getFavoriteSetupPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, FavoriteSetupSortKey.sortKeyMap);
 
-    new Querydsl(entityManager, (new PathBuilderFactory()).create(FavoriteSetup.class));
+    new Querydsl(entityManager, (new PathBuilderFactory()).create(Favorite.class));
     var favoriteSetupList = favoriteSetupRepository.findAll(predicate, pageable);
 
     List<FavoriteSetupDto> resultList = favoriteSetupList.stream()
@@ -84,7 +84,7 @@ public class FavoriteSetupService {
     Predicate predicate = getFavoriteSetupPredicate(searchDto);
 
     final QFavoriteSetup fs = QFavoriteSetup.favoriteSetup;
-    final JPAQuery<FavoriteSetup> query = new JPAQuery<>(entityManager);
+    final JPAQuery<Favorite> query = new JPAQuery<>(entityManager);
 
     var favoriteSetupList = query.from(fs)
         .where(predicate)

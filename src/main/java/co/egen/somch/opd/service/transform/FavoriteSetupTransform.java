@@ -1,10 +1,10 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.opd.dto.FavoriteSetupDto;
-import co.egen.somch.opd.entity.FavoriteSetup;
+import co.egen.somch.opd.entity.Favorite;
 
 public class FavoriteSetupTransform {
-  public static FavoriteSetupDto prepareFavoriteSetupDto(FavoriteSetup favoriteSetup, FavoriteSetupDto.FavoriteSetupDtoBuilder builderDto) {
+  public static FavoriteSetupDto prepareFavoriteSetupDto(Favorite favoriteSetup, FavoriteSetupDto.FavoriteSetupDtoBuilder builderDto) {
     return builderDto
         .id(favoriteSetup.getId())
         .name(favoriteSetup.getName())
@@ -30,7 +30,7 @@ public class FavoriteSetupTransform {
         .build();
   }
 
-  public static FavoriteSetup prepareFavoriteSetup(FavoriteSetup.FavoriteSetupBuilder builder, FavoriteSetupDto favoriteSetupDto) {
+  public static Favorite prepareFavoriteSetup(Favorite.FavoriteSetupBuilder builder, FavoriteSetupDto favoriteSetupDto) {
     return builder
         .name(favoriteSetupDto.getName())
         .departmentId(favoriteSetupDto.getDepartmentId())
@@ -53,7 +53,7 @@ public class FavoriteSetupTransform {
         .build();
   }
 
-  public static void prepareFavoriteSetup(FavoriteSetup favoriteSetup, FavoriteSetupDto favoriteSetupDto) {
+  public static void prepareFavoriteSetup(Favorite favoriteSetup, FavoriteSetupDto favoriteSetupDto) {
     favoriteSetup.setName(favoriteSetupDto.getName());
     favoriteSetup.setDepartmentId(favoriteSetupDto.getDepartmentId());
     favoriteSetup.setDepartmentName(favoriteSetupDto.getDepartmentName());
