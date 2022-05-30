@@ -43,5 +43,4 @@ public class PrescriptionProcedure extends Auditable {
   @Column(name = "procedure_name")
   private String procedureName; //lookup
 
-
 }

@@ -44,6 +44,6 @@ public class DynamicGroupDetailRelation extends Auditable {
   @Column(name = "default_indicator")
   private Boolean defaultIndicator;
 
-  @OneToMany(mappedBy = "dynamicGroupDetailRelation", fetch = FetchType.LAZY)
-  private List<PhysicalFinding> physicalFindingList;
+/*  @OneToMany(mappedBy = "dynamicGroupDetailRelation", fetch = FetchType.LAZY)
+  private List<PhysicalFinding> physicalFindingList;*/
 }

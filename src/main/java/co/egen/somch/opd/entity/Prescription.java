@@ -149,6 +149,26 @@ public class Prescription extends Auditable {
   @Column(name = "followup_duration_unit_name")
   private String followupDurationUnitName; //lookup
 
+  @Column(name = "family_history")
+  @Lob
+  private String familyHistory;
+
+  @Column(name = "drug_history")
+  @Lob
+  private String drugHistory;
+
+  @Column(name = "personal_history")
+  @Lob
+  private String personalHistory;
+
+  @Column(name = "travel_history")
+  @Lob
+  private String travelHistory;
+
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PrescriptionAdvice> prescriptionAdviceList;
+
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionEye> prescriptionEyeList;
 
@@ -157,5 +177,29 @@ public class Prescription extends Auditable {
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionAllergy> prescriptionAllergyList;
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PrescriptionChiefComplaint> prescriptionChiefComplaintList;
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PrescriptionChronicDisease> prescriptionChronicDiseaseList;
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PrescriptionDiagnosis> prescriptionDiagnosisList;
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PrescriptionDose> prescriptionDoseList;
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PrescriptionInvestigation> prescriptionInvestigationList;
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PrescriptionMedication> prescriptionMedicationList;
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PrescriptionPatientPastHistory> prescriptionPatientPastHistoryList;
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PrescriptionProcedure> prescriptionProcedureList;
 
 }

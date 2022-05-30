@@ -54,8 +54,8 @@ public class DynamicGroupDetail extends Auditable {
   @Column(name = "parent_id", insertable = false, updatable = false)
   private String parentDynamicGroupDetailId;
 
-  @OneToMany(mappedBy = "dynamicGroupDetail", fetch = FetchType.LAZY)
-  private List<PhysicalFinding> physicalFindingList;
+/*  @OneToMany(mappedBy = "dynamicGroupDetail", fetch = FetchType.LAZY)
+  private List<PhysicalFinding> physicalFindingList;*/
 
   @OneToMany(mappedBy = "dynamicGroupDetail", fetch = FetchType.LAZY)
   private List<DynamicGroupDetailRelation> dynamicGroupDetailRelationList;
