@@ -15,23 +15,16 @@ import java.time.LocalDateTime;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class PhysicalFindingDto {
+public class PrescriptionChronicDiseaseDto {
   private String id;
   private PrescriptionDto prescriptionDto;
   private String prescriptionId;
+  private String prescriptionNcId;
   private String admissionId;
-  private DynamicGroupDto dynamicGroupDto;
-  private String dynamicGroupId;
-  private String dynamicGroupName;
-  private DynamicGroupDetailDto dynamicGroupDetailDto;
-  private String dynamicGroupDetailId;
-  private String dynamicGroupDetailName;
-  private DynamicGroupDetailRelationDto dynamicGroupDetailRelationDto;
-  private String dynamicGroupDetailRelationId;
-  private String dynamicGroupDetailRelationName;
-  private String serialNo;
-  private String eyeIndicator;
-  private String otherValue;
+  private String chronicDiseaseId; //lookup
+  private String chronicDiseaseName; //lookup
+  private String chronicDiseaseSeverityId; //lookup
+  private String chronicDiseaseSeverityName; //lookup
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime createdDate;

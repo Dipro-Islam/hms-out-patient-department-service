@@ -1,7 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.PatientAllergySearchDto;
-import co.egen.somch.opd.dto.PatientAllergyDto;
+import co.egen.somch.opd.dto.PrescriptionAllergyDto;
 import co.egen.somch.opd.entity.PrescriptionAllergy;
 import co.egen.somch.opd.entity.QAllergySetup;
 import co.egen.somch.opd.entity.QPatientAllergy;
@@ -34,7 +34,7 @@ public class PatientAllergyService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
 
-  public PatientAllergyDto getPatientAllergyById(String id) {
+  public PrescriptionAllergyDto getPatientAllergyById(String id) {
     entityValidationService.validatePatientAllergy(id);
 
     final QPatientAllergy pa = QPatientAllergy.patientAllergy;
@@ -49,10 +49,10 @@ public class PatientAllergyService {
             .and(pa.id.eq(id)))
         .fetchFirst();
 
-    return preparePatientAllergyDto(patientAllergy, PatientAllergyDto.builder());
+    return preparePatientAllergyDto(patientAllergy, PrescriptionAllergyDto.builder());
   }
 
-  public Page<PatientAllergyDto> searchPatientAllergy(PatientAllergySearchDto searchDto) {
+  public Page<PrescriptionAllergyDto> searchPatientAllergy(PatientAllergySearchDto searchDto) {
     Predicate predicate = getPatientAllergyPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PatientAllergySortKey.sortKeyMap);
 
@@ -70,14 +70,14 @@ public class PatientAllergyService {
         .offset(pageable.getOffset())
         .fetch();
 
-    List<PatientAllergyDto> resultList = patientAllergyList.stream()
-        .map(patientAllergy -> preparePatientAllergyDto(patientAllergy, PatientAllergyDto.builder()))
+    List<PrescriptionAllergyDto> resultList = patientAllergyList.stream()
+        .map(patientAllergy -> preparePatientAllergyDto(patientAllergy, PrescriptionAllergyDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
-  public Page<PatientAllergyDto> searchPatientAllergyList(PatientAllergySearchDto searchDto) {
+  public Page<PrescriptionAllergyDto> searchPatientAllergyList(PatientAllergySearchDto searchDto) {
     Predicate predicate = getPatientAllergyPredicate(searchDto);
 
     final QPatientAllergy pa = QPatientAllergy.patientAllergy;
@@ -91,8 +91,8 @@ public class PatientAllergyService {
         .where(predicate)
         .fetch();
 
-    List<PatientAllergyDto> resultList = patientAllergyList.stream()
-        .map(patientAllergy -> preparePatientAllergyDto(patientAllergy, PatientAllergyDto.builder()))
+    List<PrescriptionAllergyDto> resultList = patientAllergyList.stream()
+        .map(patientAllergy -> preparePatientAllergyDto(patientAllergy, PrescriptionAllergyDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

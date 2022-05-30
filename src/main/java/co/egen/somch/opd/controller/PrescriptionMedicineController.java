@@ -4,7 +4,6 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PrescriptionMedicineSearchDto;
-import co.egen.somch.opd.dto.PrescriptionMedicineDto;
 import co.egen.somch.opd.service.PrescriptionMedicineService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;

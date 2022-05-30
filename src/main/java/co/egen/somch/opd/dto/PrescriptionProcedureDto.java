@@ -8,7 +8,6 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Data
@@ -16,25 +15,14 @@ import java.time.LocalDateTime;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class PatientDrugDiseasesInteractionDto {
+public class PrescriptionProcedureDto {
   private String id;
-  private String patientId;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  @JsonFormat(pattern = "yyyy-MM-dd")
-  private LocalDate dateOfDrugDisease;
-  private String identifiedDoctor;
   private PrescriptionDto prescriptionDto;
   private String prescriptionId;
-  private DrugDiseaseInteractionDto drugDiseaseInteractionDto;
-  private String drugDiseaseInteractionId;
-  private String itemDetailId;
-  private String drugName;
-  private OpdLookupDetailDto opdLookupDetailDto;
-  private String opdLookupDetailId;
-  private String diseasesName;
-  private String severityText;
-  private String interactionAlertMessage;
-  private String severityIndicator;
+  private String prescriptionNcId;
+  private String admissionId;
+  private String procedureId; //lookup
+  private String procedureName; //lookup
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime createdDate;

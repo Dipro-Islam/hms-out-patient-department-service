@@ -1,5 +1,7 @@
 package co.egen.somch.opd.dto;
 
+import co.egen.somch.opd.enums.HeightType;
+import co.egen.somch.opd.enums.PulseType;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -8,6 +10,8 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import java.time.LocalDateTime;
 
 @Data
@@ -15,38 +19,37 @@ import java.time.LocalDateTime;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class PatientVitalDto {
+public class PrescriptionPatientVitalDto {
   private String id;
   private PrescriptionDto prescriptionDto;
   private String prescriptionId;
+  private String prescriptionNcId;
   private String admissionId;
-  private String heightValue;
-  private String weightValue;
-  private Double temperatureValue;
-  private Double pulseValue;
-  private Double bloodPressureValueSys;
-  private Double bloodPressureValueDia;
+  private String heightCm;
+  @Enumerated(EnumType.STRING)
+  private HeightType heightType;
+  private String weight;
+  private Double temperature;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime temperatureTime;
+  @Enumerated(EnumType.STRING)
+  private PulseType pulseType;
+  private Integer pulse;
+  private Double bloodPressureDia;
+  private Double bloodPressureSys;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime bloodPressureTime;
   private Double bloodGlucoseValue;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime bloodGlucoseTime;
   private String bloodGlucoseMeasurementUnit;
-  private String pastMedicineHistory;
   private Double heartRate;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime heartRateTime;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime temperatureValueTime;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime bloodPressureValueTime;
-  private Double bloodPressureValue;
-  private String chiefComplaintId;
-  private String chiefComplaints;
-  private String pulseType;
-  private String pulseTypeName;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime createdDate;
