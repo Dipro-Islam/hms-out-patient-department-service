@@ -11,7 +11,6 @@ import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -28,7 +27,7 @@ public class Prescription extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-  @Column(name = "prescription_nc_id")
+  @Column(name = "prescription_nc_id", nullable = false)
   private String prescriptionNcId;
 
   @ManyToOne(fetch = FetchType.LAZY)
@@ -43,57 +42,32 @@ public class Prescription extends Auditable {
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime prescriptionDate;
 
-  @Column(name = "doctor_id")
-  private String doctorId;
+  @Column(name = "prescribed_by_id")
+  private String prescribedById;
 
-  @Column(name = "doctor_name", length = 100)
-  private String doctorName;
+  @Column(name = "prescribed_by_name")
+  private String prescribedByName;
 
   @Column(name = "patient_id")
   private String patientId;
 
-  @Column(name = "patient_name", length = 100)
+  @Column(name = "patient_reg_id")
+  private String patientRegId;
+
+  @Column(name = "patient_name")
   private String patientName;
-
-  @Column(name = "dob")
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  @JsonFormat(pattern = "yyyy-MM-dd")
-  private LocalDate dob;
-
-  @Column(name = "gender", length = 30)
-  private String gender;
 
   @Column(name = "department_id")
   private String departmentId;
 
-  @Column(name = "department_name", length = 200)
+  @Column(name = "department_name")
   private String departmentName;
-
-  @Column(name = "ipd_indicator")
-  private Integer ipdIndicator;
-
-  @Column(name = "room_name", length = 200)
-  private String roomName;
 
   @Column(name = "room_id")
   private String roomId;
 
-/*
-  @Column(name = "admission_id")
-  private String admissionId;
-
-  @Column(name = "bed_id")
-  private String bedId;
-
-  @Column(name = "bed_name", length = 200)
-  private String bedName;
-
-  @Column(name = "ward_name", length = 200)
-  private String wardName;
-
-  @Column(name = "ward_id")
-  private String wardId;
-  */
+  @Column(name = "room_name")
+  private String roomName;
 
   @Column(name = "continue_indicator")
   private Integer continueIndicator;
@@ -119,31 +93,25 @@ public class Prescription extends Auditable {
   @Lob
   private String note;
 
-  @Column(name = "disposal", length = 200)
-  private String disposal;
-
   @Column(name = "referred_doctor_id")
   private String referredDoctorId;
 
-  @Column(name = "referred_doctor_name", length = 50)
+  @Column(name = "referred_doctor_name")
   private String referredDoctorName;
 
   @Column(name = "referred_department_id")
   private String referredDepartmentId;
 
-  @Column(name = "referred_department_name", length = 2000)
+  @Column(name = "referred_department_name")
   private String referredDepartmentName;
 
-  @Column(name = "diagnosis", length = 2000)
-  private String diagnosis;
+  @Column(name = "referred_hospital_name")
+  private String referredHospitalName;
 
-  @Column(name = "chief_complaints", length = 2000)
-  private String chiefComplaints;
+  @Column(name = "referred_hospital_id")
+  private String referredHospitalId;//lookup
 
-  @Column(name = "medication", length = 2000)
-  private String medication;
-
-  @Column(name = "prescription_status", nullable = false)
+  @Column(name = "prescription_status")
   @Enumerated(EnumType.STRING)
   private PrescriptionStatus prescriptionStatus;
 
@@ -152,8 +120,20 @@ public class Prescription extends Auditable {
   @Column(name = "manual_prescription_date")
   private String manualPrescriptionDate;
 
-  @Column(name = "place_of_prescription", length = 100)
+  @Column(name = "place_of_prescription")
   private String placeOfPrescription;
+
+  @Column(name = "disposal")
+  private String disposal;
+
+  @Column(name = "disposal_duration")
+  private Integer disposalDuration;
+
+  @Column(name = "disposal_duration_unit_id")
+  private String disposalDurationUnitId; //lookup
+
+  @Column(name = "disposal_duration_unit_name")
+  private String disposalDurationUnitName; //lookup
 
   @Column(name = "followup_date")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
@@ -163,45 +143,19 @@ public class Prescription extends Auditable {
   @Column(name = "followup_duration")
   private Integer followupDuration;
 
-  @Column(name = "followup_measurement_unit", length = 50)
-  private String followupMeasurementUnit;
+  @Column(name = "followup_duration_unit_id")
+  private String followupDurationUnitId; //lookup
 
-  @Column(name = "disposal_duration")
-  private Integer disposalDuration;
-
-  @Column(name = "disposal_measurement_unit", length = 50)
-  private String disposalMeasurementUnit;
-
-  @Column(name = "sms_send_indicator")
-  private Integer smsSendIndicator;
-
-  @Column(name = "referred_hospital_name")
-  private String referredHospitalName;
-
-  @Column(name = "referred_hospital_id")
-  private String referredHospitalId;
-
-  @Column(name = "care_of")
-  private String careOf;
-
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
-  private List<PrescriptionDetail> prescriptionDetailList;
-
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
-  private List<PrescriptionMedicine> prescriptionMedicineList;
+  @Column(name = "followup_duration_unit_name")
+  private String followupDurationUnitName; //lookup
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionEye> prescriptionEyeList;
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
-  private List<PhysicalFinding> physicalFindingList;
+  private List<PrescriptionPatientVital> prescriptionPatientVitalList;
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
-  private List<PatientVital> patientVitalList;
+  private List<PrescriptionAllergy> prescriptionAllergyList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
-  private List<PatientAllergy> patientAllergyList;
-
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
-  private List<PatientDrugDiseasesInteraction> patientDrugDiseasesInteractionList;
 }

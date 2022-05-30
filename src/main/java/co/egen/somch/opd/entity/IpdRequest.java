@@ -1,5 +1,5 @@
 package co.egen.somch.opd.entity;
-
+/*
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
@@ -19,9 +19,9 @@ import java.time.LocalDateTime;
 @Builder
 @Accessors(chain = true)
 @NoArgsConstructor
-@AllArgsConstructor
+@AllArgsConstructor*/
 //todo: need to rewrite the entity
-public class IpdRequest extends Auditable {
+/*public class IpdRequest extends Auditable {
 
   @Id
   @GeneratedValue(generator = "uuid")
@@ -54,4 +54,4 @@ public class IpdRequest extends Auditable {
 
   @Column(name = "note")
   private String note;
-}
+}*/

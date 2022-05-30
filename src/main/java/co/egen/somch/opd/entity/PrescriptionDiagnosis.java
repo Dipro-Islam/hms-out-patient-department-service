@@ -1,6 +1,7 @@
 package co.egen.somch.opd.entity;
 
 
+import co.egen.somch.opd.enums.DiagnosisType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -11,13 +12,13 @@ import org.hibernate.annotations.GenericGenerator;
 import javax.persistence.*;
 
 @Entity
-@Table(name = "opd_prescription_investigation")
+@Table(name = "opd_prescription_diagnosis")
 @Data
 @Builder
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class PatientInvestigation extends Auditable {
+public class PrescriptionDiagnosis extends Auditable {
 
   @Id
   @GeneratedValue(generator = "uuid")
@@ -25,7 +26,7 @@ public class PatientInvestigation extends Auditable {
   private String id;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_investigation_prescription_id"))
+  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_diagnosis_prescription_id"))
   private Prescription prescription;
 
   @Column(name = "prescription_id", insertable = false, updatable = false)
@@ -37,12 +38,13 @@ public class PatientInvestigation extends Auditable {
   @Column(name = "admission_id")
   private String admissionId;
 
-  @Column(name = "investigation_id")
-  private String investigationId; //setup
+  @Column(name = "diagnosis_id")
+  private String diagnosisId; //lookup
 
-  @Column(name = "investigation_findings")
-  private String investigationFindings; //setup
+  @Column(name = "diagnosis")
+  private String diagnosis; //lookup
 
-  @Column(name = "investigation_note")
-  private String investigationNote;
+  @Column(name = "diagnosis_type" ,nullable = false)
+  @Enumerated(EnumType.STRING)
+  private DiagnosisType diagnosisType;
 }

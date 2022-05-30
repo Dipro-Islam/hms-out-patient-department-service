@@ -91,7 +91,7 @@ public class EntityValidationService {
             .format("DrugDrugInteraction not found with id: [%s]", id)));
   }
 
-  public FavoriteSetup validateFavoriteSetup(String id) {
+  public Favorite validateFavoriteSetup(String id) {
     Objects.requireNonNull(id);
     return favoriteSetupRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
@@ -119,7 +119,7 @@ public class EntityValidationService {
             .format("PackTypeMapWithDose not found with id: [%s]", id)));
   }
 
-  public PatientAllergy validatePatientAllergy(String id) {
+  public PrescriptionAllergy validatePatientAllergy(String id) {
     Objects.requireNonNull(id);
     return patientAllergyRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
@@ -133,7 +133,7 @@ public class EntityValidationService {
             .format("PatientDrugDiseasesInteraction not found with id: [%s]", id)));
   }
 
-  public PatientVital validatePatientVital(String id) {
+  public PrescriptionPatientVital validatePatientVital(String id) {
     Objects.requireNonNull(id);
     return patientVitalRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
