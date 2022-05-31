@@ -152,3 +152,14 @@ Authorization: Bearer {{access_token}}
   "name": null,
   "page": 0
 }
+
+###
+POST http://localhost:9009/api/v1/opd/appointment/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "size": 10,
+  "page": 0,
+  "roomId": null
+}
