@@ -22,10 +22,13 @@ import java.util.List;
 @AllArgsConstructor
 public class PrescriptionDto {
   private String id;
+
   @NonNull
   private String prescriptionNcId;
+
   private AppointmentDto appointmentDto;
-  private String appointmentNcId; //todo change this
+  private String appointmentId;
+  private String appointmentNcId;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
