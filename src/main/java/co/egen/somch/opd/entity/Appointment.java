@@ -15,8 +15,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Entity
-@Table(name = "opd_patient_appointment", uniqueConstraints = {
-  @UniqueConstraint(name = "uk_opd_patient_appointment_appointment_nc_id", columnNames = "appointment_nc_id")
+@Table(name = "opd_appointment", uniqueConstraints = {
+  @UniqueConstraint(name = "uk_opd_appointment_appointment_nc_id", columnNames = "appointment_nc_id")
 })
 @Data
 @Builder
