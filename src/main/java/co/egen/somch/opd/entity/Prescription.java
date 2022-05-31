@@ -35,7 +35,9 @@ public class Prescription extends Auditable {
   private Appointment appointment;
 
   @Column(name = "appointment_id", insertable = false, updatable = false)
-  private String appointmentId; //todo change this
+  private String appointmentId;
+
+  private String appointmentNcId;
 
   @Column(name = "prescription_date")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)

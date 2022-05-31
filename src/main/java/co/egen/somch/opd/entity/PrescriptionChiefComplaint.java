@@ -49,6 +49,6 @@ public class PrescriptionChiefComplaint extends Auditable {
   @Column(name = "duration_unit_id")
   private String durationUnitId; //lookup
 
-  @Column(name = "duration_unit")
-  private String durationUnit; //lookup
+  @Column(name = "duration_unit_name")
+  private String durationUnitName; //lookup
 }
