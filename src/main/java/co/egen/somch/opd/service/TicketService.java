@@ -64,10 +64,19 @@ public class TicketService {
           .setTicketNcId(this.generateTicketNcId())
           .setTicketStatus(TicketStatus.Valid);
 
-      Ticket ticket = prepareTicket(Ticket.builder(), ticketDto);
+      Ticket ticket = prepareTicket(new Ticket(), ticketDto);
+      ticket.setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId());
+      ticket.setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
+      ticket.setInvoiceNumber(this.generateInvoiceNumber());
       ticket = ticketRepository.save(ticket);
       return prepareTicketResponse(ticket, patientRegInfoDto);
     }
+  }
+
+  private String generateInvoiceNumber() {
+    //todo: get this invoice number from billing services
+
+    return "I"+ new Random().nextInt(1000) ;
   }
 
   private String generateTicketNcId() {

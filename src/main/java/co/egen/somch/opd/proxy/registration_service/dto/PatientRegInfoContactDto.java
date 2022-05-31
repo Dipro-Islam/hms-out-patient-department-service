@@ -4,7 +4,6 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
-
 @Getter
 @Setter
 @ToString
@@ -37,4 +36,3 @@ public class PatientRegInfoContactDto {
   private String permanentAddressThana;
   private String permanentAddress;
 }
-

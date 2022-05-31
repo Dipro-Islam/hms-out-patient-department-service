@@ -12,6 +12,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
@@ -44,6 +45,7 @@ public class Ticket extends Auditable {
   @Column(name = "chief_complain", length = 500)
   private String chiefComplain;
 
+  @Column(name = "ticket_date")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate ticketDate;
@@ -54,7 +56,15 @@ public class Ticket extends Auditable {
   @Column(name = "phone_number")
   private String phoneNumber;
 
-  @Column(name = "ticket_type")
+  @Column(name = "invoice_number")
+  private String invoiceNumber;
+
+  @Column(name = "bill_date")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime billDate;
+
+  @Column(name = "ticket_status")
   @Enumerated(EnumType.STRING)
   private TicketStatus ticketStatus;
 

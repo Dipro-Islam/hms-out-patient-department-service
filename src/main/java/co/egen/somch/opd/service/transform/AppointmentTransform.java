@@ -23,7 +23,7 @@ public class AppointmentTransform {
                 .serialNo(appointment.getSerialNo())
                 .appointmentDate(appointment.getAppointmentDate())
                 .appointmentStatus(appointment.getAppointmentStatus())
-                .ticket(TicketTransform.prepareTicketDto(appointment.getTicket(), TicketDto.builder()))
+                .ticket(TicketTransform.prepareTicketDto(appointment.getTicket(), new TicketDto()))
                 .ticketId(appointment.getTicketId())
                 .departmentId(appointment.getDepartmentId())
                 .departmentName(appointment.getDepartmentName())
@@ -99,7 +99,7 @@ public class AppointmentTransform {
             .serialNo(appointment.getSerialNo())
             .appointmentDate(appointment.getAppointmentDate())
             .appointmentStatus(appointment.getAppointmentStatus())
-            .ticket(TicketTransform.prepareTicketDto(appointment.getTicket(), TicketDto.builder()))
+            .ticket(TicketTransform.prepareTicketDto(appointment.getTicket(), new TicketDto()))
             .ticketId(appointment.getTicketId())
             .departmentId(appointment.getDepartmentId())
             .departmentName(appointment.getDepartmentName())
@@ -113,16 +113,4 @@ public class AppointmentTransform {
             .build();
     }
 
-
-/*    public Iterable<Appointment> retrieveAppointments(AppointmentSearchDto searchDto) {
-        Predicate predicate = getAppointmentPredicate(searchDto);
-        return appointmentRepository.findAll(predicate);
-    }
-
-    public List<Appointment> convertToAppointmentList(Iterable<Appointment> iterable) {
-        Iterator<Appointment> appointmentList = iterable.iterator();
-        List<Appointment> list = new LinkedList<>();
-        appointmentList.forEachRemaining(list::add);
-        return list;
-    }*/
 }

@@ -40,6 +40,12 @@ public class TicketResponse {
 
   @Enumerated(EnumType.STRING)
   private TicketStatus ticketStatus;
+  private String phoneNumber;
+
+  private String invoiceNumber;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime billDate;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
@@ -49,7 +55,6 @@ public class TicketResponse {
   private LocalDateTime lastModifiedDate;
 
   private String patientName;
-  private String phoneNumber;
 
   private String dob;
   private Integer ageInDay;

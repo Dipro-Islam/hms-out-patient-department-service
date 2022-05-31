@@ -13,6 +13,7 @@ import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import javax.validation.constraints.NotEmpty;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Data
@@ -38,6 +39,11 @@ public class TicketDto {
   @NotEmpty
   private String patientRegId;
   private String phoneNumber;
+
+  private String invoiceNumber;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime billDate;
 
   @Enumerated(EnumType.STRING)
   private TicketStatus ticketStatus;
