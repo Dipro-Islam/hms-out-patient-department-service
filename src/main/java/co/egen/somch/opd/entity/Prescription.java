@@ -15,7 +15,9 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "opd_prescription")
+@Table(name = "opd_prescription", uniqueConstraints = {
+  @UniqueConstraint(name = "uk_opd_prescription_prescription_nc_id", columnNames = "prescription_nc_id")
+})
 @Data
 @Builder
 @Accessors(chain = true)
@@ -37,6 +39,7 @@ public class Prescription extends Auditable {
   @Column(name = "appointment_id", insertable = false, updatable = false)
   private String appointmentId;
 
+  @Column(name = "appointment_nc_id")
   private String appointmentNcId;
 
   @Column(name = "prescription_date")

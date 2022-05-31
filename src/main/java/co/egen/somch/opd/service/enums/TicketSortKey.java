@@ -5,7 +5,7 @@ import java.util.Map;
 
 public enum TicketSortKey {
     ID("id", "id"),
-    TICKET_ID("ticketId", "ticketId"),
+    TICKET_NC_ID("ticketNcId", "ticketNcId"),
     PATIENT_REG_ID("patientRegId", "patientRegId"),
     DEPARTMENT_ID("departmentId", "departmentId"),
     DEPARTMENT_NAME("departmentName", "departmentName"),

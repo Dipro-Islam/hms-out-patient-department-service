@@ -23,13 +23,16 @@ public class AppointmentSearchDto extends SearchDto {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate endDate;
 
-  private String appointmentId;
+  private String appointmentNcId;
 
   private Integer serialNo;
   private String ticketId;
   private List<String> ticketIdList;
-  private AppointmentStatus appointmentStatus;
 
+  private String ticketNcId;
+  private List<String> ticketNcIdList;
+
+  private AppointmentStatus appointmentStatus;
   private String phoneNumber;
   private String patientRegId;
 

@@ -15,7 +15,9 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Entity
-@Table(name = "opd_ticket")
+@Table(name = "opd_ticket", uniqueConstraints = {
+  @UniqueConstraint(name = "uk_opd_ticket_ticket_nc_id", columnNames = "ticket_nc_id")
+})
 @Data
 @Builder
 @Accessors(chain = true)
@@ -28,8 +30,8 @@ public class Ticket extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-  @Column(name = "ticket_id")
-  private String ticketId;
+  @Column(name = "ticket_nc_id", nullable = false)
+  private String ticketNcId;
 
   private Double price;
 

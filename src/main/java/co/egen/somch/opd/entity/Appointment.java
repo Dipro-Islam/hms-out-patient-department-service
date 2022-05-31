@@ -15,7 +15,9 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Entity
-@Table(name = "opd_patient_appointment")
+@Table(name = "opd_patient_appointment", uniqueConstraints = {
+  @UniqueConstraint(name = "uk_opd_patient_appointment_appointment_nc_id", columnNames = "appointment_nc_id")
+})
 @Data
 @Builder
 @Accessors(chain = true)
@@ -28,8 +30,8 @@ public class Appointment extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-  @Column(name = "appointment_id")
-  private String appointmentId;
+  @Column(name = "appointment_nc_id", nullable = false)
+  private String appointmentNcId;
 
   @Column(name = "serial_no")
   private Integer serialNo;
@@ -49,6 +51,9 @@ public class Appointment extends Auditable {
 
   @Column(name = "ticket_id", insertable = false, updatable = false)
   private String ticketId;
+
+  @Column(name = "ticket_nc_id")
+  private String ticketNcId;
 
   @Column(name = "department_id")
   private String departmentId;
