@@ -168,7 +168,7 @@ public class PrescriptionTransform {
     return prescriptionAdviceList;
   }
 
-  public static List<PrescriptionAdviceDto> getPrescriptionAdviceDtos(Prescription prescription) {
+  public static List<PrescriptionAdviceDto> preparePrescriptionAdviceDtos(Prescription prescription) {
     List<PrescriptionAdviceDto> prescriptionAdviceDtoList = new ArrayList<>();
     PrescriptionDto prescriptionDto = preparePrescriptionDto(prescription, PrescriptionDto.builder());
     for (PrescriptionAdvice advice : prescription.getPrescriptionAdviceList()) {

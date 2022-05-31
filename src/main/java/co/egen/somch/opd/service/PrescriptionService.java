@@ -1,16 +1,12 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
-import co.egen.somch.opd.dto.PrescriptionAdviceDto;
 import co.egen.somch.opd.dto.PrescriptionDto;
-import co.egen.somch.opd.entity.Prescription;
-import co.egen.somch.opd.entity.PrescriptionAdvice;
-import co.egen.somch.opd.entity.QAppointment;
-import co.egen.somch.opd.entity.QPrescription;
+import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.PrescriptionRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionSortKey;
-import co.egen.somch.opd.service.transform.PrescriptionTransform;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -23,7 +19,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
-import java.util.ArrayList;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -41,10 +38,11 @@ public class PrescriptionService {
 
   @Transactional
   public PrescriptionDto savePrescription(PrescriptionDto prescriptionDto) {
+    prescriptionDto.setPrescriptionNcId(generatePrescriptionNcId());
     Prescription prescription = preparePrescription(Prescription.builder(), prescriptionDto);
     prescription = prescriptionRepository.save(prescription);
     PrescriptionDto responseDto = preparePrescriptionDto(prescription, PrescriptionDto.builder());
-    responseDto.setPrescriptionAdviceList(getPrescriptionAdviceDtos(prescription));
+    responseDto.setPrescriptionAdviceList(preparePrescriptionAdviceDtos(prescription));
     return responseDto;
   }
 
@@ -132,5 +130,35 @@ public class PrescriptionService {
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
+  }
+
+  private String generatePrescriptionNcId() {
+    //todo: need to implement with distributed lock
+    synchronized (this) {
+      LocalDate localDate = LocalDate.now();
+      String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
+      String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
+      String prescriptionValue = "P" + "01" + year + month;
+      var prescriptionDb = this.getFirstPrescriptionByPrescriptionNcId(prescriptionValue);
+      String prescriptionIdAuto;
+      if (null != prescriptionDb) {
+        prescriptionIdAuto = prescriptionValue + StringUtil.joinerStringLastPartIncrement(prescriptionDb.getPrescriptionNcId(), 7, 1);
+      } else {
+        prescriptionIdAuto = prescriptionValue + StringUtil.intToZeroAddedString(1, 7);
+      }
+      return prescriptionIdAuto;
+    }
+
+  }
+
+  private Prescription getFirstPrescriptionByPrescriptionNcId(String prescriptionValue) {
+    synchronized (this) {
+      final QPrescription prescription = QPrescription.prescription;
+      final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
+      return query.from(prescription)
+          .where(prescription.prescriptionNcId.like("%" + prescriptionValue + "%"))
+          .orderBy(prescription.prescriptionNcId.desc())
+          .fetchFirst();
+    }
   }
 }
