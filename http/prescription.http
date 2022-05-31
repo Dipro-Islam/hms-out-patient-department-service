@@ -33,3 +33,35 @@ Authorization: Bearer {{access_token}}
   "page":0
 }
 
+### save
+POST http://localhost:9009/api/v1/opd/prescription
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "prescriptionNcId": "P-001",
+  "appointmentId":0,
+  "appointmentNcId":10,
+  "prescribedById": "doctorId",
+  "prescribedByName": "doctorName",
+  "patientId": "patientId",
+  "patientRegId": "patientRegId",
+  "patientName": "patientName",
+  "departmentId": "departmentId",
+  "departmentName": "departmentName",
+  "roomId": "roomId",
+  "roomName": "roomName",
+  "prescriptionAdviceList": [
+    {
+      "admissionId":"admissionId",
+      "adviceId":"adviceId1",
+      "adviceName":"adviceName1"
+  },
+    {
+      "admissionId":"admissionId",
+      "adviceId":"adviceId2",
+      "adviceName":"adviceName2"
+  }
+  ]
+}
+

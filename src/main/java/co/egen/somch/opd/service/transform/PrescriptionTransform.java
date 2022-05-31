@@ -1,9 +1,13 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.opd.dto.AppointmentDto;
+import co.egen.somch.opd.dto.PrescriptionAdviceDto;
 import co.egen.somch.opd.dto.PrescriptionDto;
 import co.egen.somch.opd.entity.Prescription;
+import co.egen.somch.opd.entity.PrescriptionAdvice;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 import static co.egen.somch.opd.service.transform.AppointmentTransform.prepareAppointmentDto;
@@ -104,6 +108,7 @@ public class PrescriptionTransform {
         .drugHistory(prescriptionDto.getDrugHistory())
         .personalHistory(prescriptionDto.getPersonalHistory())
         .travelHistory(prescriptionDto.getTravelHistory())
+        .prescriptionAdviceList(getPrescriptionAdvices(prescriptionDto))
         .build();
   }
 
@@ -147,5 +152,38 @@ public class PrescriptionTransform {
     prescription.setDrugHistory(prescriptionDto.getDrugHistory());
     prescription.setPersonalHistory(prescriptionDto.getPersonalHistory());
     prescription.setTravelHistory(prescriptionDto.getTravelHistory());
+  }
+
+  private static List<PrescriptionAdvice> getPrescriptionAdvices(PrescriptionDto prescriptionDto) {
+    List<PrescriptionAdvice> prescriptionAdviceList = new ArrayList<>();
+    for (PrescriptionAdviceDto adviceDto : prescriptionDto.getPrescriptionAdviceList()) {
+      PrescriptionAdvice advice = PrescriptionAdvice.builder()
+          .prescriptionId(prescriptionDto.getId())
+          .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
+          .adviceId(adviceDto.getAdviceId())
+          .adviceName(adviceDto.getAdviceName())
+          .build();
+      prescriptionAdviceList.add(advice);
+    }
+    return prescriptionAdviceList;
+  }
+
+  public static List<PrescriptionAdviceDto> getPrescriptionAdviceDtos(Prescription prescription) {
+    List<PrescriptionAdviceDto> prescriptionAdviceDtoList = new ArrayList<>();
+    PrescriptionDto prescriptionDto = preparePrescriptionDto(prescription, PrescriptionDto.builder());
+    for (PrescriptionAdvice advice : prescription.getPrescriptionAdviceList()) {
+      PrescriptionAdviceDto adviceDto = PrescriptionAdviceDto.builder()
+          .id(advice.getId())
+          .prescriptionId(prescription.getId())
+          .prescriptionDto(prescriptionDto)
+          .prescriptionNcId(prescription.getPrescriptionNcId())
+          .adviceId(advice.getAdviceId())
+          .adviceName(advice.getAdviceName())
+          .createdDate(advice.getCreatedDate())
+          .lastModifiedDate(advice.getLastModifiedDate())
+          .build();
+      prescriptionAdviceDtoList.add(adviceDto);
+    }
+    return prescriptionAdviceDtoList;
   }
 }

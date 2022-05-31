@@ -1,13 +1,16 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
+import co.egen.somch.opd.dto.PrescriptionAdviceDto;
 import co.egen.somch.opd.dto.PrescriptionDto;
 import co.egen.somch.opd.entity.Prescription;
+import co.egen.somch.opd.entity.PrescriptionAdvice;
 import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.repository.PrescriptionRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionSortKey;
+import co.egen.somch.opd.service.transform.PrescriptionTransform;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -20,14 +23,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionPredicateService.getPrescriptionPredicate;
-import static co.egen.somch.opd.service.transform.PrescriptionTransform.preparePrescription;
-import static co.egen.somch.opd.service.transform.PrescriptionTransform.preparePrescriptionDto;
+import static co.egen.somch.opd.service.transform.PrescriptionTransform.*;
 
 @Service
 @AllArgsConstructor
@@ -40,7 +43,9 @@ public class PrescriptionService {
   public PrescriptionDto savePrescription(PrescriptionDto prescriptionDto) {
     Prescription prescription = preparePrescription(Prescription.builder(), prescriptionDto);
     prescription = prescriptionRepository.save(prescription);
-    return preparePrescriptionDto(prescription, PrescriptionDto.builder());
+    PrescriptionDto responseDto = preparePrescriptionDto(prescription, PrescriptionDto.builder());
+    responseDto.setPrescriptionAdviceList(getPrescriptionAdviceDtos(prescription));
+    return responseDto;
   }
 
   @Transactional
