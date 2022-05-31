@@ -1,6 +1,5 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.enums.PrescriptionStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
@@ -13,7 +12,6 @@ import org.springframework.lang.NonNull;
 
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -86,16 +84,16 @@ public class PrescriptionDto {
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime lastModifiedDate;
 
-  private List<PrescriptionAdvice> prescriptionAdviceList;
-  private List<PrescriptionEye> prescriptionEyeList;
-  private List<PrescriptionPatientVital> prescriptionPatientVitalList;
-  private List<PrescriptionAllergy> prescriptionAllergyList;
-  private List<PrescriptionChiefComplaint> prescriptionChiefComplaintList;
-  private List<PrescriptionChronicDisease> prescriptionChronicDiseaseList;
-  private List<PrescriptionDiagnosis> prescriptionDiagnosisList;
-  private List<PrescriptionDose> prescriptionDoseList;
-  private List<PrescriptionInvestigation> prescriptionInvestigationList;
-  private List<PrescriptionMedication> prescriptionMedicationList;
-  private List<PrescriptionPatientPastHistory> prescriptionPatientPastHistoryList;
-  private List<PrescriptionProcedure> prescriptionProcedureList;
+  private List<PrescriptionAdviceDto> prescriptionAdviceList;
+  private List<PrescriptionEyeDto> prescriptionEyeList;
+  private List<PrescriptionVitalDto> prescriptionVitalList;
+  private List<PrescriptionAllergyDto> prescriptionAllergyList;
+  private List<PrescriptionChiefComplaintDto> prescriptionChiefComplaintList;
+  private List<PrescriptionChronicDiseaseDto> prescriptionChronicDiseaseList;
+  private List<PrescriptionDiagnosisDto> prescriptionDiagnosisList;
+  private List<PrescriptionDoseDto> prescriptionDoseList;
+  private List<PrescriptionInvestigationDto> prescriptionInvestigationList;
+  private List<PrescriptionMedicationDto> prescriptionMedicationList;
+  private List<PrescriptionPastHistoryDto> prescriptionPastHistoryList;
+  private List<PrescriptionProcedureDto> prescriptionProcedureList;
 }

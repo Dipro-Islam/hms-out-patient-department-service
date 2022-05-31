@@ -133,7 +133,7 @@ public class EntityValidationService {
             .format("PatientDrugDiseasesInteraction not found with id: [%s]", id)));
   }
 
-  public PrescriptionPatientVital validatePatientVital(String id) {
+  public PrescriptionVital validatePatientVital(String id) {
     Objects.requireNonNull(id);
     return patientVitalRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String

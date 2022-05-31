@@ -1,8 +1,8 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.PatientVitalSearchDto;
-import co.egen.somch.opd.dto.PrescriptionPatientVitalDto;
-import co.egen.somch.opd.entity.PrescriptionPatientVital;
+import co.egen.somch.opd.dto.PrescriptionVitalDto;
+import co.egen.somch.opd.entity.PrescriptionVital;
 import co.egen.somch.opd.entity.QPatientVital;
 import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.service.enums.PatientVitalSortKey;
@@ -33,12 +33,12 @@ public class PatientVitalService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
 
-  public PrescriptionPatientVitalDto getPatientVitalById(String id) {
+  public PrescriptionVitalDto getPatientVitalById(String id) {
     entityValidationService.validatePatientVital(id);
 
     final QPatientVital pa = QPatientVital.patientVital;
     final QPrescription p = new QPrescription("p");
-    final JPAQuery<PrescriptionPatientVital> query = new JPAQuery<>(entityManager);
+    final JPAQuery<PrescriptionVital> query = new JPAQuery<>(entityManager);
 
     var patientVital = query.from(pa)
         .leftJoin(pa.prescription, p)
@@ -46,17 +46,17 @@ public class PatientVitalService {
             .and(pa.id.eq(id)))
         .fetchFirst();
 
-    return preparePatientVitalDto(patientVital, PrescriptionPatientVitalDto.builder());
+    return preparePatientVitalDto(patientVital, PrescriptionVitalDto.builder());
   }
 
-  public Page<PrescriptionPatientVitalDto> searchPatientVital(PatientVitalSearchDto searchDto) {
+  public Page<PrescriptionVitalDto> searchPatientVital(PatientVitalSearchDto searchDto) {
     Predicate predicate = getPatientVitalPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PatientVitalSortKey.sortKeyMap);
 
     final QPatientVital pa = QPatientVital.patientVital;
     final QPrescription p = new QPrescription("p");
-    final JPAQuery<PrescriptionPatientVital> query = new JPAQuery<>(entityManager);
-    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionPatientVital.class));
+    final JPAQuery<PrescriptionVital> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionVital.class));
     var patientVitalList = querydsl.applySorting(pageable.getSort(), query)
         .from(pa)
         .leftJoin(pa.prescription, p)
@@ -65,27 +65,27 @@ public class PatientVitalService {
         .offset(pageable.getOffset())
         .fetch();
 
-    List<PrescriptionPatientVitalDto> resultList = patientVitalList.stream()
-        .map(patientVital -> preparePatientVitalDto(patientVital, PrescriptionPatientVitalDto.builder()))
+    List<PrescriptionVitalDto> resultList = patientVitalList.stream()
+        .map(patientVital -> preparePatientVitalDto(patientVital, PrescriptionVitalDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
-  public Page<PrescriptionPatientVitalDto> searchPatientVitalList(PatientVitalSearchDto searchDto) {
+  public Page<PrescriptionVitalDto> searchPatientVitalList(PatientVitalSearchDto searchDto) {
     Predicate predicate = getPatientVitalPredicate(searchDto);
 
     final QPatientVital pa = QPatientVital.patientVital;
     final QPrescription p = new QPrescription("p");
-    final JPAQuery<PrescriptionPatientVital> query = new JPAQuery<>(entityManager);
+    final JPAQuery<PrescriptionVital> query = new JPAQuery<>(entityManager);
 
     var patientVitalList = query.from(pa)
         .leftJoin(pa.prescription, p)
         .where(predicate)
         .fetch();
 
-    List<PrescriptionPatientVitalDto> resultList = patientVitalList.stream()
-        .map(patientVital -> preparePatientVitalDto(patientVital, PrescriptionPatientVitalDto.builder()))
+    List<PrescriptionVitalDto> resultList = patientVitalList.stream()
+        .map(patientVital -> preparePatientVitalDto(patientVital, PrescriptionVitalDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

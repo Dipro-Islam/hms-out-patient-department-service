@@ -173,7 +173,7 @@ public class Prescription extends Auditable {
   private List<PrescriptionEye> prescriptionEyeList;
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
-  private List<PrescriptionPatientVital> prescriptionPatientVitalList;
+  private List<PrescriptionVital> prescriptionVitalList;
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionAllergy> prescriptionAllergyList;
@@ -197,7 +197,7 @@ public class Prescription extends Auditable {
   private List<PrescriptionMedication> prescriptionMedicationList;
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
-  private List<PrescriptionPatientPastHistory> prescriptionPatientPastHistoryList;
+  private List<PrescriptionPastHistory> prescriptionPastHistoryList;
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionProcedure> prescriptionProcedureList;

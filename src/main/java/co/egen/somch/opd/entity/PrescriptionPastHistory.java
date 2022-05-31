@@ -11,13 +11,13 @@ import org.hibernate.annotations.GenericGenerator;
 import javax.persistence.*;
 
 @Entity
-@Table(name = "opd_prescription_patient_past_history")
+@Table(name = "opd_prescription_past_history")
 @Data
 @Builder
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class PrescriptionPatientPastHistory extends Auditable {
+public class PrescriptionPastHistory extends Auditable {
 
   @Id
   @GeneratedValue(generator = "uuid")
@@ -25,7 +25,7 @@ public class PrescriptionPatientPastHistory extends Auditable {
   private String id;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_patient_past_history_prescription_id"))
+  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_past_history_prescription_id"))
   private Prescription prescription;
 
   @Column(name = "prescription_id", insertable = false, updatable = false)
