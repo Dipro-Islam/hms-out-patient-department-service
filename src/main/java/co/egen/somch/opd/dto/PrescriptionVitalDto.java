@@ -49,7 +49,7 @@ public class PrescriptionVitalDto {
   private String bloodGlucoseMeasurementUnitId;
   private String bloodGlucoseMeasurementUnitName;
 
-  private Double heartRate;
+  private Integer heartRate;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime heartRateTime;
