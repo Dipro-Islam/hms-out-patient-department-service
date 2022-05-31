@@ -27,7 +27,7 @@ import java.util.List;
 public class TicketResponse {
 
   private String id;
-  private String ticketId;
+  private String ticketNcId;
   private Double price;
   private String departmentId;
   private String departmentName;
@@ -40,8 +40,6 @@ public class TicketResponse {
 
   @Enumerated(EnumType.STRING)
   private TicketStatus ticketStatus;
-
-  private List<AppointmentDto> appointmentList;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
@@ -96,4 +94,6 @@ public class TicketResponse {
   private String permanentAddressThana;
   private String permanentAddress;
 
+
+  private List<AppointmentDto> appointmentList;
 }

@@ -61,7 +61,7 @@ public class TicketService {
               .patientRegId(ticketDto.getPatientRegId()).build()
       );
       ticketDto
-          .setTicketId(this.generateTicketId())
+          .setTicketNcId(this.generateTicketNcId())
           .setTicketStatus(TicketStatus.Valid);
 
       Ticket ticket = prepareTicket(Ticket.builder(), ticketDto);
@@ -70,7 +70,7 @@ public class TicketService {
     }
   }
 
-  private String generateTicketId() {
+  private String generateTicketNcId() {
     //todo: need to implement with distributed lock
 
     synchronized (this) {
@@ -78,10 +78,10 @@ public class TicketService {
       String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
       String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
       String ticketValue = "T" + "01" + year + month;
-      var ticketDb = this.getFirstTicketByTicketId(ticketValue);
+      var ticketDb = this.getFirstTicketByTicketNcId(ticketValue);
       String ticketIdAuto;
       if (null != ticketDb) {
-        ticketIdAuto = ticketValue + StringUtil.joinerStringLastPartIncrement(ticketDb.getTicketId(), 7, 1);
+        ticketIdAuto = ticketValue + StringUtil.joinerStringLastPartIncrement(ticketDb.getTicketNcId(), 7, 1);
       } else {
         ticketIdAuto = ticketValue + StringUtil.intToZeroAddedString(1, 7);
       }
@@ -90,16 +90,16 @@ public class TicketService {
 
   }
 
-  private Ticket getFirstTicketByTicketId(String ticketValue) {
+  private Ticket getFirstTicketByTicketNcId(String ticketValue) {
     synchronized (this) {
       final QTicket ticket = QTicket.ticket;
       final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
 
       return query.from(ticket)
           .where(
-              ticket.ticketId.like("%" + ticketValue + "%")
+              ticket.ticketNcId.like("%" + ticketValue + "%")
           )
-          .orderBy(ticket.ticketId.desc())
+          .orderBy(ticket.ticketNcId.desc())
           .fetchFirst();
     }
   }
@@ -119,27 +119,12 @@ public class TicketService {
         PatientRegistrationSearch.builder().patientRegId(ticketDto.getPatientRegId()).build()
     );
 
-
-      /*
-       AtomicReference<Integer> ticketType = new AtomicReference<>(TicketType.VALID.getValue());
-        AppointmentSearchDto searchDto = AppointmentSearchDto.builder().ticketId(id).build();
-        Iterable<Appointment> iterable = appointmentTransform.retrieveAppointments(searchDto);
-        List<Appointment> appointmentList = appointmentTransform.convertToAppointmentList(iterable);
-        Optional<Appointment> appointmentOptional = appointmentList.stream()
-                .filter(t -> !t.getAppointmentStatus().equals(AppointmentType.PENDING.getValue())
-                        && !t.getAppointmentStatus().equals(AppointmentType.ABSENT.getValue())).findFirst();
-        Optional.ofNullable(appointmentOptional);
-        appointmentOptional.ifPresent(a -> {
-            ticketType.set(TicketType.INVALID.getValue());
-        });*/
-
     ticket.setPrice(ticketDto.getPrice());
     ticket.setDepartmentId(ticketDto.getDepartmentId());
     ticket.setDepartmentName(ticketDto.getDepartmentName());
     ticket.setChiefComplain(ticketDto.getChiefComplain());
     ticket.setTicketDate(ticketDto.getTicketDate() != null ? ticketDto.getTicketDate() : LocalDate.now());
     ticket.setTicketStatus(ticketDto.getTicketStatus());
-
     ticket = ticketRepository.save(ticket);
 
     return prepareTicketResponse(ticket, patientRegInfoDto);

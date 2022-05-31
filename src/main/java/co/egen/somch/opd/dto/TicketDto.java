@@ -23,7 +23,7 @@ import java.util.List;
 public class TicketDto {
   private String id;
 
-  private String ticketId;
+  private String ticketNcId;
   private Double price;
 
   @NotEmpty
@@ -37,6 +37,7 @@ public class TicketDto {
 
   @NotEmpty
   private String patientRegId;
+  private String phoneNumber;
 
   @Enumerated(EnumType.STRING)
   private TicketStatus ticketStatus;

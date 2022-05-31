@@ -29,10 +29,17 @@ public class TicketPredicateService {
       builder.and(ticket.departmentName.containsIgnoreCase(searchDto.getDepartmentName()));
     }
     if (Objects.nonNull(searchDto.getTicketId())) {
-      builder.and(ticket.ticketId.containsIgnoreCase(searchDto.getTicketId()));
+      builder.and(ticket.id.containsIgnoreCase(searchDto.getTicketId()));
     }
     if(null != searchDto.getTicketIdList() && !searchDto.getTicketIdList().isEmpty()) {
-      builder.and(ticket.ticketId.in(searchDto.getTicketIdList()));
+      builder.and(ticket.id.in(searchDto.getTicketIdList()));
+    }
+
+    if (Objects.nonNull(searchDto.getTicketNcId())) {
+      builder.and(ticket.ticketNcId.containsIgnoreCase(searchDto.getTicketNcId()));
+    }
+    if(null != searchDto.getTicketNcIdList() && !searchDto.getTicketNcIdList().isEmpty()) {
+      builder.and(ticket.ticketNcId.in(searchDto.getTicketNcIdList()));
     }
     if (Objects.nonNull(searchDto.getFromDate()) && Objects.nonNull(searchDto.getToDate())) {
       builder.and(ticket.ticketDate.between(searchDto.getFromDate(), searchDto.getToDate()));
