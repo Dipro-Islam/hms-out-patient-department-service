@@ -32,5 +32,9 @@ public interface RegistrationAPI {
     @GetMapping("/api/v1/registration/employee-department/getByEmployeeId")
     @PreAuthorize("hasAnyRole('system-admin')")
     ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> getAllEmployeeDepartmentByEmployeeId();
+
+    @GetMapping("/api/v1/registration/employee/department-room/employee/{employeeId}")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    ResponseEntity<ApiResponse<List<DepartmentRoomResponse>>> getEmployeeDepartmentRoomList(@PathVariable String employeeId);
     
 }

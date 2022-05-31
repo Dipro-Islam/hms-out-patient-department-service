@@ -22,9 +22,8 @@ import java.util.List;
 @AllArgsConstructor
 public class DoctorDeskController {
 
-   private final DoctorDeskService doctorDeskService;
-   private final ApiResponseEntityFactory responseFactory;
-
+    private final DoctorDeskService doctorDeskService;
+    private final ApiResponseEntityFactory responseFactory;
 
     @GetMapping
     @PreAuthorize("hasAnyRole('system-admin')")
@@ -39,6 +38,7 @@ public class DoctorDeskController {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
+            e.printStackTrace();
             log.error("Error in getting doctor desk status {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
