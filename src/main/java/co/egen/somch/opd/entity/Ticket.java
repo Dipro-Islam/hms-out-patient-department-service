@@ -51,6 +51,9 @@ public class Ticket extends Auditable {
   @Column(name = "patient_reg_id")
   private String patientRegId;
 
+  @Column(name = "phone_number")
+  private String phoneNumber;
+
   @Column(name = "ticket_type")
   @Enumerated(EnumType.STRING)
   private TicketStatus ticketStatus;

@@ -84,6 +84,7 @@ public class AppointmentPredicateService {
       String searchTerm = searchDto.getSearchTerm();
       orBuilder.or(appointment.appointmentNcId.containsIgnoreCase(searchTerm));
       orBuilder.or(appointment.ticketId.containsIgnoreCase(searchTerm));
+      orBuilder.or(appointment.ticketNcId.containsIgnoreCase(searchTerm));
       orBuilder.or(appointment.departmentName.containsIgnoreCase(searchTerm));
       orBuilder.or(appointment.doctorName.containsIgnoreCase(searchTerm));
       orBuilder.or(appointment.roomName.containsIgnoreCase(searchTerm));

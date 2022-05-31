@@ -37,6 +37,7 @@ public class TicketDto {
 
   @NotEmpty
   private String patientRegId;
+  private String phoneNumber;
 
   @Enumerated(EnumType.STRING)
   private TicketStatus ticketStatus;
