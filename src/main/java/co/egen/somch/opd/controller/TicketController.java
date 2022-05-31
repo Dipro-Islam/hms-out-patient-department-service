@@ -37,7 +37,7 @@ public class TicketController {
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<TicketResponse>> save(@Valid @RequestBody TicketDto ticketDto) {
     try {
-      return responseFactory.saveResponse("Ticket save success",
+      return responseFactory.saveResponse("Data Saved Successfully.",
         ticketService.saveTicket(ticketDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());

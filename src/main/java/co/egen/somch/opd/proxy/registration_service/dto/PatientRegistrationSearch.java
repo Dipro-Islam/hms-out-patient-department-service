@@ -15,14 +15,17 @@ import java.util.List;
 @AllArgsConstructor
 @Accessors(chain = true)
 public class PatientRegistrationSearch {
+
   private LocalDate startDate;
   private LocalDate endDate;
   private String patientRegId;
-  private List<String> patientRegIdList;
   private String phone;
   private String bloodGroup;
   private String nid;
   private String searchTerm;
+  private List<String> patientRegIdList;
+
+
   private Integer page;
   private Integer size = 10;
 }

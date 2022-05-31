@@ -17,4 +17,5 @@ public class PatientRegInfoOtherDto {
   private String occupationName;
   private String identityMark;
 
+
 }

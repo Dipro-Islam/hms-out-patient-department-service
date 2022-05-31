@@ -1,6 +1,6 @@
 package co.egen.somch.opd.proxy.registration_service.dto;
 
-import co.egen.somch.opd.enums.PatientRelationTypeEnum;
+import co.egen.somch.registration.enums.PatientRelationTypeEnum;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -21,4 +21,3 @@ public class PatientRegInfoCoDto {
 
   private String coPhoneNumber;
 }
-
