@@ -23,6 +23,10 @@ public class EntityValidationService {
   private final PatientVitalRepository patientVitalRepository;
   private final PrescriptionRepository prescriptionRepository;
   private final PrescriptionEyeRepository prescriptionEyeRepository;
+  private final TemplateSetupRepository templateSetupRepository;
+  private final TemplateSetupDetailRepository templateSetupDetailRepository;
+  private final TemplateSetupMedicineRepository templateSetupMedicineRepository;
+
 
   public Ticket validateTicket(String id) {
     Objects.requireNonNull(id);
@@ -106,5 +110,26 @@ public class EntityValidationService {
     return prescriptionEyeRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
             .format("PrescriptionEye not found with id: [%s]", id)));
+  }
+
+  public TemplateSetup validateTemplateSetup(String id) {
+    Objects.requireNonNull(id);
+    return templateSetupRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException(String
+            .format("TemplateSetup not found with id: [%s]", id)));
+  }
+
+  public TemplateSetupDetail validateTemplateSetupDetail(String id) {
+    Objects.requireNonNull(id);
+    return templateSetupDetailRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException(String
+            .format("TemplateSetupDetail not found with id: [%s]", id)));
+  }
+
+  public TemplateSetupMedicine validateTemplateSetupMedicine(String id) {
+    Objects.requireNonNull(id);
+    return templateSetupMedicineRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException(String
+            .format("TemplateSetupMedicine not found with id: [%s]", id)));
   }
 }
