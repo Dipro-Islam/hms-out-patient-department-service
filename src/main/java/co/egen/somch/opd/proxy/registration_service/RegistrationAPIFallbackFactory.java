@@ -44,6 +44,11 @@ public class RegistrationAPIFallbackFactory implements FallbackFactory<Registrat
             public ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> getAllEmployeeDepartmentByEmployeeId(){
                 return responseFactory.errorResponse("EmployeeDepartment of Registration-service  ERROR");
             }
+
+            @Override
+            public ResponseEntity<ApiResponse<List<DepartmentRoomResponse>>> getEmployeeDepartmentRoomList(String employeeId) {
+                return responseFactory.errorResponse("EmployeeDepartmentRoom of registration-service ERROR");
+            }
         };
     }
 }
