@@ -27,8 +27,8 @@ public class TicketSearchDto extends SearchDto {
   private String departmentId;
   private String departmentName;
 
-  private String ticketId;
-  private List<String> ticketIdList;
+  private String ticketNcId;
+  private List<String> ticketNcIdList;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")

@@ -26,13 +26,8 @@ import java.time.LocalDateTime;
 public class AppointmentResponse {
 
   private String id;
+  private String appointmentNcId;
   private Integer serialNo;
-
-  private String appointmentId;
-  private String chiefComplain;
-  private String priorityId;
-  private String priorityDetail;
-
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
@@ -43,12 +38,18 @@ public class AppointmentResponse {
 
   private TicketDto ticket;
   private String ticketId;
+  private String ticketNcId;
+
   private String departmentId;
   private String departmentName;
   private String doctorId;
   private String doctorName;
   private String roomId;
   private String roomName;
+
+  private String chiefComplain;
+  private String priorityId;
+  private String priorityDetail;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")

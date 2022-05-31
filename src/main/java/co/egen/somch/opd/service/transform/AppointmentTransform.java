@@ -16,7 +16,7 @@ public class AppointmentTransform {
 
         return AppointmentResponse.builder()
                 .id(appointment.getId())
-                .appointmentId(appointment.getAppointmentId())
+                .appointmentNcId(appointment.getAppointmentNcId())
                 .chiefComplain(appointment.getChiefComplain())
                 .priorityId(appointment.getPriorityId())
                 .priorityDetail(appointment.getPriorityDetail())
@@ -74,7 +74,7 @@ public class AppointmentTransform {
     public static Appointment prepareAppointment(Appointment.AppointmentBuilder builder, AppointmentDto appointmentDto) {
         return builder
             .id(appointmentDto.getId())
-            .appointmentId(appointmentDto.getAppointmentId())
+            .appointmentNcId(appointmentDto.getAppointmentNcId())
             .serialNo(appointmentDto.getSerialNo())
             .appointmentDate(appointmentDto.getAppointmentDate())
             .appointmentStatus(appointmentDto.getAppointmentStatus())
@@ -95,7 +95,7 @@ public class AppointmentTransform {
     public static AppointmentDto prepareAppointmentDto(Appointment appointment, AppointmentDto.AppointmentDtoBuilder builderDto) {
         return builderDto
             .id(appointment.getId())
-            .appointmentId(appointment.getAppointmentId())
+            .appointmentNcId(appointment.getAppointmentNcId())
             .serialNo(appointment.getSerialNo())
             .appointmentDate(appointment.getAppointmentDate())
             .appointmentStatus(appointment.getAppointmentStatus())

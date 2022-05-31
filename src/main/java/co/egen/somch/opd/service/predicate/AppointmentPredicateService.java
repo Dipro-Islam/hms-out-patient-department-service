@@ -21,13 +21,14 @@ public class AppointmentPredicateService {
       builder.and(appointment.appointmentDate.between(searchDto.getStartDate(), searchDto.getEndDate()));
     } else {
       if (StringUtils.isEmpty(searchDto.getTicketId())
+        && StringUtils.isEmpty(searchDto.getTicketNcId())
         && StringUtils.isEmpty(searchDto.getPatientRegId())
-        && StringUtils.isEmpty(searchDto.getAppointmentId())) {
+        && StringUtils.isEmpty(searchDto.getAppointmentNcId())) {
         builder.and(appointment.appointmentDate.eq(LocalDate.now()));
       }
     }
-    if (!StringUtils.isEmpty(searchDto.getAppointmentId())) {
-      builder.and(appointment.appointmentId.containsIgnoreCase(searchDto.getAppointmentId()));
+    if (!StringUtils.isEmpty(searchDto.getAppointmentNcId())) {
+      builder.and(appointment.appointmentNcId.containsIgnoreCase(searchDto.getAppointmentNcId()));
     }
     if (Objects.nonNull(searchDto.getSerialNo())) {
       builder.and(appointment.serialNo.eq(searchDto.getSerialNo()));
@@ -38,6 +39,14 @@ public class AppointmentPredicateService {
     if (null != searchDto.getTicketIdList() && !searchDto.getTicketIdList().isEmpty()) {
       builder.and(appointment.ticketId.in(searchDto.getTicketIdList()));
     }
+
+    if (!StringUtils.isEmpty(searchDto.getTicketNcId())) {
+      builder.and(appointment.ticketNcId.containsIgnoreCase(searchDto.getTicketNcId()));
+    }
+    if (null != searchDto.getTicketNcIdList() && !searchDto.getTicketNcIdList().isEmpty()) {
+      builder.and(appointment.ticketNcId.in(searchDto.getTicketNcIdList()));
+    }
+
     if (Objects.nonNull(searchDto.getAppointmentStatus())) {
       builder.and(appointment.appointmentStatus.eq(searchDto.getAppointmentStatus()));
     }
@@ -73,7 +82,7 @@ public class AppointmentPredicateService {
     BooleanBuilder orBuilder = new BooleanBuilder();
     if(!StringUtils.isEmpty(searchDto.getSearchTerm())) {
       String searchTerm = searchDto.getSearchTerm();
-      orBuilder.or(appointment.appointmentId.containsIgnoreCase(searchTerm));
+      orBuilder.or(appointment.appointmentNcId.containsIgnoreCase(searchTerm));
       orBuilder.or(appointment.ticketId.containsIgnoreCase(searchTerm));
       orBuilder.or(appointment.departmentName.containsIgnoreCase(searchTerm));
       orBuilder.or(appointment.doctorName.containsIgnoreCase(searchTerm));

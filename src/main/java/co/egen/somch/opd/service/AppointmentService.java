@@ -62,12 +62,13 @@ public class AppointmentService {
         );
 
         //todo: need to implement with distributed lock
-        appointmentDto.setAppointmentId(this.generateAppointmentId());
+        appointmentDto.setAppointmentNcId(this.generateAppointmentNcId());
         appointmentDto.setSerialNo(this.getAppointmentSerialNo(appointmentDto));
         appointmentDto.setAppointmentStatus(AppointmentStatus.Pending);
 
         Appointment appointment = prepareAppointment(Appointment.builder(), appointmentDto);
         appointment.setTicket(ticket);
+        appointment.setTicketNcId(ticket.getTicketNcId());
         appointmentRepository.save(appointment);
 
         return AppointmentTransform.prepareAppointmentResponse(appointment, patientRegInfoDto);
@@ -77,17 +78,17 @@ public class AppointmentService {
     }
   }
 
-  private String generateAppointmentId() {
+  private String generateAppointmentNcId() {
     //todo: need to implement with distributed lock
     synchronized (this) {
       LocalDate localDate = LocalDate.now();
       String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
       String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
       String appointmentValue = "S" + "01" + year + month;
-      var appointmentDb = this.getFirstTicketByTicketId(appointmentValue);
+      var appointmentDb = this.getFirstTicketByTicketNcId(appointmentValue);
       String appointmentIdAuto;
       if (null != appointmentDb) {
-        appointmentIdAuto = appointmentValue + StringUtil.joinerStringLastPartIncrement(appointmentDb.getAppointmentId(), 7, 1);
+        appointmentIdAuto = appointmentValue + StringUtil.joinerStringLastPartIncrement(appointmentDb.getAppointmentNcId(), 7, 1);
       } else {
         appointmentIdAuto = appointmentValue + StringUtil.intToZeroAddedString(1, 7);
       }
@@ -96,15 +97,15 @@ public class AppointmentService {
 
   }
 
-  private Appointment getFirstTicketByTicketId(String appointmentValue) {
+  private Appointment getFirstTicketByTicketNcId(String appointmentValue) {
     synchronized (this) {
       final QAppointment appointment = QAppointment.appointment;
       final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
       return query.from(appointment)
           .where(
-              appointment.appointmentId.like("%" + appointmentValue + "%")
+              appointment.appointmentNcId.like("%" + appointmentValue + "%")
           )
-          .orderBy(appointment.appointmentId.desc())
+          .orderBy(appointment.appointmentNcId.desc())
           .fetchFirst();
     }
   }

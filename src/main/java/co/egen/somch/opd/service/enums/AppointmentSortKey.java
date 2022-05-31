@@ -6,9 +6,11 @@ import java.util.Map;
 public enum AppointmentSortKey {
     ID("id", "id"),
     SERIAL_NO("serialNo", "serialNo"),
+    APPOINTMENT_NC_ID("appointmentNcId", "appointmentNcId"),
     APPOINTMENT_DATE("appointmentDate", "appointmentDate"),
     APPOINTMENT_STATUS("appointmentStatus", "appointmentStatus"),
     TICKET_ID("ticketId", "ticketId"),
+    TICKET_NC_ID("ticketNcId", "ticketNcId"),
     ROOM_ID("roomId", "roomId"),
     ROOM_NAME("roomName", "roomName"),
     CREATED_DATE("createdDate", "createdDate"),

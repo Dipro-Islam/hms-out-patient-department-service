@@ -13,7 +13,7 @@ public class TicketTransform {
     public static TicketResponse prepareTicketResponse(Ticket ticket, PatientRegInfoDto patientRegInfoDto) {
         return TicketResponse.builder()
                 .id(ticket.getId())
-                .ticketId(ticket.getTicketId())
+                .ticketNcId(ticket.getTicketNcId())
                 .price(ticket.getPrice())
                 .departmentId(ticket.getDepartmentId())
                 .departmentName(ticket.getDepartmentName())
@@ -64,7 +64,7 @@ public class TicketTransform {
     public static TicketResponse prepareTicketResponse(TicketDto ticketDto, PatientRegInfoDto patientRegInfoDto) {
         return TicketResponse.builder()
                 .id(ticketDto.getId())
-                .ticketId(ticketDto.getTicketId())
+                .ticketNcId(ticketDto.getTicketNcId())
                 .price(ticketDto.getPrice())
                 .departmentId(ticketDto.getDepartmentId())
                 .departmentName(ticketDto.getDepartmentName())
@@ -113,7 +113,7 @@ public class TicketTransform {
     public static Ticket prepareTicket(Ticket.TicketBuilder builder, TicketDto ticketDto) {
         return builder
             .id(ticketDto.getId())
-            .ticketId(ticketDto.getTicketId())
+            .ticketNcId(ticketDto.getTicketNcId())
             .price(ticketDto.getPrice())
             .departmentId(ticketDto.getDepartmentId())
             .departmentName(ticketDto.getDepartmentName())
@@ -128,7 +128,7 @@ public class TicketTransform {
     public static TicketDto prepareTicketDto(Ticket ticket, TicketDto.TicketDtoBuilder builderDto) {
         return builderDto
             .id(ticket.getId())
-            .ticketId(ticket.getTicketId())
+            .ticketNcId(ticket.getTicketNcId())
             .price(ticket.getPrice())
             .departmentId(ticket.getDepartmentId())
             .departmentName(ticket.getDepartmentName())

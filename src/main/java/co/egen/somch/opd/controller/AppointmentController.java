@@ -155,18 +155,4 @@ public class AppointmentController {
         }
     }
 
-/*    @PostMapping("/room-status")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Map<String, RoomStatusResponse>>> roomStatus(@Valid @RequestBody AppointmentSearchDto searchDto) {
-        try {
-            if (Objects.nonNull(searchDto.getAppointmentStartDate())) {
-                return responseFactory.getResponse(appointmentService.getAllRoomStatus(searchDto));
-            } else {
-                return responseFactory.badRequest("appointmentStartDate is null");
-            }
-        } catch (Exception e) {
-            log.error("Error in getting active grant service unit list {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }*/
 }

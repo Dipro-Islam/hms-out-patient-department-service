@@ -23,7 +23,7 @@ import java.util.List;
 public class TicketDto {
   private String id;
 
-  private String ticketId;
+  private String ticketNcId;
   private Double price;
 
   @NotEmpty
