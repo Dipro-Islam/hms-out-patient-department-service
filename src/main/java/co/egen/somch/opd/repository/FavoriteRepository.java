@@ -4,5 +4,5 @@ import co.egen.somch.opd.entity.Favorite;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.querydsl.QuerydslPredicateExecutor;
 
-public interface FavoriteSetupRepository extends JpaRepository<Favorite, String>, QuerydslPredicateExecutor<Favorite> {
+public interface FavoriteRepository extends JpaRepository<Favorite, String>, QuerydslPredicateExecutor<Favorite> {
 }
