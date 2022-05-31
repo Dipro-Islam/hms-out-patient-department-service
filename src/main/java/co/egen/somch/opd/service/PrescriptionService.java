@@ -3,7 +3,9 @@ package co.egen.somch.opd.service;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.dto.PrescriptionDto;
-import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.entity.Prescription;
+import co.egen.somch.opd.entity.QAppointment;
+import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.repository.PrescriptionRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionSortKey;
@@ -43,6 +45,12 @@ public class PrescriptionService {
     prescription = prescriptionRepository.save(prescription);
     PrescriptionDto responseDto = preparePrescriptionDto(prescription, PrescriptionDto.builder());
     responseDto.setPrescriptionAdviceList(preparePrescriptionAdviceDtos(prescription));
+    responseDto.setPrescriptionVitalList(preparePrescriptionVitalDtos(prescription));
+    responseDto.setPrescriptionAllergyList(preparePrescriptionAllergyDtos(prescription));
+    responseDto.setPrescriptionChiefComplaintList(preparePrescriptionChiefComplaintDtos(prescription));
+    responseDto.setPrescriptionChronicDiseaseList(preparePrescriptionChronicDiseaseDtos(prescription));
+    responseDto.setPrescriptionDiagnosisList(preparePrescriptionDiagnosisDtos(prescription));
+    responseDto.setPrescriptionDoseList(preparePrescriptionDoseDtos(prescription));
     return responseDto;
   }
 
@@ -139,7 +147,7 @@ public class PrescriptionService {
       String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
       String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
       String prescriptionValue = "P" + "01" + year + month;
-      var prescriptionDb = this.getFirstPrescriptionByPrescriptionNcId(prescriptionValue);
+      var prescriptionDb = getFirstPrescriptionByPrescriptionNcId(prescriptionValue);
       String prescriptionIdAuto;
       if (null != prescriptionDb) {
         prescriptionIdAuto = prescriptionValue + StringUtil.joinerStringLastPartIncrement(prescriptionDb.getPrescriptionNcId(), 7, 1);
