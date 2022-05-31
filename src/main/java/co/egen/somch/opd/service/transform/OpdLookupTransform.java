@@ -13,7 +13,7 @@ public class OpdLookupTransform {
          .description(lookup.getDescription())
           .parentOpdLookupDto(
               Objects.nonNull(lookup.getParentOpdLookup()) ?
-                  OpdLookupTransform.prepareLookupDto(lookup.getParentOpdLookup(), OpdLookupDto.builder()) : null
+                  prepareLookupDto(lookup.getParentOpdLookup(), OpdLookupDto.builder()) : null
           )
          .parentOpdLookupId(lookup.getParentOpdLookupId())
           .createdDate(lookup.getCreatedDate())

@@ -4,7 +4,6 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
-import co.egen.somch.opd.controller.response_dto.PrescriptionResponse;
 import co.egen.somch.opd.dto.PrescriptionDto;
 import co.egen.somch.opd.service.PrescriptionService;
 import lombok.extern.slf4j.Slf4j;
@@ -30,7 +29,7 @@ public class PrescriptionController {
 
   @PostMapping()
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<PrescriptionResponse>> save(@Valid @RequestBody PrescriptionDto prescriptionDto) {
+  public ResponseEntity<ApiResponse<PrescriptionDto>> save(@Valid @RequestBody PrescriptionDto prescriptionDto) {
     try {
       return responseFactory.saveResponse(
           "prescription save success", prescriptionService.savePrescription(prescriptionDto));
@@ -45,7 +44,7 @@ public class PrescriptionController {
 
   @PutMapping("/{id}")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<PrescriptionResponse>> update(@PathVariable("id") String id, @Valid @RequestBody PrescriptionDto prescriptionDto) {
+  public ResponseEntity<ApiResponse<PrescriptionDto>> update(@PathVariable("id") String id, @Valid @RequestBody PrescriptionDto prescriptionDto) {
     try {
       return responseFactory.updateResponse("Successfully Updated", prescriptionService.updatePrescriptionById(id, prescriptionDto));
     } catch (NotFoundException e) {
@@ -75,7 +74,7 @@ public class PrescriptionController {
 
   @GetMapping("/{id}")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<PrescriptionResponse>> getById(@PathVariable("id") String id) {
+  public ResponseEntity<ApiResponse<PrescriptionDto>> getById(@PathVariable("id") String id) {
     try {
       return responseFactory.getResponse(prescriptionService.getPrescriptionById(id));
     } catch (NotFoundException e) {
@@ -89,7 +88,7 @@ public class PrescriptionController {
 
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<PrescriptionResponse>>> searchPrescription(@RequestBody PrescriptionSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescription(@RequestBody PrescriptionSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(prescriptionService.searchPrescriptionPage(searchDto));

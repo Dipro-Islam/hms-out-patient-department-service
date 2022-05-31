@@ -6,13 +6,15 @@ import co.egen.somch.opd.entity.PrescriptionEye;
 
 import java.util.Objects;
 
+import static co.egen.somch.opd.service.transform.PrescriptionTransform.preparePrescriptionDto;
+
 public class PrescriptionEyeTransform {
   public static PrescriptionEyeDto preparePrescriptionEyeDto(PrescriptionEye prescriptionEye, PrescriptionEyeDto.PrescriptionEyeDtoBuilder builderDto) {
     return builderDto
         .id(prescriptionEye.getId())
         .prescriptionNcId(prescriptionEye.getPrescriptionNcId())
         .prescriptionDto(Objects.nonNull(prescriptionEye.getPrescription()) ?
-            PrescriptionTransform.preparePrescriptionDto(prescriptionEye.getPrescription(), PrescriptionDto.builder()) : null)
+            preparePrescriptionDto(prescriptionEye.getPrescription(), PrescriptionDto.builder()) : null)
         .prescriptionId(prescriptionEye.getPrescriptionId())
         .admissionId(prescriptionEye.getAdmissionId())
         .axisLeftDailyValue(prescriptionEye.getAxisLeftDailyValue())

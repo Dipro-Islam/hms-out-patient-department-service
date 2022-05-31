@@ -1,14 +1,13 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
-import co.egen.somch.opd.controller.response_dto.PrescriptionResponse;
 import co.egen.somch.opd.dto.PrescriptionDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.QPrescription;
-import co.egen.somch.opd.service.enums.PrescriptionSortKey;
 import co.egen.somch.opd.repository.PrescriptionRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
+import co.egen.somch.opd.service.enums.PrescriptionSortKey;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -28,28 +27,30 @@ import java.util.stream.Collectors;
 import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionPredicateService.getPrescriptionPredicate;
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.preparePrescription;
-import static co.egen.somch.opd.service.transform.PrescriptionTransform.preparePrescriptionResponse;
+import static co.egen.somch.opd.service.transform.PrescriptionTransform.preparePrescriptionDto;
 
 @Service
-@Transactional
 @AllArgsConstructor
 public class PrescriptionService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
   private final PrescriptionRepository prescriptionRepository;
 
-  public PrescriptionResponse savePrescription(PrescriptionDto prescriptionDto) {
+  @Transactional
+  public PrescriptionDto savePrescription(PrescriptionDto prescriptionDto) {
     Prescription prescription = preparePrescription(Prescription.builder(), prescriptionDto);
     prescription = prescriptionRepository.save(prescription);
-    return preparePrescriptionResponse(prescription, PrescriptionResponse.builder());
+    return preparePrescriptionDto(prescription, PrescriptionDto.builder());
   }
 
-  public PrescriptionResponse updatePrescriptionById(String id, PrescriptionDto prescriptionDto) {
+  @Transactional
+  public PrescriptionDto updatePrescriptionById(String id, PrescriptionDto prescriptionDto) {
     Prescription prescription = entityValidationService.validatePrescription(id);
     preparePrescription(prescription, prescriptionDto);
-    return preparePrescriptionResponse(prescriptionRepository.save(prescription), PrescriptionResponse.builder());
+    return preparePrescriptionDto(prescriptionRepository.save(prescription), PrescriptionDto.builder());
   }
 
+  @Transactional
   public void disablePrescription(String id) {
     Prescription prescription = entityValidationService.validatePrescription(id);
     if (Objects.nonNull(prescription)) {
@@ -58,7 +59,7 @@ public class PrescriptionService {
     }
   }
 
-  public PrescriptionResponse getPrescriptionById(String id) {
+  public PrescriptionDto getPrescriptionById(String id) {
     entityValidationService.validatePrescription(id);
 
     final QPrescription p = QPrescription.prescription;
@@ -75,10 +76,10 @@ public class PrescriptionService {
             .and(p.id.eq(id)))
         .fetchFirst();
 
-    return preparePrescriptionResponse(prescription, PrescriptionResponse.builder());
+    return preparePrescriptionDto(prescription, PrescriptionDto.builder());
   }
 
-  public Page<PrescriptionResponse> searchPrescriptionPage(PrescriptionSearchDto searchDto) {
+  public Page<PrescriptionDto> searchPrescriptionPage(PrescriptionSearchDto searchDto) {
     Predicate predicate = getPrescriptionPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PrescriptionSortKey.sortKeyMap);
 
@@ -98,14 +99,14 @@ public class PrescriptionService {
         .offset(pageable.getOffset())
         .fetch();
 
-    List<PrescriptionResponse> resultList = prescriptionList.stream()
-        .map(prescription -> preparePrescriptionResponse(prescription, PrescriptionResponse.builder()))
+    List<PrescriptionDto> resultList = prescriptionList.stream()
+        .map(prescription -> preparePrescriptionDto(prescription, PrescriptionDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
-  public Page<PrescriptionResponse> searchPrescriptionList(PrescriptionSearchDto searchDto) {
+  public Page<PrescriptionDto> searchPrescriptionList(PrescriptionSearchDto searchDto) {
     Predicate predicate = getPrescriptionPredicate(searchDto);
 
     final QPrescription p = QPrescription.prescription;
@@ -121,8 +122,8 @@ public class PrescriptionService {
         .where(predicate)
         .fetch();
 
-    List<PrescriptionResponse> resultList = prescriptionList.stream()
-        .map(prescription -> preparePrescriptionResponse(prescription, PrescriptionResponse.builder()))
+    List<PrescriptionDto> resultList = prescriptionList.stream()
+        .map(prescription -> preparePrescriptionDto(prescription, PrescriptionDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

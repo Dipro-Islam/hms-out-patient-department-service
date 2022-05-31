@@ -30,25 +30,27 @@ import static co.egen.somch.opd.service.transform.TemplateSetupMedicineTransform
 import static co.egen.somch.opd.service.transform.TemplateSetupMedicineTransform.prepareTemplateSetupMedicineDto;
 
 @Service
-@Transactional
 @AllArgsConstructor
 public class TemplateSetupMedicineService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
   private final TemplateSetupMedicineRepository templateSetupMedicineRepository;
 
+  @Transactional
   public TemplateSetupMedicineDto saveTemplateSetupMedicine(TemplateSetupMedicineDto templateSetupMedicineDto) {
     TemplateSetupMedicine templateSetupMedicine = prepareTemplateSetupMedicine(TemplateSetupMedicine.builder(), templateSetupMedicineDto);
     templateSetupMedicine = templateSetupMedicineRepository.save(templateSetupMedicine);
     return prepareTemplateSetupMedicineDto(templateSetupMedicine, TemplateSetupMedicineDto.builder());
   }
 
+  @Transactional
   public TemplateSetupMedicineDto updateTemplateSetupMedicineById(String id, TemplateSetupMedicineDto templateSetupMedicineDto) {
     TemplateSetupMedicine templateSetupMedicine = entityValidationService.validateTemplateSetupMedicine(id);
     prepareTemplateSetupMedicine(templateSetupMedicine, templateSetupMedicineDto);
     return prepareTemplateSetupMedicineDto(templateSetupMedicineRepository.save(templateSetupMedicine), TemplateSetupMedicineDto.builder());
   }
 
+  @Transactional
   public void disableTemplateSetupMedicine(String id) {
     TemplateSetupMedicine templateSetupMedicine = entityValidationService.validateTemplateSetupMedicine(id);
     if (Objects.nonNull(templateSetupMedicine)) {

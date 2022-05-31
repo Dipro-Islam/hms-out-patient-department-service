@@ -7,7 +7,6 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Getter
@@ -16,48 +15,35 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Builder
 public class PrescriptionSearchDto extends SearchDto {
-  private String appointmentNcId;
   private String prescriptionNcId;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  @JsonFormat(pattern = "yyyy-MM-dd")
+  private String appointmentId;
+  private String appointmentNcId;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime prescriptionDateFrom;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  @JsonFormat(pattern = "yyyy-MM-dd")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime prescriptionDateTo;
-  private String doctorId;
-  private String doctorName;
+  private String prescribedById;
+  private String prescribedByName;
   private String patientId;
+  private String patientRegId;
   private String patientName;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  @JsonFormat(pattern = "yyyy-MM-dd")
-  private LocalDate dobFrom;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  @JsonFormat(pattern = "yyyy-MM-dd")
-  private LocalDate dobTo;
-  private String gender;
   private String departmentId;
   private String departmentName;
-  private Integer ipdIndicator;
-  private String roomName;
   private String roomId;
-  private String admissionId;
-  private String bedId;
-  private String bedName;
-  private String wardName;
-  private String wardId;
+  private String roomName;
   private Integer continueIndicator;
   private String prescriptionContinueId;
   private Integer referredPrescriptionIndicator;
   private String referredPrescriptionId;
   private String note;
-  private String disposal;
   private String referredDoctorId;
   private String referredDoctorName;
   private String referredDepartmentId;
   private String referredDepartmentName;
-  private String diagnosis;
-  private String chiefComplaints;
-  private String medication;
+  private String referredHospitalId;
+  private String referredHospitalName;
   @Enumerated(EnumType.STRING)
   private PrescriptionStatus prescriptionStatus;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
@@ -67,18 +53,33 @@ public class PrescriptionSearchDto extends SearchDto {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private String manualPrescriptionDateTo;
   private String placeOfPrescription;
+  private String disposal;
+  private Integer disposalDuration;
+  private String disposalDurationUnitId; //lookup
+  private String disposalDurationUnitName;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
   private String followupDateFrom;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
   private String followupDateTo;
-  private Integer followupDays;
-  private String followupMeasurementUnit;
-  private Integer disposalDuration;
-  private String disposalMeasurementUnit;
-  private Integer smsSendIndicator;
-  private String referredHospitalName;
-  private String referredHospitalId;
-  private String careOf;
+  private Integer followupDuration;
+  private String followupDurationUnitId;
+  private String followupDurationUnitName;
+  private String familyHistory;
+  private String drugHistory;
+  private String personalHistory;
+  private String travelHistory;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime createdDateFrom;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime createdDateTo;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime lastModifiedDateFrom;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime lastModifiedDateTo;
 }
