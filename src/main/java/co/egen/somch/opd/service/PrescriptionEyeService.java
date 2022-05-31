@@ -30,25 +30,27 @@ import static co.egen.somch.opd.service.transform.PrescriptionEyeTransform.prepa
 import static co.egen.somch.opd.service.transform.PrescriptionEyeTransform.preparePrescriptionEyeDto;
 
 @Service
-@Transactional
 @AllArgsConstructor
 public class PrescriptionEyeService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
   private final PrescriptionEyeRepository prescriptionEyeRepository;
 
+  @Transactional
   public PrescriptionEyeDto savePrescriptionEye(PrescriptionEyeDto prescriptionEyeDto) {
     PrescriptionEye prescriptionEye = preparePrescriptionEye(PrescriptionEye.builder(), prescriptionEyeDto);
     prescriptionEye = prescriptionEyeRepository.save(prescriptionEye);
     return preparePrescriptionEyeDto(prescriptionEye, PrescriptionEyeDto.builder());
   }
 
+  @Transactional
   public PrescriptionEyeDto updatePrescriptionEyeById(String id, PrescriptionEyeDto prescriptionEyeDto) {
     PrescriptionEye prescriptionEye = entityValidationService.validatePrescriptionEye(id);
     preparePrescriptionEye(prescriptionEye, prescriptionEyeDto);
     return preparePrescriptionEyeDto(prescriptionEyeRepository.save(prescriptionEye), PrescriptionEyeDto.builder());
   }
 
+  @Transactional
   public void disablePrescriptionEye(String id) {
     PrescriptionEye prescriptionEye = entityValidationService.validatePrescriptionEye(id);
     if (Objects.nonNull(prescriptionEye)) {

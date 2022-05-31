@@ -29,11 +29,11 @@ public class PrescriptionTransform {
         .roomName(prescription.getRoomName())
         .continueIndicator(prescription.getContinueIndicator())
         .prescriptionContinueDto(Objects.nonNull(prescription.getPrescriptionContinue()) ?
-            PrescriptionTransform.preparePrescriptionDto(prescription.getPrescriptionContinue(), PrescriptionDto.builder()) : null)
+            preparePrescriptionDto(prescription.getPrescriptionContinue(), PrescriptionDto.builder()) : null)
         .prescriptionContinueId(prescription.getPrescriptionContinueId())
         .referredPrescriptionIndicator(prescription.getReferredPrescriptionIndicator())
         .referredPrescriptionDto(Objects.nonNull(prescription.getReferredPrescription()) ?
-            PrescriptionTransform.preparePrescriptionDto(prescription.getReferredPrescription(), PrescriptionDto.builder()) : null)
+            preparePrescriptionDto(prescription.getReferredPrescription(), PrescriptionDto.builder()) : null)
         .referredPrescriptionId(prescription.getReferredPrescriptionId())
         .note(prescription.getNote())
         .referredDoctorId(prescription.getReferredDoctorId())

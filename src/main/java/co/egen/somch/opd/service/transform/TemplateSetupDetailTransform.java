@@ -6,6 +6,8 @@ import co.egen.somch.opd.entity.TemplateSetupDetail;
 
 import java.util.Objects;
 
+import static co.egen.somch.opd.service.transform.TemplateSetupTransform.prepareTemplateSetupDto;
+
 public class TemplateSetupDetailTransform {
   public static TemplateSetupDetailDto prepareTemplateSetupDetailDto(TemplateSetupDetail templateSetupDetail, TemplateSetupDetailDto.TemplateSetupDetailDtoBuilder builderDto) {
     return builderDto
@@ -17,7 +19,7 @@ public class TemplateSetupDetailTransform {
         .prescriptionData(templateSetupDetail.getPrescriptionData())
         .prescriptionDataType(templateSetupDetail.getPrescriptionDataType())
         .templateSetupDto(Objects.nonNull(templateSetupDetail.getTemplateSetup()) ?
-            TemplateSetupTransform.prepareTemplateSetupDto(templateSetupDetail.getTemplateSetup(), TemplateSetupDto.builder()) : null)
+            prepareTemplateSetupDto(templateSetupDetail.getTemplateSetup(), TemplateSetupDto.builder()) : null)
         .templateSetupId(templateSetupDetail.getTemplateSetupId())
         .finding(templateSetupDetail.getFinding())
         .quantity(templateSetupDetail.getQuantity())

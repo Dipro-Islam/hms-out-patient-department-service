@@ -29,25 +29,27 @@ import static co.egen.somch.opd.service.transform.TemplateSetupTransform.prepare
 import static co.egen.somch.opd.service.transform.TemplateSetupTransform.prepareTemplateSetupDto;
 
 @Service
-@Transactional
 @AllArgsConstructor
 public class TemplateSetupService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
   private final TemplateSetupRepository templateSetupRepository;
 
+  @Transactional
   public TemplateSetupDto saveTemplateSetup(TemplateSetupDto templateSetupDto) {
     TemplateSetup templateSetup = prepareTemplateSetup(TemplateSetup.builder(), templateSetupDto);
     templateSetup = templateSetupRepository.save(templateSetup);
     return prepareTemplateSetupDto(templateSetup, TemplateSetupDto.builder());
   }
 
+  @Transactional
   public TemplateSetupDto updateTemplateSetupById(String id, TemplateSetupDto templateSetupDto) {
     TemplateSetup templateSetup = entityValidationService.validateTemplateSetup(id);
     prepareTemplateSetup(templateSetup, templateSetupDto);
     return prepareTemplateSetupDto(templateSetupRepository.save(templateSetup), TemplateSetupDto.builder());
   }
 
+  @Transactional
   public void disableTemplateSetup(String id) {
     TemplateSetup templateSetup = entityValidationService.validateTemplateSetup(id);
     if (Objects.nonNull(templateSetup)) {

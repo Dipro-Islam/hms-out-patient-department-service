@@ -5,8 +5,8 @@ import co.egen.somch.opd.dto.OpdLookupDetailDepartmentDto;
 import co.egen.somch.opd.entity.OpdLookupDetailDepartment;
 import co.egen.somch.opd.entity.QOpdLookupDetail;
 import co.egen.somch.opd.entity.QOpdLookupDetailDepartment;
-import co.egen.somch.opd.service.enums.LookupDetailDepartmentSortKey;
 import co.egen.somch.opd.service.common.EntityValidationService;
+import co.egen.somch.opd.service.enums.LookupDetailDepartmentSortKey;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -16,7 +16,6 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.util.List;
@@ -27,7 +26,6 @@ import static co.egen.somch.opd.service.predicate.OpdLookupDetailDepartmentPredi
 import static co.egen.somch.opd.service.transform.OpdLookupDetailDepartmentTransform.prepareLookupDetailDepartmentDto;
 
 @Service
-@Transactional
 @AllArgsConstructor
 public class OpdLookupDetailDepartmentService {
   private final EntityValidationService entityValidationService;

@@ -30,25 +30,27 @@ import static co.egen.somch.opd.service.transform.TemplateSetupDetailTransform.p
 import static co.egen.somch.opd.service.transform.TemplateSetupDetailTransform.prepareTemplateSetupDetailDto;
 
 @Service
-@Transactional
 @AllArgsConstructor
 public class TemplateSetupDetailService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
   private final TemplateSetupDetailRepository templateSetupDetailRepository;
 
+  @Transactional
   public TemplateSetupDetailDto saveTemplateSetupDetail(TemplateSetupDetailDto templateSetupDetailDto) {
     TemplateSetupDetail templateSetupDetail = prepareTemplateSetupDetail(TemplateSetupDetail.builder(), templateSetupDetailDto);
     templateSetupDetail = templateSetupDetailRepository.save(templateSetupDetail);
     return prepareTemplateSetupDetailDto(templateSetupDetail, TemplateSetupDetailDto.builder());
   }
 
+  @Transactional
   public TemplateSetupDetailDto updateTemplateSetupDetailById(String id, TemplateSetupDetailDto templateSetupDetailDto) {
     TemplateSetupDetail templateSetupDetail = entityValidationService.validateTemplateSetupDetail(id);
     prepareTemplateSetupDetail(templateSetupDetail, templateSetupDetailDto);
     return prepareTemplateSetupDetailDto(templateSetupDetailRepository.save(templateSetupDetail), TemplateSetupDetailDto.builder());
   }
 
+  @Transactional
   public void disableTemplateSetupDetail(String id) {
     TemplateSetupDetail templateSetupDetail = entityValidationService.validateTemplateSetupDetail(id);
     if (Objects.nonNull(templateSetupDetail)) {

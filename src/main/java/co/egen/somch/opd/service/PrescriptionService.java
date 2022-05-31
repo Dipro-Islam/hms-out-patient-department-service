@@ -30,25 +30,27 @@ import static co.egen.somch.opd.service.transform.PrescriptionTransform.prepareP
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.preparePrescriptionDto;
 
 @Service
-@Transactional
 @AllArgsConstructor
 public class PrescriptionService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
   private final PrescriptionRepository prescriptionRepository;
 
+  @Transactional
   public PrescriptionDto savePrescription(PrescriptionDto prescriptionDto) {
     Prescription prescription = preparePrescription(Prescription.builder(), prescriptionDto);
     prescription = prescriptionRepository.save(prescription);
     return preparePrescriptionDto(prescription, PrescriptionDto.builder());
   }
 
+  @Transactional
   public PrescriptionDto updatePrescriptionById(String id, PrescriptionDto prescriptionDto) {
     Prescription prescription = entityValidationService.validatePrescription(id);
     preparePrescription(prescription, prescriptionDto);
     return preparePrescriptionDto(prescriptionRepository.save(prescription), PrescriptionDto.builder());
   }
 
+  @Transactional
   public void disablePrescription(String id) {
     Prescription prescription = entityValidationService.validatePrescription(id);
     if (Objects.nonNull(prescription)) {

@@ -5,9 +5,9 @@ import co.egen.somch.opd.dto.OpdLookupDetailDto;
 import co.egen.somch.opd.entity.OpdLookupDetail;
 import co.egen.somch.opd.entity.QOpdLookup;
 import co.egen.somch.opd.entity.QOpdLookupDetail;
-import co.egen.somch.opd.service.enums.LookupDetailSortKey;
 import co.egen.somch.opd.repository.OpdLookupRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
+import co.egen.somch.opd.service.enums.LookupDetailSortKey;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -17,7 +17,6 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.util.List;
@@ -28,7 +27,6 @@ import static co.egen.somch.opd.service.predicate.OpdLookupDetailPredicateServic
 import static co.egen.somch.opd.service.transform.OpdLookupDetailTransform.prepareLookupDetailDto;
 
 @Service
-@Transactional
 @AllArgsConstructor
 public class OpdLookupDetailService {
   private final OpdLookupRepository lookupRepository;
