@@ -4,7 +4,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PatientVitalSearchDto;
-import co.egen.somch.opd.dto.PrescriptionPatientVitalDto;
+import co.egen.somch.opd.dto.PrescriptionVitalDto;
 import co.egen.somch.opd.service.PatientVitalService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -28,7 +28,7 @@ public class PatientVitalController {
 
   @GetMapping("/{id}")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<PrescriptionPatientVitalDto>> getById(@PathVariable("id") String id) {
+  public ResponseEntity<ApiResponse<PrescriptionVitalDto>> getById(@PathVariable("id") String id) {
     try {
       return responseFactory.getResponse(patientVitalService.getPatientVitalById(id));
     } catch (NotFoundException e) {
@@ -42,7 +42,7 @@ public class PatientVitalController {
 
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<PrescriptionPatientVitalDto>>> searchPatientVital(@RequestBody PatientVitalSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<PrescriptionVitalDto>>> searchPatientVital(@RequestBody PatientVitalSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(patientVitalService.searchPatientVital(searchDto));

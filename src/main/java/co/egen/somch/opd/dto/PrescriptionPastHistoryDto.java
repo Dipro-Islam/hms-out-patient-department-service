@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class PrescriptionPatientPastHistoryDto {
+public class PrescriptionPastHistoryDto {
   private String id;
   private PrescriptionDto prescriptionDto;
   private String prescriptionId;

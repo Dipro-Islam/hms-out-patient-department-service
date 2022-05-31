@@ -1,13 +1,13 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.opd.dto.PrescriptionPatientVitalDto;
+import co.egen.somch.opd.dto.PrescriptionVitalDto;
 import co.egen.somch.opd.dto.PrescriptionDto;
-import co.egen.somch.opd.entity.PrescriptionPatientVital;
+import co.egen.somch.opd.entity.PrescriptionVital;
 
 import java.util.Objects;
 
 public class PatientVitalTransform {
-  public static PrescriptionPatientVitalDto preparePatientVitalDto(PrescriptionPatientVital patientVital, PrescriptionPatientVitalDto.PatientVitalDtoBuilder builderDto) {
+  public static PrescriptionVitalDto preparePatientVitalDto(PrescriptionVital patientVital, PrescriptionVitalDto.PatientVitalDtoBuilder builderDto) {
     return builderDto
         .id(patientVital.getId())
         .prescriptionId(patientVital.getPrescriptionId())

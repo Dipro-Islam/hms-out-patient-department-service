@@ -16,13 +16,13 @@ import javax.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "opd_prescription_patient_vital")
+@Table(name = "opd_prescription_vital")
 @Data
 @Builder
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class PrescriptionPatientVital extends Auditable {
+public class PrescriptionVital extends Auditable {
 
   @Id
   @GeneratedValue(generator = "uuid")
@@ -30,7 +30,7 @@ public class PrescriptionPatientVital extends Auditable {
   private String id;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_patient_vital_prescription_id"))
+  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_vital_prescription_id"))
   private Prescription prescription;
 
   @Column(name = "prescription_id", insertable = false, updatable = false)
