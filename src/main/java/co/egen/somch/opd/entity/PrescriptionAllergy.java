@@ -27,7 +27,7 @@ public class PrescriptionAllergy extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-  @ManyToOne(fetch = FetchType.LAZY)
+  @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
   @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_allergy_prescription_id"))
   private Prescription prescription;
 
