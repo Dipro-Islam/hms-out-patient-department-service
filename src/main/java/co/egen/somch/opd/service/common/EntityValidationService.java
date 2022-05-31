@@ -15,25 +15,14 @@ public class EntityValidationService {
   private final AppointmentRepository appointmentRepository;
   private final OpdLookupRepository lookupRepository;
   private final OpdLookupDetailRepository lookupDetailRepository;
-  private final AllergySetupRepository allergySetupRepository;
   private final DoctorRoomLogRepository doctorRoomLogRepository;
-  private final DrugDiseaseInteractionRepository drugDiseaseInteractionRepository;
-  private final DrugDrugInteractionRepository drugDrugInteractionRepository;
-  private final FavoriteSetupRepository favoriteSetupRepository;
+  private final FavoriteRepository favoriteSetupRepository;
   private final OpdLookupDetailDepartmentRepository opdLookupDetailDepartmentRepository;
   private final OpdLookupDetailRelationRepository opdLookupDetailRelationRepository;
-  private final PackTypeMapWithDoseRepository packTypeMapWithDoseRepository;
   private final PatientAllergyRepository patientAllergyRepository;
-  private final PatientDrugDiseasesInteractionRepository patientDrugDiseasesInteractionRepository;
   private final PatientVitalRepository patientVitalRepository;
-  private final PhysicalFindingRepository physicalFindingRepository;
   private final PrescriptionRepository prescriptionRepository;
-  private final PrescriptionDetailRepository prescriptionDetailRepository;
   private final PrescriptionEyeRepository prescriptionEyeRepository;
-  private final PrescriptionMedicineRepository prescriptionMedicineRepository;
-  private final TemplateSetupRepository templateSetupRepository;
-  private final TemplateSetupDetailRepository templateSetupDetailRepository;
-  private final TemplateSetupMedicineRepository templateSetupMedicineRepository;
 
   public Ticket validateTicket(String id) {
     Objects.requireNonNull(id);
@@ -63,32 +52,11 @@ public class EntityValidationService {
             .format("LookupDetail not found with id: [%s]", id)));
   }
 
-  public AllergySetup validateAllergySetup(String id) {
-    Objects.requireNonNull(id);
-    return allergySetupRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException(String
-            .format("AllergySetup not found with id: [%s]", id)));
-  }
-
   public DoctorRoomLog validateDoctorRoomLog(String id) {
     Objects.requireNonNull(id);
     return doctorRoomLogRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
             .format("DoctorRoomLog not found with id: [%s]", id)));
-  }
-
-  public DrugDiseaseInteraction validateDrugDiseaseInteraction(String id) {
-    Objects.requireNonNull(id);
-    return drugDiseaseInteractionRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException(String
-            .format("DrugDiseaseInteraction not found with id: [%s]", id)));
-  }
-
-  public DrugDrugInteraction validateDrugDrugInteraction(String id) {
-    Objects.requireNonNull(id);
-    return drugDrugInteractionRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException(String
-            .format("DrugDrugInteraction not found with id: [%s]", id)));
   }
 
   public Favorite validateFavoriteSetup(String id) {
@@ -112,25 +80,11 @@ public class EntityValidationService {
             .format("LookupDetailRelation not found with id: [%s]", id)));
   }
 
-  public PackTypeMapWithDose validatePackTypeMapWithDose(String id) {
-    Objects.requireNonNull(id);
-    return packTypeMapWithDoseRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException(String
-            .format("PackTypeMapWithDose not found with id: [%s]", id)));
-  }
-
   public PrescriptionAllergy validatePatientAllergy(String id) {
     Objects.requireNonNull(id);
     return patientAllergyRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
             .format("PatientAllergy not found with id: [%s]", id)));
-  }
-
-  public PatientDrugDiseasesInteraction validatePatientDrugDiseases(String id) {
-    Objects.requireNonNull(id);
-    return patientDrugDiseasesInteractionRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException(String
-            .format("PatientDrugDiseasesInteraction not found with id: [%s]", id)));
   }
 
   public PrescriptionVital validatePatientVital(String id) {
@@ -140,13 +94,6 @@ public class EntityValidationService {
             .format("PatientVital not found with id: [%s]", id)));
   }
 
-  public PhysicalFinding validatePhysicalFinding(String id) {
-    Objects.requireNonNull(id);
-    return physicalFindingRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException(String
-            .format("PhysicalFinding not found with id: [%s]", id)));
-  }
-
   public Prescription validatePrescription(String id) {
     Objects.requireNonNull(id);
     return prescriptionRepository.findById(id)
@@ -154,45 +101,10 @@ public class EntityValidationService {
             .format("Prescription not found with id: [%s]", id)));
   }
 
-  public PrescriptionDetail validatePrescriptionDetail(String id) {
-    Objects.requireNonNull(id);
-    return prescriptionDetailRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException(String
-            .format("PrescriptionDetail not found with id: [%s]", id)));
-  }
-
   public PrescriptionEye validatePrescriptionEye(String id) {
     Objects.requireNonNull(id);
     return prescriptionEyeRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
             .format("PrescriptionEye not found with id: [%s]", id)));
-  }
-
-  public PrescriptionMedicine validatePrescriptionMedicine(String id) {
-    Objects.requireNonNull(id);
-    return prescriptionMedicineRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException(String
-            .format("PrescriptionMedicine not found with id: [%s]", id)));
-  }
-
-  public TemplateSetup validateTemplateSetup(String id) {
-    Objects.requireNonNull(id);
-    return templateSetupRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException(String
-            .format("TemplateSetup not found with id: [%s]", id)));
-  }
-
-  public TemplateSetupDetail validateTemplateSetupDetail(String id) {
-    Objects.requireNonNull(id);
-    return templateSetupDetailRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException(String
-            .format("TemplateSetupDetail not found with id: [%s]", id)));
-  }
-
-  public TemplateSetupMedicine validateTemplateSetupMedicine(String id) {
-    Objects.requireNonNull(id);
-    return templateSetupMedicineRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException(String
-            .format("TemplateSetupMedicine not found with id: [%s]", id)));
   }
 }

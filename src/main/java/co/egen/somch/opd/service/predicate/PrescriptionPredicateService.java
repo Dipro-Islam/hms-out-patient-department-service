@@ -24,10 +24,10 @@ public class PrescriptionPredicateService {
       builder.and(prescription.prescriptionDate.between(searchDto.getPrescriptionDateFrom(), searchDto.getPrescriptionDateTo()));
     }
     if (!StringUtils.isEmpty(searchDto.getDoctorId())) {
-      builder.and(prescription.doctorId.eq(searchDto.getDoctorId()));
+      builder.and(prescription.prescribedById.eq(searchDto.getDoctorId()));
     }
     if (Objects.nonNull(searchDto.getDoctorName())) {
-      builder.and(prescription.doctorName.containsIgnoreCase(searchDto.getDoctorName()));
+      builder.and(prescription.prescribedByName.containsIgnoreCase(searchDto.getDoctorName()));
     }
     if (Objects.nonNull(searchDto.getPatientId())) {
       builder.and(prescription.patientId.eq(searchDto.getPatientId()));
@@ -35,20 +35,11 @@ public class PrescriptionPredicateService {
     if (Objects.nonNull(searchDto.getPatientName())) {
       builder.and(prescription.patientName.containsIgnoreCase(searchDto.getPatientName()));
     }
-    if (Objects.nonNull(searchDto.getDobFrom()) && Objects.nonNull(searchDto.getDobTo())) {
-      builder.and(prescription.dob.between(searchDto.getDobFrom(), searchDto.getDobTo()));
-    }
-    if (Objects.nonNull(searchDto.getGender())) {
-      builder.and(prescription.gender.eq(searchDto.getGender()));
-    }
     if (!StringUtils.isEmpty(searchDto.getDepartmentId())) {
       builder.and(prescription.departmentId.eq(searchDto.getDepartmentId()));
     }
     if (!StringUtils.isEmpty(searchDto.getDepartmentName())) {
       builder.and(prescription.departmentName.containsIgnoreCase(searchDto.getDepartmentName()));
-    }
-    if (Objects.nonNull(searchDto.getIpdIndicator())) {
-      builder.and(prescription.ipdIndicator.eq(searchDto.getIpdIndicator()));
     }
     if (Objects.nonNull(searchDto.getRoomId())) {
       builder.and(prescription.roomId.eq(searchDto.getRoomId()));
@@ -86,15 +77,6 @@ public class PrescriptionPredicateService {
     if (!StringUtils.isEmpty(searchDto.getReferredDepartmentName())) {
       builder.and(prescription.referredDepartmentName.containsIgnoreCase(searchDto.getReferredDepartmentName()));
     }
-    if (!StringUtils.isEmpty(searchDto.getDiagnosis())) {
-      builder.and(prescription.diagnosis.containsIgnoreCase(searchDto.getDiagnosis()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getChiefComplaints())) {
-      builder.and(prescription.chiefComplaints.containsIgnoreCase(searchDto.getChiefComplaints()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getMedication())) {
-      builder.and(prescription.medication.containsIgnoreCase(searchDto.getMedication()));
-    }
     if (Objects.nonNull(searchDto.getPrescriptionStatus())) {
       builder.and(prescription.prescriptionStatus.eq(searchDto.getPrescriptionStatus()));
     }
@@ -108,25 +90,19 @@ public class PrescriptionPredicateService {
       builder.and(prescription.followupDate.between(searchDto.getFollowupDateFrom(), searchDto.getFollowupDateTo()));
     }
     if (!StringUtils.isEmpty(searchDto.getFollowupMeasurementUnit())) {
-      builder.and(prescription.followupMeasurementUnit.eq(searchDto.getFollowupMeasurementUnit()));
+      builder.and(prescription.followupDurationUnitName.eq(searchDto.getFollowupMeasurementUnit()));
     }
     if (Objects.nonNull(searchDto.getDisposalDuration())) {
       builder.and(prescription.disposalDuration.eq(searchDto.getDisposalDuration()));
     }
     if (!StringUtils.isEmpty(searchDto.getDisposalMeasurementUnit())) {
-      builder.and(prescription.disposalMeasurementUnit.eq(searchDto.getDisposalMeasurementUnit()));
-    }
-    if (Objects.nonNull(searchDto.getSmsSendIndicator())) {
-      builder.and(prescription.smsSendIndicator.eq(searchDto.getSmsSendIndicator()));
+      builder.and(prescription.disposalDurationUnitName.eq(searchDto.getDisposalMeasurementUnit()));
     }
     if (!StringUtils.isEmpty(searchDto.getReferredHospitalName())) {
       builder.and(prescription.referredHospitalName.containsIgnoreCase(searchDto.getReferredHospitalName()));
     }
     if (!StringUtils.isEmpty(searchDto.getReferredHospitalId())) {
       builder.and(prescription.referredHospitalId.eq(searchDto.getReferredHospitalId()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getCareOf())) {
-      builder.and(prescription.careOf.containsIgnoreCase(searchDto.getCareOf()));
     }
 
     builder.and(prescription.enabled.eq(true));

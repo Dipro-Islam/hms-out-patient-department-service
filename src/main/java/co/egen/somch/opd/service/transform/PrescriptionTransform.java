@@ -19,15 +19,12 @@ public class PrescriptionTransform {
             prepareAppointmentDto(prescription.getAppointment(), AppointmentDto.builder()) : null)
         .appointmentNcId(prescription.getAppointmentId())
         .prescriptionDate(prescription.getPrescriptionDate())
-        .doctorId(prescription.getDoctorId())
-        .doctorName(prescription.getDoctorName())
+        .prescribedById(prescription.getPrescribedById())
+        .prescribedByName(prescription.getPrescribedByName())
         .patientId(prescription.getPatientId())
         .patientName(prescription.getPatientName())
-        .dob(prescription.getDob())
-        .gender(prescription.getGender())
         .departmentId(prescription.getDepartmentId())
         .departmentName(prescription.getDepartmentName())
-        .ipdIndicator(prescription.getIpdIndicator())
         .roomId(prescription.getRoomId())
         .roomName(prescription.getRoomName())
         .continueIndicator(prescription.getContinueIndicator())
@@ -44,20 +41,15 @@ public class PrescriptionTransform {
         .referredDoctorName(prescription.getReferredDoctorName())
         .referredDepartmentId(prescription.getReferredDepartmentId())
         .referredDepartmentName(prescription.getReferredDepartmentName())
-        .diagnosis(prescription.getDiagnosis())
-        .chiefComplaints(prescription.getChiefComplaints())
-        .medication(prescription.getMedication())
         .prescriptionStatus(prescription.getPrescriptionStatus())
         .manualPrescriptionDate(prescription.getManualPrescriptionDate())
         .placeOfPrescription(prescription.getPlaceOfPrescription())
         .followupDate(prescription.getFollowupDate())
-        .followupMeasurementUnit(prescription.getFollowupMeasurementUnit())
+        .followupDurationUnitName(prescription.getFollowupDurationUnitName())
         .disposalDuration(prescription.getDisposalDuration())
-        .disposalMeasurementUnit(prescription.getDisposalMeasurementUnit())
-        .smsSendIndicator(prescription.getSmsSendIndicator())
+        .disposalDurationUnitName(prescription.getDisposalDurationUnitName())
         .referredHospitalId(prescription.getReferredHospitalId())
         .referredHospitalName(prescription.getReferredHospitalName())
-        .careOf(prescription.getCareOf())
         .build();
   }
 
@@ -69,15 +61,12 @@ public class PrescriptionTransform {
             prepareAppointmentDto(prescription.getAppointment(), AppointmentDto.builder()) : null)
         .appointmentId(prescription.getAppointmentId())
         .prescriptionDate(prescription.getPrescriptionDate())
-        .doctorId(prescription.getDoctorId())
-        .doctorName(prescription.getDoctorName())
+        .doctorId(prescription.getPrescribedById())
+        .doctorName(prescription.getPrescribedByName())
         .patientId(prescription.getPatientId())
         .patientName(prescription.getPatientName())
-        .dob(prescription.getDob())
-        .gender(prescription.getGender())
         .departmentId(prescription.getDepartmentId())
         .departmentName(prescription.getDepartmentName())
-        .ipdIndicator(prescription.getIpdIndicator())
         .roomId(prescription.getRoomId())
         .roomName(prescription.getRoomName())
         .continueIndicator(prescription.getContinueIndicator())
@@ -94,20 +83,15 @@ public class PrescriptionTransform {
         .referredDoctorName(prescription.getReferredDoctorName())
         .referredDepartmentId(prescription.getReferredDepartmentId())
         .referredDepartmentName(prescription.getReferredDepartmentName())
-        .diagnosis(prescription.getDiagnosis())
-        .chiefComplaints(prescription.getChiefComplaints())
-        .medication(prescription.getMedication())
         .prescriptionStatus(prescription.getPrescriptionStatus())
         .manualPrescriptionDate(prescription.getManualPrescriptionDate())
         .placeOfPrescription(prescription.getPlaceOfPrescription())
         .followupDate(prescription.getFollowupDate())
-        .followupMeasurementUnit(prescription.getFollowupMeasurementUnit())
+        .followupMeasurementUnit(prescription.getFollowupDurationUnitName())
         .disposalDuration(prescription.getDisposalDuration())
-        .disposalMeasurementUnit(prescription.getDisposalMeasurementUnit())
-        .smsSendIndicator(prescription.getSmsSendIndicator())
+        .disposalMeasurementUnit(prescription.getDisposalDurationUnitName())
         .referredHospitalId(prescription.getReferredHospitalId())
         .referredHospitalName(prescription.getReferredHospitalName())
-        .careOf(prescription.getCareOf())
         .createdDate(prescription.getCreatedDate())
         .lastModifiedDate(prescription.getLastModifiedDate())
         .build();
@@ -121,15 +105,12 @@ public class PrescriptionTransform {
             AppointmentTransform.prepareAppointment(Appointment.builder(), prescriptionDto.getAppointmentDto()) : null)
         .appointmentId(prescriptionDto.getAppointmentNcId())
         .prescriptionDate(prescriptionDto.getPrescriptionDate())
-        .doctorId(prescriptionDto.getDoctorId())
-        .doctorName(prescriptionDto.getDoctorName())
+        .prescribedById(prescriptionDto.getPrescribedById())
+        .prescribedByName(prescriptionDto.getPrescribedByName())
         .patientId(prescriptionDto.getPatientId())
         .patientName(prescriptionDto.getPatientName())
-        .dob(prescriptionDto.getDob())
-        .gender(prescriptionDto.getGender())
         .departmentId(prescriptionDto.getDepartmentId())
         .departmentName(prescriptionDto.getDepartmentName())
-        .ipdIndicator(prescriptionDto.getIpdIndicator())
         .roomId(prescriptionDto.getRoomId())
         .roomName(prescriptionDto.getRoomName())
         .continueIndicator(prescriptionDto.getContinueIndicator())
@@ -146,20 +127,15 @@ public class PrescriptionTransform {
         .referredDoctorName(prescriptionDto.getReferredDoctorName())
         .referredDepartmentId(prescriptionDto.getReferredDepartmentId())
         .referredDepartmentName(prescriptionDto.getReferredDepartmentName())
-        .diagnosis(prescriptionDto.getDiagnosis())
-        .chiefComplaints(prescriptionDto.getChiefComplaints())
-        .medication(prescriptionDto.getMedication())
         .prescriptionStatus(prescriptionDto.getPrescriptionStatus())
         .manualPrescriptionDate(prescriptionDto.getManualPrescriptionDate())
         .placeOfPrescription(prescriptionDto.getPlaceOfPrescription())
         .followupDate(prescriptionDto.getFollowupDate())
-        .followupMeasurementUnit(prescriptionDto.getFollowupMeasurementUnit())
+        .followupDurationUnitName(prescriptionDto.getFollowupDurationUnitName())
         .disposalDuration(prescriptionDto.getDisposalDuration())
-        .disposalMeasurementUnit(prescriptionDto.getDisposalMeasurementUnit())
-        .smsSendIndicator(prescriptionDto.getSmsSendIndicator())
+        .disposalDurationUnitName(prescriptionDto.getDisposalDurationUnitName())
         .referredHospitalId(prescriptionDto.getReferredHospitalId())
         .referredHospitalName(prescriptionDto.getReferredHospitalName())
-        .careOf(prescriptionDto.getCareOf())
         .build();
   }
 
@@ -167,15 +143,12 @@ public class PrescriptionTransform {
     prescription.setPrescriptionNcId(prescriptionDto.getPrescriptionNcId());
     prescription.setAppointmentId(prescriptionDto.getAppointmentNcId());
     prescription.setPrescriptionDate(prescriptionDto.getPrescriptionDate());
-    prescription.setDoctorId(prescriptionDto.getDoctorId());
-    prescription.setDoctorName(prescriptionDto.getDoctorName());
+    prescription.setPrescribedById(prescriptionDto.getPrescribedById());
+    prescription.setPrescribedByName(prescriptionDto.getPrescribedByName());
     prescription.setPatientId(prescriptionDto.getPatientId());
     prescription.setPatientName(prescriptionDto.getPatientName());
-    prescription.setDob(prescriptionDto.getDob());
-    prescription.setGender(prescriptionDto.getGender());
     prescription.setDepartmentId(prescriptionDto.getDepartmentId());
     prescription.setDepartmentName(prescriptionDto.getDepartmentName());
-    prescription.setIpdIndicator(prescriptionDto.getIpdIndicator());
     prescription.setRoomId(prescriptionDto.getRoomId());
     prescription.setRoomName(prescriptionDto.getRoomName());
     prescription.setContinueIndicator(prescriptionDto.getContinueIndicator());
@@ -188,19 +161,14 @@ public class PrescriptionTransform {
     prescription.setReferredDoctorName(prescriptionDto.getReferredDoctorName());
     prescription.setReferredDepartmentId(prescriptionDto.getReferredDepartmentId());
     prescription.setReferredDepartmentName(prescriptionDto.getReferredDepartmentName());
-    prescription.setDiagnosis(prescriptionDto.getDiagnosis());
-    prescription.setChiefComplaints(prescriptionDto.getChiefComplaints());
-    prescription.setMedication(prescriptionDto.getMedication());
     prescription.setPrescriptionStatus(prescriptionDto.getPrescriptionStatus());
     prescription.setManualPrescriptionDate(prescriptionDto.getManualPrescriptionDate());
     prescription.setPlaceOfPrescription(prescriptionDto.getPlaceOfPrescription());
     prescription.setFollowupDate(prescriptionDto.getFollowupDate());
-    prescription.setFollowupMeasurementUnit(prescriptionDto.getFollowupMeasurementUnit());
+    prescription.setFollowupDurationUnitName(prescriptionDto.getFollowupDurationUnitName());
     prescription.setDisposalDuration(prescriptionDto.getDisposalDuration());
-    prescription.setDisposalMeasurementUnit(prescriptionDto.getDisposalMeasurementUnit());
-    prescription.setSmsSendIndicator(prescriptionDto.getSmsSendIndicator());
+    prescription.setDisposalDurationUnitName(prescriptionDto.getDisposalDurationUnitName());
     prescription.setReferredHospitalId(prescriptionDto.getReferredHospitalId());
     prescription.setReferredHospitalName(prescriptionDto.getReferredHospitalName());
-    prescription.setCareOf(prescriptionDto.getCareOf());
   }
 }
