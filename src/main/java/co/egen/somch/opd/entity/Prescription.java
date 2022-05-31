@@ -171,40 +171,40 @@ public class Prescription extends Auditable {
   private String travelHistory;
 
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
   private List<PrescriptionAdvice> prescriptionAdviceList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
   private List<PrescriptionEye> prescriptionEyeList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
   private List<PrescriptionVital> prescriptionVitalList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
   private List<PrescriptionAllergy> prescriptionAllergyList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
   private List<PrescriptionChiefComplaint> prescriptionChiefComplaintList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
   private List<PrescriptionChronicDisease> prescriptionChronicDiseaseList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
   private List<PrescriptionDiagnosis> prescriptionDiagnosisList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
   private List<PrescriptionDose> prescriptionDoseList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
   private List<PrescriptionInvestigation> prescriptionInvestigationList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
   private List<PrescriptionMedication> prescriptionMedicationList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
   private List<PrescriptionPastHistory> prescriptionPastHistoryList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
   private List<PrescriptionProcedure> prescriptionProcedureList;
 
 }
