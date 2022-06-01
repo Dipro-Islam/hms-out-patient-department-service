@@ -39,7 +39,6 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "prescriptionNcId": "P-001",
   "appointmentId":0,
   "appointmentNcId":10,
   "prescribedById": "doctorId",

@@ -8,6 +8,7 @@ import co.egen.somch.opd.entity.TemplateSetupMedicine;
 import co.egen.somch.opd.repository.TemplateSetupMedicineRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.TemplateSetupMedicineSortKey;
+import co.egen.somch.opd.service.transform.TemplateSetupMedicineTransform;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -26,8 +27,8 @@ import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.TemplateSetupMedicinePredicateService.getTemplateSetupMedicinePredicate;
-import static co.egen.somch.opd.service.transform.TemplateSetupMedicineTransform.prepareTemplateSetupMedicine;
-import static co.egen.somch.opd.service.transform.TemplateSetupMedicineTransform.prepareTemplateSetupMedicineDto;
+import static co.egen.somch.opd.service.transform.TemplateSetupMedicineTransform.mapTemplateSetupMedicine;
+import static co.egen.somch.opd.service.transform.TemplateSetupMedicineTransform.mapTemplateSetupMedicineDto;
 
 @Service
 @AllArgsConstructor
@@ -38,16 +39,16 @@ public class TemplateSetupMedicineService {
 
   @Transactional
   public TemplateSetupMedicineDto saveTemplateSetupMedicine(TemplateSetupMedicineDto templateSetupMedicineDto) {
-    TemplateSetupMedicine templateSetupMedicine = prepareTemplateSetupMedicine(templateSetupMedicineDto);
+    TemplateSetupMedicine templateSetupMedicine = TemplateSetupMedicineTransform.mapTemplateSetupMedicine(templateSetupMedicineDto);
     templateSetupMedicine = templateSetupMedicineRepository.save(templateSetupMedicine);
-    return prepareTemplateSetupMedicineDto(templateSetupMedicine);
+    return mapTemplateSetupMedicineDto(templateSetupMedicine);
   }
 
   @Transactional
   public TemplateSetupMedicineDto updateTemplateSetupMedicineById(String id, TemplateSetupMedicineDto templateSetupMedicineDto) {
     TemplateSetupMedicine templateSetupMedicine = entityValidationService.validateTemplateSetupMedicine(id);
-    prepareTemplateSetupMedicine(templateSetupMedicine, templateSetupMedicineDto);
-    return prepareTemplateSetupMedicineDto(templateSetupMedicineRepository.save(templateSetupMedicine));
+    mapTemplateSetupMedicine(templateSetupMedicine, templateSetupMedicineDto);
+    return mapTemplateSetupMedicineDto(templateSetupMedicineRepository.save(templateSetupMedicine));
   }
 
   @Transactional
@@ -72,7 +73,7 @@ public class TemplateSetupMedicineService {
             .and(tsm.id.eq(id)))
         .fetchFirst();
 
-    return prepareTemplateSetupMedicineDto(templateSetupMedicine);
+    return mapTemplateSetupMedicineDto(templateSetupMedicine);
   }
 
   public Page<TemplateSetupMedicineDto> searchTemplateSetupMedicinePage(TemplateSetupMedicineSearchDto searchDto) {
@@ -92,7 +93,7 @@ public class TemplateSetupMedicineService {
         .fetch();
 
     List<TemplateSetupMedicineDto> resultList = templateSetupMedicineList.stream()
-        .map(templateSetupMedicine -> prepareTemplateSetupMedicineDto(templateSetupMedicine))
+        .map(templateSetupMedicine -> mapTemplateSetupMedicineDto(templateSetupMedicine))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -111,7 +112,7 @@ public class TemplateSetupMedicineService {
         .fetch();
 
     List<TemplateSetupMedicineDto> resultList = templateSetupMedicineList.stream()
-        .map(templateSetupMedicine -> prepareTemplateSetupMedicineDto(templateSetupMedicine))
+        .map(templateSetupMedicine -> mapTemplateSetupMedicineDto(templateSetupMedicine))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

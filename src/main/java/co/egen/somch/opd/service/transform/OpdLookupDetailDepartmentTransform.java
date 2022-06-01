@@ -1,15 +1,14 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.opd.dto.OpdLookupDetailDepartmentDto;
-import co.egen.somch.opd.dto.OpdLookupDetailDto;
 import co.egen.somch.opd.entity.OpdLookupDetailDepartment;
 
 import java.util.Objects;
 
-import static co.egen.somch.opd.service.transform.OpdLookupDetailTransform.prepareLookupDetailDto;
+import static co.egen.somch.opd.service.transform.OpdLookupDetailTransform.mapLookupDetailDto;
 
 public class OpdLookupDetailDepartmentTransform {
-  public static OpdLookupDetailDepartmentDto prepareLookupDetailDepartmentDto(OpdLookupDetailDepartment lookupDetailDepartment) {
+  public static OpdLookupDetailDepartmentDto mapLookupDetailDepartmentDto(OpdLookupDetailDepartment lookupDetailDepartment) {
     return OpdLookupDetailDepartmentDto.builder()
         .id(lookupDetailDepartment.getId())
         .departmentId(lookupDetailDepartment.getDepartmentId())
@@ -18,7 +17,7 @@ public class OpdLookupDetailDepartmentTransform {
         .opdLookupDetailId(lookupDetailDepartment.getOpdLookupDetailId())
         .opdLookupDetailDto(
             Objects.nonNull(lookupDetailDepartment.getOpdLookupDetail()) ?
-                prepareLookupDetailDto(lookupDetailDepartment.getOpdLookupDetail()) : null
+                mapLookupDetailDto(lookupDetailDepartment.getOpdLookupDetail()) : null
         )
         .createdDate(lookupDetailDepartment.getCreatedDate())
         .lastModifiedDate(lookupDetailDepartment.getLastModifiedDate())

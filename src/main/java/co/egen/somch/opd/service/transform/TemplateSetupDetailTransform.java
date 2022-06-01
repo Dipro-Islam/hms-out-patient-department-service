@@ -1,15 +1,14 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.opd.dto.TemplateSetupDetailDto;
-import co.egen.somch.opd.dto.TemplateSetupDto;
 import co.egen.somch.opd.entity.TemplateSetupDetail;
 
 import java.util.Objects;
 
-import static co.egen.somch.opd.service.transform.TemplateSetupTransform.prepareTemplateSetupDto;
+import static co.egen.somch.opd.service.transform.TemplateSetupTransform.mapTemplateSetupDto;
 
 public class TemplateSetupDetailTransform {
-  public static TemplateSetupDetailDto prepareTemplateSetupDetailDto(TemplateSetupDetail templateSetupDetail) {
+  public static TemplateSetupDetailDto mapTemplateSetupDetailDto(TemplateSetupDetail templateSetupDetail) {
     return TemplateSetupDetailDto.builder()
         .id(templateSetupDetail.getId())
         .duration(templateSetupDetail.getDuration())
@@ -19,7 +18,7 @@ public class TemplateSetupDetailTransform {
         .prescriptionData(templateSetupDetail.getPrescriptionData())
         .prescriptionDataType(templateSetupDetail.getPrescriptionDataType())
         .templateSetupDto(Objects.nonNull(templateSetupDetail.getTemplateSetup()) ?
-            prepareTemplateSetupDto(templateSetupDetail.getTemplateSetup()) : null)
+            mapTemplateSetupDto(templateSetupDetail.getTemplateSetup()) : null)
         .templateSetupId(templateSetupDetail.getTemplateSetupId())
         .finding(templateSetupDetail.getFinding())
         .quantity(templateSetupDetail.getQuantity())
@@ -28,7 +27,7 @@ public class TemplateSetupDetailTransform {
         .build();
   }
 
-  public static TemplateSetupDetail prepareTemplateSetupDetail(TemplateSetupDetailDto templateSetupDetailDto) {
+  public static TemplateSetupDetail mapTemplateSetupDetail(TemplateSetupDetailDto templateSetupDetailDto) {
     return TemplateSetupDetail.builder()
         .id(templateSetupDetailDto.getId())
         .duration(templateSetupDetailDto.getDuration())
@@ -43,7 +42,7 @@ public class TemplateSetupDetailTransform {
         .build();
   }
 
-  public static void prepareTemplateSetupDetail(TemplateSetupDetail templateSetupDetail, TemplateSetupDetailDto templateSetupDetailDto) {
+  public static void mapTemplateSetupDetail(TemplateSetupDetail templateSetupDetail, TemplateSetupDetailDto templateSetupDetailDto) {
     templateSetupDetail.setDuration(templateSetupDetailDto.getDuration());
     templateSetupDetail.setFollowUpDate(templateSetupDetailDto.getFollowUpDate());
     templateSetupDetail.setHeadId(templateSetupDetailDto.getHeadId());

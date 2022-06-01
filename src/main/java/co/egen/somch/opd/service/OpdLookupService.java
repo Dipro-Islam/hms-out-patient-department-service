@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.OpdLookupPredicateService.getLookupPredicate;
-import static co.egen.somch.opd.service.transform.OpdLookupTransform.prepareLookupDto;
+import static co.egen.somch.opd.service.transform.OpdLookupTransform.mapLookupDto;
 
 @Service
 @AllArgsConstructor
@@ -45,7 +45,7 @@ public class OpdLookupService {
             .and(ol.id.eq(id)))
         .fetchFirst();
 
-    return prepareLookupDto(lookup);
+    return mapLookupDto(lookup);
   }
 
   public Page<OpdLookupDto> searchLookupPage(OpdLookupSearchDto searchDto) {
@@ -65,7 +65,7 @@ public class OpdLookupService {
         .fetch();
 
     List<OpdLookupDto> resultList = lookupList.stream()
-        .map(lookup -> prepareLookupDto(lookup))
+        .map(lookup -> mapLookupDto(lookup))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -84,7 +84,7 @@ public class OpdLookupService {
         .fetch();
 
     List<OpdLookupDto> resultList = lookupList.stream()
-        .map(lookup -> prepareLookupDto(lookup))
+        .map(lookup -> mapLookupDto(lookup))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

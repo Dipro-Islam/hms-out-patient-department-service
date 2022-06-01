@@ -8,6 +8,7 @@ import co.egen.somch.opd.entity.TemplateSetupDetail;
 import co.egen.somch.opd.service.enums.TemplateSetupDetailSortKey;
 import co.egen.somch.opd.repository.TemplateSetupDetailRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
+import co.egen.somch.opd.service.transform.TemplateSetupDetailTransform;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -26,8 +27,8 @@ import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.TemplateSetupDetailPredicateService.getTemplateSetupDetailPredicate;
-import static co.egen.somch.opd.service.transform.TemplateSetupDetailTransform.prepareTemplateSetupDetail;
-import static co.egen.somch.opd.service.transform.TemplateSetupDetailTransform.prepareTemplateSetupDetailDto;
+import static co.egen.somch.opd.service.transform.TemplateSetupDetailTransform.mapTemplateSetupDetail;
+import static co.egen.somch.opd.service.transform.TemplateSetupDetailTransform.mapTemplateSetupDetailDto;
 
 @Service
 @AllArgsConstructor
@@ -38,16 +39,16 @@ public class TemplateSetupDetailService {
 
   @Transactional
   public TemplateSetupDetailDto saveTemplateSetupDetail(TemplateSetupDetailDto templateSetupDetailDto) {
-    TemplateSetupDetail templateSetupDetail = prepareTemplateSetupDetail(templateSetupDetailDto);
+    TemplateSetupDetail templateSetupDetail = TemplateSetupDetailTransform.mapTemplateSetupDetail(templateSetupDetailDto);
     templateSetupDetail = templateSetupDetailRepository.save(templateSetupDetail);
-    return prepareTemplateSetupDetailDto(templateSetupDetail);
+    return mapTemplateSetupDetailDto(templateSetupDetail);
   }
 
   @Transactional
   public TemplateSetupDetailDto updateTemplateSetupDetailById(String id, TemplateSetupDetailDto templateSetupDetailDto) {
     TemplateSetupDetail templateSetupDetail = entityValidationService.validateTemplateSetupDetail(id);
-    prepareTemplateSetupDetail(templateSetupDetail, templateSetupDetailDto);
-    return prepareTemplateSetupDetailDto(templateSetupDetailRepository.save(templateSetupDetail));
+    mapTemplateSetupDetail(templateSetupDetail, templateSetupDetailDto);
+    return mapTemplateSetupDetailDto(templateSetupDetailRepository.save(templateSetupDetail));
   }
 
   @Transactional
@@ -72,7 +73,7 @@ public class TemplateSetupDetailService {
             .and(tsd.id.eq(id)))
         .fetchFirst();
 
-    return prepareTemplateSetupDetailDto(templateSetupDetail);
+    return mapTemplateSetupDetailDto(templateSetupDetail);
   }
 
   public Page<TemplateSetupDetailDto> searchTemplateSetupDetailPage(TemplateSetupDetailSearchDto searchDto) {
@@ -92,7 +93,7 @@ public class TemplateSetupDetailService {
         .fetch();
 
     List<TemplateSetupDetailDto> resultList = templateSetupDetailList.stream()
-        .map(templateSetupDetail -> prepareTemplateSetupDetailDto(templateSetupDetail))
+        .map(templateSetupDetail -> mapTemplateSetupDetailDto(templateSetupDetail))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -111,7 +112,7 @@ public class TemplateSetupDetailService {
         .fetch();
 
     List<TemplateSetupDetailDto> resultList = templateSetupDetailList.stream()
-        .map(templateSetupDetail -> prepareTemplateSetupDetailDto(templateSetupDetail))
+        .map(templateSetupDetail -> mapTemplateSetupDetailDto(templateSetupDetail))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

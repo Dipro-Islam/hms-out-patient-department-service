@@ -4,7 +4,7 @@ import co.egen.somch.opd.dto.TemplateSetupDto;
 import co.egen.somch.opd.entity.TemplateSetup;
 
 public class TemplateSetupTransform {
-  public static TemplateSetupDto prepareTemplateSetupDto(TemplateSetup templateSetup) {
+  public static TemplateSetupDto mapTemplateSetupDto(TemplateSetup templateSetup) {
     return TemplateSetupDto.builder()
         .id(templateSetup.getId())
         .templateLink(templateSetup.getTemplateLink())
@@ -25,7 +25,7 @@ public class TemplateSetupTransform {
         .build();
   }
 
-  public static TemplateSetup prepareTemplateSetup(TemplateSetupDto templateSetupDto) {
+  public static TemplateSetup mapTemplateSetup(TemplateSetupDto templateSetupDto) {
     return TemplateSetup.builder()
         .id(templateSetupDto.getId())
         .templateLink(templateSetupDto.getTemplateLink())
@@ -44,7 +44,7 @@ public class TemplateSetupTransform {
         .build();
   }
 
-  public static void prepareTemplateSetup(TemplateSetup templateSetup, TemplateSetupDto templateSetupDto) {
+  public static void mapTemplateSetup(TemplateSetup templateSetup, TemplateSetupDto templateSetupDto) {
     templateSetup.setTemplateLink(templateSetupDto.getTemplateLink());
     templateSetup.setName(templateSetupDto.getName());
     templateSetup.setTemplateType(templateSetupDto.getTemplateType());
