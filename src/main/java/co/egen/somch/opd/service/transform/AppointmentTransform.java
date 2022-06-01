@@ -1,11 +1,14 @@
 package co.egen.somch.opd.service.transform;
 
+import co.egen.somch.opd.controller.request_dto.AppointmentSerialSlipDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
 import co.egen.somch.opd.dto.AppointmentDto;
 import co.egen.somch.opd.dto.TicketDto;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
+
+import java.time.format.DateTimeFormatter;
 
 
 public class AppointmentTransform {
@@ -111,6 +114,19 @@ public class AppointmentTransform {
             .priorityId(appointment.getPriorityId())
             .priorityDetail(appointment.getPriorityDetail())
             .build();
+    }
+
+    public static AppointmentSerialSlipDto prepareAppointmentSerialSlipDto(AppointmentResponse appointmentResponse) {
+        return AppointmentSerialSlipDto.builder()
+                .patientRegId(appointmentResponse.getPatientRegId())
+                .patientName(appointmentResponse.getPatientName())
+                .appointmentDate(DateTimeFormatter.ofPattern("dd-MM-yyyy")
+                        .format(appointmentResponse.getAppointmentDate()))
+                .age(appointmentResponse.getDateOfBirth())
+                .departmentName(appointmentResponse.getDepartmentName())
+                .roomName(appointmentResponse.getRoomName())
+                .serialNo(String.valueOf(appointmentResponse.getSerialNo()))
+                .build();
     }
 
 }

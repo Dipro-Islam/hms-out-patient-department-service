@@ -4,6 +4,7 @@ import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
+import co.egen.somch.opd.controller.request_dto.AppointmentSerialSlipDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
 import co.egen.somch.opd.controller.response_dto.AppointmentRoomSummery;
 import co.egen.somch.opd.dto.AppointmentDto;
@@ -303,14 +304,17 @@ public class AppointmentService {
 
   public byte[] generateDepartmentSerialSlip(String id) throws Exception {
     String jasperBuildFileLocation = "/reports/jrxml/opd_department_serial_slip_bn.jrxml";
-    AppointmentResponse appointment = getAppointmentById(id);
+
+    var appointmentSerialSlipDto = AppointmentTransform.prepareAppointmentSerialSlipDto(getAppointmentById(id));
+
+
     Map<String, Object> params = new HashMap<>();
     String eGenerationLogo = ResourceUtils.getFile("classpath:reports/images/eGeneration.png").getAbsolutePath();
     String marsLogo = ResourceUtils.getFile("classpath:reports/images/mars.png").getAbsolutePath();
     params.put("eGenerationLogo", ImageIO.read(new File(eGenerationLogo)));
     params.put("marsLogo", ImageIO.read(new File(marsLogo)));
     params.put("preparedAt", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy, hh:mm a"));
-    return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(Collections.singleton(appointment)));
+    return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(Collections.singleton(appointmentSerialSlipDto)));
   }
 
 
