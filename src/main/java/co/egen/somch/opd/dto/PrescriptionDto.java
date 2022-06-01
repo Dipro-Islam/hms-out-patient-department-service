@@ -88,16 +88,16 @@ public class PrescriptionDto {
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime lastModifiedDate;
 
-  private List<PrescriptionAdviceDto> prescriptionAdviceList;
-  private List<PrescriptionEyeDto> prescriptionEyeList;
-  private List<PrescriptionVitalDto> prescriptionVitalList;
-  private List<PrescriptionAllergyDto> prescriptionAllergyList;
-  private List<PrescriptionChiefComplaintDto> prescriptionChiefComplaintList;
-  private List<PrescriptionChronicDiseaseDto> prescriptionChronicDiseaseList;
-  private List<PrescriptionDiagnosisDto> prescriptionDiagnosisList;
-  private List<PrescriptionDoseDto> prescriptionDoseList;
-  private List<PrescriptionInvestigationDto> prescriptionInvestigationList;
-  private List<PrescriptionMedicationDto> prescriptionMedicationList;
-  private List<PrescriptionPastHistoryDto> prescriptionPastHistoryList;
-  private List<PrescriptionProcedureDto> prescriptionProcedureList;
+  private List<PrescriptionAdviceDto> prescriptionAdviceDtoList;
+  private List<PrescriptionEyeDto> prescriptionEyeDtoList;
+  private List<PrescriptionVitalDto> prescriptionVitalDtoList;
+  private List<PrescriptionAllergyDto> prescriptionAllergyDtoList;
+  private List<PrescriptionChiefComplaintDto> prescriptionChiefComplaintDtoList;
+  private List<PrescriptionChronicDiseaseDto> prescriptionChronicDiseaseDtoList;
+  private List<PrescriptionDiagnosisDto> prescriptionDiagnosisDtoList;
+  private List<PrescriptionDoseDto> prescriptionDoseDtoList;
+  private List<PrescriptionInvestigationDto> prescriptionInvestigationDtoList;
+  private List<PrescriptionMedicationDto> prescriptionMedicationDtoList;
+  private List<PrescriptionPastHistoryDto> prescriptionPastHistoryDtoList;
+  private List<PrescriptionProcedureDto> prescriptionProcedureDtoList;
 }
