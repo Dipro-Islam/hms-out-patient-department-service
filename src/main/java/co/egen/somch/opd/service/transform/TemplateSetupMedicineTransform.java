@@ -1,15 +1,14 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.opd.dto.TemplateSetupDto;
 import co.egen.somch.opd.dto.TemplateSetupMedicineDto;
 import co.egen.somch.opd.entity.TemplateSetupMedicine;
 
 import java.util.Objects;
 
-import static co.egen.somch.opd.service.transform.TemplateSetupTransform.prepareTemplateSetupDto;
+import static co.egen.somch.opd.service.transform.TemplateSetupTransform.mapTemplateSetupDto;
 
 public class TemplateSetupMedicineTransform {
-  public static TemplateSetupMedicineDto prepareTemplateSetupMedicineDto(TemplateSetupMedicine templateSetupMedicine) {
+  public static TemplateSetupMedicineDto mapTemplateSetupMedicineDto(TemplateSetupMedicine templateSetupMedicine) {
     return TemplateSetupMedicineDto.builder()
         .id(templateSetupMedicine.getId())
         .brandName(templateSetupMedicine.getBrandName())
@@ -25,7 +24,7 @@ public class TemplateSetupMedicineTransform {
         .route(templateSetupMedicine.getRoute())
         .strength(templateSetupMedicine.getStrength())
         .templateSetupDto(Objects.nonNull(templateSetupMedicine.getTemplateSetup()) ?
-            prepareTemplateSetupDto(templateSetupMedicine.getTemplateSetup()) : null)
+            mapTemplateSetupDto(templateSetupMedicine.getTemplateSetup()) : null)
         .templateSetupId(templateSetupMedicine.getTemplateSetupId())
         .continueIndicator(templateSetupMedicine.getContinueIndicator())
         .durationComment(templateSetupMedicine.getDurationComment())
@@ -41,7 +40,7 @@ public class TemplateSetupMedicineTransform {
         .build();
   }
 
-  public static TemplateSetupMedicine prepareTemplateSetupMedicine(TemplateSetupMedicineDto templateSetupMedicineDto) {
+  public static TemplateSetupMedicine mapTemplateSetupMedicine(TemplateSetupMedicineDto templateSetupMedicineDto) {
     return TemplateSetupMedicine.builder()
         .id(templateSetupMedicineDto.getId())
         .brandName(templateSetupMedicineDto.getBrandName())
@@ -69,7 +68,7 @@ public class TemplateSetupMedicineTransform {
         .build();
   }
 
-  public static void prepareTemplateSetupMedicine(TemplateSetupMedicine templateSetupMedicine, TemplateSetupMedicineDto templateSetupMedicineDto) {
+  public static void mapTemplateSetupMedicine(TemplateSetupMedicine templateSetupMedicine, TemplateSetupMedicineDto templateSetupMedicineDto) {
     templateSetupMedicine.setBrandName(templateSetupMedicineDto.getBrandName());
     templateSetupMedicine.setDosage(templateSetupMedicineDto.getDosage());
     templateSetupMedicine.setDuration(templateSetupMedicineDto.getDuration());

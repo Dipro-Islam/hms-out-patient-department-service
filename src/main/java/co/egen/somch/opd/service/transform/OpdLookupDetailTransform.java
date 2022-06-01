@@ -5,10 +5,10 @@ import co.egen.somch.opd.entity.OpdLookupDetail;
 
 import java.util.Objects;
 
-import static co.egen.somch.opd.service.transform.OpdLookupTransform.prepareLookupDto;
+import static co.egen.somch.opd.service.transform.OpdLookupTransform.mapLookupDto;
 
 public class OpdLookupDetailTransform {
-  public static OpdLookupDetailDto prepareLookupDetailDto(OpdLookupDetail lookupDetail) {
+  public static OpdLookupDetailDto mapLookupDetailDto(OpdLookupDetail lookupDetail) {
     return OpdLookupDetailDto.builder()
         .id(lookupDetail.getId())
         .name(lookupDetail.getName())
@@ -19,11 +19,11 @@ public class OpdLookupDetailTransform {
         .defaultIndicator(lookupDetail.getDefaultIndicator())
         .opdLookupDto(
             Objects.nonNull(lookupDetail.getOpdLookup()) ?
-                prepareLookupDto(lookupDetail.getOpdLookup()) : null
+                mapLookupDto(lookupDetail.getOpdLookup()) : null
         )
         .parentOpdLookupDetailDto(
             Objects.nonNull(lookupDetail.getParentOpdLookupDetail()) ?
-                prepareLookupDetailDto(lookupDetail.getParentOpdLookupDetail()) : null
+                mapLookupDetailDto(lookupDetail.getParentOpdLookupDetail()) : null
         )
         .createdDate(lookupDetail.getCreatedDate())
         .lastModifiedDate(lookupDetail.getLastModifiedDate())

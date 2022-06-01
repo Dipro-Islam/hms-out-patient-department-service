@@ -8,6 +8,7 @@ import co.egen.somch.opd.entity.QPrescriptionEye;
 import co.egen.somch.opd.service.enums.PrescriptionEyeSortKey;
 import co.egen.somch.opd.repository.PrescriptionEyeRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
+import co.egen.somch.opd.service.transform.PrescriptionEyeTransform;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -26,8 +27,8 @@ import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionEyePredicateService.getPrescriptionEyePredicate;
-import static co.egen.somch.opd.service.transform.PrescriptionEyeTransform.preparePrescriptionEye;
-import static co.egen.somch.opd.service.transform.PrescriptionEyeTransform.preparePrescriptionEyeDto;
+import static co.egen.somch.opd.service.transform.PrescriptionEyeTransform.mapPrescriptionEye;
+import static co.egen.somch.opd.service.transform.PrescriptionEyeTransform.mapPrescriptionEyeDto;
 
 @Service
 @AllArgsConstructor
@@ -38,16 +39,16 @@ public class PrescriptionEyeService {
 
   @Transactional
   public PrescriptionEyeDto savePrescriptionEye(PrescriptionEyeDto prescriptionEyeDto) {
-    PrescriptionEye prescriptionEye = preparePrescriptionEye(prescriptionEyeDto);
+    PrescriptionEye prescriptionEye = PrescriptionEyeTransform.mapPrescriptionEye(prescriptionEyeDto);
     prescriptionEye = prescriptionEyeRepository.save(prescriptionEye);
-    return preparePrescriptionEyeDto(prescriptionEye);
+    return mapPrescriptionEyeDto(prescriptionEye);
   }
 
   @Transactional
   public PrescriptionEyeDto updatePrescriptionEyeById(String id, PrescriptionEyeDto prescriptionEyeDto) {
     PrescriptionEye prescriptionEye = entityValidationService.validatePrescriptionEye(id);
-    preparePrescriptionEye(prescriptionEye, prescriptionEyeDto);
-    return preparePrescriptionEyeDto(prescriptionEyeRepository.save(prescriptionEye));
+    mapPrescriptionEye(prescriptionEye, prescriptionEyeDto);
+    return mapPrescriptionEyeDto(prescriptionEyeRepository.save(prescriptionEye));
   }
 
   @Transactional
@@ -72,7 +73,7 @@ public class PrescriptionEyeService {
             .and(pe.id.eq(id)))
         .fetchFirst();
 
-    return preparePrescriptionEyeDto(prescriptionEye);
+    return mapPrescriptionEyeDto(prescriptionEye);
   }
 
   public Page<PrescriptionEyeDto> searchPrescriptionEyePage(PrescriptionEyeSearchDto searchDto) {
@@ -92,7 +93,7 @@ public class PrescriptionEyeService {
         .fetch();
 
     List<PrescriptionEyeDto> resultList = prescriptionEyeList.stream()
-        .map(prescriptionEye -> preparePrescriptionEyeDto(prescriptionEye))
+        .map(prescriptionEye -> mapPrescriptionEyeDto(prescriptionEye))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -111,7 +112,7 @@ public class PrescriptionEyeService {
         .fetch();
 
     List<PrescriptionEyeDto> resultList = prescriptionEyeList.stream()
-        .map(prescriptionEye -> preparePrescriptionEyeDto(prescriptionEye))
+        .map(prescriptionEye -> mapPrescriptionEyeDto(prescriptionEye))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

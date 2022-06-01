@@ -5,15 +5,15 @@ import co.egen.somch.opd.entity.PrescriptionEye;
 
 import java.util.Objects;
 
-import static co.egen.somch.opd.service.transform.PrescriptionTransform.preparePrescriptionDto;
+import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
 
 public class PrescriptionEyeTransform {
-  public static PrescriptionEyeDto preparePrescriptionEyeDto(PrescriptionEye prescriptionEye) {
+  public static PrescriptionEyeDto mapPrescriptionEyeDto(PrescriptionEye prescriptionEye) {
     return PrescriptionEyeDto.builder()
         .id(prescriptionEye.getId())
         .prescriptionNcId(prescriptionEye.getPrescriptionNcId())
         .prescriptionDto(Objects.nonNull(prescriptionEye.getPrescription()) ?
-            preparePrescriptionDto(prescriptionEye.getPrescription()) : null)
+            mapPrescriptionDto(prescriptionEye.getPrescription()) : null)
         .prescriptionId(prescriptionEye.getPrescriptionId())
         .admissionId(prescriptionEye.getAdmissionId())
         .axisLeftDailyValue(prescriptionEye.getAxisLeftDailyValue())
@@ -43,7 +43,7 @@ public class PrescriptionEyeTransform {
         .build();
   }
 
-  public static PrescriptionEye preparePrescriptionEye(PrescriptionEyeDto prescriptionEyeDto) {
+  public static PrescriptionEye mapPrescriptionEye(PrescriptionEyeDto prescriptionEyeDto) {
     return PrescriptionEye.builder()
         .id(prescriptionEyeDto.getId())
         .prescriptionNcId(prescriptionEyeDto.getPrescriptionNcId())
@@ -74,7 +74,7 @@ public class PrescriptionEyeTransform {
         .build();
   }
 
-  public static void preparePrescriptionEye(PrescriptionEye prescriptionEye, PrescriptionEyeDto prescriptionEyeDto) {
+  public static void mapPrescriptionEye(PrescriptionEye prescriptionEye, PrescriptionEyeDto prescriptionEyeDto) {
     prescriptionEye.setPrescriptionNcId(prescriptionEyeDto.getPrescriptionNcId());
     prescriptionEye.setPrescriptionId(prescriptionEyeDto.getPrescriptionId());
     prescriptionEye.setAdmissionId(prescriptionEyeDto.getAdmissionId());
