@@ -328,6 +328,7 @@ public class PrescriptionTransform {
           .instructionName(dose.getInstructionName())
           .strength(dose.getStrength())
           .medicineNote(dose.getMedicineNote())
+          .prescriptionMedicationDoseDtoList(preparePrescriptionMedicationDoseDtos(dose))
           .createdDate(dose.getCreatedDate())
           .lastModifiedDate(dose.getLastModifiedDate())
           .build();
@@ -386,6 +387,7 @@ public class PrescriptionTransform {
           .mixDoseIndicator(medication.getMixDoseIndicator())
           .mixDoseReferenceId(medication.getMixDoseReferenceId())
           .mixMedicationSequence(medication.getMixMedicationSequence())
+          .prescriptionMedicationDoseDtoList(preparePrescriptionMedicationDoseDtos(medication))
           .createdDate(medication.getCreatedDate())
           .lastModifiedDate(medication.getLastModifiedDate())
           .build();
@@ -435,26 +437,46 @@ public class PrescriptionTransform {
     return prescriptionProcedureDtoList;
   }
 
-  public static List<PrescriptionMedicationDoseDto> preparePrescriptionMedicationDoseDtos(PrescriptionMedication medication) {
+  private static List<PrescriptionMedicationDoseDto> preparePrescriptionMedicationDoseDtos(PrescriptionMedication medication) {
     List<PrescriptionMedicationDoseDto> prescriptionMedicationDoseDtoList = new ArrayList<>();
       for (PrescriptionMedicationDose medicationDose : medication.getPrescriptionMedicationDoseList()) {
-        PrescriptionMedicationDoseDto medicationDoseDto = PrescriptionMedicationDoseDto.builder()
-            .id(medication.getId())
-//            .prescriptionMedicationDto() // todo set prescriptionMedicationDto
-            .prescriptionMedicationId(medicationDose.getPrescriptionMedicationId())
-//            .prescriptionDoseDto() // todo set prescriptionDoseDto
-            .prescriptionDoseId(medicationDose.getPrescriptionDoseId())
-            .createdDate(medication.getCreatedDate())
-            .lastModifiedDate(medication.getLastModifiedDate())
-            .build();
-        prescriptionMedicationDoseDtoList.add(medicationDoseDto);
+        prescriptionMedicationDoseDtoList.add(getPrescriptionMedicationDoseDto(medication, medicationDose));
       }
     return prescriptionMedicationDoseDtoList;
   }
 
+  private static PrescriptionMedicationDoseDto getPrescriptionMedicationDoseDto(PrescriptionMedication medication, PrescriptionMedicationDose medicationDose) {
+    return PrescriptionMedicationDoseDto.builder()
+              .id(medication.getId())
+              .prescriptionMedicationId(medicationDose.getPrescriptionMedicationId())
+              .prescriptionDoseId(medicationDose.getPrescriptionDoseId())
+              .createdDate(medication.getCreatedDate())
+              .lastModifiedDate(medication.getLastModifiedDate())
+              .build();
+  }
+
+  private static List<PrescriptionMedicationDoseDto> preparePrescriptionMedicationDoseDtos(PrescriptionDose dose) {
+    List<PrescriptionMedicationDoseDto> prescriptionMedicationDoseDtoList = new ArrayList<>();
+    for (PrescriptionMedicationDose medicationDose : dose.getPrescriptionMedicationDoseList()) {
+      prescriptionMedicationDoseDtoList.add(getPrescriptionMedicationDoseDto(dose, medicationDose));
+    }
+    return prescriptionMedicationDoseDtoList;
+  }
+
+  private static PrescriptionMedicationDoseDto getPrescriptionMedicationDoseDto(PrescriptionDose dose, PrescriptionMedicationDose medicationDose) {
+    PrescriptionMedicationDoseDto medicationDoseDto = PrescriptionMedicationDoseDto.builder()
+        .id(dose.getId())
+        .prescriptionMedicationId(medicationDose.getPrescriptionMedicationId())
+        .prescriptionDoseId(medicationDose.getPrescriptionDoseId())
+        .createdDate(dose.getCreatedDate())
+        .lastModifiedDate(dose.getLastModifiedDate())
+        .build();
+    return medicationDoseDto;
+  }
+
   private static Double calculateBMI(Double height, Double weight) {
-    Double HeightInMeter = height * 0.01;
-    Double sqHeight = Math.pow(HeightInMeter, 2);
+    double HeightInMeter = height * 0.01;
+    double sqHeight = Math.pow(HeightInMeter, 2);
     return weight / sqHeight;
   }
 }

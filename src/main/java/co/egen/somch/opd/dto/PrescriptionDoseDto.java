@@ -9,6 +9,7 @@ import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @Builder
@@ -32,6 +33,7 @@ public class PrescriptionDoseDto {
   private String instructionName; //lookup
   private String strength;
   private String medicineNote;
+  private List<PrescriptionMedicationDoseDto> prescriptionMedicationDoseDtoList;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime createdDate;
