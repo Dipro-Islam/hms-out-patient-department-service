@@ -42,7 +42,7 @@
 					<font fontName="Kalpurush" size="10" isBold="true"/>
 					<paragraph firstLineIndent="10"/>
 				</textElement>
-				<text><![CDATA[সিএমএজিওমেকহা]]></text>
+				<text><![CDATA[সিলেট এমএজি ওসমানী মেডিকেল কলেজ হাসপাতাল ]]></text>
 			</staticText>
 			<staticText>
 				<reportElement positionType="Float" x="0" y="20" width="216" height="20" uuid="1feaef37-a51d-4db0-b561-6c12e5a2e08f">
@@ -69,7 +69,7 @@
 				</jr:Code128>
 			</componentElement>
 			<frame>
-				<reportElement x="140" y="0" width="76" height="70" uuid="4ff43293-e154-4a9c-8727-b74735bca669"/>
+				<reportElement x="140" y="14" width="76" height="70" uuid="4ff43293-e154-4a9c-8727-b74735bca669"/>
 				<ellipse>
 					<reportElement x="8" y="5" width="60" height="60" backcolor="#5F91ED" uuid="258abc5c-8417-4379-9082-94b396ab0312">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
