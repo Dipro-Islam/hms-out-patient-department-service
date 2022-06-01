@@ -128,7 +128,7 @@ public class TicketTransform {
       .setTicketStatus(ticketDto.getTicketStatus())
       .setPhoneNumber(ticketDto.getPhoneNumber())
       .setInvoiceNumber(ticketDto.getInvoiceNumber())
-      .setBillDate(ticketDto.getBillDate());
+      .setBillDate(ticketDto.getBillDate() != null ? ticketDto.getBillDate() : LocalDateTime.now());
 
   }
 
