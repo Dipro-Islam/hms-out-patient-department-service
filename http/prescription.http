@@ -50,7 +50,7 @@ Authorization: Bearer {{access_token}}
   "departmentName": "departmentName",
   "roomId": "roomId",
   "roomName": "roomName",
-  "prescriptionAdviceList": [
+  "prescriptionAdviceDtoList": [
     {
       "admissionId":"admissionId",
       "adviceId":"adviceId1",
@@ -61,6 +61,20 @@ Authorization: Bearer {{access_token}}
       "adviceId":"adviceId2",
       "adviceName":"adviceName2"
   }
+  ],
+  "prescriptionVitalDtoList": [
+    {
+      "admissionId":"admissionId",
+      "temperature":98,
+      "heightCm":200,
+      "weight":56
+    },
+    {
+      "admissionId":"admissionId",
+      "temperature":99,
+      "heightCm":220,
+      "weight":65
+    }
   ]
 }
 

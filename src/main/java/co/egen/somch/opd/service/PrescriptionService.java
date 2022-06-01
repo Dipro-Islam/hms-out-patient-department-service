@@ -104,7 +104,7 @@ public class PrescriptionService {
         .fetch();
 
     List<PrescriptionDto> resultList = prescriptionList.stream()
-        .map(prescription -> PrescriptionTransform.mapPrescriptionDto(prescription))
+        .map(prescription -> mapPrescriptionDto(prescription))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -127,7 +127,7 @@ public class PrescriptionService {
         .fetch();
 
     List<PrescriptionDto> resultList = prescriptionList.stream()
-        .map(prescription -> PrescriptionTransform.mapPrescriptionDto(prescription))
+        .map(prescription -> mapPrescriptionDto(prescription))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
@@ -166,17 +166,17 @@ public class PrescriptionService {
   private PrescriptionDto preparePrescriptionDto(Prescription prescription) {
     PrescriptionDto responseDto = PrescriptionTransform.mapPrescriptionDto(prescription);
     PrescriptionDto parentDto = PrescriptionTransform.mapPrescriptionDto(prescription);
-    responseDto.setPrescriptionAdviceList(mapPrescriptionAdviceDtos(prescription, parentDto));
-    responseDto.setPrescriptionVitalList(mapPrescriptionVitalDtos(prescription, parentDto));
-    responseDto.setPrescriptionAllergyList(mapPrescriptionAllergyDtos(prescription, parentDto));
-    responseDto.setPrescriptionChiefComplaintList(mapPrescriptionChiefComplaintDtos(prescription, parentDto));
-    responseDto.setPrescriptionChronicDiseaseList(mapPrescriptionChronicDiseaseDtos(prescription, parentDto));
-    responseDto.setPrescriptionDiagnosisList(mapPrescriptionDiagnosisDtos(prescription, parentDto));
-    responseDto.setPrescriptionDoseList(mapPrescriptionDoseDtos(prescription, parentDto));
-    responseDto.setPrescriptionInvestigationList(mapPrescriptionInvestigationDtos(prescription, parentDto));
-    responseDto.setPrescriptionMedicationList(mapPrescriptionMedicationDtos(prescription, parentDto));
-    responseDto.setPrescriptionPastHistoryList(mapPrescriptionPastHistoryDtos(prescription, parentDto));
-    responseDto.setPrescriptionProcedureList(mapPrescriptionProcedureDtos(prescription, parentDto));
+    responseDto.setPrescriptionAdviceDtoList(mapPrescriptionAdviceDtos(prescription, parentDto));
+    responseDto.setPrescriptionVitalDtoList(mapPrescriptionVitalDtos(prescription, parentDto));
+    responseDto.setPrescriptionAllergyDtoList(mapPrescriptionAllergyDtos(prescription, parentDto));
+    responseDto.setPrescriptionChiefComplaintDtoList(mapPrescriptionChiefComplaintDtos(prescription, parentDto));
+    responseDto.setPrescriptionChronicDiseaseDtoList(mapPrescriptionChronicDiseaseDtos(prescription, parentDto));
+    responseDto.setPrescriptionDiagnosisDtoList(mapPrescriptionDiagnosisDtos(prescription, parentDto));
+    responseDto.setPrescriptionDoseDtoList(mapPrescriptionDoseDtos(prescription, parentDto));
+    responseDto.setPrescriptionInvestigationDtoList(mapPrescriptionInvestigationDtos(prescription, parentDto));
+    responseDto.setPrescriptionMedicationDtoList(mapPrescriptionMedicationDtos(prescription, parentDto));
+    responseDto.setPrescriptionPastHistoryDtoList(mapPrescriptionPastHistoryDtos(prescription, parentDto));
+    responseDto.setPrescriptionProcedureDtoList(mapPrescriptionProcedureDtos(prescription, parentDto));
     return responseDto;
   }
 }
