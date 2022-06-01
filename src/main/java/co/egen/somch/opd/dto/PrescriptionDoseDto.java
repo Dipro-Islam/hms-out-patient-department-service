@@ -1,6 +1,5 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.entity.PrescriptionMedicationDose;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -34,7 +33,7 @@ public class PrescriptionDoseDto {
   private String instructionName; //lookup
   private String strength;
   private String medicineNote;
-  private List<PrescriptionMedicationDose> prescriptionMedicationDoseList;
+  private List<PrescriptionMedicationDoseDto> prescriptionMedicationDoseDtoList;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime createdDate;

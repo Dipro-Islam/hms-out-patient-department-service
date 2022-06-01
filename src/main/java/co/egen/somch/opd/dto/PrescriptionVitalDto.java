@@ -25,10 +25,10 @@ public class PrescriptionVitalDto {
   private String prescriptionId;
   private String prescriptionNcId;
   private String admissionId;
-  private String heightCm;
+  private Double heightCm;
   @Enumerated(EnumType.STRING)
   private HeightType heightType;
-  private String weight;
+  private Double weight;
   private Double temperature;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
@@ -53,6 +53,7 @@ public class PrescriptionVitalDto {
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime heartRateTime;
+  private Double bmi;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime createdDate;

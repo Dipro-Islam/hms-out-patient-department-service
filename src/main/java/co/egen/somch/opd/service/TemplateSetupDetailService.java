@@ -38,16 +38,16 @@ public class TemplateSetupDetailService {
 
   @Transactional
   public TemplateSetupDetailDto saveTemplateSetupDetail(TemplateSetupDetailDto templateSetupDetailDto) {
-    TemplateSetupDetail templateSetupDetail = prepareTemplateSetupDetail(TemplateSetupDetail.builder(), templateSetupDetailDto);
+    TemplateSetupDetail templateSetupDetail = prepareTemplateSetupDetail(templateSetupDetailDto);
     templateSetupDetail = templateSetupDetailRepository.save(templateSetupDetail);
-    return prepareTemplateSetupDetailDto(templateSetupDetail, TemplateSetupDetailDto.builder());
+    return prepareTemplateSetupDetailDto(templateSetupDetail);
   }
 
   @Transactional
   public TemplateSetupDetailDto updateTemplateSetupDetailById(String id, TemplateSetupDetailDto templateSetupDetailDto) {
     TemplateSetupDetail templateSetupDetail = entityValidationService.validateTemplateSetupDetail(id);
     prepareTemplateSetupDetail(templateSetupDetail, templateSetupDetailDto);
-    return prepareTemplateSetupDetailDto(templateSetupDetailRepository.save(templateSetupDetail), TemplateSetupDetailDto.builder());
+    return prepareTemplateSetupDetailDto(templateSetupDetailRepository.save(templateSetupDetail));
   }
 
   @Transactional
@@ -72,7 +72,7 @@ public class TemplateSetupDetailService {
             .and(tsd.id.eq(id)))
         .fetchFirst();
 
-    return prepareTemplateSetupDetailDto(templateSetupDetail, TemplateSetupDetailDto.builder());
+    return prepareTemplateSetupDetailDto(templateSetupDetail);
   }
 
   public Page<TemplateSetupDetailDto> searchTemplateSetupDetailPage(TemplateSetupDetailSearchDto searchDto) {
@@ -92,7 +92,7 @@ public class TemplateSetupDetailService {
         .fetch();
 
     List<TemplateSetupDetailDto> resultList = templateSetupDetailList.stream()
-        .map(templateSetupDetail -> prepareTemplateSetupDetailDto(templateSetupDetail, TemplateSetupDetailDto.builder()))
+        .map(templateSetupDetail -> prepareTemplateSetupDetailDto(templateSetupDetail))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -111,7 +111,7 @@ public class TemplateSetupDetailService {
         .fetch();
 
     List<TemplateSetupDetailDto> resultList = templateSetupDetailList.stream()
-        .map(templateSetupDetail -> prepareTemplateSetupDetailDto(templateSetupDetail, TemplateSetupDetailDto.builder()))
+        .map(templateSetupDetail -> prepareTemplateSetupDetailDto(templateSetupDetail))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

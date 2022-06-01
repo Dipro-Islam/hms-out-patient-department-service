@@ -38,16 +38,16 @@ public class TemplateSetupMedicineService {
 
   @Transactional
   public TemplateSetupMedicineDto saveTemplateSetupMedicine(TemplateSetupMedicineDto templateSetupMedicineDto) {
-    TemplateSetupMedicine templateSetupMedicine = prepareTemplateSetupMedicine(TemplateSetupMedicine.builder(), templateSetupMedicineDto);
+    TemplateSetupMedicine templateSetupMedicine = prepareTemplateSetupMedicine(templateSetupMedicineDto);
     templateSetupMedicine = templateSetupMedicineRepository.save(templateSetupMedicine);
-    return prepareTemplateSetupMedicineDto(templateSetupMedicine, TemplateSetupMedicineDto.builder());
+    return prepareTemplateSetupMedicineDto(templateSetupMedicine);
   }
 
   @Transactional
   public TemplateSetupMedicineDto updateTemplateSetupMedicineById(String id, TemplateSetupMedicineDto templateSetupMedicineDto) {
     TemplateSetupMedicine templateSetupMedicine = entityValidationService.validateTemplateSetupMedicine(id);
     prepareTemplateSetupMedicine(templateSetupMedicine, templateSetupMedicineDto);
-    return prepareTemplateSetupMedicineDto(templateSetupMedicineRepository.save(templateSetupMedicine), TemplateSetupMedicineDto.builder());
+    return prepareTemplateSetupMedicineDto(templateSetupMedicineRepository.save(templateSetupMedicine));
   }
 
   @Transactional
@@ -72,7 +72,7 @@ public class TemplateSetupMedicineService {
             .and(tsm.id.eq(id)))
         .fetchFirst();
 
-    return prepareTemplateSetupMedicineDto(templateSetupMedicine, TemplateSetupMedicineDto.builder());
+    return prepareTemplateSetupMedicineDto(templateSetupMedicine);
   }
 
   public Page<TemplateSetupMedicineDto> searchTemplateSetupMedicinePage(TemplateSetupMedicineSearchDto searchDto) {
@@ -92,7 +92,7 @@ public class TemplateSetupMedicineService {
         .fetch();
 
     List<TemplateSetupMedicineDto> resultList = templateSetupMedicineList.stream()
-        .map(templateSetupMedicine -> prepareTemplateSetupMedicineDto(templateSetupMedicine, TemplateSetupMedicineDto.builder()))
+        .map(templateSetupMedicine -> prepareTemplateSetupMedicineDto(templateSetupMedicine))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -111,7 +111,7 @@ public class TemplateSetupMedicineService {
         .fetch();
 
     List<TemplateSetupMedicineDto> resultList = templateSetupMedicineList.stream()
-        .map(templateSetupMedicine -> prepareTemplateSetupMedicineDto(templateSetupMedicine, TemplateSetupMedicineDto.builder()))
+        .map(templateSetupMedicine -> prepareTemplateSetupMedicineDto(templateSetupMedicine))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

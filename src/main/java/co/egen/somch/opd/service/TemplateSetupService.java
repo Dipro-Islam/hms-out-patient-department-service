@@ -37,16 +37,16 @@ public class TemplateSetupService {
 
   @Transactional
   public TemplateSetupDto saveTemplateSetup(TemplateSetupDto templateSetupDto) {
-    TemplateSetup templateSetup = prepareTemplateSetup(TemplateSetup.builder(), templateSetupDto);
+    TemplateSetup templateSetup = prepareTemplateSetup(templateSetupDto);
     templateSetup = templateSetupRepository.save(templateSetup);
-    return prepareTemplateSetupDto(templateSetup, TemplateSetupDto.builder());
+    return prepareTemplateSetupDto(templateSetup);
   }
 
   @Transactional
   public TemplateSetupDto updateTemplateSetupById(String id, TemplateSetupDto templateSetupDto) {
     TemplateSetup templateSetup = entityValidationService.validateTemplateSetup(id);
     prepareTemplateSetup(templateSetup, templateSetupDto);
-    return prepareTemplateSetupDto(templateSetupRepository.save(templateSetup), TemplateSetupDto.builder());
+    return prepareTemplateSetupDto(templateSetupRepository.save(templateSetup));
   }
 
   @Transactional
@@ -69,7 +69,7 @@ public class TemplateSetupService {
             .and(ts.id.eq(id)))
         .fetchFirst();
 
-    return prepareTemplateSetupDto(templateSetup, TemplateSetupDto.builder());
+    return prepareTemplateSetupDto(templateSetup);
   }
 
   public Page<TemplateSetupDto> searchTemplateSetupPage(TemplateSetupSearchDto searchDto) {
@@ -80,7 +80,7 @@ public class TemplateSetupService {
     var templateSetupList = templateSetupRepository.findAll(predicate, pageable);
 
     List<TemplateSetupDto> resultList = templateSetupList.stream()
-        .map(templateSetup -> prepareTemplateSetupDto(templateSetup, TemplateSetupDto.builder()))
+        .map(templateSetup -> prepareTemplateSetupDto(templateSetup))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, templateSetupRepository.count(predicate));
@@ -97,7 +97,7 @@ public class TemplateSetupService {
         .fetch();
 
     List<TemplateSetupDto> resultList = templateSetupList.stream()
-        .map(templateSetup -> prepareTemplateSetupDto(templateSetup, TemplateSetupDto.builder()))
+        .map(templateSetup -> prepareTemplateSetupDto(templateSetup))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

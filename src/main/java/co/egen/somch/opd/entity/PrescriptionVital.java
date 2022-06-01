@@ -43,14 +43,14 @@ public class PrescriptionVital extends Auditable {
   private String admissionId;
 
   @Column(name = "height_cm")
-  private String heightCm;
+  private Double heightCm;
 
   @Column(name = "height_type")
   @Enumerated(EnumType.STRING)
   private HeightType heightType;
 
   @Column(name = "weight")
-  private String weight;//kg
+  private Double weight;//kg
 
   @Column(name = "temperature")
   private Double temperature;// it's in :F
