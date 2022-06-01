@@ -9,6 +9,7 @@ import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.repository.PrescriptionRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionSortKey;
+import co.egen.somch.opd.service.transform.PrescriptionTransform;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -43,22 +44,14 @@ public class PrescriptionService {
     prescriptionDto.setPrescriptionNcId(generatePrescriptionNcId());
     Prescription prescription = preparePrescription(Prescription.builder(), prescriptionDto);
     prescription = prescriptionRepository.save(prescription);
-    PrescriptionDto responseDto = preparePrescriptionDto(prescription, PrescriptionDto.builder());
-    responseDto.setPrescriptionAdviceList(preparePrescriptionAdviceDtos(prescription));
-    responseDto.setPrescriptionVitalList(preparePrescriptionVitalDtos(prescription));
-    responseDto.setPrescriptionAllergyList(preparePrescriptionAllergyDtos(prescription));
-    responseDto.setPrescriptionChiefComplaintList(preparePrescriptionChiefComplaintDtos(prescription));
-    responseDto.setPrescriptionChronicDiseaseList(preparePrescriptionChronicDiseaseDtos(prescription));
-    responseDto.setPrescriptionDiagnosisList(preparePrescriptionDiagnosisDtos(prescription));
-    responseDto.setPrescriptionDoseList(preparePrescriptionDoseDtos(prescription));
-    return responseDto;
+    return preparePrescriptionDto(prescription);
   }
 
   @Transactional
   public PrescriptionDto updatePrescriptionById(String id, PrescriptionDto prescriptionDto) {
     Prescription prescription = entityValidationService.validatePrescription(id);
     preparePrescription(prescription, prescriptionDto);
-    return preparePrescriptionDto(prescriptionRepository.save(prescription), PrescriptionDto.builder());
+    return PrescriptionTransform.preparePrescriptionDto(prescriptionRepository.save(prescription), PrescriptionDto.builder());
   }
 
   @Transactional
@@ -87,7 +80,7 @@ public class PrescriptionService {
             .and(p.id.eq(id)))
         .fetchFirst();
 
-    return preparePrescriptionDto(prescription, PrescriptionDto.builder());
+    return PrescriptionTransform.preparePrescriptionDto(prescription, PrescriptionDto.builder());
   }
 
   public Page<PrescriptionDto> searchPrescriptionPage(PrescriptionSearchDto searchDto) {
@@ -111,7 +104,7 @@ public class PrescriptionService {
         .fetch();
 
     List<PrescriptionDto> resultList = prescriptionList.stream()
-        .map(prescription -> preparePrescriptionDto(prescription, PrescriptionDto.builder()))
+        .map(prescription -> PrescriptionTransform.preparePrescriptionDto(prescription, PrescriptionDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -134,7 +127,7 @@ public class PrescriptionService {
         .fetch();
 
     List<PrescriptionDto> resultList = prescriptionList.stream()
-        .map(prescription -> preparePrescriptionDto(prescription, PrescriptionDto.builder()))
+        .map(prescription -> PrescriptionTransform.preparePrescriptionDto(prescription, PrescriptionDto.builder()))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
@@ -168,5 +161,22 @@ public class PrescriptionService {
           .orderBy(prescription.prescriptionNcId.desc())
           .fetchFirst();
     }
+  }
+
+  private PrescriptionDto preparePrescriptionDto(Prescription prescription) {
+    PrescriptionDto responseDto = PrescriptionTransform.preparePrescriptionDto(prescription, PrescriptionDto.builder());
+    PrescriptionDto parentDto = PrescriptionTransform.preparePrescriptionDto(prescription, PrescriptionDto.builder());
+    responseDto.setPrescriptionAdviceList(preparePrescriptionAdviceDtos(prescription, parentDto));
+    responseDto.setPrescriptionVitalList(preparePrescriptionVitalDtos(prescription, parentDto));
+    responseDto.setPrescriptionAllergyList(preparePrescriptionAllergyDtos(prescription, parentDto));
+    responseDto.setPrescriptionChiefComplaintList(preparePrescriptionChiefComplaintDtos(prescription, parentDto));
+    responseDto.setPrescriptionChronicDiseaseList(preparePrescriptionChronicDiseaseDtos(prescription, parentDto));
+    responseDto.setPrescriptionDiagnosisList(preparePrescriptionDiagnosisDtos(prescription, parentDto));
+    responseDto.setPrescriptionDoseList(preparePrescriptionDoseDtos(prescription, parentDto));
+    responseDto.setPrescriptionInvestigationList(preparePrescriptionInvestigationDtos(prescription, parentDto));
+    responseDto.setPrescriptionMedicationList(preparePrescriptionMedicationDtos(prescription, parentDto));
+    responseDto.setPrescriptionPastHistoryList(preparePrescriptionPastHistoryDtos(prescription, parentDto));
+    responseDto.setPrescriptionProcedureList(preparePrescriptionProcedureDtos(prescription, parentDto));
+    return responseDto;
   }
 }

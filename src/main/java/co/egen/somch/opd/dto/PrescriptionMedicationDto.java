@@ -31,7 +31,7 @@ public class PrescriptionMedicationDto {
   private String brandName;
   private String routeId;
   private String routeName;
-  private String continueIndicator;
+  private Boolean continueIndicator;
   private String detailNote;
   private Boolean mixDoseIndicator;
   private String mixDoseReferenceId;
