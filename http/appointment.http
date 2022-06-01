@@ -109,7 +109,7 @@ Authorization: Bearer {{access_token}}
   "serialNo": null,
   "appointmentDate": "2022-05-19",
   "ticketTicketId": "T0122040000001",
-  "ticketId": "102ec9ba-f903-454d-be84-98399fda1610",
+  "ticketId": "9768ab98-653f-46cf-9434-e0ea9aa36962",
   "departmentId": "9904c2cb-22b9-46f2-9b8f-f4a6812ec1ec",
   "departmentName": "Medicine",
   "doctorId": "32b0a1c7-deb5-4abf-8273-4b708dac0ace",
