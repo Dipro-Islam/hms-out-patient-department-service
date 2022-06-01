@@ -6,14 +6,14 @@ import co.egen.somch.opd.entity.OpdLookup;
 import java.util.Objects;
 
 public class OpdLookupTransform {
-  public static OpdLookupDto prepareLookupDto(OpdLookup lookup, OpdLookupDto.OpdLookupDtoBuilder builderDto) {
-      return builderDto
+  public static OpdLookupDto prepareLookupDto(OpdLookup lookup) {
+      return OpdLookupDto.builder()
          .id(lookup.getId())
          .name(lookup.getName())
          .description(lookup.getDescription())
           .parentOpdLookupDto(
               Objects.nonNull(lookup.getParentOpdLookup()) ?
-                  prepareLookupDto(lookup.getParentOpdLookup(), OpdLookupDto.builder()) : null
+                  prepareLookupDto(lookup.getParentOpdLookup()) : null
           )
          .parentOpdLookupId(lookup.getParentOpdLookupId())
           .createdDate(lookup.getCreatedDate())

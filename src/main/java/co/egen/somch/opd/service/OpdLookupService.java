@@ -45,7 +45,7 @@ public class OpdLookupService {
             .and(ol.id.eq(id)))
         .fetchFirst();
 
-    return prepareLookupDto(lookup, OpdLookupDto.builder());
+    return prepareLookupDto(lookup);
   }
 
   public Page<OpdLookupDto> searchLookupPage(OpdLookupSearchDto searchDto) {
@@ -65,7 +65,7 @@ public class OpdLookupService {
         .fetch();
 
     List<OpdLookupDto> resultList = lookupList.stream()
-        .map(lookup -> prepareLookupDto(lookup, OpdLookupDto.builder()))
+        .map(lookup -> prepareLookupDto(lookup))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -84,7 +84,7 @@ public class OpdLookupService {
         .fetch();
 
     List<OpdLookupDto> resultList = lookupList.stream()
-        .map(lookup -> prepareLookupDto(lookup, OpdLookupDto.builder()))
+        .map(lookup -> prepareLookupDto(lookup))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

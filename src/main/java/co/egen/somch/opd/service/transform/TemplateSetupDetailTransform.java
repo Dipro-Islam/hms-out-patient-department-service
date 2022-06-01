@@ -9,8 +9,8 @@ import java.util.Objects;
 import static co.egen.somch.opd.service.transform.TemplateSetupTransform.prepareTemplateSetupDto;
 
 public class TemplateSetupDetailTransform {
-  public static TemplateSetupDetailDto prepareTemplateSetupDetailDto(TemplateSetupDetail templateSetupDetail, TemplateSetupDetailDto.TemplateSetupDetailDtoBuilder builderDto) {
-    return builderDto
+  public static TemplateSetupDetailDto prepareTemplateSetupDetailDto(TemplateSetupDetail templateSetupDetail) {
+    return TemplateSetupDetailDto.builder()
         .id(templateSetupDetail.getId())
         .duration(templateSetupDetail.getDuration())
         .followUpDate(templateSetupDetail.getFollowUpDate())
@@ -19,7 +19,7 @@ public class TemplateSetupDetailTransform {
         .prescriptionData(templateSetupDetail.getPrescriptionData())
         .prescriptionDataType(templateSetupDetail.getPrescriptionDataType())
         .templateSetupDto(Objects.nonNull(templateSetupDetail.getTemplateSetup()) ?
-            prepareTemplateSetupDto(templateSetupDetail.getTemplateSetup(), TemplateSetupDto.builder()) : null)
+            prepareTemplateSetupDto(templateSetupDetail.getTemplateSetup()) : null)
         .templateSetupId(templateSetupDetail.getTemplateSetupId())
         .finding(templateSetupDetail.getFinding())
         .quantity(templateSetupDetail.getQuantity())
@@ -28,8 +28,8 @@ public class TemplateSetupDetailTransform {
         .build();
   }
 
-  public static TemplateSetupDetail prepareTemplateSetupDetail(TemplateSetupDetail.TemplateSetupDetailBuilder builder, TemplateSetupDetailDto templateSetupDetailDto) {
-    return builder
+  public static TemplateSetupDetail prepareTemplateSetupDetail(TemplateSetupDetailDto templateSetupDetailDto) {
+    return TemplateSetupDetail.builder()
         .id(templateSetupDetailDto.getId())
         .duration(templateSetupDetailDto.getDuration())
         .followUpDate(templateSetupDetailDto.getFollowUpDate())

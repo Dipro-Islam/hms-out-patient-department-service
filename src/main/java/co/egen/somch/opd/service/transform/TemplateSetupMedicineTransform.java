@@ -9,8 +9,8 @@ import java.util.Objects;
 import static co.egen.somch.opd.service.transform.TemplateSetupTransform.prepareTemplateSetupDto;
 
 public class TemplateSetupMedicineTransform {
-  public static TemplateSetupMedicineDto prepareTemplateSetupMedicineDto(TemplateSetupMedicine templateSetupMedicine, TemplateSetupMedicineDto.TemplateSetupMedicineDtoBuilder builderDto) {
-    return builderDto
+  public static TemplateSetupMedicineDto prepareTemplateSetupMedicineDto(TemplateSetupMedicine templateSetupMedicine) {
+    return TemplateSetupMedicineDto.builder()
         .id(templateSetupMedicine.getId())
         .brandName(templateSetupMedicine.getBrandName())
         .dosage(templateSetupMedicine.getDosage())
@@ -25,7 +25,7 @@ public class TemplateSetupMedicineTransform {
         .route(templateSetupMedicine.getRoute())
         .strength(templateSetupMedicine.getStrength())
         .templateSetupDto(Objects.nonNull(templateSetupMedicine.getTemplateSetup()) ?
-            prepareTemplateSetupDto(templateSetupMedicine.getTemplateSetup(), TemplateSetupDto.builder()) : null)
+            prepareTemplateSetupDto(templateSetupMedicine.getTemplateSetup()) : null)
         .templateSetupId(templateSetupMedicine.getTemplateSetupId())
         .continueIndicator(templateSetupMedicine.getContinueIndicator())
         .durationComment(templateSetupMedicine.getDurationComment())
@@ -41,8 +41,8 @@ public class TemplateSetupMedicineTransform {
         .build();
   }
 
-  public static TemplateSetupMedicine prepareTemplateSetupMedicine(TemplateSetupMedicine.TemplateSetupMedicineBuilder builder, TemplateSetupMedicineDto templateSetupMedicineDto) {
-    return builder
+  public static TemplateSetupMedicine prepareTemplateSetupMedicine(TemplateSetupMedicineDto templateSetupMedicineDto) {
+    return TemplateSetupMedicine.builder()
         .id(templateSetupMedicineDto.getId())
         .brandName(templateSetupMedicineDto.getBrandName())
         .dosage(templateSetupMedicineDto.getDosage())

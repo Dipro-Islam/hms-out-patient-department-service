@@ -46,7 +46,7 @@ public class OpdLookupDetailRelationService {
             .and(oldr.id.eq(id)))
         .fetchFirst();
 
-    return prepareLookupDetailRelationDto(lookupDetailRelation, OpdLookupDetailRelationDto.builder());
+    return prepareLookupDetailRelationDto(lookupDetailRelation);
   }
 
   public Page<OpdLookupDetailRelationDto> searchLookupDetailRelationPage(OpdLookupDetailRelationSearchDto searchDto) {
@@ -68,7 +68,7 @@ public class OpdLookupDetailRelationService {
         .fetch();
 
     List<OpdLookupDetailRelationDto> resultList = lookupDetailRelationList.stream()
-        .map(lookupDetailRelation -> prepareLookupDetailRelationDto(lookupDetailRelation, OpdLookupDetailRelationDto.builder()))
+        .map(lookupDetailRelation -> prepareLookupDetailRelationDto(lookupDetailRelation))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -89,7 +89,7 @@ public class OpdLookupDetailRelationService {
         .fetch();
 
     List<OpdLookupDetailRelationDto> resultList = lookupDetailRelationList.stream()
-        .map(lookupDetailRelation -> prepareLookupDetailRelationDto(lookupDetailRelation, OpdLookupDetailRelationDto.builder()))
+        .map(lookupDetailRelation -> prepareLookupDetailRelationDto(lookupDetailRelation))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

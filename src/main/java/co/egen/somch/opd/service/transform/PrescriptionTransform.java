@@ -10,8 +10,8 @@ import java.util.Objects;
 import static co.egen.somch.opd.service.transform.AppointmentTransform.prepareAppointmentDto;
 
 public class PrescriptionTransform {
-  public static PrescriptionDto preparePrescriptionDto(Prescription prescription, PrescriptionDto.PrescriptionDtoBuilder builderDto) {
-    return builderDto
+  public static PrescriptionDto preparePrescriptionDto(Prescription prescription) {
+    return PrescriptionDto.builder()
         .id(prescription.getId())
         .prescriptionNcId(prescription.getPrescriptionNcId())
         .appointmentDto(Objects.nonNull(prescription.getAppointment()) ?
@@ -30,11 +30,11 @@ public class PrescriptionTransform {
         .roomName(prescription.getRoomName())
         .continueIndicator(prescription.getContinueIndicator())
         .prescriptionContinueDto(Objects.nonNull(prescription.getPrescriptionContinue()) ?
-            preparePrescriptionDto(prescription.getPrescriptionContinue(), PrescriptionDto.builder()) : null)
+            preparePrescriptionDto(prescription.getPrescriptionContinue()) : null)
         .prescriptionContinueId(prescription.getPrescriptionContinueId())
         .referredPrescriptionIndicator(prescription.getReferredPrescriptionIndicator())
         .referredPrescriptionDto(Objects.nonNull(prescription.getReferredPrescription()) ?
-            preparePrescriptionDto(prescription.getReferredPrescription(), PrescriptionDto.builder()) : null)
+            preparePrescriptionDto(prescription.getReferredPrescription()) : null)
         .referredPrescriptionId(prescription.getReferredPrescriptionId())
         .note(prescription.getNote())
         .referredDoctorId(prescription.getReferredDoctorId())
@@ -63,8 +63,8 @@ public class PrescriptionTransform {
         .build();
   }
 
-  public static Prescription preparePrescription(Prescription.PrescriptionBuilder builder, PrescriptionDto prescriptionDto) {
-    return builder
+  public static Prescription preparePrescription(PrescriptionDto prescriptionDto) {
+    return Prescription.builder()
         .id(prescriptionDto.getId())
         .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
         .appointmentId(prescriptionDto.getAppointmentId())
@@ -440,12 +440,12 @@ public class PrescriptionTransform {
   private static List<PrescriptionMedicationDoseDto> preparePrescriptionMedicationDoseDtos(PrescriptionMedication medication) {
     List<PrescriptionMedicationDoseDto> prescriptionMedicationDoseDtoList = new ArrayList<>();
       for (PrescriptionMedicationDose medicationDose : medication.getPrescriptionMedicationDoseList()) {
-        prescriptionMedicationDoseDtoList.add(getPrescriptionMedicationDoseDto(medication, medicationDose));
+        prescriptionMedicationDoseDtoList.add(preparePrescriptionMedicationDoseDto(medication, medicationDose));
       }
     return prescriptionMedicationDoseDtoList;
   }
 
-  private static PrescriptionMedicationDoseDto getPrescriptionMedicationDoseDto(PrescriptionMedication medication, PrescriptionMedicationDose medicationDose) {
+  private static PrescriptionMedicationDoseDto preparePrescriptionMedicationDoseDto(PrescriptionMedication medication, PrescriptionMedicationDose medicationDose) {
     return PrescriptionMedicationDoseDto.builder()
               .id(medication.getId())
               .prescriptionMedicationId(medicationDose.getPrescriptionMedicationId())
@@ -458,20 +458,19 @@ public class PrescriptionTransform {
   private static List<PrescriptionMedicationDoseDto> preparePrescriptionMedicationDoseDtos(PrescriptionDose dose) {
     List<PrescriptionMedicationDoseDto> prescriptionMedicationDoseDtoList = new ArrayList<>();
     for (PrescriptionMedicationDose medicationDose : dose.getPrescriptionMedicationDoseList()) {
-      prescriptionMedicationDoseDtoList.add(getPrescriptionMedicationDoseDto(dose, medicationDose));
+      prescriptionMedicationDoseDtoList.add(preparePrescriptionMedicationDoseDto(dose, medicationDose));
     }
     return prescriptionMedicationDoseDtoList;
   }
 
-  private static PrescriptionMedicationDoseDto getPrescriptionMedicationDoseDto(PrescriptionDose dose, PrescriptionMedicationDose medicationDose) {
-    PrescriptionMedicationDoseDto medicationDoseDto = PrescriptionMedicationDoseDto.builder()
+  private static PrescriptionMedicationDoseDto preparePrescriptionMedicationDoseDto(PrescriptionDose dose, PrescriptionMedicationDose medicationDose) {
+    return PrescriptionMedicationDoseDto.builder()
         .id(dose.getId())
         .prescriptionMedicationId(medicationDose.getPrescriptionMedicationId())
         .prescriptionDoseId(medicationDose.getPrescriptionDoseId())
         .createdDate(dose.getCreatedDate())
         .lastModifiedDate(dose.getLastModifiedDate())
         .build();
-    return medicationDoseDto;
   }
 
   private static Double calculateBMI(Double height, Double weight) {

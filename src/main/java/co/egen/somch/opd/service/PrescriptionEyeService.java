@@ -38,16 +38,16 @@ public class PrescriptionEyeService {
 
   @Transactional
   public PrescriptionEyeDto savePrescriptionEye(PrescriptionEyeDto prescriptionEyeDto) {
-    PrescriptionEye prescriptionEye = preparePrescriptionEye(PrescriptionEye.builder(), prescriptionEyeDto);
+    PrescriptionEye prescriptionEye = preparePrescriptionEye(prescriptionEyeDto);
     prescriptionEye = prescriptionEyeRepository.save(prescriptionEye);
-    return preparePrescriptionEyeDto(prescriptionEye, PrescriptionEyeDto.builder());
+    return preparePrescriptionEyeDto(prescriptionEye);
   }
 
   @Transactional
   public PrescriptionEyeDto updatePrescriptionEyeById(String id, PrescriptionEyeDto prescriptionEyeDto) {
     PrescriptionEye prescriptionEye = entityValidationService.validatePrescriptionEye(id);
     preparePrescriptionEye(prescriptionEye, prescriptionEyeDto);
-    return preparePrescriptionEyeDto(prescriptionEyeRepository.save(prescriptionEye), PrescriptionEyeDto.builder());
+    return preparePrescriptionEyeDto(prescriptionEyeRepository.save(prescriptionEye));
   }
 
   @Transactional
@@ -72,7 +72,7 @@ public class PrescriptionEyeService {
             .and(pe.id.eq(id)))
         .fetchFirst();
 
-    return preparePrescriptionEyeDto(prescriptionEye, PrescriptionEyeDto.builder());
+    return preparePrescriptionEyeDto(prescriptionEye);
   }
 
   public Page<PrescriptionEyeDto> searchPrescriptionEyePage(PrescriptionEyeSearchDto searchDto) {
@@ -92,7 +92,7 @@ public class PrescriptionEyeService {
         .fetch();
 
     List<PrescriptionEyeDto> resultList = prescriptionEyeList.stream()
-        .map(prescriptionEye -> preparePrescriptionEyeDto(prescriptionEye, PrescriptionEyeDto.builder()))
+        .map(prescriptionEye -> preparePrescriptionEyeDto(prescriptionEye))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -111,7 +111,7 @@ public class PrescriptionEyeService {
         .fetch();
 
     List<PrescriptionEyeDto> resultList = prescriptionEyeList.stream()
-        .map(prescriptionEye -> preparePrescriptionEyeDto(prescriptionEye, PrescriptionEyeDto.builder()))
+        .map(prescriptionEye -> preparePrescriptionEyeDto(prescriptionEye))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

@@ -9,18 +9,18 @@ import java.util.Objects;
 import static co.egen.somch.opd.service.transform.OpdLookupDetailTransform.prepareLookupDetailDto;
 
 public class OpdLookupDetailRelationTransform {
-  public static OpdLookupDetailRelationDto prepareLookupDetailRelationDto(OpdLookupDetailRelation lookupDetailRelation, OpdLookupDetailRelationDto.OpdLookupDetailRelationDtoBuilder builderDto) {
-    return builderDto
+  public static OpdLookupDetailRelationDto prepareLookupDetailRelationDto(OpdLookupDetailRelation lookupDetailRelation) {
+    return OpdLookupDetailRelationDto.builder()
         .id(lookupDetailRelation.getId())
         .opdLookupDetailOneId(lookupDetailRelation.getOpdLookupDetailOneId())
         .opdLookupDetailManyId(lookupDetailRelation.getOpdLookupDetailManyId())
         .opdLookupDetailOneDto(
             Objects.nonNull(lookupDetailRelation.getOpdLookupDetailOne()) ?
-                prepareLookupDetailDto(lookupDetailRelation.getOpdLookupDetailOne(), OpdLookupDetailDto.builder()) : null
+                prepareLookupDetailDto(lookupDetailRelation.getOpdLookupDetailOne()) : null
         )
         .opdLookupDetailManyDto(
             Objects.nonNull(lookupDetailRelation.getOpdLookupDetailMany()) ?
-                prepareLookupDetailDto(lookupDetailRelation.getOpdLookupDetailMany(), OpdLookupDetailDto.builder()) : null
+                prepareLookupDetailDto(lookupDetailRelation.getOpdLookupDetailMany()) : null
         )
         .createdDate(lookupDetailRelation.getCreatedDate())
         .lastModifiedDate(lookupDetailRelation.getLastModifiedDate())

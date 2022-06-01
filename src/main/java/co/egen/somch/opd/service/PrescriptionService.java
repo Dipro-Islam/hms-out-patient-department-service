@@ -42,7 +42,7 @@ public class PrescriptionService {
   @Transactional
   public PrescriptionDto savePrescription(PrescriptionDto prescriptionDto) {
     prescriptionDto.setPrescriptionNcId(generatePrescriptionNcId());
-    Prescription prescription = preparePrescription(Prescription.builder(), prescriptionDto);
+    Prescription prescription = preparePrescription(prescriptionDto);
     prescription = prescriptionRepository.save(prescription);
     return preparePrescriptionDto(prescription);
   }
@@ -51,7 +51,7 @@ public class PrescriptionService {
   public PrescriptionDto updatePrescriptionById(String id, PrescriptionDto prescriptionDto) {
     Prescription prescription = entityValidationService.validatePrescription(id);
     preparePrescription(prescription, prescriptionDto);
-    return PrescriptionTransform.preparePrescriptionDto(prescriptionRepository.save(prescription), PrescriptionDto.builder());
+    return PrescriptionTransform.preparePrescriptionDto(prescriptionRepository.save(prescription));
   }
 
   @Transactional
@@ -80,7 +80,7 @@ public class PrescriptionService {
             .and(p.id.eq(id)))
         .fetchFirst();
 
-    return PrescriptionTransform.preparePrescriptionDto(prescription, PrescriptionDto.builder());
+    return PrescriptionTransform.preparePrescriptionDto(prescription);
   }
 
   public Page<PrescriptionDto> searchPrescriptionPage(PrescriptionSearchDto searchDto) {
@@ -104,7 +104,7 @@ public class PrescriptionService {
         .fetch();
 
     List<PrescriptionDto> resultList = prescriptionList.stream()
-        .map(prescription -> PrescriptionTransform.preparePrescriptionDto(prescription, PrescriptionDto.builder()))
+        .map(prescription -> PrescriptionTransform.preparePrescriptionDto(prescription))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -127,7 +127,7 @@ public class PrescriptionService {
         .fetch();
 
     List<PrescriptionDto> resultList = prescriptionList.stream()
-        .map(prescription -> PrescriptionTransform.preparePrescriptionDto(prescription, PrescriptionDto.builder()))
+        .map(prescription -> PrescriptionTransform.preparePrescriptionDto(prescription))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
@@ -164,8 +164,8 @@ public class PrescriptionService {
   }
 
   private PrescriptionDto preparePrescriptionDto(Prescription prescription) {
-    PrescriptionDto responseDto = PrescriptionTransform.preparePrescriptionDto(prescription, PrescriptionDto.builder());
-    PrescriptionDto parentDto = PrescriptionTransform.preparePrescriptionDto(prescription, PrescriptionDto.builder());
+    PrescriptionDto responseDto = PrescriptionTransform.preparePrescriptionDto(prescription);
+    PrescriptionDto parentDto = PrescriptionTransform.preparePrescriptionDto(prescription);
     responseDto.setPrescriptionAdviceList(preparePrescriptionAdviceDtos(prescription, parentDto));
     responseDto.setPrescriptionVitalList(preparePrescriptionVitalDtos(prescription, parentDto));
     responseDto.setPrescriptionAllergyList(preparePrescriptionAllergyDtos(prescription, parentDto));

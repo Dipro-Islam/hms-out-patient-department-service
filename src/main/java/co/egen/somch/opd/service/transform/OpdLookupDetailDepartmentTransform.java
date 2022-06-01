@@ -9,8 +9,8 @@ import java.util.Objects;
 import static co.egen.somch.opd.service.transform.OpdLookupDetailTransform.prepareLookupDetailDto;
 
 public class OpdLookupDetailDepartmentTransform {
-  public static OpdLookupDetailDepartmentDto prepareLookupDetailDepartmentDto(OpdLookupDetailDepartment lookupDetailDepartment, OpdLookupDetailDepartmentDto.OpdLookupDetailDepartmentDtoBuilder builderDto) {
-    return builderDto
+  public static OpdLookupDetailDepartmentDto prepareLookupDetailDepartmentDto(OpdLookupDetailDepartment lookupDetailDepartment) {
+    return OpdLookupDetailDepartmentDto.builder()
         .id(lookupDetailDepartment.getId())
         .departmentId(lookupDetailDepartment.getDepartmentId())
         .defaultIndicator(lookupDetailDepartment.getDefaultIndicator())
@@ -18,7 +18,7 @@ public class OpdLookupDetailDepartmentTransform {
         .opdLookupDetailId(lookupDetailDepartment.getOpdLookupDetailId())
         .opdLookupDetailDto(
             Objects.nonNull(lookupDetailDepartment.getOpdLookupDetail()) ?
-                prepareLookupDetailDto(lookupDetailDepartment.getOpdLookupDetail(), OpdLookupDetailDto.builder()) : null
+                prepareLookupDetailDto(lookupDetailDepartment.getOpdLookupDetail()) : null
         )
         .createdDate(lookupDetailDepartment.getCreatedDate())
         .lastModifiedDate(lookupDetailDepartment.getLastModifiedDate())
