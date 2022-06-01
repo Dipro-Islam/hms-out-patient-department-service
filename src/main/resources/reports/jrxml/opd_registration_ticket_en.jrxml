@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.18.1.final using JasperReports Library version 6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
+<!-- Created with Jaspersoft Studio version 6.19.0.final using JasperReports Library version 6.19.0-646c68931cebf1a58bc65c4359d1f0ca223c5e94  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="opd_department_serial_slip_bn" pageWidth="300" pageHeight="350" whenNoDataType="BlankPage" columnWidth="280" leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10" uuid="ab6f71e8-8385-4e36-8c57-cd557152dc0c">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<style name="barcode" hTextAlign="Right" hImageAlign="Right" vImageAlign="Middle"/>
@@ -8,20 +8,20 @@
 	<parameter name="somchLogo" class="java.lang.Object"/>
 	<parameter name="eGenerationLogo" class="java.lang.Object"/>
 	<parameter name="marsLogo" class="java.lang.Object"/>
+	<parameter name="age" class="java.lang.String"/>
+	<parameter name="price" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
 	<field name="departmentName" class="java.lang.String"/>
 	<field name="patientName" class="java.lang.String"/>
 	<field name="patientRegId" class="java.lang.String"/>
-	<field name="gender" class="java.lang.String"/>
-	<field name="age" class="java.lang.Integer"/>
-	<field name="phone" class="java.lang.String"/>
-	<field name="district" class="java.lang.String"/>
-	<field name="upozila" class="java.lang.String"/>
-	<field name="thana" class="java.lang.String"/>
-	<field name="address" class="java.lang.String"/>
-	<field name="price" class="java.lang.Integer"/>
+	<field name="genderName" class="java.lang.String"/>
+	<field name="phoneNumber" class="java.lang.String"/>
+	<field name="presentAddressDistrict" class="java.lang.String"/>
+	<field name="presentAddressUpazila" class="java.lang.String"/>
+	<field name="presentAddressThana" class="java.lang.String"/>
+	<field name="presentAddress" class="java.lang.String"/>
 	<pageHeader>
 		<band height="72">
 			<frame>
@@ -80,7 +80,7 @@
 					<font fontName="SansSerif" size="10" isBold="true"/>
 					<paragraph firstLineIndent="10"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Charge: "+$F{price}+" Taka"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Charge: "+$P{price}+" Taka"]]></textFieldExpression>
 			</textField>
 			<image>
 				<reportElement style="barcode" x="215" y="0" width="60" height="60" uuid="baa84a30-f48c-490a-a54c-13d27d3de9c5">
@@ -180,7 +180,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="SansSerif" size="10"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{gender}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{genderName}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
 					<reportElement positionType="Float" x="80" y="0" width="200" height="20" uuid="821e2487-d457-4428-af79-b55c4747bd9f">
@@ -209,10 +209,10 @@
 						<bottomPen lineWidth="0.5" lineStyle="Dashed" lineColor="#000000"/>
 						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
+					<textElement verticalAlignment="Middle">
 						<font fontName="SansSerif" size="10"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{phone}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{phoneNumber}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement positionType="Float" x="0" y="60" width="80" height="20" uuid="6043912d-c4c8-40dc-8734-01976b4cd3e7"/>
@@ -308,7 +308,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="SansSerif" size="10"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{upozila}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{presentAddressUpazila}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement positionType="Float" x="160" y="40" width="55" height="20" uuid="121f543d-be64-4134-aaa6-cb50506903d9">
@@ -340,7 +340,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="SansSerif" size="10"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{age}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$P{age}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
 					<reportElement positionType="Float" x="215" y="60" width="65" height="20" uuid="54b01f79-1a3a-40c1-aed1-84df27162e16">
@@ -356,7 +356,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="SansSerif" size="10"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{district}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{presentAddressDistrict}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement positionType="Float" x="160" y="60" width="55" height="20" uuid="a026164f-86b6-4bd0-9804-92fb1d0a7eaa">
@@ -405,7 +405,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="SansSerif" size="10"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{thana}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{presentAddressThana}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement positionType="Float" x="0" y="100" width="80" height="20" uuid="070bc834-2008-4e29-ab13-83b0d7ab0597"/>
@@ -435,7 +435,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="SansSerif" size="10"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{address}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{presentAddress}]]></textFieldExpression>
 				</textField>
 				<image hAlign="Center" vAlign="Middle">
 					<reportElement x="210" y="145" width="40" height="15" uuid="f1a8e5e4-0fe0-4d58-8485-138af9747cca">
