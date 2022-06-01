@@ -6,7 +6,7 @@ import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.controller.request_dto.AppointmentSerialSlipDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
-import co.egen.somch.opd.controller.response_dto.AppointmentRoomSummery;
+import co.egen.somch.opd.controller.response_dto.AppointmentRoomSummeryResponse;
 import co.egen.somch.opd.dto.AppointmentDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.service.enums.AppointmentSortKey;
@@ -128,10 +128,10 @@ public class AppointmentService {
       final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
       Appointment appointmentDb = query.from(appointment)
           .where(
-              appointment.appointmentDate.eq(appointmentDto.getAppointmentDate())
+              appointment.appointmentDate.eq(appointmentDto.getAppointmentDate() != null ? appointmentDto.getAppointmentDate(): LocalDate.now())
                   .and(appointment.departmentId.eq(appointmentDto.getDepartmentId()))
-                  .and(appointment.roomId.eq(appointmentDto.getRoomId()))
-              //.and(appointment.doctorId.eq(appointmentDto.getDoctorId()))
+                  //.and(appointment.roomId.eq(appointmentDto.getRoomId()))
+                  //.and(appointment.doctorId.eq(appointmentDto.getDoctorId()))
           )
           .orderBy(appointment.serialNo.desc())
           .fetchFirst();
@@ -252,9 +252,39 @@ public class AppointmentService {
   }
 
 
-  public List<AppointmentRoomSummery> appointmentRoomSummery(String departmentId) {
+  public List<AppointmentRoomSummeryResponse> appointmentRoomSummery(String departmentId) {
 
     final QAppointment appointment = QAppointment.appointment;
+    final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
+    var appointmentList = query.from(appointment)
+      .where(
+        appointment.departmentId.eq(departmentId)
+          .and(appointment.appointmentDate.eq(LocalDate.now()))
+      )
+      .fetch();
+
+    var groupByRoom = appointmentList.stream()
+      .collect(Collectors.groupingBy(item -> item.getRoomId()));
+
+    var result = groupByRoom.entrySet().stream()
+      .map(itm -> {
+        var groupByStatus = itm.getValue().stream()
+          .collect(Collectors.groupingBy(item -> item.getAppointmentStatus()));
+
+        var totalPending = groupByStatus.containsKey(AppointmentStatus.Pending) ? groupByStatus.get(AppointmentStatus.Pending).size() : 0;
+        var totalPrescribed = groupByStatus.containsKey(AppointmentStatus.Prescribed) ? groupByStatus.get(AppointmentStatus.Prescribed).size() : 0;
+
+        return AppointmentRoomSummeryResponse.builder()
+          .roomId(itm.getKey())
+          .totalPending(totalPending)
+          .totalPrescribed(totalPrescribed)
+          .build();
+      }).collect(Collectors.toList());
+
+    return result;
+
+
+/*    final QAppointment appointment = QAppointment.appointment;
     final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
     var appointmentList = query.from(appointment)
         .where(
@@ -290,17 +320,8 @@ public class AppointmentService {
 
         }).collect(Collectors.toList());
 
-    return result.stream().flatMap(item -> item.stream()).collect(Collectors.toList());
+    return result.stream().flatMap(item -> item.stream()).collect(Collectors.toList());*/
   }
-
-/*    public Map<String, RoomStatusResponse> getAllRoomStatus(AppointmentSearchDto searchDto) {
-        if(Objects.isNull(searchDto.getAppointmentEndDate())){
-            searchDto.setAppointmentEndDate(searchDto.getAppointmentStartDate());
-        }
-        Iterable<Appointment> iterable = appointmentTransform.retrieveAppointments(searchDto);
-        List<Appointment> list = appointmentTransform.convertToAppointmentList(iterable);
-        return prepareRoomStatusResponseMap(iterable, list);
-    }*/
 
   public byte[] generateDepartmentSerialSlip(String id) throws Exception {
     String jasperBuildFileLocation = "/reports/jrxml/opd_department_serial_slip_bn.jrxml";
