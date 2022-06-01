@@ -4,7 +4,9 @@ import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.entity.QTicket;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
+import org.apache.commons.lang3.StringUtils;
 
+import java.time.LocalDate;
 import java.util.Objects;
 
 public class TicketPredicateService {
@@ -21,6 +23,9 @@ public class TicketPredicateService {
     }
     if(null != searchDto.getPatientRegIdList() && !searchDto.getPatientRegIdList().isEmpty()) {
       builder.and(ticket.patientRegId.in(searchDto.getPatientRegIdList()));
+    }
+    if (Objects.nonNull(searchDto.getPhoneNumber())) {
+      builder.and(ticket.phoneNumber.containsIgnoreCase(searchDto.getPhoneNumber()));
     }
     if (Objects.nonNull(searchDto.getDepartmentId())) {
       builder.and(ticket.departmentId.containsIgnoreCase(searchDto.getDepartmentId()));
@@ -43,6 +48,8 @@ public class TicketPredicateService {
     }
     if (Objects.nonNull(searchDto.getFromDate()) && Objects.nonNull(searchDto.getToDate())) {
       builder.and(ticket.ticketDate.between(searchDto.getFromDate(), searchDto.getToDate()));
+    } else {
+      builder.and(ticket.ticketDate.eq(LocalDate.now()));
     }
 
     builder.and(ticket.enabled.eq(true));
