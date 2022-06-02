@@ -1,0 +1,8 @@
+###
+POST http://localhost:9009/api/v1/opd/prescription-chronic-disease/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "prescriptionId":"70dc541f-5974-49b7-85cd-f2f795f81707"
+}

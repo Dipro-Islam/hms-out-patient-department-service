@@ -1,0 +1,51 @@
+package co.egen.somch.opd.service;
+
+import co.egen.somch.opd.controller.request_dto.PrescriptionDoseSearchDto;
+import co.egen.somch.opd.dto.PrescriptionDoseDto;
+import co.egen.somch.opd.dto.PrescriptionDto;
+import co.egen.somch.opd.entity.Prescription;
+import co.egen.somch.opd.entity.PrescriptionDose;
+import co.egen.somch.opd.entity.QPrescription;
+import co.egen.somch.opd.entity.QPrescriptionDose;
+import co.egen.somch.opd.service.common.EntityValidationService;
+import com.querydsl.core.types.Predicate;
+import com.querydsl.jpa.impl.JPAQuery;
+import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.stereotype.Service;
+
+import javax.persistence.EntityManager;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import static co.egen.somch.opd.service.predicate.PrescriptionDosePredicateService.getPrescriptionDosePredicate;
+import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDoseDto;
+import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
+
+@Service
+@AllArgsConstructor
+public class PrescriptionDoseService {
+  private final EntityValidationService entityValidationService;
+  private final EntityManager entityManager;
+
+  public Page<PrescriptionDoseDto> searchPrescriptionDoseList(PrescriptionDoseSearchDto searchDto) {
+    Prescription prescription = entityValidationService.validatePrescription(searchDto.getPrescriptionId());
+    PrescriptionDto prescriptionDto = mapPrescriptionDto(prescription);
+    Predicate predicate = getPrescriptionDosePredicate(searchDto);
+
+    final QPrescriptionDose pad = QPrescriptionDose.prescriptionDose;
+    final QPrescription p = new QPrescription("p");
+    final JPAQuery<PrescriptionDose> query = new JPAQuery<>(entityManager);
+    var prescriptionDoseList = query.from(pad)
+        .leftJoin(pad.prescription, p)
+        .where(predicate)
+        .fetch();
+
+    List<PrescriptionDoseDto> resultList = prescriptionDoseList.stream()
+        .map(prescriptionDose -> mapPrescriptionDoseDto(prescription, prescriptionDto, prescriptionDose))
+        .collect(Collectors.toList());
+
+    return new PageImpl<>(resultList);
+  }
+}

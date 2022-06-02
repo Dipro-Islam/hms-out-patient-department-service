@@ -1,0 +1,59 @@
+package co.egen.somch.opd.service.predicate;
+
+import co.egen.somch.opd.controller.request_dto.PrescriptionAllergySearchDto;
+import co.egen.somch.opd.entity.QPrescriptionAllergy;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.core.types.Predicate;
+import org.apache.commons.lang3.StringUtils;
+
+import java.util.Objects;
+
+public class PrescriptionAllergyPredicateService {
+  private static final QPrescriptionAllergy prescriptionAllergy = QPrescriptionAllergy.prescriptionAllergy;
+
+  public static Predicate getPrescriptionAllergyPredicate(PrescriptionAllergySearchDto searchDto) {
+    BooleanBuilder builder = new BooleanBuilder();
+    if (!StringUtils.isEmpty(searchDto.getPrescriptionId())) {
+      builder.and(prescriptionAllergy.prescriptionId.eq(searchDto.getPrescriptionId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPrescriptionNcId())) {
+      builder.and(prescriptionAllergy.prescriptionNcId.eq(searchDto.getPrescriptionNcId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getAdmissionId())) {
+      builder.and(prescriptionAllergy.admissionId.eq(searchDto.getAdmissionId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPatientId())) {
+      builder.and(prescriptionAllergy.patientId.eq(searchDto.getPatientId()));
+    }
+    if (Objects.nonNull(searchDto.getAllergyDateFrom()) && Objects.nonNull(searchDto.getAllergyDateTo())) {
+      builder.and(prescriptionAllergy.allergyDate.between(searchDto.getAllergyDateFrom(), searchDto.getAllergyDateTo()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getDoctorId())) {
+      builder.and(prescriptionAllergy.doctorId.eq(searchDto.getDoctorId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getAllergyId())) {
+      builder.and(prescriptionAllergy.allergyId.eq(searchDto.getAllergyId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getAllergyName())) {
+      builder.and(prescriptionAllergy.allergyName.containsIgnoreCase(searchDto.getAllergyName()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getAllergySeverityId())) {
+      builder.and(prescriptionAllergy.allergySeverityId.eq(searchDto.getAllergySeverityId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getAllergySeverityName())) {
+      builder.and(prescriptionAllergy.allergySeverityName.containsIgnoreCase(searchDto.getAllergySeverityName()));
+    }
+    if (Objects.nonNull(searchDto.getAllergyType())) {
+      builder.and(prescriptionAllergy.allergyType.eq(searchDto.getAllergyType()));
+    }
+    if (Objects.nonNull(searchDto.getCreatedDateFrom()) && Objects.nonNull(searchDto.getCreatedDateTo())) {
+      builder.and(prescriptionAllergy.createdDate.between(searchDto.getCreatedDateFrom(), searchDto.getCreatedDateTo()));
+    }
+    if (Objects.nonNull(searchDto.getLastModifiedDateFrom()) && Objects.nonNull(searchDto.getLastModifiedDateTo())) {
+      builder.and(prescriptionAllergy.lastModifiedDate.between(searchDto.getLastModifiedDateFrom(), searchDto.getLastModifiedDateTo()));
+    }
+
+    builder.and(prescriptionAllergy.enabled.eq(true));
+    return builder;
+  }
+}

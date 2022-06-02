@@ -167,13 +167,13 @@ public class PrescriptionTransform {
   public static List<PrescriptionAdviceDto> mapPrescriptionAdviceDtos(Prescription prescription, PrescriptionDto prescriptionDto) {
     List<PrescriptionAdviceDto> prescriptionAdviceDtoList = new ArrayList<>();
     for (PrescriptionAdvice advice : prescription.getPrescriptionAdviceList()) {
-      prescriptionAdviceDtoList.add(getPrescriptionAdviceDto(prescription, prescriptionDto, advice));
+      prescriptionAdviceDtoList.add(mapPrescriptionAdviceDto(prescription, prescriptionDto, advice));
     }
     return prescriptionAdviceDtoList;
   }
 
-  public static PrescriptionAdviceDto getPrescriptionAdviceDto(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionAdvice advice) {
-    PrescriptionAdviceDto adviceDto = PrescriptionAdviceDto.builder()
+  public static PrescriptionAdviceDto mapPrescriptionAdviceDto(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionAdvice advice) {
+    return PrescriptionAdviceDto.builder()
         .id(advice.getId())
         .prescriptionId(prescription.getId())
         .prescriptionDto(prescriptionDto)
@@ -184,7 +184,6 @@ public class PrescriptionTransform {
         .createdDate(advice.getCreatedDate())
         .lastModifiedDate(advice.getLastModifiedDate())
         .build();
-    return adviceDto;
   }
 
   public static List<PrescriptionVital> mapPrescriptionVitals(Prescription prescription, PrescriptionDto prescriptionDto) {
@@ -222,36 +221,39 @@ public class PrescriptionTransform {
     List<PrescriptionVitalDto> prescriptionVitalDtoList = new ArrayList<>();
     if (Objects.nonNull(prescription.getPrescriptionVitalList())) {
       for (PrescriptionVital vital : prescription.getPrescriptionVitalList()) {
-        PrescriptionVitalDto vitalDto = PrescriptionVitalDto.builder()
-            .id(vital.getId())
-            .prescriptionId(prescription.getId())
-            .prescriptionDto(prescriptionDto)
-            .prescriptionNcId(prescription.getPrescriptionNcId())
-            .admissionId(vital.getAdmissionId())
-            .heightCm(vital.getHeightCm())
-            .heightType(vital.getHeightType())
-            .weight(vital.getWeight())
-            .temperature(vital.getTemperature())
-            .temperatureTime(vital.getTemperatureTime())
-            .pulseType(vital.getPulseType())
-            .pulse(vital.getPulse())
-            .bloodPressureDia(vital.getBloodPressureDia())
-            .bloodPressureSys(vital.getBloodPressureSys())
-            .bloodPressureTime(vital.getBloodPressureTime())
-            .bloodGlucoseValue(vital.getBloodGlucoseValue())
-            .bloodGlucoseTime(vital.getBloodGlucoseTime())
-            .bloodGlucoseMeasurementUnitId(vital.getBloodGlucoseMeasurementUnitId())
-            .bloodGlucoseMeasurementUnitName(vital.getBloodGlucoseMeasurementUnitName())
-            .heartRate(vital.getHeartRate())
-            .heartRateTime(vital.getHeartRateTime())
-            .bmi(calculateBMI(vital.getHeightCm(), vital.getWeight()))
-            .createdDate(vital.getCreatedDate())
-            .lastModifiedDate(vital.getLastModifiedDate())
-            .build();
-        prescriptionVitalDtoList.add(vitalDto);
+        prescriptionVitalDtoList.add(mapPrescriptionVitalDto(prescription, prescriptionDto, vital));
       }
     }
     return prescriptionVitalDtoList;
+  }
+
+  public static PrescriptionVitalDto mapPrescriptionVitalDto(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionVital vital) {
+    return PrescriptionVitalDto.builder()
+        .id(vital.getId())
+        .prescriptionId(prescription.getId())
+        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(prescription.getPrescriptionNcId())
+        .admissionId(vital.getAdmissionId())
+        .heightCm(vital.getHeightCm())
+        .heightType(vital.getHeightType())
+        .weight(vital.getWeight())
+        .temperature(vital.getTemperature())
+        .temperatureTime(vital.getTemperatureTime())
+        .pulseType(vital.getPulseType())
+        .pulse(vital.getPulse())
+        .bloodPressureDia(vital.getBloodPressureDia())
+        .bloodPressureSys(vital.getBloodPressureSys())
+        .bloodPressureTime(vital.getBloodPressureTime())
+        .bloodGlucoseValue(vital.getBloodGlucoseValue())
+        .bloodGlucoseTime(vital.getBloodGlucoseTime())
+        .bloodGlucoseMeasurementUnitId(vital.getBloodGlucoseMeasurementUnitId())
+        .bloodGlucoseMeasurementUnitName(vital.getBloodGlucoseMeasurementUnitName())
+        .heartRate(vital.getHeartRate())
+        .heartRateTime(vital.getHeartRateTime())
+        .bmi(calculateBMI(vital.getHeightCm(), vital.getWeight()))
+        .createdDate(vital.getCreatedDate())
+        .lastModifiedDate(vital.getLastModifiedDate())
+        .build();
   }
 
   public static List<PrescriptionAllergy> mapPrescriptionAllergys(Prescription prescription, PrescriptionDto prescriptionDto) {
@@ -282,28 +284,31 @@ public class PrescriptionTransform {
     List<PrescriptionAllergyDto> prescriptionAllergyDtoList = new ArrayList<>();
     if (Objects.nonNull(prescription.getPrescriptionAllergyList())) {
       for (PrescriptionAllergy allergy : prescription.getPrescriptionAllergyList()) {
-        PrescriptionAllergyDto allergyDto = PrescriptionAllergyDto.builder()
-            .id(allergy.getId())
-            .prescriptionId(prescription.getId())
-            .prescriptionDto(prescriptionDto)
-            .prescriptionNcId(prescription.getPrescriptionNcId())
-            .admissionId(allergy.getAdmissionId())
-            .patientId(allergy.getPatientId())
-            .allergyDate(allergy.getAllergyDate())
-            .doctorId(allergy.getDoctorId())
-            .allergyId(allergy.getAllergyId())
-            .allergyName(allergy.getAllergyName())
-            .allergySeverityId(allergy.getAllergySeverityId())
-            .allergySeverityName(allergy.getAllergySeverityName())
-            .allergyType(allergy.getAllergyType())
-            .remarks(allergy.getRemarks())
-            .createdDate(allergy.getCreatedDate())
-            .lastModifiedDate(allergy.getLastModifiedDate())
-            .build();
-        prescriptionAllergyDtoList.add(allergyDto);
+        prescriptionAllergyDtoList.add(mapPrescriptionAllergyDto(prescription, prescriptionDto, allergy));
       }
     }
     return prescriptionAllergyDtoList;
+  }
+
+  public static PrescriptionAllergyDto mapPrescriptionAllergyDto(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionAllergy allergy) {
+    return PrescriptionAllergyDto.builder()
+        .id(allergy.getId())
+        .prescriptionId(prescription.getId())
+        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(prescription.getPrescriptionNcId())
+        .admissionId(allergy.getAdmissionId())
+        .patientId(allergy.getPatientId())
+        .allergyDate(allergy.getAllergyDate())
+        .doctorId(allergy.getDoctorId())
+        .allergyId(allergy.getAllergyId())
+        .allergyName(allergy.getAllergyName())
+        .allergySeverityId(allergy.getAllergySeverityId())
+        .allergySeverityName(allergy.getAllergySeverityName())
+        .allergyType(allergy.getAllergyType())
+        .remarks(allergy.getRemarks())
+        .createdDate(allergy.getCreatedDate())
+        .lastModifiedDate(allergy.getLastModifiedDate())
+        .build();
   }
 
   public static List<PrescriptionChiefComplaint> mapPrescriptionChiefComplaints(Prescription prescription, PrescriptionDto prescriptionDto) {
@@ -330,24 +335,28 @@ public class PrescriptionTransform {
     List<PrescriptionChiefComplaintDto> prescriptionChiefComplaintDtoList = new ArrayList<>();
     if (Objects.nonNull(prescription.getPrescriptionChiefComplaintList())) {
       for (PrescriptionChiefComplaint chiefComplaint : prescription.getPrescriptionChiefComplaintList()) {
-        PrescriptionChiefComplaintDto chiefComplaintDto = PrescriptionChiefComplaintDto.builder()
-            .id(chiefComplaint.getId())
-            .prescriptionId(prescription.getId())
-            .prescriptionDto(prescriptionDto)
-            .prescriptionNcId(prescription.getPrescriptionNcId())
-            .admissionId(chiefComplaint.getAdmissionId())
-            .chiefComplaintId(chiefComplaint.getChiefComplaintId())
-            .chiefComplaint(chiefComplaint.getChiefComplaint())
-            .duration(chiefComplaint.getDuration())
-            .durationUnitId(chiefComplaint.getDurationUnitId())
-            .durationUnitName(chiefComplaint.getDurationUnitName())
-            .createdDate(chiefComplaint.getCreatedDate())
-            .lastModifiedDate(chiefComplaint.getLastModifiedDate())
-            .build();
-        prescriptionChiefComplaintDtoList.add(chiefComplaintDto);
+        prescriptionChiefComplaintDtoList.add(mapPrescriptionChiefComplaintDto(prescription, prescriptionDto, chiefComplaint));
       }
     }
     return prescriptionChiefComplaintDtoList;
+  }
+
+  public static PrescriptionChiefComplaintDto mapPrescriptionChiefComplaintDto(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionChiefComplaint chiefComplaint) {
+    PrescriptionChiefComplaintDto chiefComplaintDto = PrescriptionChiefComplaintDto.builder()
+        .id(chiefComplaint.getId())
+        .prescriptionId(prescription.getId())
+        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(prescription.getPrescriptionNcId())
+        .admissionId(chiefComplaint.getAdmissionId())
+        .chiefComplaintId(chiefComplaint.getChiefComplaintId())
+        .chiefComplaint(chiefComplaint.getChiefComplaint())
+        .duration(chiefComplaint.getDuration())
+        .durationUnitId(chiefComplaint.getDurationUnitId())
+        .durationUnitName(chiefComplaint.getDurationUnitName())
+        .createdDate(chiefComplaint.getCreatedDate())
+        .lastModifiedDate(chiefComplaint.getLastModifiedDate())
+        .build();
+    return chiefComplaintDto;
   }
 
   public static List<PrescriptionChronicDisease> mapPrescriptionChronicDiseases(Prescription prescription, PrescriptionDto prescriptionDto) {
@@ -373,23 +382,26 @@ public class PrescriptionTransform {
     List<PrescriptionChronicDiseaseDto> prescriptionChronicDiseaseDtoList = new ArrayList<>();
     if (Objects.nonNull(prescription.getPrescriptionChronicDiseaseList())) {
       for (PrescriptionChronicDisease chronicDisease : prescription.getPrescriptionChronicDiseaseList()) {
-        PrescriptionChronicDiseaseDto chronicDiseaseDto = PrescriptionChronicDiseaseDto.builder()
-            .id(chronicDisease.getId())
-            .prescriptionId(prescription.getId())
-            .prescriptionDto(prescriptionDto)
-            .prescriptionNcId(prescription.getPrescriptionNcId())
-            .admissionId(chronicDisease.getAdmissionId())
-            .chronicDiseaseId(chronicDisease.getChronicDiseaseId())
-            .chronicDiseaseName(chronicDisease.getChronicDiseaseName())
-            .chronicDiseaseSeverityId(chronicDisease.getChronicDiseaseSeverityId())
-            .chronicDiseaseSeverityName(chronicDisease.getChronicDiseaseSeverityName())
-            .createdDate(chronicDisease.getCreatedDate())
-            .lastModifiedDate(chronicDisease.getLastModifiedDate())
-            .build();
-        prescriptionChronicDiseaseDtoList.add(chronicDiseaseDto);
+        prescriptionChronicDiseaseDtoList.add(mapPrescriptionChronicDiseaseDto(prescription, prescriptionDto, chronicDisease));
       }
     }
     return prescriptionChronicDiseaseDtoList;
+  }
+
+  public static PrescriptionChronicDiseaseDto mapPrescriptionChronicDiseaseDto(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionChronicDisease chronicDisease) {
+    return PrescriptionChronicDiseaseDto.builder()
+        .id(chronicDisease.getId())
+        .prescriptionId(prescription.getId())
+        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(prescription.getPrescriptionNcId())
+        .admissionId(chronicDisease.getAdmissionId())
+        .chronicDiseaseId(chronicDisease.getChronicDiseaseId())
+        .chronicDiseaseName(chronicDisease.getChronicDiseaseName())
+        .chronicDiseaseSeverityId(chronicDisease.getChronicDiseaseSeverityId())
+        .chronicDiseaseSeverityName(chronicDisease.getChronicDiseaseSeverityName())
+        .createdDate(chronicDisease.getCreatedDate())
+        .lastModifiedDate(chronicDisease.getLastModifiedDate())
+        .build();
   }
 
   public static List<PrescriptionDiagnosis> mapPrescriptionDiagnosis(Prescription prescription, PrescriptionDto prescriptionDto) {
@@ -414,22 +426,25 @@ public class PrescriptionTransform {
     List<PrescriptionDiagnosisDto> prescriptionDiagnosisDtoList = new ArrayList<>();
     if (Objects.nonNull(prescription.getPrescriptionDiagnosisList())) {
       for (PrescriptionDiagnosis diagnosis : prescription.getPrescriptionDiagnosisList()) {
-        PrescriptionDiagnosisDto diagnosisDto = PrescriptionDiagnosisDto.builder()
-            .id(diagnosis.getId())
-            .prescriptionId(prescription.getId())
-            .prescriptionDto(prescriptionDto)
-            .prescriptionNcId(prescription.getPrescriptionNcId())
-            .admissionId(diagnosis.getAdmissionId())
-            .diagnosisId(diagnosis.getDiagnosisId())
-            .diagnosis(diagnosis.getDiagnosis())
-            .diagnosisType(diagnosis.getDiagnosisType())
-            .createdDate(diagnosis.getCreatedDate())
-            .lastModifiedDate(diagnosis.getLastModifiedDate())
-            .build();
-        prescriptionDiagnosisDtoList.add(diagnosisDto);
+        prescriptionDiagnosisDtoList.add(mapPrescriptionDiagnosisDto(prescription, prescriptionDto, diagnosis));
       }
     }
     return prescriptionDiagnosisDtoList;
+  }
+
+  public static PrescriptionDiagnosisDto mapPrescriptionDiagnosisDto(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionDiagnosis diagnosis) {
+    return PrescriptionDiagnosisDto.builder()
+        .id(diagnosis.getId())
+        .prescriptionId(prescription.getId())
+        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(prescription.getPrescriptionNcId())
+        .admissionId(diagnosis.getAdmissionId())
+        .diagnosisId(diagnosis.getDiagnosisId())
+        .diagnosis(diagnosis.getDiagnosis())
+        .diagnosisType(diagnosis.getDiagnosisType())
+        .createdDate(diagnosis.getCreatedDate())
+        .lastModifiedDate(diagnosis.getLastModifiedDate())
+        .build();
   }
 
   public static List<PrescriptionDose> mapPrescriptionDoses(Prescription prescription, PrescriptionDto prescriptionDto) {
@@ -463,31 +478,34 @@ public class PrescriptionTransform {
     List<PrescriptionDoseDto> prescriptionDoseDtoList = new ArrayList<>();
     if (Objects.nonNull(prescription.getPrescriptionDoseList())) {
       for (PrescriptionDose dose : prescription.getPrescriptionDoseList()) {
-        PrescriptionDoseDto diagnosisDto = PrescriptionDoseDto.builder()
-            .id(dose.getId())
-            .prescriptionId(prescription.getId())
-            .prescriptionDto(prescriptionDto)
-            .prescriptionNcId(prescription.getPrescriptionNcId())
-            .admissionId(dose.getAdmissionId())
-            .dosageId(dose.getDosageId())
-            .dosageName(dose.getDosageName())
-            .dosageQuantity(dose.getDosageQuantity())
-            .duration(dose.getDuration())
-            .durationUnitId(dose.getDurationUnitId())
-            .durationUnitName(dose.getDurationUnitName())
-            .itemQuantity(dose.getItemQuantity())
-            .instructionId(dose.getInstructionId())
-            .instructionName(dose.getInstructionName())
-            .strength(dose.getStrength())
-            .medicineNote(dose.getMedicineNote())
-            .prescriptionMedicationDoseDtoList(mapPrescriptionMedicationDoseDtos(dose))
-            .createdDate(dose.getCreatedDate())
-            .lastModifiedDate(dose.getLastModifiedDate())
-            .build();
-        prescriptionDoseDtoList.add(diagnosisDto);
+        prescriptionDoseDtoList.add(mapPrescriptionDoseDto(prescription, prescriptionDto, dose));
       }
     }
     return prescriptionDoseDtoList;
+  }
+
+  public static PrescriptionDoseDto mapPrescriptionDoseDto(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionDose dose) {
+    return PrescriptionDoseDto.builder()
+        .id(dose.getId())
+        .prescriptionId(prescription.getId())
+        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(prescription.getPrescriptionNcId())
+        .admissionId(dose.getAdmissionId())
+        .dosageId(dose.getDosageId())
+        .dosageName(dose.getDosageName())
+        .dosageQuantity(dose.getDosageQuantity())
+        .duration(dose.getDuration())
+        .durationUnitId(dose.getDurationUnitId())
+        .durationUnitName(dose.getDurationUnitName())
+        .itemQuantity(dose.getItemQuantity())
+        .instructionId(dose.getInstructionId())
+        .instructionName(dose.getInstructionName())
+        .strength(dose.getStrength())
+        .medicineNote(dose.getMedicineNote())
+        .prescriptionMedicationDoseDtoList(mapPrescriptionMedicationDoseDtos(dose))
+        .createdDate(dose.getCreatedDate())
+        .lastModifiedDate(dose.getLastModifiedDate())
+        .build();
   }
 
   public static List<PrescriptionInvestigation> mapPrescriptionInvestigations(Prescription prescription, PrescriptionDto prescriptionDto) {
@@ -518,28 +536,31 @@ public class PrescriptionTransform {
     List<PrescriptionInvestigationDto> prescriptionInvestigationDtoList = new ArrayList<>();
     if (Objects.nonNull(prescription.getPrescriptionInvestigationList())) {
       for (PrescriptionInvestigation investigation : prescription.getPrescriptionInvestigationList()) {
-        PrescriptionInvestigationDto investigationDto = PrescriptionInvestigationDto.builder()
-            .id(investigation.getId())
-            .prescriptionId(prescription.getId())
-            .prescriptionDto(prescriptionDto)
-            .prescriptionNcId(prescription.getPrescriptionNcId())
-            .admissionId(investigation.getAdmissionId())
-            .investigationId(investigation.getInvestigationId())
-            .investigationName(investigation.getInvestigationName())
-            .investigationFindingId(investigation.getInvestigationFindingId())
-            .investigationFindingName(investigation.getInvestigationFindingName())
-            .investigationFindingNote(investigation.getInvestigationFindingNote())
-            .investigationType(investigation.getInvestigationType())
-            .reportDepartment(investigation.getReportDepartment())
-            .reportDeliveryStatus(investigation.getReportDeliveryStatus())
-            .reportId(investigation.getReportId())
-            .createdDate(investigation.getCreatedDate())
-            .lastModifiedDate(investigation.getLastModifiedDate())
-            .build();
-        prescriptionInvestigationDtoList.add(investigationDto);
+        prescriptionInvestigationDtoList.add(mapPrescriptionInvestigationDto(prescription, prescriptionDto, investigation));
       }
     }
     return prescriptionInvestigationDtoList;
+  }
+
+  public static PrescriptionInvestigationDto mapPrescriptionInvestigationDto(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionInvestigation investigation) {
+    return PrescriptionInvestigationDto.builder()
+        .id(investigation.getId())
+        .prescriptionId(prescription.getId())
+        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(prescription.getPrescriptionNcId())
+        .admissionId(investigation.getAdmissionId())
+        .investigationId(investigation.getInvestigationId())
+        .investigationName(investigation.getInvestigationName())
+        .investigationFindingId(investigation.getInvestigationFindingId())
+        .investigationFindingName(investigation.getInvestigationFindingName())
+        .investigationFindingNote(investigation.getInvestigationFindingNote())
+        .investigationType(investigation.getInvestigationType())
+        .reportDepartment(investigation.getReportDepartment())
+        .reportDeliveryStatus(investigation.getReportDeliveryStatus())
+        .reportId(investigation.getReportId())
+        .createdDate(investigation.getCreatedDate())
+        .lastModifiedDate(investigation.getLastModifiedDate())
+        .build();
   }
 
   public static List<PrescriptionMedication> mapPrescriptionMedications(Prescription prescription, PrescriptionDto prescriptionDto) {
@@ -577,35 +598,38 @@ public class PrescriptionTransform {
     List<PrescriptionMedicationDto> prescriptionMedicationDtoList = new ArrayList<>();
     if (Objects.nonNull(prescription.getPrescriptionMedicationList())) {
       for (PrescriptionMedication medication : prescription.getPrescriptionMedicationList()) {
-        PrescriptionMedicationDto medicationDto = PrescriptionMedicationDto.builder()
-            .id(medication.getId())
-            .prescriptionId(prescription.getId())
-            .prescriptionDto(prescriptionDto)
-            .prescriptionNcId(prescription.getPrescriptionNcId())
-            .admissionId(medication.getAdmissionId())
-            .itemId(medication.getItemId())
-            .itemName(medication.getItemName())
-            .medicinePackTypeId(medication.getMedicinePackTypeId())
-            .medicinePackTypeName(medication.getMedicinePackTypeName())
-            .genericId(medication.getGenericId())
-            .genericName(medication.getGenericName())
-            .brandId(medication.getBrandId())
-            .brandName(medication.getBrandName())
-            .routeId(medication.getRouteId())
-            .routeName(medication.getRouteName())
-            .continueIndicator(medication.getContinueIndicator())
-            .detailNote(medication.getDetailNote())
-            .mixDoseIndicator(medication.getMixDoseIndicator())
-            .mixDoseReferenceId(medication.getMixDoseReferenceId())
-            .mixMedicationSequence(medication.getMixMedicationSequence())
-            .prescriptionMedicationDoseDtoList(mapPrescriptionMedicationDoseDtos(medication))
-            .createdDate(medication.getCreatedDate())
-            .lastModifiedDate(medication.getLastModifiedDate())
-            .build();
-        prescriptionMedicationDtoList.add(medicationDto);
+        prescriptionMedicationDtoList.add(mapPrescriptionMedicationDto(prescription, prescriptionDto, medication));
       }
     }
     return prescriptionMedicationDtoList;
+  }
+
+  public static PrescriptionMedicationDto mapPrescriptionMedicationDto(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionMedication medication) {
+    return PrescriptionMedicationDto.builder()
+        .id(medication.getId())
+        .prescriptionId(prescription.getId())
+        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(prescription.getPrescriptionNcId())
+        .admissionId(medication.getAdmissionId())
+        .itemId(medication.getItemId())
+        .itemName(medication.getItemName())
+        .medicinePackTypeId(medication.getMedicinePackTypeId())
+        .medicinePackTypeName(medication.getMedicinePackTypeName())
+        .genericId(medication.getGenericId())
+        .genericName(medication.getGenericName())
+        .brandId(medication.getBrandId())
+        .brandName(medication.getBrandName())
+        .routeId(medication.getRouteId())
+        .routeName(medication.getRouteName())
+        .continueIndicator(medication.getContinueIndicator())
+        .detailNote(medication.getDetailNote())
+        .mixDoseIndicator(medication.getMixDoseIndicator())
+        .mixDoseReferenceId(medication.getMixDoseReferenceId())
+        .mixMedicationSequence(medication.getMixMedicationSequence())
+        .prescriptionMedicationDoseDtoList(mapPrescriptionMedicationDoseDtos(medication))
+        .createdDate(medication.getCreatedDate())
+        .lastModifiedDate(medication.getLastModifiedDate())
+        .build();
   }
 
   public static List<PrescriptionPastHistory> mapPrescriptionPastHistories(Prescription prescription, PrescriptionDto prescriptionDto) {
@@ -632,24 +656,27 @@ public class PrescriptionTransform {
     List<PrescriptionPastHistoryDto> prescriptionPastHistoryDtoList = new ArrayList<>();
     if (Objects.nonNull(prescription.getPrescriptionPastHistoryList())) {
       for (PrescriptionPastHistory pastHistory : prescription.getPrescriptionPastHistoryList()) {
-        PrescriptionPastHistoryDto pastHistoryDto = PrescriptionPastHistoryDto.builder()
-            .id(pastHistory.getId())
-            .prescriptionId(prescription.getId())
-            .prescriptionDto(prescriptionDto)
-            .prescriptionNcId(prescription.getPrescriptionNcId())
-            .admissionId(pastHistory.getAdmissionId())
-            .pastHistoryId(pastHistory.getPastHistoryId())
-            .pastHistory(pastHistory.getPastHistory())
-            .duration(pastHistory.getDuration())
-            .durationUnitId(pastHistory.getDurationUnitId())
-            .durationUnitName(pastHistory.getDurationUnitName())
-            .createdDate(pastHistory.getCreatedDate())
-            .lastModifiedDate(pastHistory.getLastModifiedDate())
-            .build();
-        prescriptionPastHistoryDtoList.add(pastHistoryDto);
+        prescriptionPastHistoryDtoList.add(mapPrescriptionPastHistoryDto(prescription, prescriptionDto, pastHistory));
       }
     }
     return prescriptionPastHistoryDtoList;
+  }
+
+  public static PrescriptionPastHistoryDto mapPrescriptionPastHistoryDto(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionPastHistory pastHistory) {
+    return PrescriptionPastHistoryDto.builder()
+        .id(pastHistory.getId())
+        .prescriptionId(prescription.getId())
+        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(prescription.getPrescriptionNcId())
+        .admissionId(pastHistory.getAdmissionId())
+        .pastHistoryId(pastHistory.getPastHistoryId())
+        .pastHistory(pastHistory.getPastHistory())
+        .duration(pastHistory.getDuration())
+        .durationUnitId(pastHistory.getDurationUnitId())
+        .durationUnitName(pastHistory.getDurationUnitName())
+        .createdDate(pastHistory.getCreatedDate())
+        .lastModifiedDate(pastHistory.getLastModifiedDate())
+        .build();
   }
 
   public static List<PrescriptionProcedure> mapPrescriptionProcedures(Prescription prescription, PrescriptionDto prescriptionDto) {
@@ -673,21 +700,24 @@ public class PrescriptionTransform {
     List<PrescriptionProcedureDto> prescriptionProcedureDtoList = new ArrayList<>();
     if (Objects.nonNull(prescription.getPrescriptionProcedureList())) {
       for (PrescriptionProcedure procedure : prescription.getPrescriptionProcedureList()) {
-        PrescriptionProcedureDto procedureDto = PrescriptionProcedureDto.builder()
-            .id(procedure.getId())
-            .prescriptionId(prescription.getId())
-            .prescriptionDto(prescriptionDto)
-            .prescriptionNcId(prescription.getPrescriptionNcId())
-            .admissionId(procedure.getAdmissionId())
-            .procedureId(procedure.getProcedureId())
-            .procedureName(procedure.getProcedureName())
-            .createdDate(procedure.getCreatedDate())
-            .lastModifiedDate(procedure.getLastModifiedDate())
-            .build();
-        prescriptionProcedureDtoList.add(procedureDto);
+        prescriptionProcedureDtoList.add(mapPrescriptionProcedureDto(prescription, prescriptionDto, procedure));
       }
     }
     return prescriptionProcedureDtoList;
+  }
+
+  public static PrescriptionProcedureDto mapPrescriptionProcedureDto(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionProcedure procedure) {
+    return PrescriptionProcedureDto.builder()
+        .id(procedure.getId())
+        .prescriptionId(prescription.getId())
+        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(prescription.getPrescriptionNcId())
+        .admissionId(procedure.getAdmissionId())
+        .procedureId(procedure.getProcedureId())
+        .procedureName(procedure.getProcedureName())
+        .createdDate(procedure.getCreatedDate())
+        .lastModifiedDate(procedure.getLastModifiedDate())
+        .build();
   }
 
   private static List<PrescriptionMedicationDose> mapPrescriptionMedicationDoses(PrescriptionMedicationDto medicationDto) {
