@@ -26,7 +26,7 @@ public interface RegistrationAPI {
     
     @PostMapping("/api/v1/registration/patient-reg-info/search")
     @PreAuthorize("hasAnyRole('system-admin')")
-    ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> getPatientRegInfoByRegNo(
+    ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchPatientRegInfo(
         @RequestBody PatientRegistrationSearch searchDto);
     
     @GetMapping("/api/v1/registration/employee-department/getByEmployeeId")
