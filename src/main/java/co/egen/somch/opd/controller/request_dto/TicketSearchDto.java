@@ -40,4 +40,6 @@ public class TicketSearchDto extends SearchDto {
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate toDate;
+
+  private String searchTerm;
 }
