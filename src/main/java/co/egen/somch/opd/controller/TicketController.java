@@ -91,6 +91,7 @@ public class TicketController {
       }
 
     } catch (Exception e) {
+      e.printStackTrace();
       log.error("Error in getting all ticket {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
