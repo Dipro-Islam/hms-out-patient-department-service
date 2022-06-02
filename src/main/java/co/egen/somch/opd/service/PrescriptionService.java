@@ -74,46 +74,21 @@ public class PrescriptionService {
   public PrescriptionDto getPrescriptionById(String id) {
     entityValidationService.validatePrescription(id);
 
-    final QPrescription p = QPrescription.prescription;
+    final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment ap = new QAppointment("ap");
     final QPrescription co = new QPrescription("co");
     final QPrescription rf = new QPrescription("rf");
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
 
-    var prescription = query.from(p)
-        .leftJoin(p.appointment, ap)
-        .leftJoin(p.prescriptionContinue, co)
-        .leftJoin(p.referredPrescription, rf)
-        .where(p.enabled.eq(true)
-            .and(p.id.eq(id)))
+    var prescription = query.from(qPrescription)
+        .leftJoin(qPrescription.appointment, ap)
+        .leftJoin(qPrescription.prescriptionContinue, co)
+        .leftJoin(qPrescription.referredPrescription, rf)
+        .where(qPrescription.enabled.eq(true)
+            .and(qPrescription.id.eq(id)))
         .fetchFirst();
 
-    final QPrescriptionAdvice pad = QPrescriptionAdvice.prescriptionAdvice;
-    final JPAQuery<PrescriptionAdvice> adviceQuery = new JPAQuery<>(entityManager);
-    var prescriptionAdviceList = adviceQuery.from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(pad.enabled.eq(true)
-            .and(pad.prescriptionId.eq(id)))
-        .fetch();
-    prescription.setPrescriptionAdviceList(prescriptionAdviceList);
-
-    final QPrescriptionVital pv = QPrescriptionVital.prescriptionVital;
-    final JPAQuery<PrescriptionVital> vitalQuery = new JPAQuery<>(entityManager);
-    var prescriptionVitalList = vitalQuery.from(pv)
-        .leftJoin(pv.prescription, p)
-        .where(pv.enabled.eq(true)
-            .and(pv.prescriptionId.eq(id)))
-        .fetch();
-    prescription.setPrescriptionVitalList(prescriptionVitalList);
-
-//    final QPrescriptionAllergy pal = QPrescriptionAllergy.prescriptionAllergy;
-//    final JPAQuery<PrescriptionAllergy> allergyQuery = new JPAQuery<>(entityManager);
-//    var prescriptionVitalList = allergyQuery.from(pad)
-//        .leftJoin(pv.prescription, p)
-//        .where(pv.enabled.eq(true)
-//            .and(pv.prescriptionId.eq(id)))
-//        .fetch();
-//    prescription.setPrescriptionVitalList(prescriptionVitalList);
+    retrievePrescriptionChildren(id, qPrescription, prescription);
 
     return preparePrescriptionDto(prescription);
   }
@@ -233,5 +208,140 @@ public class PrescriptionService {
     responseDto.setPrescriptionPastHistoryDtoList(mapPrescriptionPastHistoryDtos(prescription, parentDto));
     responseDto.setPrescriptionProcedureDtoList(mapPrescriptionProcedureDtos(prescription, parentDto));
     return responseDto;
+  }
+
+  private void retrievePrescriptionChildren(String id, QPrescription qPrescription, Prescription prescription) {
+    retrievePrescriptionAdvice(id, qPrescription, prescription);
+    retrievePrescriptionVital(id, qPrescription, prescription);
+    retrievePrescriptionAllergy(id, qPrescription, prescription);
+    retrievePrescriptionChiefComplaint(id, qPrescription, prescription);
+    retrievePrescriptionChronicDisease(id, qPrescription, prescription);
+    retrievePrescriptionDiagnosis(id, qPrescription, prescription);
+    retrievePrescriptionDose(id, qPrescription, prescription);
+    retrievePrescriptionInvestigation(id, qPrescription, prescription);
+    retrievePrescriptionMedication(id, qPrescription, prescription);
+    retrievePrescriptionPastHistory(id, qPrescription, prescription);
+    retrievePrescriptionProcedure(id, qPrescription, prescription);
+  }
+
+  private void retrievePrescriptionProcedure(String id, QPrescription p, Prescription prescription) {
+    final QPrescriptionProcedure ppro = QPrescriptionProcedure.prescriptionProcedure;
+    final JPAQuery<PrescriptionProcedure> procedureQuery = new JPAQuery<>(entityManager);
+    var prescriptionProcedureList = procedureQuery.from(ppro)
+        .leftJoin(ppro.prescription, p)
+        .where(ppro.enabled.eq(true)
+            .and(ppro.prescriptionId.eq(id)))
+        .fetch();
+    prescription.setPrescriptionProcedureList(prescriptionProcedureList);
+  }
+
+  private void retrievePrescriptionPastHistory(String id, QPrescription p, Prescription prescription) {
+    final QPrescriptionPastHistory phis = QPrescriptionPastHistory.prescriptionPastHistory;
+    final JPAQuery<PrescriptionPastHistory> pastHistoryQuery = new JPAQuery<>(entityManager);
+    var prescriptionPastHistoryList = pastHistoryQuery.from(phis)
+        .leftJoin(phis.prescription, p)
+        .where(phis.enabled.eq(true)
+            .and(phis.prescriptionId.eq(id)))
+        .fetch();
+    prescription.setPrescriptionPastHistoryList(prescriptionPastHistoryList);
+  }
+
+  private void retrievePrescriptionMedication(String id, QPrescription p, Prescription prescription) {
+    final QPrescriptionMedication pmed = QPrescriptionMedication.prescriptionMedication;
+    final JPAQuery<PrescriptionMedication> medicationQuery = new JPAQuery<>(entityManager);
+    var prescriptionMedicationList = medicationQuery.from(pmed)
+        .leftJoin(pmed.prescription, p)
+        .where(pmed.enabled.eq(true)
+            .and(pmed.prescriptionId.eq(id)))
+        .fetch();
+    prescription.setPrescriptionMedicationList(prescriptionMedicationList);
+  }
+
+  private void retrievePrescriptionInvestigation(String id, QPrescription p, Prescription prescription) {
+    final QPrescriptionInvestigation pinv = QPrescriptionInvestigation.prescriptionInvestigation;
+    final JPAQuery<PrescriptionInvestigation> investigationQuery = new JPAQuery<>(entityManager);
+    var prescriptionInvestigationList = investigationQuery.from(pinv)
+        .leftJoin(pinv.prescription, p)
+        .where(pinv.enabled.eq(true)
+            .and(pinv.prescriptionId.eq(id)))
+        .fetch();
+    prescription.setPrescriptionInvestigationList(prescriptionInvestigationList);
+  }
+
+  private void retrievePrescriptionDose(String id, QPrescription p, Prescription prescription) {
+    final QPrescriptionDose pdose = QPrescriptionDose.prescriptionDose;
+    final JPAQuery<PrescriptionDose> doseQuery = new JPAQuery<>(entityManager);
+    var prescriptionDoseList = doseQuery.from(pdose)
+        .leftJoin(pdose.prescription, p)
+        .where(pdose.enabled.eq(true)
+            .and(pdose.prescriptionId.eq(id)))
+        .fetch();
+    prescription.setPrescriptionDoseList(prescriptionDoseList);
+  }
+
+  private void retrievePrescriptionDiagnosis(String id, QPrescription p, Prescription prescription) {
+    final QPrescriptionDiagnosis pdia = QPrescriptionDiagnosis.prescriptionDiagnosis;
+    final JPAQuery<PrescriptionDiagnosis> diagnosisQuery = new JPAQuery<>(entityManager);
+    var prescriptionDiagnosisList = diagnosisQuery.from(pdia)
+        .leftJoin(pdia.prescription, p)
+        .where(pdia.enabled.eq(true)
+            .and(pdia.prescriptionId.eq(id)))
+        .fetch();
+    prescription.setPrescriptionDiagnosisList(prescriptionDiagnosisList);
+  }
+
+  private void retrievePrescriptionChronicDisease(String id, QPrescription p, Prescription prescription) {
+    final QPrescriptionChronicDisease pchr = QPrescriptionChronicDisease.prescriptionChronicDisease;
+    final JPAQuery<PrescriptionChronicDisease> chronicQuery = new JPAQuery<>(entityManager);
+    var prescriptionChronicDiseaseList = chronicQuery.from(pchr)
+        .leftJoin(pchr.prescription, p)
+        .where(pchr.enabled.eq(true)
+            .and(pchr.prescriptionId.eq(id)))
+        .fetch();
+    prescription.setPrescriptionChronicDiseaseList(prescriptionChronicDiseaseList);
+  }
+
+  private void retrievePrescriptionChiefComplaint(String id, QPrescription p, Prescription prescription) {
+    final QPrescriptionChiefComplaint pcom = QPrescriptionChiefComplaint.prescriptionChiefComplaint;
+    final JPAQuery<PrescriptionChiefComplaint> complaintQuery = new JPAQuery<>(entityManager);
+    var prescriptionChiefComplaintList = complaintQuery.from(pcom)
+        .leftJoin(pcom.prescription, p)
+        .where(pcom.enabled.eq(true)
+            .and(pcom.prescriptionId.eq(id)))
+        .fetch();
+    prescription.setPrescriptionChiefComplaintList(prescriptionChiefComplaintList);
+  }
+
+  private void retrievePrescriptionAllergy(String id, QPrescription p, Prescription prescription) {
+    final QPrescriptionAllergy pal = QPrescriptionAllergy.prescriptionAllergy;
+    final JPAQuery<PrescriptionAllergy> allergyQuery = new JPAQuery<>(entityManager);
+    var prescriptionAllergyList = allergyQuery.from(pal)
+        .leftJoin(pal.prescription, p)
+        .where(pal.enabled.eq(true)
+            .and(pal.prescriptionId.eq(id)))
+        .fetch();
+    prescription.setPrescriptionAllergyList(prescriptionAllergyList);
+  }
+
+  private void retrievePrescriptionVital(String id, QPrescription p, Prescription prescription) {
+    final QPrescriptionVital pv = QPrescriptionVital.prescriptionVital;
+    final JPAQuery<PrescriptionVital> vitalQuery = new JPAQuery<>(entityManager);
+    var prescriptionVitalList = vitalQuery.from(pv)
+        .leftJoin(pv.prescription, p)
+        .where(pv.enabled.eq(true)
+            .and(pv.prescriptionId.eq(id)))
+        .fetch();
+    prescription.setPrescriptionVitalList(prescriptionVitalList);
+  }
+
+  private void retrievePrescriptionAdvice(String id, QPrescription p, Prescription prescription) {
+    final QPrescriptionAdvice pad = QPrescriptionAdvice.prescriptionAdvice;
+    final JPAQuery<PrescriptionAdvice> adviceQuery = new JPAQuery<>(entityManager);
+    var prescriptionAdviceList = adviceQuery.from(pad)
+        .leftJoin(pad.prescription, p)
+        .where(pad.enabled.eq(true)
+            .and(pad.prescriptionId.eq(id)))
+        .fetch();
+    prescription.setPrescriptionAdviceList(prescriptionAdviceList);
   }
 }
