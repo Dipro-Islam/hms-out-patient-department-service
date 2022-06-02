@@ -16,7 +16,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "opd_prescription", uniqueConstraints = {
-  @UniqueConstraint(name = "uk_opd_prescription_prescription_nc_id", columnNames = "prescription_nc_id")
+    @UniqueConstraint(name = "uk_opd_prescription_prescription_nc_id", columnNames = "prescription_nc_id")
 })
 @Data
 @Builder
@@ -170,41 +170,39 @@ public class Prescription extends Auditable {
   @Lob
   private String travelHistory;
 
-
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionAdvice> prescriptionAdviceList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionEye> prescriptionEyeList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionVital> prescriptionVitalList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionAllergy> prescriptionAllergyList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionChiefComplaint> prescriptionChiefComplaintList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionChronicDisease> prescriptionChronicDiseaseList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionDiagnosis> prescriptionDiagnosisList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionDose> prescriptionDoseList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionInvestigation> prescriptionInvestigationList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionMedication> prescriptionMedicationList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionPastHistory> prescriptionPastHistoryList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionProcedure> prescriptionProcedureList;
-
 }

@@ -105,17 +105,6 @@ public class PrescriptionTransform {
         .drugHistory(prescriptionDto.getDrugHistory())
         .personalHistory(prescriptionDto.getPersonalHistory())
         .travelHistory(prescriptionDto.getTravelHistory())
-        .prescriptionAdviceList(mapPrescriptionAdvices(prescriptionDto))
-        .prescriptionVitalList(mapPrescriptionVitals(prescriptionDto))
-        .prescriptionAllergyList(mapPrescriptionAllergys(prescriptionDto))
-        .prescriptionChiefComplaintList(mapPrescriptionChiefComplaints(prescriptionDto))
-        .prescriptionChronicDiseaseList(mapPrescriptionChronicDiseases(prescriptionDto))
-        .prescriptionDiagnosisList(mapPrescriptionDiagnosis(prescriptionDto))
-        .prescriptionDoseList(mapPrescriptionDoses(prescriptionDto))
-        .prescriptionInvestigationList(mapPrescriptionInvestigations(prescriptionDto))
-        .prescriptionMedicationList(mapPrescriptionMedications(prescriptionDto))
-        .prescriptionPastHistoryList(mapPrescriptionPastHistories(prescriptionDto))
-        .prescriptionProcedureList(mapPrescriptionProcedures(prescriptionDto))
         .build();
   }
 
@@ -161,11 +150,11 @@ public class PrescriptionTransform {
     prescription.setTravelHistory(prescriptionDto.getTravelHistory());
   }
 
-  private static List<PrescriptionAdvice> mapPrescriptionAdvices(PrescriptionDto prescriptionDto) {
+  public static List<PrescriptionAdvice> mapPrescriptionAdvices(Prescription prescription, PrescriptionDto prescriptionDto) {
     List<PrescriptionAdvice> prescriptionAdviceList = new ArrayList<>();
     for (PrescriptionAdviceDto adviceDto : prescriptionDto.getPrescriptionAdviceDtoList()) {
       PrescriptionAdvice advice = PrescriptionAdvice.builder()
-          .prescriptionId(prescriptionDto.getId())
+          .prescription(prescription)
           .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
           .adviceId(adviceDto.getAdviceId())
           .adviceName(adviceDto.getAdviceName())
@@ -178,28 +167,32 @@ public class PrescriptionTransform {
   public static List<PrescriptionAdviceDto> mapPrescriptionAdviceDtos(Prescription prescription, PrescriptionDto prescriptionDto) {
     List<PrescriptionAdviceDto> prescriptionAdviceDtoList = new ArrayList<>();
     for (PrescriptionAdvice advice : prescription.getPrescriptionAdviceList()) {
-      PrescriptionAdviceDto adviceDto = PrescriptionAdviceDto.builder()
-          .id(advice.getId())
-          .prescriptionId(prescription.getId())
-          .prescriptionDto(prescriptionDto)
-          .prescriptionNcId(prescription.getPrescriptionNcId())
-          .admissionId(advice.getAdmissionId())
-          .adviceId(advice.getAdviceId())
-          .adviceName(advice.getAdviceName())
-          .createdDate(advice.getCreatedDate())
-          .lastModifiedDate(advice.getLastModifiedDate())
-          .build();
-      prescriptionAdviceDtoList.add(adviceDto);
+      prescriptionAdviceDtoList.add(getPrescriptionAdviceDto(prescription, prescriptionDto, advice));
     }
     return prescriptionAdviceDtoList;
   }
 
-  public static List<PrescriptionVital> mapPrescriptionVitals(PrescriptionDto prescriptionDto) {
+  public static PrescriptionAdviceDto getPrescriptionAdviceDto(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionAdvice advice) {
+    PrescriptionAdviceDto adviceDto = PrescriptionAdviceDto.builder()
+        .id(advice.getId())
+        .prescriptionId(prescription.getId())
+        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(prescription.getPrescriptionNcId())
+        .admissionId(advice.getAdmissionId())
+        .adviceId(advice.getAdviceId())
+        .adviceName(advice.getAdviceName())
+        .createdDate(advice.getCreatedDate())
+        .lastModifiedDate(advice.getLastModifiedDate())
+        .build();
+    return adviceDto;
+  }
+
+  public static List<PrescriptionVital> mapPrescriptionVitals(Prescription prescription, PrescriptionDto prescriptionDto) {
     List<PrescriptionVital> prescriptionVitalList = new ArrayList<>();
     if (Objects.nonNull(prescriptionDto.getPrescriptionVitalDtoList())) {
       for (PrescriptionVitalDto vitalDto : prescriptionDto.getPrescriptionVitalDtoList()) {
         PrescriptionVital vital = PrescriptionVital.builder()
-            .prescriptionId(prescriptionDto.getId())
+            .prescription(prescription)
             .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
             .admissionId(vitalDto.getAdmissionId())
             .heightCm(vitalDto.getHeightCm())
@@ -261,12 +254,12 @@ public class PrescriptionTransform {
     return prescriptionVitalDtoList;
   }
 
-  public static List<PrescriptionAllergy> mapPrescriptionAllergys(PrescriptionDto prescriptionDto) {
+  public static List<PrescriptionAllergy> mapPrescriptionAllergys(Prescription prescription, PrescriptionDto prescriptionDto) {
     List<PrescriptionAllergy> prescriptionAllergyList = new ArrayList<>();
     if (Objects.nonNull(prescriptionDto.getPrescriptionAllergyDtoList())) {
       for (PrescriptionAllergyDto allergyDto : prescriptionDto.getPrescriptionAllergyDtoList()) {
         PrescriptionAllergy allergy = PrescriptionAllergy.builder()
-            .prescriptionId(prescriptionDto.getId())
+            .prescription(prescription)
             .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
             .admissionId(allergyDto.getAdmissionId())
             .patientId(allergyDto.getPatientId())
@@ -313,12 +306,12 @@ public class PrescriptionTransform {
     return prescriptionAllergyDtoList;
   }
 
-  public static List<PrescriptionChiefComplaint> mapPrescriptionChiefComplaints(PrescriptionDto prescriptionDto) {
+  public static List<PrescriptionChiefComplaint> mapPrescriptionChiefComplaints(Prescription prescription, PrescriptionDto prescriptionDto) {
     List<PrescriptionChiefComplaint> prescriptionChiefComplaintList = new ArrayList<>();
     if (Objects.nonNull(prescriptionDto.getPrescriptionChiefComplaintDtoList())) {
       for (PrescriptionChiefComplaintDto chiefComplaintDto : prescriptionDto.getPrescriptionChiefComplaintDtoList()) {
         PrescriptionChiefComplaint chiefComplaint = PrescriptionChiefComplaint.builder()
-            .prescriptionId(prescriptionDto.getId())
+            .prescription(prescription)
             .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
             .admissionId(chiefComplaintDto.getAdmissionId())
             .chiefComplaintId(chiefComplaintDto.getChiefComplaintId())
@@ -357,12 +350,12 @@ public class PrescriptionTransform {
     return prescriptionChiefComplaintDtoList;
   }
 
-  public static List<PrescriptionChronicDisease> mapPrescriptionChronicDiseases(PrescriptionDto prescriptionDto) {
+  public static List<PrescriptionChronicDisease> mapPrescriptionChronicDiseases(Prescription prescription, PrescriptionDto prescriptionDto) {
     List<PrescriptionChronicDisease> prescriptionChronicDiseaseList = new ArrayList<>();
     if (Objects.nonNull(prescriptionDto.getPrescriptionChronicDiseaseDtoList())) {
       for (PrescriptionChronicDiseaseDto chronicDiseaseDto : prescriptionDto.getPrescriptionChronicDiseaseDtoList()) {
         PrescriptionChronicDisease chronicDisease = PrescriptionChronicDisease.builder()
-            .prescriptionId(prescriptionDto.getId())
+            .prescription(prescription)
             .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
             .admissionId(chronicDiseaseDto.getAdmissionId())
             .chronicDiseaseId(chronicDiseaseDto.getChronicDiseaseId())
@@ -399,12 +392,12 @@ public class PrescriptionTransform {
     return prescriptionChronicDiseaseDtoList;
   }
 
-  public static List<PrescriptionDiagnosis> mapPrescriptionDiagnosis(PrescriptionDto prescriptionDto) {
+  public static List<PrescriptionDiagnosis> mapPrescriptionDiagnosis(Prescription prescription, PrescriptionDto prescriptionDto) {
     List<PrescriptionDiagnosis> prescriptionDiagnosisList = new ArrayList<>();
     if (Objects.nonNull(prescriptionDto.getPrescriptionDiagnosisDtoList())) {
       for (PrescriptionDiagnosisDto diagnosisDto : prescriptionDto.getPrescriptionDiagnosisDtoList()) {
         PrescriptionDiagnosis diagnosis = PrescriptionDiagnosis.builder()
-            .prescriptionId(prescriptionDto.getId())
+            .prescription(prescription)
             .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
             .admissionId(diagnosisDto.getAdmissionId())
             .diagnosisId(diagnosisDto.getDiagnosisId())
@@ -439,12 +432,12 @@ public class PrescriptionTransform {
     return prescriptionDiagnosisDtoList;
   }
 
-  public static List<PrescriptionDose> mapPrescriptionDoses(PrescriptionDto prescriptionDto) {
+  public static List<PrescriptionDose> mapPrescriptionDoses(Prescription prescription, PrescriptionDto prescriptionDto) {
     List<PrescriptionDose> prescriptionDoseList = new ArrayList<>();
     if (Objects.nonNull(prescriptionDto.getPrescriptionDoseDtoList())) {
       for (PrescriptionDoseDto doseDto : prescriptionDto.getPrescriptionDoseDtoList()) {
         PrescriptionDose diagnosis = PrescriptionDose.builder()
-            .prescriptionId(prescriptionDto.getId())
+            .prescription(prescription)
             .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
             .admissionId(doseDto.getAdmissionId())
             .dosageId(doseDto.getDosageId())
@@ -497,12 +490,12 @@ public class PrescriptionTransform {
     return prescriptionDoseDtoList;
   }
 
-  public static List<PrescriptionInvestigation> mapPrescriptionInvestigations(PrescriptionDto prescriptionDto) {
+  public static List<PrescriptionInvestigation> mapPrescriptionInvestigations(Prescription prescription, PrescriptionDto prescriptionDto) {
     List<PrescriptionInvestigation> prescriptionInvestigationList = new ArrayList<>();
     if (Objects.nonNull(prescriptionDto.getPrescriptionInvestigationDtoList())) {
       for (PrescriptionInvestigationDto investigationDto : prescriptionDto.getPrescriptionInvestigationDtoList()) {
         PrescriptionInvestigation investigation = PrescriptionInvestigation.builder()
-            .prescriptionId(prescriptionDto.getId())
+            .prescription(prescription)
             .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
             .admissionId(investigationDto.getAdmissionId())
             .investigationId(investigationDto.getInvestigationId())
@@ -549,12 +542,12 @@ public class PrescriptionTransform {
     return prescriptionInvestigationDtoList;
   }
 
-  public static List<PrescriptionMedication> mapPrescriptionMedications(PrescriptionDto prescriptionDto) {
+  public static List<PrescriptionMedication> mapPrescriptionMedications(Prescription prescription, PrescriptionDto prescriptionDto) {
     List<PrescriptionMedication> prescriptionMedicationList = new ArrayList<>();
     if (Objects.nonNull(prescriptionDto.getPrescriptionMedicationDtoList())) {
       for (PrescriptionMedicationDto medicationDto : prescriptionDto.getPrescriptionMedicationDtoList()) {
         PrescriptionMedication medication = PrescriptionMedication.builder()
-            .prescriptionId(prescriptionDto.getId())
+            .prescription(prescription)
             .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
             .admissionId(medicationDto.getAdmissionId())
             .itemId(medicationDto.getItemId())
@@ -615,12 +608,12 @@ public class PrescriptionTransform {
     return prescriptionMedicationDtoList;
   }
 
-  public static List<PrescriptionPastHistory> mapPrescriptionPastHistories(PrescriptionDto prescriptionDto) {
+  public static List<PrescriptionPastHistory> mapPrescriptionPastHistories(Prescription prescription, PrescriptionDto prescriptionDto) {
     List<PrescriptionPastHistory> prescriptionPastHistoryList = new ArrayList<>();
     if (Objects.nonNull(prescriptionDto.getPrescriptionPastHistoryDtoList())) {
       for (PrescriptionPastHistoryDto pastHistoryDto : prescriptionDto.getPrescriptionPastHistoryDtoList()) {
         PrescriptionPastHistory pastHistory = PrescriptionPastHistory.builder()
-            .prescriptionId(prescriptionDto.getId())
+            .prescription(prescription)
             .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
             .admissionId(pastHistoryDto.getAdmissionId())
             .pastHistoryId(pastHistoryDto.getPastHistoryId())
@@ -659,12 +652,12 @@ public class PrescriptionTransform {
     return prescriptionPastHistoryDtoList;
   }
 
-  public static List<PrescriptionProcedure> mapPrescriptionProcedures(PrescriptionDto prescriptionDto) {
+  public static List<PrescriptionProcedure> mapPrescriptionProcedures(Prescription prescription, PrescriptionDto prescriptionDto) {
     List<PrescriptionProcedure> prescriptionProcedureList = new ArrayList<>();
     if (Objects.nonNull(prescriptionDto.getPrescriptionProcedureDtoList())) {
       for (PrescriptionProcedureDto procedureDto : prescriptionDto.getPrescriptionProcedureDtoList()) {
         PrescriptionProcedure procedure = PrescriptionProcedure.builder()
-            .prescriptionId(prescriptionDto.getId())
+            .prescription(prescription)
             .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
             .admissionId(procedureDto.getAdmissionId())
             .procedureId(procedureDto.getProcedureId())
