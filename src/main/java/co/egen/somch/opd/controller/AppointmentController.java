@@ -5,7 +5,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
-import co.egen.somch.opd.controller.response_dto.AppointmentRoomSummery;
+import co.egen.somch.opd.controller.response_dto.AppointmentRoomSummeryResponse;
 import co.egen.somch.opd.dto.AppointmentDto;
 import co.egen.somch.opd.service.AppointmentService;
 import lombok.extern.slf4j.Slf4j;
@@ -105,7 +105,7 @@ public class AppointmentController {
 
   @GetMapping("/appointmentRoomSummery/department/{departmentId}")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<List<AppointmentRoomSummery>>> appointmentRoomSummery(
+  public ResponseEntity<ApiResponse<List<AppointmentRoomSummeryResponse>>> appointmentRoomSummery(
     @PathVariable String departmentId) {
     try {
       return responseFactory.getResponse(
