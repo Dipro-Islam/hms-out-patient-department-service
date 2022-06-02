@@ -1,7 +1,9 @@
 package co.egen.somch.opd.service.transform;
 
+import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.controller.request_dto.AppointmentSerialSlipDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
+import co.egen.somch.opd.dto.AppointmentDetailReportDto;
 import co.egen.somch.opd.dto.AppointmentDto;
 import co.egen.somch.opd.dto.TicketDto;
 import co.egen.somch.opd.entity.Appointment;
@@ -126,6 +128,20 @@ public class AppointmentTransform {
                 .departmentName(appointmentResponse.getDepartmentName())
                 .roomName(appointmentResponse.getRoomName())
                 .serialNo(String.valueOf(appointmentResponse.getSerialNo()))
+                .build();
+    }
+
+    public static AppointmentDetailReportDto prepareAppointmentDetailReportDto(Appointment appointment) {
+        //todo: need to define strategy for FeignClient call
+        return AppointmentDetailReportDto.builder()
+                .departmentName(appointment.getDepartmentName())
+                .appointmentDate(DateUtility.getStringFromDate(appointment.getAppointmentDate(), "dd/MM/yyyy"))
+                .roomName(appointment.getRoomName())
+                .doctorName(appointment.getDoctorName())
+                .serialNo(String.valueOf(appointment.getSerialNo()))
+                .patientRegId(appointment.getTicket().getPatientRegId())
+                .patientName("FeignClient")
+                .gender("FeignClient")
                 .build();
     }
 
