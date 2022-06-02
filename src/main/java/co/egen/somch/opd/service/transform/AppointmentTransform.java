@@ -132,7 +132,6 @@ public class AppointmentTransform {
     }
 
     public static AppointmentDetailReportDto prepareAppointmentDetailReportDto(Appointment appointment) {
-        //todo: need to define strategy for FeignClient call
         return AppointmentDetailReportDto.builder()
                 .departmentName(appointment.getDepartmentName())
                 .appointmentDate(DateUtility.getStringFromDate(appointment.getAppointmentDate(), "dd/MM/yyyy"))
@@ -140,9 +139,8 @@ public class AppointmentTransform {
                 .doctorName(appointment.getDoctorName())
                 .serialNo(String.valueOf(appointment.getSerialNo()))
                 .patientRegId(appointment.getTicket().getPatientRegId())
-                .patientName("FeignClient")
-                .gender("FeignClient")
                 .build();
     }
+
 
 }
