@@ -1,5 +1,5 @@
 ###
-GET http://localhost:9009/api/v1/opd/prescription/1
+GET http://localhost:9009/api/v1/opd/prescription/3badc694-77de-4e73-a89a-10f0a833dba0
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 

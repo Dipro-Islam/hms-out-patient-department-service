@@ -3,10 +3,8 @@ package co.egen.somch.opd.service;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.dto.PrescriptionDto;
-import co.egen.somch.opd.entity.Prescription;
-import co.egen.somch.opd.entity.QAppointment;
-import co.egen.somch.opd.entity.QPrescription;
-import co.egen.somch.opd.repository.PrescriptionRepository;
+import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.repository.*;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionSortKey;
 import co.egen.somch.opd.service.transform.PrescriptionTransform;
@@ -38,12 +36,22 @@ public class PrescriptionService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
   private final PrescriptionRepository prescriptionRepository;
+  private final PrescriptionAdviceRepository prescriptionAdviceRepository;
+  private final PrescriptionAllergyRepository prescriptionAllergyRepository;
+  private final PrescriptionChiefComplaintRepository prescriptionChiefComplaintRepository;
+  private final PrescriptionChronicDiseaseRepository prescriptionChronicDiseaseRepository;
+  private final PrescriptionDiagnosisRepository prescriptionDiagnosisRepository;
+  private final PrescriptionDoseRepository prescriptionDoseRepository;
+  private final PrescriptionInvestigationRepository prescriptionInvestigationRepository;
+  private final PrescriptionMedicationRepository prescriptionMedicationRepository;
+  private final PrescriptionPastHistoryRepository prescriptionPastHistoryRepository;
+  private final PrescriptionProcedureRepository prescriptionProcedureRepository;
+  private final PrescriptionVitalRepository prescriptionVitalRepository;
 
   @Transactional
   public PrescriptionDto savePrescription(PrescriptionDto prescriptionDto) {
-    prescriptionDto.setPrescriptionNcId(generatePrescriptionNcId());
-    Prescription prescription = mapPrescription(prescriptionDto);
-    prescription = prescriptionRepository.save(prescription);
+    Prescription prescription = createPrescription(prescriptionDto);
+    createPrescriptionChildren(prescription, prescriptionDto);
     return preparePrescriptionDto(prescription);
   }
 
@@ -80,7 +88,34 @@ public class PrescriptionService {
             .and(p.id.eq(id)))
         .fetchFirst();
 
-    return PrescriptionTransform.mapPrescriptionDto(prescription);
+    final QPrescriptionAdvice pad = QPrescriptionAdvice.prescriptionAdvice;
+    final JPAQuery<PrescriptionAdvice> adviceQuery = new JPAQuery<>(entityManager);
+    var prescriptionAdviceList = adviceQuery.from(pad)
+        .leftJoin(pad.prescription, p)
+        .where(pad.enabled.eq(true)
+            .and(pad.prescriptionId.eq(id)))
+        .fetch();
+    prescription.setPrescriptionAdviceList(prescriptionAdviceList);
+
+    final QPrescriptionVital pv = QPrescriptionVital.prescriptionVital;
+    final JPAQuery<PrescriptionVital> vitalQuery = new JPAQuery<>(entityManager);
+    var prescriptionVitalList = vitalQuery.from(pv)
+        .leftJoin(pv.prescription, p)
+        .where(pv.enabled.eq(true)
+            .and(pv.prescriptionId.eq(id)))
+        .fetch();
+    prescription.setPrescriptionVitalList(prescriptionVitalList);
+
+//    final QPrescriptionAllergy pal = QPrescriptionAllergy.prescriptionAllergy;
+//    final JPAQuery<PrescriptionAllergy> allergyQuery = new JPAQuery<>(entityManager);
+//    var prescriptionVitalList = allergyQuery.from(pad)
+//        .leftJoin(pv.prescription, p)
+//        .where(pv.enabled.eq(true)
+//            .and(pv.prescriptionId.eq(id)))
+//        .fetch();
+//    prescription.setPrescriptionVitalList(prescriptionVitalList);
+
+    return preparePrescriptionDto(prescription);
   }
 
   public Page<PrescriptionDto> searchPrescriptionPage(PrescriptionSearchDto searchDto) {
@@ -104,7 +139,7 @@ public class PrescriptionService {
         .fetch();
 
     List<PrescriptionDto> resultList = prescriptionList.stream()
-        .map(prescription -> mapPrescriptionDto(prescription))
+        .map(prescription -> preparePrescriptionDto(prescription))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -127,7 +162,7 @@ public class PrescriptionService {
         .fetch();
 
     List<PrescriptionDto> resultList = prescriptionList.stream()
-        .map(prescription -> mapPrescriptionDto(prescription))
+        .map(prescription -> preparePrescriptionDto(prescription))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
@@ -163,9 +198,29 @@ public class PrescriptionService {
     }
   }
 
+  private Prescription createPrescription(PrescriptionDto prescriptionDto){
+    prescriptionDto.setPrescriptionNcId(generatePrescriptionNcId());
+    Prescription prescription = mapPrescription(prescriptionDto);
+    return prescriptionRepository.save(prescription);
+  }
+
+  private void createPrescriptionChildren(Prescription prescription, PrescriptionDto prescriptionDto) {
+    prescription.setPrescriptionAdviceList(prescriptionAdviceRepository.saveAll(mapPrescriptionAdvices(prescription, prescriptionDto)));
+    prescription.setPrescriptionVitalList(prescriptionVitalRepository.saveAll(mapPrescriptionVitals(prescription, prescriptionDto)));
+    prescription.setPrescriptionAllergyList(prescriptionAllergyRepository.saveAll(mapPrescriptionAllergys(prescription, prescriptionDto)));
+    prescription.setPrescriptionChiefComplaintList(prescriptionChiefComplaintRepository.saveAll(mapPrescriptionChiefComplaints(prescription, prescriptionDto)));
+    prescription.setPrescriptionChronicDiseaseList(prescriptionChronicDiseaseRepository.saveAll(mapPrescriptionChronicDiseases(prescription, prescriptionDto)));
+    prescription.setPrescriptionDiagnosisList(prescriptionDiagnosisRepository.saveAll(mapPrescriptionDiagnosis(prescription, prescriptionDto)));
+    prescription.setPrescriptionDoseList(prescriptionDoseRepository.saveAll(mapPrescriptionDoses(prescription, prescriptionDto)));
+    prescription.setPrescriptionInvestigationList(prescriptionInvestigationRepository.saveAll(mapPrescriptionInvestigations(prescription, prescriptionDto)));
+    prescription.setPrescriptionMedicationList(prescriptionMedicationRepository.saveAll(mapPrescriptionMedications(prescription, prescriptionDto)));
+    prescription.setPrescriptionPastHistoryList(prescriptionPastHistoryRepository.saveAll(mapPrescriptionPastHistories(prescription, prescriptionDto)));
+    prescription.setPrescriptionProcedureList(prescriptionProcedureRepository.saveAll(mapPrescriptionProcedures(prescription, prescriptionDto)));
+  }
+
   private PrescriptionDto preparePrescriptionDto(Prescription prescription) {
-    PrescriptionDto responseDto = PrescriptionTransform.mapPrescriptionDto(prescription);
-    PrescriptionDto parentDto = PrescriptionTransform.mapPrescriptionDto(prescription);
+    PrescriptionDto responseDto = mapPrescriptionDto(prescription);
+    PrescriptionDto parentDto = mapPrescriptionDto(prescription);
     responseDto.setPrescriptionAdviceDtoList(mapPrescriptionAdviceDtos(prescription, parentDto));
     responseDto.setPrescriptionVitalDtoList(mapPrescriptionVitalDtos(prescription, parentDto));
     responseDto.setPrescriptionAllergyDtoList(mapPrescriptionAllergyDtos(prescription, parentDto));

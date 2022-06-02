@@ -24,7 +24,7 @@ public class PrescriptionAdvice extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-  @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+  @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_advice_prescription_id"))
   private Prescription prescription;
 
@@ -42,5 +42,4 @@ public class PrescriptionAdvice extends Auditable {
 
   @Column(name = "advice_name")
   private String adviceName; //lookup
-
 }
