@@ -1,0 +1,47 @@
+package co.egen.somch.opd.controller;
+
+import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
+import co.egen.somch.opd.service.AppointmentReportService;
+import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
+
+@RestController
+@RequestMapping(path = "/appointment-report")
+@AllArgsConstructor
+@Slf4j
+public class AppointmentReportController {
+
+    private final ApiResponseEntityFactory responseFactory;
+    private final AppointmentReportService appointmentReportService;
+
+
+    @PostMapping("/generate-ticket-appointment-detail-report")
+    public ResponseEntity<?> generateTicketAppointmentDetailReport(@RequestBody AppointmentSearchDto searchDto) {
+        try {
+            String fileName = UUID.randomUUID().toString().concat(".pdf");
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.setContentDispositionFormData("filename", fileName);
+
+            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+                    .body(appointmentReportService.generateTicketAppointmentDetailReport(searchDto));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound();
+        } catch (Exception e) {
+            log.error("Error in AppointmentReportController:generateTicketAppointmentDetailReport {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+
+}

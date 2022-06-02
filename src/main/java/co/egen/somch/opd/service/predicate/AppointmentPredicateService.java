@@ -17,16 +17,6 @@ public class AppointmentPredicateService {
   public static Predicate getAppointmentPredicate(AppointmentSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
 
-    if (Objects.nonNull(searchDto.getStartDate()) && Objects.nonNull(searchDto.getEndDate())) {
-      builder.and(appointment.appointmentDate.between(searchDto.getStartDate(), searchDto.getEndDate()));
-    } else {
-      if (StringUtils.isEmpty(searchDto.getTicketId())
-        && StringUtils.isEmpty(searchDto.getTicketNcId())
-        && StringUtils.isEmpty(searchDto.getPatientRegId())
-        && StringUtils.isEmpty(searchDto.getAppointmentNcId())) {
-        builder.and(appointment.appointmentDate.eq(LocalDate.now()));
-      }
-    }
     if (!StringUtils.isEmpty(searchDto.getAppointmentNcId())) {
       builder.and(appointment.appointmentNcId.containsIgnoreCase(searchDto.getAppointmentNcId()));
     }
@@ -49,6 +39,9 @@ public class AppointmentPredicateService {
 
     if (Objects.nonNull(searchDto.getAppointmentStatus())) {
       builder.and(appointment.appointmentStatus.eq(searchDto.getAppointmentStatus()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPhoneNumber())) {
+      builder.and(ticket.phoneNumber.containsIgnoreCase(searchDto.getPhoneNumber()));
     }
     if (!StringUtils.isEmpty(searchDto.getPatientRegId())) {
       builder.and(ticket.patientRegId.containsIgnoreCase(searchDto.getPatientRegId()));
@@ -77,6 +70,22 @@ public class AppointmentPredicateService {
     if (!StringUtils.isEmpty(searchDto.getRoomName())) {
       builder.and(appointment.roomName.containsIgnoreCase(searchDto.getRoomName()));
     }
+
+    if (Objects.nonNull(searchDto.getStartDate()) && Objects.nonNull(searchDto.getEndDate())) {
+      builder.and(appointment.appointmentDate.between(searchDto.getStartDate(), searchDto.getEndDate()));
+    } else {
+
+      if (StringUtils.isEmpty(searchDto.getAppointmentNcId())
+        && Objects.isNull(searchDto.getSerialNo())
+        && StringUtils.isEmpty(searchDto.getTicketNcId())
+        && StringUtils.isEmpty(searchDto.getPhoneNumber())
+        && StringUtils.isEmpty(searchDto.getPatientRegId())
+        ) {
+        builder.and(appointment.appointmentDate.eq(LocalDate.now()));
+      }
+    }
+
+
     builder.and(appointment.enabled.eq(true));
 
     BooleanBuilder orBuilder = new BooleanBuilder();
@@ -89,6 +98,7 @@ public class AppointmentPredicateService {
       orBuilder.or(appointment.doctorName.containsIgnoreCase(searchTerm));
       orBuilder.or(appointment.roomName.containsIgnoreCase(searchTerm));
       orBuilder.or(ticket.patientRegId.containsIgnoreCase(searchTerm));
+      orBuilder.or(ticket.phoneNumber.containsIgnoreCase(searchTerm));
     }
     return builder.and(orBuilder);
   }
