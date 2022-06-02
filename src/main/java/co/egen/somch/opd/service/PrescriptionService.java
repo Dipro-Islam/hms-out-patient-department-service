@@ -7,7 +7,6 @@ import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.*;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionSortKey;
-import co.egen.somch.opd.service.transform.PrescriptionTransform;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -59,7 +58,7 @@ public class PrescriptionService {
   public PrescriptionDto updatePrescriptionById(String id, PrescriptionDto prescriptionDto) {
     Prescription prescription = entityValidationService.validatePrescription(id);
     mapPrescription(prescription, prescriptionDto);
-    return PrescriptionTransform.mapPrescriptionDto(prescriptionRepository.save(prescription));
+    return mapPrescriptionDto(prescriptionRepository.save(prescription));
   }
 
   @Transactional
@@ -88,7 +87,7 @@ public class PrescriptionService {
             .and(qPrescription.id.eq(id)))
         .fetchFirst();
 
-    retrievePrescriptionChildren(id, qPrescription, prescription);
+//    retrievePrescriptionChildren(id, qPrescription, prescription);
 
     return preparePrescriptionDto(prescription);
   }
@@ -97,21 +96,25 @@ public class PrescriptionService {
     Predicate predicate = getPrescriptionPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PrescriptionSortKey.sortKeyMap);
 
-    final QPrescription p = QPrescription.prescription;
+    final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment ap = new QAppointment("ap");
     final QPrescription co = new QPrescription("co");
     final QPrescription rf = new QPrescription("rf");
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Prescription.class));
     var prescriptionList = querydsl.applySorting(pageable.getSort(), query)
-        .from(p)
-        .leftJoin(p.appointment, ap)
-        .leftJoin(p.prescriptionContinue, co)
-        .leftJoin(p.referredPrescription, rf)
+        .from(qPrescription)
+        .leftJoin(qPrescription.appointment, ap)
+        .leftJoin(qPrescription.prescriptionContinue, co)
+        .leftJoin(qPrescription.referredPrescription, rf)
         .where(predicate)
         .limit(pageable.getPageSize())
         .offset(pageable.getOffset())
         .fetch();
+
+//    for (Prescription prescription : prescriptionList) {
+//      retrievePrescriptionChildren(prescription.getId(), qPrescription, prescription);
+//    }
 
     List<PrescriptionDto> resultList = prescriptionList.stream()
         .map(prescription -> preparePrescriptionDto(prescription))
@@ -123,18 +126,22 @@ public class PrescriptionService {
   public Page<PrescriptionDto> searchPrescriptionList(PrescriptionSearchDto searchDto) {
     Predicate predicate = getPrescriptionPredicate(searchDto);
 
-    final QPrescription p = QPrescription.prescription;
+    final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment ap = new QAppointment("ap");
     final QPrescription co = new QPrescription("co");
     final QPrescription rf = new QPrescription("rf");
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
 
-    var prescriptionList = query.from(p)
-        .leftJoin(p.appointment, ap)
-        .leftJoin(p.prescriptionContinue, co)
-        .leftJoin(p.referredPrescription, rf)
+    var prescriptionList = query.from(qPrescription)
+        .leftJoin(qPrescription.appointment, ap)
+        .leftJoin(qPrescription.prescriptionContinue, co)
+        .leftJoin(qPrescription.referredPrescription, rf)
         .where(predicate)
         .fetch();
+
+//    for (Prescription prescription : prescriptionList) {
+//      retrievePrescriptionChildren(prescription.getId(), qPrescription, prescription);
+//    }
 
     List<PrescriptionDto> resultList = prescriptionList.stream()
         .map(prescription -> preparePrescriptionDto(prescription))
@@ -173,7 +180,7 @@ public class PrescriptionService {
     }
   }
 
-  private Prescription createPrescription(PrescriptionDto prescriptionDto){
+  private Prescription createPrescription(PrescriptionDto prescriptionDto) {
     prescriptionDto.setPrescriptionNcId(generatePrescriptionNcId());
     Prescription prescription = mapPrescription(prescriptionDto);
     return prescriptionRepository.save(prescription);

@@ -167,20 +167,24 @@ public class PrescriptionTransform {
   public static List<PrescriptionAdviceDto> mapPrescriptionAdviceDtos(Prescription prescription, PrescriptionDto prescriptionDto) {
     List<PrescriptionAdviceDto> prescriptionAdviceDtoList = new ArrayList<>();
     for (PrescriptionAdvice advice : prescription.getPrescriptionAdviceList()) {
-      PrescriptionAdviceDto adviceDto = PrescriptionAdviceDto.builder()
-          .id(advice.getId())
-          .prescriptionId(prescription.getId())
-          .prescriptionDto(prescriptionDto)
-          .prescriptionNcId(prescription.getPrescriptionNcId())
-          .admissionId(advice.getAdmissionId())
-          .adviceId(advice.getAdviceId())
-          .adviceName(advice.getAdviceName())
-          .createdDate(advice.getCreatedDate())
-          .lastModifiedDate(advice.getLastModifiedDate())
-          .build();
-      prescriptionAdviceDtoList.add(adviceDto);
+      prescriptionAdviceDtoList.add(getPrescriptionAdviceDto(prescription, prescriptionDto, advice));
     }
     return prescriptionAdviceDtoList;
+  }
+
+  public static PrescriptionAdviceDto getPrescriptionAdviceDto(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionAdvice advice) {
+    PrescriptionAdviceDto adviceDto = PrescriptionAdviceDto.builder()
+        .id(advice.getId())
+        .prescriptionId(prescription.getId())
+        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(prescription.getPrescriptionNcId())
+        .admissionId(advice.getAdmissionId())
+        .adviceId(advice.getAdviceId())
+        .adviceName(advice.getAdviceName())
+        .createdDate(advice.getCreatedDate())
+        .lastModifiedDate(advice.getLastModifiedDate())
+        .build();
+    return adviceDto;
   }
 
   public static List<PrescriptionVital> mapPrescriptionVitals(Prescription prescription, PrescriptionDto prescriptionDto) {
