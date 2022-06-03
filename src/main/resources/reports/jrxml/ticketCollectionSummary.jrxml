@@ -6,6 +6,8 @@
 	<parameter name="counter" class="java.lang.String"/>
 	<parameter name="user" class="java.lang.String"/>
 	<parameter name="billType" class="java.lang.String"/>
+	<parameter name="startDate" class="java.lang.String"/>
+	<parameter name="endDate" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -26,17 +28,17 @@
 		<band splitType="Stretch"/>
 	</background>
 	<title>
-		<band height="112" splitType="Stretch">
+		<band height="222" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
-				<reportElement x="80" y="0" width="299" height="30" uuid="5dce7566-22c8-4b0c-a836-3701e21891d8"/>
+				<reportElement x="90" y="40" width="299" height="39" uuid="5dce7566-22c8-4b0c-a836-3701e21891d8"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="16" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Collection Report (Summary)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="0" y="80" width="50" height="20" uuid="2617f4e3-643a-4863-9b05-ee96b0bef36b">
+				<reportElement x="0" y="185" width="50" height="20" uuid="2617f4e3-643a-4863-9b05-ee96b0bef36b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -49,7 +51,7 @@
 				<text><![CDATA[User]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="0" y="55" width="50" height="20" uuid="5db5502b-2f27-42f5-9a0b-54007ea7ccae">
+				<reportElement x="0" y="160" width="50" height="20" uuid="5db5502b-2f27-42f5-9a0b-54007ea7ccae">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -62,7 +64,7 @@
 				<text><![CDATA[Counter]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="180" y="55" width="50" height="20" uuid="d356b6ce-d5ca-4e34-a301-3c8b9fdf46da">
+				<reportElement x="180" y="160" width="50" height="20" uuid="d356b6ce-d5ca-4e34-a301-3c8b9fdf46da">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -78,18 +80,24 @@
 				<text><![CDATA[Bill Type]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="50" y="55" width="100" height="20" uuid="6183e70b-15c7-41a0-9361-19caa2a0211f"/>
+				<reportElement x="50" y="160" width="100" height="20" uuid="6183e70b-15c7-41a0-9361-19caa2a0211f">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
 				<box>
 					<topPen lineWidth="0.0"/>
 					<leftPen lineWidth="0.0"/>
 					<bottomPen lineWidth="0.0"/>
 					<rightPen lineWidth="0.0"/>
 				</box>
-				<textElement verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[":  "+$P{counter}]]></textFieldExpression>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{counter} == null ? ":  ": ":  "+$P{counter}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="50" y="80" width="100" height="20" uuid="6acea222-ef46-4b1c-8c0b-2944528a9456"/>
+				<reportElement x="50" y="185" width="310" height="20" uuid="6acea222-ef46-4b1c-8c0b-2944528a9456">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="pixel"/>
+				</reportElement>
 				<box>
 					<pen lineWidth="0.0"/>
 					<topPen lineWidth="0.0"/>
@@ -97,26 +105,94 @@
 					<bottomPen lineWidth="0.0"/>
 					<rightPen lineWidth="0.0"/>
 				</box>
-				<textElement verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[":  "+$P{user}]]></textFieldExpression>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{user}==null?":  ":":  "+$P{user}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="230" y="55" width="100" height="20" uuid="51e8a1d0-5a0f-4d97-92cc-2c51e9485621"/>
+				<reportElement x="230" y="160" width="130" height="20" uuid="51e8a1d0-5a0f-4d97-92cc-2c51e9485621">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
 				<box>
 					<topPen lineWidth="0.0"/>
 					<leftPen lineWidth="0.0"/>
 					<bottomPen lineWidth="0.0"/>
 					<rightPen lineWidth="0.0"/>
 				</box>
-				<textElement verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[":  "+$P{billType}]]></textFieldExpression>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{billType}==null? ":  " : ":  "+$P{billType}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="360" y="160" width="59" height="20" uuid="1c58c1a8-5b14-4b1f-b302-853014834e80">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="3"/>
+				</textElement>
+				<text><![CDATA[From Date]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="419" y="160" width="135" height="20" uuid="7cf88cb8-892d-4c77-a6fe-34ff11954fb2">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{startDate}==null? ":  " : ":  "+$P{startDate}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="360" y="185" width="59" height="20" uuid="ef2c1f1c-f2f7-4618-8cb9-e4b7a288b85a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="3"/>
+				</textElement>
+				<text><![CDATA[To Date]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="419" y="185" width="135" height="20" uuid="b24d761b-1f7e-44d0-a9a5-b3b8923871ff">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{endDate}==null? ":  " : ":  "+$P{endDate}]]></textFieldExpression>
 			</textField>
 		</band>
 	</title>
 	<columnHeader>
 		<band height="20" splitType="Stretch">
 			<staticText>
-				<reportElement mode="Opaque" x="60" y="0" width="120" height="20" backcolor="#A6A4A4" uuid="903345ba-72ac-4b00-95a8-081507525dc3">
+				<reportElement mode="Opaque" x="60" y="0" width="180" height="20" backcolor="#A6A4A4" uuid="903345ba-72ac-4b00-95a8-081507525dc3">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="eeeda39c-7c1a-4ca3-8da2-c958eb9f7282"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -132,7 +208,7 @@
 				<text><![CDATA[Ticket Date]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="180" y="0" width="200" height="20" backcolor="#A6A4A4" uuid="42caf0ab-691e-43f7-bf73-f489e9ac7353">
+				<reportElement mode="Opaque" x="240" y="0" width="140" height="20" backcolor="#A6A4A4" uuid="42caf0ab-691e-43f7-bf73-f489e9ac7353">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c701bbdc-285d-41cc-812d-ef2adcec4bb9"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -186,7 +262,7 @@
 	<detail>
 		<band height="20" splitType="Stretch">
 			<textField isBlankWhenNull="true">
-				<reportElement x="60" y="0" width="120" height="20" uuid="086a29e4-549a-4f10-a1ea-6c0ef43edb20">
+				<reportElement x="60" y="0" width="180" height="20" uuid="086a29e4-549a-4f10-a1ea-6c0ef43edb20">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="eeeda39c-7c1a-4ca3-8da2-c958eb9f7282"/>
 				</reportElement>
 				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
@@ -198,7 +274,7 @@
 				<textFieldExpression><![CDATA[$F{ticketDate}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="180" y="0" width="200" height="20" uuid="c5c80f11-98ff-4879-8207-75be6fd94d4c">
+				<reportElement x="240" y="0" width="140" height="20" uuid="c5c80f11-98ff-4879-8207-75be6fd94d4c">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c701bbdc-285d-41cc-812d-ef2adcec4bb9"/>
 				</reportElement>
 				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
@@ -242,6 +318,14 @@
 		</band>
 	</detail>
 	<noData>
-		<band height="50"/>
+		<band height="54">
+			<staticText>
+				<reportElement x="170" y="0" width="210" height="30" uuid="39ce7c90-d372-4ac3-8593-7452b3140ce5"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Data not available]]></text>
+			</staticText>
+		</band>
 	</noData>
 </jasperReport>
