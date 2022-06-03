@@ -30,6 +30,7 @@ public class AppointmentTransform {
                 .appointmentStatus(appointment.getAppointmentStatus())
                 .ticket(TicketTransform.prepareTicketDto(appointment.getTicket(), new TicketDto()))
                 .ticketId(appointment.getTicketId())
+                .ticketNcId(appointment.getTicketNcId())
                 .departmentId(appointment.getDepartmentId())
                 .departmentName(appointment.getDepartmentName())
                 .doctorId(appointment.getDoctorId())
@@ -118,13 +119,23 @@ public class AppointmentTransform {
             .build();
     }
 
+  public static String showAgeInYMD(Integer ageInYear,Integer ageInMonth, Integer ageInDay) {
+    return  new StringBuilder()
+      .append(ageInYear != null && ageInYear > 0 ? ageInYear + "Y " : "")
+      .append(ageInMonth != null && ageInMonth > 0 ? ageInMonth + "M " : "")
+      .append(ageInDay != null && ageInDay > 0 ? ageInDay + "D" : "")
+      .toString();
+  }
+
     public static AppointmentSerialSlipDto prepareAppointmentSerialSlipDto(AppointmentResponse appointmentResponse) {
+      //todo: showAgeInYMD rewrite the function
         return AppointmentSerialSlipDto.builder()
                 .patientRegId(appointmentResponse.getPatientRegId())
                 .patientName(appointmentResponse.getPatientName())
                 .appointmentDate(DateTimeFormatter.ofPattern("dd-MM-yyyy")
                         .format(appointmentResponse.getAppointmentDate()))
-                .age(appointmentResponse.getDateOfBirth())
+                .age(showAgeInYMD(appointmentResponse.getAgeInYear(),
+                  appointmentResponse.getAgeInMonth(), appointmentResponse.getAgeInDay()))
                 .departmentName(appointmentResponse.getDepartmentName())
                 .roomName(appointmentResponse.getRoomName())
                 .serialNo(String.valueOf(appointmentResponse.getSerialNo()))
