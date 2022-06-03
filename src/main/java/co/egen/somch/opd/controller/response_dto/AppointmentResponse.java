@@ -105,14 +105,4 @@ public class AppointmentResponse {
     private String permanentAddressThana;
     private String permanentAddress;
 
-    private String dateOfBirth;
-
-    public String getDateOfBirth() {
-        this.dateOfBirth = new StringBuilder()
-                .append(ageInYear != null && ageInYear > 0 ? ageInYear + "Y " : "")
-                .append(ageInMonth != null && ageInMonth > 0 ? ageInMonth + "M " : "")
-                .append(ageInDay != null && ageInDay > 0 ? ageInDay + "D" : "")
-                .toString();
-        return dateOfBirth;
-    }
 }
