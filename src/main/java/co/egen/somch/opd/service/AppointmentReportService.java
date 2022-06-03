@@ -18,10 +18,13 @@ import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.service.predicate.AppointmentPredicateReportService;
 import co.egen.somch.opd.service.transform.AppointmentTransform;
+import com.querydsl.core.Tuple;
 import com.querydsl.core.types.Predicate;
+import com.querydsl.core.types.Projections;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.hibernate.criterion.Projection;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -152,42 +155,34 @@ public class AppointmentReportService {
     }
 
 
-
-
     public byte[] generateTicketSummaryReport(AppointmentSearchDto searchDto) throws Exception {
 
+        String jrxmlPath = "/reports/jrxml/ticketCollectionSummary.jrxml";
         Predicate predicate = AppointmentPredicateReportService.getAppointmentDetailPredicate(searchDto);
 
         final QTicket ticket = QTicket.ticket;
         final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
 
-        List<Ticket> ticketCollectionList = query.from(ticket)
+        List<Tuple> ticketCollectionList = query.select(ticket.id.count(), ticket.ticketDate, ticket.price.sum())
+                .from(ticket)
+                .groupBy(ticket.ticketDate)
 //                .where(predicate)
                 .fetch();
 
-
-       Map<LocalDate, List<Ticket>> dateGroupMap = ticketCollectionList.stream()
-                .collect(Collectors.groupingBy(Ticket::getTicketDate));
-
-       List<TicketCollectionSummaryDTO> ticketCollectionSummaryDTOList = dateGroupMap.entrySet()
-                .stream()
-                .map(itm-> TicketCollectionSummaryDTO.builder()
-                        .ticketDate(DateUtility.getStringFromDate(itm.getKey(), "dd/MM/yyyy"))
-                        .quantity(Long.valueOf(itm.getValue().size()))
-                        .price(itm.getValue().stream().mapToDouble(p-> p.getPrice()).sum())
-                        .build())
-               .collect(Collectors.toList());
-
-        String jasperBuildFileLocation = "/reports/jrxml/ticketCollectionSummary.jrxml";
+        List<TicketCollectionSummaryDTO> ticketCollectionSummaryDTOList = ticketCollectionList.stream().map(tuple -> TicketCollectionSummaryDTO.builder()
+                .quantity(tuple.get(0, Long.class))
+                .ticketDate(tuple.get(1, LocalDate.class).toString())
+                .price(tuple.get(2, Double.class))
+                .build()
+        ).collect(Collectors.toList());
 
         Map<String, Object> params = new HashMap<>();
         params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), "dd/MM/yyyy"));
         params.put("endDate", DateUtility.getStringFromDate(searchDto.getEndDate(), "dd/MM/yyyy"));
 
-        return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(ticketCollectionSummaryDTOList));
+        return reportService.generateByte(jrxmlPath, params, new JRBeanCollectionDataSource(ticketCollectionSummaryDTOList));
 
     }
-
 
 
 }
