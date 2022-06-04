@@ -1,6 +1,5 @@
 package co.egen.somch.opd.service.predicate;
 
-import co.egen.somch.opd.controller.request_dto.OpdLookupSearchDto;
 import co.egen.somch.opd.entity.QOpdLookup;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;

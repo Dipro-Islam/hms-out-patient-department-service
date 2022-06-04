@@ -1,0 +1,6 @@
+
+### through gateway
+GET http://localhost:9009/api/v1/opd/lookup-enum
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+

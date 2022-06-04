@@ -1,6 +1,6 @@
 package co.egen.somch.opd.entity;
 
-import lombok.AllArgsConstructor;
+/*import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -8,8 +8,9 @@ import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
-import java.util.List;
+import java.util.List;*/
 
+/*
 @Entity
 @Table(name = "opd_lookup")
 @Data
@@ -40,3 +41,4 @@ public class OpdLookup extends Auditable {
   @OneToMany(mappedBy = "opdLookup", fetch = FetchType.LAZY)
   private List<OpdLookupDetail> opdLookupDetailList;
 }
+*/

@@ -1,10 +1,7 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.opd.controller.request_dto.OpdLookupSearchDto;
-import co.egen.somch.opd.dto.OpdLookupDto;
-import co.egen.somch.opd.entity.OpdLookup;
+/*
 import co.egen.somch.opd.entity.QOpdLookup;
-import co.egen.somch.opd.repository.OpdLookupRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.LookupSortKey;
 import com.querydsl.core.types.Predicate;
@@ -24,8 +21,9 @@ import java.util.stream.Collectors;
 import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.OpdLookupPredicateService.getLookupPredicate;
 import static co.egen.somch.opd.service.transform.OpdLookupTransform.mapLookupDto;
+*/
 
-@Service
+/*@Service
 @AllArgsConstructor
 public class OpdLookupService {
   private final OpdLookupRepository lookupRepository;
@@ -89,4 +87,4 @@ public class OpdLookupService {
 
     return new PageImpl<>(resultList);
   }
-}
+}*/

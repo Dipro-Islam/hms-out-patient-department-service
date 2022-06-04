@@ -2,7 +2,7 @@ package co.egen.somch.opd.controller.request_dto;
 
 import lombok.*;
 
-@Getter
+/*@Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
@@ -10,4 +10,4 @@ import lombok.*;
 public class OpdLookupSearchDto extends SearchDto {
     private String name;
     private String parentId;
-}
+}*/

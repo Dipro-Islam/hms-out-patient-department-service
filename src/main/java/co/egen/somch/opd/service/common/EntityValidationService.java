@@ -13,7 +13,7 @@ import java.util.Objects;
 public class EntityValidationService {
   private final TicketRepository ticketRepository;
   private final AppointmentRepository appointmentRepository;
-  private final OpdLookupRepository lookupRepository;
+  //private final OpdLookupRepository lookupRepository;
   private final OpdLookupDetailRepository lookupDetailRepository;
   private final DoctorRoomLogRepository doctorRoomLogRepository;
   private final FavoriteRepository favoriteSetupRepository;
@@ -42,12 +42,12 @@ public class EntityValidationService {
             .format("Appointment not found with id: [%s]", id)));
   }
 
-  public OpdLookup validateLookup(String id) {
+/*  public OpdLookup validateLookup(String id) {
     Objects.requireNonNull(id);
     return lookupRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
             .format("Lookup not found with id: [%s]", id)));
-  }
+  }*/
 
   public OpdLookupDetail validateLookupDetail(String id) {
     Objects.requireNonNull(id);
