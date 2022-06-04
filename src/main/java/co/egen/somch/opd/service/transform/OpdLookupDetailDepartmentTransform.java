@@ -5,8 +5,6 @@ import co.egen.somch.opd.entity.OpdLookupDetailDepartment;
 
 import java.util.Objects;
 
-import static co.egen.somch.opd.service.transform.OpdLookupDetailTransform.mapLookupDetailDto;
-
 public class OpdLookupDetailDepartmentTransform {
   public static OpdLookupDetailDepartmentDto mapLookupDetailDepartmentDto(OpdLookupDetailDepartment lookupDetailDepartment) {
     return OpdLookupDetailDepartmentDto.builder()
@@ -15,12 +13,14 @@ public class OpdLookupDetailDepartmentTransform {
         .defaultIndicator(lookupDetailDepartment.getDefaultIndicator())
         .departmentName(lookupDetailDepartment.getDepartmentName())
         .opdLookupDetailId(lookupDetailDepartment.getOpdLookupDetailId())
-        .opdLookupDetailDto(
+        /*.opdLookupDetailDto(
             Objects.nonNull(lookupDetailDepartment.getOpdLookupDetail()) ?
-                mapLookupDetailDto(lookupDetailDepartment.getOpdLookupDetail()) : null
-        )
+              OpdLookupDetailTransformService.mapLookupDetailDto(lookupDetailDepartment.getOpdLookupDetail()) : null
+        )*/
         .createdDate(lookupDetailDepartment.getCreatedDate())
         .lastModifiedDate(lookupDetailDepartment.getLastModifiedDate())
         .build();
+
+        //todo: need to fix
   }
 }

@@ -98,6 +98,7 @@ public class AppointmentTransform {
             .build();
     }
 
+  //todo: need to fix
     public static AppointmentDto prepareAppointmentDto(Appointment appointment, AppointmentDto.AppointmentDtoBuilder builderDto) {
         return builderDto
             .id(appointment.getId())
