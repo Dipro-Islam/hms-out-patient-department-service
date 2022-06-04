@@ -12,7 +12,8 @@ import java.util.List;
 public enum OpdLookupEnum {
     //todo: if update this please update the value in Frontend enum as well
 
-  CHIEF_COMPLAINT ("chief complaint", null);
+  CHIEF_COMPLAINT ("chief complaint", null),
+  DURATION ("duration", null);
 
     private final String value;
     private final String parentKey;

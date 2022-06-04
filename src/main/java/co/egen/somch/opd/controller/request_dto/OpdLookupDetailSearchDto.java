@@ -12,7 +12,6 @@ import java.util.List;
 @Builder
 public class OpdLookupDetailSearchDto extends SearchDto {
   private String name;
-  private Integer serialNo;
   private String searchTerm;
   private List<OpdLookupEnum> lookupEnumKeyList;
 

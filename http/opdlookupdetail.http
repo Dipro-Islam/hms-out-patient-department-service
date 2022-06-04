@@ -1,44 +1,18 @@
-###
-GET http://localhost:9009/api/v1/opd/lookup-detail/1
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
 
-###
-GET http://localhost:9009/api/v1/opd/lookup-detail/4
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
-
-###
-POST http://localhost:9009/api/v1/opd/lookup-detail/search
+### without gateway
+POST http://localhost:9009/api/v1/opd/lookup-detail/byEnumKeyList
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "page":0,
-  "size":10,
-  "defaultIndicator":true,
-  "sortKeyOrderMap": {"name":"asc"}
+  "searchTerm": "fev",
+  "lookupEnumKeyList": ["CHIEF_COMPLAINT"]
 }
 
-###
+### through gateway
 POST http://localhost:9009/api/v1/opd/lookup-detail/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
-{
-  "defaultIndicator":true,
-  "size":10
-}
-
-
-###
-POST http://localhost:9009/api/v1/opd/lookup-detail/search
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
-
-{
-  "defaultIndicator":true,
-  "name":"headache",
-  "page":0
-}
+{}
 
