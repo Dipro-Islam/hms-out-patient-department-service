@@ -13,13 +13,13 @@ import java.util.Arrays;
 public class OpdLookupDetailPredicateService {
 
   private static final QOpdLookupDetail qLookupDetail = QOpdLookupDetail.opdLookupDetail;
-	
-	public static Predicate lookupDetailSearch (OpdLookupDetailSearchDto lookupDetailSearchDto) {
-		String searchTerm = lookupDetailSearchDto.getSearchTerm();
-		BooleanBuilder builder = new BooleanBuilder();
-		if (!StringUtils.isEmpty(lookupDetailSearchDto.getSearchTerm())) {
-			builder.or(qLookupDetail.name.containsIgnoreCase(searchTerm));
-			builder.or(qLookupDetail.lookupEnumValue.containsIgnoreCase(searchTerm));
+
+  public static Predicate lookupDetailSearch(OpdLookupDetailSearchDto lookupDetailSearchDto) {
+    String searchTerm = lookupDetailSearchDto.getSearchTerm();
+    BooleanBuilder builder = new BooleanBuilder();
+    if (!StringUtils.isEmpty(lookupDetailSearchDto.getSearchTerm())) {
+      builder.or(qLookupDetail.name.containsIgnoreCase(searchTerm));
+      builder.or(qLookupDetail.lookupEnumValue.containsIgnoreCase(searchTerm));
 
       boolean isValue = Arrays.stream(OpdLookupEnum.values()).anyMatch(t -> t.name().equals(searchTerm));
       if (isValue) {
@@ -27,6 +27,21 @@ public class OpdLookupDetailPredicateService {
       }
     }
     builder.and(qLookupDetail.enabled.eq(true));
-		return builder;
-	}
+    return builder;
+  }
+
+  public static Predicate lookupDetailSearchByEnumKeyListAndSearch(OpdLookupDetailSearchDto lookupDetailSearchDto) {
+    BooleanBuilder builder = new BooleanBuilder();
+    if (!StringUtils.isEmpty(lookupDetailSearchDto.getSearchTerm())) {
+      builder.and(qLookupDetail.name.likeIgnoreCase(
+        "%" + lookupDetailSearchDto.getSearchTerm().toLowerCase() + "%"
+      ));
+    }
+    if (null != lookupDetailSearchDto.getLookupEnumKeyList() && !lookupDetailSearchDto.getLookupEnumKeyList().isEmpty()) {
+      builder.and(qLookupDetail.lookupEnumKey.in(lookupDetailSearchDto.getLookupEnumKeyList()));
+    }
+    builder.and(qLookupDetail.enabled.eq(true));
+    return builder;
+
+  }
 }

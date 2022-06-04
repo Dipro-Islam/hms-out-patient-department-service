@@ -46,11 +46,9 @@ public class OpdLookupDetailTransformService {
 	public static OpdLookupDetailByLookupEnumResponse<OpdLookupDetailDto> mapToLookupDetailByLookupEnumResponse(
     OpdLookupEnum key, List<OpdLookupDetail> lookupDetailList) {
 		
-		OpdLookupDetailByLookupEnumResponse<OpdLookupDetailDto> lookupDetailByLookupEnumResponse
-			= new OpdLookupDetailByLookupEnumResponse<OpdLookupDetailDto>();
+		var lookupDetailByLookupEnumResponse = new OpdLookupDetailByLookupEnumResponse<OpdLookupDetailDto>();
 		
 		lookupDetailByLookupEnumResponse.setKey(key);
-		
 		lookupDetailByLookupEnumResponse.setList(
 			lookupDetailList.stream()
 				.filter(l -> l.getLookupEnumKey().equals(key))

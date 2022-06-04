@@ -63,19 +63,16 @@ public class OpdLookupDetailService {
   }
 
 
-  public List<OpdLookupDetailByLookupEnumResponse<OpdLookupDetailDto>> 
-  getAllLookupDetailPageByEnumKeyList(OpdLookupDetailSearchDto lookupDetailSearchDto) {
+  public List<OpdLookupDetailByLookupEnumResponse<OpdLookupDetailDto>>
+  getAllLookupDetailListByEnumKeyListAndSearch(OpdLookupDetailSearchDto lookupDetailSearchDto) {
+
+    Predicate predicate = OpdLookupDetailPredicateService.lookupDetailSearchByEnumKeyListAndSearch(lookupDetailSearchDto);
 
     final QOpdLookupDetail ld = QOpdLookupDetail.opdLookupDetail;
-    final QOpdLookupDetail ldp = new QOpdLookupDetail("ldp");
     final JPAQuery<OpdLookupDetail> query = new JPAQuery<>(entityManager);
 
-    List<OpdLookupDetail> lookupDetailList = query.from(ld)
-      .leftJoin(ld.parentOpdLookupDetail, ldp)
-      .where(
-        ld.enabled.eq(true)
-          .and(ld.lookupEnumKey.in(lookupDetailSearchDto.getLookupEnumKeyList()))
-      )
+    var lookupDetailList = query.from(ld)
+      .where(predicate)
       .fetch();
 
     return lookupDetailSearchDto.getLookupEnumKeyList()

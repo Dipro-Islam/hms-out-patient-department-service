@@ -89,10 +89,11 @@ public class OpdLookupDetailController {
 
   @PostMapping("/byEnumKeyList")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<List<OpdLookupDetailByLookupEnumResponse<OpdLookupDetailDto>>>> searchLookupDetailByEnumKeyList(
+  public ResponseEntity<ApiResponse<List<OpdLookupDetailByLookupEnumResponse<OpdLookupDetailDto>>>>
+  searchLookupDetailByEnumKeyList(
     @RequestBody OpdLookupDetailSearchDto lookupDetailSearchDto) {
     try {
-      return responseFactory.getResponse(lookupDetailService.getAllLookupDetailPageByEnumKeyList(lookupDetailSearchDto));
+      return responseFactory.getResponse(lookupDetailService.getAllLookupDetailListByEnumKeyListAndSearch(lookupDetailSearchDto));
     } catch (Exception e) {
       e.printStackTrace();
       log.error("Error in searchDepartment {}", e.getMessage());
