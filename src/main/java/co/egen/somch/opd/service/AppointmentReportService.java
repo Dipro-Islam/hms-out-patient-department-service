@@ -45,6 +45,7 @@ public class AppointmentReportService {
     private final EntityManager entityManager;
     private final ReportService reportService;
     private final RegistrationAPI registrationAPI;
+    private final String DATE_PATTERN = "dd/MM/yyyy";
 
     public byte[] generateTicketAppointmentDetailReport(AppointmentSearchDto searchDto) throws Exception {
 
@@ -84,14 +85,14 @@ public class AppointmentReportService {
         String jasperBuildFileLocation = "/reports/jrxml/opd_appointment_ticket_detail_report2.jrxml";
 
         Map<String, Object> params = new HashMap<>();
-        params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), "dd/MM/yyyy"));
-        params.put("endDate", DateUtility.getStringFromDate(searchDto.getEndDate(), "dd/MM/yyyy"));
+        params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), DATE_PATTERN));
+        params.put("endDate", DateUtility.getStringFromDate(searchDto.getEndDate(), DATE_PATTERN));
 
         return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(appointmentList));
     }
 
 
-    public void generateTicketAppointmentSummaryReport(AppointmentSearchDto searchDto) throws Exception {
+    public byte[] generateTicketAppointmentSummaryReport(AppointmentSearchDto searchDto) {
 
         Predicate predicate = AppointmentPredicateReportService.getAppointmentDetailPredicate(searchDto);
 
@@ -129,7 +130,6 @@ public class AppointmentReportService {
                                         .orElseThrow();
 
                                 var totalAppointment = room.getValue().stream()
-                                        .filter(app -> !app.getAppointmentStatus().equals(AppointmentStatus.Prescribed))
                                         .count();
 
                                 var totalPrescribed = room.getValue().stream()
@@ -143,15 +143,17 @@ public class AppointmentReportService {
                                         .totalPrescribedPatient(totalPrescribed)
                                         .build();
                             }).collect(Collectors.toList());
-                }).flatMap(itm -> itm.stream()).collect(Collectors.toList());
+                }).flatMap(List::stream)
+                .sorted(Comparator.comparing(AppointmentSummaryReportDto::getDepartmentName))
+                .collect(Collectors.toList());
 
-        String jasperBuildFileLocation = "/reports/jrxml/opd_appointment_ticket_detail_report2.jrxml";
+        String jasperBuildFileLocation = "/reports/jrxml/opd_appointment_ticket_summary_report.jrxml";
 
-        Map<String, Object> params = new HashMap<>();
-        params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), "dd/MM/yyyy"));
-        params.put("endDate", DateUtility.getStringFromDate(searchDto.getEndDate(), "dd/MM/yyyy"));
+        var params = new HashMap<String, Object>();
+        params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), DATE_PATTERN));
+        params.put("endDate", DateUtility.getStringFromDate(searchDto.getEndDate(), DATE_PATTERN));
 
-        //return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(appointmentList));
+        return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(appointmentSummaryList));
     }
 
 
@@ -177,12 +179,16 @@ public class AppointmentReportService {
         ).collect(Collectors.toList());
 
         Map<String, Object> params = new HashMap<>();
-        params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), "dd/MM/yyyy"));
-        params.put("endDate", DateUtility.getStringFromDate(searchDto.getEndDate(), "dd/MM/yyyy"));
+        params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), DATE_PATTERN));
+        params.put("endDate", DateUtility.getStringFromDate(searchDto.getEndDate(), DATE_PATTERN));
 
         return reportService.generateByte(jrxmlPath, params, new JRBeanCollectionDataSource(ticketCollectionSummaryDTOList));
 
     }
+
+
+
+
 
 
 }
