@@ -1,0 +1,39 @@
+package co.egen.somch.opd.controller;
+
+import co.egen.somch.common.model.ApiResponse;
+import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.opd.controller.request_dto.PrescriptionDiagnosisSearchDto;
+import co.egen.somch.opd.dto.PrescriptionDiagnosisDto;
+import co.egen.somch.opd.service.PrescriptionDiagnosisService;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping(path = "/prescription-diagnosis", produces = {"application/json"})
+@Slf4j
+public class PrescriptionDiagnosisController {
+  private final ApiResponseEntityFactory responseFactory;
+  private final PrescriptionDiagnosisService prescriptionDiagnosisService;
+
+  public PrescriptionDiagnosisController(ApiResponseEntityFactory responseFactory, PrescriptionDiagnosisService prescriptionDiagnosisService) {
+    this.responseFactory = responseFactory;
+    this.prescriptionDiagnosisService = prescriptionDiagnosisService;
+  }
+
+  @PostMapping("/search")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<Page<PrescriptionDiagnosisDto>>> searchPrescriptionDiagnosis(@RequestBody PrescriptionDiagnosisSearchDto searchDto) {
+    try {
+      return responseFactory.getResponse(prescriptionDiagnosisService.searchPrescriptionDiagnosisList(searchDto));
+    } catch (Exception e) {
+      log.error("Error in getting all prescription diagnosis {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+}

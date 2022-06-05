@@ -1,0 +1,51 @@
+package co.egen.somch.opd.service;
+
+import co.egen.somch.opd.controller.request_dto.PrescriptionProcedureSearchDto;
+import co.egen.somch.opd.dto.PrescriptionDto;
+import co.egen.somch.opd.dto.PrescriptionProcedureDto;
+import co.egen.somch.opd.entity.Prescription;
+import co.egen.somch.opd.entity.PrescriptionProcedure;
+import co.egen.somch.opd.entity.QPrescription;
+import co.egen.somch.opd.entity.QPrescriptionProcedure;
+import co.egen.somch.opd.service.common.EntityValidationService;
+import com.querydsl.core.types.Predicate;
+import com.querydsl.jpa.impl.JPAQuery;
+import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.stereotype.Service;
+
+import javax.persistence.EntityManager;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import static co.egen.somch.opd.service.predicate.PrescriptionProcedurePredicateService.getPrescriptionProcedurePredicate;
+import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
+import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionProcedureDto;
+
+@Service
+@AllArgsConstructor
+public class PrescriptionProcedureService {
+  private final EntityValidationService entityValidationService;
+  private final EntityManager entityManager;
+
+  public Page<PrescriptionProcedureDto> searchPrescriptionProcedureList(PrescriptionProcedureSearchDto searchDto) {
+    Prescription prescription = entityValidationService.validatePrescription(searchDto.getPrescriptionId());
+    PrescriptionDto prescriptionDto = mapPrescriptionDto(prescription);
+    Predicate predicate = getPrescriptionProcedurePredicate(searchDto);
+
+    final QPrescriptionProcedure pad = QPrescriptionProcedure.prescriptionProcedure;
+    final QPrescription p = new QPrescription("p");
+    final JPAQuery<PrescriptionProcedure> query = new JPAQuery<>(entityManager);
+    var prescriptionProcedureList = query.from(pad)
+        .leftJoin(pad.prescription, p)
+        .where(predicate)
+        .fetch();
+
+    List<PrescriptionProcedureDto> resultList = prescriptionProcedureList.stream()
+        .map(prescriptionProcedure -> mapPrescriptionProcedureDto(prescription, prescriptionDto, prescriptionProcedure))
+        .collect(Collectors.toList());
+
+    return new PageImpl<>(resultList);
+  }
+}

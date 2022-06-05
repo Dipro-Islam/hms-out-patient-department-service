@@ -32,7 +32,7 @@ public class PrescriptionAdviceController {
     try {
       return responseFactory.getResponse(prescriptionAdviceService.searchPrescriptionAdviceList(searchDto));
     } catch (Exception e) {
-      log.error("Error in getting all prescription {}", e.getMessage());
+      log.error("Error in getting all prescription advice {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }

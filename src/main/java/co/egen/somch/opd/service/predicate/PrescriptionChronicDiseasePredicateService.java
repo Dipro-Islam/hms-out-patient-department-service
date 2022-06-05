@@ -1,0 +1,47 @@
+package co.egen.somch.opd.service.predicate;
+
+import co.egen.somch.opd.controller.request_dto.PrescriptionChronicDiseaseSearchDto;
+import co.egen.somch.opd.entity.QPrescriptionChronicDisease;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.core.types.Predicate;
+import org.apache.commons.lang3.StringUtils;
+
+import java.util.Objects;
+
+public class PrescriptionChronicDiseasePredicateService {
+  private static final QPrescriptionChronicDisease chronicDisease = QPrescriptionChronicDisease.prescriptionChronicDisease;
+
+  public static Predicate getPrescriptionChronicDiseasePredicate(PrescriptionChronicDiseaseSearchDto searchDto) {
+    BooleanBuilder builder = new BooleanBuilder();
+    if (!StringUtils.isEmpty(searchDto.getPrescriptionId())) {
+      builder.and(chronicDisease.prescriptionId.eq(searchDto.getPrescriptionId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPrescriptionNcId())) {
+      builder.and(chronicDisease.prescriptionNcId.eq(searchDto.getPrescriptionNcId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getAdmissionId())) {
+      builder.and(chronicDisease.admissionId.eq(searchDto.getAdmissionId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getChronicDiseaseId())) {
+      builder.and(chronicDisease.chronicDiseaseId.eq(searchDto.getChronicDiseaseId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getChronicDiseaseName())) {
+      builder.and(chronicDisease.chronicDiseaseName.containsIgnoreCase(searchDto.getChronicDiseaseName()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getChronicDiseaseSeverityId())) {
+      builder.and(chronicDisease.chronicDiseaseSeverityId.eq(searchDto.getChronicDiseaseSeverityId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getChronicDiseaseSeverityName())) {
+      builder.and(chronicDisease.chronicDiseaseSeverityName.containsIgnoreCase(searchDto.getChronicDiseaseSeverityName()));
+    }
+    if (Objects.nonNull(searchDto.getCreatedDateFrom()) && Objects.nonNull(searchDto.getCreatedDateTo())) {
+      builder.and(chronicDisease.createdDate.between(searchDto.getCreatedDateFrom(), searchDto.getCreatedDateTo()));
+    }
+    if (Objects.nonNull(searchDto.getLastModifiedDateFrom()) && Objects.nonNull(searchDto.getLastModifiedDateTo())) {
+      builder.and(chronicDisease.lastModifiedDate.between(searchDto.getLastModifiedDateFrom(), searchDto.getLastModifiedDateTo()));
+    }
+
+    builder.and(chronicDisease.enabled.eq(true));
+    return builder;
+  }
+}

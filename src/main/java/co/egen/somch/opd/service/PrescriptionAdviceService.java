@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.predicate.PrescriptionAdvicePredicateService.getPrescriptionAdvicePredicate;
-import static co.egen.somch.opd.service.transform.PrescriptionTransform.getPrescriptionAdviceDto;
+import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionAdviceDto;
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
 
 @Service
@@ -36,14 +36,14 @@ public class PrescriptionAdviceService {
 
     final QPrescriptionAdvice pad = QPrescriptionAdvice.prescriptionAdvice;
     final QPrescription p = new QPrescription("p");
-    final JPAQuery<PrescriptionAdvice> adviceQuery = new JPAQuery<>(entityManager);
-    var prescriptionAdviceList = adviceQuery.from(pad)
+    final JPAQuery<PrescriptionAdvice> query = new JPAQuery<>(entityManager);
+    var prescriptionAdviceList = query.from(pad)
         .leftJoin(pad.prescription, p)
         .where(predicate)
         .fetch();
 
     List<PrescriptionAdviceDto> resultList = prescriptionAdviceList.stream()
-        .map(prescriptionAdvice -> getPrescriptionAdviceDto(prescription, prescriptionDto, prescriptionAdvice))
+        .map(prescriptionAdvice -> mapPrescriptionAdviceDto(prescription, prescriptionDto, prescriptionAdvice))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

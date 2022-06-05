@@ -1,0 +1,65 @@
+package co.egen.somch.opd.service.predicate;
+
+import co.egen.somch.opd.controller.request_dto.PrescriptionInvestigationSearchDto;
+import co.egen.somch.opd.entity.QPrescriptionInvestigation;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.core.types.Predicate;
+import org.apache.commons.lang3.StringUtils;
+
+import java.util.Objects;
+
+public class PrescriptionInvestigationPredicateService {
+  private static final QPrescriptionInvestigation investigation = QPrescriptionInvestigation.prescriptionInvestigation;
+
+  public static Predicate getPrescriptionInvestigationPredicate(PrescriptionInvestigationSearchDto searchDto) {
+    BooleanBuilder builder = new BooleanBuilder();
+    if (!StringUtils.isEmpty(searchDto.getPrescriptionId())) {
+      builder.and(investigation.prescriptionId.eq(searchDto.getPrescriptionId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPrescriptionNcId())) {
+      builder.and(investigation.prescriptionNcId.eq(searchDto.getPrescriptionNcId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getAdmissionId())) {
+      builder.and(investigation.admissionId.eq(searchDto.getAdmissionId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getInvestigationId())) {
+      builder.and(investigation.investigationId.eq(searchDto.getInvestigationId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getInvestigationName())) {
+      builder.and(investigation.investigationName.containsIgnoreCase(searchDto.getInvestigationName()));
+    }
+
+    if (!StringUtils.isEmpty(searchDto.getInvestigationFindingId())) {
+      builder.and(investigation.investigationFindingId.eq(searchDto.getInvestigationFindingId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getInvestigationFindingName())) {
+      builder.and(investigation.investigationFindingName.containsIgnoreCase(searchDto.getInvestigationFindingName()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getInvestigationFindingNote())) {
+      builder.and(investigation.investigationFindingNote.containsIgnoreCase(searchDto.getInvestigationFindingNote()));
+    }
+    if (Objects.nonNull(searchDto.getInvestigationType())) {
+      builder.and(investigation.investigationType.eq(searchDto.getInvestigationType()));
+    }
+    if (Objects.nonNull(searchDto.getReportDepartment())) {
+      builder.and(investigation.reportDepartment.eq(searchDto.getReportDepartment()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getReportDeliveryStatus())) {
+      builder.and(investigation.reportDeliveryStatus.eq(searchDto.getReportDeliveryStatus()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getReportId())) {
+      builder.and(investigation.reportId.eq(searchDto.getReportId()));
+    }
+
+
+    if (Objects.nonNull(searchDto.getCreatedDateFrom()) && Objects.nonNull(searchDto.getCreatedDateTo())) {
+      builder.and(investigation.createdDate.between(searchDto.getCreatedDateFrom(), searchDto.getCreatedDateTo()));
+    }
+    if (Objects.nonNull(searchDto.getLastModifiedDateFrom()) && Objects.nonNull(searchDto.getLastModifiedDateTo())) {
+      builder.and(investigation.lastModifiedDate.between(searchDto.getLastModifiedDateFrom(), searchDto.getLastModifiedDateTo()));
+    }
+
+    builder.and(investigation.enabled.eq(true));
+    return builder;
+  }
+}

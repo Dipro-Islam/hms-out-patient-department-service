@@ -1,0 +1,36 @@
+###
+POST http://localhost:9009/api/v1/opd/favorite/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "doctorId":"doctorId"
+}
+
+### without gateway
+POST http://localhost:9009/api/v1/opd/favorite/byEnumKeyList
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "favouriteItemName": "Dia",
+  "favoriteEnumTypeList": ["PAST_HISTORY"]
+}
+
+### save
+POST http://localhost:9009/api/v1/opd/favorite
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "favouriteItemId":"1",
+  "favouriteItemName":"Diabetics",
+  "duration": 7,
+  "durationUnitId": "10",
+  "durationUnitName": "Day",
+  "doctorId": "doctorId",
+  "departmentId": "departmentId",
+  "departmentName": "departmentName",
+  "favoriteType": "PAST_HISTORY"
+}
+
