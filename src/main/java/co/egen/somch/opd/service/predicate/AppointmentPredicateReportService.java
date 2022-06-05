@@ -13,15 +13,22 @@ public class AppointmentPredicateReportService {
     private static final QAppointment appointment = QAppointment.appointment;
     private static final QTicket ticket = QTicket.ticket;
 
-    public static Predicate getAppointmentDetailPredicate(AppointmentSearchDto searchDto) {
+    public static Predicate getAppointmentPredicate(AppointmentSearchDto searchDto) {
 
         BooleanBuilder builder = new BooleanBuilder();
-
         if (Objects.nonNull(searchDto.getStartDate()) && Objects.nonNull(searchDto.getEndDate())) {
             builder.and(appointment.appointmentDate.between(searchDto.getStartDate(), searchDto.getEndDate()));
         }
+        if (Objects.nonNull(searchDto.getDepartmentId())) {
+            builder.and(appointment.departmentId.eq(searchDto.getDepartmentId()));
+        }
+        if (Objects.nonNull(searchDto.getRoomId())) {
+            builder.and(appointment.roomId.eq(searchDto.getRoomId()));
+        }
+        if (Objects.nonNull(searchDto.getDoctorId())) {
+            builder.and(appointment.doctorId.eq(searchDto.getDoctorId()));
+        }
         builder.and(appointment.enabled.eq(Boolean.TRUE));
-
         return builder;
     }
 

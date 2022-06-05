@@ -49,7 +49,7 @@ public class AppointmentReportService {
 
     public byte[] generateTicketAppointmentDetailReport(AppointmentSearchDto searchDto) throws Exception {
 
-        Predicate predicate = AppointmentPredicateReportService.getAppointmentDetailPredicate(searchDto);
+        Predicate predicate = AppointmentPredicateReportService.getAppointmentPredicate(searchDto);
 
         final QAppointment appointment = QAppointment.appointment;
         final QTicket ticket = QTicket.ticket;
@@ -94,7 +94,7 @@ public class AppointmentReportService {
 
     public byte[] generateTicketAppointmentSummaryReport(AppointmentSearchDto searchDto) {
 
-        Predicate predicate = AppointmentPredicateReportService.getAppointmentDetailPredicate(searchDto);
+        Predicate predicate = AppointmentPredicateReportService.getAppointmentPredicate(searchDto);
 
         final QAppointment appointment = QAppointment.appointment;
         final QTicket ticket = QTicket.ticket;
@@ -160,18 +160,50 @@ public class AppointmentReportService {
     public byte[] generateTicketSummaryReport(AppointmentSearchDto searchDto) throws Exception {
 
         String jrxmlPath = "/reports/jrxml/ticketCollectionSummary.jrxml";
-        Predicate predicate = AppointmentPredicateReportService.getAppointmentDetailPredicate(searchDto);
+        Predicate predicate = AppointmentPredicateReportService.getAppointmentPredicate(searchDto);
 
         final QTicket ticket = QTicket.ticket;
         final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
 
-        List<Tuple> ticketCollectionList = query.select(ticket.id.count(), ticket.ticketDate, ticket.price.sum())
+        List<Tuple> tuples = query.select(ticket.id.count(), ticket.ticketDate, ticket.price.sum())
                 .from(ticket)
                 .groupBy(ticket.ticketDate)
 //                .where(predicate)
                 .fetch();
 
-        List<TicketCollectionSummaryDTO> ticketCollectionSummaryDTOList = ticketCollectionList.stream().map(tuple -> TicketCollectionSummaryDTO.builder()
+        List<TicketCollectionSummaryDTO> ticketCollectionSummaryDTOList = tuples.stream().map(tuple -> TicketCollectionSummaryDTO.builder()
+                .quantity(tuple.get(0, Long.class))
+                .ticketDate(tuple.get(1, LocalDate.class).toString())
+                .price(tuple.get(2, Double.class))
+                .build()
+        ).collect(Collectors.toList());
+
+        Map<String, Object> params = new HashMap<>();
+        params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), DATE_PATTERN));
+        params.put("endDate", DateUtility.getStringFromDate(searchDto.getEndDate(), DATE_PATTERN));
+
+        return reportService.generateByte(jrxmlPath, params, new JRBeanCollectionDataSource(ticketCollectionSummaryDTOList));
+
+    }
+
+
+
+
+    public byte[] generateTicketDetailReport(AppointmentSearchDto searchDto) throws Exception {
+
+        String jrxmlPath = "/reports/jrxml/ticketCollectionDetail.jrxml";
+        Predicate predicate = AppointmentPredicateReportService.getAppointmentPredicate(searchDto);
+
+        final QTicket ticket = QTicket.ticket;
+        final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
+
+        List<Tuple> tuples = query.select(ticket.id.count(), ticket.ticketDate, ticket.price.sum())
+                .from(ticket)
+                .groupBy(ticket.ticketDate)
+//                .where(predicate)
+                .fetch();
+
+        List<TicketCollectionSummaryDTO> ticketCollectionSummaryDTOList = tuples.stream().map(tuple -> TicketCollectionSummaryDTO.builder()
                 .quantity(tuple.get(0, Long.class))
                 .ticketDate(tuple.get(1, LocalDate.class).toString())
                 .price(tuple.get(2, Double.class))
