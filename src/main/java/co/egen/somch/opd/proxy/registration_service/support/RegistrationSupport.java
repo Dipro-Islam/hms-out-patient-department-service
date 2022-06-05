@@ -29,7 +29,7 @@ public class RegistrationSupport {
 
     public PatientRegInfoDto getPatientRegInfo(PatientRegistrationSearch patientRegistrationSearch) {
         ApiResponse<Page<PatientRegInfoDto>> apiRes =
-            registrationAPI.getPatientRegInfoByRegNo(patientRegistrationSearch).getBody();
+            registrationAPI.searchPatientRegInfo(patientRegistrationSearch).getBody();
 
         PatientRegInfoDto patientRegInfoDto = apiRes.getData().getContent()
                 .stream().findFirst()
@@ -41,7 +41,7 @@ public class RegistrationSupport {
 
     public List<PatientRegInfoDto> getPatientRegInfoList(PatientRegistrationSearch patientRegistrationSearch) {
         ApiResponse<Page<PatientRegInfoDto>> apiRes =
-            registrationAPI.getPatientRegInfoByRegNo(patientRegistrationSearch).getBody();
+            registrationAPI.searchPatientRegInfo(patientRegistrationSearch).getBody();
 
         return apiRes.getData().getContent();
     }

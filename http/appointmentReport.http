@@ -1,0 +1,21 @@
+
+### generateTicketAppointmentDetailReport
+POST http://localhost:9015/api/v1/opd/appointment-report/generate-ticket-appointment-detail-report
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "startDate":"2022-01-01",
+  "endDate":"2023-01-01"
+}
+
+
+### generateTicketAppointmentSummaryReport
+POST http://localhost:9015/api/v1/opd/appointment-report/generate-ticket-appointment-summary-report
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "startDate":"2022-01-01",
+  "endDate":"2023-01-01"
+}

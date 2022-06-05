@@ -35,7 +35,7 @@ public class RegistrationAPIFallbackFactory implements FallbackFactory<Registrat
             }
 
             @Override
-            public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> getPatientRegInfoByRegNo(
+            public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchPatientRegInfo(
                 PatientRegistrationSearch searchDto) {
                 return responseFactory.errorResponse("patientInfo of Registration-service  ERROR");
             }

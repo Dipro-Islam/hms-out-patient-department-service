@@ -44,4 +44,43 @@ public class AppointmentReportController {
     }
 
 
+    @PostMapping("/generate-ticket-collection-summary-report")
+    public ResponseEntity<?> generateTicketCollectionSummaryReport(@RequestBody AppointmentSearchDto searchDto) {
+        try {
+            String fileName = UUID.randomUUID().toString().concat(".pdf");
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.setContentDispositionFormData("filename", fileName);
+
+            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+                    .body(appointmentReportService.generateTicketSummaryReport(searchDto));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound();
+        } catch (Exception e) {
+            log.error("Error in AppointmentReportController:generateTicketAppointmentDetailReport {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+
+    @PostMapping("/generate-ticket-appointment-summary-report")
+    public ResponseEntity<?> generateTicketAppointmentSummaryReport(@RequestBody AppointmentSearchDto searchDto) {
+        try {
+            String fileName = UUID.randomUUID().toString().concat(".pdf");
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.setContentDispositionFormData("filename", fileName);
+
+            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+                    .body(appointmentReportService.generateTicketAppointmentSummaryReport(searchDto));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound();
+        } catch (Exception e) {
+            log.error("Error in AppointmentReportController:generateTicketAppointmentSummaryReport {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
 }

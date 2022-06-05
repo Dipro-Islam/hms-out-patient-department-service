@@ -1,5 +1,6 @@
 package co.egen.somch.opd.entity;
 
+import co.egen.somch.opd.enums.OpdLookupEnum;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -33,19 +34,19 @@ public class OpdLookupDetail extends Auditable {
   @Column(name = "serial_no")
   private Integer serialNo;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "lookup_id", foreignKey = @ForeignKey(name = "fk_opd_lookup_detail_lookup_id"))
-  private OpdLookup opdLookup;
+  @Column(name = "lookup_enum_key")
+  @Enumerated(EnumType.STRING)
+  private OpdLookupEnum lookupEnumKey;
 
-  @Column(name = "lookup_id", insertable = false, updatable = false)
-  private String opdLookupId;
+  @Column(name = "lookup_enum_value")
+  private String lookupEnumValue;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "parent_id", foreignKey = @ForeignKey(name = "fk_opd_lookup_detail_parent_id"))
   private OpdLookupDetail parentOpdLookupDetail;
 
   @Column(name = "parent_id", insertable = false, updatable = false)
-  private String parentOpdLookupDetailId;
+  private String parentId;
 
   @Column(name = "default_indicator")
   private Boolean defaultIndicator;

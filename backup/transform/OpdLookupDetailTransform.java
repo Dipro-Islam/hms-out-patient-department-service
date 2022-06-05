@@ -1,4 +1,5 @@
 package co.egen.somch.opd.service.transform;
+/*
 
 import co.egen.somch.opd.dto.OpdLookupDetailDto;
 import co.egen.somch.opd.entity.OpdLookupDetail;
@@ -6,15 +7,16 @@ import co.egen.somch.opd.entity.OpdLookupDetail;
 import java.util.Objects;
 
 import static co.egen.somch.opd.service.transform.OpdLookupTransform.mapLookupDto;
+*/
 
-public class OpdLookupDetailTransform {
+/*public class OpdLookupDetailTransform {
   public static OpdLookupDetailDto mapLookupDetailDto(OpdLookupDetail lookupDetail) {
     return OpdLookupDetailDto.builder()
         .id(lookupDetail.getId())
         .name(lookupDetail.getName())
         .description(lookupDetail.getDescription())
         .serialNo(lookupDetail.getSerialNo())
-        .opdLookupId(lookupDetail.getOpdLookupId())
+        //.opdLookupId(lookupDetail.getOpdLookupId())
         .parentOpdLookupDetailId(lookupDetail.getParentOpdLookupDetailId())
         .defaultIndicator(lookupDetail.getDefaultIndicator())
         .opdLookupDto(
@@ -29,4 +31,4 @@ public class OpdLookupDetailTransform {
         .lastModifiedDate(lookupDetail.getLastModifiedDate())
         .build();
   }
-}
+}*/

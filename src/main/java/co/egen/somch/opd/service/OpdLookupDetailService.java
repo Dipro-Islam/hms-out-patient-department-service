@@ -1,100 +1,104 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.OpdLookupDetailSearchDto;
+import co.egen.somch.opd.controller.response_dto.OpdLookupDetailByLookupEnumResponse;
 import co.egen.somch.opd.dto.OpdLookupDetailDto;
 import co.egen.somch.opd.entity.OpdLookupDetail;
-import co.egen.somch.opd.entity.QOpdLookup;
 import co.egen.somch.opd.entity.QOpdLookupDetail;
-import co.egen.somch.opd.repository.OpdLookupRepository;
+import co.egen.somch.opd.repository.OpdLookupDetailRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
-import co.egen.somch.opd.service.enums.LookupDetailSortKey;
+import co.egen.somch.opd.service.predicate.OpdLookupDetailPredicateService;
+import co.egen.somch.opd.service.transform.OpdLookupDetailTransformService;
 import com.querydsl.core.types.Predicate;
-import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.repository.support.Querydsl;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.common.Utils.getPageable;
-import static co.egen.somch.opd.service.predicate.OpdLookupDetailPredicateService.getLookupDetailPredicate;
-import static co.egen.somch.opd.service.transform.OpdLookupDetailTransform.mapLookupDetailDto;
 
 @Service
 @AllArgsConstructor
 public class OpdLookupDetailService {
-  private final OpdLookupRepository lookupRepository;
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
 
+  private final OpdLookupDetailRepository lookupDetailRepository;
+
+  public OpdLookupDetailDto save(OpdLookupDetailDto lookupDetailDto) {
+    OpdLookupDetail lookupDetail = OpdLookupDetailTransformService.mapLookupDetail(new OpdLookupDetail(), lookupDetailDto);
+    OpdLookupDetail savedLookupDetail = lookupDetailRepository.save(lookupDetail);
+    return OpdLookupDetailTransformService.mapLookupDetailDto(savedLookupDetail, new OpdLookupDetailDto());
+  }
+
+  public OpdLookupDetailDto update(String id, OpdLookupDetailDto lookupDetailDto) {
+    OpdLookupDetail ld = null;
+    if (lookupDetailDto.getParentId() != null) {
+      ld = lookupDetailRepository.findById(lookupDetailDto.getParentId()).get();
+    }
+    OpdLookupDetail lookupDetail = entityValidationService.validateLookupDetail(id);
+    lookupDetail .setName(lookupDetailDto.getName());
+    lookupDetail .setDescription(lookupDetailDto.getDescription());
+    lookupDetail .setParentOpdLookupDetail(ld);
+    lookupDetail.setSerialNo(lookupDetailDto.getSerialNo());
+    lookupDetail.setLookupEnumKey(lookupDetailDto.getLookupEnumKey());
+    lookupDetail.setLookupEnumValue(lookupDetailDto.getLookupEnumKey().getValue());
+    return OpdLookupDetailTransformService.mapLookupDetailDto(
+      lookupDetailRepository.save(lookupDetail), new OpdLookupDetailDto());
+  }
+
+  public void disable(String id) {
+    OpdLookupDetail lookupDetail = entityValidationService.validateLookupDetail(id);
+    lookupDetail.setEnabled(false);
+    lookupDetailRepository.save(lookupDetail);
+  }
+
   public OpdLookupDetailDto getLookupDetailById(String id) {
-    entityValidationService.validateLookupDetail(id);
-
-    final QOpdLookup ol = QOpdLookup.opdLookup;
-    final QOpdLookupDetail old = QOpdLookupDetail.opdLookupDetail;
-    final QOpdLookupDetail oldp = new QOpdLookupDetail("oldp");
-    final JPAQuery<OpdLookupDetail> query = new JPAQuery<>(entityManager);
-
-    var lookupDetail = query.from(old)
-        .leftJoin(old.parentOpdLookupDetail, oldp)
-        .leftJoin(old.opdLookup, ol)
-        .where(old.enabled.eq(true)
-            .and(old.id.eq(id)))
-        .fetchFirst();
-
-    return mapLookupDetailDto(lookupDetail);
+    return OpdLookupDetailTransformService.mapLookupDetailDto(
+      entityValidationService.validateLookupDetail(id), new OpdLookupDetailDto());
   }
 
-  public Page<OpdLookupDetailDto> searchLookupDetailPage(OpdLookupDetailSearchDto searchDto) {
-    Predicate predicate = getLookupDetailPredicate(searchDto);
-    Pageable pageable = getPageable(searchDto, LookupDetailSortKey.sortKeyMap);
 
-    final QOpdLookup ol = QOpdLookup.opdLookup;
-    final QOpdLookupDetail old = QOpdLookupDetail.opdLookupDetail;
-    final QOpdLookupDetail oldp = new QOpdLookupDetail("oldp");
+  public List<OpdLookupDetailByLookupEnumResponse<OpdLookupDetailDto>>
+  getAllLookupDetailListByEnumKeyListAndSearch(OpdLookupDetailSearchDto lookupDetailSearchDto) {
 
+    Predicate predicate = OpdLookupDetailPredicateService.lookupDetailSearchByEnumKeyListAndSearch(lookupDetailSearchDto);
+
+    final QOpdLookupDetail ld = QOpdLookupDetail.opdLookupDetail;
     final JPAQuery<OpdLookupDetail> query = new JPAQuery<>(entityManager);
-    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(OpdLookupDetail.class));
-    var lookupDetailList = querydsl.applySorting(pageable.getSort(), query)
-        .from(old)
-        .leftJoin(old.parentOpdLookupDetail, oldp)
-        .leftJoin(old.opdLookup, ol)
-        .where(predicate)
-        .limit(pageable.getPageSize())
-        .offset(pageable.getOffset())
-        .fetch();
 
-    List<OpdLookupDetailDto> resultList = lookupDetailList.stream()
-        .map(lookupDetail -> mapLookupDetailDto(lookupDetail))
-        .collect(Collectors.toList());
+    var lookupDetailList = query.from(ld)
+      .where(predicate)
+      .fetch();
 
-    return new PageImpl<>(resultList, pageable, query.fetchCount());
+    return lookupDetailSearchDto.getLookupEnumKeyList()
+      .stream()
+      .map(key -> OpdLookupDetailTransformService.mapToLookupDetailByLookupEnumResponse(key, lookupDetailList))
+      .collect(Collectors.toList());
+
   }
 
-  public Page<OpdLookupDetailDto> searchLookupDetailList(OpdLookupDetailSearchDto searchDto) {
-    Predicate predicate = getLookupDetailPredicate(searchDto);
-
-    final QOpdLookup ol = QOpdLookup.opdLookup;
-    final QOpdLookupDetail old = QOpdLookupDetail.opdLookupDetail;
-    final QOpdLookupDetail oldp = new QOpdLookupDetail("olp");
-
-    final JPAQuery<OpdLookupDetail> query = new JPAQuery<>(entityManager);
-    var lookupDetailList = query.from(old)
-        .leftJoin(old.parentOpdLookupDetail, oldp)
-        .leftJoin(old.opdLookup, ol)
-        .where(predicate)
-        .fetch();
-
-    List<OpdLookupDetailDto> resultList = lookupDetailList.stream()
-        .map(lookupDetail -> mapLookupDetailDto(lookupDetail))
-        .collect(Collectors.toList());
-
-    return new PageImpl<>(resultList);
+  public Page<OpdLookupDetailDto> searchLookupDetail(OpdLookupDetailSearchDto lookupDetailSearchDto) {
+    Predicate predicate = OpdLookupDetailPredicateService.lookupDetailSearch(lookupDetailSearchDto);
+    Pageable pageable = PageRequest.of(lookupDetailSearchDto.getPage(), lookupDetailSearchDto.getSize(),
+      Sort.by("createdDate").descending());
+    var resultPageList = lookupDetailRepository.findAll(predicate, pageable);
+    var resultList = resultPageList.getContent().stream()
+      .map(l -> OpdLookupDetailTransformService.mapLookupDetailDto(l, new OpdLookupDetailDto()))
+      .collect(Collectors.toList());
+    return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
   }
+
+  public Page<OpdLookupDetailDto> getAllLookupDetail(OpdLookupDetailSearchDto lookupDetailSearchDto) {
+    List<OpdLookupDetailDto> lookupDetailDtoList = lookupDetailRepository.findByEnabledTrue().stream()
+      .filter(o -> Objects.requireNonNullElse(o.getEnabled(), true))
+      .map(l -> OpdLookupDetailTransformService.mapLookupDetailDto(l, new OpdLookupDetailDto()))
+      .collect(Collectors.toList());
+    return new PageImpl<>(lookupDetailDtoList);
+  }
+
 }

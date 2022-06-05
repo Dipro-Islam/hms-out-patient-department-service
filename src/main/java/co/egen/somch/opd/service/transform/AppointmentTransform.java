@@ -30,6 +30,7 @@ public class AppointmentTransform {
                 .appointmentStatus(appointment.getAppointmentStatus())
                 .ticket(TicketTransform.prepareTicketDto(appointment.getTicket(), new TicketDto()))
                 .ticketId(appointment.getTicketId())
+                .ticketNcId(appointment.getTicketNcId())
                 .departmentId(appointment.getDepartmentId())
                 .departmentName(appointment.getDepartmentName())
                 .doctorId(appointment.getDoctorId())
@@ -97,6 +98,7 @@ public class AppointmentTransform {
             .build();
     }
 
+  //todo: need to fix
     public static AppointmentDto prepareAppointmentDto(Appointment appointment, AppointmentDto.AppointmentDtoBuilder builderDto) {
         return builderDto
             .id(appointment.getId())
@@ -118,13 +120,23 @@ public class AppointmentTransform {
             .build();
     }
 
+  public static String showAgeInYMD(Integer ageInYear,Integer ageInMonth, Integer ageInDay) {
+    return  new StringBuilder()
+      .append(ageInYear != null && ageInYear > 0 ? ageInYear + "Y " : "")
+      .append(ageInMonth != null && ageInMonth > 0 ? ageInMonth + "M " : "")
+      .append(ageInDay != null && ageInDay > 0 ? ageInDay + "D" : "")
+      .toString();
+  }
+
     public static AppointmentSerialSlipDto prepareAppointmentSerialSlipDto(AppointmentResponse appointmentResponse) {
+      //todo: showAgeInYMD rewrite the function
         return AppointmentSerialSlipDto.builder()
                 .patientRegId(appointmentResponse.getPatientRegId())
                 .patientName(appointmentResponse.getPatientName())
                 .appointmentDate(DateTimeFormatter.ofPattern("dd-MM-yyyy")
                         .format(appointmentResponse.getAppointmentDate()))
-                .age(appointmentResponse.getDateOfBirth())
+                .age(showAgeInYMD(appointmentResponse.getAgeInYear(),
+                  appointmentResponse.getAgeInMonth(), appointmentResponse.getAgeInDay()))
                 .departmentName(appointmentResponse.getDepartmentName())
                 .roomName(appointmentResponse.getRoomName())
                 .serialNo(String.valueOf(appointmentResponse.getSerialNo()))
@@ -132,7 +144,6 @@ public class AppointmentTransform {
     }
 
     public static AppointmentDetailReportDto prepareAppointmentDetailReportDto(Appointment appointment) {
-        //todo: need to define strategy for FeignClient call
         return AppointmentDetailReportDto.builder()
                 .departmentName(appointment.getDepartmentName())
                 .appointmentDate(DateUtility.getStringFromDate(appointment.getAppointmentDate(), "dd/MM/yyyy"))
@@ -140,9 +151,8 @@ public class AppointmentTransform {
                 .doctorName(appointment.getDoctorName())
                 .serialNo(String.valueOf(appointment.getSerialNo()))
                 .patientRegId(appointment.getTicket().getPatientRegId())
-                .patientName("FeignClient")
-                .gender("FeignClient")
                 .build();
     }
+
 
 }
