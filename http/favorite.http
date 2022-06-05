@@ -1,0 +1,26 @@
+###
+POST http://localhost:9009/api/v1/opd/favorite/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "doctorId":"doctorId"
+}
+
+### save
+POST http://localhost:9009/api/v1/opd/favorite
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "favouriteItemId":"1",
+  "favouriteItemName":"Fish",
+  "duration": 7,
+  "durationUnitId": "10",
+  "durationUnitName": "Day",
+  "doctorId": "doctorId",
+  "departmentId": "departmentId",
+  "departmentName": "departmentName",
+  "favoriteType": "CHIEF_COMPLAINT"
+}
+

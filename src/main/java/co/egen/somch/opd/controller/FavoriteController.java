@@ -1,0 +1,56 @@
+package co.egen.somch.opd.controller;
+
+import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.model.ApiResponse;
+import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.opd.controller.request_dto.FavoriteSearchDto;
+import co.egen.somch.opd.dto.FavoriteDto;
+import co.egen.somch.opd.service.FavoriteService;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import javax.validation.Valid;
+
+@RestController
+@RequestMapping(path = "/favorite", produces = {"application/json"})
+@Slf4j
+public class FavoriteController {
+  private final ApiResponseEntityFactory responseFactory;
+  private final FavoriteService favoriteService;
+
+  public FavoriteController(ApiResponseEntityFactory responseFactory, FavoriteService favoriteService) {
+    this.responseFactory = responseFactory;
+    this.favoriteService = favoriteService;
+  }
+
+  @PostMapping()
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<FavoriteDto>> save(@Valid @RequestBody FavoriteDto favoriteDto) {
+    try {
+      return responseFactory.saveResponse("favorite save success", favoriteService.saveFavorite(favoriteDto));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      log.error("Error in save favorite {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @PostMapping("/search")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<Page<FavoriteDto>>> searchFavorite(@RequestBody FavoriteSearchDto searchDto) {
+    try {
+      return responseFactory.getResponse(favoriteService.searchFavoriteList(searchDto));
+    } catch (Exception e) {
+      log.error("Error in getting all favorite {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+}
