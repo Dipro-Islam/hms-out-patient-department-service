@@ -19,8 +19,13 @@ public class FavoritePredicateService {
     if (!StringUtils.isEmpty(searchDto.getDepartmentId())) {
       builder.and(favorite.departmentId.eq(searchDto.getDepartmentId()));
     }
-    if (Objects.nonNull(searchDto.getFavoriteType())) {
-      builder.and(favorite.favoriteType.eq(searchDto.getFavoriteType()));
+    if (!StringUtils.isEmpty(searchDto.getFavouriteItemName())) {
+      builder.and(favorite.favouriteItemName.likeIgnoreCase(
+          "%" + searchDto.getFavouriteItemName().toLowerCase() + "%"
+      ));
+    }
+    if (Objects.nonNull(searchDto.getFavoriteEnumTypeList()) && !searchDto.getFavoriteEnumTypeList().isEmpty()) {
+      builder.and(favorite.favoriteType.in(searchDto.getFavoriteEnumTypeList()));
     }
 
     builder.and(favorite.enabled.eq(true));

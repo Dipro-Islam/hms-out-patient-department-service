@@ -4,6 +4,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.FavoriteSearchDto;
+import co.egen.somch.opd.controller.response_dto.FavoriteByLookupEnumResponse;
 import co.egen.somch.opd.dto.FavoriteDto;
 import co.egen.somch.opd.service.FavoriteService;
 import lombok.extern.slf4j.Slf4j;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.Valid;
+import java.util.List;
 
 @RestController
 @RequestMapping(path = "/favorite", produces = {"application/json"})
@@ -39,6 +41,19 @@ public class FavoriteController {
       return responseFactory.notFound(e.getMessage());
     } catch (Exception e) {
       log.error("Error in save favorite {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @PostMapping("/byEnumKeyList")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<List<FavoriteByLookupEnumResponse<FavoriteDto>>>> searchLookupDetailByEnumKeyList(
+      @RequestBody FavoriteSearchDto searchDto) {
+    try {
+      return responseFactory.getResponse(favoriteService.getFavoriteListByEnumKeyListAndSearch(searchDto));
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in search favorite {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }

@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.FavoriteSearchDto;
+import co.egen.somch.opd.controller.response_dto.FavoriteByLookupEnumResponse;
 import co.egen.somch.opd.dto.FavoriteDto;
 import co.egen.somch.opd.entity.Favorite;
 import co.egen.somch.opd.entity.QFavorite;
@@ -19,8 +20,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.predicate.FavoritePredicateService.getFavoritePredicate;
-import static co.egen.somch.opd.service.transform.FavoriteTransform.mapFavorite;
-import static co.egen.somch.opd.service.transform.FavoriteTransform.mapFavoriteDto;
+import static co.egen.somch.opd.service.transform.FavoriteTransform.*;
 
 @Service
 @AllArgsConstructor
@@ -35,20 +35,29 @@ public class FavoriteService {
     return mapFavoriteDto(favoriteRepository.save(favorite));
   }
 
+  public List<FavoriteByLookupEnumResponse<FavoriteDto>> getFavoriteListByEnumKeyListAndSearch(FavoriteSearchDto searchDto) {
+    Predicate predicate = getFavoritePredicate(searchDto);
+    List<Favorite> favoriteList = getFavorites(predicate);
+    return searchDto.getFavoriteEnumTypeList()
+        .stream()
+        .map(key -> mapToFavoriteByLookupEnumResponse(key, favoriteList))
+        .collect(Collectors.toList());
+  }
+
   public Page<FavoriteDto> searchFavoriteList(FavoriteSearchDto searchDto) {
     Predicate predicate = getFavoritePredicate(searchDto);
-
-    final QFavorite qFavorite = QFavorite.favorite;
-    final JPAQuery<Favorite> query = new JPAQuery<>(entityManager);
-
-    var favoriteList = query.from(qFavorite)
-        .where(predicate)
-        .fetch();
-
+    List<Favorite> favoriteList = getFavorites(predicate);
     List<FavoriteDto> resultList = favoriteList.stream()
         .map(favorite -> mapFavoriteDto(favorite))
         .collect(Collectors.toList());
-
     return new PageImpl<>(resultList);
+  }
+
+  private List<Favorite> getFavorites(Predicate predicate) {
+    final QFavorite qFavorite = QFavorite.favorite;
+    final JPAQuery<Favorite> query = new JPAQuery<>(entityManager);
+    return query.from(qFavorite)
+        .where(predicate)
+        .fetch();
   }
 }

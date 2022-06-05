@@ -8,8 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.springframework.lang.NonNull;
 
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
+import java.util.List;
 
 @Data
 @Builder
@@ -19,7 +18,7 @@ import javax.persistence.Enumerated;
 public class FavoriteSearchDto {
   private String doctorId;
   private String departmentId;
+  private String favouriteItemName;
   @NonNull
-  @Enumerated(EnumType.STRING)
-  private FavoriteType favoriteType;
+  private List<FavoriteType> favoriteEnumTypeList;
 }
