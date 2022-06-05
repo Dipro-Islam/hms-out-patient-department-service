@@ -4,6 +4,7 @@ import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.dto.AppointmentDetailReportDto;
+import co.egen.somch.opd.dto.TicketCollectionDetailReportDTO;
 import co.egen.somch.opd.dto.TicketCollectionSummaryDTO;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QAppointment;
@@ -197,24 +198,25 @@ public class AppointmentReportService {
         final QTicket ticket = QTicket.ticket;
         final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
 
-        List<Tuple> tuples = query.select(ticket.id.count(), ticket.ticketDate, ticket.price.sum())
+        List<TicketCollectionDetailReportDTO> ticketCollectionDetailReportDTOList = query.select(ticket.ticketDate,ticket.ticketNcId,ticket.price,ticket.invoiceNumber,ticket.createdBy)
                 .from(ticket)
-                .groupBy(ticket.ticketDate)
-//                .where(predicate)
-                .fetch();
-
-        List<TicketCollectionSummaryDTO> ticketCollectionSummaryDTOList = tuples.stream().map(tuple -> TicketCollectionSummaryDTO.builder()
-                .quantity(tuple.get(0, Long.class))
-                .ticketDate(tuple.get(1, LocalDate.class).toString())
+                .orderBy(ticket.ticketNcId.asc())
+                .fetch()
+                .stream()
+                .map(tuple -> TicketCollectionDetailReportDTO.builder()
+                .ticketDate(tuple.get(0, LocalDate.class).toString())
+                .ticketNcId(tuple.get(1, String.class))
                 .price(tuple.get(2, Double.class))
+                .invoiceNumber(tuple.get(3, String.class))
+                .collectedBy("S.Sorkar")
                 .build()
-        ).collect(Collectors.toList());
+                ).collect(Collectors.toList());
 
         Map<String, Object> params = new HashMap<>();
         params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), DATE_PATTERN));
         params.put("endDate", DateUtility.getStringFromDate(searchDto.getEndDate(), DATE_PATTERN));
 
-        return reportService.generateByte(jrxmlPath, params, new JRBeanCollectionDataSource(ticketCollectionSummaryDTOList));
+        return reportService.generateByte(jrxmlPath, params, new JRBeanCollectionDataSource(ticketCollectionDetailReportDTOList));
 
     }
 
