@@ -1,13 +1,7 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.opd.dto.FavoriteMedicationDoseDto;
 import co.egen.somch.opd.dto.FavoriteMedicationDto;
 import co.egen.somch.opd.entity.FavoriteMedication;
-import co.egen.somch.opd.entity.FavoriteMedicationDose;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
 
 public class FavoriteMedicationTransform {
   public static FavoriteMedicationDto mapFavoriteMedicationDto(FavoriteMedication favoriteMedication) {
@@ -28,7 +22,6 @@ public class FavoriteMedicationTransform {
         .detailNote(favoriteMedication.getDetailNote())
         .medicinePackTypeId(favoriteMedication.getMedicinePackTypeId())
         .medicinePackTypeName(favoriteMedication.getMedicinePackTypeName())
-        .favoriteMedicationDoseDtoList(mapFavoriteMedicationDoseDtos(favoriteMedication.getFavoriteMedicationDoseList()))
         .mixDoseIndicator(favoriteMedication.getMixDoseIndicator())
         .mixDoseReferenceId(favoriteMedication.getMixDoseReferenceId())
         .createdDate(favoriteMedication.getCreatedDate())
@@ -57,13 +50,5 @@ public class FavoriteMedicationTransform {
         .mixDoseIndicator(favoriteMedicationDto.getMixDoseIndicator())
         .mixDoseReferenceId(favoriteMedicationDto.getMixDoseReferenceId())
         .build();
-  }
-
-  private static List<FavoriteMedicationDoseDto> mapFavoriteMedicationDoseDtos(List<FavoriteMedicationDose> favoriteMedicationDoseList) {
-    return favoriteMedicationDoseList.stream().map(favoriteMedicationDose -> FavoriteMedicationDoseDto.builder()
-        .id(favoriteMedicationDose.getId())
-        .favoriteDoseId(favoriteMedicationDose.getFavoriteDoseId())
-        .favoriteMedicationId(favoriteMedicationDose.getFavoriteMedicationId())
-        .build()).collect(Collectors.toList());
   }
 }
