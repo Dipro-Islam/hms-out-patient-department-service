@@ -7,6 +7,7 @@ import co.egen.somch.opd.entity.FavoriteDose;
 import co.egen.somch.opd.entity.FavoriteMedication;
 import co.egen.somch.opd.entity.FavoriteMedicationDose;
 import co.egen.somch.opd.repository.FavoriteDoseRepository;
+import co.egen.somch.opd.repository.FavoriteMedicationDoseRepository;
 import co.egen.somch.opd.repository.FavoriteMedicationRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -26,6 +27,7 @@ import static co.egen.somch.opd.service.transform.FavoriteMedicationTransform.ma
 public class FavoriteMedicationService {
   private final FavoriteMedicationRepository favoriteMedicationRepository;
   private final FavoriteDoseRepository favoriteDoseRepository;
+  private final FavoriteMedicationDoseRepository favoriteMedicationDoseRepository;
 
   @Transactional
   public FavoriteMedicationRequestDto saveFavoriteMedication(FavoriteMedicationRequestDto favoriteMedicationRequestDto) {
@@ -36,18 +38,23 @@ public class FavoriteMedicationService {
         .map(doseDto -> mapFavoriteDose(doseDto)).collect(Collectors.toList()));
     for (FavoriteMedicationDto favoriteMedicationDto : favoriteMedicationDtoList) {
       FavoriteMedication favoriteMedication = mapFavoriteMedication(favoriteMedicationDto);
+      favoriteMedication = favoriteMedicationRepository.save(favoriteMedication);
+      favoriteMedicationList.add(favoriteMedication);
+      List<FavoriteMedicationDose> favoriteMedicationDoseList = new ArrayList<>();
       for (FavoriteDose favoriteDose : favoriteDoseList) {
         if (favoriteMedicationDto.getMixDoseReferenceId().equals(favoriteDose.getMixDoseReferenceId())) {
-          favoriteMedication.getFavoriteMedicationDoseList().add(FavoriteMedicationDose.builder()
+          favoriteMedicationDoseList.add(FavoriteMedicationDose.builder()
               .favoriteDose(favoriteDose)
+              .favoriteDoseId(favoriteDose.getId())
               .favoriteMedication(favoriteMedication)
+              .favoriteMedicationId(favoriteMedication.getId())
               .build());
         }
       }
-      favoriteMedicationList.add(favoriteMedication);
+      favoriteMedicationDoseRepository.saveAll(favoriteMedicationDoseList);
+      favoriteMedication.setFavoriteMedicationDoseList(favoriteMedicationDoseList);
     }
-    List<FavoriteMedication> savedFavoriteMedicationList = favoriteMedicationRepository.saveAll(favoriteMedicationList);
-    List<FavoriteMedicationDto> savedFavoriteMedicationDtoList = savedFavoriteMedicationList.stream().map(favoriteMedication -> mapFavoriteMedicationDto(favoriteMedication)).collect(Collectors.toList());
+    List<FavoriteMedicationDto> savedFavoriteMedicationDtoList = favoriteMedicationList.stream().map(favoriteMedication -> mapFavoriteMedicationDto(favoriteMedication)).collect(Collectors.toList());
     List<FavoriteDoseDto> savedFavoriteDoseDtoList = favoriteDoseList.stream().map(favoriteDose -> mapFavoriteDoseDto(favoriteDose)).collect(Collectors.toList());
     return FavoriteMedicationRequestDto.builder()
         .favoriteMedicationDtoList(savedFavoriteMedicationDtoList)

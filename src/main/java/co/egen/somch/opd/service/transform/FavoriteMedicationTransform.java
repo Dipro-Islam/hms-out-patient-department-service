@@ -54,7 +54,6 @@ public class FavoriteMedicationTransform {
         .detailNote(favoriteMedicationDto.getDetailNote())
         .medicinePackTypeId(favoriteMedicationDto.getMedicinePackTypeId())
         .medicinePackTypeName(favoriteMedicationDto.getMedicinePackTypeName())
-        .favoriteMedicationDoseList(new ArrayList<>())
         .mixDoseIndicator(favoriteMedicationDto.getMixDoseIndicator())
         .mixDoseReferenceId(favoriteMedicationDto.getMixDoseReferenceId())
         .build();
