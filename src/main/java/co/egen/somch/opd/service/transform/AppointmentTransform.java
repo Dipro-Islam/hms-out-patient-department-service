@@ -77,8 +77,8 @@ public class AppointmentTransform {
                 .build();
     }
 
-    public static Appointment prepareAppointment(Appointment.AppointmentBuilder builder, AppointmentDto appointmentDto) {
-        return builder
+    public static Appointment prepareAppointment(AppointmentDto appointmentDto) {
+        return Appointment.builder()
             .id(appointmentDto.getId())
             .appointmentNcId(appointmentDto.getAppointmentNcId())
             .serialNo(appointmentDto.getSerialNo())
@@ -99,8 +99,8 @@ public class AppointmentTransform {
     }
 
   //todo: need to fix
-    public static AppointmentDto prepareAppointmentDto(Appointment appointment, AppointmentDto.AppointmentDtoBuilder builderDto) {
-        return builderDto
+    public static AppointmentDto prepareAppointmentDto(Appointment appointment) {
+        return AppointmentDto.builder()
             .id(appointment.getId())
             .appointmentNcId(appointment.getAppointmentNcId())
             .serialNo(appointment.getSerialNo())

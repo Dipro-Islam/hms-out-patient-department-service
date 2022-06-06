@@ -15,7 +15,7 @@ public class PrescriptionTransform {
         .id(prescription.getId())
         .prescriptionNcId(prescription.getPrescriptionNcId())
         .appointmentDto(Objects.nonNull(prescription.getAppointment()) ?
-            prepareAppointmentDto(prescription.getAppointment(), AppointmentDto.builder()) : null)
+            prepareAppointmentDto(prescription.getAppointment()) : null)
         .appointmentId(prescription.getAppointmentId())
         .appointmentNcId(prescription.getAppointmentNcId())
         .prescriptionDate(prescription.getPrescriptionDate())

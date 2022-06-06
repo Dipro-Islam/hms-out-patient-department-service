@@ -34,7 +34,7 @@ public class DoctorRoomLogService {
 
   public DoctorRoomLogDto getDoctorRoomLogById(String id) {
     var doctorRoomLog = entityValidationService.validateDoctorRoomLog(id);
-    return prepareDoctorRoomLogResponse(doctorRoomLog, DoctorRoomLogDto.builder());
+    return prepareDoctorRoomLogResponse(doctorRoomLog);
   }
 
   public Page<DoctorRoomLogDto> searchDoctorRoomLogPage(DoctorRoomLogSearchDto searchDto) {
@@ -52,7 +52,7 @@ public class DoctorRoomLogService {
         .fetch();
 
     List<DoctorRoomLogDto> resultList = doctorRoomLogList.stream()
-        .map(doctorRoomLog -> prepareDoctorRoomLogResponse(doctorRoomLog, DoctorRoomLogDto.builder()))
+        .map(doctorRoomLog -> prepareDoctorRoomLogResponse(doctorRoomLog))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -69,7 +69,7 @@ public class DoctorRoomLogService {
         .fetch();
 
     List<DoctorRoomLogDto> resultList = doctorRoomLogList.stream()
-        .map(doctorRoomLog -> prepareDoctorRoomLogResponse(doctorRoomLog, DoctorRoomLogDto.builder()))
+        .map(doctorRoomLog -> prepareDoctorRoomLogResponse(doctorRoomLog))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
