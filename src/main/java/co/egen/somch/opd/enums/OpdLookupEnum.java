@@ -14,7 +14,9 @@ public enum OpdLookupEnum {
 
   CHIEF_COMPLAINT ("chief complaint", null),
   DURATION ("duration", null),
-  CLINICAL_HISTORY ("clinical history", null);
+  CLINICAL_HISTORY ("clinical history", null),
+  ALLERGY_SEVERITY ("allergy severity", null),
+  PACK_TYPE ("pack type", null);
 
     private final String value;
     private final String parentKey;
