@@ -24,12 +24,14 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.Projections;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
+import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.hibernate.criterion.Projection;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
+import java.io.InputStream;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -83,17 +85,23 @@ public class AppointmentReportService {
             return itm;
         }).collect(Collectors.toList());
 
-        String jasperBuildFileLocation = "/reports/jrxml/opd_appointment_ticket_detail_report2.jrxml";
+
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_appointment_ticket_detail_report2.jrxml");
 
         Map<String, Object> params = new HashMap<>();
         params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), DATE_PATTERN));
         params.put("endDate", DateUtility.getStringFromDate(searchDto.getEndDate(), DATE_PATTERN));
 
-        return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(appointmentList));
+        JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(appointmentList));
+
+//        return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(appointmentList));
+
+        return JasperExportManager.exportReportToPdf(jasperPrint);
     }
 
 
-    public byte[] generateTicketAppointmentSummaryReport(AppointmentSearchDto searchDto) {
+    public byte[] generateTicketAppointmentSummaryReport(AppointmentSearchDto searchDto) throws JRException {
 
         Predicate predicate = AppointmentPredicateReportService.getAppointmentPredicate(searchDto);
 
@@ -148,19 +156,24 @@ public class AppointmentReportService {
                 .sorted(Comparator.comparing(AppointmentSummaryReportDto::getDepartmentName))
                 .collect(Collectors.toList());
 
-        String jasperBuildFileLocation = "/reports/jrxml/opd_appointment_ticket_summary_report.jrxml";
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_appointment_ticket_summary_report.jrxml");
 
         var params = new HashMap<String, Object>();
         params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), DATE_PATTERN));
         params.put("endDate", DateUtility.getStringFromDate(searchDto.getEndDate(), DATE_PATTERN));
 
-        return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(appointmentSummaryList));
+        JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(appointmentSummaryList));
+
+//        return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(appointmentSummaryList));
+        return JasperExportManager.exportReportToPdf(jasperPrint);
     }
 
 
     public byte[] generateTicketSummaryReport(AppointmentSearchDto searchDto) throws Exception {
 
-        String jrxmlPath = "/reports/jrxml/ticketCollectionSummary.jrxml";
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/ticketCollectionSummary.jrxml");
+
         Predicate predicate = AppointmentPredicateReportService.getAppointmentPredicate(searchDto);
 
         final QTicket ticket = QTicket.ticket;
@@ -183,7 +196,11 @@ public class AppointmentReportService {
         params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), DATE_PATTERN));
         params.put("endDate", DateUtility.getStringFromDate(searchDto.getEndDate(), DATE_PATTERN));
 
-        return reportService.generateByte(jrxmlPath, params, new JRBeanCollectionDataSource(ticketCollectionSummaryDTOList));
+        JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(ticketCollectionSummaryDTOList));
+
+//        return reportService.generateByte(jrxmlPath, params, new JRBeanCollectionDataSource(ticketCollectionSummaryDTOList));
+        return JasperExportManager.exportReportToPdf(jasperPrint);
 
     }
 
@@ -192,7 +209,9 @@ public class AppointmentReportService {
 
     public byte[] generateTicketDetailReport(AppointmentSearchDto searchDto) throws Exception {
 
-        String jrxmlPath = "/reports/jrxml/ticketCollectionDetail.jrxml";
+
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/ticketCollectionDetail.jrxml");
+
         Predicate predicate = AppointmentPredicateReportService.getAppointmentPredicate(searchDto);
 
         final QTicket ticket = QTicket.ticket;
@@ -216,7 +235,11 @@ public class AppointmentReportService {
         params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), DATE_PATTERN));
         params.put("endDate", DateUtility.getStringFromDate(searchDto.getEndDate(), DATE_PATTERN));
 
-        return reportService.generateByte(jrxmlPath, params, new JRBeanCollectionDataSource(ticketCollectionDetailReportDTOList));
+        JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(ticketCollectionDetailReportDTOList));
+
+//        return reportService.generateByte(jrxmlPath, params, new JRBeanCollectionDataSource(ticketCollectionDetailReportDTOList));
+        return JasperExportManager.exportReportToPdf(jasperPrint);
 
     }
 
