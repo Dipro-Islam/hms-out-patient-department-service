@@ -58,6 +58,12 @@ public class FavoriteDose extends Auditable {
   @Column(name = "medicine_note", length = 2000)
   private String medicineNote;
 
+  @Column(name = "mix_dose_indicator")
+  private Boolean mixDoseIndicator;
+
+  @Column(name = "mix_dose_reference_id")
+  private String mixDoseReferenceId;
+
   @OneToMany(mappedBy = "favoriteDose", fetch = FetchType.LAZY)
   private List<FavoriteMedicationDose> favoriteMedicationDoseList;
 
