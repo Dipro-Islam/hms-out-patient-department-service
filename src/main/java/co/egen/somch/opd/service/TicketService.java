@@ -19,6 +19,7 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
+import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -31,6 +32,7 @@ import org.springframework.util.ResourceUtils;
 import javax.imageio.ImageIO;
 import javax.persistence.EntityManager;
 import java.io.File;
+import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.Period;
@@ -208,11 +210,13 @@ public class TicketService {
     }
 
     public byte[] generateRegistrationTicket(String id, String ticketType) throws Exception {
-        String jasperBuildFileLocation;
+
+        InputStream reportFile = null;
+
         if (ticketType.equals("bn")) {
-            jasperBuildFileLocation = "/reports/jrxml/opd_registration_ticket_bn.jrxml";
+            reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_registration_ticket_bn.jrxml");
         } else if (ticketType.equals("en")) {
-            jasperBuildFileLocation = "/reports/jrxml/opd_registration_ticket_en.jrxml";
+            reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_registration_ticket_en.jrxml");
         } else {
             return new byte[0];
         }
@@ -220,19 +224,28 @@ public class TicketService {
 //        String age = getAge(ticketResponse.getDob());
 //        ticketResponse.getDob(this.getAge());
         Map<String, Object> params = new HashMap<>();
-        String somchLogo = ResourceUtils.getFile("classpath:reports/images/somch_logo.png").getAbsolutePath();
-        String eGenerationLogo = ResourceUtils.getFile("classpath:reports/images/eGeneration.png").getAbsolutePath();
-        String marsLogo = ResourceUtils.getFile("classpath:reports/images/mars.png").getAbsolutePath();
+
+        InputStream somchLogo = this.getClass().getResourceAsStream("/reports/images/somch_logo.png");
+        InputStream eGenerationLogo = this.getClass().getResourceAsStream("/reports/images/eGeneration.png");
+        InputStream marsLogo = this.getClass().getResourceAsStream("/reports/images/mars.png");
+
         params.put("age",getAge(ticketResponse.getDob()));
         params.put("price",ticketResponse.getPrice().toString());
-        params.put("somchLogo", ImageIO.read(new File(somchLogo)));
-        params.put("eGenerationLogo", ImageIO.read(new File(eGenerationLogo)));
-        params.put("marsLogo", ImageIO.read(new File(marsLogo)));
+        params.put("somchLogo", ImageIO.read(somchLogo));
+        params.put("eGenerationLogo", ImageIO.read(eGenerationLogo));
+        params.put("marsLogo", ImageIO.read(marsLogo));
         params.put("appointmentDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy"));
         params.put("preparedAt", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy, hh:mm a"));
         params.put("preparedBy", "system admin");
-        return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(Collections.singleton(ticketResponse)));
+
+        JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(ticketResponse)));
+
+//        return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(Collections.singleton(ticketResponse)));
+
+        return JasperExportManager.exportReportToPdf(jasperPrint);
     }
+
 
     public boolean ticketValidityCheck(Ticket ticket) {
         //todo need to rewrite the service to check ticket Validity
