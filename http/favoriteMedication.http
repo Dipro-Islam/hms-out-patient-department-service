@@ -4,7 +4,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "doctorId":"doctorId"
+  "doctorId":"doctorId1"
 }
 
 ### save 1
@@ -17,16 +17,19 @@ Authorization: Bearer {{access_token}}
     {
       "itemId": "i1",
       "itemName": "in1",
+      "doctorId": "doctorId1",
       "mixDoseReferenceId": "1"
     },
     {
       "itemId": "i2",
       "itemName": "in2",
+      "doctorId": "doctorId1",
       "mixDoseReferenceId": "1"
     },
     {
       "itemId": "i3",
       "itemName": "in3",
+      "doctorId": "doctorId1",
       "mixDoseReferenceId": "1"
     }
   ],
@@ -48,6 +51,7 @@ Authorization: Bearer {{access_token}}
   "favoriteMedicationDtoList": [{
     "itemId": "i1",
     "itemName": "in1",
+    "doctorId": "doctorId1",
     "mixDoseReferenceId": "2"
   }],
   "favoriteDoseDtoList": [
@@ -69,6 +73,7 @@ Authorization: Bearer {{access_token}}
     {
       "itemId": "i1",
       "itemName": "in1",
+      "doctorId": "doctorId1",
       "mixDoseReferenceId": "3"
     }
   ],

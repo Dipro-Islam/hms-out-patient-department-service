@@ -15,7 +15,7 @@ import java.util.List;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class FavoriteMedicationRequestDto {
+public class FavoriteMedicationRequestResponseDto {
   private List<FavoriteMedicationDto> favoriteMedicationDtoList;
   private List<FavoriteDoseDto> favoriteDoseDtoList;
 }
