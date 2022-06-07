@@ -16,7 +16,8 @@ public enum OpdLookupEnum {
   DURATION ("duration", null),
   CLINICAL_HISTORY ("clinical history", null),
   ALLERGY_SEVERITY ("allergy severity", null),
-  PACK_TYPE ("pack type", null);
+  PACK_TYPE ("pack type", null),
+  DISPOSAL ("disposal", null);
 
     private final String value;
     private final String parentKey;
