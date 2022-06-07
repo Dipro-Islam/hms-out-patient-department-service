@@ -14,5 +14,5 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class FavoriteMedicationRequestListDto {
-  private List<FavoriteMedicationRequestDto> favoriteMedicationRequestDtoList;
+  private List<FavoriteMedicationRequestResponseDto> favoriteMedicationRequestResponseDtoList;
 }

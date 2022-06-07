@@ -9,9 +9,11 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "page":0,
-  "size":10,
-  "sortKeyOrderMap": {"patientName":"asc"}
+  "page": 0,
+  "size": 10,
+  "sortKeyOrderMap": {
+    "patientName": "asc"
+  }
 }
 
 ###
@@ -20,7 +22,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "size":10
+  "size": 10
 }
 
 ###
@@ -29,8 +31,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "patientName":"ABC",
-  "page":0
+  "patientName": "ABC",
+  "page": 0
 }
 
 ### save
@@ -39,8 +41,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "appointmentId":0,
-  "appointmentNcId":10,
+  "appointmentId": 0,
+  "appointmentNcId": 10,
   "prescribedById": "doctorId",
   "prescribedByName": "doctorName",
   "patientId": "patientId",
@@ -52,28 +54,117 @@ Authorization: Bearer {{access_token}}
   "roomName": "roomName",
   "prescriptionAdviceDtoList": [
     {
-      "admissionId":"admissionId",
-      "adviceId":"adviceId1",
-      "adviceName":"adviceName1"
-  },
+      "admissionId": "admissionId",
+      "adviceId": "adviceId1",
+      "adviceName": "adviceName1"
+    },
     {
-      "admissionId":"admissionId",
-      "adviceId":"adviceId2",
-      "adviceName":"adviceName2"
-  }
+      "admissionId": "admissionId",
+      "adviceId": "adviceId2",
+      "adviceName": "adviceName2"
+    }
   ],
   "prescriptionVitalDtoList": [
     {
-      "admissionId":"admissionId",
-      "temperature":98,
-      "heightCm":200,
-      "weight":56
+      "admissionId": "admissionId",
+      "temperature": 98,
+      "heightCm": 200,
+      "weight": 56
     },
     {
-      "admissionId":"admissionId",
-      "temperature":99,
-      "heightCm":220,
-      "weight":65
+      "admissionId": "admissionId",
+      "temperature": 99,
+      "heightCm": 220,
+      "weight": 65
+    }
+  ]
+}
+
+### save with medication
+POST http://localhost:9009/api/v1/opd/prescription
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "appointmentId": 0,
+  "appointmentNcId": 10,
+  "prescribedById": "doctorId",
+  "prescribedByName": "doctorName",
+  "patientId": "patientId",
+  "patientRegId": "patientRegId",
+  "patientName": "patientName",
+  "departmentId": "departmentId",
+  "departmentName": "departmentName",
+  "roomId": "roomId",
+  "roomName": "roomName",
+  "prescriptionMedicationRequestDtoList": [
+    {
+      "prescriptionMedicationDtoList": [
+        {
+          "itemId": "i1",
+          "itemName": "in1",
+          "mixDoseReferenceId": "1"
+        },
+        {
+          "itemId": "i2",
+          "itemName": "in2",
+          "mixDoseReferenceId": "1"
+        },
+        {
+          "itemId": "i3",
+          "itemName": "in3",
+          "mixDoseReferenceId": "1"
+        }
+      ],
+      "prescriptionDoseDtoList": [
+        {
+          "dosageId": "d1",
+          "dosageName": "dn1",
+          "mixDoseReferenceId": "1"
+        }
+      ]
+    },
+    {
+      "prescriptionMedicationDtoList": [
+        {
+          "itemId": "i1",
+          "itemName": "in1",
+          "mixDoseReferenceId": "2"
+        }
+      ],
+      "prescriptionDoseDtoList": [
+        {
+          "dosageId": "d1",
+          "dosageName": "dn1",
+          "mixDoseReferenceId": "2"
+        }
+      ]
+    },
+    {
+      "prescriptionMedicationDtoList": [
+        {
+          "itemId": "i1",
+          "itemName": "in1",
+          "mixDoseReferenceId": "3"
+        }
+      ],
+      "prescriptionDoseDtoList": [
+        {
+          "dosageId": "d1",
+          "dosageName": "dn1",
+          "mixDoseReferenceId": "3"
+        },
+        {
+          "dosageId": "d2",
+          "dosageName": "dn2",
+          "mixDoseReferenceId": "3"
+        },
+        {
+          "dosageId": "d3",
+          "dosageName": "dn3",
+          "mixDoseReferenceId": "3"
+        }
+      ]
     }
   ]
 }

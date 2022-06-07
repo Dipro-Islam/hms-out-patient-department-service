@@ -1,0 +1,24 @@
+package co.egen.somch.opd.service.predicate;
+
+import co.egen.somch.opd.controller.request_dto.FavoriteMedicationSearchDto;
+import co.egen.somch.opd.entity.QFavoriteMedication;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.core.types.Predicate;
+import org.apache.commons.lang3.StringUtils;
+
+public class FavoriteMedicationPredicateService {
+  private static final QFavoriteMedication favoriteMedication = QFavoriteMedication.favoriteMedication;
+
+  public static Predicate getFavoriteMedicationPredicate(FavoriteMedicationSearchDto searchDto) {
+    BooleanBuilder builder = new BooleanBuilder();
+    if (!StringUtils.isEmpty(searchDto.getDoctorId())) {
+      builder.and(favoriteMedication.doctorId.eq(searchDto.getDoctorId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getDepartmentId())) {
+      builder.and(favoriteMedication.departmentId.eq(searchDto.getDepartmentId()));
+    }
+
+    builder.and(favoriteMedication.enabled.eq(true));
+    return builder;
+  }
+}
