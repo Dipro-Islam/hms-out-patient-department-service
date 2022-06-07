@@ -7,7 +7,39 @@ Authorization: Bearer {{access_token}}
   "doctorId":"doctorId"
 }
 
-### save
+### save 1
+POST http://localhost:9009/api/v1/opd/favorite-medication
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "favoriteMedicationDtoList": [
+    {
+      "itemId": "i1",
+      "itemName": "in1",
+      "mixDoseReferenceId": "1"
+    },
+    {
+      "itemId": "i2",
+      "itemName": "in2",
+      "mixDoseReferenceId": "1"
+    },
+    {
+      "itemId": "i3",
+      "itemName": "in3",
+      "mixDoseReferenceId": "1"
+    }
+  ],
+  "favoriteDoseDtoList": [
+    {
+      "dosageId": "d1",
+      "dosageName": "dn1",
+      "mixDoseReferenceId": "1"
+    }
+  ]
+}
+
+### save 2
 POST http://localhost:9009/api/v1/opd/favorite-medication
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
@@ -16,24 +48,49 @@ Authorization: Bearer {{access_token}}
   "favoriteMedicationDtoList": [{
     "itemId": "i1",
     "itemName": "in1",
-    "mixDoseReferenceId": "1"
+    "mixDoseReferenceId": "2"
   }],
   "favoriteDoseDtoList": [
     {
       "dosageId": "d1",
       "dosageName": "dn1",
-      "mixDoseReferenceId": "1"
+      "mixDoseReferenceId": "2"
+    }
+  ]
+}
+
+### save 3
+POST http://localhost:9009/api/v1/opd/favorite-medication
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "favoriteMedicationDtoList": [
+    {
+      "itemId": "i1",
+      "itemName": "in1",
+      "mixDoseReferenceId": "3"
+    }
+  ],
+  "favoriteDoseDtoList": [
+    {
+      "dosageId": "d1",
+      "dosageName": "dn1",
+      "mixDoseReferenceId": "3"
     },
     {
       "dosageId": "d2",
       "dosageName": "dn2",
-      "mixDoseReferenceId": "1"
+      "mixDoseReferenceId": "3"
     },
     {
       "dosageId": "d3",
       "dosageName": "dn3",
-      "mixDoseReferenceId": "1"
+      "mixDoseReferenceId": "3"
     }
   ]
 }
+
+
+
 
