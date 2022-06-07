@@ -21,6 +21,7 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
+import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -33,6 +34,7 @@ import org.springframework.util.ResourceUtils;
 import javax.imageio.ImageIO;
 import javax.persistence.EntityManager;
 import java.io.File;
+import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -325,18 +327,24 @@ public class AppointmentService {
   }
 
   public byte[] generateDepartmentSerialSlip(String id) throws Exception {
-    String jasperBuildFileLocation = "/reports/jrxml/opd_department_serial_slip_bn.jrxml";
+
+    InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_department_serial_slip_bn.jrxml");;
 
     var appointmentSerialSlipDto = AppointmentTransform.prepareAppointmentSerialSlipDto(getAppointmentById(id));
 
-
     Map<String, Object> params = new HashMap<>();
-    String eGenerationLogo = ResourceUtils.getFile("classpath:reports/images/eGeneration.png").getAbsolutePath();
-    String marsLogo = ResourceUtils.getFile("classpath:reports/images/mars.png").getAbsolutePath();
-    params.put("eGenerationLogo", ImageIO.read(new File(eGenerationLogo)));
-    params.put("marsLogo", ImageIO.read(new File(marsLogo)));
+
+    InputStream eGenerationLogo = this.getClass().getResourceAsStream("/reports/images/eGeneration.png");
+    InputStream marsLogo = this.getClass().getResourceAsStream("/reports/images/mars.png");
+
+    params.put("eGenerationLogo", ImageIO.read(eGenerationLogo));
+    params.put("marsLogo", ImageIO.read(marsLogo));
     params.put("preparedAt", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy, hh:mm a"));
-    return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(Collections.singleton(appointmentSerialSlipDto)));
+
+    JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+    JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(appointmentSerialSlipDto)));
+
+    return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
 
