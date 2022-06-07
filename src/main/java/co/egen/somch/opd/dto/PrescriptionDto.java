@@ -1,5 +1,6 @@
 package co.egen.somch.opd.dto;
 
+import co.egen.somch.opd.controller.request_dto.PrescriptionMedicationRequestDto;
 import co.egen.somch.opd.enums.PrescriptionStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
@@ -98,6 +99,7 @@ public class PrescriptionDto {
   private List<PrescriptionDoseDto> prescriptionDoseDtoList;
   private List<PrescriptionInvestigationDto> prescriptionInvestigationDtoList;
   private List<PrescriptionMedicationDto> prescriptionMedicationDtoList;
+  private List<PrescriptionMedicationRequestDto> prescriptionMedicationRequestDtoList;
   private List<PrescriptionPastHistoryDto> prescriptionPastHistoryDtoList;
   private List<PrescriptionProcedureDto> prescriptionProcedureDtoList;
 }
