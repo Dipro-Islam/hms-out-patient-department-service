@@ -193,16 +193,36 @@ public class PrescriptionService {
   }
 
   private void createPrescriptionChildren(Prescription prescription, PrescriptionDto prescriptionDto) {
-    prescription.setPrescriptionAdviceList(prescriptionAdviceRepository.saveAll(mapPrescriptionAdvices(prescription, prescriptionDto)));
-    prescription.setPrescriptionVitalList(prescriptionVitalRepository.saveAll(mapPrescriptionVitals(prescription, prescriptionDto)));
-    prescription.setPrescriptionAllergyList(prescriptionAllergyRepository.saveAll(mapPrescriptionAllergys(prescription, prescriptionDto)));
-    prescription.setPrescriptionChiefComplaintList(prescriptionChiefComplaintRepository.saveAll(mapPrescriptionChiefComplaints(prescription, prescriptionDto)));
-    prescription.setPrescriptionChronicDiseaseList(prescriptionChronicDiseaseRepository.saveAll(mapPrescriptionChronicDiseases(prescription, prescriptionDto)));
-    prescription.setPrescriptionDiagnosisList(prescriptionDiagnosisRepository.saveAll(mapPrescriptionDiagnosis(prescription, prescriptionDto)));
-    prescription.setPrescriptionInvestigationList(prescriptionInvestigationRepository.saveAll(mapPrescriptionInvestigations(prescription, prescriptionDto)));
-    prescription.setPrescriptionPastHistoryList(prescriptionPastHistoryRepository.saveAll(mapPrescriptionPastHistories(prescription, prescriptionDto)));
-    prescription.setPrescriptionProcedureList(prescriptionProcedureRepository.saveAll(mapPrescriptionProcedures(prescription, prescriptionDto)));
-    savePrescriptionMedicationAndSetIntoDto(prescription, prescriptionDto);
+    if (Objects.nonNull(prescriptionDto.getPrescriptionAdviceDtoList())) {
+      prescription.setPrescriptionAdviceList(prescriptionAdviceRepository.saveAll(mapPrescriptionAdvices(prescription, prescriptionDto)));
+    }
+    if (Objects.nonNull(prescriptionDto.getPrescriptionVitalDtoList())) {
+      prescription.setPrescriptionVitalList(prescriptionVitalRepository.saveAll(mapPrescriptionVitals(prescription, prescriptionDto)));
+    }
+    if (Objects.nonNull(prescriptionDto.getPrescriptionAllergyDtoList())) {
+      prescription.setPrescriptionAllergyList(prescriptionAllergyRepository.saveAll(mapPrescriptionAllergys(prescription, prescriptionDto)));
+    }
+    if (Objects.nonNull(prescriptionDto.getPrescriptionChiefComplaintDtoList())) {
+      prescription.setPrescriptionChiefComplaintList(prescriptionChiefComplaintRepository.saveAll(mapPrescriptionChiefComplaints(prescription, prescriptionDto)));
+    }
+    if (Objects.nonNull(prescriptionDto.getPrescriptionChronicDiseaseDtoList())) {
+      prescription.setPrescriptionChronicDiseaseList(prescriptionChronicDiseaseRepository.saveAll(mapPrescriptionChronicDiseases(prescription, prescriptionDto)));
+    }
+    if (Objects.nonNull(prescriptionDto.getPrescriptionDiagnosisDtoList())) {
+      prescription.setPrescriptionDiagnosisList(prescriptionDiagnosisRepository.saveAll(mapPrescriptionDiagnosis(prescription, prescriptionDto)));
+    }
+    if (Objects.nonNull(prescriptionDto.getPrescriptionInvestigationDtoList())) {
+      prescription.setPrescriptionInvestigationList(prescriptionInvestigationRepository.saveAll(mapPrescriptionInvestigations(prescription, prescriptionDto)));
+    }
+    if (Objects.nonNull(prescriptionDto.getPrescriptionPastHistoryDtoList())) {
+      prescription.setPrescriptionPastHistoryList(prescriptionPastHistoryRepository.saveAll(mapPrescriptionPastHistories(prescription, prescriptionDto)));
+    }
+    if (Objects.nonNull(prescriptionDto.getPrescriptionProcedureDtoList())) {
+      prescription.setPrescriptionProcedureList(prescriptionProcedureRepository.saveAll(mapPrescriptionProcedures(prescription, prescriptionDto)));
+    }
+    if (Objects.nonNull(prescriptionDto.getPrescriptionMedicationRequestDtoList())) {
+      savePrescriptionMedicationAndSetIntoDto(prescription, prescriptionDto);
+    }
   }
 
   private void savePrescriptionMedicationAndSetIntoDto(Prescription prescription, PrescriptionDto prescriptionDto) {
@@ -290,15 +310,33 @@ public class PrescriptionService {
   private PrescriptionDto preparePrescriptionDto(Prescription prescription) {
     PrescriptionDto responseDto = mapPrescriptionDto(prescription);
     PrescriptionDto parentDto = mapPrescriptionDto(prescription);
-    responseDto.setPrescriptionAdviceDtoList(mapPrescriptionAdviceDtos(prescription, parentDto));
-    responseDto.setPrescriptionVitalDtoList(mapPrescriptionVitalDtos(prescription, parentDto));
-    responseDto.setPrescriptionAllergyDtoList(mapPrescriptionAllergyDtos(prescription, parentDto));
-    responseDto.setPrescriptionChiefComplaintDtoList(mapPrescriptionChiefComplaintDtos(prescription, parentDto));
-    responseDto.setPrescriptionChronicDiseaseDtoList(mapPrescriptionChronicDiseaseDtos(prescription, parentDto));
-    responseDto.setPrescriptionDiagnosisDtoList(mapPrescriptionDiagnosisDtos(prescription, parentDto));
-    responseDto.setPrescriptionInvestigationDtoList(mapPrescriptionInvestigationDtos(prescription, parentDto));
-    responseDto.setPrescriptionPastHistoryDtoList(mapPrescriptionPastHistoryDtos(prescription, parentDto));
-    responseDto.setPrescriptionProcedureDtoList(mapPrescriptionProcedureDtos(prescription, parentDto));
+    if (Objects.nonNull(prescription.getPrescriptionAdviceList())) {
+      responseDto.setPrescriptionAdviceDtoList(mapPrescriptionAdviceDtos(prescription, parentDto));
+    }
+    if (Objects.nonNull(prescription.getPrescriptionVitalList())) {
+      responseDto.setPrescriptionVitalDtoList(mapPrescriptionVitalDtos(prescription, parentDto));
+    }
+    if (Objects.nonNull(prescription.getPrescriptionAllergyList())) {
+      responseDto.setPrescriptionAllergyDtoList(mapPrescriptionAllergyDtos(prescription, parentDto));
+    }
+    if (Objects.nonNull(prescription.getPrescriptionChiefComplaintList())) {
+      responseDto.setPrescriptionChiefComplaintDtoList(mapPrescriptionChiefComplaintDtos(prescription, parentDto));
+    }
+    if (Objects.nonNull(prescription.getPrescriptionChronicDiseaseList())) {
+      responseDto.setPrescriptionChronicDiseaseDtoList(mapPrescriptionChronicDiseaseDtos(prescription, parentDto));
+    }
+    if (Objects.nonNull(prescription.getPrescriptionDiagnosisList())) {
+      responseDto.setPrescriptionDiagnosisDtoList(mapPrescriptionDiagnosisDtos(prescription, parentDto));
+    }
+    if (Objects.nonNull(prescription.getPrescriptionInvestigationList())) {
+      responseDto.setPrescriptionInvestigationDtoList(mapPrescriptionInvestigationDtos(prescription, parentDto));
+    }
+    if (Objects.nonNull(prescription.getPrescriptionPastHistoryList())) {
+      responseDto.setPrescriptionPastHistoryDtoList(mapPrescriptionPastHistoryDtos(prescription, parentDto));
+    }
+    if (Objects.nonNull(prescription.getPrescriptionProcedureList())) {
+      responseDto.setPrescriptionProcedureDtoList(mapPrescriptionProcedureDtos(prescription, parentDto));
+    }
     return responseDto;
   }
 
