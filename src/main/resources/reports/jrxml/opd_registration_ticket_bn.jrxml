@@ -71,7 +71,7 @@
 					<font fontName="Kalpurush" size="12" isBold="true"/>
 					<paragraph firstLineIndent="10"/>
 				</textElement>
-				<textFieldExpression><![CDATA["মূল্য "+$P{price}+" টাকা"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[Double.parseDouble($P{price}) > 0.0  ?  ("মূল্য "+$P{price}+" টাকা")  :  "ফ্রি টিকেট" ]]></textFieldExpression>
 			</textField>
 			<componentElement>
 				<reportElement x="230" y="0" width="40" height="60" uuid="6489bbdc-60db-4912-b427-392f06eb32fb">
