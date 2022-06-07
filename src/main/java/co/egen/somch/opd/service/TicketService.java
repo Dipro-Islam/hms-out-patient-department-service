@@ -234,6 +234,7 @@ public class TicketService {
         params.put("somchLogo", ImageIO.read(somchLogo));
         params.put("eGenerationLogo", ImageIO.read(eGenerationLogo));
         params.put("marsLogo", ImageIO.read(marsLogo));
+        params.put("ticketNo", ticketResponse.getTicketNcId());
         params.put("appointmentDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy"));
         params.put("preparedAt", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy, hh:mm a"));
         params.put("preparedBy", "system admin");
