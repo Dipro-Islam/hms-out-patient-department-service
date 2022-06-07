@@ -1,5 +1,6 @@
 package co.egen.somch.opd.service.transform;
 
+import co.egen.somch.opd.controller.request_dto.PrescriptionMedicationRequestDto;
 import co.egen.somch.opd.dto.*;
 import co.egen.somch.opd.entity.*;
 
@@ -788,8 +789,29 @@ public class PrescriptionTransform {
         .build()).collect(Collectors.toList());
   }
 
+  public static List<PrescriptionMedicationRequestDto> mapPrescriptionMedicationRequestDtos(Prescription prescription, PrescriptionDto prescriptionDto) {
+    //todo mapPrescriptionMedicationRequestDtos
+    List<PrescriptionMedicationRequestDto> prescriptionMedicationRequestDtoList = new ArrayList<>();
+    List<PrescriptionMedicationDto> prescriptionMedicationDtoList = new ArrayList<>();
+    List<PrescriptionDoseDto> prescriptionDoseDtoList = new ArrayList<>();
+    if (Objects.nonNull(prescription.getPrescriptionMedicationList())) {
+      for (PrescriptionMedication medication : prescription.getPrescriptionMedicationList()) {
+        prescriptionMedicationDtoList.add(mapPrescriptionMedicationDto(prescription, prescriptionDto, medication));
 
-  // todo need to remove
+
+
+        if (Objects.nonNull(prescription.getPrescriptionDoseList())) {
+          for (PrescriptionDose dose : prescription.getPrescriptionDoseList()) {
+            prescriptionDoseDtoList.add(mapPrescriptionDoseDto(prescription, prescriptionDto, dose));
+          }
+        }
+      }
+    }
+
+    return prescriptionMedicationRequestDtoList;
+  }
+
+  // todo need to check
   public static List<PrescriptionDoseDto> mapPrescriptionDoseDtos(Prescription prescription, PrescriptionDto prescriptionDto) {
     List<PrescriptionDoseDto> prescriptionDoseDtoList = new ArrayList<>();
     if (Objects.nonNull(prescription.getPrescriptionDoseList())) {
