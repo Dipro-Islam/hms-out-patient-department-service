@@ -1,6 +1,8 @@
 package co.egen.somch.opd.entity;
 
 
+import co.egen.somch.opd.enums.MedicationTypeEnum;
+import co.egen.somch.opd.enums.OpdLookupEnum;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -37,6 +39,10 @@ public class PrescriptionMedication extends Auditable {
 
   @Column(name = "admission_id")
   private String admissionId;
+
+  @Column(name = "medication_type")
+  @Enumerated(EnumType.STRING)
+  private MedicationTypeEnum medicationType;
 
   @Column(name = "item_id")
   private String itemId;//lookup
@@ -75,14 +81,11 @@ public class PrescriptionMedication extends Auditable {
   @Lob
   private String detailNote;
 
-  @Column(name = "mix_dose_indicator")
-  private Boolean mixDoseIndicator;
-
-  @Column(name = "mix_dose_reference_id")
-  private String mixDoseReferenceId;
-
   @Column(name = "mix_medication_sequence")
   private String mixMedicationSequence;
+
+  @Column(name = "medication_reference_id")
+  private String medicationReferenceId;
 
   @OneToMany(mappedBy = "prescriptionMedication", fetch = FetchType.LAZY)
   private List<PrescriptionMedicationDose> prescriptionMedicationDoseList;
