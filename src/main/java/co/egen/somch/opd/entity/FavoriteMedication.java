@@ -1,5 +1,6 @@
 package co.egen.somch.opd.entity;
 
+import co.egen.somch.opd.enums.MedicationTypeEnum;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -24,6 +25,10 @@ public class FavoriteMedication extends Auditable {
 	@GeneratedValue(generator = "uuid")
 	@GenericGenerator(name = "uuid", strategy = "uuid2")
 	private String id;
+
+  @Column(name = "medication_type")
+  @Enumerated(EnumType.STRING)
+  private MedicationTypeEnum medicationType;
 
   @Column(name = "item_id")
   private String itemId;//lookup
@@ -70,11 +75,11 @@ public class FavoriteMedication extends Auditable {
   @Column(name = "detail_note",length = 2000)
   private String detailNote;
 
-  @Column(name = "mix_dose_indicator")
-  private Boolean mixDoseIndicator;
+  @Column(name = "mix_medication_sequence")
+  private String mixMedicationSequence;
 
-  @Column(name = "mix_dose_reference_id")
-  private String mixDoseReferenceId;
+  @Column(name = "medication_reference_id")
+  private String medicationReferenceId;
 
   @OneToMany(mappedBy = "favoriteMedication", fetch = FetchType.LAZY)
   private List<FavoriteMedicationDose> favoriteMedicationDoseList;
