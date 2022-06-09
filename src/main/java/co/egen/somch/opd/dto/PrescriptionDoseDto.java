@@ -33,6 +33,7 @@ public class PrescriptionDoseDto {
   private String instructionName; //lookup
   private String strength;
   private String medicineNote;
+  private String doseReferenceId;
   private List<PrescriptionMedicationDoseDto> prescriptionMedicationDoseDtoList;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")

@@ -28,8 +28,7 @@ public class FavoriteDoseDto {
   private String instructionName; //lookup
   private String strength;
   private String medicineNote;
-  private Boolean mixDoseIndicator;
-  private String mixDoseReferenceId;
+  private String doseReferenceId;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime createdDate;
