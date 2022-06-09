@@ -13,6 +13,7 @@ import org.springframework.lang.NonNull;
 
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -50,7 +51,6 @@ public class PrescriptionDto {
   private Integer referredPrescriptionIndicator;
   private PrescriptionDto referredPrescriptionDto;
   private String referredPrescriptionId;
-  private String note;
   private String referredDoctorId;
   private String referredDoctorName;
   private String referredDepartmentId;
@@ -61,18 +61,19 @@ public class PrescriptionDto {
   @Enumerated(EnumType.STRING)
   private PrescriptionStatus prescriptionStatus;
 
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  @JsonFormat(pattern = "yyyy-MM-dd")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime manualPrescriptionDate;
   private String placeOfPrescription;
   private String disposalId;
   private String disposalName;
   private Integer disposalDuration;
-  private String disposalDurationId; //lookup
-  private String disposalDurationName;
+  private String disposalDurationUnitId; //lookup
+  private String disposalDurationUnitName;
+
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
-  private String followupDate;
+  private LocalDate followupDate;
   private Integer followupDuration;
   private String followupDurationUnitId;
   private String followupDurationUnitName;
@@ -89,6 +90,8 @@ public class PrescriptionDto {
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime lastModifiedDate;
+
+  private String note;
 
   private List<PrescriptionAdviceDto> prescriptionAdviceDtoList;
   private List<PrescriptionEyeDto> prescriptionEyeDtoList;

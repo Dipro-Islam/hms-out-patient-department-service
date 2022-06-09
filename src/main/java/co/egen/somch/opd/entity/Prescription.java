@@ -11,6 +11,7 @@ import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -94,10 +95,6 @@ public class Prescription extends Auditable {
   @Column(name = "referred_prescription_id", insertable = false, updatable = false)
   private String referredPrescriptionId;
 
-  @Column(name = "note")
-  @Lob
-  private String note;
-
   @Column(name = "referred_doctor_id")
   private String referredDoctorId;
 
@@ -137,16 +134,16 @@ public class Prescription extends Auditable {
   @Column(name = "disposal_duration")
   private Integer disposalDuration;
 
-  @Column(name = "disposal_duration_id")
-  private String disposalDurationId; //lookup
+  @Column(name = "disposal_duration_unit_id")
+  private String disposalDurationUnitId; //lookup
 
-  @Column(name = "disposal_duration_name")
-  private String disposalDurationName; //lookup
+  @Column(name = "disposal_duration_unit_id")
+  private String disposalDurationUnitName; //lookup
 
   @Column(name = "followup_date")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
-  private String followupDate;
+  private LocalDate followupDate;
 
   @Column(name = "followup_duration")
   private Integer followupDuration;
@@ -172,6 +169,11 @@ public class Prescription extends Auditable {
   @Column(name = "travel_history")
   @Lob
   private String travelHistory;
+
+  @Column(name = "note")
+  @Lob
+  private String note;
+
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionAdvice> prescriptionAdviceList;
