@@ -88,24 +88,24 @@ public class PrescriptionPredicateService {
     if (Objects.nonNull(searchDto.getPrescriptionStatus())) {
       builder.and(prescription.prescriptionStatus.eq(searchDto.getPrescriptionStatus()));
     }
-    if (Objects.nonNull(searchDto.getManualPrescriptionDateFrom()) && Objects.nonNull(searchDto.getManualPrescriptionDateTo())) {
+   /* if (Objects.nonNull(searchDto.getManualPrescriptionDateFrom()) && Objects.nonNull(searchDto.getManualPrescriptionDateTo())) {
       builder.and(prescription.manualPrescriptionDate.between(searchDto.getManualPrescriptionDateFrom(), searchDto.getManualPrescriptionDateTo()));
-    }
+    }*/
     if (!StringUtils.isEmpty(searchDto.getPlaceOfPrescription())) {
       builder.and(prescription.placeOfPrescription.containsIgnoreCase(searchDto.getPlaceOfPrescription()));
     }
-    if (!StringUtils.isEmpty(searchDto.getDisposal())) {
+  /*  if (!StringUtils.isEmpty(searchDto.getDisposal())) {
       builder.and(prescription.disposal.containsIgnoreCase(searchDto.getDisposal()));
-    }
+    }*/
     if (Objects.nonNull(searchDto.getDisposalDuration())) {
       builder.and(prescription.disposalDuration.eq(searchDto.getDisposalDuration()));
     }
-    if (Objects.nonNull(searchDto.getDisposalDurationUnitId())) {
+    /*if (Objects.nonNull(searchDto.getDisposalDurationUnitId())) {
       builder.and(prescription.disposalDurationUnitId.eq(searchDto.getDisposalDurationUnitId()));
     }
     if (Objects.nonNull(searchDto.getDisposalDurationUnitName())) {
       builder.and(prescription.disposalDurationUnitName.eq(searchDto.getDisposalDurationUnitName()));
-    }
+    }*/
     if (Objects.nonNull(searchDto.getFollowupDateFrom()) && Objects.nonNull(searchDto.getFollowupDateTo())) {
       builder.and(prescription.followupDate.between(searchDto.getFollowupDateFrom(), searchDto.getFollowupDateTo()));
     }

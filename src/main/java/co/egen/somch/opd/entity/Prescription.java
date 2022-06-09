@@ -116,29 +116,32 @@ public class Prescription extends Auditable {
   @Column(name = "referred_hospital_id")
   private String referredHospitalId;//lookup
 
-  @Column(name = "prescription_status")
+  @Column(name = "prescription_status", nullable = false)
   @Enumerated(EnumType.STRING)
   private PrescriptionStatus prescriptionStatus;
 
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  @JsonFormat(pattern = "yyyy-MM-dd")
   @Column(name = "manual_prescription_date")
-  private String manualPrescriptionDate;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime manualPrescriptionDate;
 
   @Column(name = "place_of_prescription")
   private String placeOfPrescription;
 
-  @Column(name = "disposal")
-  private String disposal;
+  @Column(name = "disposal_id")
+  private String disposalId;
+
+  @Column(name = "disposal_name")
+  private String disposalName;
 
   @Column(name = "disposal_duration")
   private Integer disposalDuration;
 
-  @Column(name = "disposal_duration_unit_id")
-  private String disposalDurationUnitId; //lookup
+  @Column(name = "disposal_duration_id")
+  private String disposalDurationId; //lookup
 
-  @Column(name = "disposal_duration_unit_name")
-  private String disposalDurationUnitName; //lookup
+  @Column(name = "disposal_duration_name")
+  private String disposalDurationName; //lookup
 
   @Column(name = "followup_date")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
