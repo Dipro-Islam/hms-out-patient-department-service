@@ -81,7 +81,7 @@ public class PrescriptionMedication extends Auditable {
   private String detailNote;
 
   @Column(name = "medication_sequence")
-  private String medicationSequence;
+  private Integer medicationSequence;
 
   @Column(name = "medication_reference_id")
   private String medicationReferenceId;

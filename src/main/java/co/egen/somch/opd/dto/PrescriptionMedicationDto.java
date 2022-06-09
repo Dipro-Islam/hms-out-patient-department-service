@@ -41,7 +41,7 @@ public class PrescriptionMedicationDto {
   private String routeName;
   private Boolean continueIndicator;
   private String detailNote;
-  private String medicationSequence;
+  private Integer medicationSequence;
   private String medicationReferenceId;
   private List<PrescriptionMedicationDoseDto> prescriptionMedicationDoseDtoList;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
