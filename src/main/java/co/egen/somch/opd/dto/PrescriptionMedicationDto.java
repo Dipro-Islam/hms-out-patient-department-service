@@ -1,5 +1,6 @@
 package co.egen.somch.opd.dto;
 
+import co.egen.somch.opd.enums.MedicationTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -8,6 +9,8 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -22,6 +25,8 @@ public class PrescriptionMedicationDto {
   private PrescriptionDto prescriptionDto;
   private String prescriptionId;
   private String admissionId;
+  @Enumerated(EnumType.STRING)
+  private MedicationTypeEnum medicationType;
   private String itemId;
   private String itemName;
   private String medicinePackTypeId;
@@ -34,9 +39,8 @@ public class PrescriptionMedicationDto {
   private String routeName;
   private Boolean continueIndicator;
   private String detailNote;
-  private Boolean mixDoseIndicator;
-  private String mixDoseReferenceId;
-  private String mixMedicationSequence;
+  private String medicationSequence;
+  private String medicationReferenceId;
   private List<PrescriptionMedicationDoseDto> prescriptionMedicationDoseDtoList;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")

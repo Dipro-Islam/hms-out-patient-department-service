@@ -63,12 +63,13 @@ public class PrescriptionDto {
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
-  private String manualPrescriptionDate;
+  private LocalDateTime manualPrescriptionDate;
   private String placeOfPrescription;
-  private String disposal;
+  private String disposalId;
+  private String disposalName;
   private Integer disposalDuration;
-  private String disposalDurationUnitId; //lookup
-  private String disposalDurationUnitName;
+  private String disposalDurationId; //lookup
+  private String disposalDurationName;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
   private String followupDate;
