@@ -1,6 +1,6 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.enums.MedicationTypeEnum;
+import co.egen.somch.opd.enums.MedicationType;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -25,8 +25,10 @@ public class PrescriptionMedicationDto {
   private PrescriptionDto prescriptionDto;
   private String prescriptionId;
   private String admissionId;
+
   @Enumerated(EnumType.STRING)
-  private MedicationTypeEnum medicationType;
+  private MedicationType medicationType;
+
   private String itemId;
   private String itemName;
   private String medicinePackTypeId;
