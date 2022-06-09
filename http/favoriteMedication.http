@@ -4,7 +4,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "doctorId":"doctorId1"
+  "doctorId": "doctorId1"
 }
 
 ### save 1
@@ -13,31 +13,38 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "favoriteMedicationDtoList": [
+  "favoriteMedicationDoseDtoList": [
     {
-      "itemId": "i1",
-      "itemName": "in1",
-      "doctorId": "doctorId1",
-      "mixDoseReferenceId": "1"
+      "id": "00002",
+      "favoriteMedicationId": "Temp-Medi-001",
+      "favoriteMedication": {
+        "id": "Temp-Medi-001",
+        "itemId": "Medication obj ",
+        "medicationType": "single-medi-multi-dose",
+        "medicationReferenceId": null
+      },
+      "favoriteDoseId": "Temp-Dose-002",
+      "favoriteDose": {
+        "id": "Temp-Dose-002",
+        "dosageId": "Dose obj ",
+        "doseReferenceId": "DF-1"
+      }
     },
     {
-      "itemId": "i2",
-      "itemName": "in2",
-      "doctorId": "doctorId1",
-      "mixDoseReferenceId": "1"
-    },
-    {
-      "itemId": "i3",
-      "itemName": "in3",
-      "doctorId": "doctorId1",
-      "mixDoseReferenceId": "1"
-    }
-  ],
-  "favoriteDoseDtoList": [
-    {
-      "dosageId": "d1",
-      "dosageName": "dn1",
-      "mixDoseReferenceId": "1"
+      "id": "00003",
+      "favoriteMedicationId": "Temp-Medi-001",
+      "favoriteMedication": {
+        "id": "Temp-Medi-001",
+        "itemId": "Medication obj ",
+        "medicationType": "single-medi-multi-dose",
+        "medicationReferenceId": null
+      },
+      "favoriteDoseId": "Temp-Dose-003",
+      "favoriteDose": {
+        "id": "Temp-Dose-003",
+        "dosageId": "Dose obj",
+        "doseReferenceId": "DF-1"
+      }
     }
   ]
 }
@@ -48,17 +55,22 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "favoriteMedicationDtoList": [{
-    "itemId": "i1",
-    "itemName": "in1",
-    "doctorId": "doctorId1",
-    "mixDoseReferenceId": "2"
-  }],
-  "favoriteDoseDtoList": [
+  "favoriteMedicationDoseDtoList": [
     {
-      "dosageId": "d1",
-      "dosageName": "dn1",
-      "mixDoseReferenceId": "2"
+      "id": "T-12:30:30",
+      "favoriteMedicationId": "Temp-Medi-001",
+      "favoriteMedication": {
+        "id": "Temp-Medi-001",
+        "itemId": "Medication obj ",
+        "medicationType": "single-medication-single-dose",
+        "medicationReferenceId": null
+      },
+      "favoriteDoseId": "Temp-Dose-001",
+      "favoriteDose": {
+        "id": "Temp-Dose-001",
+        "dosageId": "Dose obj ",
+        "doseReferenceId": null
+      }
     }
   ]
 }
@@ -69,33 +81,41 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "favoriteMedicationDtoList": [
+  "favoriteMedicationDoseDtoList": [
     {
-      "itemId": "i1",
-      "itemName": "in1",
-      "doctorId": "doctorId1",
-      "mixDoseReferenceId": "3"
-    }
-  ],
-  "favoriteDoseDtoList": [
-    {
-      "dosageId": "d1",
-      "dosageName": "dn1",
-      "mixDoseReferenceId": "3"
+      "id": "00004",
+      "favoriteMedicationId": "Temp-Medi-005",
+      "favoriteMedication": {
+        "id": "Temp-Medi-005",
+        "itemId": "Medication obj ",
+        "medicationType": "multi-medication-single-dose",
+        "medicationReferenceId": "MR-1"
+      },
+      "favoriteDoseId": "Temp-Dose-007",
+      "favoriteDose": {
+        "id": "Temp-Dose-007",
+        "dosageId": "Dose obj ",
+        "doseReferenceId": null
+      }
     },
     {
-      "dosageId": "d2",
-      "dosageName": "dn2",
-      "mixDoseReferenceId": "3"
-    },
-    {
-      "dosageId": "d3",
-      "dosageName": "dn3",
-      "mixDoseReferenceId": "3"
+      "id": "00005",
+      "favoriteMedicationId": "Temp-Medi-006",
+      "favoriteMedication": {
+        "id": "Temp-Medi-006",
+        "itemId": "Medication obj ",
+        "medicationType": "multi-medication-single-dose",
+        "medicationReferenceId": "MR-1"
+      },
+      "favoriteDoseId": "Temp-Dose-007",
+      "favoriteDose": {
+        "id": "Temp-Dose-007",
+        "dosageId": "Dose obj ",
+        "doseReferenceId": null
+      }
     }
   ]
 }
-
 
 
 
