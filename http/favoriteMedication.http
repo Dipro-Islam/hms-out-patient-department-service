@@ -17,14 +17,14 @@ Authorization: Bearer {{access_token}}
     {
       "id": "00002",
       "favoriteMedicationId": "Temp-Medi-001",
-      "favoriteMedication": {
+      "favoriteMedicationDto": {
         "id": "Temp-Medi-001",
         "itemId": "Medication obj ",
-        "medicationType": "single-medi-multi-dose",
+        "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
         "medicationReferenceId": null
       },
       "favoriteDoseId": "Temp-Dose-002",
-      "favoriteDose": {
+      "favoriteDoseDto": {
         "id": "Temp-Dose-002",
         "dosageId": "Dose obj ",
         "doseReferenceId": "DF-1"
@@ -33,14 +33,14 @@ Authorization: Bearer {{access_token}}
     {
       "id": "00003",
       "favoriteMedicationId": "Temp-Medi-001",
-      "favoriteMedication": {
+      "favoriteMedicationDto": {
         "id": "Temp-Medi-001",
         "itemId": "Medication obj ",
-        "medicationType": "single-medi-multi-dose",
+        "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
         "medicationReferenceId": null
       },
       "favoriteDoseId": "Temp-Dose-003",
-      "favoriteDose": {
+      "favoriteDoseDto": {
         "id": "Temp-Dose-003",
         "dosageId": "Dose obj",
         "doseReferenceId": "DF-1"
@@ -59,14 +59,14 @@ Authorization: Bearer {{access_token}}
     {
       "id": "T-12:30:30",
       "favoriteMedicationId": "Temp-Medi-001",
-      "favoriteMedication": {
+      "favoriteMedicationDto": {
         "id": "Temp-Medi-001",
         "itemId": "Medication obj ",
-        "medicationType": "single-medication-single-dose",
+        "medicationType": "SINGLE_MEDICATION_SINGLE_DOSE",
         "medicationReferenceId": null
       },
       "favoriteDoseId": "Temp-Dose-001",
-      "favoriteDose": {
+      "favoriteDoseDto": {
         "id": "Temp-Dose-001",
         "dosageId": "Dose obj ",
         "doseReferenceId": null
@@ -85,14 +85,14 @@ Authorization: Bearer {{access_token}}
     {
       "id": "00004",
       "favoriteMedicationId": "Temp-Medi-005",
-      "favoriteMedication": {
+      "favoriteMedicationDto": {
         "id": "Temp-Medi-005",
         "itemId": "Medication obj ",
-        "medicationType": "multi-medication-single-dose",
+        "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
         "medicationReferenceId": "MR-1"
       },
       "favoriteDoseId": "Temp-Dose-007",
-      "favoriteDose": {
+      "favoriteDoseDto": {
         "id": "Temp-Dose-007",
         "dosageId": "Dose obj ",
         "doseReferenceId": null
@@ -101,14 +101,14 @@ Authorization: Bearer {{access_token}}
     {
       "id": "00005",
       "favoriteMedicationId": "Temp-Medi-006",
-      "favoriteMedication": {
+      "favoriteMedicationDto": {
         "id": "Temp-Medi-006",
         "itemId": "Medication obj ",
-        "medicationType": "multi-medication-single-dose",
+        "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
         "medicationReferenceId": "MR-1"
       },
       "favoriteDoseId": "Temp-Dose-007",
-      "favoriteDose": {
+      "favoriteDoseDto": {
         "id": "Temp-Dose-007",
         "dosageId": "Dose obj ",
         "doseReferenceId": null

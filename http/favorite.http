@@ -4,7 +4,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "doctorId":"doctorId"
+  "doctorId":"doctorId1"
 }
 
 ### without gateway
@@ -17,7 +17,37 @@ Authorization: Bearer {{access_token}}
   "favoriteEnumTypeList": ["PAST_HISTORY"]
 }
 
-### save
+### without gateway
+POST http://localhost:9009/api/v1/opd/favorite/byEnumKeyList
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "favouriteItemName": "All",
+  "favoriteEnumTypeList": ["INVESTIGATION"]
+}
+
+### without gateway
+POST http://localhost:9009/api/v1/opd/favorite/byEnumKeyList
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "favouriteItemName": "Den",
+  "favoriteEnumTypeList": ["DIAGNOSIS"]
+}
+
+### without gateway
+POST http://localhost:9009/api/v1/opd/favorite/byEnumKeyList
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "favouriteItemName": "hea",
+  "favoriteEnumTypeList": ["CHIEF_COMPLAINT"]
+}
+
+### save PAST_HISTORY
 POST http://localhost:9009/api/v1/opd/favorite
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
@@ -28,9 +58,62 @@ Authorization: Bearer {{access_token}}
   "duration": 7,
   "durationUnitId": "10",
   "durationUnitName": "Day",
-  "doctorId": "doctorId",
+  "doctorId": "doctorId1",
   "departmentId": "departmentId",
   "departmentName": "departmentName",
   "favoriteType": "PAST_HISTORY"
 }
+
+### save INVESTIGATION
+POST http://localhost:9009/api/v1/opd/favorite
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "favouriteItemId":"1",
+  "favouriteItemName":"Allergy",
+  "duration": 7,
+  "durationUnitId": "10",
+  "durationUnitName": "Day",
+  "doctorId": "doctorId2",
+  "departmentId": "departmentId",
+  "departmentName": "departmentName",
+  "favoriteType": "INVESTIGATION"
+}
+
+### save DIAGNOSIS
+POST http://localhost:9009/api/v1/opd/favorite
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "favouriteItemId":"1",
+  "favouriteItemName":"Dengue fever",
+  "duration": 7,
+  "durationUnitId": "10",
+  "durationUnitName": "Day",
+  "doctorId": "doctorId3",
+  "departmentId": "departmentId",
+  "departmentName": "departmentName",
+  "favoriteType": "DIAGNOSIS"
+}
+
+### save
+POST http://localhost:9009/api/v1/opd/favorite
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "favouriteItemId":"1",
+  "favouriteItemName":"Headache",
+  "duration": 7,
+  "durationUnitId": "10",
+  "durationUnitName": "Day",
+  "doctorId": "doctorId4",
+  "departmentId": "departmentId",
+  "departmentName": "departmentName",
+  "favoriteType": "CHIEF_COMPLAINT"
+}
+
+
 

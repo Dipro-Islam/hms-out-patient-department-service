@@ -29,6 +29,7 @@ import static co.egen.somch.opd.service.transform.FavoriteDoseTransform.mapFavor
 import static co.egen.somch.opd.service.transform.FavoriteMedicationDoseTransform.mapFavoriteMedicationDose;
 import static co.egen.somch.opd.service.transform.FavoriteMedicationDoseTransform.mapFavoriteMedicationDoseDtos;
 import static co.egen.somch.opd.service.transform.FavoriteMedicationTransform.mapFavoriteMedication;
+import static co.egen.somch.opd.service.transform.FavoriteMedicationTransform.mapFavoriteMedicationDto;
 
 @Service
 @AllArgsConstructor
@@ -102,20 +103,19 @@ public class FavoriteMedicationService {
     List<FavoriteMedicationDto> favoriteMedicationDtoList = favoriteMedicationDoseDtoList.stream().map(favoriteMedicationDoseDto -> favoriteMedicationDoseDto.getFavoriteMedicationDto()).collect(Collectors.toList());
     List<FavoriteMedication> favoriteMedicationList = favoriteMedicationRepository.saveAll(favoriteMedicationDtoList.stream()
         .map(favoriteMedicationDto -> mapFavoriteMedication(favoriteMedicationDto)).collect(Collectors.toList()));
+    List<FavoriteMedicationDto> savedFavoriteMedicationDtoList = favoriteMedicationList.stream().map(favoriteMedication -> mapFavoriteMedicationDto(favoriteMedication)).collect(Collectors.toList());
 
     List<FavoriteMedicationDose> favoriteMedicationDoseList = favoriteMedicationList.stream().map(favoriteMedication -> mapFavoriteMedicationDose(favoriteMedication, favoriteDose)).collect(Collectors.toList());
     List<FavoriteMedicationDoseDto> finalFavoriteMedicationDoseDtoList = mapFavoriteMedicationDoseDtos(favoriteMedicationDoseRepository.saveAll(favoriteMedicationDoseList));
 
-    finalFavoriteMedicationDoseDtoList = finalFavoriteMedicationDoseDtoList.stream().map(favoriteMedicationDoseDto -> {
-      favoriteMedicationDtoList.stream().map(favoriteMedicationDto -> {
+    for (FavoriteMedicationDoseDto favoriteMedicationDoseDto : finalFavoriteMedicationDoseDtoList) {
+      for (FavoriteMedicationDto favoriteMedicationDto : savedFavoriteMedicationDtoList) {
         if (favoriteMedicationDoseDto.getFavoriteMedicationId().equals(favoriteMedicationDto.getId())) {
           favoriteMedicationDoseDto.setFavoriteMedicationDto(favoriteMedicationDto);
           favoriteMedicationDoseDto.setFavoriteDoseDto(favoriteDoseDto);
         }
-        return favoriteMedicationDoseDto;
-      });
-      return favoriteMedicationDoseDto;
-    }).collect(Collectors.toList());
+      }
+    }
 
     return FavoriteMedicationRequestResponseDto.builder()
         .favoriteMedicationDoseDtoList(finalFavoriteMedicationDoseDtoList)
@@ -137,16 +137,14 @@ public class FavoriteMedicationService {
     List<FavoriteMedicationDoseDto> finalFavoriteMedicationDoseDtoList = mapFavoriteMedicationDoseDtos(favoriteMedicationDoseRepository.saveAll(favoriteMedicationDoseList));
     favoriteMedicationDto.setFavoriteMedicationDoseDtoList(finalFavoriteMedicationDoseDtoList);
 
-    finalFavoriteMedicationDoseDtoList = finalFavoriteMedicationDoseDtoList.stream().map(favoriteMedicationDoseDto -> {
-      savedFavoriteDoseDtoList.stream().map(favoriteDoseDto -> {
+    for (FavoriteMedicationDoseDto favoriteMedicationDoseDto : finalFavoriteMedicationDoseDtoList) {
+      for (FavoriteDoseDto favoriteDoseDto : savedFavoriteDoseDtoList) {
         if (favoriteMedicationDoseDto.getFavoriteDoseId().equals(favoriteDoseDto.getId())) {
           favoriteMedicationDoseDto.setFavoriteMedicationDto(favoriteMedicationDto);
           favoriteMedicationDoseDto.setFavoriteDoseDto(favoriteDoseDto);
         }
-        return favoriteMedicationDoseDto;
-      });
-      return favoriteMedicationDoseDto;
-    }).collect(Collectors.toList());
+      }
+    }
 
     return FavoriteMedicationRequestResponseDto.builder()
         .favoriteMedicationDoseDtoList(finalFavoriteMedicationDoseDtoList)
@@ -170,6 +168,9 @@ public class FavoriteMedicationService {
 
     List<FavoriteMedicationDoseDto> favoriteMedicationDoseDtoList = new ArrayList<>();
     favoriteMedicationDoseDto.setId(favoriteMedicationDose.getId());
+    favoriteMedicationDoseDto.setFavoriteMedicationId(favoriteMedication.getId());
+    favoriteMedicationDoseDto.setFavoriteDoseId(favoriteDose.getId());
+
     favoriteMedicationDoseDtoList.add(favoriteMedicationDoseDto);
     favoriteMedicationDto.setFavoriteMedicationDoseDtoList(favoriteMedicationDoseDtoList);
 
