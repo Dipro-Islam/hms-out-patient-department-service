@@ -58,15 +58,15 @@ public class PrescriptionMedicationPredicateService {
     if (!StringUtils.isEmpty(searchDto.getDetailNote())) {
       builder.and(medication.detailNote.containsIgnoreCase(searchDto.getDetailNote()));
     }
-    if (Objects.nonNull(searchDto.getMixDoseIndicator())) {
+/*    if (Objects.nonNull(searchDto.getMixDoseIndicator())) {
       builder.and(medication.mixDoseIndicator.eq(searchDto.getMixDoseIndicator()));
     }
     if (!StringUtils.isEmpty(searchDto.getMixDoseReferenceId())) {
       builder.and(medication.mixDoseReferenceId.containsIgnoreCase(searchDto.getMixDoseReferenceId()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getMixMedicationSequence())) {
+    }*/
+    /*if (!StringUtils.isEmpty(searchDto.getMixMedicationSequence())) {
       builder.and(medication.mixMedicationSequence.containsIgnoreCase(searchDto.getMixMedicationSequence()));
-    }
+    }*/
 
 
     if (Objects.nonNull(searchDto.getCreatedDateFrom()) && Objects.nonNull(searchDto.getCreatedDateTo())) {

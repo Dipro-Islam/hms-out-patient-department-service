@@ -75,8 +75,8 @@ public class FavoriteMedication extends Auditable {
   @Column(name = "detail_note",length = 2000)
   private String detailNote;
 
-  @Column(name = "mix_medication_sequence")
-  private String mixMedicationSequence;
+  @Column(name = "medication_sequence")
+  private String medicationSequence;
 
   @Column(name = "medication_reference_id")
   private String medicationReferenceId;

@@ -40,7 +40,7 @@ public class PrescriptionMedication extends Auditable {
   @Column(name = "admission_id")
   private String admissionId;
 
-  @Column(name = "medication_type")
+  @Column(name = "medication_type", nullable = false)
   @Enumerated(EnumType.STRING)
   private MedicationTypeEnum medicationType;
 
@@ -81,8 +81,8 @@ public class PrescriptionMedication extends Auditable {
   @Lob
   private String detailNote;
 
-  @Column(name = "mix_medication_sequence")
-  private String mixMedicationSequence;
+  @Column(name = "medication_sequence")
+  private String medicationSequence;
 
   @Column(name = "medication_reference_id")
   private String medicationReferenceId;
