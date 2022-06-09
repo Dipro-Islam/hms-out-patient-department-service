@@ -137,7 +137,7 @@ public class Prescription extends Auditable {
   @Column(name = "disposal_duration_unit_id")
   private String disposalDurationUnitId; //lookup
 
-  @Column(name = "disposal_duration_unit_id")
+  @Column(name = "disposal_duration_unit_name")
   private String disposalDurationUnitName; //lookup
 
   @Column(name = "followup_date")
