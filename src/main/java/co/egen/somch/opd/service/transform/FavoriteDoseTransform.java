@@ -13,13 +13,12 @@ public class FavoriteDoseTransform {
         .duration(favoriteDose.getDuration())
         .durationUnitId(favoriteDose.getDurationUnitId())
         .durationUnitName(favoriteDose.getDurationUnitName())
+        .itemQuantity(favoriteDose.getItemQuantity())
         .instructionId(favoriteDose.getInstructionId())
         .instructionName(favoriteDose.getInstructionName())
-        .itemQuantity(favoriteDose.getItemQuantity())
         .strength(favoriteDose.getStrength())
         .medicineNote(favoriteDose.getMedicineNote())
-        //.mixDoseIndicator(favoriteDose.getMixDoseIndicator())
-        //.mixDoseReferenceId(favoriteDose.getMixDoseReferenceId())
+        .doseReferenceId(favoriteDose.getDoseReferenceId())
         .createdDate(favoriteDose.getCreatedDate())
         .lastModifiedDate(favoriteDose.getLastModifiedDate())
         .build();
@@ -39,8 +38,7 @@ public class FavoriteDoseTransform {
         .itemQuantity(favoriteDoseDto.getItemQuantity())
         .strength(favoriteDoseDto.getStrength())
         .medicineNote(favoriteDoseDto.getMedicineNote())
-        //.mixDoseIndicator(favoriteDoseDto.getMixDoseIndicator())
-        //.mixDoseReferenceId(favoriteDoseDto.getMixDoseReferenceId())
+        .doseReferenceId(favoriteDoseDto.getDoseReferenceId())
         .build();
   }
 }
