@@ -59,6 +59,9 @@ public class FavoriteDose extends Auditable {
   @Lob
   private String medicineNote;
 
+  @Column(name = "dose_sequence")
+  private Integer doseSequence;
+
   @Column(name = "dose_reference_id")
   private String doseReferenceId;
 
