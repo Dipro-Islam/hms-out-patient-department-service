@@ -1,6 +1,6 @@
 package co.egen.somch.opd.entity;
 
-import co.egen.somch.opd.enums.MedicationTypeEnum;
+import co.egen.somch.opd.enums.MedicationType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -28,7 +28,7 @@ public class FavoriteMedication extends Auditable {
 
   @Column(name = "medication_type")
   @Enumerated(EnumType.STRING)
-  private MedicationTypeEnum medicationType;
+  private MedicationType medicationType;
 
   @Column(name = "item_id")
   private String itemId;//lookup
