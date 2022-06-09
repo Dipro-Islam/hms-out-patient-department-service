@@ -1,7 +1,6 @@
 package co.egen.somch.opd.controller.request_dto;
 
-import co.egen.somch.opd.dto.FavoriteDoseDto;
-import co.egen.somch.opd.dto.FavoriteMedicationDto;
+import co.egen.somch.opd.dto.FavoriteMedicationDoseDto;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -16,6 +15,5 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class FavoriteMedicationRequestResponseDto {
-  private List<FavoriteMedicationDto> favoriteMedicationDtoList;
-  private List<FavoriteDoseDto> favoriteDoseDtoList;
+  private List<FavoriteMedicationDoseDto> favoriteMedicationDoseDtoList;
 }

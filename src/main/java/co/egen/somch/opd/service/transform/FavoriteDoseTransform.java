@@ -18,6 +18,7 @@ public class FavoriteDoseTransform {
         .instructionName(favoriteDose.getInstructionName())
         .strength(favoriteDose.getStrength())
         .medicineNote(favoriteDose.getMedicineNote())
+        .doseSequence(favoriteDose.getDoseSequence())
         .doseReferenceId(favoriteDose.getDoseReferenceId())
         .createdDate(favoriteDose.getCreatedDate())
         .lastModifiedDate(favoriteDose.getLastModifiedDate())
@@ -38,6 +39,7 @@ public class FavoriteDoseTransform {
         .itemQuantity(favoriteDoseDto.getItemQuantity())
         .strength(favoriteDoseDto.getStrength())
         .medicineNote(favoriteDoseDto.getMedicineNote())
+        .doseSequence(favoriteDoseDto.getDoseSequence())
         .doseReferenceId(favoriteDoseDto.getDoseReferenceId())
         .build();
   }
