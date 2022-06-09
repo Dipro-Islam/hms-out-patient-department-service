@@ -46,12 +46,12 @@ public class PrescriptionTransform {
         .referredHospitalId(prescription.getReferredHospitalId())
         .referredHospitalName(prescription.getReferredHospitalName())
         .prescriptionStatus(prescription.getPrescriptionStatus())
-        .manualPrescriptionDate(prescription.getManualPrescriptionDate())
+        //.manualPrescriptionDate(prescription.getManualPrescriptionDate())
         .placeOfPrescription(prescription.getPlaceOfPrescription())
-        .disposal(prescription.getDisposal())
+        ///.disposal(prescription.getDisposal())
         .disposalDuration(prescription.getDisposalDuration())
-        .disposalDurationUnitId(prescription.getDisposalDurationUnitId())
-        .disposalDurationUnitName(prescription.getDisposalDurationUnitName())
+        //.disposalDurationUnitId(prescription.getDisposalDurationUnitId())
+        //.disposalDurationUnitName(prescription.getDisposalDurationUnitName())
         .followupDate(prescription.getFollowupDate())
         .followupDuration(prescription.getFollowupDuration())
         .followupDurationUnitId(prescription.getFollowupDurationUnitId())
@@ -93,12 +93,12 @@ public class PrescriptionTransform {
         .referredHospitalId(prescriptionDto.getReferredHospitalId())
         .referredHospitalName(prescriptionDto.getReferredHospitalName())
         .prescriptionStatus(prescriptionDto.getPrescriptionStatus())
-        .manualPrescriptionDate(prescriptionDto.getManualPrescriptionDate())
+        //.manualPrescriptionDate(prescriptionDto.getManualPrescriptionDate())
         .placeOfPrescription(prescriptionDto.getPlaceOfPrescription())
-        .disposal(prescriptionDto.getDisposal())
+        //.disposal(prescriptionDto.getDisposal())
         .disposalDuration(prescriptionDto.getDisposalDuration())
-        .disposalDurationUnitId(prescriptionDto.getDisposalDurationUnitId())
-        .disposalDurationUnitName(prescriptionDto.getDisposalDurationUnitName())
+        //.disposalDurationUnitId(prescriptionDto.getDisposalDurationUnitId())
+        //.disposalDurationUnitName(prescriptionDto.getDisposalDurationUnitName())
         .followupDate(prescriptionDto.getFollowupDate())
         .followupDuration(prescriptionDto.getFollowupDuration())
         .followupDurationUnitId(prescriptionDto.getFollowupDurationUnitId())
@@ -136,12 +136,12 @@ public class PrescriptionTransform {
     prescription.setReferredHospitalId(prescriptionDto.getReferredHospitalId());
     prescription.setReferredHospitalName(prescriptionDto.getReferredHospitalName());
     prescription.setPrescriptionStatus(prescriptionDto.getPrescriptionStatus());
-    prescription.setManualPrescriptionDate(prescriptionDto.getManualPrescriptionDate());
+    //prescription.setManualPrescriptionDate(prescriptionDto.getManualPrescriptionDate());
     prescription.setPlaceOfPrescription(prescriptionDto.getPlaceOfPrescription());
-    prescription.setDisposal(prescriptionDto.getDisposal());
+    //prescription.setDisposal(prescriptionDto.getDisposal());
     prescription.setDisposalDuration(prescriptionDto.getDisposalDuration());
-    prescription.setDisposalDurationUnitId(prescriptionDto.getDisposalDurationUnitId());
-    prescription.setDisposalDurationUnitName(prescriptionDto.getDisposalDurationUnitName());
+    //prescription.setDisposalDurationUnitId(prescriptionDto.getDisposalDurationUnitId());
+    //prescription.setDisposalDurationUnitName(prescriptionDto.getDisposalDurationUnitName());
     prescription.setFollowupDate(prescriptionDto.getFollowupDate());
     prescription.setFollowupDuration(prescriptionDto.getFollowupDuration());
     prescription.setFollowupDurationUnitId(prescriptionDto.getFollowupDurationUnitId());
