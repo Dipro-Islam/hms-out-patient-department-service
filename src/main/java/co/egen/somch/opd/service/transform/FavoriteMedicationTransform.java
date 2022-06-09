@@ -22,8 +22,8 @@ public class FavoriteMedicationTransform {
         .detailNote(favoriteMedication.getDetailNote())
         .medicinePackTypeId(favoriteMedication.getMedicinePackTypeId())
         .medicinePackTypeName(favoriteMedication.getMedicinePackTypeName())
-        .mixDoseIndicator(favoriteMedication.getMixDoseIndicator())
-        .mixDoseReferenceId(favoriteMedication.getMixDoseReferenceId())
+        //.mixDoseIndicator(favoriteMedication.getMixDoseIndicator())
+       //.mixDoseReferenceId(favoriteMedication.getMixDoseReferenceId())
         .createdDate(favoriteMedication.getCreatedDate())
         .lastModifiedDate(favoriteMedication.getLastModifiedDate())
         .build();
@@ -47,8 +47,8 @@ public class FavoriteMedicationTransform {
         .detailNote(favoriteMedicationDto.getDetailNote())
         .medicinePackTypeId(favoriteMedicationDto.getMedicinePackTypeId())
         .medicinePackTypeName(favoriteMedicationDto.getMedicinePackTypeName())
-        .mixDoseIndicator(favoriteMedicationDto.getMixDoseIndicator())
-        .mixDoseReferenceId(favoriteMedicationDto.getMixDoseReferenceId())
+        //.mixDoseIndicator(favoriteMedicationDto.getMixDoseIndicator())
+        //.mixDoseReferenceId(favoriteMedicationDto.getMixDoseReferenceId())
         .build();
   }
 }
