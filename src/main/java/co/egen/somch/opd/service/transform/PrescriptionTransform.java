@@ -674,6 +674,7 @@ public class PrescriptionTransform {
   public static PrescriptionDose mapPrescriptionDose(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionDoseDto doseDto) {
     return PrescriptionDose.builder()
         .prescription(prescription)
+        .prescriptionId(prescription.getId())
         .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
         .admissionId(doseDto.getAdmissionId())
         .dosageId(doseDto.getDosageId())
@@ -687,6 +688,7 @@ public class PrescriptionTransform {
         .instructionName(doseDto.getInstructionName())
         .strength(doseDto.getStrength())
         .medicineNote(doseDto.getMedicineNote())
+        .doseReferenceId(doseDto.getDoseReferenceId())
         .prescriptionMedicationDoseList(mapPrescriptionMedicationDoses(doseDto))
         .build();
   }
@@ -694,8 +696,10 @@ public class PrescriptionTransform {
   public static PrescriptionMedication mapPrescriptionMedication(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionMedicationDto medicationDto) {
     return PrescriptionMedication.builder()
         .prescription(prescription)
+        .prescriptionId(prescription.getId())
         .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
         .admissionId(medicationDto.getAdmissionId())
+        .medicationType(medicationDto.getMedicationType())
         .itemId(medicationDto.getItemId())
         .itemName(medicationDto.getItemName())
         .medicinePackTypeId(medicationDto.getMedicinePackTypeId())
@@ -708,9 +712,8 @@ public class PrescriptionTransform {
         .routeName(medicationDto.getRouteName())
         .continueIndicator(medicationDto.getContinueIndicator())
         .detailNote(medicationDto.getDetailNote())
-        //.mixDoseIndicator(medicationDto.getMixDoseIndicator())
-        //.mixDoseReferenceId(medicationDto.getMixDoseReferenceId())
-        //.mixMedicationSequence(medicationDto.getMixMedicationSequence())
+        .medicationSequence(medicationDto.getMedicationSequence())
+        .medicationReferenceId(medicationDto.getMedicationReferenceId())
         .prescriptionMedicationDoseList(mapPrescriptionMedicationDoses(medicationDto))
         .build();
   }
@@ -731,6 +734,7 @@ public class PrescriptionTransform {
         .prescriptionDto(prescriptionDto)
         .prescriptionNcId(prescription.getPrescriptionNcId())
         .admissionId(medication.getAdmissionId())
+        .medicationType(medication.getMedicationType())
         .itemId(medication.getItemId())
         .itemName(medication.getItemName())
         .medicinePackTypeId(medication.getMedicinePackTypeId())
@@ -743,9 +747,8 @@ public class PrescriptionTransform {
         .routeName(medication.getRouteName())
         .continueIndicator(medication.getContinueIndicator())
         .detailNote(medication.getDetailNote())
-        //.mixDoseIndicator(medication.getMixDoseIndicator())
-        //.mixDoseReferenceId(medication.getMixDoseReferenceId())
-        //.mixMedicationSequence(medication.getMixMedicationSequence())
+        .medicationSequence(medication.getMedicationSequence())
+        .medicationReferenceId(medication.getMedicationReferenceId())
         .prescriptionMedicationDoseDtoList(mapPrescriptionMedicationDoseDtos(medication))
         .createdDate(medication.getCreatedDate())
         .lastModifiedDate(medication.getLastModifiedDate())
@@ -770,6 +773,7 @@ public class PrescriptionTransform {
         .instructionName(dose.getInstructionName())
         .strength(dose.getStrength())
         .medicineNote(dose.getMedicineNote())
+        .doseReferenceId(dose.getDoseReferenceId())
         .prescriptionMedicationDoseDtoList(mapPrescriptionMedicationDoseDtos(dose))
         .createdDate(dose.getCreatedDate())
         .lastModifiedDate(dose.getLastModifiedDate())

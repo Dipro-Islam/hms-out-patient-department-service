@@ -19,6 +19,8 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.persistence.EntityManager;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.predicate.FavoriteMedicationPredicateService.getFavoriteMedicationPredicate;
@@ -93,8 +95,17 @@ public class FavoriteMedicationService {
   }
 
   private FavoriteMedicationRequestResponseDto prepareFavoriteMedicationRequestDtoWithMultipleMedication(List<FavoriteMedicationDto> favoriteMedicationDtoList, List<FavoriteDoseDto> favoriteDoseDtoList) {
+    String referenceId = UUID.randomUUID().toString();
     FavoriteDoseDto favoriteDoseDto = favoriteDoseDtoList.get(0);
+    favoriteDoseDto.setDoseReferenceId(referenceId);
     FavoriteDose favoriteDose = favoriteDoseRepository.save(mapFavoriteDose(favoriteDoseDto));
+    AtomicInteger i = new AtomicInteger(0);
+    favoriteMedicationDtoList = favoriteMedicationDtoList.stream().map(favoriteMedicationDto -> {
+          favoriteMedicationDto.setMedicationSequence(i.getAndIncrement());
+          favoriteMedicationDto.setMedicationReferenceId(referenceId);
+          return favoriteMedicationDto;
+        }
+    ).collect(Collectors.toList());
     List<FavoriteMedication> favoriteMedicationList = favoriteMedicationRepository.saveAll(favoriteMedicationDtoList.stream()
         .map(favoriteMedicationDto -> mapFavoriteMedication(favoriteMedicationDto)).collect(Collectors.toList()));
     List<FavoriteMedicationDose> favoriteMedicationDoseList = favoriteMedicationList.stream().map(favoriteMedication -> mapFavoriteMedicationDose(favoriteMedication, favoriteDose)).collect(Collectors.toList());
@@ -114,7 +125,10 @@ public class FavoriteMedicationService {
   }
 
   private FavoriteMedicationRequestResponseDto prepareFavoriteMedicationRequestDtoWithMultipleDose(List<FavoriteMedicationDto> favoriteMedicationDtoList, List<FavoriteDoseDto> favoriteDoseDtoList) {
+    String referenceId = UUID.randomUUID().toString();
     FavoriteMedicationDto favoriteMedicationDto = favoriteMedicationDtoList.get(0);
+    favoriteMedicationDto.setMedicationSequence(1);
+    favoriteMedicationDto.setMedicationReferenceId(referenceId);
     FavoriteMedication favoriteMedication = favoriteMedicationRepository.save(mapFavoriteMedication(favoriteMedicationDto));
     List<FavoriteDose> favoriteDoseList = favoriteDoseRepository.saveAll(
         favoriteDoseDtoList.stream().map(doseDto -> mapFavoriteDose(doseDto)).collect(Collectors.toList()));
@@ -152,6 +166,4 @@ public class FavoriteMedicationService {
         .favoriteDoseDtoList(favoriteDoseDtoList)
         .build();
   }
-
-
 }

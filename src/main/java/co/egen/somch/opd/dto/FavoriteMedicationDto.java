@@ -38,7 +38,7 @@ public class FavoriteMedicationDto {
   private String routeName;
   private Boolean continueIndicator;
   private String detailNote;
-  private String medicationSequence;
+  private Integer medicationSequence;
   private String medicationReferenceId;
   private List<FavoriteMedicationDoseDto> favoriteMedicationDoseDtoList;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
