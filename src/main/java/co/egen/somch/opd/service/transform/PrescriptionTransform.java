@@ -1,6 +1,5 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.opd.controller.request_dto.PrescriptionMedicationRequestDto;
 import co.egen.somch.opd.dto.*;
 import co.egen.somch.opd.entity.*;
 
@@ -70,7 +69,7 @@ public class PrescriptionTransform {
     return Prescription.builder()
         .id(prescriptionDto.getId())
         .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
-        .appointmentId(prescriptionDto.getAppointmentId())
+        //.appointment(prescriptionDto.getAppointment())
         .appointmentNcId(prescriptionDto.getAppointmentNcId())
         .prescriptionDate(prescriptionDto.getPrescriptionDate())
         .prescribedById(prescriptionDto.getPrescribedById())
@@ -710,7 +709,7 @@ public class PrescriptionTransform {
         .brandName(medicationDto.getBrandName())
         .routeId(medicationDto.getRouteId())
         .routeName(medicationDto.getRouteName())
-        .continueIndicator(medicationDto.getContinueIndicator())
+        //.continueIndicator(medicationDto.getContinueIndicator())
         .detailNote(medicationDto.getDetailNote())
         .medicationSequence(medicationDto.getMedicationSequence())
         .medicationReferenceId(medicationDto.getMedicationReferenceId())
@@ -745,7 +744,7 @@ public class PrescriptionTransform {
         .brandName(medication.getBrandName())
         .routeId(medication.getRouteId())
         .routeName(medication.getRouteName())
-        .continueIndicator(medication.getContinueIndicator())
+        //.continueIndicator(medication.getContinueIndicator())
         .detailNote(medication.getDetailNote())
         .medicationSequence(medication.getMedicationSequence())
         .medicationReferenceId(medication.getMedicationReferenceId())
@@ -796,7 +795,7 @@ public class PrescriptionTransform {
         .build()).collect(Collectors.toList());
   }
 
-  public static List<PrescriptionMedicationRequestDto> mapPrescriptionMedicationRequestDtos(Prescription prescription, PrescriptionDto prescriptionDto) {
+/*  public static List<PrescriptionMedicationRequestDto> mapPrescriptionMedicationRequestDtos(Prescription prescription, PrescriptionDto prescriptionDto) {
     //todo mapPrescriptionMedicationRequestDtos
     List<PrescriptionMedicationRequestDto> prescriptionMedicationRequestDtoList = new ArrayList<>();
     List<PrescriptionMedicationDto> prescriptionMedicationDtoList = new ArrayList<>();
@@ -816,7 +815,7 @@ public class PrescriptionTransform {
     }
 
     return prescriptionMedicationRequestDtoList;
-  }
+  }*/
 
   // todo need to check
   public static List<PrescriptionDoseDto> mapPrescriptionDoseDtos(Prescription prescription, PrescriptionDto prescriptionDto) {

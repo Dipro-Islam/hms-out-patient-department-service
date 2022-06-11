@@ -78,6 +78,9 @@ public class PrescriptionDose extends Auditable {
   @Column(name = "dose_reference_id")
   private String doseReferenceId;
 
+  @Column(name = "continue_indicator")
+  private Boolean continueIndicator;
+
   @OneToMany(mappedBy = "prescriptionDose", fetch = FetchType.LAZY)
   private List<PrescriptionMedicationDose> prescriptionMedicationDoseList;
 

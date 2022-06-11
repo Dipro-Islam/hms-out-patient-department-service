@@ -52,9 +52,9 @@ public class PrescriptionMedicationPredicateService {
     if (!StringUtils.isEmpty(searchDto.getRouteName())) {
       builder.and(medication.routeName.containsIgnoreCase(searchDto.getRouteName()));
     }
-    if (Objects.nonNull(searchDto.getContinueIndicator())) {
+/*    if (Objects.nonNull(searchDto.getContinueIndicator())) {
       builder.and(medication.continueIndicator.eq(searchDto.getContinueIndicator()));
-    }
+    }*/
     if (!StringUtils.isEmpty(searchDto.getDetailNote())) {
       builder.and(medication.detailNote.containsIgnoreCase(searchDto.getDetailNote()));
     }

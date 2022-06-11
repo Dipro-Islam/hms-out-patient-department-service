@@ -1,6 +1,5 @@
 package co.egen.somch.opd.dto;
 
-import co.egen.somch.opd.controller.request_dto.PrescriptionMedicationRequestDto;
 import co.egen.somch.opd.enums.PrescriptionStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
@@ -11,6 +10,7 @@ import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.lang.NonNull;
 
+import javax.persistence.Column;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import java.time.LocalDate;
@@ -41,16 +41,23 @@ public class PrescriptionDto {
   private String patientId;
   private String patientRegId;
   private String patientName;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate dob;
+  private String genderName;
   private String departmentId;
   private String departmentName;
   private String roomId;
   private String roomName;
+
   private Integer continueIndicator;
   private PrescriptionDto prescriptionContinueDto;
   private String prescriptionContinueId;
+
   private Integer referredPrescriptionIndicator;
   private PrescriptionDto referredPrescriptionDto;
   private String referredPrescriptionId;
+
   private String referredDoctorId;
   private String referredDoctorName;
   private String referredDepartmentId;
@@ -58,13 +65,7 @@ public class PrescriptionDto {
   private String referredHospitalId;
   private String referredHospitalName;
 
-  @Enumerated(EnumType.STRING)
-  private PrescriptionStatus prescriptionStatus;
 
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime manualPrescriptionDate;
-  private String placeOfPrescription;
   private String disposalId;
   private String disposalName;
   private Integer disposalDuration;
@@ -83,6 +84,18 @@ public class PrescriptionDto {
   private String personalHistory;
   private String travelHistory;
 
+  private String note;
+
+
+  @Enumerated(EnumType.STRING)
+  private PrescriptionStatus prescriptionStatus;
+
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime manualPrescriptionDate;
+  private String placeOfPrescription;
+
+
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime createdDate;
@@ -90,8 +103,6 @@ public class PrescriptionDto {
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime lastModifiedDate;
-
-  private String note;
 
   private List<PrescriptionAdviceDto> prescriptionAdviceDtoList;
   private List<PrescriptionEyeDto> prescriptionEyeDtoList;
@@ -103,7 +114,10 @@ public class PrescriptionDto {
   private List<PrescriptionDoseDto> prescriptionDoseDtoList;
   private List<PrescriptionInvestigationDto> prescriptionInvestigationDtoList;
   private List<PrescriptionMedicationDto> prescriptionMedicationDtoList;
-  private List<PrescriptionMedicationRequestDto> prescriptionMedicationRequestDtoList;
   private List<PrescriptionPastHistoryDto> prescriptionPastHistoryDtoList;
   private List<PrescriptionProcedureDto> prescriptionProcedureDtoList;
+
+  private List<PrescriptionMedicationDoseDto> prescriptionMedicationDoseDtoList;
+
+
 }
