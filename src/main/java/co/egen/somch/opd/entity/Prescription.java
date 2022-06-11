@@ -63,6 +63,14 @@ public class Prescription extends Auditable {
   @Column(name = "patient_name")
   private String patientName;
 
+  @Column(name = "dob")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate dob;
+
+  @Column(name = "gender")
+  private String genderName;
+
   @Column(name = "department_id")
   private String departmentId;
 
@@ -113,18 +121,6 @@ public class Prescription extends Auditable {
   @Column(name = "referred_hospital_id")
   private String referredHospitalId;//lookup
 
-  @Column(name = "prescription_status", nullable = false)
-  @Enumerated(EnumType.STRING)
-  private PrescriptionStatus prescriptionStatus;
-
-  @Column(name = "manual_prescription_date")
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime manualPrescriptionDate;
-
-  @Column(name = "place_of_prescription")
-  private String placeOfPrescription;
-
   @Column(name = "disposal_id")
   private String disposalId;
 
@@ -174,6 +170,17 @@ public class Prescription extends Auditable {
   @Lob
   private String note;
 
+  @Column(name = "prescription_status", nullable = false)
+  @Enumerated(EnumType.STRING)
+  private PrescriptionStatus prescriptionStatus;
+
+  @Column(name = "manual_prescription_date")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime manualPrescriptionDate;
+
+  @Column(name = "place_of_prescription")
+  private String placeOfPrescription;
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionAdvice> prescriptionAdviceList;
