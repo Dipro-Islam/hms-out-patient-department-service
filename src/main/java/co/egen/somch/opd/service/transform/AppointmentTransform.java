@@ -39,6 +39,7 @@ public class AppointmentTransform {
                 .roomName(appointment.getRoomName())
                 .createdDate(appointment.getCreatedDate())
                 .lastModifiedDate(appointment.getLastModifiedDate())
+                .patientId(patientRegInfoDto.getId())
                 .patientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
                 .patientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
                 .phoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())

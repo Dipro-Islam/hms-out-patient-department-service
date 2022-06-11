@@ -12,13 +12,14 @@ import java.util.List;
 public enum OpdLookupEnum {
     //todo: if update this please update the value in Frontend enum as well
 
-  CHIEF_COMPLAINT ("chief complaint", null),
-  DURATION ("duration", null),
-  CLINICAL_HISTORY ("clinical history", null),
-  ALLERGY_SEVERITY ("allergy severity", null),
-  PACK_TYPE("pack type", null),
-  DISPOSAL ("disposal", null),
-  INSTRUCTION ("instruction", null);
+  CHIEF_COMPLAINT ("Chief complaint", null),
+  DURATION ("Duration", null),
+  CLINICAL_HISTORY ("Clinical history", null),
+  ALLERGY_SEVERITY ("Allergy severity", null),
+  PACK_TYPE("Pack type", null),
+  DISPOSAL ("Disposal", null),
+  INSTRUCTION ("Instruction", null),
+  REFERRED_HOSPITAL ("Referred Hospital", null);
 
     private final String value;
     private final String parentKey;
