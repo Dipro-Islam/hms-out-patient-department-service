@@ -50,6 +50,7 @@ public class Ticket extends Auditable {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate ticketDate;
 
+  //todo add patient primary key, remove patient ncid, phonenumber
   @Column(name = "patient_reg_id")
   private String patientRegId;
 

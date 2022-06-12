@@ -1,7 +1,6 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.utill.StringUtil;
-import co.egen.somch.opd.controller.request_dto.PrescriptionMedicationRequestDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.dto.PrescriptionDoseDto;
 import co.egen.somch.opd.dto.PrescriptionDto;
@@ -24,7 +23,6 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.persistence.EntityManager;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -186,7 +184,7 @@ public class PrescriptionService {
   }
 
   private Prescription createPrescription(PrescriptionDto prescriptionDto) {
-    prescriptionDto.setPrescriptionNcId(generatePrescriptionNcId());
+    prescriptionDto.setPrescriptionNcId(this.generatePrescriptionNcId());
     Prescription prescription = mapPrescription(prescriptionDto);
     return prescriptionRepository.save(prescription);
   }
@@ -219,12 +217,12 @@ public class PrescriptionService {
     if (Objects.nonNull(prescriptionDto.getPrescriptionProcedureDtoList())) {
       prescription.setPrescriptionProcedureList(prescriptionProcedureRepository.saveAll(mapPrescriptionProcedures(prescription, prescriptionDto)));
     }
-    if (Objects.nonNull(prescriptionDto.getPrescriptionMedicationRequestDtoList())) {
+    /*if (Objects.nonNull(prescriptionDto.getPrescriptionMedicationRequestDtoList())) {
       savePrescriptionMedication(prescription, prescriptionDto);
-    }
+    }*/
   }
 
-  private void savePrescriptionMedication(Prescription prescription, PrescriptionDto prescriptionDto) {
+/*  private void savePrescriptionMedication(Prescription prescription, PrescriptionDto prescriptionDto) {
     for (PrescriptionMedicationRequestDto prescriptionMedicationRequestDto : prescriptionDto.getPrescriptionMedicationRequestDtoList()) {
       List<PrescriptionMedicationDto> prescriptionMedicationDtoList = prescriptionMedicationRequestDto.getPrescriptionMedicationDtoList();
       List<PrescriptionDoseDto> prescriptionDoseDtoList = prescriptionMedicationRequestDto.getPrescriptionDoseDtoList();
@@ -236,7 +234,7 @@ public class PrescriptionService {
         preparePrescriptionMedicationRequestDtoWithMultipleDose(prescription, prescriptionDto, prescriptionMedicationDtoList, prescriptionDoseDtoList);
       }
     }
-  }
+  }*/
 
   private void preparePrescriptionMedicationRequestDtoWithMultipleMedication(Prescription prescription, PrescriptionDto prescriptionDto, List<PrescriptionMedicationDto> prescriptionMedicationDtoList, List<PrescriptionDoseDto> prescriptionDoseDtoList) {
     PrescriptionDoseDto prescriptionDoseDto = prescriptionDoseDtoList.get(0);

@@ -39,14 +39,16 @@ public class PrescriptionMedicationDto {
   private String brandName;
   private String routeId;
   private String routeName;
-  private Boolean continueIndicator;
   private String detailNote;
   private Integer medicationSequence;
   private String medicationReferenceId;
+
   private List<PrescriptionMedicationDoseDto> prescriptionMedicationDoseDtoList;
+
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime createdDate;
+
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime lastModifiedDate;

@@ -44,10 +44,10 @@ public class PrescriptionMedication extends Auditable {
   private MedicationType medicationType;
 
   @Column(name = "item_id")
-  private String itemId;//lookup
+  private String itemId;//lookup todo need to remove
 
   @Column(name = "item_name")
-  private String itemName;//lookup
+  private String itemName;//lookup todo need to remove
 
   @Column(name = "medicine_pack_type_id")
   private String medicinePackTypeId;
@@ -72,9 +72,6 @@ public class PrescriptionMedication extends Auditable {
 
   @Column(name = "route_name")
   private String routeName;
-
-  @Column(name = "continue_indicator")
-  private Boolean continueIndicator;
 
   @Column(name = "detail_note")
   @Lob

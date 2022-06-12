@@ -22,9 +22,9 @@ public class PrescriptionDoseDto {
   private String prescriptionId;
   private String prescriptionNcId;
   private String admissionId;
+  private String dosageQuantity;
   private String dosageId;
   private String dosageName;
-  private String dosageQuantity;
   private Integer duration;
   private String durationUnitId; //lookup
   private String durationUnitName; //lookup
@@ -35,10 +35,14 @@ public class PrescriptionDoseDto {
   private String medicineNote;
   private Integer doseSequence;
   private String doseReferenceId;
+  private Boolean continueIndicator;
+
   private List<PrescriptionMedicationDoseDto> prescriptionMedicationDoseDtoList;
+
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime createdDate;
+
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime lastModifiedDate;

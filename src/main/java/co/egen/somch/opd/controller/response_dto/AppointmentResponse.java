@@ -59,6 +59,7 @@ public class AppointmentResponse {
     private LocalDateTime lastModifiedDate;
 
     //patient info
+    private String patientId;
     private String patientRegId;
     private String patientName;
     private String phoneNumber;
