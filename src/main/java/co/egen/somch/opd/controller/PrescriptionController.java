@@ -36,6 +36,7 @@ public class PrescriptionController {
           //todo: need to rewrite the service. value is fixed now. need employee id form security.
       System.out.println(principal.getName());
       prescriptionDto.setPrescribedById(principal.getName());
+      prescriptionDto.setPrescribedByName("Doctor Name");
 
       return responseFactory.saveResponse(
           "prescription save success", prescriptionService.savePrescription(prescriptionDto));
@@ -43,6 +44,7 @@ public class PrescriptionController {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
     } catch (Exception e) {
+      e.printStackTrace();
       log.error("Error in save prescription {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
