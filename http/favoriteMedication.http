@@ -20,6 +20,7 @@ Authorization: Bearer {{access_token}}
       "favoriteMedicationDto": {
         "id": "Temp-Medi-001",
         "itemId": "Medication obj ",
+        "doctorId": "doctorId1",
         "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
         "medicationReferenceId": null
       },
@@ -36,6 +37,7 @@ Authorization: Bearer {{access_token}}
       "favoriteMedicationDto": {
         "id": "Temp-Medi-001",
         "itemId": "Medication obj ",
+        "doctorId": "doctorId1",
         "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
         "medicationReferenceId": null
       },
@@ -62,6 +64,7 @@ Authorization: Bearer {{access_token}}
       "favoriteMedicationDto": {
         "id": "Temp-Medi-001",
         "itemId": "Medication obj ",
+        "doctorId": "doctorId1",
         "medicationType": "SINGLE_MEDICATION_SINGLE_DOSE",
         "medicationReferenceId": null
       },
@@ -88,6 +91,7 @@ Authorization: Bearer {{access_token}}
       "favoriteMedicationDto": {
         "id": "Temp-Medi-005",
         "itemId": "Medication obj ",
+        "doctorId": "doctorId1",
         "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
         "medicationReferenceId": "MR-1"
       },
@@ -104,6 +108,7 @@ Authorization: Bearer {{access_token}}
       "favoriteMedicationDto": {
         "id": "Temp-Medi-006",
         "itemId": "Medication obj ",
+        "doctorId": "doctorId1",
         "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
         "medicationReferenceId": "MR-1"
       },
