@@ -12,7 +12,6 @@ import org.springframework.format.annotation.DateTimeFormat;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Data
 @Builder
@@ -42,7 +41,6 @@ public class FavoriteMedicationDto {
   private String detailNote;
   private Integer medicationSequence;
   private String medicationReferenceId;
-  private List<FavoriteMedicationDoseDto> favoriteMedicationDoseDtoList;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime createdDate;
