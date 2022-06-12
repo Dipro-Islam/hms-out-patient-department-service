@@ -1,5 +1,6 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.FavoriteSearchDto;
 import co.egen.somch.opd.controller.response_dto.FavoriteByLookupEnumResponse;
 import co.egen.somch.opd.dto.FavoriteDto;
@@ -28,10 +29,15 @@ public class FavoriteService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
   private final FavoriteRepository favoriteRepository;
+  private final CurrentEmployeeProvider currentEmployeeProvider;
 
   @Transactional
   public FavoriteDto saveFavorite(FavoriteDto favoriteDto) {
     Favorite favorite = mapFavorite(favoriteDto);
+    System.out.println(currentEmployeeProvider.getCurrentEmployee().getUserId());
+    System.out.println(currentEmployeeProvider.getCurrentEmployee().getEmail());
+    System.out.println(currentEmployeeProvider.getCurrentEmployee().getUsername());
+    favorite.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
     return mapFavoriteDto(favoriteRepository.save(favorite));
   }
 

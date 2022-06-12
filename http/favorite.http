@@ -58,7 +58,6 @@ Authorization: Bearer {{access_token}}
   "duration": 7,
   "durationUnitId": "10",
   "durationUnitName": "Day",
-  "doctorId": "doctorId1",
   "departmentId": "departmentId",
   "departmentName": "departmentName",
   "favoriteType": "PAST_HISTORY"
