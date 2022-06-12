@@ -5,6 +5,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.FavoriteMedicationRequestResponseDto;
 import co.egen.somch.opd.controller.request_dto.FavoriteMedicationSearchDto;
+import co.egen.somch.opd.dto.FavoriteMedicationDoseDto;
 import co.egen.somch.opd.service.FavoriteMedicationService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -45,7 +46,7 @@ public class FavoriteMedicationController {
 
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<FavoriteMedicationRequestResponseDto>>> searchFavorite(@RequestBody FavoriteMedicationSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<FavoriteMedicationDoseDto>>> searchFavorite(@RequestBody FavoriteMedicationSearchDto searchDto) {
     try {
       return responseFactory.getResponse(favoriteMedicationService.searchFavoriteMedicationList(searchDto));
     } catch (Exception e) {
