@@ -21,8 +21,6 @@ public class FavoriteTransform {
         .departmentId(favorite.getDepartmentId())
         .departmentName(favorite.getDepartmentName())
         .favoriteType(favorite.getFavoriteType())
-        .createdDate(favorite.getCreatedDate())
-        .lastModifiedDate(favorite.getLastModifiedDate())
         .build();
   }
 

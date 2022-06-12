@@ -1,3 +1,31 @@
+### save PAST_HISTORY
+POST http://localhost:9009/api/v1/opd/favorite
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "favouriteItemId":"1",
+  "favouriteItemName":"Diabetics",
+  "duration": 7,
+  "durationUnitId": "10",
+  "durationUnitName": "Day",
+  "departmentId": "departmentId",
+  "departmentName": "departmentName",
+  "favoriteType": "PAST_HISTORY"
+}
+
+### save PAST_HISTORY
+POST http://localhost:9009/api/v1/opd/favorite
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "favouriteItemId":"42",
+  "favouriteItemName":"fever",
+  "favoriteType":"CLINICAL_HISTORY"
+}
+
+
 ###
 POST http://localhost:9009/api/v1/opd/favorite/search
 Content-Type: application/json
@@ -47,21 +75,6 @@ Authorization: Bearer {{access_token}}
   "favoriteEnumTypeList": ["CHIEF_COMPLAINT"]
 }
 
-### save PAST_HISTORY
-POST http://localhost:9009/api/v1/opd/favorite
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
-
-{
-  "favouriteItemId":"1",
-  "favouriteItemName":"Diabetics",
-  "duration": 7,
-  "durationUnitId": "10",
-  "durationUnitName": "Day",
-  "departmentId": "departmentId",
-  "departmentName": "departmentName",
-  "favoriteType": "PAST_HISTORY"
-}
 
 ### save INVESTIGATION
 POST http://localhost:9009/api/v1/opd/favorite

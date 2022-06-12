@@ -11,32 +11,32 @@ import java.util.List;
 
 public enum OpdLookupEnum {
     //todo: if update this please update the value in Frontend enum as well
-
-  CHIEF_COMPLAINT ("Chief complaint", null),
-  DURATION ("Duration", null),
-  CLINICAL_HISTORY ("Clinical history", null),
-  ALLERGY_SEVERITY ("Allergy severity", null),
-  PACK_TYPE("Pack type", null),
-  DISPOSAL ("Disposal", null),
-  INSTRUCTION ("Instruction", null),
-  REFERRED_HOSPITAL ("Referred Hospital", null);
-
+    
+    CHIEF_COMPLAINT ("Chief complaint", null),
+    DURATION ("Duration", null),
+    CLINICAL_HISTORY ("Clinical history", null),
+    ALLERGY_SEVERITY ("Allergy severity", null),
+    PACK_TYPE("Pack type", null),
+    DISPOSAL ("Disposal", null),
+    INSTRUCTION ("Instruction", null),
+    REFERRED_HOSPITAL ("Referred Hospital", null);
+    
     private final String value;
     private final String parentKey;
-
+    
     OpdLookupEnum(String value, String parentKey) {
         this.value = value;
         this.parentKey = parentKey;
     }
-
+    
     public String getValue() {
         return value;
     }
-
+    
     public String getParentKey() {
         return parentKey;
     }
-
+    
     public static OpdLookupEnum getEnumByKey(String key) {
         for (OpdLookupEnum item : OpdLookupEnum.values()) {
             if (item.toString().equals(key)) {
@@ -45,7 +45,7 @@ public enum OpdLookupEnum {
         }
         throw new InvalidEnumKeyException();
     }
-
+    
     public static OpdLookupEnum getEnumByValue(String value) {
         for (OpdLookupEnum item : OpdLookupEnum.values()) {
             if (item.getValue().equals(value)) {
@@ -54,7 +54,7 @@ public enum OpdLookupEnum {
         }
         throw new InvalidEnumValueException();
     }
-
+    
     public static OpdLookupEnum getEnumByParentKey(String parentKey) {
         for (OpdLookupEnum item : OpdLookupEnum.values()) {
             if (item.getParentKey().equals(parentKey)) {
@@ -63,11 +63,11 @@ public enum OpdLookupEnum {
         }
         throw new InvalidEnumValueException();
     }
-
+    
     public static List<OpdLookupEnum> getAllEnumList() {
         return Arrays.asList(OpdLookupEnum.values());
     }
-
+    
     public static List<String> getAllEnumListInString() {
         List<String> list = new ArrayList<String>();
         for (OpdLookupEnum item : OpdLookupEnum.values()) {
@@ -75,7 +75,7 @@ public enum OpdLookupEnum {
         }
         return list;
     }
-
+    
     public static boolean isValidKey(String key) {
         for (OpdLookupEnum item : OpdLookupEnum.values()) {
             if (item.toString().equals(key)) {
@@ -84,7 +84,7 @@ public enum OpdLookupEnum {
         }
         throw new InvalidEnumKeyException();
     }
-
+    
     public static boolean isValidValue(String value) {
         for (OpdLookupEnum item : OpdLookupEnum.values()) {
             if (item.getValue().equals(value)) {
@@ -93,7 +93,7 @@ public enum OpdLookupEnum {
         }
         throw new InvalidEnumValueException();
     }
-
+    
     public static List<Pair<String, String>> getEnumListWithKeyAndValue() {
         List<Pair<String, String>> list = new ArrayList<Pair<String, String>>();
         for (OpdLookupEnum item : OpdLookupEnum.values()) {
@@ -101,7 +101,7 @@ public enum OpdLookupEnum {
         }
         return list;
     }
-
+    
     public static List<Triplet<String, String, String>> getEnumListWithKeyAndValueAndParentKey() {
         List<Triplet<String, String, String>> list = new ArrayList<>();
         for (OpdLookupEnum item : OpdLookupEnum.values()) {

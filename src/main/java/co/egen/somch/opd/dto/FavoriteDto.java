@@ -20,22 +20,23 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class FavoriteDto {
+  
   private String id;
-  private String favouriteItemId;//lookup
-  private String favouriteItemName;//lookup
+  
+  private String favouriteItemId; //lookup
+  private String favouriteItemName; //lookup
+  
   private Integer duration;
   private String durationUnitId; //lookup
   private String durationUnitName; //lookup
+  
   private String doctorId;
+  
   private String departmentId;
   private String departmentName;
+  
   @NonNull
   @Enumerated(EnumType.STRING)
   private FavoriteType favoriteType;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime createdDate;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime lastModifiedDate;
+  
 }

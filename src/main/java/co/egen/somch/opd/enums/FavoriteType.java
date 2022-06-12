@@ -6,10 +6,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public enum FavoriteType {
+  
   INVESTIGATION("Investigation"),
   DIAGNOSIS("Diagnosis"),
   CHIEF_COMPLAINT("Chief complaint"),
-  PAST_HISTORY("Past history"),
+  CLINICAL_HISTORY("Clinical history"),
   SURGICAL("Surgical");
 
   private final String value;

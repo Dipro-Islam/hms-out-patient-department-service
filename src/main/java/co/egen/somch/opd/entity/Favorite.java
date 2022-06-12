@@ -26,7 +26,7 @@ public class Favorite extends Auditable {
 	private String id;
 	
 	@Column(name = "favourite_item_id")
-	private String favouriteItemId;//lookup
+	private String favouriteItemId; //lookup
 	
 	@Column(name = "favourite_item_name")
 	private String favouriteItemName;//lookup
