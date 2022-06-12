@@ -20,7 +20,6 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.persistence.EntityManager;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.predicate.FavoriteMedicationPredicateService.getFavoriteMedicationPredicate;
@@ -54,6 +53,7 @@ public class FavoriteMedicationService {
   }
 
   public Page<FavoriteMedicationRequestResponseDto> searchFavoriteMedicationList(FavoriteMedicationSearchDto searchDto) {
+    //todo need to fix for current structure
     Predicate predicate = getFavoriteMedicationPredicate(searchDto);
     List<FavoriteMedication> favoriteMedicationList = getFavoriteMedications(predicate);
     List<FavoriteMedicationDose> favoriteMedicationDoseList = getFavoriteMedicationDoses(predicate);
@@ -135,7 +135,6 @@ public class FavoriteMedicationService {
 
     List<FavoriteMedicationDose> favoriteMedicationDoseList = favoriteDoseList.stream().map(favoriteDose -> mapFavoriteMedicationDose(favoriteMedication, favoriteDose)).collect(Collectors.toList());
     List<FavoriteMedicationDoseDto> finalFavoriteMedicationDoseDtoList = mapFavoriteMedicationDoseDtos(favoriteMedicationDoseRepository.saveAll(favoriteMedicationDoseList));
-    favoriteMedicationDto.setFavoriteMedicationDoseDtoList(finalFavoriteMedicationDoseDtoList);
 
     for (FavoriteMedicationDoseDto favoriteMedicationDoseDto : finalFavoriteMedicationDoseDtoList) {
       for (FavoriteDoseDto favoriteDoseDto : savedFavoriteDoseDtoList) {
@@ -172,7 +171,6 @@ public class FavoriteMedicationService {
     favoriteMedicationDoseDto.setFavoriteDoseId(favoriteDose.getId());
 
     favoriteMedicationDoseDtoList.add(favoriteMedicationDoseDto);
-    favoriteMedicationDto.setFavoriteMedicationDoseDtoList(favoriteMedicationDoseDtoList);
 
     return FavoriteMedicationRequestResponseDto.builder()
         .favoriteMedicationDoseDtoList(favoriteMedicationDoseDtoList)
