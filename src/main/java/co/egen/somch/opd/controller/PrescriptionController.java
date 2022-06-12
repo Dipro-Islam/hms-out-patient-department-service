@@ -13,6 +13,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.security.Principal;
 import java.util.Objects;
 
 @RestController
@@ -29,8 +30,13 @@ public class PrescriptionController {
 
   @PostMapping()
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<PrescriptionDto>> save(@Valid @RequestBody PrescriptionDto prescriptionDto) {
+  public ResponseEntity<ApiResponse<PrescriptionDto>> save(
+    @Valid @RequestBody PrescriptionDto prescriptionDto, Principal principal) {
     try {
+          //todo: need to rewrite the service. value is fixed now. need employee id form security.
+      System.out.println(principal.getName());
+      prescriptionDto.setPrescribedById(principal.getName());
+
       return responseFactory.saveResponse(
           "prescription save success", prescriptionService.savePrescription(prescriptionDto));
     } catch (NotFoundException e) {
