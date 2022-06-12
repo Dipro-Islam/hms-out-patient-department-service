@@ -45,6 +45,7 @@ public class PrescriptionDto {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate dob;
   private String genderName;
+
   private String departmentId;
   private String departmentName;
   private String roomId;
