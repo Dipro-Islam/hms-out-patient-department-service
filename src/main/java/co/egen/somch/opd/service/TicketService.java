@@ -69,7 +69,7 @@ public class TicketService {
           );
           ticketDto
             .setTicketNcId(this.generateTicketNcId())
-            .setTicketStatus(TicketStatus.Valid);
+            .setTicketStatus(TicketStatus.Pending);
 
           Ticket ticket = prepareTicket(new Ticket(), ticketDto);
           ticket.setPatientId(patientRegInfoDto.getId());
@@ -82,16 +82,35 @@ public class TicketService {
         }
       }else {
         //todo: need to throw custom exception in here
-        throw new NotFoundException("Ticket exist. Can not buy more then one ticket a day.");
+        throw new NotFoundException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
       }
-
     }
 
   private boolean patientCanBuyCheck(TicketDto ticketDto) {
-    if (CollectionUtils.isEmpty(this.patientDailyTicketList(ticketDto))) {
+      //one ticket daily
+    /*if (CollectionUtils.isEmpty(this.patientDailyTicketList(ticketDto))) {
+      return true;
+    }*/
+
+    //one ticket per department daily
+    if (CollectionUtils.isEmpty(this.patientDepartmentWiseDailyTicketList(ticketDto))) {
       return true;
     }
     return false;
+  }
+
+  private List<Ticket> patientDepartmentWiseDailyTicketList(TicketDto ticketDto) {
+    final QTicket ticket = QTicket.ticket;
+    final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
+    return query.from(ticket)
+      .where(
+        ticket.ticketDate.eq(LocalDate.now())
+          .and(ticket.patientRegId.eq(ticketDto.getPatientRegId()))
+          .and(ticket.departmentId.eq(ticketDto.getDepartmentId()))
+          .and(ticket.enabled.eq(true))
+          .and(ticket.ticketStatus.ne(TicketStatus.Invalid))
+      )
+      .fetch();
   }
 
   private List<Ticket> patientDailyTicketList(TicketDto ticketDto) {
@@ -280,7 +299,7 @@ public class TicketService {
     public boolean ticketValidityCheck(Ticket ticket) {
         //todo need to rewrite the service to check ticket Validity
         //Ticket ticket = entityValidationService.validateTicket(ticketId);
-        if (Objects.equals(ticket.getTicketStatus(), TicketStatus.Valid)) {
+        if (!Objects.equals(ticket.getTicketStatus(), TicketStatus.Invalid)) {
             return true;
         }
         return false;

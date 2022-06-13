@@ -8,7 +8,8 @@ import java.util.List;
 public enum TicketStatus {
   //todo: if update this please update the value in Backend enum as well
 
-  Valid,
+  Pending,
+  Appointed,
   Invalid;
 
 
