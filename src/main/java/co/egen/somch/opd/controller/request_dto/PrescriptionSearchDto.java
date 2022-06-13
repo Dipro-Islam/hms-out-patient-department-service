@@ -36,6 +36,10 @@ public class PrescriptionSearchDto extends SearchDto {
   private String appointmentNcId;
   private List<String> appointmentNcIdList;
 
+  private String ticketId;
+  private String ticketNcId;
+  private List<String> ticketNcIdList;
+
   private String prescribedById;
   private String prescribedByName;
 
