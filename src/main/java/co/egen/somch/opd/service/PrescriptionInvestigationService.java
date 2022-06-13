@@ -20,8 +20,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.predicate.PrescriptionInvestigationPredicateService.getPrescriptionInvestigationPredicate;
+import static co.egen.somch.opd.service.transform.PrescriptionInvestigationTransform.mapPrescriptionInvestigationDto;
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
-import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionInvestigationDto;
 
 @Service
 @AllArgsConstructor

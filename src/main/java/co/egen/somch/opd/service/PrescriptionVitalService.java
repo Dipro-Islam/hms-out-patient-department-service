@@ -17,7 +17,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.predicate.PrescriptionVitalPredicateService.getPrescriptionVitalPredicate;
-import static co.egen.somch.opd.service.transform.PrescriptionTransform.*;
+import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
+import static co.egen.somch.opd.service.transform.PrescriptionVitalTransform.mapPrescriptionVitalDto;
 
 @Service
 @AllArgsConstructor

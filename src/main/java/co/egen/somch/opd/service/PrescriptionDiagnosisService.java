@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.predicate.PrescriptionDiagnosisPredicateService.getPrescriptionDiagnosisPredicate;
-import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDiagnosisDto;
+import static co.egen.somch.opd.service.transform.PrescriptionDiagnosisTransform.mapPrescriptionDiagnosisDto;
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
 
 @Service
