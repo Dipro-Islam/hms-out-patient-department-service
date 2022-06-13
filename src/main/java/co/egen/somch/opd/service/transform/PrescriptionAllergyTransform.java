@@ -1,0 +1,59 @@
+package co.egen.somch.opd.service.transform;
+
+import co.egen.somch.opd.dto.PrescriptionAllergyDto;
+import co.egen.somch.opd.dto.PrescriptionDto;
+import co.egen.somch.opd.entity.Prescription;
+import co.egen.somch.opd.entity.PrescriptionAllergy;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class PrescriptionAllergyTransform {
+  public static List<PrescriptionAllergy> mapPrescriptionAllergyList(Prescription prescription, PrescriptionDto prescriptionDto) {
+    return prescriptionDto.getPrescriptionAllergyDtoList().stream()
+        .map(allergyDto -> mapPrescriptionAllergy(prescription, allergyDto))
+        .collect(Collectors.toList());
+  }
+
+  private static PrescriptionAllergy mapPrescriptionAllergy(Prescription prescription, PrescriptionAllergyDto allergyDto) {
+    return PrescriptionAllergy.builder()
+        .prescription(prescription)
+        .prescriptionNcId(prescription.getPrescriptionNcId())
+        .admissionId(allergyDto.getAdmissionId())
+        .patientId(allergyDto.getPatientId())
+        .allergyDate(allergyDto.getAllergyDate())
+        .doctorId(allergyDto.getDoctorId())
+        .allergyId(allergyDto.getAllergyId())
+        .allergyName(allergyDto.getAllergyName())
+        .allergySeverityId(allergyDto.getAllergySeverityId())
+        .allergySeverityName(allergyDto.getAllergySeverityName())
+        .allergyType(allergyDto.getAllergyType())
+        .remarks(allergyDto.getRemarks())
+        .build();
+  }
+
+  public static List<PrescriptionAllergyDto> mapPrescriptionAllergyDtoList(List<PrescriptionAllergy> prescriptionAllergyList, PrescriptionDto prescriptionDto) {
+    return prescriptionAllergyList.stream().map(prescriptionAllergy -> mapPrescriptionAllergyDto(prescriptionDto, prescriptionAllergy)).collect(Collectors.toList());
+  }
+
+  public static PrescriptionAllergyDto mapPrescriptionAllergyDto(PrescriptionDto prescriptionDto, PrescriptionAllergy allergy) {
+    return PrescriptionAllergyDto.builder()
+        .id(allergy.getId())
+        .prescriptionId(prescriptionDto.getId())
+        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
+        .admissionId(allergy.getAdmissionId())
+        .patientId(allergy.getPatientId())
+        .allergyDate(allergy.getAllergyDate())
+        .doctorId(allergy.getDoctorId())
+        .allergyId(allergy.getAllergyId())
+        .allergyName(allergy.getAllergyName())
+        .allergySeverityId(allergy.getAllergySeverityId())
+        .allergySeverityName(allergy.getAllergySeverityName())
+        .allergyType(allergy.getAllergyType())
+        .remarks(allergy.getRemarks())
+        .createdDate(allergy.getCreatedDate())
+        .lastModifiedDate(allergy.getLastModifiedDate())
+        .build();
+  }
+}

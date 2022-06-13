@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.predicate.PrescriptionAdvicePredicateService.getPrescriptionAdvicePredicate;
-import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionAdviceDto;
+import static co.egen.somch.opd.service.transform.PrescriptionAdviceTransform.mapPrescriptionAdviceDto;
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
 
 @Service
@@ -43,7 +43,7 @@ public class PrescriptionAdviceService {
         .fetch();
 
     List<PrescriptionAdviceDto> resultList = prescriptionAdviceList.stream()
-        .map(prescriptionAdvice -> mapPrescriptionAdviceDto(prescription, prescriptionDto, prescriptionAdvice))
+        .map(prescriptionAdvice -> mapPrescriptionAdviceDto(prescriptionDto, prescriptionAdvice))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

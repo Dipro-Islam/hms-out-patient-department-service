@@ -1,10 +1,12 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.PrescriptionPastHistorySearchDto;
-import co.egen.somch.opd.dto.PrescriptionAdviceDto;
 import co.egen.somch.opd.dto.PrescriptionDto;
 import co.egen.somch.opd.dto.PrescriptionPastHistoryDto;
-import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.entity.Prescription;
+import co.egen.somch.opd.entity.PrescriptionPastHistory;
+import co.egen.somch.opd.entity.QPrescription;
+import co.egen.somch.opd.entity.QPrescriptionPastHistory;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -17,9 +19,9 @@ import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.predicate.PrescriptionAdvicePredicateService.getPrescriptionAdvicePredicate;
 import static co.egen.somch.opd.service.predicate.PrescriptionPastHistoryPredicateService.getPrescriptionPastHistoryPredicate;
-import static co.egen.somch.opd.service.transform.PrescriptionTransform.*;
+import static co.egen.somch.opd.service.transform.PrescriptionPastHistoryTransform.mapPrescriptionPastHistoryDto;
+import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
 
 @Service
 @AllArgsConstructor
@@ -41,7 +43,7 @@ public class PrescriptionPastHistoryService {
         .fetch();
 
     List<PrescriptionPastHistoryDto> resultList = prescriptionPastHistoryList.stream()
-        .map(prescriptionPastHistory -> mapPrescriptionPastHistoryDto(prescription, prescriptionDto, prescriptionPastHistory))
+        .map(prescriptionPastHistory -> mapPrescriptionPastHistoryDto(prescriptionDto, prescriptionPastHistory))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

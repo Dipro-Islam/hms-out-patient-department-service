@@ -17,7 +17,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.predicate.PrescriptionVitalPredicateService.getPrescriptionVitalPredicate;
-import static co.egen.somch.opd.service.transform.PrescriptionTransform.*;
+import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
+import static co.egen.somch.opd.service.transform.PrescriptionVitalTransform.mapPrescriptionVitalDto;
 
 @Service
 @AllArgsConstructor
@@ -39,7 +40,7 @@ public class PrescriptionVitalService {
         .fetch();
 
     List<PrescriptionVitalDto> resultList = prescriptionVitalList.stream()
-        .map(prescriptionVital -> mapPrescriptionVitalDto(prescription, prescriptionDto, prescriptionVital))
+        .map(prescriptionVital -> mapPrescriptionVitalDto(prescriptionDto, prescriptionVital))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

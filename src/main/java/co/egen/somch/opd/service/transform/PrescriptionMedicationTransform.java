@@ -1,0 +1,58 @@
+package co.egen.somch.opd.service.transform;
+
+import co.egen.somch.opd.dto.PrescriptionDto;
+import co.egen.somch.opd.dto.PrescriptionMedicationDto;
+import co.egen.somch.opd.entity.Prescription;
+import co.egen.somch.opd.entity.PrescriptionMedication;
+
+public class PrescriptionMedicationTransform {
+  public static PrescriptionMedication mapPrescriptionMedication(Prescription prescription, PrescriptionMedicationDto medicationDto) {
+    return PrescriptionMedication.builder()
+        .prescription(prescription)
+        .prescriptionNcId(prescription.getPrescriptionNcId())
+        .admissionId(medicationDto.getAdmissionId())
+        .medicationType(medicationDto.getMedicationType())
+        .itemId(medicationDto.getItemId())
+        .itemName(medicationDto.getItemName())
+        .medicinePackTypeId(medicationDto.getMedicinePackTypeId())
+        .medicinePackTypeName(medicationDto.getMedicinePackTypeName())
+        .genericId(medicationDto.getGenericId())
+        .genericName(medicationDto.getGenericName())
+        .brandId(medicationDto.getBrandId())
+        .brandName(medicationDto.getBrandName())
+        .routeId(medicationDto.getRouteId())
+        .routeName(medicationDto.getRouteName())
+        .detailNote(medicationDto.getDetailNote())
+        .medicationSequence(medicationDto.getMedicationSequence())
+        .medicationReferenceId(medicationDto.getMedicationReferenceId())
+        .build();
+  }
+
+  public static PrescriptionMedicationDto mapPrescriptionMedicationDto(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionMedication medication) {
+    return PrescriptionMedicationDto.builder()
+        .id(medication.getId())
+        .prescriptionId(prescription.getId())
+        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(prescription.getPrescriptionNcId())
+        .admissionId(medication.getAdmissionId())
+        .medicationType(medication.getMedicationType())
+        .itemId(medication.getItemId())
+        .itemName(medication.getItemName())
+        .medicinePackTypeId(medication.getMedicinePackTypeId())
+        .medicinePackTypeName(medication.getMedicinePackTypeName())
+        .genericId(medication.getGenericId())
+        .genericName(medication.getGenericName())
+        .brandId(medication.getBrandId())
+        .brandName(medication.getBrandName())
+        .routeId(medication.getRouteId())
+        .routeName(medication.getRouteName())
+//        .continueIndicator(medication.getContinueIndicator())
+        .detailNote(medication.getDetailNote())
+        .medicationSequence(medication.getMedicationSequence())
+        .medicationReferenceId(medication.getMedicationReferenceId())
+//        .prescriptionMedicationDoseDtoList(mapPrescriptionMedicationDoseDtos(medication))
+        .createdDate(medication.getCreatedDate())
+        .lastModifiedDate(medication.getLastModifiedDate())
+        .build();
+  }
+}
