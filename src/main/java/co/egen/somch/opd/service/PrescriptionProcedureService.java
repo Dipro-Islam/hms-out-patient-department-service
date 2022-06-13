@@ -14,13 +14,16 @@ import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.predicate.PrescriptionProcedurePredicateService.getPrescriptionProcedurePredicate;
 import static co.egen.somch.opd.service.transform.PrescriptionProcedureTransform.mapPrescriptionProcedureDto;
+import static co.egen.somch.opd.service.transform.PrescriptionProcedureTransform.mapPrescriptionProcedureDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
 
 @Service
@@ -28,6 +31,20 @@ import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPresc
 public class PrescriptionProcedureService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
+
+  public List<PrescriptionProcedureDto> prescriptionProcedureDtoListByPrescriptionId(String id, PrescriptionDto prescriptionDto) {
+    final QPrescriptionProcedure ppro = QPrescriptionProcedure.prescriptionProcedure;
+    final JPAQuery<PrescriptionProcedure> procedureQuery = new JPAQuery<>(entityManager);
+    var prescriptionProcedureList = procedureQuery.from(ppro)
+        .where(ppro.enabled.eq(true)
+            .and(ppro.prescriptionId.eq(id)))
+        .fetch();
+
+    if (!CollectionUtils.isEmpty(prescriptionProcedureList)) {
+      return mapPrescriptionProcedureDtoList(prescriptionProcedureList, prescriptionDto);
+    }
+    return Collections.EMPTY_LIST;
+  }
 
   public Page<PrescriptionProcedureDto> searchPrescriptionProcedureList(PrescriptionProcedureSearchDto searchDto) {
     Prescription prescription = entityValidationService.validatePrescription(searchDto.getPrescriptionId());

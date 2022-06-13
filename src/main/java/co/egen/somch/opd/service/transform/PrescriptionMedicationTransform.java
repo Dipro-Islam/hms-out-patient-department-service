@@ -9,6 +9,7 @@ public class PrescriptionMedicationTransform {
   public static PrescriptionMedication mapPrescriptionMedication(Prescription prescription, PrescriptionMedicationDto medicationDto) {
     return PrescriptionMedication.builder()
         .prescription(prescription)
+        .prescriptionId(prescription.getId())
         .prescriptionNcId(prescription.getPrescriptionNcId())
         .admissionId(medicationDto.getAdmissionId())
         .medicationType(medicationDto.getMedicationType())
@@ -28,12 +29,12 @@ public class PrescriptionMedicationTransform {
         .build();
   }
 
-  public static PrescriptionMedicationDto mapPrescriptionMedicationDto(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionMedication medication) {
+  public static PrescriptionMedicationDto mapPrescriptionMedicationDto(PrescriptionDto prescriptionDto, PrescriptionMedication medication) {
     return PrescriptionMedicationDto.builder()
         .id(medication.getId())
-        .prescriptionId(prescription.getId())
+        .prescriptionId(prescriptionDto.getId())
         .prescriptionDto(prescriptionDto)
-        .prescriptionNcId(prescription.getPrescriptionNcId())
+        .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
         .admissionId(medication.getAdmissionId())
         .medicationType(medication.getMedicationType())
         .itemId(medication.getItemId())
@@ -46,11 +47,9 @@ public class PrescriptionMedicationTransform {
         .brandName(medication.getBrandName())
         .routeId(medication.getRouteId())
         .routeName(medication.getRouteName())
-//        .continueIndicator(medication.getContinueIndicator())
         .detailNote(medication.getDetailNote())
         .medicationSequence(medication.getMedicationSequence())
         .medicationReferenceId(medication.getMedicationReferenceId())
-//        .prescriptionMedicationDoseDtoList(mapPrescriptionMedicationDoseDtos(medication))
         .createdDate(medication.getCreatedDate())
         .lastModifiedDate(medication.getLastModifiedDate())
         .build();

@@ -29,6 +29,17 @@ public class PrescriptionDoseService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
 
+  public void retrievePrescriptionDose(String id, QPrescription p, Prescription prescription) {
+    final QPrescriptionDose pdose = QPrescriptionDose.prescriptionDose;
+    final JPAQuery<PrescriptionDose> doseQuery = new JPAQuery<>(entityManager);
+    var prescriptionDoseList = doseQuery.from(pdose)
+        .leftJoin(pdose.prescription, p)
+        .where(pdose.enabled.eq(true)
+            .and(pdose.prescriptionId.eq(id)))
+        .fetch();
+    prescription.setPrescriptionDoseList(prescriptionDoseList);
+  }
+
   public Page<PrescriptionDoseDto> searchPrescriptionDoseList(PrescriptionDoseSearchDto searchDto) {
     Prescription prescription = entityValidationService.validatePrescription(searchDto.getPrescriptionId());
     PrescriptionDto prescriptionDto = mapPrescriptionDto(prescription);
@@ -43,7 +54,7 @@ public class PrescriptionDoseService {
         .fetch();
 
     List<PrescriptionDoseDto> resultList = prescriptionDoseList.stream()
-        .map(prescriptionDose -> mapPrescriptionDoseDto(prescription, prescriptionDto, prescriptionDose))
+        .map(prescriptionDose -> mapPrescriptionDoseDto(prescriptionDto, prescriptionDose))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

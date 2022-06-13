@@ -14,13 +14,16 @@ import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.predicate.PrescriptionPastHistoryPredicateService.getPrescriptionPastHistoryPredicate;
 import static co.egen.somch.opd.service.transform.PrescriptionPastHistoryTransform.mapPrescriptionPastHistoryDto;
+import static co.egen.somch.opd.service.transform.PrescriptionPastHistoryTransform.mapPrescriptionPastHistoryDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
 
 @Service
@@ -28,6 +31,20 @@ import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPresc
 public class PrescriptionPastHistoryService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
+
+  public List<PrescriptionPastHistoryDto> prescriptionPastHistoryDtoListByPrescriptionId(String id, PrescriptionDto prescriptionDto) {
+    final QPrescriptionPastHistory phis = QPrescriptionPastHistory.prescriptionPastHistory;
+    final JPAQuery<PrescriptionPastHistory> pastHistoryQuery = new JPAQuery<>(entityManager);
+    var prescriptionPastHistoryList = pastHistoryQuery.from(phis)
+        .where(phis.enabled.eq(true)
+            .and(phis.prescriptionId.eq(id)))
+        .fetch();
+
+    if (!CollectionUtils.isEmpty(prescriptionPastHistoryList)) {
+      return mapPrescriptionPastHistoryDtoList(prescriptionPastHistoryList, prescriptionDto);
+    }
+    return Collections.EMPTY_LIST;
+  }
 
   public Page<PrescriptionPastHistoryDto> searchPrescriptionPastHistoryList(PrescriptionPastHistorySearchDto searchDto) {
     Prescription prescription = entityValidationService.validatePrescription(searchDto.getPrescriptionId());
