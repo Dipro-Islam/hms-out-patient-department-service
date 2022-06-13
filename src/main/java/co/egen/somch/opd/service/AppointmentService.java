@@ -1,5 +1,6 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
@@ -76,7 +77,8 @@ public class AppointmentService {
 
         return AppointmentTransform.prepareAppointmentResponse(appointment, patientRegInfoDto);
       } else {
-        throw new RuntimeException("Ticket is invalid");
+        //todo: need to throw custom exception in here
+        throw new NotFoundException("Ticket is invalid.");
       }
     }
   }

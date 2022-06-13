@@ -37,6 +37,9 @@ public class TicketDto {
   private LocalDate ticketDate;
 
   @NotEmpty
+  private String patientId;
+
+  @NotEmpty
   private String patientRegId;
   private String phoneNumber;
 
