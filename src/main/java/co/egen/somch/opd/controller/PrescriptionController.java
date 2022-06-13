@@ -37,8 +37,9 @@ public class PrescriptionController {
       System.out.println(principal.getName());
       prescriptionDto.setPrescribedById(principal.getName());
       prescriptionDto.setPrescribedByName("Doctor Name");
+
       return responseFactory.saveResponse(
-          "prescription save success", prescriptionService.savePrescription(prescriptionDto));
+        "prescription save success", prescriptionService.savePrescription(prescriptionDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());

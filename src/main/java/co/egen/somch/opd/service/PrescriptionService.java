@@ -8,6 +8,7 @@ import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.entity.QTicket;
+import co.egen.somch.opd.enums.AppointmentStatus;
 import co.egen.somch.opd.enums.PrescriptionStatus;
 import co.egen.somch.opd.repository.*;
 import co.egen.somch.opd.service.common.EntityValidationService;
@@ -50,6 +51,7 @@ import static co.egen.somch.opd.service.transform.PrescriptionVitalTransform.map
 @Service
 @AllArgsConstructor
 public class PrescriptionService {
+  private final AppointmentService appointmentService;
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
   private final PrescriptionRepository prescriptionRepository;
@@ -76,10 +78,13 @@ public class PrescriptionService {
   private final PrescriptionProcedureService prescriptionProcedureService;
   private final PrescriptionMedicationDoseService prescriptionMedicationDoseService;
 
+
   @Transactional
   public PrescriptionDto savePrescription(PrescriptionDto prescriptionDto) {
     Prescription prescription = createPrescription(prescriptionDto);
     createPrescriptionChildren(prescription, prescriptionDto);
+
+    appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentDto().getId(), AppointmentStatus.Prescribed);
     return mapPrescriptionDto(prescription);
   }
 
