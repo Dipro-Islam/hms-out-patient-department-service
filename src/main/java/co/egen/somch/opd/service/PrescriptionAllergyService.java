@@ -43,7 +43,7 @@ public class PrescriptionAllergyService {
         .fetch();
 
     List<PrescriptionAllergyDto> resultList = prescriptionAllergyList.stream()
-        .map(prescriptionAllergy -> mapPrescriptionAllergyDto(prescription, prescriptionDto, prescriptionAllergy))
+        .map(prescriptionAllergy -> mapPrescriptionAllergyDto(prescriptionDto, prescriptionAllergy))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

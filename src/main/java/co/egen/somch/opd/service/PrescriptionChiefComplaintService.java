@@ -44,7 +44,7 @@ public class PrescriptionChiefComplaintService {
         .fetch();
 
     List<PrescriptionChiefComplaintDto> resultList = prescriptionChiefComplaintList.stream()
-        .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(prescription, prescriptionDto, prescriptionChiefComplaint))
+        .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(prescriptionDto, prescriptionChiefComplaint))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

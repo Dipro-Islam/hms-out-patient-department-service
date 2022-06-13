@@ -106,15 +106,15 @@ public class PrescriptionDto {
   private LocalDateTime lastModifiedDate;
 
   private List<PrescriptionAdviceDto> prescriptionAdviceDtoList;
-  private List<PrescriptionEyeDto> prescriptionEyeDtoList;
+  private List<PrescriptionEyeDto> prescriptionEyeDtoList;//na
   private List<PrescriptionVitalDto> prescriptionVitalDtoList;
   private List<PrescriptionAllergyDto> prescriptionAllergyDtoList;
   private List<PrescriptionChiefComplaintDto> prescriptionChiefComplaintDtoList;
   private List<PrescriptionChronicDiseaseDto> prescriptionChronicDiseaseDtoList;
   private List<PrescriptionDiagnosisDto> prescriptionDiagnosisDtoList;
-  private List<PrescriptionDoseDto> prescriptionDoseDtoList;
+  private List<PrescriptionDoseDto> prescriptionDoseDtoList;//na
   private List<PrescriptionInvestigationDto> prescriptionInvestigationDtoList;
-  private List<PrescriptionMedicationDto> prescriptionMedicationDtoList;
+  private List<PrescriptionMedicationDto> prescriptionMedicationDtoList;//na
   private List<PrescriptionPastHistoryDto> prescriptionPastHistoryDtoList;
   private List<PrescriptionProcedureDto> prescriptionProcedureDtoList;
 

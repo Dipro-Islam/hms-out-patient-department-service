@@ -39,7 +39,7 @@ public class PrescriptionVitalService {
         .fetch();
 
     List<PrescriptionVitalDto> resultList = prescriptionVitalList.stream()
-        .map(prescriptionVital -> mapPrescriptionVitalDto(prescription, prescriptionDto, prescriptionVital))
+        .map(prescriptionVital -> mapPrescriptionVitalDto(prescriptionDto, prescriptionVital))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

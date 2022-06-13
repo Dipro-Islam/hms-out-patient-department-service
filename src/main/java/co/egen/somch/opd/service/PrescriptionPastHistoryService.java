@@ -41,7 +41,7 @@ public class PrescriptionPastHistoryService {
         .fetch();
 
     List<PrescriptionPastHistoryDto> resultList = prescriptionPastHistoryList.stream()
-        .map(prescriptionPastHistory -> mapPrescriptionPastHistoryDto(prescription, prescriptionDto, prescriptionPastHistory))
+        .map(prescriptionPastHistory -> mapPrescriptionPastHistoryDto(prescriptionDto, prescriptionPastHistory))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

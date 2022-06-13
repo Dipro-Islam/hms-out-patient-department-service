@@ -43,7 +43,7 @@ public class PrescriptionChronicDiseaseService {
         .fetch();
 
     List<PrescriptionChronicDiseaseDto> resultList = prescriptionChronicDiseaseList.stream()
-        .map(prescriptionChronicDisease -> mapPrescriptionChronicDiseaseDto(prescription, prescriptionDto, prescriptionChronicDisease))
+        .map(prescriptionChronicDisease -> mapPrescriptionChronicDiseaseDto(prescriptionDto, prescriptionChronicDisease))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
