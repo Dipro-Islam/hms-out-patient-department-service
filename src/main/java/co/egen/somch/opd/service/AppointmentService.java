@@ -182,6 +182,14 @@ public class AppointmentService {
         return new AppointmentResponse();//appointmentTransform.prepareAppointmentResponse(ref.updatedAppointment);
     }*/
 
+  public void updateAppointmentStatus(String id, AppointmentStatus status) {
+    Appointment appointment = entityValidationService.validateAppointment(id);
+    appointment.setAppointmentStatus(status);
+    appointmentRepository.save(appointment);
+  }
+
+
+
   public Page<AppointmentResponse> getAllAppointmentList(AppointmentSearchDto searchDto) {
     Predicate predicate = getAppointmentPredicate(searchDto);
 
@@ -350,97 +358,11 @@ public class AppointmentService {
   }
 
 
-/*
-    public Page<AppointmentResponse> searchAppointedPatient(AppointmentSearchDto searchDto) {
-
-        final QAppointment qAppointment = QAppointment.appointment;
-        final QTicket qTicket = QTicket.ticket;
-
-        Predicate predicate = AppointmentPredicateService.getPatientAppointmentSearchPredicate(searchDto);
-
-        Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(),
-                Sort.by("appointmentDate").ascending());
-
-        final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
-        query.from(qAppointment)
-                .leftJoin(qAppointment.ticket, qTicket)
-                .where(predicate)
-                .orderBy(qAppointment.appointmentDate.asc())
-                .limit(pageable.getPageSize())
-                .offset(pageable.getOffset());
-
-        var resultList = query.fetch().stream()
-                .map(itm-> {
-                    var patientInfo = registrationSupport
-                            .getPatientRegInfo(PatientRegistrationSearch.builder()
-                                    .patientRegId(itm.getTicket().getPatientRegId())
-                                    .build());
-                    System.out.println(patientInfo);
-                    var  rest = new AppointmentResponse();
-                    BeanUtils.copyProperties(itm, rest);
-                    var ticket = itm.getTicket();
-                    BeanUtils.copyProperties(ticket, rest);
-                    BeanUtils.copyProperties(patientInfo, rest);
-                    rest.setTicketId(ticket.getId());
-                    //rest.setGender(patientInfo.getGenderName());
-                    //rest.setAppointmentDate(DateUtility.getStringFromDateTime(itm.getAppointmentDate(), DD_MM_YYYY));
-                    return rest;
-                }).collect(Collectors.toList());
-
-        return new PageImpl<>(resultList, pageable, query.stream().count());
-
-
-    }
-*/
-   /* private Map<String, RoomStatusResponse> prepareRoomStatusResponseMap(Iterable<Appointment> iterable, List<Appointment> list) {
-        Map<String, RoomStatusResponse> responseMap = new HashMap<>();
-        for (Appointment firstAppointment: list) {
-            Iterator<Appointment> secondAppointmentList = iterable.iterator();
-            int countOfWaiting = 0;
-            int countOfPrescribed = 0;
-            while (secondAppointmentList.hasNext()) {
-                Appointment secondAppointment = secondAppointmentList.next();
-                if (firstAppointment.getRoomId().equals(secondAppointment.getRoomId())) {
-                    if (secondAppointment.getAppointmentStatus().equals(AppointmentType.Pending)) {
-                        countOfWaiting++;
-                        secondAppointmentList.remove();
-                    }
-                    if (!secondAppointment.getAppointmentStatus().equals(AppointmentType.Pending) &&
-                            !secondAppointment.getAppointmentStatus().equals(AppointmentType.Absent)) {
-                        countOfPrescribed++;
-                        secondAppointmentList.remove();
-                    }
-                }
-            }
-            if(responseMap.get(firstAppointment.getRoomId()) == null) {
-                responseMap.put(firstAppointment.getRoomId(), RoomStatusResponse.builder()
-                        .roomId(firstAppointment.getRoomId())
-                        .roomName(firstAppointment.getRoomName())
-                        .waitingPatientNo(countOfWaiting)
-                        .prescribedPatientNo(countOfPrescribed)
-                        .build());
-            }
-        }
-        return responseMap;
-    }
-*/
 
   private boolean isAppointmentUsed(AppointmentStatus appointmentType) {
     return !appointmentType.equals(AppointmentStatus.Pending)
       && !appointmentType.equals(AppointmentStatus.Absent);
   }
 
-/*    private List<AppointmentResponse> filterAppointmentResponseByPatientNameAndPhoneNumber(AppointmentSearchDto searchDto, List<AppointmentResponse> resultList) {
-        if(!StringUtils.isEmpty(searchDto.getPatientName()) && !StringUtils.isEmpty(searchDto.getPhoneNumber())){
-            return resultList.stream().filter(a -> a.getPatientName().equals(searchDto.getPatientName())
-                    && a.getPhoneNumber().equals(searchDto.getPhoneNumber())).collect(Collectors.toList());
-        }
-        else if(!StringUtils.isEmpty(searchDto.getPatientName())) {
-            return resultList.stream().filter(a -> a.getPatientName().equals(searchDto.getPatientName())).collect(Collectors.toList());
-        }
-        else if(!StringUtils.isEmpty(searchDto.getPhoneNumber())) {
-            return resultList.stream().filter(a -> a.getPhoneNumber().equals(searchDto.getPhoneNumber())).collect(Collectors.toList());
-        }
-        return resultList;
-    }*/
+
 }
