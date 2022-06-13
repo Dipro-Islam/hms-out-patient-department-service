@@ -9,6 +9,7 @@ import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Getter
 @Setter
@@ -16,71 +17,42 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Builder
 public class PrescriptionSearchDto extends SearchDto {
+
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate fromDate;
+
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate toDate;
+
+  private String prescriptionId;
+  private List<String> prescriptionIdList;
+
   private String prescriptionNcId;
+  private List<String> prescriptionNcIdList;
+
   private String appointmentId;
   private String appointmentNcId;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime prescriptionDateFrom;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime prescriptionDateTo;
+  private List<String> appointmentNcIdList;
+
   private String prescribedById;
   private String prescribedByName;
+
   private String patientId;
   private String patientRegId;
+  private List<String> patientRegIdList;
   private String patientName;
+
   private String departmentId;
+  private List<String> departmentIdList;
   private String departmentName;
+
   private String roomId;
+  private List<String> roomIdList;
   private String roomName;
-  private Integer continueIndicator;
-  private String prescriptionContinueId;
-  private Integer referredPrescriptionIndicator;
-  private String referredPrescriptionId;
-  private String note;
-  private String referredDoctorId;
-  private String referredDoctorName;
-  private String referredDepartmentId;
-  private String referredDepartmentName;
-  private String referredHospitalId;
-  private String referredHospitalName;
+
   @Enumerated(EnumType.STRING)
   private PrescriptionStatus prescriptionStatus;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  @JsonFormat(pattern = "yyyy-MM-dd")
-  private String manualPrescriptionDateFrom;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  @JsonFormat(pattern = "yyyy-MM-dd")
-  private String manualPrescriptionDateTo;
-  private String placeOfPrescription;
-  private String disposal;
-  private Integer disposalDuration;
-  private String disposalDurationUnitId; //lookup
-  private String disposalDurationUnitName;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  @JsonFormat(pattern = "yyyy-MM-dd")
-  private LocalDate followupDateFrom;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  @JsonFormat(pattern = "yyyy-MM-dd")
-  private LocalDate followupDateTo;
-  private Integer followupDuration;
-  private String followupDurationUnitId;
-  private String followupDurationUnitName;
-  private String familyHistory;
-  private String drugHistory;
-  private String personalHistory;
-  private String travelHistory;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime createdDateFrom;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime createdDateTo;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime lastModifiedDateFrom;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime lastModifiedDateTo;
+
 }
