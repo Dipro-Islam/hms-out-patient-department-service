@@ -54,7 +54,15 @@ public class PrescriptionPredicateService {
     if (!CollectionUtils.isEmpty(searchDto.getAppointmentNcIdList())) {
       builder.and(prescription.prescriptionNcId.in(searchDto.getAppointmentNcIdList()));
     }
-
+    if (!StringUtils.isEmpty(searchDto.getTicketId())) {
+      builder.and(appointment.ticketId.eq(searchDto.getTicketId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getTicketNcId())) {
+      builder.and(appointment.ticketNcId.containsIgnoreCase(searchDto.getTicketNcId()));
+    }
+    if (!CollectionUtils.isEmpty(searchDto.getTicketNcIdList())) {
+      builder.and(appointment.ticketNcId.in(searchDto.getTicketNcIdList()));
+    }
     if (!StringUtils.isEmpty(searchDto.getPrescribedById())) {
       builder.and(prescription.prescribedById.eq(searchDto.getPrescribedById()));
     }
