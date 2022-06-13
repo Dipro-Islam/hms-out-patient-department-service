@@ -8,6 +8,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
+import org.hibernate.annotations.Type;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
@@ -152,22 +153,27 @@ public class Prescription extends Auditable {
 
   @Column(name = "family_history")
   @Lob
+  @Type(type = "org.hibernate.type.TextType")
   private String familyHistory;
 
   @Column(name = "drug_history")
   @Lob
+  @Type(type = "org.hibernate.type.TextType")
   private String drugHistory;
 
   @Column(name = "personal_history")
   @Lob
+  @Type(type = "org.hibernate.type.TextType")
   private String personalHistory;
 
   @Column(name = "travel_history")
   @Lob
+  @Type(type = "org.hibernate.type.TextType")
   private String travelHistory;
 
   @Column(name = "note")
   @Lob
+  @Type(type = "org.hibernate.type.TextType")
   private String note;
 
   @Column(name = "prescription_status", nullable = false)

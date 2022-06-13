@@ -101,14 +101,16 @@ public class PrescriptionService {
 
     final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment ap = new QAppointment("ap");
+    final QTicket t = new QTicket("t");
     final QPrescription co = new QPrescription("co");
     final QPrescription rf = new QPrescription("rf");
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
 
     var prescription = query.from(qPrescription)
-        .leftJoin(qPrescription.appointment, ap)
-        .leftJoin(qPrescription.prescriptionContinue, co)
-        .leftJoin(qPrescription.referredPrescription, rf)
+        .leftJoin(qPrescription.appointment, ap).fetchJoin()
+        .leftJoin(ap.ticket, t).fetchJoin()
+        .leftJoin(qPrescription.prescriptionContinue, co).fetchJoin()
+        .leftJoin(qPrescription.referredPrescription, rf).fetchJoin()
         .where(qPrescription.enabled.eq(true)
             .and(qPrescription.id.eq(id)))
         .fetchFirst();
