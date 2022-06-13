@@ -43,7 +43,7 @@ public class PrescriptionMedicationService {
         .fetch();
 
     List<PrescriptionMedicationDto> resultList = prescriptionMedicationList.stream()
-        .map(prescriptionMedication -> mapPrescriptionMedicationDto(prescription, prescriptionDto, prescriptionMedication))
+        .map(prescriptionMedication -> mapPrescriptionMedicationDto(prescriptionDto, prescriptionMedication))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

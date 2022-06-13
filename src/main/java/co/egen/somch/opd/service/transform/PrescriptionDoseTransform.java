@@ -9,11 +9,12 @@ public class PrescriptionDoseTransform {
   public static PrescriptionDose mapPrescriptionDose(Prescription prescription, PrescriptionDoseDto doseDto) {
     return PrescriptionDose.builder()
         .prescription(prescription)
+        .prescriptionId(prescription.getId())
         .prescriptionNcId(prescription.getPrescriptionNcId())
         .admissionId(doseDto.getAdmissionId())
-        .dosageQuantity(doseDto.getDosageQuantity())
         .dosageId(doseDto.getDosageId())
         .dosageName(doseDto.getDosageName())
+        .dosageQuantity(doseDto.getDosageQuantity())
         .duration(doseDto.getDuration())
         .durationUnitId(doseDto.getDurationUnitId())
         .durationUnitName(doseDto.getDurationUnitName())
@@ -28,12 +29,12 @@ public class PrescriptionDoseTransform {
         .build();
   }
 
-  public static PrescriptionDoseDto mapPrescriptionDoseDto(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionDose dose) {
+  public static PrescriptionDoseDto mapPrescriptionDoseDto(PrescriptionDto prescriptionDto, PrescriptionDose dose) {
     return PrescriptionDoseDto.builder()
         .id(dose.getId())
-        .prescriptionId(prescription.getId())
+        .prescriptionId(prescriptionDto.getId())
         .prescriptionDto(prescriptionDto)
-        .prescriptionNcId(prescription.getPrescriptionNcId())
+        .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
         .admissionId(dose.getAdmissionId())
         .dosageId(dose.getDosageId())
         .dosageName(dose.getDosageName())
@@ -46,8 +47,9 @@ public class PrescriptionDoseTransform {
         .instructionName(dose.getInstructionName())
         .strength(dose.getStrength())
         .medicineNote(dose.getMedicineNote())
+        .doseSequence(dose.getDoseSequence())
         .doseReferenceId(dose.getDoseReferenceId())
-//        .prescriptionMedicationDoseDtoList(mapPrescriptionMedicationDoseDtos(dose))
+        .continueIndicator(dose.getContinueIndicator())
         .createdDate(dose.getCreatedDate())
         .lastModifiedDate(dose.getLastModifiedDate())
         .build();
