@@ -14,13 +14,16 @@ import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.predicate.PrescriptionChiefComplaintPredicateService.getPrescriptionChiefComplaintPredicate;
 import static co.egen.somch.opd.service.transform.PrescriptionChiefComplaintTransform.mapPrescriptionChiefComplaintDto;
+import static co.egen.somch.opd.service.transform.PrescriptionChiefComplaintTransform.mapPrescriptionChiefComplaintDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
 
 @Service
@@ -28,6 +31,20 @@ import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPresc
 public class PrescriptionChiefComplaintService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
+
+  public List<PrescriptionChiefComplaintDto> prescriptionChiefComplaintDtoListByPrescriptionId(String id, PrescriptionDto prescriptionDto) {
+    final QPrescriptionChiefComplaint pcom = QPrescriptionChiefComplaint.prescriptionChiefComplaint;
+    final JPAQuery<PrescriptionChiefComplaint> complaintQuery = new JPAQuery<>(entityManager);
+    var prescriptionChiefComplaintList = complaintQuery.from(pcom)
+        .where(pcom.enabled.eq(true)
+            .and(pcom.prescriptionId.eq(id)))
+        .fetch();
+
+    if (!CollectionUtils.isEmpty(prescriptionChiefComplaintList)) {
+      return mapPrescriptionChiefComplaintDtoList(prescriptionChiefComplaintList, prescriptionDto);
+    }
+    return Collections.EMPTY_LIST;
+  }
 
   public Page<PrescriptionChiefComplaintDto> searchPrescriptionChiefComplaintList(PrescriptionChiefComplaintSearchDto searchDto) {
     Prescription prescription = entityValidationService.validatePrescription(searchDto.getPrescriptionId());

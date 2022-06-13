@@ -80,12 +80,20 @@ public class PrescriptionPredicateService {
     if (!StringUtils.isEmpty(searchDto.getDepartmentName())) {
       builder.and(prescription.departmentName.containsIgnoreCase(searchDto.getDepartmentName()));
     }
+    if (!CollectionUtils.isEmpty(searchDto.getDepartmentIdList())) {
+      builder.and(prescription.departmentId.in(searchDto.getDepartmentIdList()));
+    }
+
     if (Objects.nonNull(searchDto.getRoomId())) {
       builder.and(prescription.roomId.eq(searchDto.getRoomId()));
     }
     if (!StringUtils.isEmpty(searchDto.getRoomName())) {
       builder.and(prescription.roomName.containsIgnoreCase(searchDto.getRoomName()));
     }
+    if (!CollectionUtils.isEmpty(searchDto.getRoomIdList())) {
+      builder.and(prescription.roomId.in(searchDto.getRoomIdList()));
+    }
+
     if (Objects.nonNull(searchDto.getPrescriptionStatus())) {
       builder.and(prescription.prescriptionStatus.eq(searchDto.getPrescriptionStatus()));
     }

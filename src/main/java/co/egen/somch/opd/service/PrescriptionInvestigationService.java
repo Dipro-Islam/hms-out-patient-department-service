@@ -14,13 +14,16 @@ import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.predicate.PrescriptionInvestigationPredicateService.getPrescriptionInvestigationPredicate;
 import static co.egen.somch.opd.service.transform.PrescriptionInvestigationTransform.mapPrescriptionInvestigationDto;
+import static co.egen.somch.opd.service.transform.PrescriptionInvestigationTransform.mapPrescriptionInvestigationDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
 
 @Service
@@ -28,6 +31,20 @@ import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPresc
 public class PrescriptionInvestigationService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
+
+  public List<PrescriptionInvestigationDto> prescriptionInvestigationDtoListByPrescriptionId(String id, PrescriptionDto prescriptionDto) {
+    final QPrescriptionInvestigation pinv = QPrescriptionInvestigation.prescriptionInvestigation;
+    final JPAQuery<PrescriptionInvestigation> investigationQuery = new JPAQuery<>(entityManager);
+    var prescriptionInvestigationList = investigationQuery.from(pinv)
+        .where(pinv.enabled.eq(true)
+            .and(pinv.prescriptionId.eq(id)))
+        .fetch();
+
+    if (!CollectionUtils.isEmpty(prescriptionInvestigationList)) {
+      return mapPrescriptionInvestigationDtoList(prescriptionInvestigationList, prescriptionDto);
+    }
+    return Collections.EMPTY_LIST;
+  }
 
   public Page<PrescriptionInvestigationDto> searchPrescriptionInvestigationList(PrescriptionInvestigationSearchDto searchDto) {
     Prescription prescription = entityValidationService.validatePrescription(searchDto.getPrescriptionId());

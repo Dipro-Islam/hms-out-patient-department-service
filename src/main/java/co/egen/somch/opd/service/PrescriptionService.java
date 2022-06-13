@@ -2,8 +2,12 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
-import co.egen.somch.opd.dto.*;
-import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.dto.PrescriptionDto;
+import co.egen.somch.opd.dto.PrescriptionMedicationDoseDto;
+import co.egen.somch.opd.entity.Prescription;
+import co.egen.somch.opd.entity.QAppointment;
+import co.egen.somch.opd.entity.QPrescription;
+import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.enums.PrescriptionStatus;
 import co.egen.somch.opd.repository.*;
 import co.egen.somch.opd.service.common.EntityValidationService;
@@ -22,36 +26,25 @@ import javax.persistence.EntityManager;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionPredicateService.getPrescriptionPredicate;
-import static co.egen.somch.opd.service.transform.PrescriptionAdviceTransform.mapPrescriptionAdviceDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionAdviceTransform.mapPrescriptionAdviceList;
-import static co.egen.somch.opd.service.transform.PrescriptionAllergyTransform.mapPrescriptionAllergyDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionAllergyTransform.mapPrescriptionAllergyList;
-import static co.egen.somch.opd.service.transform.PrescriptionChiefComplaintTransform.mapPrescriptionChiefComplaintDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionChiefComplaintTransform.mapPrescriptionChiefComplaintList;
-import static co.egen.somch.opd.service.transform.PrescriptionChronicDiseaseTransform.mapPrescriptionChronicDiseaseDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionChronicDiseaseTransform.mapPrescriptionChronicDiseaseList;
-import static co.egen.somch.opd.service.transform.PrescriptionDiagnosisTransform.mapPrescriptionDiagnosisDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionDiagnosisTransform.mapPrescriptionDiagnosisList;
 import static co.egen.somch.opd.service.transform.PrescriptionDoseTransform.mapPrescriptionDose;
-import static co.egen.somch.opd.service.transform.PrescriptionInvestigationTransform.mapPrescriptionInvestigationDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionInvestigationTransform.mapPrescriptionInvestigationList;
 import static co.egen.somch.opd.service.transform.PrescriptionMedicationDoseTransform.mapPrescriptionMedicationDose;
-import static co.egen.somch.opd.service.transform.PrescriptionMedicationDoseTransform.mapPrescriptionMedicationDoseDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionMedicationTransform.mapPrescriptionMedication;
-import static co.egen.somch.opd.service.transform.PrescriptionPastHistoryTransform.mapPrescriptionPastHistoryDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionPastHistoryTransform.mapPrescriptionPastHistoryList;
-import static co.egen.somch.opd.service.transform.PrescriptionProcedureTransform.mapPrescriptionProcedureDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionProcedureTransform.mapPrescriptionProcedureList;
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescription;
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
-import static co.egen.somch.opd.service.transform.PrescriptionVitalTransform.mapPrescriptionVitalDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionVitalTransform.mapPrescriptionVitalList;
 
 @Service
@@ -72,6 +65,16 @@ public class PrescriptionService {
   private final PrescriptionPastHistoryRepository prescriptionPastHistoryRepository;
   private final PrescriptionProcedureRepository prescriptionProcedureRepository;
   private final PrescriptionVitalRepository prescriptionVitalRepository;
+  private final PrescriptionAdviceService prescriptionAdviceService;
+  private final PrescriptionVitalService prescriptionVitalService;
+  private final PrescriptionAllergyService prescriptionAllergyService;
+  private final PrescriptionChiefComplaintService prescriptionChiefComplaintService;
+  private final PrescriptionChronicDiseaseService prescriptionChronicDiseaseService;
+  private final PrescriptionDiagnosisService prescriptionDiagnosisService;
+  private final PrescriptionInvestigationService prescriptionInvestigationService;
+  private final PrescriptionPastHistoryService prescriptionPastHistoryService;
+  private final PrescriptionProcedureService prescriptionProcedureService;
+  private final PrescriptionMedicationDoseService prescriptionMedicationDoseService;
 
   @Transactional
   public PrescriptionDto savePrescription(PrescriptionDto prescriptionDto) {
@@ -114,7 +117,7 @@ public class PrescriptionService {
             .and(qPrescription.id.eq(id)))
         .fetchFirst();
 
-    return prepareResponsePrescriptionDto(id, qPrescription, prescription);
+    return prepareResponsePrescriptionDto(id, prescription);
   }
 
   public Page<PrescriptionDto> searchPrescriptionPage(PrescriptionSearchDto searchDto) {
@@ -158,8 +161,8 @@ public class PrescriptionService {
     var prescriptionList = query.from(qPrescription)
         .leftJoin(qPrescription.appointment, ap).fetchJoin()
         .leftJoin(ap.ticket, t).fetchJoin()
-        .leftJoin(qPrescription.prescriptionContinue, co).fetchJoin()
-        .leftJoin(qPrescription.referredPrescription, rf).fetchJoin()
+//        .leftJoin(qPrescription.prescriptionContinue, co).fetchJoin()
+//        .leftJoin(qPrescription.referredPrescription, rf).fetchJoin()
         .where(predicate)
         .fetch();
 
@@ -242,7 +245,7 @@ public class PrescriptionService {
   }
 
   private void savePrescriptionMedication(Prescription prescription, PrescriptionDto prescriptionDto) {
-    for (PrescriptionMedicationDoseDto  prescriptionMedicationDoseDto : prescriptionDto.getPrescriptionMedicationDoseDtoList()) {
+    for (PrescriptionMedicationDoseDto prescriptionMedicationDoseDto : prescriptionDto.getPrescriptionMedicationDoseDtoList()) {
       var prescriptionMedication = mapPrescriptionMedication(prescription, prescriptionMedicationDoseDto.getPrescriptionMedicationDto());
       var savedPrescriptionMedication = prescriptionMedicationRepository.save(prescriptionMedication);
       var prescriptionDose = mapPrescriptionDose(prescription, prescriptionMedicationDoseDto.getPrescriptionDoseDto());
@@ -278,198 +281,19 @@ public class PrescriptionService {
     prescriptionMedicationDoseRepository.save(mapPrescriptionMedicationDose(prescriptionMedication, prescriptionDose));
   }*/
 
-  private PrescriptionDto prepareResponsePrescriptionDto(String id, QPrescription qPrescription, Prescription prescription) {
+  private PrescriptionDto prepareResponsePrescriptionDto(String id, Prescription prescription) {
     PrescriptionDto responseDto = mapPrescriptionDto(prescription);
     PrescriptionDto parentDto = mapPrescriptionDto(prescription);
-    responseDto.setPrescriptionAdviceDtoList(retrievePrescriptionAdviceDtoList(id, qPrescription, parentDto));
-    responseDto.setPrescriptionVitalDtoList(retrievePrescriptionVitalDtoList(id, qPrescription, parentDto));
-    responseDto.setPrescriptionAllergyDtoList(retrievePrescriptionAllergyDtoList(id, qPrescription, parentDto));
-    responseDto.setPrescriptionChiefComplaintDtoList(retrievePrescriptionChiefComplaintDtoList(id, qPrescription, parentDto));
-    responseDto.setPrescriptionChronicDiseaseDtoList(retrievePrescriptionChronicDiseaseDtoList(id, qPrescription, parentDto));
-    responseDto.setPrescriptionDiagnosisDtoList(retrievePrescriptionDiagnosisDtoList(id, qPrescription, parentDto));
-    responseDto.setPrescriptionInvestigationDtoList(retrievePrescriptionInvestigationDtoList(id, qPrescription, parentDto));
-    responseDto.setPrescriptionPastHistoryDtoList(retrievePrescriptionPastHistoryDtoList(id, qPrescription, parentDto));
-    responseDto.setPrescriptionProcedureDtoList(retrievePrescriptionProcedureDtoList(id, qPrescription, parentDto));
-    responseDto.setPrescriptionMedicationDoseDtoList(retrievePrescriptionMedicationDoseDtoList(id, qPrescription, parentDto));
+    responseDto.setPrescriptionAdviceDtoList(prescriptionAdviceService.prescriptionAdviceDtoListByPrescriptionId(id, parentDto));
+    responseDto.setPrescriptionVitalDtoList(prescriptionVitalService.prescriptionVitalDtoListByPrescriptionId(id, parentDto));
+    responseDto.setPrescriptionAllergyDtoList(prescriptionAllergyService.prescriptionAllergyDtoListByPrescriptionId(id, parentDto));
+    responseDto.setPrescriptionChiefComplaintDtoList(prescriptionChiefComplaintService.prescriptionChiefComplaintDtoListByPrescriptionId(id, parentDto));
+    responseDto.setPrescriptionChronicDiseaseDtoList(prescriptionChronicDiseaseService.prescriptionChronicDiseaseDtoListByPrescriptionId(id, parentDto));
+    responseDto.setPrescriptionDiagnosisDtoList(prescriptionDiagnosisService.prescriptionDiagnosisDtoListByPrescriptionId(id, parentDto));
+    responseDto.setPrescriptionInvestigationDtoList(prescriptionInvestigationService.prescriptionInvestigationDtoListByPrescriptionId(id, parentDto));
+    responseDto.setPrescriptionPastHistoryDtoList(prescriptionPastHistoryService.prescriptionPastHistoryDtoListByPrescriptionId(id, parentDto));
+    responseDto.setPrescriptionProcedureDtoList(prescriptionProcedureService.prescriptionProcedureDtoListByPrescriptionId(id, parentDto));
+    responseDto.setPrescriptionMedicationDoseDtoList(prescriptionMedicationDoseService.prescriptionMedicationDoseDtoListByPrescriptionId(id, parentDto));
     return responseDto;
-  }
-
-  private List<PrescriptionMedicationDoseDto> retrievePrescriptionMedicationDoseDtoList(String id, QPrescription p, PrescriptionDto prescriptionDto) {
-    final QPrescriptionMedicationDose md = QPrescriptionMedicationDose.prescriptionMedicationDose;
-    final QPrescriptionMedication m = QPrescriptionMedication.prescriptionMedication;
-    final QPrescriptionDose d = QPrescriptionDose.prescriptionDose;
-    final JPAQuery<PrescriptionMedicationDose> query = new JPAQuery<>(entityManager);
-
-    var prescriptionMedicationDoseList = query.from(md)
-        .leftJoin(md.prescriptionMedication, m).fetchJoin()
-        .leftJoin(m.prescription, p).fetchJoin()
-        .leftJoin(p.prescriptionDoseList, d).fetchJoin()
-        .where(p.enabled.eq(true)
-            .and(m.enabled.eq(true))
-            .and(d.enabled.eq(true))
-            .and(p.id.eq(id)))
-        .fetch();
-
-    if (!CollectionUtils.isEmpty(prescriptionMedicationDoseList)) {
-      return mapPrescriptionMedicationDoseDtoList(prescriptionMedicationDoseList, prescriptionDto);
-    }
-    return Collections.EMPTY_LIST;
-  }
-
-  private List<PrescriptionProcedureDto> retrievePrescriptionProcedureDtoList(String id, QPrescription p, PrescriptionDto prescriptionDto) {
-    final QPrescriptionProcedure ppro = QPrescriptionProcedure.prescriptionProcedure;
-    final JPAQuery<PrescriptionProcedure> procedureQuery = new JPAQuery<>(entityManager);
-    var prescriptionProcedureList = procedureQuery.from(ppro)
-        .leftJoin(ppro.prescription, p)
-        .where(ppro.enabled.eq(true)
-            .and(ppro.prescriptionId.eq(id)))
-        .fetch();
-
-    if (!CollectionUtils.isEmpty(prescriptionProcedureList)) {
-      return mapPrescriptionProcedureDtoList(prescriptionProcedureList, prescriptionDto);
-    }
-    return Collections.EMPTY_LIST;
-  }
-
-  private List<PrescriptionPastHistoryDto> retrievePrescriptionPastHistoryDtoList(String id, QPrescription p, PrescriptionDto prescriptionDto) {
-    final QPrescriptionPastHistory phis = QPrescriptionPastHistory.prescriptionPastHistory;
-    final JPAQuery<PrescriptionPastHistory> pastHistoryQuery = new JPAQuery<>(entityManager);
-    var prescriptionPastHistoryList = pastHistoryQuery.from(phis)
-        .leftJoin(phis.prescription, p)
-        .where(phis.enabled.eq(true)
-            .and(phis.prescriptionId.eq(id)))
-        .fetch();
-
-    if (!CollectionUtils.isEmpty(prescriptionPastHistoryList)) {
-      return mapPrescriptionPastHistoryDtoList(prescriptionPastHistoryList, prescriptionDto);
-    }
-    return Collections.EMPTY_LIST;
-  }
-
-  private void retrievePrescriptionMedication(String id, QPrescription p, Prescription prescription) {
-    final QPrescriptionMedication pmed = QPrescriptionMedication.prescriptionMedication;
-    final JPAQuery<PrescriptionMedication> medicationQuery = new JPAQuery<>(entityManager);
-    var prescriptionMedicationList = medicationQuery.from(pmed)
-        .leftJoin(pmed.prescription, p)
-        .where(pmed.enabled.eq(true)
-            .and(pmed.prescriptionId.eq(id)))
-        .fetch();
-    prescription.setPrescriptionMedicationList(prescriptionMedicationList);
-  }
-
-  private List<PrescriptionInvestigationDto> retrievePrescriptionInvestigationDtoList(String id, QPrescription p, PrescriptionDto prescriptionDto) {
-    final QPrescriptionInvestigation pinv = QPrescriptionInvestigation.prescriptionInvestigation;
-    final JPAQuery<PrescriptionInvestigation> investigationQuery = new JPAQuery<>(entityManager);
-    var prescriptionInvestigationList = investigationQuery.from(pinv)
-        .leftJoin(pinv.prescription, p)
-        .where(pinv.enabled.eq(true)
-            .and(pinv.prescriptionId.eq(id)))
-        .fetch();
-
-    if (!CollectionUtils.isEmpty(prescriptionInvestigationList)) {
-      return mapPrescriptionInvestigationDtoList(prescriptionInvestigationList, prescriptionDto);
-    }
-    return Collections.EMPTY_LIST;
-  }
-
-  private void retrievePrescriptionDose(String id, QPrescription p, Prescription prescription) {
-    final QPrescriptionDose pdose = QPrescriptionDose.prescriptionDose;
-    final JPAQuery<PrescriptionDose> doseQuery = new JPAQuery<>(entityManager);
-    var prescriptionDoseList = doseQuery.from(pdose)
-        .leftJoin(pdose.prescription, p)
-        .where(pdose.enabled.eq(true)
-            .and(pdose.prescriptionId.eq(id)))
-        .fetch();
-    prescription.setPrescriptionDoseList(prescriptionDoseList);
-  }
-
-  private List<PrescriptionDiagnosisDto> retrievePrescriptionDiagnosisDtoList(String id, QPrescription p, PrescriptionDto prescriptionDto) {
-    final QPrescriptionDiagnosis pdia = QPrescriptionDiagnosis.prescriptionDiagnosis;
-    final JPAQuery<PrescriptionDiagnosis> diagnosisQuery = new JPAQuery<>(entityManager);
-    var prescriptionDiagnosisList = diagnosisQuery.from(pdia)
-        .leftJoin(pdia.prescription, p)
-        .where(pdia.enabled.eq(true)
-            .and(pdia.prescriptionId.eq(id)))
-        .fetch();
-
-    if (!CollectionUtils.isEmpty(prescriptionDiagnosisList)) {
-      return mapPrescriptionDiagnosisDtoList(prescriptionDiagnosisList, prescriptionDto);
-    }
-    return Collections.EMPTY_LIST;
-  }
-
-  private List<PrescriptionChronicDiseaseDto> retrievePrescriptionChronicDiseaseDtoList(String id, QPrescription p, PrescriptionDto prescriptionDto) {
-    final QPrescriptionChronicDisease pchr = QPrescriptionChronicDisease.prescriptionChronicDisease;
-    final JPAQuery<PrescriptionChronicDisease> chronicQuery = new JPAQuery<>(entityManager);
-    var prescriptionChronicDiseaseList = chronicQuery.from(pchr)
-        .leftJoin(pchr.prescription, p)
-        .where(pchr.enabled.eq(true)
-            .and(pchr.prescriptionId.eq(id)))
-        .fetch();
-
-    if (!CollectionUtils.isEmpty(prescriptionChronicDiseaseList)) {
-      return mapPrescriptionChronicDiseaseDtoList(prescriptionChronicDiseaseList, prescriptionDto);
-    }
-    return Collections.EMPTY_LIST;
-  }
-
-  private List<PrescriptionChiefComplaintDto> retrievePrescriptionChiefComplaintDtoList(String id, QPrescription p, PrescriptionDto prescriptionDto) {
-    final QPrescriptionChiefComplaint pcom = QPrescriptionChiefComplaint.prescriptionChiefComplaint;
-    final JPAQuery<PrescriptionChiefComplaint> complaintQuery = new JPAQuery<>(entityManager);
-    var prescriptionChiefComplaintList = complaintQuery.from(pcom)
-        .leftJoin(pcom.prescription, p)
-        .where(pcom.enabled.eq(true)
-            .and(pcom.prescriptionId.eq(id)))
-        .fetch();
-
-    if (!CollectionUtils.isEmpty(prescriptionChiefComplaintList)) {
-      return mapPrescriptionChiefComplaintDtoList(prescriptionChiefComplaintList, prescriptionDto);
-    }
-    return Collections.EMPTY_LIST;
-  }
-
-  private List<PrescriptionAllergyDto> retrievePrescriptionAllergyDtoList(String id, QPrescription p, PrescriptionDto prescriptionDto) {
-    final QPrescriptionAllergy pal = QPrescriptionAllergy.prescriptionAllergy;
-    final JPAQuery<PrescriptionAllergy> allergyQuery = new JPAQuery<>(entityManager);
-    var prescriptionAllergyList = allergyQuery.from(pal)
-        .leftJoin(pal.prescription, p)
-        .where(pal.enabled.eq(true)
-            .and(pal.prescriptionId.eq(id)))
-        .fetch();
-
-    if (!CollectionUtils.isEmpty(prescriptionAllergyList)) {
-      return mapPrescriptionAllergyDtoList(prescriptionAllergyList, prescriptionDto);
-    }
-    return Collections.EMPTY_LIST;
-  }
-
-  private List<PrescriptionVitalDto> retrievePrescriptionVitalDtoList(String id, QPrescription p, PrescriptionDto prescriptionDto) {
-    final QPrescriptionVital pv = QPrescriptionVital.prescriptionVital;
-    final JPAQuery<PrescriptionVital> vitalQuery = new JPAQuery<>(entityManager);
-    var prescriptionVitalList = vitalQuery.from(pv)
-        .leftJoin(pv.prescription, p)
-        .where(pv.enabled.eq(true)
-            .and(pv.prescriptionId.eq(id)))
-        .fetch();
-
-    if (!CollectionUtils.isEmpty(prescriptionVitalList)) {
-      return mapPrescriptionVitalDtoList(prescriptionVitalList, prescriptionDto);
-    }
-    return Collections.EMPTY_LIST;
-  }
-
-  private List<PrescriptionAdviceDto> retrievePrescriptionAdviceDtoList(String id, QPrescription p, PrescriptionDto responseDto) {
-    final QPrescriptionAdvice pad = QPrescriptionAdvice.prescriptionAdvice;
-    final JPAQuery<PrescriptionAdvice> adviceQuery = new JPAQuery<>(entityManager);
-    var prescriptionAdviceList = adviceQuery.from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(pad.enabled.eq(true)
-            .and(pad.prescriptionId.eq(id)))
-        .fetch();
-
-    if (!CollectionUtils.isEmpty(prescriptionAdviceList)) {
-      return mapPrescriptionAdviceDtoList(prescriptionAdviceList, responseDto);
-    }
-    return Collections.EMPTY_LIST;
   }
 }
