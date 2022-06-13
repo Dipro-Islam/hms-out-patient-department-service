@@ -1,5 +1,6 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
@@ -27,6 +28,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
 import org.springframework.util.ResourceUtils;
 
 import javax.imageio.ImageIO;
@@ -58,27 +60,54 @@ public class TicketService {
     private final EntityValidationService entityValidationService;
 
     public TicketResponse saveTicket(TicketDto ticketDto) {
-        synchronized (this) {
-            var patientRegInfoDto = this.getPatientRegInfoDto(
-                    PatientRegistrationSearch.builder()
-                            .patientRegId(ticketDto.getPatientRegId()).build()
-            );
-            ticketDto
-                    .setTicketNcId(this.generateTicketNcId())
-                    .setTicketStatus(TicketStatus.Valid);
 
-            Ticket ticket = prepareTicket(new Ticket(), ticketDto);
-            ticket.setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId());
-            ticket.setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
-            ticket.setInvoiceNumber(this.generateInvoiceNumber());
-            ticket = ticketRepository.save(ticket);
-            return prepareTicketResponse(ticket, patientRegInfoDto);
+      if(patientCanBuyCheck(ticketDto)){
+        synchronized (this) {
+          var patientRegInfoDto = this.getPatientRegInfoDto(
+            PatientRegistrationSearch.builder()
+              .patientRegId(ticketDto.getPatientRegId()).build()
+          );
+          ticketDto
+            .setTicketNcId(this.generateTicketNcId())
+            .setTicketStatus(TicketStatus.Valid);
+
+          Ticket ticket = prepareTicket(new Ticket(), ticketDto);
+          ticket.setPatientId(patientRegInfoDto.getId());
+          ticket.setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId());
+          ticket.setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
+
+          ticket.setInvoiceNumber(this.generateInvoiceNumber());// todo need to get it from billing services
+          ticket = ticketRepository.save(ticket);
+          return prepareTicketResponse(ticket, patientRegInfoDto);
         }
+      }else {
+        //todo: need to throw custom exception in here
+        throw new NotFoundException("Ticket exist. Can not buy more then one ticket a day.");
+      }
+
     }
 
-    private String generateInvoiceNumber() {
-        //todo: get this invoice number from billing services
+  private boolean patientCanBuyCheck(TicketDto ticketDto) {
+    if (CollectionUtils.isEmpty(this.patientDailyTicketList(ticketDto))) {
+      return true;
+    }
+    return false;
+  }
 
+  private List<Ticket> patientDailyTicketList(TicketDto ticketDto) {
+    final QTicket ticket = QTicket.ticket;
+    final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
+    return query.from(ticket)
+      .where(
+        ticket.ticketDate.eq(LocalDate.now())
+          .and(ticket.patientRegId.eq(ticketDto.getPatientRegId()))
+          .and(ticket.enabled.eq(true))
+      )
+      .fetch();
+  }
+
+  private String generateInvoiceNumber() {
+        //todo: get this invoice number from billing services
         return "I" + new Random().nextInt(1000);
     }
 
