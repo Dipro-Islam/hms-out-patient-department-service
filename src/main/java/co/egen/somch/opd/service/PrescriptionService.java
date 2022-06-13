@@ -92,7 +92,6 @@ public class PrescriptionService {
     Prescription prescription = entityValidationService.validatePrescription(id);
     if (Objects.nonNull(prescription)) {
       prescription.setEnabled(false);
-      prescriptionRepository.save(prescription);
     }
   }
 
