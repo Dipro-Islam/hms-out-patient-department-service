@@ -6,6 +6,7 @@ import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.controller.request_dto.AppointmentSerialSlipDto;
+import co.egen.somch.opd.controller.request_dto.AppointmentStatusUpdateDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
 import co.egen.somch.opd.controller.response_dto.AppointmentRoomSummeryResponse;
 import co.egen.somch.opd.dto.AppointmentDto;
@@ -197,6 +198,11 @@ public class AppointmentService {
     return AppointmentTransform.prepareAppointmentResponse(appointment, patientRegInfoDto);
   }
 
+  public void appointmentStatusUpdate(AppointmentStatusUpdateDto appointmentStatusUpdateDto) {
+    Appointment appointment = entityValidationService.validateAppointment(appointmentStatusUpdateDto.getId());
+    appointment.setAppointmentStatus(appointmentStatusUpdateDto.getAppointmentStatus());
+    appointmentRepository.save(appointment);
+  }
 
   /*    public AppointmentResponse updateAppointmentById(String id, AppointmentDto appointmentDto) {
    *//*        Appointment appointment = entityValidationService.validateAppointment(id);
@@ -400,6 +406,5 @@ public class AppointmentService {
     return !appointmentType.equals(AppointmentStatus.Pending)
       && !appointmentType.equals(AppointmentStatus.Absent);
   }
-
 
 }
