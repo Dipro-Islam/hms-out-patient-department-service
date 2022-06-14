@@ -1,0 +1,61 @@
+###
+POST http://localhost:9015/api/v1/opd/temp/search/generic
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+ "searchTerm": "fle",
+ "propertyName": "name"
+}
+
+
+###
+POST http://localhost:9015/api/v1/opd/temp/search/medicine-brand
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "searchTerm": "3RD",
+  "propertyName": "name"
+}
+
+###
+POST http://localhost:9015/api/v1/opd/temp/search/route
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "searchTerm": "Ora",
+  "propertyName": "name"
+}
+
+###
+POST http://localhost:9015/api/v1/opd/temp/search/pack-type
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "searchTerm": "Syr",
+  "propertyName": "name"
+}
+
+###
+POST http://localhost:9015/api/v1/opd/temp/search/dose
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "searchTerm": "1+1+1",
+  "propertyName": "name"
+}
+
+###
+POST http://localhost:9015/api/v1/opd/temp/search/investigation
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "searchTerm": "CBC",
+  "propertyName": "name"
+}
+
