@@ -79,6 +79,9 @@ public class FavoriteMedicationService {
         .leftJoin(md.favoriteDose, d).fetchJoin()
         .where(predicate)
         .orderBy(m.createdDate.desc())
+        .orderBy(d.createdDate.desc())
+        .orderBy(m.medicationSequence.desc())
+        .orderBy(d.doseSequence.desc())
         .fetch();
   }
 
