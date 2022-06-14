@@ -26,7 +26,7 @@ public class FavoriteMedicationDoseTransform {
         .build();
   }
 
-  public static List<FavoriteMedicationDoseDto> mapFavoriteMedicationDoseDtos(List<FavoriteMedicationDose> favoriteMedicationDoseList) {
+  public static List<FavoriteMedicationDoseDto> mapFavoriteMedicationDoseDtoList(List<FavoriteMedicationDose> favoriteMedicationDoseList) {
     return favoriteMedicationDoseList.stream().map(favoriteMedicationDose -> FavoriteMedicationDoseDto.builder()
         .id(favoriteMedicationDose.getId())
         .favoriteDoseId(favoriteMedicationDose.getFavoriteDoseId())
