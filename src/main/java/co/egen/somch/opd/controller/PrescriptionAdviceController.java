@@ -5,6 +5,7 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PrescriptionAdviceSearchDto;
 import co.egen.somch.opd.dto.PrescriptionAdviceDto;
 import co.egen.somch.opd.service.PrescriptionAdviceService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -17,14 +18,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping(path = "/prescription-advice", produces = {"application/json"})
 @Slf4j
+@RequiredArgsConstructor
 public class PrescriptionAdviceController {
   private final ApiResponseEntityFactory responseFactory;
   private final PrescriptionAdviceService prescriptionAdviceService;
 
-  public PrescriptionAdviceController(ApiResponseEntityFactory responseFactory, PrescriptionAdviceService prescriptionAdviceService) {
-    this.responseFactory = responseFactory;
-    this.prescriptionAdviceService = prescriptionAdviceService;
-  }
 
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")

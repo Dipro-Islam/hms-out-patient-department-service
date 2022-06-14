@@ -2,12 +2,14 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
+import co.egen.somch.opd.dto.FavoriteMedicationDoseDto;
 import co.egen.somch.opd.dto.PrescriptionDto;
 import co.egen.somch.opd.dto.PrescriptionMedicationDoseDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.entity.QTicket;
+import co.egen.somch.opd.enums.MedicationType;
 import co.egen.somch.opd.enums.PrescriptionStatus;
 import co.egen.somch.opd.repository.*;
 import co.egen.somch.opd.service.common.EntityValidationService;
@@ -240,20 +242,30 @@ public class PrescriptionService {
       prescriptionProcedureRepository.saveAll(mapPrescriptionProcedureList(prescription, prescriptionDto));
     }
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionMedicationDoseDtoList())) {
-      savePrescriptionMedication(prescription, prescriptionDto);
+//      savePrescriptionMedication(prescription, prescriptionDto);
+
+//      List<PrescriptionMedicationDoseDto> prescriptionMedicationDoseDtoList = prescriptionDto.getPrescriptionMedicationDoseDtoList();
+//      for (PrescriptionMedicationDoseDto prescriptionMedicationDoseDto : prescriptionMedicationDoseDtoList) {
+//        MedicationType medicationType = prescriptionMedicationDoseDto.getPrescriptionMedicationDto().getMedicationType();
+//        if (MedicationType.SINGLE_MEDICATION_SINGLE_DOSE.equals(medicationType)) {
+//          savePrescriptionMedicationWithSingleMedicationAndDose(prescriptionDto, prescriptionMedicationDoseDto);
+//        } else if (MedicationType.MULTI_MEDICATION_SINGLE_DOSE.equals(medicationType)) {
+//          return prepareFavoriteMedicationRequestDtoWithMultipleMedication(favoriteMedicationDoseDtoList);
+//        } else if (MedicationType.SINGLE_MEDICATION_MULTI_DOSE.equals(medicationType)) {
+//          return prepareFavoriteMedicationRequestDtoWithMultipleDose(favoriteMedicationDoseDtoList);
+//        }
+//      }
     }
   }
 
-  private void savePrescriptionMedication(Prescription prescription, PrescriptionDto prescriptionDto) {
-    for (PrescriptionMedicationDoseDto prescriptionMedicationDoseDto : prescriptionDto.getPrescriptionMedicationDoseDtoList()) {
-      var prescriptionMedication = mapPrescriptionMedication(prescription, prescriptionMedicationDoseDto.getPrescriptionMedicationDto());
-      var savedPrescriptionMedication = prescriptionMedicationRepository.save(prescriptionMedication);
-      var prescriptionDose = mapPrescriptionDose(prescription, prescriptionMedicationDoseDto.getPrescriptionDoseDto());
-      var savedPrescriptionDose = prescriptionDoseRepository.save(prescriptionDose);
-      var prescriptionMedicationDose = mapPrescriptionMedicationDose(savedPrescriptionMedication, savedPrescriptionDose);
-      prescriptionMedicationDoseRepository.save(prescriptionMedicationDose);
-    }
-  }
+//  private void savePrescriptionMedicationWithSingleMedicationAndDose(Prescription prescription, PrescriptionDto prescriptionDto, PrescriptionMedicationDoseDto prescriptionMedicationDoseDto) {
+//    var prescriptionMedication = mapPrescriptionMedication(prescription, prescriptionDto, prescriptionMedicationDoseDto.getPrescriptionMedicationDto());
+//    var savedPrescriptionMedication = prescriptionMedicationRepository.save(prescriptionMedication);
+//    var prescriptionDose = mapPrescriptionDose(prescription, prescriptionMedicationDoseDto.getPrescriptionDoseDto());
+//    var savedPrescriptionDose = prescriptionDoseRepository.save(prescriptionDose);
+//    var prescriptionMedicationDose = mapPrescriptionMedicationDose(savedPrescriptionMedication, savedPrescriptionDose);
+//    prescriptionMedicationDoseRepository.save(prescriptionMedicationDose);
+//  }
 
 /*  private void preparePrescriptionMedicationRequestDtoWithMultipleMedication(Prescription prescription, PrescriptionDto prescriptionDto, List<PrescriptionMedicationDto> prescriptionMedicationDtoList, List<PrescriptionDoseDto> prescriptionDoseDtoList) {
     PrescriptionDoseDto prescriptionDoseDto = prescriptionDoseDtoList.get(0);
