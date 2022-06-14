@@ -4,6 +4,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
+import co.egen.somch.opd.controller.request_dto.AppointmentStatusUpdateDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
 import co.egen.somch.opd.controller.response_dto.AppointmentRoomSummeryResponse;
 import co.egen.somch.opd.dto.AppointmentDto;
@@ -63,6 +64,25 @@ public class AppointmentController {
         }
     }*/
 
+
+    @PutMapping("/updateStatus")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<Object>> appointmentStatusUpdate(
+            @Valid @RequestBody AppointmentStatusUpdateDto appointmentStatusUpdateDto) {
+        try {
+
+          appointmentService.appointmentStatusUpdate(appointmentStatusUpdateDto);
+            return responseFactory.updateResponse("Successfully Updated");
+        } catch (NotFoundException e) {
+            log.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in updating appointment {}", e.getMessage());
+            return responseFactory.errorResponse("Failed to Update. Please try again.");
+        }
+    }
+
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<AppointmentResponse>> getById(@PathVariable("id") String id) {
@@ -93,6 +113,7 @@ public class AppointmentController {
               return responseFactory.getResponse(appointmentService.getAllAppointmentList(searchDto));
           }
         } catch (Exception e) {
+          e.printStackTrace();
             log.error("Error in getting appointments info {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
