@@ -20,6 +20,7 @@ public class TicketTransform {
                 .departmentName(ticket.getDepartmentName())
                 .chiefComplain(ticket.getChiefComplain())
                 .ticketDate(ticket.getTicketDate())
+                .patientId(ticket.getPatientId())
                 .patientRegId(ticket.getPatientRegId())
                 .ticketStatus(ticket.getTicketStatus())
                 .phoneNumber(ticket.getPhoneNumber())
