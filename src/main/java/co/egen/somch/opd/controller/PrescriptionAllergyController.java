@@ -5,6 +5,7 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PrescriptionAllergySearchDto;
 import co.egen.somch.opd.dto.PrescriptionAllergyDto;
 import co.egen.somch.opd.service.PrescriptionAllergyService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -16,15 +17,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping(path = "/prescription-allergy", produces = {"application/json"})
+@RequiredArgsConstructor
 @Slf4j
 public class PrescriptionAllergyController {
   private final ApiResponseEntityFactory responseFactory;
   private final PrescriptionAllergyService prescriptionAllergyService;
-
-  public PrescriptionAllergyController(ApiResponseEntityFactory responseFactory, PrescriptionAllergyService prescriptionAllergyService) {
-    this.responseFactory = responseFactory;
-    this.prescriptionAllergyService = prescriptionAllergyService;
-  }
 
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")

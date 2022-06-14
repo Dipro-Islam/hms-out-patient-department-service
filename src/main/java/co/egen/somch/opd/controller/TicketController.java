@@ -7,6 +7,7 @@ import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.controller.response_dto.TicketResponse;
 import co.egen.somch.opd.dto.TicketDto;
 import co.egen.somch.opd.service.TicketService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpHeaders;
@@ -22,16 +23,11 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping(path = "/ticket", produces = {"application/json"})
+@RequiredArgsConstructor
 @Slf4j
 public class TicketController {
-
   private final ApiResponseEntityFactory responseFactory;
   private final TicketService ticketService;
-
-  public TicketController(ApiResponseEntityFactory responseFactory, TicketService ticketService) {
-    this.responseFactory = responseFactory;
-    this.ticketService = ticketService;
-  }
 
   @PostMapping()
   @PreAuthorize("hasAnyRole('system-admin')")

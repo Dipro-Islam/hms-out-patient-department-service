@@ -17,12 +17,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping(path = "/prescription-advice", produces = {"application/json"})
-@Slf4j
 @RequiredArgsConstructor
+@Slf4j
 public class PrescriptionAdviceController {
   private final ApiResponseEntityFactory responseFactory;
   private final PrescriptionAdviceService prescriptionAdviceService;
-
 
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")

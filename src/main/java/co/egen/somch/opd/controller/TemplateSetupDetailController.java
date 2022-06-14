@@ -6,6 +6,7 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.TemplateSetupDetailSearchDto;
 import co.egen.somch.opd.dto.TemplateSetupDetailDto;
 import co.egen.somch.opd.service.TemplateSetupDetailService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -17,16 +18,11 @@ import java.util.Objects;
 
 @RestController
 @RequestMapping(path = "/template-setup-detail", produces = {"application/json"})
+@RequiredArgsConstructor
 @Slf4j
 public class TemplateSetupDetailController {
   private final ApiResponseEntityFactory responseFactory;
   private final TemplateSetupDetailService templateSetupDetailService;
-
-
-  public TemplateSetupDetailController(ApiResponseEntityFactory responseFactory, TemplateSetupDetailService templateSetupDetailService) {
-    this.responseFactory = responseFactory;
-    this.templateSetupDetailService = templateSetupDetailService;
-  }
 
   @PostMapping()
   @PreAuthorize("hasAnyRole('system-admin')")

@@ -7,6 +7,7 @@ import co.egen.somch.opd.controller.request_dto.PrescriptionPastHistorySearchDto
 import co.egen.somch.opd.dto.PrescriptionAdviceDto;
 import co.egen.somch.opd.dto.PrescriptionPastHistoryDto;
 import co.egen.somch.opd.service.PrescriptionPastHistoryService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -18,15 +19,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping(path = "/prescription-past-history", produces = {"application/json"})
+@RequiredArgsConstructor
 @Slf4j
 public class PrescriptionPastHistoryController {
   private final ApiResponseEntityFactory responseFactory;
   private final PrescriptionPastHistoryService prescriptionPastHistoryService;
-
-  public PrescriptionPastHistoryController(ApiResponseEntityFactory responseFactory, PrescriptionPastHistoryService prescriptionPastHistoryService) {
-    this.responseFactory = responseFactory;
-    this.prescriptionPastHistoryService = prescriptionPastHistoryService;
-  }
 
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")

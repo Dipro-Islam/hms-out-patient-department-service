@@ -6,6 +6,7 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PrescriptionEyeSearchDto;
 import co.egen.somch.opd.dto.PrescriptionEyeDto;
 import co.egen.somch.opd.service.PrescriptionEyeService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -17,15 +18,11 @@ import java.util.Objects;
 
 @RestController
 @RequestMapping(path = "/prescription-eye", produces = {"application/json"})
+@RequiredArgsConstructor
 @Slf4j
 public class PrescriptionEyeController {
   private final ApiResponseEntityFactory responseFactory;
   private final PrescriptionEyeService prescriptionEyeService;
-
-  public PrescriptionEyeController(ApiResponseEntityFactory responseFactory, PrescriptionEyeService prescriptionEyeService) {
-    this.responseFactory = responseFactory;
-    this.prescriptionEyeService = prescriptionEyeService;
-  }
 
   @PostMapping()
   @PreAuthorize("hasAnyRole('system-admin')")

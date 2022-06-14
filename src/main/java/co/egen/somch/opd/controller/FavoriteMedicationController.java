@@ -7,6 +7,7 @@ import co.egen.somch.opd.controller.request_dto.FavoriteMedicationRequestRespons
 import co.egen.somch.opd.controller.request_dto.FavoriteMedicationSearchDto;
 import co.egen.somch.opd.dto.FavoriteMedicationDoseDto;
 import co.egen.somch.opd.service.FavoriteMedicationService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -20,15 +21,11 @@ import javax.validation.Valid;
 
 @RestController
 @RequestMapping(path = "/favorite-medication", produces = {"application/json"})
+@RequiredArgsConstructor
 @Slf4j
 public class FavoriteMedicationController {
   private final ApiResponseEntityFactory responseFactory;
   private final FavoriteMedicationService favoriteMedicationService;
-
-  public FavoriteMedicationController(ApiResponseEntityFactory responseFactory, FavoriteMedicationService favoriteMedicationService) {
-    this.responseFactory = responseFactory;
-    this.favoriteMedicationService = favoriteMedicationService;
-  }
 
   @PostMapping()
   @PreAuthorize("hasAnyRole('system-admin')")
