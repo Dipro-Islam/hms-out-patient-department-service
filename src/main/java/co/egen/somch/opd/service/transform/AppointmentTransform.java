@@ -87,6 +87,8 @@ public class AppointmentTransform {
             .appointmentStatus(appointmentDto.getAppointmentStatus())
             .ticket(new Ticket(appointmentDto.getTicketId()))
             .ticketId(appointmentDto.getTicketId())
+            .patientId(appointmentDto.getPatientId())
+            .patientRegId(appointmentDto.getPatientRegId())
             .departmentId(appointmentDto.getDepartmentId())
             .departmentName(appointmentDto.getDepartmentName())
             .doctorId(appointmentDto.getDoctorId())
