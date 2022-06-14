@@ -9,7 +9,9 @@ import co.egen.somch.opd.controller.request_dto.AppointmentSerialSlipDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
 import co.egen.somch.opd.controller.response_dto.AppointmentRoomSummeryResponse;
 import co.egen.somch.opd.dto.AppointmentDto;
+import co.egen.somch.opd.dto.TicketDto;
 import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.enums.TicketStatus;
 import co.egen.somch.opd.service.enums.AppointmentSortKey;
 import co.egen.somch.opd.enums.AppointmentStatus;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
@@ -30,6 +32,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
 import org.springframework.util.ResourceUtils;
 
 import javax.imageio.ImageIO;
@@ -60,22 +63,32 @@ public class AppointmentService {
   public AppointmentResponse saveAppointment(AppointmentDto appointmentDto) {
     synchronized (this) {
       Ticket ticket = entityValidationService.validateTicket(appointmentDto.getTicketId());
+
       if (ticketService.ticketValidityCheck(ticket)) {
-        var patientRegInfoDto = this.getPatientRegInfoDto(
-          PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
-        );
+        if(patientCanAppointmentCheck(appointmentDto)){
 
-        //todo: need to implement with distributed lock
-        appointmentDto.setAppointmentNcId(this.generateAppointmentNcId());
-        appointmentDto.setSerialNo(this.getAppointmentSerialNo(appointmentDto));
-        appointmentDto.setAppointmentStatus(AppointmentStatus.Pending);
+          var patientRegInfoDto = this.getPatientRegInfoDto(
+            PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
+          );
 
-        Appointment appointment = prepareAppointment(appointmentDto);
-        appointment.setTicket(ticket);
-        appointment.setTicketNcId(ticket.getTicketNcId());
-        appointmentRepository.save(appointment);
+          //todo: need to implement with distributed lock
+          appointmentDto.setAppointmentNcId(this.generateAppointmentNcId());
+          appointmentDto.setSerialNo(this.getAppointmentSerialNo(appointmentDto));
+          appointmentDto.setAppointmentStatus(AppointmentStatus.Pending);
 
-        return AppointmentTransform.prepareAppointmentResponse(appointment, patientRegInfoDto);
+          Appointment appointment = prepareAppointment(appointmentDto);
+
+          appointment.setTicket(ticket);
+          appointment.setTicketNcId(ticket.getTicketNcId());
+          appointmentRepository.save(appointment);
+
+          return AppointmentTransform.prepareAppointmentResponse(appointment, patientRegInfoDto);
+
+        }else {
+          //todo: need to throw custom exception in here
+          throw new NotFoundException("Patient can not have more then one appointment a day.");
+        }
+
       } else {
         //todo: need to throw custom exception in here
         throw new NotFoundException("Ticket is invalid.");
@@ -115,6 +128,30 @@ public class AppointmentService {
     }
   }
 
+
+
+  private boolean patientCanAppointmentCheck(AppointmentDto appointmentDto) {
+    //one appointment per department daily
+    if (CollectionUtils.isEmpty(this.patientDepartmentWiseDailyAppointmentList(appointmentDto))) {
+      return true;
+    }
+    return false;
+  }
+
+  private List<Appointment> patientDepartmentWiseDailyAppointmentList(AppointmentDto appointmentDto) {
+
+    final QAppointment appointment = QAppointment.appointment;
+    final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
+
+    return query.from(appointment)
+      .where(
+        appointment.appointmentDate.eq(LocalDate.now())
+          .and(appointment.patientRegId.eq(appointmentDto.getPatientRegId()))
+          .and(appointment.departmentId.eq(appointmentDto.getDepartmentId()))
+          .and(appointment.enabled.eq(true))
+      )
+      .fetch();
+  }
 
   public PatientRegInfoDto getPatientRegInfoDto(PatientRegistrationSearch patientRegistrationSearch) {
     return registrationSupport.getPatientRegInfo(patientRegistrationSearch);
