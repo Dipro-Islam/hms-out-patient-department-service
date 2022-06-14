@@ -30,13 +30,7 @@ public class PrescriptionController {
   public ResponseEntity<ApiResponse<PrescriptionDto>> save(
     @Valid @RequestBody PrescriptionDto prescriptionDto, Principal principal) {
     try {
-          //todo: need to rewrite the service. value is fixed now. need employee id form security.
-      System.out.println(principal.getName());
-      prescriptionDto.setPrescribedById(principal.getName());
-      prescriptionDto.setPrescribedByName("Doctor Name");
-
-      return responseFactory.saveResponse(
-        "prescription save success", prescriptionService.savePrescription(prescriptionDto));
+      return responseFactory.saveResponse("prescription save success", prescriptionService.savePrescription(prescriptionDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());

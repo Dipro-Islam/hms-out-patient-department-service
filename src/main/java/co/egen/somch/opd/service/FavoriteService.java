@@ -34,9 +34,6 @@ public class FavoriteService {
   @Transactional
   public FavoriteDto saveFavorite(FavoriteDto favoriteDto) {
     Favorite favorite = mapFavorite(favoriteDto);
-    System.out.println(currentEmployeeProvider.getCurrentEmployee().getUserId());
-    System.out.println(currentEmployeeProvider.getCurrentEmployee().getEmail());
-    System.out.println(currentEmployeeProvider.getCurrentEmployee().getUsername());
     favorite.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
     return mapFavoriteDto(favoriteRepository.save(favorite));
   }

@@ -1,5 +1,6 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.dto.PrescriptionDoseDto;
@@ -77,7 +78,7 @@ public class PrescriptionService {
   private final PrescriptionPastHistoryService prescriptionPastHistoryService;
   private final PrescriptionProcedureService prescriptionProcedureService;
   private final PrescriptionMedicationDoseService prescriptionMedicationDoseService;
-
+  private final CurrentEmployeeProvider currentEmployeeProvider;
 
   @Transactional
   public PrescriptionDto savePrescription(PrescriptionDto prescriptionDto) {
@@ -212,6 +213,8 @@ public class PrescriptionService {
     prescriptionDto.setPrescriptionNcId(generatePrescriptionNcId());
     prescriptionDto.setPrescriptionDate(LocalDateTime.now());
     prescriptionDto.setPrescriptionStatus(PrescriptionStatus.New);
+    prescriptionDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getUserId());
+    prescriptionDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getUsername());
     Prescription prescription = mapPrescription(prescriptionDto);
     return prescriptionRepository.save(prescription);
   }
