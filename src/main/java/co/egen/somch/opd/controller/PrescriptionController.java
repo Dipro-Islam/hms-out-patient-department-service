@@ -6,6 +6,7 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.dto.PrescriptionDto;
 import co.egen.somch.opd.service.PrescriptionService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -18,28 +19,18 @@ import java.util.Objects;
 
 @RestController
 @RequestMapping(path = "/prescription", produces = {"application/json"})
+@RequiredArgsConstructor
 @Slf4j
 public class PrescriptionController {
   private final ApiResponseEntityFactory responseFactory;
   private final PrescriptionService prescriptionService;
-
-  public PrescriptionController(ApiResponseEntityFactory responseFactory, PrescriptionService prescriptionService) {
-    this.responseFactory = responseFactory;
-    this.prescriptionService = prescriptionService;
-  }
 
   @PostMapping()
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PrescriptionDto>> save(
     @Valid @RequestBody PrescriptionDto prescriptionDto, Principal principal) {
     try {
-          //todo: need to rewrite the service. value is fixed now. need employee id form security.
-      System.out.println(principal.getName());
-      prescriptionDto.setPrescribedById(principal.getName());
-      prescriptionDto.setPrescribedByName("Doctor Name");
-
-      return responseFactory.saveResponse(
-        "prescription save success", prescriptionService.savePrescription(prescriptionDto));
+      return responseFactory.saveResponse("prescription save success", prescriptionService.savePrescription(prescriptionDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());

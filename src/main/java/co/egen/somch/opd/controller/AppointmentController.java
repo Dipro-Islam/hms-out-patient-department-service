@@ -8,8 +8,8 @@ import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
 import co.egen.somch.opd.controller.response_dto.AppointmentRoomSummeryResponse;
 import co.egen.somch.opd.dto.AppointmentDto;
 import co.egen.somch.opd.service.AppointmentService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -25,16 +25,11 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping(path = "/appointment", produces = {"application/json"})
+@RequiredArgsConstructor
 @Slf4j
 public class AppointmentController {
     private final ApiResponseEntityFactory responseFactory;
     private final AppointmentService appointmentService;
-
-    @Autowired
-    public AppointmentController(ApiResponseEntityFactory responseFactory, AppointmentService appointmentService) {
-        this.responseFactory = responseFactory;
-        this.appointmentService = appointmentService;
-    }
 
     @PostMapping()
     @PreAuthorize("hasAnyRole('system-admin')")

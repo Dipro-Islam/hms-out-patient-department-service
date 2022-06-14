@@ -2,11 +2,10 @@ package co.egen.somch.opd.controller;
 
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.opd.controller.request_dto.PrescriptionAdviceSearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionChiefComplaintSearchDto;
-import co.egen.somch.opd.dto.PrescriptionAdviceDto;
 import co.egen.somch.opd.dto.PrescriptionChiefComplaintDto;
 import co.egen.somch.opd.service.PrescriptionChiefComplaintService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -18,15 +17,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping(path = "/prescription-chief-complaint", produces = {"application/json"})
+@RequiredArgsConstructor
 @Slf4j
 public class PrescriptionChiefComplaintController {
   private final ApiResponseEntityFactory responseFactory;
   private final PrescriptionChiefComplaintService prescriptionChiefComplaintService;
-
-  public PrescriptionChiefComplaintController(ApiResponseEntityFactory responseFactory, PrescriptionChiefComplaintService prescriptionChiefComplaintService) {
-    this.responseFactory = responseFactory;
-    this.prescriptionChiefComplaintService = prescriptionChiefComplaintService;
-  }
 
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")

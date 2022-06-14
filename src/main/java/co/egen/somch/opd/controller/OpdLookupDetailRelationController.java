@@ -6,6 +6,7 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.OpdLookupDetailRelationSearchDto;
 import co.egen.somch.opd.dto.OpdLookupDetailRelationDto;
 import co.egen.somch.opd.service.OpdLookupDetailRelationService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -16,15 +17,11 @@ import java.util.Objects;
 
 @RestController
 @RequestMapping(path = "/lookup-detail-relation", produces = {"application/json"})
+@RequiredArgsConstructor
 @Slf4j
 public class OpdLookupDetailRelationController {
   private final ApiResponseEntityFactory responseFactory;
   private final OpdLookupDetailRelationService opdLookupDetailRelationService;
-
-  public OpdLookupDetailRelationController(ApiResponseEntityFactory responseFactory, OpdLookupDetailRelationService opdLookupDetailRelationService) {
-    this.responseFactory = responseFactory;
-    this.opdLookupDetailRelationService = opdLookupDetailRelationService;
-  }
 
   @GetMapping("/{id}")
   @PreAuthorize("hasAnyRole('system-admin')")

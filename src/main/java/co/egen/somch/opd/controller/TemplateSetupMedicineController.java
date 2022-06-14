@@ -6,6 +6,7 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.TemplateSetupMedicineSearchDto;
 import co.egen.somch.opd.dto.TemplateSetupMedicineDto;
 import co.egen.somch.opd.service.TemplateSetupMedicineService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -17,15 +18,11 @@ import java.util.Objects;
 
 @RestController
 @RequestMapping(path = "/template-setup-medicine", produces = {"application/json"})
+@RequiredArgsConstructor
 @Slf4j
 public class TemplateSetupMedicineController {
   private final ApiResponseEntityFactory responseFactory;
   private final TemplateSetupMedicineService templateSetupMedicineService;
-
-  public TemplateSetupMedicineController(ApiResponseEntityFactory responseFactory, TemplateSetupMedicineService templateSetupMedicineService) {
-    this.responseFactory = responseFactory;
-    this.templateSetupMedicineService = templateSetupMedicineService;
-  }
 
   @PostMapping()
   @PreAuthorize("hasAnyRole('system-admin')")

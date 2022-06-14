@@ -7,6 +7,7 @@ import co.egen.somch.opd.controller.request_dto.FavoriteSearchDto;
 import co.egen.somch.opd.controller.response_dto.FavoriteByLookupEnumResponse;
 import co.egen.somch.opd.dto.FavoriteDto;
 import co.egen.somch.opd.service.FavoriteService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -21,15 +22,11 @@ import java.util.List;
 
 @RestController
 @RequestMapping(path = "/favorite", produces = {"application/json"})
+@RequiredArgsConstructor
 @Slf4j
 public class FavoriteController {
   private final ApiResponseEntityFactory responseFactory;
   private final FavoriteService favoriteService;
-
-  public FavoriteController(ApiResponseEntityFactory responseFactory, FavoriteService favoriteService) {
-    this.responseFactory = responseFactory;
-    this.favoriteService = favoriteService;
-  }
 
   @PostMapping()
   @PreAuthorize("hasAnyRole('system-admin')")

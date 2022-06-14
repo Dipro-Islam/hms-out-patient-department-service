@@ -41,6 +41,10 @@ public class PrescriptionMedicationDoseService {
         .where((m.enabled.eq(true))
             .and(d.enabled.eq(true))
             .and(m.prescriptionId.eq(id)))
+        .orderBy(m.createdDate.asc())
+        .orderBy(d.createdDate.asc())
+        .orderBy(m.medicationSequence.asc())
+        .orderBy(d.doseSequence.asc())
         .fetch();
 
     if (!CollectionUtils.isEmpty(prescriptionMedicationDoseList)) {

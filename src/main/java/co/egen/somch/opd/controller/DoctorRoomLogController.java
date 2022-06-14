@@ -6,8 +6,8 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.DoctorRoomLogSearchDto;
 import co.egen.somch.opd.dto.DoctorRoomLogDto;
 import co.egen.somch.opd.service.DoctorRoomLogService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -17,16 +17,11 @@ import java.util.Objects;
 
 @RestController
 @RequestMapping(path = "/doctor-room-log", produces = {"application/json"})
+@RequiredArgsConstructor
 @Slf4j
 public class DoctorRoomLogController {
   private final ApiResponseEntityFactory responseFactory;
   private final DoctorRoomLogService doctorRoomLogService;
-
-  @Autowired
-  public DoctorRoomLogController(ApiResponseEntityFactory responseFactory, DoctorRoomLogService doctorRoomLogService) {
-    this.responseFactory = responseFactory;
-    this.doctorRoomLogService = doctorRoomLogService;
-  }
 
   @GetMapping("/{id}")
   @PreAuthorize("hasAnyRole('system-admin')")
