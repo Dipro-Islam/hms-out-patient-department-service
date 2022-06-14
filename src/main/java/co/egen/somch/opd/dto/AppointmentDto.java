@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import javax.persistence.Column;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import javax.validation.constraints.NotEmpty;
@@ -38,6 +39,11 @@ public class AppointmentDto {
   @NotEmpty
   private String ticketId;
   private String ticketNcId;
+
+
+  @NotEmpty
+  private String patientId;
+  private String patientRegId;
 
   @NotEmpty
   private String departmentId;
