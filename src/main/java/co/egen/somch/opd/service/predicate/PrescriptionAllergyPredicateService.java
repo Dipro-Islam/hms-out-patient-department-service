@@ -19,11 +19,20 @@ public class PrescriptionAllergyPredicateService {
     if (!StringUtils.isEmpty(searchDto.getPrescriptionNcId())) {
       builder.and(prescriptionAllergy.prescriptionNcId.eq(searchDto.getPrescriptionNcId()));
     }
-    if (!StringUtils.isEmpty(searchDto.getAdmissionId())) {
-      builder.and(prescriptionAllergy.admissionId.eq(searchDto.getAdmissionId()));
+    if (!StringUtils.isEmpty(searchDto.getPrescribedById())) {
+      builder.and(prescriptionAllergy.prescribedById.eq(searchDto.getPrescribedById()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPrescribedByName())) {
+      builder.and(prescriptionAllergy.prescribedByName.containsIgnoreCase(searchDto.getPrescribedByName()));
     }
     if (!StringUtils.isEmpty(searchDto.getPatientId())) {
       builder.and(prescriptionAllergy.patientId.eq(searchDto.getPatientId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPatientRegId())) {
+      builder.and(prescriptionAllergy.patientRegId.eq(searchDto.getPatientRegId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getAdmissionId())) {
+      builder.and(prescriptionAllergy.admissionId.eq(searchDto.getAdmissionId()));
     }
     if (Objects.nonNull(searchDto.getAllergyDateFrom()) && Objects.nonNull(searchDto.getAllergyDateTo())) {
       builder.and(prescriptionAllergy.allergyDate.between(searchDto.getAllergyDateFrom(), searchDto.getAllergyDateTo()));
