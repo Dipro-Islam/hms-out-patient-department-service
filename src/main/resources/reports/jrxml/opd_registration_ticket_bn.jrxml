@@ -71,7 +71,7 @@
 					<font fontName="Kalpurush" size="12" isBold="true"/>
 					<paragraph firstLineIndent="10"/>
 				</textElement>
-				<textFieldExpression><![CDATA[Double.parseDouble($P{price}) > 0.0  ?  ("মূল্য "+$P{price}+" টাকা")  :  "ফ্রি টিকেট" ]]></textFieldExpression>
+				<textFieldExpression><![CDATA[Double.parseDouble($P{price}) > 0.0  ?  ("মূল্য "+$P{price}+" টাকা")  :  "ফ্রি টিকেট"]]></textFieldExpression>
 			</textField>
 			<componentElement>
 				<reportElement x="230" y="0" width="40" height="60" uuid="6489bbdc-60db-4912-b427-392f06eb32fb">
@@ -230,7 +230,7 @@
 					<text><![CDATA[তারিখঃ]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement positionType="Float" x="82" y="130" width="198" height="15" forecolor="#5BB2F0" uuid="348310f0-338a-4964-b5eb-806c31a3c3f7">
+					<reportElement positionType="Float" x="60" y="130" width="220" height="15" forecolor="#5BB2F0" uuid="348310f0-338a-4964-b5eb-806c31a3c3f7">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box leftPadding="3"/>
@@ -272,14 +272,14 @@
 					<textFieldExpression><![CDATA[$F{phoneNumber}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement positionType="Float" x="82" y="145" width="106" height="15" uuid="6f96dfce-1476-4ba1-a1a9-7e873bace77e">
+					<reportElement positionType="Float" x="60" y="145" width="128" height="15" uuid="6f96dfce-1476-4ba1-a1a9-7e873bace77e">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box leftPadding="3"/>
-					<textElement textAlignment="Right" verticalAlignment="Top">
+					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font fontName="SansSerif" size="9" isBold="false"/>
 					</textElement>
-					<text><![CDATA[Powered by:]]></text>
+					<text><![CDATA[Developed by:]]></text>
 				</staticText>
 				<image hAlign="Center" vAlign="Middle">
 					<reportElement x="193" y="145" width="42" height="15" uuid="ba703a7a-ceff-4c11-8371-9e2d00440e84">
@@ -288,7 +288,7 @@
 					<imageExpression><![CDATA[$P{eGenerationLogo}]]></imageExpression>
 				</image>
 				<image hAlign="Center" vAlign="Middle">
-					<reportElement x="240" y="145" width="40" height="15" uuid="9162b981-8964-4308-b422-a9bb19334988">
+					<reportElement x="240" y="146" width="40" height="15" uuid="9162b981-8964-4308-b422-a9bb19334988">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<imageExpression><![CDATA[$P{marsLogo}]]></imageExpression>

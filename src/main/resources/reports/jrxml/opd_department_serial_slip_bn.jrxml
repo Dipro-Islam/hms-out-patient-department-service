@@ -232,24 +232,25 @@
 					<text><![CDATA[নামঃ]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement positionType="Float" x="82" y="146" width="134" height="15" forecolor="#5BB2F0" uuid="beaa14cb-7146-4301-a93b-fefa962ab869">
+					<reportElement positionType="Float" x="64" y="146" width="150" height="15" forecolor="#5BB2F0" uuid="beaa14cb-7146-4301-a93b-fefa962ab869">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<box leftPadding="3"/>
-					<textElement textAlignment="Center" verticalAlignment="Middle">
+					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font fontName="SansSerif" size="8" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Printed on: "+$P{preparedAt}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement positionType="Float" x="82" y="161" width="48" height="15" uuid="551a576d-dfd9-447c-a552-8486e1d3a351">
+					<reportElement positionType="Float" x="69" y="161" width="66" height="15" uuid="551a576d-dfd9-447c-a552-8486e1d3a351">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box leftPadding="3"/>
-					<textElement textAlignment="Right" verticalAlignment="Top">
+					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font fontName="SansSerif" size="8" isBold="false"/>
 					</textElement>
-					<text><![CDATA[Powered by:]]></text>
+					<text><![CDATA[Developed by:]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" x="0" y="80" width="82" height="20" uuid="77b9d9c6-a842-406d-814d-5a0b94a835ce">
@@ -316,13 +317,13 @@
 					<textFieldExpression><![CDATA[$F{appointmentDate}]]></textFieldExpression>
 				</textField>
 				<image hAlign="Center" vAlign="Middle">
-					<reportElement x="136" y="161" width="40" height="15" uuid="f85647d1-c99d-4b6e-be60-ba79565e5cfa">
+					<reportElement x="137" y="161" width="40" height="15" uuid="f85647d1-c99d-4b6e-be60-ba79565e5cfa">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<imageExpression><![CDATA[$P{eGenerationLogo}]]></imageExpression>
 				</image>
 				<image hAlign="Center" vAlign="Middle">
-					<reportElement x="178" y="161" width="35" height="15" uuid="6bd2e8fd-35ea-4cc3-8fc9-dfcb4adb5828">
+					<reportElement x="178" y="162" width="35" height="15" uuid="6bd2e8fd-35ea-4cc3-8fc9-dfcb4adb5828">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<imageExpression><![CDATA[$P{marsLogo}]]></imageExpression>
