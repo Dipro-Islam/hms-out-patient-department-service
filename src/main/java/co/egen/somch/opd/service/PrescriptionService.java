@@ -105,13 +105,11 @@ public class PrescriptionService {
   }
 
   public PrescriptionDto getPrescriptionById(String id) {
-    entityValidationService.validatePrescription(id);
+    //entityValidationService.validatePrescription(id);
 
     final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment ap = new QAppointment("ap");
     final QTicket t = new QTicket("t");
-    final QPrescription co = new QPrescription("co");
-    final QPrescription rf = new QPrescription("rf");
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
 
     var prescription = query.from(qPrescription)
@@ -120,7 +118,8 @@ public class PrescriptionService {
         //.leftJoin(qPrescription.prescriptionContinue, co).fetchJoin()
         //.leftJoin(qPrescription.referredPrescription, rf).fetchJoin()
         .where(qPrescription.enabled.eq(true)
-            .and(qPrescription.id.eq(id)))
+            .and(qPrescription.id.eq(id))
+        )
         .fetchFirst();
 
     return prepareResponsePrescriptionDto(id, prescription);
@@ -314,6 +313,8 @@ public class PrescriptionService {
   private PrescriptionDto prepareResponsePrescriptionDto(String id, Prescription prescription) {
     PrescriptionDto responseDto = mapPrescriptionDto(prescription);
     PrescriptionDto parentDto = mapPrescriptionDto(prescription);
+
+
     responseDto.setPrescriptionAdviceDtoList(prescriptionAdviceService.prescriptionAdviceDtoListByPrescriptionId(id, parentDto));
     responseDto.setPrescriptionVitalDtoList(prescriptionVitalService.prescriptionVitalDtoListByPrescriptionId(id, parentDto));
     responseDto.setPrescriptionAllergyDtoList(prescriptionAllergyService.prescriptionAllergyDtoListByPrescriptionId(id, parentDto));
