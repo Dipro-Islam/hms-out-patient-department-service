@@ -15,4 +15,8 @@ public class PrescriptionMedicationDoseSearchDto {
   private String prescriptionId;
   private String prescriptionMedicationId;
   private String prescriptionDoseId;
+  private String patientId;
+  private String patientRegId;
+  private String prescribedById;
+  private String prescribedByName;
 }

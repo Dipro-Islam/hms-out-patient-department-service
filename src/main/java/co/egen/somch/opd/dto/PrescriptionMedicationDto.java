@@ -24,6 +24,10 @@ public class PrescriptionMedicationDto {
   private String prescriptionNcId;
   private PrescriptionDto prescriptionDto;
   private String prescriptionId;
+  private String prescribedById;
+  private String prescribedByName;
+  private String patientId;
+  private String patientRegId;
   private String admissionId;
 
   @Enumerated(EnumType.STRING)

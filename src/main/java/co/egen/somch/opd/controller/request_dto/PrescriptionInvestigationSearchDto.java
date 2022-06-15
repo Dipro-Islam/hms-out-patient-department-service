@@ -23,6 +23,10 @@ import java.time.LocalDateTime;
 public class PrescriptionInvestigationSearchDto {
   private String prescriptionId;
   private String prescriptionNcId;
+  private String prescribedById;
+  private String prescribedByName;
+  private String patientId;
+  private String patientRegId;
   private String admissionId;
   private String investigationId; //lookup
   private String investigationName; //lookup

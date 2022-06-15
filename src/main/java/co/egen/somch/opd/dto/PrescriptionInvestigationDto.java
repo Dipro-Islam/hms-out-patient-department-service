@@ -25,6 +25,10 @@ public class PrescriptionInvestigationDto {
   private PrescriptionDto prescriptionDto;
   private String prescriptionId;
   private String prescriptionNcId;
+  private String prescribedById;
+  private String prescribedByName;
+  private String patientId;
+  private String patientRegId;
   private String admissionId;
   private String investigationId; //lookup
   private String investigationName; //lookup
