@@ -32,16 +32,16 @@ public class PrescriptionChiefComplaintService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
 
-  public List<PrescriptionChiefComplaintDto> prescriptionChiefComplaintDtoListByPrescriptionId(String id, PrescriptionDto prescriptionDto) {
+  public List<PrescriptionChiefComplaintDto> prescriptionChiefComplaintDtoListByPrescriptionId(String prescriptionId, PrescriptionDto prescriptionDto) {
     final QPrescriptionChiefComplaint pcom = QPrescriptionChiefComplaint.prescriptionChiefComplaint;
     final JPAQuery<PrescriptionChiefComplaint> complaintQuery = new JPAQuery<>(entityManager);
     var prescriptionChiefComplaintList = complaintQuery.from(pcom)
         .where(pcom.enabled.eq(true)
-            .and(pcom.prescriptionId.eq(id)))
+            .and(pcom.prescriptionId.eq(prescriptionId)))
         .fetch();
 
     if (!CollectionUtils.isEmpty(prescriptionChiefComplaintList)) {
-      return mapPrescriptionChiefComplaintDtoList(prescriptionChiefComplaintList, prescriptionDto);
+      return mapPrescriptionChiefComplaintDtoList(prescriptionChiefComplaintList);
     }
     return Collections.EMPTY_LIST;
   }
@@ -60,7 +60,7 @@ public class PrescriptionChiefComplaintService {
         .fetch();
 
     List<PrescriptionChiefComplaintDto> resultList = prescriptionChiefComplaintList.stream()
-        .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(prescriptionDto, prescriptionChiefComplaint))
+        .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(prescriptionChiefComplaint))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

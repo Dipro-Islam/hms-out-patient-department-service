@@ -40,16 +40,16 @@ public class PrescriptionVitalTransform {
         .build();
   }
 
-  public static List<PrescriptionVitalDto> mapPrescriptionVitalDtoList(List<PrescriptionVital> prescriptionVitalList, PrescriptionDto prescriptionDto) {
-    return prescriptionVitalList.stream().map(prescriptionVital -> mapPrescriptionVitalDto(prescriptionDto, prescriptionVital)).collect(Collectors.toList());
+  public static List<PrescriptionVitalDto> mapPrescriptionVitalDtoList(List<PrescriptionVital> prescriptionVitalList) {
+    return prescriptionVitalList.stream().map(prescriptionVital -> mapPrescriptionVitalDto(prescriptionVital)).collect(Collectors.toList());
   }
 
-  public static PrescriptionVitalDto mapPrescriptionVitalDto(PrescriptionDto prescriptionDto, PrescriptionVital vital) {
+  public static PrescriptionVitalDto mapPrescriptionVitalDto(PrescriptionVital vital) {
     return PrescriptionVitalDto.builder()
         .id(vital.getId())
-        .prescriptionId(prescriptionDto.getId())
-        .prescriptionDto(prescriptionDto)
-        .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
+        .prescriptionId(vital.getPrescriptionId())
+//        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(vital.getPrescriptionNcId())
         .admissionId(vital.getAdmissionId())
         .heightCm(vital.getHeightCm())
         .heightType(vital.getHeightType())

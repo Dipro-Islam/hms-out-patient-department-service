@@ -27,18 +27,18 @@ public class PrescriptionChronicDiseaseTransform {
         .build();
   }
 
-  public static List<PrescriptionChronicDiseaseDto> mapPrescriptionChronicDiseaseDtoList(List<PrescriptionChronicDisease> prescriptionChronicDiseaseList, PrescriptionDto prescriptionDto) {
+  public static List<PrescriptionChronicDiseaseDto> mapPrescriptionChronicDiseaseDtoList(List<PrescriptionChronicDisease> prescriptionChronicDiseaseList) {
     return prescriptionChronicDiseaseList.stream()
-        .map(prescriptionChronicDisease -> mapPrescriptionChronicDiseaseDto(prescriptionDto, prescriptionChronicDisease))
+        .map(prescriptionChronicDisease -> mapPrescriptionChronicDiseaseDto(prescriptionChronicDisease))
         .collect(Collectors.toList());
   }
 
-  public static PrescriptionChronicDiseaseDto mapPrescriptionChronicDiseaseDto(PrescriptionDto prescriptionDto, PrescriptionChronicDisease chronicDisease) {
+  public static PrescriptionChronicDiseaseDto mapPrescriptionChronicDiseaseDto(PrescriptionChronicDisease chronicDisease) {
     return PrescriptionChronicDiseaseDto.builder()
         .id(chronicDisease.getId())
-        .prescriptionId(prescriptionDto.getId())
-        .prescriptionDto(prescriptionDto)
-        .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
+        .prescriptionId(chronicDisease.getPrescriptionId())
+//        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(chronicDisease.getPrescriptionNcId())
         .admissionId(chronicDisease.getAdmissionId())
         .chronicDiseaseId(chronicDisease.getChronicDiseaseId())
         .chronicDiseaseName(chronicDisease.getChronicDiseaseName())

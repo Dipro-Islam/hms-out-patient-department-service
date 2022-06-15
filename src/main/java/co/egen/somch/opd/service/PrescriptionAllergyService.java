@@ -32,16 +32,16 @@ public class PrescriptionAllergyService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
 
-  public List<PrescriptionAllergyDto> prescriptionAllergyDtoListByPrescriptionId(String id, PrescriptionDto prescriptionDto) {
+  public List<PrescriptionAllergyDto> prescriptionAllergyDtoListByPrescriptionId(String prescriptionId, PrescriptionDto prescriptionDto) {
     final QPrescriptionAllergy pal = QPrescriptionAllergy.prescriptionAllergy;
     final JPAQuery<PrescriptionAllergy> allergyQuery = new JPAQuery<>(entityManager);
     var prescriptionAllergyList = allergyQuery.from(pal)
         .where(pal.enabled.eq(true)
-            .and(pal.prescriptionId.eq(id)))
+            .and(pal.prescriptionId.eq(prescriptionId)))
         .fetch();
 
     if (!CollectionUtils.isEmpty(prescriptionAllergyList)) {
-      return mapPrescriptionAllergyDtoList(prescriptionAllergyList, prescriptionDto);
+      return mapPrescriptionAllergyDtoList(prescriptionAllergyList);
     }
     return Collections.EMPTY_LIST;
   }
@@ -60,7 +60,7 @@ public class PrescriptionAllergyService {
         .fetch();
 
     List<PrescriptionAllergyDto> resultList = prescriptionAllergyList.stream()
-        .map(prescriptionAllergy -> mapPrescriptionAllergyDto(prescriptionDto, prescriptionAllergy))
+        .map(prescriptionAllergy -> mapPrescriptionAllergyDto(prescriptionAllergy))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

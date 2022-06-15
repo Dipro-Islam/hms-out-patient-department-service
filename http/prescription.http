@@ -4,6 +4,15 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ###
+POST http://localhost:9015/api/v1/opd/prescription/findOne
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "appointmentNcId": "S0122060000018"
+}
+
+###
 DELETE http://localhost:9015/api/v1/opd/prescription/70a49039-6143-4dc0-839a-0e3d6ead5112
 Content-Type: application/json
 Authorization: Bearer {{access_token}}

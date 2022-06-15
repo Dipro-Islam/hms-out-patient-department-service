@@ -29,18 +29,18 @@ public class PrescriptionPastHistoryTransform {
         .build();
   }
 
-  public static List<PrescriptionPastHistoryDto> mapPrescriptionPastHistoryDtoList(List<PrescriptionPastHistory> prescriptionPastHistoryList, PrescriptionDto prescriptionDto) {
+  public static List<PrescriptionPastHistoryDto> mapPrescriptionPastHistoryDtoList(List<PrescriptionPastHistory> prescriptionPastHistoryList) {
     return prescriptionPastHistoryList.stream()
-        .map(prescriptionPastHistory -> mapPrescriptionPastHistoryDto(prescriptionDto, prescriptionPastHistory))
+        .map(prescriptionPastHistory -> mapPrescriptionPastHistoryDto(prescriptionPastHistory))
         .collect(Collectors.toList());
   }
 
-  public static PrescriptionPastHistoryDto mapPrescriptionPastHistoryDto(PrescriptionDto prescriptionDto, PrescriptionPastHistory pastHistory) {
+  public static PrescriptionPastHistoryDto mapPrescriptionPastHistoryDto(PrescriptionPastHistory pastHistory) {
     return PrescriptionPastHistoryDto.builder()
         .id(pastHistory.getId())
-        .prescriptionId(prescriptionDto.getId())
-        .prescriptionDto(prescriptionDto)
-        .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
+        .prescriptionId(pastHistory.getPrescriptionId())
+//        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(pastHistory.getPrescriptionNcId())
         .admissionId(pastHistory.getAdmissionId())
         .pastHistoryId(pastHistory.getPastHistoryId())
         .pastHistory(pastHistory.getPastHistory())

@@ -32,16 +32,16 @@ public class PrescriptionAllergyTransform {
         .build();
   }
 
-  public static List<PrescriptionAllergyDto> mapPrescriptionAllergyDtoList(List<PrescriptionAllergy> prescriptionAllergyList, PrescriptionDto prescriptionDto) {
-    return prescriptionAllergyList.stream().map(prescriptionAllergy -> mapPrescriptionAllergyDto(prescriptionDto, prescriptionAllergy)).collect(Collectors.toList());
+  public static List<PrescriptionAllergyDto> mapPrescriptionAllergyDtoList(List<PrescriptionAllergy> prescriptionAllergyList) {
+    return prescriptionAllergyList.stream().map(prescriptionAllergy -> mapPrescriptionAllergyDto(prescriptionAllergy)).collect(Collectors.toList());
   }
 
-  public static PrescriptionAllergyDto mapPrescriptionAllergyDto(PrescriptionDto prescriptionDto, PrescriptionAllergy allergy) {
+  public static PrescriptionAllergyDto mapPrescriptionAllergyDto(PrescriptionAllergy allergy) {
     return PrescriptionAllergyDto.builder()
         .id(allergy.getId())
-        .prescriptionId(prescriptionDto.getId())
-        .prescriptionDto(prescriptionDto)
-        .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
+        .prescriptionId(allergy.getPrescriptionId())
+//        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(allergy.getPrescriptionNcId())
         .admissionId(allergy.getAdmissionId())
         .patientId(allergy.getPatientId())
         .allergyDate(allergy.getAllergyDate())

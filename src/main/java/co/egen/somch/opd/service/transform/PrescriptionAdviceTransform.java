@@ -24,18 +24,18 @@ public class PrescriptionAdviceTransform {
         .build();
   }
 
-  public static List<PrescriptionAdviceDto> mapPrescriptionAdviceDtoList(List<PrescriptionAdvice> prescriptionAdviceList, PrescriptionDto prescriptionDto) {
+  public static List<PrescriptionAdviceDto> mapPrescriptionAdviceDtoList(List<PrescriptionAdvice> prescriptionAdviceList) {
     return prescriptionAdviceList.stream()
-        .map(prescriptionAdvice -> mapPrescriptionAdviceDto(prescriptionDto, prescriptionAdvice))
+        .map(prescriptionAdvice -> mapPrescriptionAdviceDto(prescriptionAdvice))
         .collect(Collectors.toList());
   }
 
-  public static PrescriptionAdviceDto mapPrescriptionAdviceDto(PrescriptionDto prescriptionDto, PrescriptionAdvice advice) {
+  public static PrescriptionAdviceDto mapPrescriptionAdviceDto(PrescriptionAdvice advice) {
     return PrescriptionAdviceDto.builder()
         .id(advice.getId())
-        .prescriptionId(prescriptionDto.getId())
-        .prescriptionDto(prescriptionDto)
-        .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
+        .prescriptionId(advice.getPrescriptionId())
+//        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(advice.getPrescriptionNcId())
         .admissionId(advice.getAdmissionId())
         .adviceId(advice.getAdviceId())
         .adviceName(advice.getAdviceName())

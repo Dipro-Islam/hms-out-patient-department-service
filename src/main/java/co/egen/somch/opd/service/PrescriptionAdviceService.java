@@ -32,16 +32,16 @@ public class PrescriptionAdviceService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
 
-  public List<PrescriptionAdviceDto> prescriptionAdviceDtoListByPrescriptionId(String id, PrescriptionDto responseDto) {
+  public List<PrescriptionAdviceDto> prescriptionAdviceDtoListByPrescriptionId(String prescriptionId, PrescriptionDto responseDto) {
     final QPrescriptionAdvice pad = QPrescriptionAdvice.prescriptionAdvice;
     final JPAQuery<PrescriptionAdvice> adviceQuery = new JPAQuery<>(entityManager);
     var prescriptionAdviceList = adviceQuery.from(pad)
         .where(pad.enabled.eq(true)
-            .and(pad.prescriptionId.eq(id)))
+            .and(pad.prescriptionId.eq(prescriptionId)))
         .fetch();
 
     if (!CollectionUtils.isEmpty(prescriptionAdviceList)) {
-      return mapPrescriptionAdviceDtoList(prescriptionAdviceList, responseDto);
+      return mapPrescriptionAdviceDtoList(prescriptionAdviceList);
     }
     return Collections.EMPTY_LIST;
   }
@@ -60,7 +60,7 @@ public class PrescriptionAdviceService {
         .fetch();
 
     List<PrescriptionAdviceDto> resultList = prescriptionAdviceList.stream()
-        .map(prescriptionAdvice -> mapPrescriptionAdviceDto(prescriptionDto, prescriptionAdvice))
+        .map(prescriptionAdvice -> mapPrescriptionAdviceDto(prescriptionAdvice))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

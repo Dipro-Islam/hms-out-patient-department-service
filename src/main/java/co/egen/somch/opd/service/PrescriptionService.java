@@ -1,5 +1,6 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
@@ -17,6 +18,7 @@ import co.egen.somch.opd.service.enums.PrescriptionSortKey;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -34,6 +36,7 @@ import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.common.Utils.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionPredicateService.getPrescriptionPredicate;
+import static co.egen.somch.opd.service.predicate.RetrieveOnePrescriptionPredicateService.getOnePrescriptionPredicate;
 import static co.egen.somch.opd.service.transform.PrescriptionAdviceTransform.mapPrescriptionAdviceList;
 import static co.egen.somch.opd.service.transform.PrescriptionAllergyTransform.mapPrescriptionAllergyList;
 import static co.egen.somch.opd.service.transform.PrescriptionChiefComplaintTransform.mapPrescriptionChiefComplaintList;
@@ -178,6 +181,34 @@ public class PrescriptionService {
     return new PageImpl<>(resultList);
   }
 
+  public PrescriptionDto getOnePrescription(PrescriptionSearchDto searchDto) {
+    if (StringUtils.isEmpty(searchDto.getAppointmentId())
+        && StringUtils.isEmpty(searchDto.getPrescriptionId())
+        && StringUtils.isEmpty(searchDto.getPrescriptionNcId())
+        && StringUtils.isEmpty(searchDto.getAppointmentNcId())) {
+      throw new NotFoundException("Invalid request data.");
+    }
+    Predicate predicate = getOnePrescriptionPredicate(searchDto);
+
+    final QPrescription qPrescription = QPrescription.prescription;
+    final QAppointment ap = new QAppointment("ap");
+    final QTicket t = new QTicket("t");
+    final QPrescription co = new QPrescription("co");
+    final QPrescription rf = new QPrescription("rf");
+    final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
+
+    var prescription = query.from(qPrescription)
+        .leftJoin(qPrescription.appointment, ap).fetchJoin()
+        .leftJoin(ap.ticket, t).fetchJoin()
+//        .leftJoin(qPrescription.prescriptionContinue, co).fetchJoin()
+//        .leftJoin(qPrescription.referredPrescription, rf).fetchJoin()
+        .where(predicate)
+        .orderBy(qPrescription.prescriptionDate.desc())
+        .fetchFirst();
+
+    return prepareResponsePrescriptionDto(prescription.getId(), prescription);
+  }
+
   private String generatePrescriptionNcId() {
     //todo: need to implement with distributed lock
     synchronized (this) {
@@ -310,21 +341,18 @@ public class PrescriptionService {
     prescriptionMedicationDoseRepository.saveAll(prescriptionMedicationDoseList);
   }
 
-  private PrescriptionDto prepareResponsePrescriptionDto(String id, Prescription prescription) {
-    PrescriptionDto responseDto = mapPrescriptionDto(prescription);
-    PrescriptionDto parentDto = mapPrescriptionDto(prescription);
-
-
-    responseDto.setPrescriptionAdviceDtoList(prescriptionAdviceService.prescriptionAdviceDtoListByPrescriptionId(id, parentDto));
-    responseDto.setPrescriptionVitalDtoList(prescriptionVitalService.prescriptionVitalDtoListByPrescriptionId(id, parentDto));
-    responseDto.setPrescriptionAllergyDtoList(prescriptionAllergyService.prescriptionAllergyDtoListByPrescriptionId(id, parentDto));
-    responseDto.setPrescriptionChiefComplaintDtoList(prescriptionChiefComplaintService.prescriptionChiefComplaintDtoListByPrescriptionId(id, parentDto));
-    responseDto.setPrescriptionChronicDiseaseDtoList(prescriptionChronicDiseaseService.prescriptionChronicDiseaseDtoListByPrescriptionId(id, parentDto));
-    responseDto.setPrescriptionDiagnosisDtoList(prescriptionDiagnosisService.prescriptionDiagnosisDtoListByPrescriptionId(id, parentDto));
-    responseDto.setPrescriptionInvestigationDtoList(prescriptionInvestigationService.prescriptionInvestigationDtoListByPrescriptionId(id, parentDto));
-    responseDto.setPrescriptionPastHistoryDtoList(prescriptionPastHistoryService.prescriptionPastHistoryDtoListByPrescriptionId(id, parentDto));
-    responseDto.setPrescriptionProcedureDtoList(prescriptionProcedureService.prescriptionProcedureDtoListByPrescriptionId(id, parentDto));
-    responseDto.setPrescriptionMedicationDoseDtoList(prescriptionMedicationDoseService.prescriptionMedicationDoseDtoListByPrescriptionId(id, parentDto));
-    return responseDto;
+  private PrescriptionDto prepareResponsePrescriptionDto(String prescriptionId, Prescription prescription) {
+    PrescriptionDto prescriptionDto = mapPrescriptionDto(prescription);
+    prescriptionDto.setPrescriptionAdviceDtoList(prescriptionAdviceService.prescriptionAdviceDtoListByPrescriptionId(prescriptionId, prescriptionDto));
+    prescriptionDto.setPrescriptionVitalDtoList(prescriptionVitalService.prescriptionVitalDtoListByPrescriptionId(prescriptionId, prescriptionDto));
+    prescriptionDto.setPrescriptionAllergyDtoList(prescriptionAllergyService.prescriptionAllergyDtoListByPrescriptionId(prescriptionId, prescriptionDto));
+    prescriptionDto.setPrescriptionChiefComplaintDtoList(prescriptionChiefComplaintService.prescriptionChiefComplaintDtoListByPrescriptionId(prescriptionId, prescriptionDto));
+    prescriptionDto.setPrescriptionChronicDiseaseDtoList(prescriptionChronicDiseaseService.prescriptionChronicDiseaseDtoListByPrescriptionId(prescriptionId, prescriptionDto));
+    prescriptionDto.setPrescriptionDiagnosisDtoList(prescriptionDiagnosisService.prescriptionDiagnosisDtoListByPrescriptionId(prescriptionId, prescriptionDto));
+    prescriptionDto.setPrescriptionInvestigationDtoList(prescriptionInvestigationService.prescriptionInvestigationDtoListByPrescriptionId(prescriptionId, prescriptionDto));
+    prescriptionDto.setPrescriptionPastHistoryDtoList(prescriptionPastHistoryService.prescriptionPastHistoryDtoListByPrescriptionId(prescriptionId, prescriptionDto));
+    prescriptionDto.setPrescriptionProcedureDtoList(prescriptionProcedureService.prescriptionProcedureDtoListByPrescriptionId(prescriptionId, prescriptionDto));
+    prescriptionDto.setPrescriptionMedicationDoseDtoList(prescriptionMedicationDoseService.prescriptionMedicationDoseDtoListByPrescriptionId(prescriptionId, prescriptionDto));
+    return prescriptionDto;
   }
 }

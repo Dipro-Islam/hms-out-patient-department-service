@@ -88,17 +88,17 @@ public class PrescriptionMedicationDoseTransform {
         .build();
   }
 
-  public static PrescriptionMedicationDoseDto mapPrescriptionMedicationDoseDto(PrescriptionDto prescriptionDto, PrescriptionMedicationDose medicationDose) {
+  public static PrescriptionMedicationDoseDto mapPrescriptionMedicationDoseDto(PrescriptionMedicationDose medicationDose) {
     return PrescriptionMedicationDoseDto.builder()
         .id(medicationDose.getId())
         .prescriptionDoseId(medicationDose.getPrescriptionDoseId())
-        .prescriptionMedicationDto(mapPrescriptionMedicationDto(prescriptionDto, medicationDose.getPrescriptionMedication()))
+        .prescriptionMedicationDto(mapPrescriptionMedicationDto(medicationDose.getPrescriptionMedication()))
         .prescriptionMedicationId(medicationDose.getPrescriptionMedicationId())
-        .prescriptionDoseDto(mapPrescriptionDoseDto(prescriptionDto, medicationDose.getPrescriptionDose()))
+        .prescriptionDoseDto(mapPrescriptionDoseDto(medicationDose.getPrescriptionDose()))
         .build();
   }
 
   public static List<PrescriptionMedicationDoseDto> mapPrescriptionMedicationDoseDtoList(List<PrescriptionMedicationDose> prescriptionMedicationDoseList, PrescriptionDto prescriptionDto) {
-    return prescriptionMedicationDoseList.stream().map(medicationDose -> mapPrescriptionMedicationDoseDto(prescriptionDto, medicationDose)).collect(Collectors.toList());
+    return prescriptionMedicationDoseList.stream().map(medicationDose -> mapPrescriptionMedicationDoseDto(medicationDose)).collect(Collectors.toList());
   }
 }

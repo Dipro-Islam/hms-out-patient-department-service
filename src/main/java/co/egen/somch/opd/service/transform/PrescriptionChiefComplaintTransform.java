@@ -28,18 +28,18 @@ public class PrescriptionChiefComplaintTransform {
         .build();
   }
 
-  public static List<PrescriptionChiefComplaintDto> mapPrescriptionChiefComplaintDtoList(List<PrescriptionChiefComplaint> prescriptionChiefComplaintList, PrescriptionDto prescriptionDto) {
+  public static List<PrescriptionChiefComplaintDto> mapPrescriptionChiefComplaintDtoList(List<PrescriptionChiefComplaint> prescriptionChiefComplaintList) {
     return prescriptionChiefComplaintList.stream()
-        .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(prescriptionDto, prescriptionChiefComplaint))
+        .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(prescriptionChiefComplaint))
         .collect(Collectors.toList());
   }
 
-  public static PrescriptionChiefComplaintDto mapPrescriptionChiefComplaintDto(PrescriptionDto prescriptionDto, PrescriptionChiefComplaint chiefComplaint) {
+  public static PrescriptionChiefComplaintDto mapPrescriptionChiefComplaintDto(PrescriptionChiefComplaint chiefComplaint) {
     PrescriptionChiefComplaintDto chiefComplaintDto = PrescriptionChiefComplaintDto.builder()
         .id(chiefComplaint.getId())
-        .prescriptionId(prescriptionDto.getId())
-        .prescriptionDto(prescriptionDto)
-        .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
+        .prescriptionId(chiefComplaint.getPrescriptionId())
+//        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(chiefComplaint.getPrescriptionNcId())
         .admissionId(chiefComplaint.getAdmissionId())
         .chiefComplaintId(chiefComplaint.getChiefComplaintId())
         .chiefComplaint(chiefComplaint.getChiefComplaint())
