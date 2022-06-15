@@ -32,16 +32,16 @@ public class PrescriptionPastHistoryService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
 
-  public List<PrescriptionPastHistoryDto> prescriptionPastHistoryDtoListByPrescriptionId(String id, PrescriptionDto prescriptionDto) {
+  public List<PrescriptionPastHistoryDto> prescriptionPastHistoryDtoListByPrescriptionId(String prescriptionId, PrescriptionDto prescriptionDto) {
     final QPrescriptionPastHistory phis = QPrescriptionPastHistory.prescriptionPastHistory;
     final JPAQuery<PrescriptionPastHistory> pastHistoryQuery = new JPAQuery<>(entityManager);
     var prescriptionPastHistoryList = pastHistoryQuery.from(phis)
         .where(phis.enabled.eq(true)
-            .and(phis.prescriptionId.eq(id)))
+            .and(phis.prescriptionId.eq(prescriptionId)))
         .fetch();
 
     if (!CollectionUtils.isEmpty(prescriptionPastHistoryList)) {
-      return mapPrescriptionPastHistoryDtoList(prescriptionPastHistoryList, prescriptionDto);
+      return mapPrescriptionPastHistoryDtoList(prescriptionPastHistoryList);
     }
     return Collections.EMPTY_LIST;
   }
@@ -60,7 +60,7 @@ public class PrescriptionPastHistoryService {
         .fetch();
 
     List<PrescriptionPastHistoryDto> resultList = prescriptionPastHistoryList.stream()
-        .map(prescriptionPastHistory -> mapPrescriptionPastHistoryDto(prescriptionDto, prescriptionPastHistory))
+        .map(prescriptionPastHistory -> mapPrescriptionPastHistoryDto(prescriptionPastHistory))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

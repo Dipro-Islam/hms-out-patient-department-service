@@ -27,18 +27,18 @@ public class PrescriptionProcedureTransform {
         .build();
   }
 
-  public static List<PrescriptionProcedureDto> mapPrescriptionProcedureDtoList(List<PrescriptionProcedure> prescriptionProcedureList, PrescriptionDto prescriptionDto) {
+  public static List<PrescriptionProcedureDto> mapPrescriptionProcedureDtoList(List<PrescriptionProcedure> prescriptionProcedureList) {
     return prescriptionProcedureList.stream()
-        .map(prescriptionProcedure -> mapPrescriptionProcedureDto(prescriptionDto, prescriptionProcedure))
+        .map(prescriptionProcedure -> mapPrescriptionProcedureDto(prescriptionProcedure))
         .collect(Collectors.toList());
   }
 
-  public static PrescriptionProcedureDto mapPrescriptionProcedureDto(PrescriptionDto prescriptionDto, PrescriptionProcedure procedure) {
+  public static PrescriptionProcedureDto mapPrescriptionProcedureDto(PrescriptionProcedure procedure) {
     return PrescriptionProcedureDto.builder()
         .id(procedure.getId())
-        .prescriptionId(prescriptionDto.getId())
-        .prescriptionDto(prescriptionDto)
-        .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
+        .prescriptionId(procedure.getPrescriptionId())
+//        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(procedure.getPrescriptionNcId())
         .admissionId(procedure.getAdmissionId())
         .procedureId(procedure.getProcedureId())
         .procedureName(procedure.getProcedureName())

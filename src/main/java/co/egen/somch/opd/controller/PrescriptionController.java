@@ -28,7 +28,7 @@ public class PrescriptionController {
   @PostMapping()
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PrescriptionDto>> save(
-    @Valid @RequestBody PrescriptionDto prescriptionDto, Principal principal) {
+      @Valid @RequestBody PrescriptionDto prescriptionDto, Principal principal) {
     try {
       return responseFactory.saveResponse("prescription save success", prescriptionService.savePrescription(prescriptionDto));
     } catch (NotFoundException e) {
@@ -97,6 +97,17 @@ public class PrescriptionController {
 
     } catch (Exception e) {
       log.error("Error in getting all prescription {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @PostMapping("/findOne")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<PrescriptionDto>> getOnePrescription(@RequestBody PrescriptionSearchDto searchDto) {
+    try {
+      return responseFactory.getResponse(prescriptionService.getOnePrescription(searchDto));
+    } catch (Exception e) {
+      log.error("Error in getting prescription {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }

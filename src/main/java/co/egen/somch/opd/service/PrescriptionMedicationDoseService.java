@@ -29,7 +29,7 @@ public class PrescriptionMedicationDoseService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
 
-  public List<PrescriptionMedicationDoseDto> prescriptionMedicationDoseDtoListByPrescriptionId(String id, PrescriptionDto prescriptionDto) {
+  public List<PrescriptionMedicationDoseDto> prescriptionMedicationDoseDtoListByPrescriptionId(String prescriptionId, PrescriptionDto prescriptionDto) {
     final QPrescriptionMedicationDose md = QPrescriptionMedicationDose.prescriptionMedicationDose;
     final QPrescriptionMedication m = QPrescriptionMedication.prescriptionMedication;
     final QPrescriptionDose d = QPrescriptionDose.prescriptionDose;
@@ -40,7 +40,7 @@ public class PrescriptionMedicationDoseService {
         .leftJoin(md.prescriptionDose, d).fetchJoin()
         .where((m.enabled.eq(true))
             .and(d.enabled.eq(true))
-            .and(m.prescriptionId.eq(id)))
+            .and(m.prescriptionId.eq(prescriptionId)))
 /*        .orderBy(m.createdDate.asc())
         .orderBy(d.createdDate.asc())*/
         .orderBy(m.medicationReferenceId.asc())
@@ -76,7 +76,7 @@ public class PrescriptionMedicationDoseService {
         .fetch();
 
     List<PrescriptionMedicationDoseDto> resultList = prescriptionMedicationDoseList.stream()
-        .map(prescriptionMedicationDose -> mapPrescriptionMedicationDoseDto(prescriptionDto, prescriptionMedicationDose))
+        .map(prescriptionMedicationDose -> mapPrescriptionMedicationDoseDto(prescriptionMedicationDose))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);

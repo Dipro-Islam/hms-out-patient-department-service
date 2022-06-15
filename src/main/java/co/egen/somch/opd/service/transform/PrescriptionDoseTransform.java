@@ -29,12 +29,12 @@ public class PrescriptionDoseTransform {
         .build();
   }
 
-  public static PrescriptionDoseDto mapPrescriptionDoseDto(PrescriptionDto prescriptionDto, PrescriptionDose dose) {
+  public static PrescriptionDoseDto mapPrescriptionDoseDto(PrescriptionDose dose) {
     return PrescriptionDoseDto.builder()
         .id(dose.getId())
-        .prescriptionId(prescriptionDto.getId())
-        .prescriptionDto(prescriptionDto)
-        .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
+        .prescriptionId(dose.getPrescriptionId())
+//        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(dose.getPrescriptionNcId())
         .admissionId(dose.getAdmissionId())
         .dosageId(dose.getDosageId())
         .dosageName(dose.getDosageName())

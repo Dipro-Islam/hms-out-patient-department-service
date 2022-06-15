@@ -34,18 +34,18 @@ public class PrescriptionInvestigationTransform {
   }
 
 
-  public static List<PrescriptionInvestigationDto> mapPrescriptionInvestigationDtoList(List<PrescriptionInvestigation> prescriptionInvestigationList, PrescriptionDto prescriptionDto) {
+  public static List<PrescriptionInvestigationDto> mapPrescriptionInvestigationDtoList(List<PrescriptionInvestigation> prescriptionInvestigationList) {
     return prescriptionInvestigationList.stream()
-        .map(prescriptionInvestigation -> mapPrescriptionInvestigationDto(prescriptionDto, prescriptionInvestigation))
+        .map(prescriptionInvestigation -> mapPrescriptionInvestigationDto(prescriptionInvestigation))
         .collect(Collectors.toList());
   }
 
-  public static PrescriptionInvestigationDto mapPrescriptionInvestigationDto(PrescriptionDto prescriptionDto, PrescriptionInvestigation investigation) {
+  public static PrescriptionInvestigationDto mapPrescriptionInvestigationDto(PrescriptionInvestigation investigation) {
     return PrescriptionInvestigationDto.builder()
         .id(investigation.getId())
-        .prescriptionId(prescriptionDto.getId())
-        .prescriptionDto(prescriptionDto)
-        .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
+        .prescriptionId(investigation.getPrescriptionId())
+//        .prescriptionDto(prescriptionDto)
+        .prescriptionNcId(investigation.getPrescriptionNcId())
         .admissionId(investigation.getAdmissionId())
         .investigationId(investigation.getInvestigationId())
         .investigationName(investigation.getInvestigationName())
