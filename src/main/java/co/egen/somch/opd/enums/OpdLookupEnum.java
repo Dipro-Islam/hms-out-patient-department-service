@@ -19,8 +19,13 @@ public enum OpdLookupEnum {
     PACK_TYPE("Pack type", null),
     DISPOSAL ("Disposal", null),
     INSTRUCTION ("Instruction", null),
-    REFERRED_HOSPITAL ("Referred Hospital", null);
-    
+    REFERRED_HOSPITAL ("Referred Hospital", null),
+    PROVISIONAL_DIAGNOSIS  ("Provisional Diagnosis", null),
+    DISEASE ("Disease", null),
+    CHRONIC_DISEASE ("Chronic Disease", null),
+    NON_MEDICINE_ALLERGY ("Non Medicine Allergy", null),
+    ADVICE  ("Advice", null);
+
     private final String value;
     private final String parentKey;
     
