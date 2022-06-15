@@ -1,7 +1,6 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
@@ -15,6 +14,8 @@ import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearc
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.TicketRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
+import co.egen.somch.opd.service.common.ReportResourceService;
+import co.egen.somch.opd.service.enums.ReportResourceEnum;
 import co.egen.somch.opd.service.enums.TicketSortKey;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
@@ -29,11 +30,8 @@ import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
-import org.springframework.util.ResourceUtils;
 
-import javax.imageio.ImageIO;
 import javax.persistence.EntityManager;
-import java.io.File;
 import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -56,7 +54,7 @@ public class TicketService {
     private final EntityManager entityManager;
     private final TicketRepository ticketRepository;
     private final RegistrationSupport registrationSupport;
-    private final ReportService reportService;
+    private final ReportResourceService reportResourceService;
     private final EntityValidationService entityValidationService;
 
     public TicketResponse saveTicket(TicketDto ticketDto) {
@@ -269,28 +267,21 @@ public class TicketService {
             return new byte[0];
         }
         TicketResponse ticketResponse = getTicketById(id);
-//        String age = getAge(ticketResponse.getDob());
-//        ticketResponse.getDob(this.getAge());
         Map<String, Object> params = new HashMap<>();
-
-        InputStream somchLogo = this.getClass().getResourceAsStream("/reports/images/somch_logo.png");
-        InputStream eGenerationLogo = this.getClass().getResourceAsStream("/reports/images/eGeneration.png");
-        InputStream marsLogo = this.getClass().getResourceAsStream("/reports/images/mars.png");
 
         params.put("age",getAge(ticketResponse.getDob()));
         params.put("price",ticketResponse.getPrice().toString());
-        params.put("somchLogo", ImageIO.read(somchLogo));
-        params.put("eGenerationLogo", ImageIO.read(eGenerationLogo));
-        params.put("marsLogo", ImageIO.read(marsLogo));
+        params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+        params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
+        params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
         params.put("ticketNo", ticketResponse.getTicketNcId());
         params.put("appointmentDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy"));
-        params.put("preparedAt", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy, hh:mm a"));
+        params.put("preparedAt", reportResourceService.getCurrentDateTime());
+        //todo: current user need to configure
         params.put("preparedBy", "system admin");
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(ticketResponse)));
-
-//        return reportService.generateByte(jasperBuildFileLocation, params, new JRBeanCollectionDataSource(Collections.singleton(ticketResponse)));
 
         return JasperExportManager.exportReportToPdf(jasperPrint);
     }
