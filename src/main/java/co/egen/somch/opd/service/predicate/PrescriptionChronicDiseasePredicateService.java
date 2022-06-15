@@ -19,6 +19,18 @@ public class PrescriptionChronicDiseasePredicateService {
     if (!StringUtils.isEmpty(searchDto.getPrescriptionNcId())) {
       builder.and(chronicDisease.prescriptionNcId.eq(searchDto.getPrescriptionNcId()));
     }
+    if (!StringUtils.isEmpty(searchDto.getPrescribedById())) {
+      builder.and(chronicDisease.prescribedById.eq(searchDto.getPrescribedById()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPrescribedByName())) {
+      builder.and(chronicDisease.prescribedByName.containsIgnoreCase(searchDto.getPrescribedByName()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPatientId())) {
+      builder.and(chronicDisease.patientId.eq(searchDto.getPatientId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPatientRegId())) {
+      builder.and(chronicDisease.patientRegId.eq(searchDto.getPatientRegId()));
+    }
     if (!StringUtils.isEmpty(searchDto.getAdmissionId())) {
       builder.and(chronicDisease.admissionId.eq(searchDto.getAdmissionId()));
     }

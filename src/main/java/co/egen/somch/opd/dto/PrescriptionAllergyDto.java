@@ -24,7 +24,10 @@ public class PrescriptionAllergyDto {
   private PrescriptionDto prescriptionDto;
   private String prescriptionId;
   private String prescriptionNcId;
+  private String prescribedById;
+  private String prescribedByName;
   private String patientId;
+  private String patientRegId;
   private String admissionId;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")

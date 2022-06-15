@@ -20,6 +20,10 @@ public class PrescriptionChronicDiseaseDto {
   private PrescriptionDto prescriptionDto;
   private String prescriptionId;
   private String prescriptionNcId;
+  private String prescribedById;
+  private String prescribedByName;
+  private String patientId;
+  private String patientRegId;
   private String admissionId;
   private String chronicDiseaseId; //lookup
   private String chronicDiseaseName; //lookup
