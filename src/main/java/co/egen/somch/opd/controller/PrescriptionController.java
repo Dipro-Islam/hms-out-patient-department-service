@@ -14,7 +14,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
-import java.security.Principal;
 import java.util.Objects;
 
 @RestController
@@ -28,7 +27,7 @@ public class PrescriptionController {
   @PostMapping()
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PrescriptionDto>> save(
-      @Valid @RequestBody PrescriptionDto prescriptionDto, Principal principal) {
+      @Valid @RequestBody PrescriptionDto prescriptionDto) {
     try {
       return responseFactory.saveResponse("prescription save success", prescriptionService.savePrescription(prescriptionDto));
     } catch (NotFoundException e) {

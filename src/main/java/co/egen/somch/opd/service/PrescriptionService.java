@@ -240,6 +240,7 @@ public class PrescriptionService {
   }
 
   private Prescription createPrescription(PrescriptionDto prescriptionDto) {
+    //todo need to update currentEmployeeProvider
     prescriptionDto.setPrescriptionNcId(generatePrescriptionNcId());
     prescriptionDto.setPrescriptionDate(LocalDateTime.now());
     prescriptionDto.setPrescriptionStatus(PrescriptionStatus.New);
