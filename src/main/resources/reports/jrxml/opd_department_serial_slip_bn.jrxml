@@ -119,7 +119,7 @@
 					<text><![CDATA[রোগীর আইডিঃ]]></text>
 				</staticText>
 				<staticText>
-					<reportElement positionType="Float" x="0" y="40" width="82" height="20" uuid="e636b731-4df5-4e52-9b5d-4beeb44f4770">
+					<reportElement positionType="Float" x="0" y="48" width="82" height="20" uuid="e636b731-4df5-4e52-9b5d-4beeb44f4770">
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					</reportElement>
 					<box padding="0">
@@ -135,7 +135,7 @@
 					<text><![CDATA[বয়সঃ]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement positionType="Float" x="82" y="40" width="134" height="20" uuid="b761e5db-3c18-4d74-b796-908ad3dc66bf">
+					<reportElement positionType="Float" x="82" y="48" width="134" height="20" uuid="b761e5db-3c18-4d74-b796-908ad3dc66bf">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box>
@@ -167,7 +167,7 @@
 					<textFieldExpression><![CDATA[$F{patientRegId}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement positionType="Float" x="82" y="60" width="134" height="20" uuid="fc9bf1c4-1fa1-47f8-a28c-90e00401a92b">
+					<reportElement positionType="Float" x="82" y="68" width="134" height="20" uuid="fc9bf1c4-1fa1-47f8-a28c-90e00401a92b">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box>
@@ -183,7 +183,7 @@
 					<textFieldExpression><![CDATA[$F{departmentName}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement positionType="Float" x="0" y="60" width="82" height="20" uuid="bfc8c620-f90f-456e-93c3-f50edbd6044f">
+					<reportElement positionType="Float" x="0" y="68" width="82" height="20" uuid="bfc8c620-f90f-456e-93c3-f50edbd6044f">
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					</reportElement>
 					<box padding="0">
@@ -199,9 +199,7 @@
 					<text><![CDATA[ডিপার্টমেন্টঃ]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement positionType="Float" x="82" y="20" width="134" height="20" uuid="dfeaf2ab-b87b-412a-80c0-a54ff6f28ba5">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					</reportElement>
+					<reportElement positionType="Float" stretchType="ElementGroupHeight" x="82" y="22" width="134" height="25" uuid="dfeaf2ab-b87b-412a-80c0-a54ff6f28ba5"/>
 					<box>
 						<pen lineWidth="0.5" lineStyle="Dotted"/>
 						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -215,9 +213,9 @@
 					<textFieldExpression><![CDATA[$F{patientName}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement positionType="Float" x="0" y="20" width="82" height="20" uuid="8897125c-8f65-481d-a60a-aa1483ba791b">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<reportElement positionType="Float" x="0" y="22" width="82" height="25" uuid="8897125c-8f65-481d-a60a-aa1483ba791b">
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box padding="0">
 						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -253,7 +251,7 @@
 					<text><![CDATA[Developed by:]]></text>
 				</staticText>
 				<staticText>
-					<reportElement positionType="Float" x="0" y="80" width="82" height="20" uuid="77b9d9c6-a842-406d-814d-5a0b94a835ce">
+					<reportElement positionType="Float" x="0" y="88" width="82" height="20" uuid="77b9d9c6-a842-406d-814d-5a0b94a835ce">
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					</reportElement>
 					<box padding="0">
@@ -269,7 +267,7 @@
 					<text><![CDATA[রুম নম্বরঃ সাক্ষাতের তারিখঃ]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement positionType="Float" x="82" y="80" width="134" height="20" uuid="9a931db7-0807-4212-b642-2590ab4fdbfd">
+					<reportElement positionType="Float" x="82" y="88" width="134" height="20" uuid="9a931db7-0807-4212-b642-2590ab4fdbfd">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box>
@@ -285,7 +283,7 @@
 					<textFieldExpression><![CDATA[$F{roomName}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement positionType="Float" x="0" y="101" width="82" height="20" uuid="f9dbfcf7-ded2-4a3d-84f7-80791ed02c83">
+					<reportElement positionType="Float" x="0" y="109" width="82" height="20" uuid="f9dbfcf7-ded2-4a3d-84f7-80791ed02c83">
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					</reportElement>
 					<box padding="0">
@@ -301,7 +299,7 @@
 					<text><![CDATA[সাক্ষাতের তারিখঃ]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement positionType="Float" x="82" y="100" width="134" height="20" uuid="e6f09664-fb10-4a38-9d11-98c8b2052134">
+					<reportElement positionType="Float" x="82" y="108" width="134" height="20" uuid="e6f09664-fb10-4a38-9d11-98c8b2052134">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box>
