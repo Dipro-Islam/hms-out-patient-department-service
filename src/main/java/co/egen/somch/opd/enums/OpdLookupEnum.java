@@ -24,7 +24,8 @@ public enum OpdLookupEnum {
     DISEASE ("Disease", null),
     CHRONIC_DISEASE ("Chronic Disease", null),
     NON_MEDICINE_ALLERGY ("Non Medicine Allergy", null),
-    ADVICE  ("Advice", null);
+    ADVICE ("Advice", null),
+    PROCEDURE ("Procedure", null);
 
     private final String value;
     private final String parentKey;

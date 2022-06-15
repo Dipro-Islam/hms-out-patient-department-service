@@ -431,3 +431,13 @@ values
     ('558','DON''T SMOKE FSFEV', 'ADVICE','Advice',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
     ('559','TAKE MEDICINE TIMELY', 'ADVICE','Advice',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845');
 
+
+insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at)
+values
+    ('561','Hemimandibulectomy/maxillectomy with neck dissection', 'PROCEDURE','Procedure',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('562','Right hepatectomy', 'PROCEDURE','Procedure',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('563','Right hepatic lobectomy', 'PROCEDURE','Procedure',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('564','Splinting of the luxated teeth', 'PROCEDURE','Procedure',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('565','Obstetrics & Gynecology', 'PROCEDURE','Procedure',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('566','Splinting of the luxated teeth', 'PROCEDURE','Procedure',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845');
+
