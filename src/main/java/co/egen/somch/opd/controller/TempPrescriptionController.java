@@ -21,7 +21,7 @@ import java.util.List;
 @RequestMapping(path = "/temp", produces = {"application/json"})
 @Slf4j
 @RequiredArgsConstructor
-public class TempController {
+public class TempPrescriptionController {
   private final ApiResponseEntityFactory responseFactory;
 
   @PostMapping("/search/generic")
@@ -144,18 +144,18 @@ public class TempController {
   public ResponseEntity<ApiResponse<Object>> investigationSearch(@RequestBody SearchDto searchDto) {
     try {
       var dto = List.of(
-          new InvestigationDto("1", "CBC", "Radiology"),
-          new InvestigationDto("2", "CBC with ESR", "Radiology"),
-          new InvestigationDto("3", "Lipid Profile", "Radiology"),
-          new InvestigationDto("4", "Serum Creatinine", "Radiology"),
-          new InvestigationDto("5", "Serum Electrolytes", "Radiology"),
-          new InvestigationDto("6", "TSH", "Radiology"),
-          new InvestigationDto("7", "T3", "Radiology"),
-          new InvestigationDto("8", "T4", "Radiology"),
-          new InvestigationDto("9", "Urine R/M/E", "Radiology"),
-          new InvestigationDto("10", "Serum Urea", "Radiology"),
-          new InvestigationDto("11", "Random Blood Sugar (RBS)", "Radiology"),
-          new InvestigationDto("12", "CA 125", "Radiology"),
+          new InvestigationDto("1", "CBC", "Pathology"),
+          new InvestigationDto("2", "CBC with ESR", "Pathology"),
+          new InvestigationDto("3", "Lipid Profile", "Pathology"),
+          new InvestigationDto("4", "Serum Creatinine", "Pathology"),
+          new InvestigationDto("5", "Serum Electrolytes", "Pathology"),
+          new InvestigationDto("6", "TSH", "Pathology"),
+          new InvestigationDto("7", "T3", "Pathology"),
+          new InvestigationDto("8", "T4", "Pathology"),
+          new InvestigationDto("9", "Urine R/M/E", "Pathology"),
+          new InvestigationDto("10", "Serum Urea", "Pathology"),
+          new InvestigationDto("11", "Random Blood Sugar (RBS)", "Pathology"),
+          new InvestigationDto("12", "CA 125", "Pathology"),
           new InvestigationDto("13", "RAY-X Chest P/A View (100%)", "Radiology"),
           new InvestigationDto("14", "ray-X Chest P/A View", "Radiology"),
           new InvestigationDto("15", "Ct Scan Of Brain", "Radiology"),
