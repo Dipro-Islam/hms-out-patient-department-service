@@ -32,7 +32,14 @@ public class TempController {
           new GenericDto("1", "Flexi"),
           new GenericDto("2", "Tylace"),
           new GenericDto("3", "Virux"),
-          new GenericDto("4", "Almex"));
+          new GenericDto("4", "Almex"),
+
+          new GenericDto("5", "Paracetamol 500 mg"),
+          new GenericDto("6", "Ciprofloxacin 500 mg"),
+          new GenericDto("7", "Moxacil/Novamox"),
+          new GenericDto("8", "Esomeprazole 40 mg"),
+          new GenericDto("9", "Paracetamol 500 mg + Caffeine 65 mg"));
+
 
       return responseFactory.getResponse(getObjectList(dto, searchDto.getPropertyName(), searchDto.getSearchTerm()));
     } catch (Exception e) {
@@ -51,7 +58,15 @@ public class TempController {
           new MedicineBrandDto("2", "A-Card", "1", "3", "2", "5mm"),
           new MedicineBrandDto("3", "5-Fluril", "2", "4", "3", "20ml"),
           new MedicineBrandDto("4", "A-Cal D", "3", "5", "4", "50mg"),
-          new MedicineBrandDto("5", "3Bion", "4", "6", "5", "10mg"));
+          new MedicineBrandDto("5", "3Bion", "4", "6", "5", "10mg"),
+          new MedicineBrandDto("6", "Napa 500mg", "5", "6", "4", "10mg"),
+          new MedicineBrandDto("7", "Ciprocin 500mg", "6", "6", "4", "10mg"),
+          new MedicineBrandDto("8", "Moxacil/Novamox", "7", "6", "5", "10mg"),
+          new MedicineBrandDto("9", "Esomep", "8", "6", "5", "10mg"),
+          new MedicineBrandDto("10", "KACIN", "9", "6", "6", "10mg"),
+          new MedicineBrandDto("11", "DEXTROSE", "9", "6", "6", "10mg"),
+          new MedicineBrandDto("12", "CEF-3", "9", "6", "3", "10mg"),
+          new MedicineBrandDto("13", "TUSCA PLUS", "9", "6", "3", "10mg"));
 
 
       return responseFactory.getResponse(getObjectList(dto, searchDto.getPropertyName(), searchDto.getSearchTerm()));
@@ -92,7 +107,8 @@ public class TempController {
           new PackTypeDto("2", "Lotion", "mm"),
           new PackTypeDto("3", "Spray", "ml"),
           new PackTypeDto("4", "Tablet", "mg"),
-          new PackTypeDto("5", "Capsule", "mg"));
+          new PackTypeDto("5", "Capsule", "mg"),
+          new PackTypeDto("6", "Injection", "mg"));
 
 
       return responseFactory.getResponse(getObjectList(dto, searchDto.getPropertyName(), searchDto.getSearchTerm()));
@@ -127,18 +143,32 @@ public class TempController {
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Object>> investigationSearch(@RequestBody SearchDto searchDto) {
     try {
-
       var dto = List.of(
-          new InvestigationDto("1", "CBC", "Pathology"),
-          new InvestigationDto("2", "ESR", "Pathology"),
-          new InvestigationDto("3", "Glucose", "Pathology"),
-          new InvestigationDto("4", "Lipid Profile", "Pathology"),
-          new InvestigationDto("5", "KFT", "Pathology"),
-          new InvestigationDto("6", "Creatinine", "Pathology"),
-          new InvestigationDto("7", "X-ray", "Radiology"),
-          new InvestigationDto("8", "MRI", "Radiology"),
-          new InvestigationDto("9", "CT", "Radiology"));
-
+          new InvestigationDto("1", "CBC", "Radiology"),
+          new InvestigationDto("2", "CBC with ESR", "Radiology"),
+          new InvestigationDto("3", "Lipid Profile", "Radiology"),
+          new InvestigationDto("4", "Serum Creatinine", "Radiology"),
+          new InvestigationDto("5", "Serum Electrolytes", "Radiology"),
+          new InvestigationDto("6", "TSH", "Radiology"),
+          new InvestigationDto("7", "T3", "Radiology"),
+          new InvestigationDto("8", "T4", "Radiology"),
+          new InvestigationDto("9", "Urine R/M/E", "Radiology"),
+          new InvestigationDto("10", "Serum Urea", "Radiology"),
+          new InvestigationDto("11", "Random Blood Sugar (RBS)", "Radiology"),
+          new InvestigationDto("12", "CA 125", "Radiology"),
+          new InvestigationDto("13", "RAY-X Chest P/A View (100%)", "Radiology"),
+          new InvestigationDto("14", "ray-X Chest P/A View", "Radiology"),
+          new InvestigationDto("15", "Ct Scan Of Brain", "Radiology"),
+          new InvestigationDto("16", "CT Scan of Abdomen (Plain)", "Radiology"),
+          new InvestigationDto("17", "MRI of Brain Contrast", "Radiology"),
+          new InvestigationDto("18", "CT Scan Angiogram of Chest", "Radiology"),
+          new InvestigationDto("19", "RAY-X Ankle Jt B/V (Digital)", "Radiology"),
+          new InvestigationDto("20", "MRI of NECK", "Radiology"),
+          new InvestigationDto("21", "RAY-X LT. finger B/V", "Radiology"),
+          new InvestigationDto("22", "MRI BRAIN WITH ORBIT", "Radiology"),
+          new InvestigationDto("23", "USG Of Pregnancy Profile P/P", "Radiology"),
+          new InvestigationDto("24", "USG OF LOWER ABDOMEN", "Radiology"),
+          new InvestigationDto("25", "USG OF LT THIGH & HIP", "Radiology"));
 
       return responseFactory.getResponse(getObjectList(dto, searchDto.getPropertyName(), searchDto.getSearchTerm()));
     } catch (Exception e) {
