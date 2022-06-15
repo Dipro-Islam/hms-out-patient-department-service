@@ -407,4 +407,12 @@ public class AppointmentService {
       && !appointmentType.equals(AppointmentStatus.Absent);
   }
 
+  public void updateAllAppointmentDateToToday() {
+    //todo need to remove the sevice. use it with caution. do not use it on production.
+    var appointmentList = appointmentRepository.findAll();
+    appointmentList.forEach(appointment -> {
+      appointment.setAppointmentDate(LocalDate.now());
+      appointmentRepository.save(appointment);
+    });
+  }
 }
