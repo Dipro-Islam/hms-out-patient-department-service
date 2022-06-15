@@ -17,8 +17,9 @@ public class PrescriptionTransform {
         .appointmentDto(Objects.nonNull(prescription.getAppointment()) ?
             prepareAppointmentDto(prescription.getAppointment()) : null)
         .appointmentId(prescription.getAppointmentId())
+      .appointmentNcId(prescription.getAppointmentNcId())
         .prescriptionNcId(prescription.getPrescriptionNcId())
-        .appointmentNcId(prescription.getAppointmentNcId())
+
         .prescriptionDate(prescription.getPrescriptionDate())
         .prescribedById(prescription.getPrescribedById())
         .prescribedByName(prescription.getPrescribedByName())
@@ -32,14 +33,14 @@ public class PrescriptionTransform {
         .roomId(prescription.getRoomId())
         .roomName(prescription.getRoomName())
 
-        .continueIndicator(prescription.getContinueIndicator())
-        .prescriptionContinueDto(Objects.nonNull(prescription.getPrescriptionContinue()) ?
-            mapPrescriptionDto(prescription.getPrescriptionContinue()) : null)
-        .prescriptionContinueId(prescription.getPrescriptionContinueId())
-        .referredPrescriptionIndicator(prescription.getReferredPrescriptionIndicator())
-        .referredPrescriptionDto(Objects.nonNull(prescription.getReferredPrescription()) ?
-            mapPrescriptionDto(prescription.getReferredPrescription()) : null)
-        .referredPrescriptionId(prescription.getReferredPrescriptionId())
+        //.continueIndicator(prescription.getContinueIndicator())
+        //.prescriptionContinueDto(Objects.nonNull(prescription.getPrescriptionContinue()) ?
+            //mapPrescriptionDto(prescription.getPrescriptionContinue()) : null)
+        //.prescriptionContinueId(prescription.getPrescriptionContinueId())
+        //.referredPrescriptionIndicator(prescription.getReferredPrescriptionIndicator())
+        //.referredPrescriptionDto(Objects.nonNull(prescription.getReferredPrescription()) ?
+            //mapPrescriptionDto(prescription.getReferredPrescription()) : null)
+        //.referredPrescriptionId(prescription.getReferredPrescriptionId())
 
         .referredDoctorId(prescription.getReferredDoctorId())
         .referredDoctorName(prescription.getReferredDoctorName())
