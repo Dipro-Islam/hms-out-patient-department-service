@@ -21,7 +21,6 @@ import java.util.stream.Collectors;
 import static co.egen.somch.opd.service.predicate.PrescriptionMedicationDosePredicateService.getPrescriptionMedicationDosePredicate;
 import static co.egen.somch.opd.service.transform.PrescriptionMedicationDoseTransform.mapPrescriptionMedicationDoseDto;
 import static co.egen.somch.opd.service.transform.PrescriptionMedicationDoseTransform.mapPrescriptionMedicationDoseDtoList;
-import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
 
 @Service
 @AllArgsConstructor
@@ -55,8 +54,7 @@ public class PrescriptionMedicationDoseService {
   }
 
   public Page<PrescriptionMedicationDoseDto> searchPrescriptionMedicationDoseList(PrescriptionMedicationDoseSearchDto searchDto) {
-    Prescription prescription = entityValidationService.validatePrescription(searchDto.getPrescriptionId());
-    PrescriptionDto prescriptionDto = mapPrescriptionDto(prescription);
+    entityValidationService.validatePrescription(searchDto.getPrescriptionId());
     Predicate predicate = getPrescriptionMedicationDosePredicate(searchDto);
 
     final QPrescriptionMedicationDose md = QPrescriptionMedicationDose.prescriptionMedicationDose;
@@ -72,6 +70,14 @@ public class PrescriptionMedicationDoseService {
         .where(p.enabled.eq(true)
             .and(m.enabled.eq(true))
             .and(d.enabled.eq(true))
+            .and(d.patientId.eq(searchDto.getPatientId()))
+            .and(d.patientRegId.eq(searchDto.getPatientRegId()))
+            .and(m.patientId.eq(searchDto.getPatientRegId()))
+            .and(m.patientRegId.eq(searchDto.getPatientRegId()))
+            .and(d.prescribedById.eq(searchDto.getPrescribedById()))
+            .and(d.prescribedByName.contains(searchDto.getPrescribedByName()))
+            .and(m.prescribedById.eq(searchDto.getPrescribedById()))
+            .and(m.prescribedByName.contains(searchDto.getPrescribedByName()))
             .and(predicate))
         .fetch();
 

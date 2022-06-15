@@ -3,7 +3,6 @@ package co.egen.somch.opd.service;
 import co.egen.somch.opd.controller.request_dto.PrescriptionAdviceSearchDto;
 import co.egen.somch.opd.dto.PrescriptionAdviceDto;
 import co.egen.somch.opd.dto.PrescriptionDto;
-import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionAdvice;
 import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.entity.QPrescriptionAdvice;
@@ -24,7 +23,6 @@ import java.util.stream.Collectors;
 import static co.egen.somch.opd.service.predicate.PrescriptionAdvicePredicateService.getPrescriptionAdvicePredicate;
 import static co.egen.somch.opd.service.transform.PrescriptionAdviceTransform.mapPrescriptionAdviceDto;
 import static co.egen.somch.opd.service.transform.PrescriptionAdviceTransform.mapPrescriptionAdviceDtoList;
-import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
 
 @Service
 @AllArgsConstructor
@@ -47,8 +45,7 @@ public class PrescriptionAdviceService {
   }
 
   public Page<PrescriptionAdviceDto> searchPrescriptionAdviceList(PrescriptionAdviceSearchDto searchDto) {
-    Prescription prescription = entityValidationService.validatePrescription(searchDto.getPrescriptionId());
-    PrescriptionDto prescriptionDto = mapPrescriptionDto(prescription);
+    entityValidationService.validatePrescription(searchDto.getPrescriptionId());
     Predicate predicate = getPrescriptionAdvicePredicate(searchDto);
 
     final QPrescriptionAdvice pad = QPrescriptionAdvice.prescriptionAdvice;
