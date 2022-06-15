@@ -171,4 +171,22 @@ public class AppointmentController {
         }
     }
 
+
+    //todo need to remove the endpoint. use it with caution. do not use it on production.
+  @GetMapping("/updateAllAppointmentDateToToday")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<Object>> updateAllAppointmentDateToToday() {
+    try {
+
+      appointmentService.updateAllAppointmentDateToToday();
+      return responseFactory.updateResponse("Successfully Updated");
+    } catch (NotFoundException e) {
+      log.warn("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in updating appointment {}", e.getMessage());
+      return responseFactory.errorResponse("Failed to Update. Please try again.");
+    }
+  }
 }
