@@ -29,7 +29,8 @@ public class PrescriptionController {
   public ResponseEntity<ApiResponse<PrescriptionDto>> save(
       @Valid @RequestBody PrescriptionDto prescriptionDto) {
     try {
-      return responseFactory.saveResponse("prescription save success", prescriptionService.savePrescription(prescriptionDto));
+      return responseFactory.saveResponse("prescription save success",
+        prescriptionService.savePrescription(prescriptionDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
