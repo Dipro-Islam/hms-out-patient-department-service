@@ -10,8 +10,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class AppointmentQueueResponseDto {
 	
-	private String prescriptionId;
-	private String nextPrescriptionId;
+	private String appointmentNcId;
+	private String nextAppointmentNcId;
 	private String roomId;
+	private String roomName;
 	
 }

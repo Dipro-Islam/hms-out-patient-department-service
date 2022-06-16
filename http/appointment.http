@@ -165,14 +165,3 @@ Authorization: Bearer {{access_token}}
 }
 
 
-###
-POST http://localhost:9015/api/v1/opd/appointment-queue/search/
-Content-Type: application/json
-
-[
-  "a07cb518-ee76-488b-a370-29d158a7b8ea",
-  "7813d899-02ce-4a3e-85b8-95640511ca9f",
-  "e202786b-a98e-431c-95f3-420c82561813",
-  "f06de804-916d-43c5-9671-ce76d445a8ff"
-]
-

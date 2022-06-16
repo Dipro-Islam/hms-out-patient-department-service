@@ -80,12 +80,14 @@ public class AppointmentQueueService {
                     appointmentQueueResponseDto =new AppointmentQueueResponseDto(
                         a.get().getAppointmentNcId(),
                         b.get().getAppointmentNcId(),
-                        a.get().getRoomId());
+                        a.get().getRoomId(),
+                        a.get().getRoomName());
                 }else{
                     appointmentQueueResponseDto = new AppointmentQueueResponseDto(
                         a.get().getAppointmentNcId(),
                         null,
-                        a.get().getRoomId());
+                        a.get().getRoomId(),
+                        a.get().getRoomName());
                 }
                 appointmentQueueResponseDtoList.add(appointmentQueueResponseDto);
             }
