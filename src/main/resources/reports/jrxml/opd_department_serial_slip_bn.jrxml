@@ -199,7 +199,7 @@
 					<text><![CDATA[ডিপার্টমেন্টঃ]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement positionType="Float" stretchType="ElementGroupHeight" x="82" y="22" width="134" height="25" uuid="dfeaf2ab-b87b-412a-80c0-a54ff6f28ba5"/>
+					<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="82" y="22" width="134" height="25" isPrintWhenDetailOverflows="true" uuid="dfeaf2ab-b87b-412a-80c0-a54ff6f28ba5"/>
 					<box>
 						<pen lineWidth="0.5" lineStyle="Dotted"/>
 						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
