@@ -531,18 +531,27 @@
 	<pageFooter>
 		<band height="17">
 			<textField>
-				<reportElement mode="Opaque" x="0" y="4" width="515" height="13" backcolor="#E6E6E6" uuid="0d4dc781-115a-419d-9e8d-b1c4a8caccc5"/>
+				<reportElement mode="Opaque" x="0" y="4" width="295" height="13" backcolor="#FFFAFA" uuid="0d4dc781-115a-419d-9e8d-b1c4a8caccc5"/>
 				<textElement textAlignment="Right"/>
 				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement mode="Opaque" x="515" y="4" width="40" height="13" backcolor="#E6E6E6" uuid="93112698-17a0-4a89-95b7-c1fdb83ff416"/>
+				<reportElement mode="Opaque" x="297" y="4" width="40" height="13" backcolor="#FFFAFA" uuid="93112698-17a0-4a89-95b7-c1fdb83ff416"/>
 				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="EEEEE dd MMMMM yyyy">
 				<reportElement x="0" y="4" width="100" height="13" uuid="2bcb01cc-c425-43f9-8223-41feec4b058a"/>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
+			<staticText>
+				<reportElement x="379" y="1" width="170" height="15" uuid="5d04dbec-f697-4215-86ac-1b7151bc6bad">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Powered by eGeneration]]></text>
+			</staticText>
 		</band>
 	</pageFooter>
 	<summary>
