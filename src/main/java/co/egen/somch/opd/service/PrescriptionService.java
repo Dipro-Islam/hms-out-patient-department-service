@@ -245,7 +245,7 @@ public class PrescriptionService {
     prescriptionDto.setPrescriptionDate(LocalDateTime.now());
     prescriptionDto.setPrescriptionStatus(PrescriptionStatus.New);
     prescriptionDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getUserId());
-    prescriptionDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getUsername());
+    prescriptionDto.setPrescribedByName("Dr. Shaiful Islam"); // todo: currentEmployeeProvider.getCurrentEmployee().getUsername() need the value from security
     Prescription prescription = mapPrescription(prescriptionDto);
     return prescriptionRepository.save(prescription);
   }
