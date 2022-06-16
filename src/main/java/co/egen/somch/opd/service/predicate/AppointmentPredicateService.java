@@ -37,8 +37,8 @@ public class AppointmentPredicateService {
       builder.and(appointment.ticketNcId.in(searchDto.getTicketNcIdList()));
     }
 
-    if (Objects.nonNull(searchDto.getAppointmentStatus())) {
-      builder.and(appointment.appointmentStatus.eq(searchDto.getAppointmentStatus()));
+    if (Objects.nonNull(searchDto.getAppointmentStatusList())) {
+      builder.and(appointment.appointmentStatus.in(searchDto.getAppointmentStatusList()));
     }
     if (!StringUtils.isEmpty(searchDto.getPhoneNumber())) {
       builder.and(ticket.phoneNumber.containsIgnoreCase(searchDto.getPhoneNumber()));
