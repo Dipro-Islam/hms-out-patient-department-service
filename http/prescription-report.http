@@ -1,0 +1,4 @@
+###
+POST http://localhost:9015/api/v1/opd/prescription-report/print-general-prescription
+Content-Type: application/json
+Authorization: Bearer {{access_token}}

@@ -165,7 +165,3 @@ Authorization: Bearer {{access_token}}
 }
 
 
-###
-GET http://localhost:9009/api/v1/opd/appointment/updateAllAppointmentDateToToday
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
