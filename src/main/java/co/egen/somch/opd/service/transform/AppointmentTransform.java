@@ -11,6 +11,7 @@ import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
 
 import java.time.format.DateTimeFormatter;
+import java.util.Objects;
 
 
 public class AppointmentTransform {
@@ -109,7 +110,8 @@ public class AppointmentTransform {
             .serialNo(appointment.getSerialNo())
             .appointmentDate(appointment.getAppointmentDate())
             .appointmentStatus(appointment.getAppointmentStatus())
-            .ticket(TicketTransform.prepareTicketDto(appointment.getTicket(), new TicketDto()))
+            .ticket(Objects.nonNull(appointment.getTicket()) ?
+                TicketTransform.prepareTicketDto(appointment.getTicket(), new TicketDto()) : null)
             .ticketId(appointment.getTicketId())
             .departmentId(appointment.getDepartmentId())
             .departmentName(appointment.getDepartmentName())
