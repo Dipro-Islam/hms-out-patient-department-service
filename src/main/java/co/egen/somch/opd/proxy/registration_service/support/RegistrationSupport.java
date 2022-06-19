@@ -52,4 +52,8 @@ public class RegistrationSupport {
         return apiRes.getData();
     }
 
+    public EmployeeDto getEmployeeById(String id) {
+        ApiResponse<EmployeeDto> apiRes = registrationAPI.getEmployeeById(id).getBody();
+        return apiRes.getData();
+    }
 }

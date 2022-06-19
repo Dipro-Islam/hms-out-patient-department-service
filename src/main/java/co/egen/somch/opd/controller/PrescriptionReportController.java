@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -24,8 +25,8 @@ public class PrescriptionReportController {
     private final ApiResponseEntityFactory responseFactory;
     private final PrescriptionReportService prescriptionReportService;
 
-    @GetMapping("/print-general-prescription")
-    public ResponseEntity<?> printGeneralPrescription() {
+    @GetMapping("/print-general-prescription/{id}")
+    public ResponseEntity<?> printGeneralPrescription(@PathVariable("id") String id) {
         try {
             String fileName = UUID.randomUUID().toString().concat(".pdf");
             HttpHeaders headers = new HttpHeaders();
@@ -33,7 +34,7 @@ public class PrescriptionReportController {
             headers.setContentDispositionFormData("filename", fileName);
 
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(prescriptionReportService.printPrescriptionGeneral());
+                    .body(prescriptionReportService.printPrescriptionGeneral(id));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
