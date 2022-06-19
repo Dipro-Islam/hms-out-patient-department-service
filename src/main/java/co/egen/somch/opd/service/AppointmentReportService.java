@@ -164,7 +164,7 @@ public class AppointmentReportService {
 
         InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/ticketCollectionSummary.jrxml");
 
-        Predicate predicate = AppointmentPredicateReportService.getAppointmentPredicate(searchDto);
+        Predicate predicate = AppointmentPredicateReportService.getTicketPredicate(searchDto);
 
         final QTicket ticket = QTicket.ticket;
         final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
@@ -172,7 +172,7 @@ public class AppointmentReportService {
         List<Tuple> tuples = query.select(ticket.id.count(), ticket.ticketDate, ticket.price.sum())
                 .from(ticket)
                 .groupBy(ticket.ticketDate)
-//                .where(predicate)
+                .where(predicate)
                 .fetch();
 
         List<TicketCollectionSummaryDTO> ticketCollectionSummaryDTOList = tuples.stream().map(tuple -> TicketCollectionSummaryDTO.builder()
@@ -197,13 +197,14 @@ public class AppointmentReportService {
 
         InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/ticketCollectionDetail.jrxml");
 
-        Predicate predicate = AppointmentPredicateReportService.getAppointmentPredicate(searchDto);
+        Predicate predicate = AppointmentPredicateReportService.getTicketPredicate(searchDto);
 
         final QTicket ticket = QTicket.ticket;
         final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
 
         List<TicketCollectionDetailReportDTO> ticketCollectionDetailReportDTOList = query.select(ticket.ticketDate,ticket.ticketNcId,ticket.price,ticket.invoiceNumber,ticket.createdBy)
                 .from(ticket)
+                .where(predicate)
                 .orderBy(ticket.ticketNcId.asc())
                 .fetch()
                 .stream()

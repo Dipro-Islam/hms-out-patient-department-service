@@ -32,4 +32,14 @@ public class AppointmentPredicateReportService {
         return builder;
     }
 
+
+    public static Predicate getTicketPredicate(AppointmentSearchDto searchDto) {
+        BooleanBuilder builder = new BooleanBuilder();
+        if (Objects.nonNull(searchDto.getStartDate()) && Objects.nonNull(searchDto.getEndDate())) {
+            builder.and(ticket.ticketDate.between(searchDto.getStartDate(), searchDto.getEndDate()));
+        }
+        builder.and(ticket.enabled.eq(Boolean.TRUE));
+        return builder;
+    }
+
 }
