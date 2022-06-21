@@ -31,6 +31,8 @@ public class TicketResponse {
   private Double price;
   private String departmentId;
   private String departmentName;
+  private String previousDepartmentId;
+  private String previousDepartmentName;
   private String chiefComplain;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)

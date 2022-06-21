@@ -173,19 +173,25 @@ public class TicketService {
     public TicketResponse updateTicketById(String id, TicketDto ticketDto) {
         var ticket = entityValidationService.validateTicket(id);
 
-        var patientRegInfoDto = this.getPatientRegInfoDto(
-                PatientRegistrationSearch.builder().patientRegId(ticketDto.getPatientRegId()).build()
-        );
+        if(ticket.getTicketStatus() == TicketStatus.Pending){
 
-        ticket.setPrice(ticketDto.getPrice());
-        ticket.setDepartmentId(ticketDto.getDepartmentId());
-        ticket.setDepartmentName(ticketDto.getDepartmentName());
-        ticket.setChiefComplain(ticketDto.getChiefComplain());
-        ticket.setTicketDate(ticketDto.getTicketDate() != null ? ticketDto.getTicketDate() : LocalDate.now());
-        ticket.setTicketStatus(ticketDto.getTicketStatus());
-        ticket = ticketRepository.save(ticket);
+          var patientRegInfoDto = this.getPatientRegInfoDto(
+            PatientRegistrationSearch.builder().patientRegId(ticketDto.getPatientRegId()).build()
+          );
+          ticket.setPreviousDepartmentId(ticket.getDepartmentId());
+          ticket.setPreviousDepartmentName(ticket.getDepartmentName());
 
-        return prepareTicketResponse(ticket, patientRegInfoDto);
+          ticket.setDepartmentId(ticketDto.getDepartmentId());
+          ticket.setDepartmentName(ticketDto.getDepartmentName());
+
+          ticket = ticketRepository.save(ticket);
+
+          return prepareTicketResponse(ticket, patientRegInfoDto);
+
+        }else {
+          throw new NotFoundException("You can not update the ticket. Ticket is invalid or Already have an appointment for this ticket.");
+        }
+
     }
 
     public Page<TicketResponse> searchTicketPage(TicketSearchDto searchDto) {

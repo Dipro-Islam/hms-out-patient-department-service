@@ -73,6 +73,7 @@ public class TicketPredicateService {
       orBuilder.or(ticket.phoneNumber.containsIgnoreCase(searchTerm));
       orBuilder.or(ticket.departmentName.containsIgnoreCase(searchTerm));
       orBuilder.or(ticket.ticketNcId.containsIgnoreCase(searchTerm));
+      orBuilder.or(ticket.invoiceNumber.containsIgnoreCase(searchTerm));
     }
     return builder.and(orBuilder);
   }
