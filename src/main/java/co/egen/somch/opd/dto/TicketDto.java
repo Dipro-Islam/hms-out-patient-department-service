@@ -30,6 +30,9 @@ public class TicketDto {
   @NotEmpty
   private String departmentId;
   private String departmentName;
+  private String previousDepartmentId;
+  private String previousDepartmentName;
+
   private String chiefComplain;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)

@@ -42,6 +42,12 @@ public class Ticket extends Auditable {
   @Column(name = "department_name")
   private String departmentName;
 
+  @Column(name = "previous_department_id")
+  private String previousDepartmentId;
+
+  @Column(name = "previous_department_name")
+  private String previousDepartmentName;
+
   @Column(name = "chief_complain", length = 500)
   private String chiefComplain;
 
