@@ -1,10 +1,10 @@
 package co.egen.somch.opd.controller.response_dto;
 
+import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
+import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
+import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import co.egen.somch.opd.dto.TicketDto;
 import co.egen.somch.opd.enums.AppointmentStatus;
-import co.egen.somch.opd.enums.PatientRelationTypeEnum;
-import co.egen.somch.opd.enums.PatientTypeEnum;
-import co.egen.somch.opd.enums.RegistrationTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -87,23 +87,19 @@ public class AppointmentResponse {
     private String presentAddressDivision;
     private String presentAddressDistrict;
     private String presentAddressUpazila;
-    private String presentAddressThana;
     private String presentAddress;
 
     private String presentDivisionId;
     private String presentDistrictId;
     private String presentUpazilaId;
-    private String presentThanaId;
 
     private String permanentDivisionId;
     private String permanentDistrictId;
     private String permanentUpazilaId;
-    private String permanentThanaId;
 
     private String permanentAddressDivision;
     private String permanentAddressDistrict;
     private String permanentAddressUpazila;
-    private String permanentAddressThana;
     private String permanentAddress;
 
 }

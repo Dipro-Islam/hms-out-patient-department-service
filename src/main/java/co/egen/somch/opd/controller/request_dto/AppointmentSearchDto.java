@@ -1,5 +1,6 @@
 package co.egen.somch.opd.controller.request_dto;
 
+import co.egen.somch.common.dto.SearchDto;
 import co.egen.somch.opd.enums.AppointmentStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;

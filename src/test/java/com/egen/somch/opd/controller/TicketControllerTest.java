@@ -110,7 +110,6 @@ public class TicketControllerTest {
                 .id("id")
                 .genderName("male")
                 .presentAddress("dhaka")
-                .presentAddressThana("thana")
                 .presentAddressUpazila("upzila")
                 .presentAddressDistrict("dhaka")
                 .phoneNumber("+088 10101010101")

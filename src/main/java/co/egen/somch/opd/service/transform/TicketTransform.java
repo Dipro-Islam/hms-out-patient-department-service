@@ -1,9 +1,9 @@
 package co.egen.somch.opd.service.transform;
 
+import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.opd.controller.response_dto.TicketResponse;
 import co.egen.somch.opd.dto.TicketDto;
 import co.egen.somch.opd.entity.Ticket;
-import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -48,20 +48,16 @@ public class TicketTransform {
                 .presentAddressDivision(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressDivision())
                 .presentAddressDistrict(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressDistrict())
                 .presentAddressUpazila(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressUpazila())
-                .presentAddressThana(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressThana())
                 .presentAddress(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress())
                 .presentDivisionId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDivisionId())
                 .presentDistrictId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDistrictId())
                 .presentUpazilaId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentUpazilaId())
-                .presentThanaId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentThanaId())
                 .permanentDivisionId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentDivisionId())
                 .permanentDistrictId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentDistrictId())
                 .permanentUpazilaId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentUpazilaId())
-                .permanentThanaId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentThanaId())
                 .permanentAddressDivision(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDivision())
                 .permanentAddressDistrict(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDistrict())
                 .permanentAddressUpazila(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressUpazila())
-                .permanentAddressThana(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressThana())
                 .permanentAddress(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddress())
                 .build();
     }
@@ -103,20 +99,16 @@ public class TicketTransform {
                 .presentAddressDivision(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressDivision())
                 .presentAddressDistrict(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressDistrict())
                 .presentAddressUpazila(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressUpazila())
-                .presentAddressThana(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressThana())
                 .presentAddress(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress())
                 .presentDivisionId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDivisionId())
                 .presentDistrictId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDistrictId())
                 .presentUpazilaId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentUpazilaId())
-                .presentThanaId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentThanaId())
                 .permanentDivisionId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentDivisionId())
                 .permanentDistrictId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentDistrictId())
                 .permanentUpazilaId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentUpazilaId())
-                .permanentThanaId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentThanaId())
                 .permanentAddressDivision(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDivision())
                 .permanentAddressDistrict(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDistrict())
                 .permanentAddressUpazila(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressUpazila())
-                .permanentAddressThana(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressThana())
                 .permanentAddress(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddress())
                 .build();
     }

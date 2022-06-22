@@ -9,6 +9,7 @@ import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import java.time.LocalDate;
 import java.util.List;
+import co.egen.somch.common.dto.SearchDto;
 
 @Getter
 @Setter

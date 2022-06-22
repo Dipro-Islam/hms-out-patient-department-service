@@ -5,6 +5,7 @@ import lombok.*;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
+import co.egen.somch.common.dto.SearchDto;
 
 @Getter
 @Setter

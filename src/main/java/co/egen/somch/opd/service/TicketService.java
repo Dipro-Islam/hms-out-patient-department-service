@@ -1,5 +1,6 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
@@ -10,7 +11,6 @@ import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.enums.TicketStatus;
-import co.egen.somch.opd.proxy.registration_service.dto.PatientRegInfoDto;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.TicketRepository;
@@ -42,7 +42,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
-import static co.egen.somch.opd.service.common.Utils.getPageable;
+import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.TicketPredicateService.getTicketPredicate;
 import static co.egen.somch.opd.service.transform.TicketTransform.prepareTicket;
 import static co.egen.somch.opd.service.transform.TicketTransform.prepareTicketResponse;

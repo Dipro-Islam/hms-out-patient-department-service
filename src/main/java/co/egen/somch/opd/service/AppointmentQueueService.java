@@ -36,7 +36,7 @@ import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.common.Utils.getPageable;
+import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.AppointmentPredicateService.getAppointmentPredicate;
 import static co.egen.somch.opd.service.transform.AppointmentTransform.prepareAppointment;
 

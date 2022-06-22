@@ -1,6 +1,7 @@
 package co.egen.somch.opd.controller.request_dto;
 
 import lombok.*;
+import co.egen.somch.common.dto.SearchDto;
 
 @Getter
 @Setter
