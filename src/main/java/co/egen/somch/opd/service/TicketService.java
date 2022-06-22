@@ -6,6 +6,7 @@ import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.controller.response_dto.TicketResponse;
 import co.egen.somch.opd.dto.TicketDto;
+import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.enums.TicketStatus;
@@ -311,4 +312,9 @@ public class TicketService {
         return sb.toString();
     }
 
+  public void updateTicketStatus(String id, TicketStatus status) {
+    var ticket = entityValidationService.validateTicket(id);
+    ticket.setTicketStatus(status);
+    ticketRepository.save(ticket);
+  }
 }
