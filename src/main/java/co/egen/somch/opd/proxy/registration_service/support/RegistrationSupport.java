@@ -1,5 +1,9 @@
 package co.egen.somch.opd.proxy.registration_service.support;
 
+import co.egen.somch.common.dto.registration_service.DepartmentDto;
+import co.egen.somch.common.dto.registration_service.EmployeeDto;
+import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
+import co.egen.somch.common.dto.registration_service.RoomDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;

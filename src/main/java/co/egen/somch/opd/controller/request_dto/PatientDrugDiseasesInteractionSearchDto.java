@@ -3,7 +3,7 @@ package co.egen.somch.opd.controller.request_dto;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import org.springframework.format.annotation.DateTimeFormat;
-
+import co.egen.somch.common.dto.SearchDto;
 import java.time.LocalDate;
 
 @Getter

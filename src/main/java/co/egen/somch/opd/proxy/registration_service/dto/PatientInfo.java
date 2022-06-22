@@ -1,8 +1,8 @@
 package co.egen.somch.opd.proxy.registration_service.dto;
 
-import co.egen.somch.opd.enums.PatientRelationTypeEnum;
-import co.egen.somch.opd.enums.PatientTypeEnum;
-import co.egen.somch.opd.enums.RegistrationTypeEnum;
+import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
+import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
+import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

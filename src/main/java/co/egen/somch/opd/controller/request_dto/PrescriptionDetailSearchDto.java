@@ -5,6 +5,7 @@ import lombok.*;
 
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
+import co.egen.somch.common.dto.SearchDto;
 
 @Getter
 @Setter

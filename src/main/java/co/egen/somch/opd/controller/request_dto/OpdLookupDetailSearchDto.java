@@ -4,6 +4,7 @@ import co.egen.somch.opd.enums.OpdLookupEnum;
 import lombok.*;
 
 import java.util.List;
+import co.egen.somch.common.dto.SearchDto;
 
 @Getter
 @Setter

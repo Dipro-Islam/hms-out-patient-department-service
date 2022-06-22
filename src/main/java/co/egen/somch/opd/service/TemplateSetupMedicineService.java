@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.common.Utils.getPageable;
+import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.TemplateSetupMedicinePredicateService.getTemplateSetupMedicinePredicate;
 import static co.egen.somch.opd.service.transform.TemplateSetupMedicineTransform.mapTemplateSetupMedicine;
 import static co.egen.somch.opd.service.transform.TemplateSetupMedicineTransform.mapTemplateSetupMedicineDto;
