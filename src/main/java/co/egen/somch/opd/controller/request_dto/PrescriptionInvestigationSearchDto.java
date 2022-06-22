@@ -1,5 +1,6 @@
 package co.egen.somch.opd.controller.request_dto;
 
+import co.egen.somch.common.dto.SearchDto;
 import co.egen.somch.opd.enums.InvestigationType;
 import co.egen.somch.opd.enums.ReportDepartment;
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -20,7 +21,7 @@ import java.time.LocalDate;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class PrescriptionInvestigationSearchDto {
+public class PrescriptionInvestigationSearchDto extends SearchDto {
   private String prescriptionId;
   private String prescriptionNcId;
   private String prescribedById;

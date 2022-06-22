@@ -1,5 +1,6 @@
 package co.egen.somch.opd.controller.request_dto;
 
+import co.egen.somch.common.dto.SearchDto;
 import co.egen.somch.opd.enums.AllergyType;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
@@ -18,7 +19,7 @@ import java.time.LocalDate;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class PrescriptionAllergySearchDto {
+public class PrescriptionAllergySearchDto extends SearchDto {
   private String prescriptionId;
   private String prescriptionNcId;
   private String prescribedById;

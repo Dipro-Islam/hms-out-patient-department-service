@@ -16,12 +16,14 @@ import co.egen.somch.opd.repository.*;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionSortKey;
 import com.querydsl.core.types.Predicate;
+import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -138,8 +140,10 @@ public class PrescriptionService {
     final QPrescription co = new QPrescription("co");
     final QPrescription rf = new QPrescription("rf");
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Prescription.class));
 
-    var prescriptionList = query.from(qPrescription)
+    var prescriptionList =  querydsl.applySorting(pageable.getSort(), query)
+        .from(qPrescription)
         .leftJoin(qPrescription.appointment, ap).fetchJoin()
         .leftJoin(ap.ticket, t).fetchJoin()
         //.leftJoin(qPrescription.prescriptionContinue, co).fetchJoin()

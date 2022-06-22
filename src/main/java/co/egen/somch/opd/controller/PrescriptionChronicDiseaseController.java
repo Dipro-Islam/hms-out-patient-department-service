@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Objects;
+
 @RestController
 @RequestMapping(path = "/prescription-chronic-disease", produces = {"application/json"})
 @RequiredArgsConstructor
@@ -27,7 +29,11 @@ public class PrescriptionChronicDiseaseController {
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<PrescriptionChronicDiseaseDto>>> searchPrescriptionChronicDisease(@RequestBody PrescriptionChronicDiseaseSearchDto searchDto) {
     try {
-      return responseFactory.getResponse(prescriptionChronicDiseaseService.searchPrescriptionChronicDiseaseList(searchDto));
+      if (Objects.nonNull(searchDto.getPage())) {
+        return responseFactory.getResponse(prescriptionChronicDiseaseService.searchPrescriptionChronicDiseasePage(searchDto));
+      } else {
+        return responseFactory.getResponse(prescriptionChronicDiseaseService.searchPrescriptionChronicDiseaseList(searchDto));
+      }
     } catch (Exception e) {
       log.error("Error in getting all prescription chronic disease {}", e.getMessage());
       return responseFactory.errorResponse("Error");

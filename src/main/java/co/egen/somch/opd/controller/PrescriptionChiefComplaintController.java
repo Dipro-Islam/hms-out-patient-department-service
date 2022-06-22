@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Objects;
+
 @RestController
 @RequestMapping(path = "/prescription-chief-complaint", produces = {"application/json"})
 @RequiredArgsConstructor
@@ -27,7 +29,11 @@ public class PrescriptionChiefComplaintController {
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<PrescriptionChiefComplaintDto>>> searchPrescriptionChiefComplaint(@RequestBody PrescriptionChiefComplaintSearchDto searchDto) {
     try {
-      return responseFactory.getResponse(prescriptionChiefComplaintService.searchPrescriptionChiefComplaintList(searchDto));
+      if (Objects.nonNull(searchDto.getPage())) {
+        return responseFactory.getResponse(prescriptionChiefComplaintService.searchPrescriptionChiefComplaintPage(searchDto));
+      } else {
+        return responseFactory.getResponse(prescriptionChiefComplaintService.searchPrescriptionChiefComplaintList(searchDto));
+      }
     } catch (Exception e) {
       log.error("Error in getting all prescription chief complaint {}", e.getMessage());
       return responseFactory.errorResponse("Error");

@@ -1,5 +1,6 @@
 package co.egen.somch.opd.controller.request_dto;
 
+import co.egen.somch.common.dto.SearchDto;
 import co.egen.somch.opd.enums.FavoriteType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -15,7 +16,7 @@ import java.util.List;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class FavoriteSearchDto {
+public class FavoriteSearchDto extends SearchDto {
   private String doctorId;
   private String departmentId;
   private String favouriteItemName;
