@@ -13,7 +13,7 @@ import org.springframework.lang.NonNull;
 
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 @Data
 @Builder
@@ -42,14 +42,14 @@ public class PrescriptionInvestigationSearchDto {
   private String reportId;//rediology or pathology report id
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime createdDateFrom;
+  private LocalDate createdDateFrom;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime createdDateTo;
+  private LocalDate createdDateTo;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime lastModifiedDateFrom;
+  private LocalDate lastModifiedDateFrom;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime lastModifiedDateTo;
+  private LocalDate lastModifiedDateTo;
 }
