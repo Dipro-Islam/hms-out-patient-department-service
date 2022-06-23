@@ -1,16 +1,16 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.opd_service.AppointmentDetailReportDto;
+import co.egen.somch.common.dto.opd_service.AppointmentSummaryReportDto;
+import co.egen.somch.common.dto.opd_service.TicketCollectionDetailReportDto;
+import co.egen.somch.common.dto.opd_service.TicketCollectionSummaryDto;
+import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
-import co.egen.somch.opd.dto.AppointmentDetailReportDto;
-import co.egen.somch.opd.dto.AppointmentSummaryReportDto;
-import co.egen.somch.opd.dto.TicketCollectionDetailReportDTO;
-import co.egen.somch.opd.dto.TicketCollectionSummaryDTO;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
-import co.egen.somch.opd.enums.AppointmentStatus;
 import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.service.predicate.AppointmentPredicateReportService;
@@ -175,7 +175,7 @@ public class AppointmentReportService {
                 .where(predicate)
                 .fetch();
 
-        List<TicketCollectionSummaryDTO> ticketCollectionSummaryDTOList = tuples.stream().map(tuple -> TicketCollectionSummaryDTO.builder()
+        List<TicketCollectionSummaryDto> ticketCollectionSummaryDTOList = tuples.stream().map(tuple -> TicketCollectionSummaryDto.builder()
                 .quantity(tuple.get(0, Long.class))
                 .ticketDate(tuple.get(1, LocalDate.class).toString())
                 .price(tuple.get(2, Double.class))
@@ -202,13 +202,13 @@ public class AppointmentReportService {
         final QTicket ticket = QTicket.ticket;
         final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
 
-        List<TicketCollectionDetailReportDTO> ticketCollectionDetailReportDTOList = query.select(ticket.ticketDate,ticket.ticketNcId,ticket.price,ticket.invoiceNumber,ticket.createdBy)
+        List<TicketCollectionDetailReportDto> ticketCollectionDetailReportDTOList = query.select(ticket.ticketDate,ticket.ticketNcId,ticket.price,ticket.invoiceNumber,ticket.createdBy)
                 .from(ticket)
                 .where(predicate)
                 .orderBy(ticket.ticketNcId.asc())
                 .fetch()
                 .stream()
-                .map(tuple -> TicketCollectionDetailReportDTO.builder()
+                .map(tuple -> TicketCollectionDetailReportDto.builder()
                 .ticketDate(tuple.get(0, LocalDate.class).toString())
                 .ticketNcId(tuple.get(1, String.class))
                 .price(tuple.get(2, Double.class))

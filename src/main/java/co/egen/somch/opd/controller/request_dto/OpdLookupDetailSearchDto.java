@@ -1,6 +1,6 @@
 package co.egen.somch.opd.controller.request_dto;
 
-import co.egen.somch.opd.enums.OpdLookupEnum;
+import co.egen.somch.common.enums.opd_service.OpdLookupEnum;
 import lombok.*;
 
 import java.util.List;

@@ -1,8 +1,8 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.PrescriptionMedicationDoseSearchDto;
-import co.egen.somch.opd.dto.PrescriptionDto;
-import co.egen.somch.opd.dto.PrescriptionMedicationDoseDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionMedicationDoseDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;

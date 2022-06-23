@@ -5,7 +5,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.FavoriteSearchDto;
 import co.egen.somch.opd.controller.response_dto.FavoriteByLookupEnumResponse;
-import co.egen.somch.opd.dto.FavoriteDto;
+import co.egen.somch.common.dto.opd_service.FavoriteDto;
 import co.egen.somch.opd.service.FavoriteService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

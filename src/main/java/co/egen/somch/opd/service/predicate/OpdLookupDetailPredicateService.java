@@ -3,7 +3,7 @@ package co.egen.somch.opd.service.predicate;
 import co.egen.somch.opd.entity.QOpdLookupDetail;
 import co.egen.somch.opd.controller.request_dto.OpdLookupDetailSearchDto;
 import co.egen.somch.opd.entity.QOpdLookupDetail;
-import co.egen.somch.opd.enums.OpdLookupEnum;
+import co.egen.somch.common.enums.opd_service.OpdLookupEnum;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;

@@ -1,8 +1,8 @@
 package co.egen.somch.opd.entity;
 
 
-import co.egen.somch.opd.enums.HeightType;
-import co.egen.somch.opd.enums.PulseType;
+import co.egen.somch.common.enums.opd_service.HeightType;
+import co.egen.somch.common.enums.opd_service.PulseType;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

@@ -1,7 +1,7 @@
 package co.egen.somch.opd.controller.request_dto;
 
 import co.egen.somch.common.dto.SearchDto;
-import co.egen.somch.opd.enums.InOutStatus;
+import co.egen.somch.common.enums.opd_service.InOutStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

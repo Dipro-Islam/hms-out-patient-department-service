@@ -1,6 +1,6 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.opd.dto.*;
+import co.egen.somch.common.dto.opd_service.*;
 import co.egen.somch.opd.entity.*;
 
 import java.util.ArrayList;

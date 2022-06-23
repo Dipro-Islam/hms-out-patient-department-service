@@ -1,7 +1,7 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.opd.dto.PrescriptionDoseDto;
-import co.egen.somch.opd.dto.PrescriptionDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionDoseDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionDose;
 

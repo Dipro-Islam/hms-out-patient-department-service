@@ -2,7 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
-import co.egen.somch.opd.dto.PrescriptionDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.opd.proxy.registration_service.dto.EmployeeDepartmentProjection;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;

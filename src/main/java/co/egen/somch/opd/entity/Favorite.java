@@ -1,6 +1,6 @@
 package co.egen.somch.opd.entity;
 
-import co.egen.somch.opd.enums.FavoriteType;
+import co.egen.somch.common.enums.opd_service.FavoriteType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

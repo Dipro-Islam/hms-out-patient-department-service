@@ -1,6 +1,6 @@
 package co.egen.somch.opd.controller.request_dto;
 
-import co.egen.somch.opd.enums.AppointmentStatus;
+import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

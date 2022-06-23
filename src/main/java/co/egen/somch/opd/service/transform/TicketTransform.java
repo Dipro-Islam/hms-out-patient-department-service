@@ -2,7 +2,7 @@ package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.opd.controller.response_dto.TicketResponse;
-import co.egen.somch.opd.dto.TicketDto;
+import co.egen.somch.common.dto.opd_service.TicketDto;
 import co.egen.somch.opd.entity.Ticket;
 
 import java.time.LocalDate;

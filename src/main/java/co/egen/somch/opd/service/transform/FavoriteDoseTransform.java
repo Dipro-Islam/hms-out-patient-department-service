@@ -1,6 +1,6 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.opd.dto.FavoriteDoseDto;
+import co.egen.somch.common.dto.opd_service.FavoriteDoseDto;
 import co.egen.somch.opd.entity.FavoriteDose;
 
 public class FavoriteDoseTransform {

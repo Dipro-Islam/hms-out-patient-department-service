@@ -4,7 +4,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.OpdLookupDetailRelationSearchDto;
-import co.egen.somch.opd.dto.OpdLookupDetailRelationDto;
+import co.egen.somch.common.dto.opd_service.OpdLookupDetailRelationDto;
 import co.egen.somch.opd.service.OpdLookupDetailRelationService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

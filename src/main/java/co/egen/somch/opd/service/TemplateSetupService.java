@@ -1,7 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.TemplateSetupSearchDto;
-import co.egen.somch.opd.dto.TemplateSetupDto;
+import co.egen.somch.common.dto.opd_service.TemplateSetupDto;
 import co.egen.somch.opd.entity.QTemplateSetup;
 import co.egen.somch.opd.entity.TemplateSetup;
 import co.egen.somch.opd.service.enums.TemplateSetupSortKey;

@@ -3,7 +3,7 @@ package co.egen.somch.opd.service;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.FavoriteSearchDto;
 import co.egen.somch.opd.controller.response_dto.FavoriteByLookupEnumResponse;
-import co.egen.somch.opd.dto.FavoriteDto;
+import co.egen.somch.common.dto.opd_service.FavoriteDto;
 import co.egen.somch.opd.entity.Favorite;
 import co.egen.somch.opd.entity.QFavorite;
 import co.egen.somch.opd.repository.FavoriteRepository;
