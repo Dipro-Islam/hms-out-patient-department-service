@@ -1,6 +1,6 @@
 package co.egen.somch.opd.controller.request_dto;
 
-import co.egen.somch.opd.enums.DiagnosisType;
+import co.egen.somch.common.enums.opd_service.DiagnosisType;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

@@ -1,6 +1,6 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.opd.dto.TemplateSetupDetailDto;
+import co.egen.somch.common.dto.opd_service.TemplateSetupDetailDto;
 import co.egen.somch.opd.entity.TemplateSetupDetail;
 
 import java.util.Objects;

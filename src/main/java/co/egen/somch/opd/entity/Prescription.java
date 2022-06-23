@@ -1,6 +1,6 @@
 package co.egen.somch.opd.entity;
 
-import co.egen.somch.opd.enums.PrescriptionStatus;
+import co.egen.somch.common.enums.opd_service.PrescriptionStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

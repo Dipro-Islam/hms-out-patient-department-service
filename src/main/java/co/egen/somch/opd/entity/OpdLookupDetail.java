@@ -1,6 +1,6 @@
 package co.egen.somch.opd.entity;
 
-import co.egen.somch.opd.enums.OpdLookupEnum;
+import co.egen.somch.common.enums.opd_service.OpdLookupEnum;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

@@ -1,7 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.DoctorRoomLogSearchDto;
-import co.egen.somch.opd.dto.DoctorRoomLogDto;
+import co.egen.somch.common.dto.opd_service.DoctorRoomLogDto;
 import co.egen.somch.opd.entity.DoctorRoomLog;
 import co.egen.somch.opd.entity.QDoctorRoomLog;
 import co.egen.somch.opd.service.enums.DoctorRoomLogSortKey;

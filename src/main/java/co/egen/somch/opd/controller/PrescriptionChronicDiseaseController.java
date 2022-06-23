@@ -3,7 +3,7 @@ package co.egen.somch.opd.controller;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PrescriptionChronicDiseaseSearchDto;
-import co.egen.somch.opd.dto.PrescriptionChronicDiseaseDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionChronicDiseaseDto;
 import co.egen.somch.opd.service.PrescriptionChronicDiseaseService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

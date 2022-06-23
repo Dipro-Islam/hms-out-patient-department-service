@@ -1,8 +1,8 @@
 package co.egen.somch.opd.entity;
 
 
-import co.egen.somch.opd.enums.InOutStatus;
-import co.egen.somch.opd.enums.TicketStatus;
+import co.egen.somch.common.enums.opd_service.InOutStatus;
+import co.egen.somch.common.enums.opd_service.TicketStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

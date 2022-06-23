@@ -1,6 +1,6 @@
 package co.egen.somch.opd.controller.request_dto;
 
-import co.egen.somch.opd.enums.TicketStatus;
+import co.egen.somch.common.enums.opd_service.TicketStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import org.springframework.format.annotation.DateTimeFormat;

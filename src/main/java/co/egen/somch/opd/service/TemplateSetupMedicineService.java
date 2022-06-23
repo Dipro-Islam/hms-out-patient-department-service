@@ -1,7 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.TemplateSetupMedicineSearchDto;
-import co.egen.somch.opd.dto.TemplateSetupMedicineDto;
+import co.egen.somch.common.dto.opd_service.TemplateSetupMedicineDto;
 import co.egen.somch.opd.entity.QTemplateSetup;
 import co.egen.somch.opd.entity.QTemplateSetupMedicine;
 import co.egen.somch.opd.entity.TemplateSetupMedicine;

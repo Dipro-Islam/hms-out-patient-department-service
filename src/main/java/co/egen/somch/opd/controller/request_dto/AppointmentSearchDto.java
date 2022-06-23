@@ -1,7 +1,7 @@
 package co.egen.somch.opd.controller.request_dto;
 
 import co.egen.somch.common.dto.SearchDto;
-import co.egen.somch.opd.enums.AppointmentStatus;
+import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import org.springframework.format.annotation.DateTimeFormat;

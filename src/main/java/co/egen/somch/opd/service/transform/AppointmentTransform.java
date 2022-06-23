@@ -4,9 +4,9 @@ import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.controller.request_dto.AppointmentSerialSlipDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
-import co.egen.somch.opd.dto.AppointmentDetailReportDto;
-import co.egen.somch.opd.dto.AppointmentDto;
-import co.egen.somch.opd.dto.TicketDto;
+import co.egen.somch.common.dto.opd_service.AppointmentDetailReportDto;
+import co.egen.somch.common.dto.opd_service.AppointmentDto;
+import co.egen.somch.common.dto.opd_service.TicketDto;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Ticket;
 

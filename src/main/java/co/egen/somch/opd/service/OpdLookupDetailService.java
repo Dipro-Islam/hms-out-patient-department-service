@@ -2,7 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.OpdLookupDetailSearchDto;
 import co.egen.somch.opd.controller.response_dto.OpdLookupDetailByLookupEnumResponse;
-import co.egen.somch.opd.dto.OpdLookupDetailDto;
+import co.egen.somch.common.dto.opd_service.OpdLookupDetailDto;
 import co.egen.somch.opd.entity.OpdLookupDetail;
 import co.egen.somch.opd.entity.QOpdLookupDetail;
 import co.egen.somch.opd.repository.OpdLookupDetailRepository;

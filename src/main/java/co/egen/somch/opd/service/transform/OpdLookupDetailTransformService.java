@@ -1,9 +1,9 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.opd.controller.response_dto.OpdLookupDetailByLookupEnumResponse;
-import co.egen.somch.opd.dto.OpdLookupDetailDto;
+import co.egen.somch.common.dto.opd_service.OpdLookupDetailDto;
 import co.egen.somch.opd.entity.OpdLookupDetail;
-import co.egen.somch.opd.enums.OpdLookupEnum;
+import co.egen.somch.common.enums.opd_service.OpdLookupEnum;
 
 import java.util.List;
 import java.util.Objects;

@@ -1,6 +1,6 @@
 package co.egen.somch.opd.controller.request_dto;
 
-import co.egen.somch.opd.dto.FavoriteMedicationDoseDto;
+import co.egen.somch.common.dto.opd_service.FavoriteMedicationDoseDto;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

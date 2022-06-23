@@ -5,7 +5,7 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.TicketController;
 import co.egen.somch.opd.controller.response_dto.TicketResponse;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
-import co.egen.somch.opd.dto.TicketDto;
+import co.egen.somch.common.dto.opd_service.TicketDto;
 import co.egen.somch.opd.service.TicketService;
 import org.junit.Test;
 import org.junit.runner.RunWith;

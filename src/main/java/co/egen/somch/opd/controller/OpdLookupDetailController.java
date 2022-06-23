@@ -5,7 +5,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.OpdLookupDetailSearchDto;
 import co.egen.somch.opd.controller.response_dto.OpdLookupDetailByLookupEnumResponse;
-import co.egen.somch.opd.dto.OpdLookupDetailDto;
+import co.egen.somch.common.dto.opd_service.OpdLookupDetailDto;
 import co.egen.somch.opd.service.OpdLookupDetailService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

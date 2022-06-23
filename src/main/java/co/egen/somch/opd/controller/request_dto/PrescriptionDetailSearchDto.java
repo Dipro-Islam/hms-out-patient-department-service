@@ -1,6 +1,6 @@
 package co.egen.somch.opd.controller.request_dto;
 
-import co.egen.somch.opd.enums.OtNoteType;
+import co.egen.somch.common.enums.opd_service.OtNoteType;
 import lombok.*;
 
 import javax.persistence.EnumType;

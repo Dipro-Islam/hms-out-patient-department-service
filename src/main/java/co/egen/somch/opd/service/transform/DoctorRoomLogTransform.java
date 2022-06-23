@@ -1,6 +1,6 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.opd.dto.DoctorRoomLogDto;
+import co.egen.somch.common.dto.opd_service.DoctorRoomLogDto;
 import co.egen.somch.opd.entity.DoctorRoomLog;
 
 public class DoctorRoomLogTransform {

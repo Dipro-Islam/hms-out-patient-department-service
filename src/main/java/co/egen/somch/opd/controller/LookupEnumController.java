@@ -2,7 +2,7 @@ package co.egen.somch.opd.controller;
 
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.opd.dto.OpdLookupEnumDto;
+import co.egen.somch.common.dto.opd_service.OpdLookupEnumDto;
 import co.egen.somch.opd.service.LookupEnumService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
