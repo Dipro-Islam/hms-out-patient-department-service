@@ -4,18 +4,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum PrescriptionVitalSortKey {
-  //todo PrescriptionVitalSortKey
   PRESCRIPTION_ID("prescriptionId", "prescriptionId"),
   PRESCRIPTION_NC_ID("prescriptionNcId", "prescriptionNcId"),
   ADMISSION_ID("admissionId", "admissionId"),
-  PRESCRIBED_BY_ID("prescribedById", "prescribedById"),
-  PRESCRIBED_BY_NAME("prescribedByName", "prescribedByName"),
-  PATIENT_ID("patientId", "patientId"),
-  PATIENT_REG_ID("patientRegId", "patientRegId"),
-  CHRONIC_DISEASE_ID("chronicDiseaseId", "chronicDiseaseId"),
-  CHRONIC_DISEASE_NAME("chronicDiseaseName", "chronicDiseaseName"),
-  CHRONIC_DISEASE_SEVERITY_ID("chronicDiseaseSeverityId", "chronicDiseaseSeverityId"),
-  CHRONIC_DISEASE_SEVERITY_NAME("chronicDiseaseSeverityName", "chronicDiseaseSeverityName"),
   CREATED_DATE("createdDate", "createdDate"),
   LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 

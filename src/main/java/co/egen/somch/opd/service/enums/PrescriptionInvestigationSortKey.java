@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum PrescriptionInvestigationSortKey {
-  //todo PrescriptionInvestigationSortKey
   PRESCRIPTION_ID("prescriptionId", "prescriptionId"),
   PRESCRIPTION_NC_ID("prescriptionNcId", "prescriptionNcId"),
   ADMISSION_ID("admissionId", "admissionId"),
@@ -12,10 +11,15 @@ public enum PrescriptionInvestigationSortKey {
   PRESCRIBED_BY_NAME("prescribedByName", "prescribedByName"),
   PATIENT_ID("patientId", "patientId"),
   PATIENT_REG_ID("patientRegId", "patientRegId"),
-  CHRONIC_DISEASE_ID("chronicDiseaseId", "chronicDiseaseId"),
-  CHRONIC_DISEASE_NAME("chronicDiseaseName", "chronicDiseaseName"),
-  CHRONIC_DISEASE_SEVERITY_ID("chronicDiseaseSeverityId", "chronicDiseaseSeverityId"),
-  CHRONIC_DISEASE_SEVERITY_NAME("chronicDiseaseSeverityName", "chronicDiseaseSeverityName"),
+  INVESTIGATION_ID("investigationId", "investigationId"),
+  INVESTIGATION_NAME("investigationName", "investigationName"),
+  INVESTIGATION_FINDING_ID("investigationFindingId", "investigationFindingId"),
+  INVESTIGATION_FINDING_NAME("investigationFindingName", "investigationFindingName"),
+  INVESTIGATION_FINDING_NOTE("investigationFindingNote", "investigationFindingNote"),
+  INVESTIGATION_TYPE("investigationType", "investigationType"),
+  REPORT_DEPARTMENT("reportDepartment", "reportDepartment"),
+  REPORT_DELIVERY_STATUS("reportDeliveryStatus", "reportDeliveryStatus"),
+  REPORT_ID("reportId", "reportId"),
   CREATED_DATE("createdDate", "createdDate"),
   LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 

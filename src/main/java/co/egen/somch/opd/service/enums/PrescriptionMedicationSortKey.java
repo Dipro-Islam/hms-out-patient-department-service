@@ -4,18 +4,24 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum PrescriptionMedicationSortKey {
-  //todo PrescriptionMedicationSortKey
   PRESCRIPTION_ID("prescriptionId", "prescriptionId"),
   PRESCRIPTION_NC_ID("prescriptionNcId", "prescriptionNcId"),
   ADMISSION_ID("admissionId", "admissionId"),
-  PRESCRIBED_BY_ID("prescribedById", "prescribedById"),
-  PRESCRIBED_BY_NAME("prescribedByName", "prescribedByName"),
-  PATIENT_ID("patientId", "patientId"),
-  PATIENT_REG_ID("patientRegId", "patientRegId"),
-  CHRONIC_DISEASE_ID("chronicDiseaseId", "chronicDiseaseId"),
-  CHRONIC_DISEASE_NAME("chronicDiseaseName", "chronicDiseaseName"),
-  CHRONIC_DISEASE_SEVERITY_ID("chronicDiseaseSeverityId", "chronicDiseaseSeverityId"),
-  CHRONIC_DISEASE_SEVERITY_NAME("chronicDiseaseSeverityName", "chronicDiseaseSeverityName"),
+  ITEM_ID("itemId", "itemId"),
+  ITEM_NAME("itemName", "itemName"),
+  MEDICINE_PACK_TYPE_ID("medicinePackTypeId", "medicinePackTypeId"),
+  MEDICINE_PACK_TYPE_NAME("medicinePackTypeName", "medicinePackTypeName"),
+  GENERIC_ID("genericId", "genericId"),
+  GENERIC_NAME("genericName", "genericName"),
+  BRAND_ID("brandId", "brandId"),
+  BRAND_NAME("brandName", "brandName"),
+  ROUTE_ID("routeId", "routeId"),
+  ROUTE_NAME("routeName", "routeName"),
+  CONTINUE_INDICATOR("continueIndicator", "continueIndicator"),
+  DETAIL_NOTE("detailNote", "detailNote"),
+  MIX_DOSE_INDICATOR("mixDoseIndicator", "mixDoseIndicator"),
+  MIX_DOSE_REFERENCE_ID("mixDoseReferenceId", "mixDoseReferenceId"),
+  MIX_MEDICATION_SEQUENCE("mixMedicationSequence", "mixMedicationSequence"),
   CREATED_DATE("createdDate", "createdDate"),
   LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
