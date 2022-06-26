@@ -338,6 +338,7 @@
 	<parameter name="disposal" class="java.lang.String"/>
 	<parameter name="doctorDegree1" class="java.lang.String"/>
 	<parameter name="doctorChamber" class="java.lang.String"/>
+	<parameter name="doctorDepartments" class="java.lang.String"/>
 	<queryString language="SQL">
 		<![CDATA[select * from address]]>
 	</queryString>
@@ -673,8 +674,8 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
-					<datasetRun subDataset="pastHistories" uuid="fac152ca-f9f2-4dd5-a96c-6fc19163b17c">
-						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					<datasetRun subDataset="pastHistories" uuid="f3606b42-eaad-49a5-a5ef-9adea5925a72">
+						<dataSourceExpression><![CDATA[$P{pastHistoryList}]]></dataSourceExpression>
 					</datasetRun>
 					<jr:column width="200" uuid="8d07e8a0-fcbd-4ef1-94df-3b97686bc3df">
 						<jr:tableHeader style="Table 2_TH" height="30">
@@ -689,6 +690,7 @@
 						<jr:detailCell style="Table 2_TD" height="30">
 							<textField>
 								<reportElement x="0" y="0" width="200" height="30" uuid="aaa8a51a-a13d-4f96-a42b-5df2bea14a7c"/>
+								<textElement verticalAlignment="Middle"/>
 								<textFieldExpression><![CDATA[$F{pastHistory}]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
@@ -1075,18 +1077,8 @@
 	<summary>
 		<band height="150">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<staticText>
-				<reportElement x="363" y="51" width="180" height="20" uuid="6ae15a96-4ad3-42e3-8281-97bd75184a5b">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement verticalAlignment="Middle">
-					<font size="12"/>
-				</textElement>
-				<text><![CDATA[Department of Cardiology]]></text>
-			</staticText>
 			<textField>
-				<reportElement x="362" y="10" width="182" height="20" uuid="a05b1983-68ef-4abe-8c04-88a71e8376db">
+				<reportElement x="350" y="10" width="182" height="20" uuid="a05b1983-68ef-4abe-8c04-88a71e8376db">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -1095,7 +1087,7 @@
 				<textFieldExpression><![CDATA[$P{doctorName}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="364" y="31" width="180" height="20" uuid="1c878ee6-63dc-4d1c-87f1-8029a84bb1d3">
+				<reportElement x="352" y="31" width="180" height="20" uuid="1c878ee6-63dc-4d1c-87f1-8029a84bb1d3">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -1105,7 +1097,7 @@
 				<textFieldExpression><![CDATA[$P{doctorDegree1}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="363" y="72" width="180" height="20" uuid="e77ff573-c53d-4b29-b14a-f0318e590ad6">
+				<reportElement x="351" y="75" width="180" height="20" uuid="e77ff573-c53d-4b29-b14a-f0318e590ad6">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -1113,6 +1105,16 @@
 					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{doctorChamber}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="350" y="52" width="200" height="20" uuid="3d31106d-0695-4046-b17e-c875c98115c3">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Department of "+$P{doctorDepartments}]]></textFieldExpression>
 			</textField>
 		</band>
 	</summary>

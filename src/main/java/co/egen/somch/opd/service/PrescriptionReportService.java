@@ -17,6 +17,7 @@ import java.io.InputStream;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.DateUtility.getStringFromDate;
 
@@ -65,9 +66,10 @@ public class PrescriptionReportService {
     params.put("doctorDegree2", employeeDto.getDegree2());
     params.put("doctorDegree3", employeeDto.getDegree3());
 
-    for (int i = 0; i < employeeDepartmentProjectionList.size(); i++) {
-      params.put("doctorDept" + (i + 1), employeeDepartmentProjectionList.get(i).getDepartmentName());
-    }
+    var departments = employeeDepartmentProjectionList.stream()
+            .map(itm-> itm.getDepartmentName())
+            .collect(Collectors.joining(", "));
+    params.put("doctorDepartments", departments);
 
     String disposal = "";
     if (Objects.nonNull(prescriptionDto.getDisposalName())) {
@@ -87,7 +89,7 @@ public class PrescriptionReportService {
     params.put("noteOrExamination", prescriptionDto.getNote());
 
     if (Objects.nonNull(prescriptionDto.getFollowupDate())) {
-      params.put("followupDate", getStringFromDate(prescriptionDto.getFollowupDate(), "dd-MM-yyyy"));
+      params.put("followupDate", getStringFromDate(prescriptionDto.getFollowupDate(), "dd/MM/yyyy"));
     } else {
       String followupDate = "";
       if (Objects.nonNull(prescriptionDto.getFollowupDuration())) {
