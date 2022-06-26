@@ -18,6 +18,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
+import static co.egen.somch.common.utill.DateUtility.getStringFromDate;
+
 @Service
 @RequiredArgsConstructor
 public class PrescriptionReportService {
@@ -67,15 +69,17 @@ public class PrescriptionReportService {
       params.put("doctorDept" + (i + 1), employeeDepartmentProjectionList.get(i).getDepartmentName());
     }
 
-    params.put("disposalName", prescriptionDto.getDisposalName());
-    String disposalDuration = "";
-    if (Objects.nonNull(prescriptionDto.getDisposalDuration()) && Objects.nonNull(prescriptionDto.getDisposalDurationUnitName())) {
-      disposalDuration = disposalDuration + prescriptionDto.getDisposalDuration() + " ";
+    String disposal = "";
+    if (Objects.nonNull(prescriptionDto.getDisposalName())) {
+      disposal = disposal + prescriptionDto.getDisposalName() + " ";
     }
-    if (Objects.nonNull(prescriptionDto.getDisposalDuration()) && Objects.nonNull(prescriptionDto.getDisposalDurationUnitName())) {
-      disposalDuration = disposalDuration + prescriptionDto.getDisposalDurationUnitName();
+    if (Objects.nonNull(prescriptionDto.getDisposalDuration())) {
+      disposal = disposal + prescriptionDto.getDisposalDuration() + " ";
     }
-    params.put("disposalDuration", disposalDuration);
+    if (Objects.nonNull(prescriptionDto.getDisposalDurationUnitName())) {
+      disposal = disposal + prescriptionDto.getDisposalDurationUnitName();
+    }
+    params.put("disposal", disposal);
 
     params.put("referredHospital", prescriptionDto.getReferredHospitalName());
     params.put("referredDepartment", prescriptionDto.getReferredDepartmentName());
@@ -83,7 +87,7 @@ public class PrescriptionReportService {
     params.put("noteOrExamination", prescriptionDto.getNote());
 
     if (Objects.nonNull(prescriptionDto.getFollowupDate())) {
-      params.put("followupDate", prescriptionDto.getFollowupDate());
+      params.put("followupDate", getStringFromDate(prescriptionDto.getFollowupDate(), "dd-MM-yyyy"));
     } else {
       String followupDate = "";
       if (Objects.nonNull(prescriptionDto.getFollowupDuration())) {
