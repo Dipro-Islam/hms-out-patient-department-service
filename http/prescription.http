@@ -94,6 +94,32 @@ Authorization: Bearer {{access_token}}
   ]
 }
 
+###
+PUT http://localhost:9015/api/v1/opd/prescription/70a49039-6143-4dc0-839a-0e3d6ead5112
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "prescriptionPastHistoryDtoList": [
+    {
+      "admissionId": "admissionId",
+      "pastHistoryId": "pastHistoryId1",
+      "pastHistory": "pastHistory1",
+      "duration": "7",
+      "durationUnitId": "durationUnitId1",
+      "durationUnitName": "Years"
+    },
+    {
+      "admissionId": "admissionId",
+      "pastHistoryId": "pastHistoryId2",
+      "pastHistory": "pastHistory2",
+      "duration": "10",
+      "durationUnitId": "durationUnitId1",
+      "durationUnitName": "Years"
+    }
+  ]
+}
+
 ### save with medication
 POST http://localhost:9009/api/v1/opd/prescription
 Content-Type: application/json

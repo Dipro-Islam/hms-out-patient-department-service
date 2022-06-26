@@ -126,19 +126,6 @@ public class PrescriptionTransform {
   }
 
   public static void mapPrescription(Prescription prescription, PrescriptionDto prescriptionDto) {
-    prescription.setPrescriptionNcId(prescriptionDto.getPrescriptionNcId());
-    prescription.setAppointmentId(prescriptionDto.getAppointmentId());
-    prescription.setAppointmentNcId(prescriptionDto.getAppointmentNcId());
-    prescription.setPrescriptionDate(prescriptionDto.getPrescriptionDate());
-    prescription.setPrescribedById(prescriptionDto.getPrescribedById());
-    prescription.setPrescribedByName(prescriptionDto.getPrescribedByName());
-    prescription.setPatientId(prescriptionDto.getPatientId());
-    prescription.setPatientRegId(prescriptionDto.getPatientRegId());
-    prescription.setPatientName(prescriptionDto.getPatientName());
-    prescription.setDepartmentId(prescriptionDto.getDepartmentId());
-    prescription.setDepartmentName(prescriptionDto.getDepartmentName());
-    prescription.setRoomId(prescriptionDto.getRoomId());
-    prescription.setRoomName(prescriptionDto.getRoomName());
     prescription.setContinueIndicator(prescriptionDto.getContinueIndicator());
     prescription.setPrescriptionContinueId(prescriptionDto.getPrescriptionContinueId());
     prescription.setReferredPrescriptionIndicator(prescriptionDto.getReferredPrescriptionIndicator());
