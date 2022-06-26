@@ -73,16 +73,16 @@ public class PrescriptionReportService {
     params.put("prescriptionId", prescriptionDto.getPrescriptionNcId());
     params.put("visitDateTime", prescriptionDto.getPrescriptionDate().toString());
 
-    params.put("AdviceList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAdviceDtoList()));
-    params.put("VitalList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionVitalDtoList()));
-    params.put("AllergyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAllergyDtoList()));
-    params.put("ChiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList()));
-    params.put("ChronicDiseaseList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChronicDiseaseDtoList()));
-    params.put("DiagnosisList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionDiagnosisDtoList()));
-    params.put("InvestigationList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList()));
+    params.put("adviceList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAdviceDtoList()));
+    params.put("vitalList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionVitalDtoList()));
+    params.put("allergyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAllergyDtoList()));
+    params.put("chiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList()));
+    params.put("chronicDiseaseList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChronicDiseaseDtoList()));
+    params.put("diagnosisList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionDiagnosisDtoList()));
+    params.put("investigationList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList()));
     params.put("pastHistoryList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionPastHistoryDtoList()));
-    params.put("ProcedureList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionProcedureDtoList()));
-    params.put("MedicationDoseList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionMedicationDoseDtoList()));
+    params.put("procedureList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionProcedureDtoList()));
+    params.put("medicationDoseList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionMedicationDoseDtoList()));
 
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
