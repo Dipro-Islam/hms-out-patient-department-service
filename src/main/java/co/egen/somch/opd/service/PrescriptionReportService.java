@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionMedicationDoseDto;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.opd.proxy.registration_service.dto.EmployeeDepartmentProjection;
@@ -12,11 +13,14 @@ import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.DateUtility.getStringFromDate;
@@ -50,13 +54,13 @@ public class PrescriptionReportService {
     params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
 
     String age = "";
-    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear())) {
+    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear() > 0) {
       age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear() + " y ";
     }
-    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth())) {
+    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth() > 0) {
       age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth() + " m ";
     }
-    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay())) {
+    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay() > 0) {
       age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay() + " d ";
     }
     params.put("age", age);
@@ -67,8 +71,8 @@ public class PrescriptionReportService {
     params.put("doctorDegree3", employeeDto.getDegree3());
 
     var departments = employeeDepartmentProjectionList.stream()
-            .map(itm-> itm.getDepartmentName())
-            .collect(Collectors.joining(", "));
+        .map(itm -> itm.getDepartmentName())
+        .collect(Collectors.joining(", "));
     params.put("doctorDepartments", departments);
 
     String disposal = "";
@@ -115,13 +119,35 @@ public class PrescriptionReportService {
     params.put("investigationList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList()));
     params.put("pastHistoryList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionPastHistoryDtoList()));
     params.put("procedureList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionProcedureDtoList()));
+
+//    List<String> medicationDoseList = new ArrayList<>();
+//
+//    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionMedicationDoseDtoList())) {
+//      for (PrescriptionMedicationDoseDto obj : prescriptionDto.getPrescriptionMedicationDoseDtoList()) {
+//        String data = "";
+//        data = data + obj.getPrescriptionMedicationDto().getMedicinePackTypeName();
+//        data = data + obj.getPrescriptionMedicationDto().getGenericName();
+//        data = data + obj.getPrescriptionMedicationDto().getBrandName();
+//        data = data + obj.getPrescriptionMedicationDto().getRouteName();
+//        data = data + obj.getPrescriptionDoseDto().getDosageQuantity();
+//        data = data + obj.getPrescriptionDoseDto().getDosageName();
+//      }
+//    }
+
     params.put("medicationDoseList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionMedicationDoseDtoList()));
+
+
+
 
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
+//  public static class responseMedicationDose {
+//    String medication;
+//    String dose;
+//  }
 
 
 }
