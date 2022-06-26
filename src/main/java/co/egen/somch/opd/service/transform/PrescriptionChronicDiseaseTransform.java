@@ -28,6 +28,9 @@ public class PrescriptionChronicDiseaseTransform {
         .chronicDiseaseName(chronicDiseaseDto.getChronicDiseaseName())
         .chronicDiseaseSeverityId(chronicDiseaseDto.getChronicDiseaseSeverityId())
         .chronicDiseaseSeverityName(chronicDiseaseDto.getChronicDiseaseSeverityName())
+        .duration(chronicDiseaseDto.getDuration())
+        .durationUnitId(chronicDiseaseDto.getDurationUnitId())
+        .durationUnitName(chronicDiseaseDto.getDurationUnitName())
         .build();
   }
 
@@ -52,6 +55,9 @@ public class PrescriptionChronicDiseaseTransform {
         .chronicDiseaseName(chronicDisease.getChronicDiseaseName())
         .chronicDiseaseSeverityId(chronicDisease.getChronicDiseaseSeverityId())
         .chronicDiseaseSeverityName(chronicDisease.getChronicDiseaseSeverityName())
+        .duration(chronicDisease.getDuration())
+        .durationUnitId(chronicDisease.getDurationUnitId())
+        .durationUnitName(chronicDisease.getDurationUnitName())
         .createdDate(chronicDisease.getCreatedDate())
         .lastModifiedDate(chronicDisease.getLastModifiedDate())
         .build();
