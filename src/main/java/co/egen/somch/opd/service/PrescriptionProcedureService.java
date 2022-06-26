@@ -1,8 +1,8 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.PrescriptionProcedureSearchDto;
-import co.egen.somch.opd.dto.PrescriptionDto;
-import co.egen.somch.opd.dto.PrescriptionProcedureDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionProcedureDto;
 import co.egen.somch.opd.entity.PrescriptionProcedure;
 import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.entity.QPrescriptionProcedure;

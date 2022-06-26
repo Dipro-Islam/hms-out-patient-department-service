@@ -1,6 +1,6 @@
 package co.egen.somch.opd.entity;
 
-import co.egen.somch.opd.enums.AppointmentStatus;
+import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

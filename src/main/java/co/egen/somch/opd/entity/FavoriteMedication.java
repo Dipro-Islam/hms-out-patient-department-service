@@ -1,6 +1,6 @@
 package co.egen.somch.opd.entity;
 
-import co.egen.somch.opd.enums.MedicationType;
+import co.egen.somch.common.enums.opd_service.MedicationType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

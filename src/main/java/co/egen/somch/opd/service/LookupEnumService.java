@@ -1,7 +1,7 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.opd.dto.OpdLookupEnumDto;
-import co.egen.somch.opd.enums.OpdLookupEnum;
+import co.egen.somch.common.dto.opd_service.OpdLookupEnumDto;
+import co.egen.somch.common.enums.opd_service.OpdLookupEnum;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheConfig;
 import org.springframework.stereotype.Service;

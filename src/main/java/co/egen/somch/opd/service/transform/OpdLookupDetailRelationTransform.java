@@ -1,6 +1,6 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.opd.dto.OpdLookupDetailRelationDto;
+import co.egen.somch.common.dto.opd_service.OpdLookupDetailRelationDto;
 import co.egen.somch.opd.entity.OpdLookupDetailRelation;
 
 import java.util.Objects;

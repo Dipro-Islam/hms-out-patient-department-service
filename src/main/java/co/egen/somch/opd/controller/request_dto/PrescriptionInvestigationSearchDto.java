@@ -3,6 +3,8 @@ package co.egen.somch.opd.controller.request_dto;
 import co.egen.somch.common.dto.SearchDto;
 import co.egen.somch.opd.enums.InvestigationType;
 import co.egen.somch.opd.enums.ReportDepartment;
+import co.egen.somch.common.enums.opd_service.InvestigationType;
+import co.egen.somch.common.enums.opd_service.ReportDepartment;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

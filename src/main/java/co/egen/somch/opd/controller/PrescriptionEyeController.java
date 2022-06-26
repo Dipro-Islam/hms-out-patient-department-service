@@ -4,7 +4,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PrescriptionEyeSearchDto;
-import co.egen.somch.opd.dto.PrescriptionEyeDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionEyeDto;
 import co.egen.somch.opd.service.PrescriptionEyeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

@@ -1,5 +1,6 @@
 package co.egen.somch.opd.controller;
 
+import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
@@ -7,7 +8,6 @@ import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.controller.request_dto.AppointmentStatusUpdateDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
 import co.egen.somch.opd.controller.response_dto.AppointmentRoomSummeryResponse;
-import co.egen.somch.opd.dto.AppointmentDto;
 import co.egen.somch.opd.service.AppointmentService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

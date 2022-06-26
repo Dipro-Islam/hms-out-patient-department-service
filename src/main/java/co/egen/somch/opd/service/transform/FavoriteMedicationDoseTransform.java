@@ -1,6 +1,6 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.opd.dto.FavoriteMedicationDoseDto;
+import co.egen.somch.common.dto.opd_service.FavoriteMedicationDoseDto;
 import co.egen.somch.opd.entity.FavoriteDose;
 import co.egen.somch.opd.entity.FavoriteMedication;
 import co.egen.somch.opd.entity.FavoriteMedicationDose;

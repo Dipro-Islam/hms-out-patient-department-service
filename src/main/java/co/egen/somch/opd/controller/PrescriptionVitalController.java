@@ -4,7 +4,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PrescriptionAdviceSearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionVitalSearchDto;
-import co.egen.somch.opd.dto.PrescriptionVitalDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionVitalDto;
 import co.egen.somch.opd.service.PrescriptionVitalService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

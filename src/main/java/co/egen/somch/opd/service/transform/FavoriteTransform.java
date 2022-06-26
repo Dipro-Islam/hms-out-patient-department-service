@@ -1,9 +1,9 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.opd.controller.response_dto.FavoriteByLookupEnumResponse;
-import co.egen.somch.opd.dto.FavoriteDto;
+import co.egen.somch.common.dto.opd_service.FavoriteDto;
 import co.egen.somch.opd.entity.Favorite;
-import co.egen.somch.opd.enums.FavoriteType;
+import co.egen.somch.common.enums.opd_service.FavoriteType;
 
 import java.util.List;
 import java.util.stream.Collectors;

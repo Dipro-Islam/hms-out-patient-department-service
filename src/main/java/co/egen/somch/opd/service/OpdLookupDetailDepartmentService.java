@@ -1,7 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.OpdLookupDetailDepartmentSearchDto;
-import co.egen.somch.opd.dto.OpdLookupDetailDepartmentDto;
+import co.egen.somch.common.dto.opd_service.OpdLookupDetailDepartmentDto;
 import co.egen.somch.opd.entity.OpdLookupDetailDepartment;
 import co.egen.somch.opd.entity.QOpdLookupDetail;
 import co.egen.somch.opd.entity.QOpdLookupDetailDepartment;

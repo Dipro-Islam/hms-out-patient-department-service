@@ -1,44 +1,21 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.utill.DateUtility;
-import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
+import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.opd.controller.response_dto.AppointmentQueueResponseDto;
-import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
-import co.egen.somch.opd.dto.*;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QAppointment;
-import co.egen.somch.opd.entity.QTicket;
-import co.egen.somch.opd.entity.Ticket;
-import co.egen.somch.opd.enums.AppointmentStatus;
-import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
-import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.service.common.EntityValidationService;
-import co.egen.somch.opd.service.enums.AppointmentSortKey;
-import co.egen.somch.opd.service.predicate.AppointmentPredicateReportService;
-import co.egen.somch.opd.service.transform.AppointmentTransform;
-import com.querydsl.core.Tuple;
-import com.querydsl.core.types.Predicate;
-import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
-import net.sf.jasperreports.engine.*;
-import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
-import java.io.InputStream;
 import java.time.LocalDate;
-import java.util.*;
-import java.util.function.Function;
-import java.util.stream.Collectors;
-
-import static co.egen.somch.common.utill.PageSortUtil.getPageable;
-import static co.egen.somch.opd.service.predicate.AppointmentPredicateService.getAppointmentPredicate;
-import static co.egen.somch.opd.service.transform.AppointmentTransform.prepareAppointment;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Optional;
 
 @Service
 @Transactional
