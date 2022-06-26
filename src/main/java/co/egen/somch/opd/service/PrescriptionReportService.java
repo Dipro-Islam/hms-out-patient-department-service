@@ -1,8 +1,8 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.opd.proxy.registration_service.dto.EmployeeDepartmentProjection;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
@@ -14,9 +14,9 @@ import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.springframework.stereotype.Service;
 
 import java.io.InputStream;
-import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -45,9 +45,19 @@ public class PrescriptionReportService {
     params.put("serviceId", prescriptionDto.getPatientRegId());
     params.put("patientName", prescriptionDto.getPatientName());
     params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
-    params.put("ageYear", patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear());
-    params.put("ageMonth", patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth());
-    params.put("ageDay", patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay());
+
+    String age = "";
+    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear())) {
+      age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear() + " y ";
+    }
+    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth())) {
+      age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth() + " m ";
+    }
+    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay())) {
+      age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay() + " d ";
+    }
+    params.put("age", age);
+
     params.put("doctorName", prescriptionDto.getPrescribedByName());
     params.put("doctorDegree1", employeeDto.getDegree1());
     params.put("doctorDegree2", employeeDto.getDegree2());
@@ -58,15 +68,32 @@ public class PrescriptionReportService {
     }
 
     params.put("disposalName", prescriptionDto.getDisposalName());
-    params.put("disposalDuration", prescriptionDto.getDisposalDuration());
-    params.put("disposalDurationUnitName", prescriptionDto.getDisposalDurationUnitName());
+    String disposalDuration = "";
+    if (Objects.nonNull(prescriptionDto.getDisposalDuration()) && Objects.nonNull(prescriptionDto.getDisposalDurationUnitName())) {
+      disposalDuration = disposalDuration + prescriptionDto.getDisposalDuration() + " ";
+    }
+    if (Objects.nonNull(prescriptionDto.getDisposalDuration()) && Objects.nonNull(prescriptionDto.getDisposalDurationUnitName())) {
+      disposalDuration = disposalDuration + prescriptionDto.getDisposalDurationUnitName();
+    }
+    params.put("disposalDuration", disposalDuration);
 
+    params.put("referredHospital", prescriptionDto.getReferredHospitalName());
     params.put("referredDepartment", prescriptionDto.getReferredDepartmentName());
     params.put("referredDoctor", prescriptionDto.getReferredDoctorName());
     params.put("noteOrExamination", prescriptionDto.getNote());
-    params.put("followupDate", prescriptionDto.getFollowupDate());
-    params.put("followupDuration", prescriptionDto.getFollowupDuration());
-    params.put("followupDurationUnitName", prescriptionDto.getFollowupDurationUnitName());
+
+    if (Objects.nonNull(prescriptionDto.getFollowupDate())) {
+      params.put("followupDate", prescriptionDto.getFollowupDate());
+    } else {
+      String followupDate = "";
+      if (Objects.nonNull(prescriptionDto.getFollowupDuration())) {
+        followupDate = followupDate + prescriptionDto.getFollowupDuration() + " ";
+      }
+      if (Objects.nonNull(prescriptionDto.getFollowupDurationUnitName())) {
+        followupDate = followupDate + prescriptionDto.getFollowupDurationUnitName();
+      }
+      params.put("followupDate", followupDate);
+    }
 
     params.put("doctorChamber", "SOMCH");
     params.put("departmentName", prescriptionDto.getDepartmentName());
