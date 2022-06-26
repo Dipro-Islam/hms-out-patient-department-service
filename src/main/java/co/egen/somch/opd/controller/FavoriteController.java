@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.Valid;
 import java.util.List;
+import java.util.Objects;
 
 @RestController
 @RequestMapping(path = "/favorite", produces = {"application/json"})
@@ -59,7 +60,11 @@ public class FavoriteController {
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<FavoriteDto>>> searchFavorite(@RequestBody FavoriteSearchDto searchDto) {
     try {
-      return responseFactory.getResponse(favoriteService.searchFavoriteList(searchDto));
+      if (Objects.nonNull(searchDto.getPage())) {
+        return responseFactory.getResponse(favoriteService.searchFavoritePage(searchDto));
+      } else {
+        return responseFactory.getResponse(favoriteService.searchFavoriteList(searchDto));
+      }
     } catch (Exception e) {
       log.error("Error in getting all favorite {}", e.getMessage());
       return responseFactory.errorResponse("Error");

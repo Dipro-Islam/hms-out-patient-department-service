@@ -1,5 +1,6 @@
 package co.egen.somch.opd.controller.request_dto;
 
+import co.egen.somch.common.dto.SearchDto;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -8,14 +9,14 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 @Data
 @Builder
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class PrescriptionChronicDiseaseSearchDto {
+public class PrescriptionChronicDiseaseSearchDto extends SearchDto {
   private String prescriptionId;
   private String prescriptionNcId;
   private String prescribedById;
@@ -29,14 +30,14 @@ public class PrescriptionChronicDiseaseSearchDto {
   private String chronicDiseaseSeverityName; //lookup
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime createdDateFrom;
+  private LocalDate createdDateFrom;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime createdDateTo;
+  private LocalDate createdDateTo;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime lastModifiedDateFrom;
+  private LocalDate lastModifiedDateFrom;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime lastModifiedDateTo;
+  private LocalDate lastModifiedDateTo;
 }

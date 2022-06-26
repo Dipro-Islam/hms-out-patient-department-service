@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Objects;
+
 @RestController
 @RequestMapping(path = "/prescription-procedure", produces = {"application/json"})
 @RequiredArgsConstructor
@@ -27,7 +29,11 @@ public class PrescriptionProcedureController {
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<PrescriptionProcedureDto>>> searchPrescriptionProcedure(@RequestBody PrescriptionProcedureSearchDto searchDto) {
     try {
-      return responseFactory.getResponse(prescriptionProcedureService.searchPrescriptionProcedureList(searchDto));
+      if (Objects.nonNull(searchDto.getPage())) {
+        return responseFactory.getResponse(prescriptionProcedureService.searchPrescriptionProcedurePage(searchDto));
+      } else {
+        return responseFactory.getResponse(prescriptionProcedureService.searchPrescriptionProcedureList(searchDto));
+      }
     } catch (Exception e) {
       log.error("Error in getting all prescription procedure {}", e.getMessage());
       return responseFactory.errorResponse("Error");

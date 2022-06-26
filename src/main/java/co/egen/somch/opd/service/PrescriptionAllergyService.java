@@ -7,11 +7,15 @@ import co.egen.somch.opd.entity.PrescriptionAllergy;
 import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.entity.QPrescriptionAllergy;
 import co.egen.somch.opd.service.common.EntityValidationService;
+import co.egen.somch.opd.service.enums.PrescriptionAllergySortKey;
 import com.querydsl.core.types.Predicate;
+import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
@@ -20,6 +24,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionAllergyPredicateService.getPrescriptionAllergyPredicate;
 import static co.egen.somch.opd.service.transform.PrescriptionAllergyTransform.mapPrescriptionAllergyDto;
 import static co.egen.somch.opd.service.transform.PrescriptionAllergyTransform.mapPrescriptionAllergyDtoList;
@@ -61,5 +66,26 @@ public class PrescriptionAllergyService {
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
+  }
+
+  public Page<PrescriptionAllergyDto> searchPrescriptionAllergyPage(PrescriptionAllergySearchDto searchDto) {
+    entityValidationService.validatePrescription(searchDto.getPrescriptionId());
+    Predicate predicate = getPrescriptionAllergyPredicate(searchDto);
+    Pageable pageable = getPageable(searchDto, PrescriptionAllergySortKey.sortKeyMap);
+
+    final QPrescriptionAllergy pad = QPrescriptionAllergy.prescriptionAllergy;
+    final QPrescription p = new QPrescription("p");
+    final JPAQuery<PrescriptionAllergy> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionAllergy.class));
+    var prescriptionAllergyList = querydsl.applySorting(pageable.getSort(), query).from(pad)
+        .leftJoin(pad.prescription, p)
+        .where(predicate)
+        .fetch();
+
+    List<PrescriptionAllergyDto> resultList = prescriptionAllergyList.stream()
+        .map(prescriptionAllergy -> mapPrescriptionAllergyDto(prescriptionAllergy))
+        .collect(Collectors.toList());
+
+    return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 }

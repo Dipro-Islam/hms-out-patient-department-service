@@ -8,11 +8,15 @@ import co.egen.somch.opd.entity.Favorite;
 import co.egen.somch.opd.entity.QFavorite;
 import co.egen.somch.opd.repository.FavoriteRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
+import co.egen.somch.opd.service.enums.FavoriteSortKey;
 import com.querydsl.core.types.Predicate;
+import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,6 +24,7 @@ import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.FavoritePredicateService.getFavoritePredicate;
 import static co.egen.somch.opd.service.transform.FavoriteTransform.*;
 
@@ -54,6 +59,22 @@ public class FavoriteService {
         .map(favorite -> mapFavoriteDto(favorite))
         .collect(Collectors.toList());
     return new PageImpl<>(resultList);
+  }
+
+  public Page<FavoriteDto> searchFavoritePage(FavoriteSearchDto searchDto) {
+    Predicate predicate = getFavoritePredicate(searchDto);
+    Pageable pageable = getPageable(searchDto, FavoriteSortKey.sortKeyMap);
+    final QFavorite qFavorite = QFavorite.favorite;
+    final JPAQuery<Favorite> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Favorite.class));
+
+    List<Favorite> favoriteList = querydsl.applySorting(pageable.getSort(), query).from(qFavorite)
+        .where(predicate)
+        .fetch();
+    List<FavoriteDto> resultList = favoriteList.stream()
+        .map(favorite -> mapFavoriteDto(favorite))
+        .collect(Collectors.toList());
+    return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
   private List<Favorite> getFavorites(Predicate predicate) {

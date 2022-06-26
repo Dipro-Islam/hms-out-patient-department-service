@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Objects;
+
 @RestController
 @RequestMapping(path = "/prescription-past-history", produces = {"application/json"})
 @RequiredArgsConstructor
@@ -29,7 +31,11 @@ public class PrescriptionPastHistoryController {
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<PrescriptionPastHistoryDto>>> searchPrescriptionPastHistory(@RequestBody PrescriptionPastHistorySearchDto searchDto) {
     try {
-      return responseFactory.getResponse(prescriptionPastHistoryService.searchPrescriptionPastHistoryList(searchDto));
+      if (Objects.nonNull(searchDto.getPage())) {
+        return responseFactory.getResponse(prescriptionPastHistoryService.searchPrescriptionPastHistoryPage(searchDto));
+      } else {
+        return responseFactory.getResponse(prescriptionPastHistoryService.searchPrescriptionPastHistoryList(searchDto));
+      }
     } catch (Exception e) {
       log.error("Error in getting all prescription past history {}", e.getMessage());
       return responseFactory.errorResponse("Error");

@@ -7,11 +7,15 @@ import co.egen.somch.opd.entity.PrescriptionDiagnosis;
 import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.entity.QPrescriptionDiagnosis;
 import co.egen.somch.opd.service.common.EntityValidationService;
+import co.egen.somch.opd.service.enums.PrescriptionDiagnosisSortKey;
 import com.querydsl.core.types.Predicate;
+import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
@@ -20,6 +24,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionDiagnosisPredicateService.getPrescriptionDiagnosisPredicate;
 import static co.egen.somch.opd.service.transform.PrescriptionDiagnosisTransform.mapPrescriptionDiagnosisDto;
 import static co.egen.somch.opd.service.transform.PrescriptionDiagnosisTransform.mapPrescriptionDiagnosisDtoList;
@@ -61,5 +66,26 @@ public class PrescriptionDiagnosisService {
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
+  }
+
+  public Page<PrescriptionDiagnosisDto> searchPrescriptionDiagnosisPage(PrescriptionDiagnosisSearchDto searchDto) {
+    entityValidationService.validatePrescription(searchDto.getPrescriptionId());
+    Predicate predicate = getPrescriptionDiagnosisPredicate(searchDto);
+    Pageable pageable = getPageable(searchDto, PrescriptionDiagnosisSortKey.sortKeyMap);
+
+    final QPrescriptionDiagnosis pad = QPrescriptionDiagnosis.prescriptionDiagnosis;
+    final QPrescription p = new QPrescription("p");
+    final JPAQuery<PrescriptionDiagnosis> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionDiagnosis.class));
+    var prescriptionDiagnosisList = querydsl.applySorting(pageable.getSort(), query).from(pad)
+        .leftJoin(pad.prescription, p)
+        .where(predicate)
+        .fetch();
+
+    List<PrescriptionDiagnosisDto> resultList = prescriptionDiagnosisList.stream()
+        .map(prescriptionDiagnosis -> mapPrescriptionDiagnosisDto(prescriptionDiagnosis))
+        .collect(Collectors.toList());
+
+    return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 }

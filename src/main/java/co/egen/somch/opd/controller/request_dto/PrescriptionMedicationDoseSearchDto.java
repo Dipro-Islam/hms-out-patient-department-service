@@ -1,5 +1,6 @@
 package co.egen.somch.opd.controller.request_dto;
 
+import co.egen.somch.common.dto.SearchDto;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -11,7 +12,7 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class PrescriptionMedicationDoseSearchDto {
+public class PrescriptionMedicationDoseSearchDto extends SearchDto {
   private String prescriptionId;
   private String prescriptionMedicationId;
   private String prescriptionDoseId;

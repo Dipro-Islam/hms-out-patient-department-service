@@ -6,6 +6,8 @@ import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.Objects;
 
 public class PrescriptionAllergyPredicateService {
@@ -55,11 +57,29 @@ public class PrescriptionAllergyPredicateService {
     if (Objects.nonNull(searchDto.getAllergyType())) {
       builder.and(prescriptionAllergy.allergyType.eq(searchDto.getAllergyType()));
     }
+
     if (Objects.nonNull(searchDto.getCreatedDateFrom()) && Objects.nonNull(searchDto.getCreatedDateTo())) {
-      builder.and(prescriptionAllergy.createdDate.between(searchDto.getCreatedDateFrom(), searchDto.getCreatedDateTo()));
+      LocalDateTime startOfDay = LocalDateTime.of(searchDto.getCreatedDateFrom(), LocalTime.MIN);
+      LocalDateTime endOfDay = LocalDateTime.of(searchDto.getCreatedDateTo(), LocalTime.MAX);
+      builder.and(prescriptionAllergy.createdDate.between(startOfDay, endOfDay));
     }
+
+    if (Objects.nonNull(searchDto.getCreatedDateFrom()) && Objects.isNull(searchDto.getCreatedDateTo())) {
+      LocalDateTime startOfDay = LocalDateTime.of(searchDto.getCreatedDateFrom(), LocalTime.MIN);
+      LocalDateTime endOfDay = LocalDateTime.of(searchDto.getCreatedDateFrom(), LocalTime.MAX);
+      builder.and(prescriptionAllergy.createdDate.between(startOfDay, endOfDay));
+    }
+
     if (Objects.nonNull(searchDto.getLastModifiedDateFrom()) && Objects.nonNull(searchDto.getLastModifiedDateTo())) {
-      builder.and(prescriptionAllergy.lastModifiedDate.between(searchDto.getLastModifiedDateFrom(), searchDto.getLastModifiedDateTo()));
+      LocalDateTime startOfDay = LocalDateTime.of(searchDto.getLastModifiedDateFrom(), LocalTime.MIN);
+      LocalDateTime endOfDay = LocalDateTime.of(searchDto.getLastModifiedDateTo(), LocalTime.MAX);
+      builder.and(prescriptionAllergy.lastModifiedDate.between(startOfDay, endOfDay));
+    }
+
+    if (Objects.nonNull(searchDto.getLastModifiedDateFrom()) && Objects.isNull(searchDto.getLastModifiedDateTo())) {
+      LocalDateTime startOfDay = LocalDateTime.of(searchDto.getLastModifiedDateFrom(), LocalTime.MIN);
+      LocalDateTime endOfDay = LocalDateTime.of(searchDto.getLastModifiedDateFrom(), LocalTime.MAX);
+      builder.and(prescriptionAllergy.lastModifiedDate.between(startOfDay, endOfDay));
     }
 
     builder.and(prescriptionAllergy.enabled.eq(true));
