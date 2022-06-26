@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Objects;
+
 @RestController
 @RequestMapping(path = "/prescription-medication-dose", produces = {"application/json"})
 @RequiredArgsConstructor
@@ -27,7 +29,11 @@ public class PrescriptionMedicationDoseController {
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<PrescriptionMedicationDoseDto>>> searchPrescriptionMedicationDose(@RequestBody PrescriptionMedicationDoseSearchDto searchDto) {
     try {
-      return responseFactory.getResponse(prescriptionMedicationDoseService.searchPrescriptionMedicationDoseList(searchDto));
+      if (Objects.nonNull(searchDto.getPage())) {
+        return responseFactory.getResponse(prescriptionMedicationDoseService.searchPrescriptionMedicationDosePage(searchDto));
+      } else {
+        return responseFactory.getResponse(prescriptionMedicationDoseService.searchPrescriptionMedicationDoseList(searchDto));
+      }
     } catch (Exception e) {
       log.error("Error in getting all prescription medication dose {}", e.getMessage());
       return responseFactory.errorResponse("Error");

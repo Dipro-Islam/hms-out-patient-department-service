@@ -17,7 +17,21 @@ public class PrescriptionMedicationDosePredicateService {
     if (!StringUtils.isEmpty(searchDto.getPrescriptionDoseId())) {
       builder.and(md.prescriptionDoseId.eq(searchDto.getPrescriptionDoseId()));
     }
-
+    if (!StringUtils.isEmpty(searchDto.getPrescriptionId())) {
+      builder.and(md.prescriptionMedication.prescriptionId.eq(searchDto.getPrescriptionId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPatientId())) {
+      builder.and(md.prescriptionMedication.patientId.eq(searchDto.getPatientId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPatientRegId())) {
+      builder.and(md.prescriptionMedication.patientRegId.eq(searchDto.getPatientRegId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPrescribedById())) {
+      builder.and(md.prescriptionMedication.prescribedById.eq(searchDto.getPrescribedById()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPrescribedByName())) {
+      builder.and(md.prescriptionMedication.prescribedByName.containsIgnoreCase(searchDto.getPrescribedByName()));
+    }
     return builder;
   }
 }
