@@ -267,7 +267,7 @@ public class AppointmentService {
       .from(appointment)
       .leftJoin(appointment.ticket, ticket)
       .where(predicate)
-      .orderBy(appointment.createdDate.desc())
+      //.orderBy(appointment.createdDate.desc())
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();

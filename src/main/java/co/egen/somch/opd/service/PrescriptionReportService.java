@@ -1,22 +1,30 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.opd_service.PrescriptionDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionMedicationDoseDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionVitalDto;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionDto;
+import co.egen.somch.common.enums.opd_service.MedicationType;
 import co.egen.somch.opd.proxy.registration_service.dto.EmployeeDepartmentProjection;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.service.common.ReportResourceService;
 import co.egen.somch.opd.service.enums.ReportResourceEnum;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import java.io.InputStream;
-import java.time.LocalDateTime;
-import java.util.HashMap;
-import java.util.List;
+import java.text.DecimalFormat;
+import java.util.*;
+import java.util.stream.Collectors;
+
+import static co.egen.somch.common.utill.DateUtility.getStringFromDate;
 
 @Service
 @RequiredArgsConstructor
@@ -25,6 +33,7 @@ public class PrescriptionReportService {
   private final ReportResourceService reportResourceService;
   private final PrescriptionService prescriptionService;
   private final RegistrationSupport registrationSupport;
+  private static final DecimalFormat df = new DecimalFormat("0.00");
 
   public byte[] printPrescriptionGeneral(String id) throws Exception {
 
@@ -45,28 +54,58 @@ public class PrescriptionReportService {
     params.put("serviceId", prescriptionDto.getPatientRegId());
     params.put("patientName", prescriptionDto.getPatientName());
     params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
-    params.put("ageYear", patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear());
-    params.put("ageMonth", patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth());
-    params.put("ageDay", patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay());
+
+    String age = "";
+    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear() > 0) {
+      age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear() + " y ";
+    }
+    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth() > 0) {
+      age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth() + " m ";
+    }
+    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay() > 0) {
+      age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay() + " d ";
+    }
+    params.put("age", age);
+
     params.put("doctorName", prescriptionDto.getPrescribedByName());
     params.put("doctorDegree1", employeeDto.getDegree1());
     params.put("doctorDegree2", employeeDto.getDegree2());
     params.put("doctorDegree3", employeeDto.getDegree3());
 
-    for (int i = 0; i < employeeDepartmentProjectionList.size(); i++) {
-      params.put("doctorDept" + (i + 1), employeeDepartmentProjectionList.get(i).getDepartmentName());
+    var departments = employeeDepartmentProjectionList.stream()
+        .map(itm -> itm.getDepartmentName())
+        .collect(Collectors.joining(", "));
+    params.put("doctorDepartments", departments);
+
+    String disposal = "";
+    if (Objects.nonNull(prescriptionDto.getDisposalName())) {
+      disposal = disposal + prescriptionDto.getDisposalName() + " ";
     }
+    if (Objects.nonNull(prescriptionDto.getDisposalDuration())) {
+      disposal = disposal + prescriptionDto.getDisposalDuration() + " ";
+    }
+    if (Objects.nonNull(prescriptionDto.getDisposalDurationUnitName())) {
+      disposal = disposal + prescriptionDto.getDisposalDurationUnitName();
+    }
+    params.put("disposal", disposal);
 
-    params.put("disposalName", prescriptionDto.getDisposalName());
-    params.put("disposalDuration", prescriptionDto.getDisposalDuration());
-    params.put("disposalDurationUnitName", prescriptionDto.getDisposalDurationUnitName());
-
+    params.put("referredHospital", prescriptionDto.getReferredHospitalName());
     params.put("referredDepartment", prescriptionDto.getReferredDepartmentName());
     params.put("referredDoctor", prescriptionDto.getReferredDoctorName());
     params.put("noteOrExamination", prescriptionDto.getNote());
-    params.put("followupDate", prescriptionDto.getFollowupDate());
-    params.put("followupDuration", prescriptionDto.getFollowupDuration());
-    params.put("followupDurationUnitName", prescriptionDto.getFollowupDurationUnitName());
+
+    if (Objects.nonNull(prescriptionDto.getFollowupDate())) {
+      params.put("followupDate", getStringFromDate(prescriptionDto.getFollowupDate(), "dd/MM/yyyy"));
+    } else {
+      String followupDate = "";
+      if (Objects.nonNull(prescriptionDto.getFollowupDuration())) {
+        followupDate = followupDate + prescriptionDto.getFollowupDuration() + " ";
+      }
+      if (Objects.nonNull(prescriptionDto.getFollowupDurationUnitName())) {
+        followupDate = followupDate + prescriptionDto.getFollowupDurationUnitName();
+      }
+      params.put("followupDate", followupDate);
+    }
 
     params.put("doctorChamber", "SOMCH");
     params.put("departmentName", prescriptionDto.getDepartmentName());
@@ -74,6 +113,11 @@ public class PrescriptionReportService {
     params.put("visitDateTime", prescriptionDto.getPrescriptionDate().toString());
 
     params.put("adviceList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAdviceDtoList()));
+    Optional.ofNullable(getVitalFormattedText(prescriptionDto.getPrescriptionVitalDtoList()))
+        .ifPresent(itm -> {
+          params.put("vitalPart1", itm.get("part1"));
+          params.put("vitalPart2", itm.get("part2"));
+        });
     params.put("vitalList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionVitalDtoList()));
     params.put("allergyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAllergyDtoList()));
     params.put("chiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList()));
@@ -82,12 +126,127 @@ public class PrescriptionReportService {
     params.put("investigationList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList()));
     params.put("pastHistoryList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionPastHistoryDtoList()));
     params.put("procedureList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionProcedureDtoList()));
-    params.put("medicationDoseList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionMedicationDoseDtoList()));
+
+    List<ResponseMedicationDose> medicationDoseList = new ArrayList<>();
+
+    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionMedicationDoseDtoList())) {
+      for (PrescriptionMedicationDoseDto obj : prescriptionDto.getPrescriptionMedicationDoseDtoList()) {
+        MedicationType medicationType = obj.getPrescriptionMedicationDto().getMedicationType();
+        if (MedicationType.SINGLE_MEDICATION_SINGLE_DOSE.equals(medicationType)) {
+          String medication = "";
+          medication = medication + obj.getPrescriptionMedicationDto().getMedicinePackTypeName() + " ";
+          medication = medication + obj.getPrescriptionMedicationDto().getGenericName() + " ";
+          medication = medication + "(" + obj.getPrescriptionMedicationDto().getBrandName() + ")";
+          medication = medication + "[" + obj.getPrescriptionMedicationDto().getRouteName() + "] ";
+          List<String> medicationList = new ArrayList<>();
+          medicationList.add(medication);
+          String dose = "";
+          dose = dose + obj.getPrescriptionDoseDto().getDosageName() + " ";
+          dose = dose + "[" + obj.getPrescriptionDoseDto().getDuration() + " ";
+          dose = dose + obj.getPrescriptionDoseDto().getDurationUnitName() + "] ";
+          dose = dose + "Qty " + obj.getPrescriptionDoseDto().getDosageQuantity();
+          List<String> doseList = new ArrayList<>();
+          doseList.add(dose);
+          ResponseMedicationDose responseMedicationDose = new ResponseMedicationDose();
+          responseMedicationDose.setMedication(medicationList);
+          responseMedicationDose.setDose(doseList);
+          medicationDoseList.add(responseMedicationDose);
+        }
+
+        if (MedicationType.MULTI_MEDICATION_SINGLE_DOSE.equals(medicationType)) {
+          //todo update logic
+          String medication = "";
+          medication = medication + obj.getPrescriptionMedicationDto().getMedicinePackTypeName() + " ";
+          medication = medication + obj.getPrescriptionMedicationDto().getGenericName() + " ";
+          medication = medication + "(" + obj.getPrescriptionMedicationDto().getBrandName() + ")";
+          medication = medication + "[" + obj.getPrescriptionMedicationDto().getRouteName() + "] ";
+          List<String> medicationList = new ArrayList<>();
+          medicationList.add(medication);
+          String dose = "";
+          dose = dose + obj.getPrescriptionDoseDto().getDosageName() + " ";
+          dose = dose + "[" + obj.getPrescriptionDoseDto().getDuration() + " ";
+          dose = dose + obj.getPrescriptionDoseDto().getDurationUnitName() + "] ";
+          dose = dose + "Qty " + obj.getPrescriptionDoseDto().getDosageQuantity();
+          List<String> doseList = new ArrayList<>();
+          doseList.add(dose);
+          ResponseMedicationDose responseMedicationDose = new ResponseMedicationDose();
+          responseMedicationDose.setMedication(medicationList);
+          responseMedicationDose.setDose(doseList);
+          medicationDoseList.add(responseMedicationDose);
+        }
+
+        if (MedicationType.SINGLE_MEDICATION_MULTI_DOSE.equals(medicationType)) {
+          //todo update logic
+          String medication = "";
+          medication = medication + obj.getPrescriptionMedicationDto().getMedicinePackTypeName() + " ";
+          medication = medication + obj.getPrescriptionMedicationDto().getGenericName() + " ";
+          medication = medication + "(" + obj.getPrescriptionMedicationDto().getBrandName() + ")";
+          medication = medication + "[" + obj.getPrescriptionMedicationDto().getRouteName() + "] ";
+          List<String> medicationList = new ArrayList<>();
+          medicationList.add(medication);
+          String dose = "";
+          dose = dose + obj.getPrescriptionDoseDto().getDosageName() + " ";
+          dose = dose + "[" + obj.getPrescriptionDoseDto().getDuration() + " ";
+          dose = dose + obj.getPrescriptionDoseDto().getDurationUnitName() + "] ";
+          dose = dose + "Qty " + obj.getPrescriptionDoseDto().getDosageQuantity();
+          List<String> doseList = new ArrayList<>();
+          doseList.add(dose);
+          ResponseMedicationDose responseMedicationDose = new ResponseMedicationDose();
+          responseMedicationDose.setMedication(medicationList);
+          responseMedicationDose.setDose(doseList);
+          medicationDoseList.add(responseMedicationDose);
+        }
+      }
+    }
+
+    params.put("medicationDoseList", new JRBeanCollectionDataSource(medicationDoseList));
+
 
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
+  }
+
+  @Getter
+  @Setter
+  public static class ResponseMedicationDose {
+    List<String> medication;
+    List<String> dose;
+
+//    public List<String> getMedication() {
+//      return medication;
+//    }
+//
+//    public void setMedication(List<String> medication) {
+//      this.medication = medication;
+//    }
+//
+//    public List<String> getDose() {
+//      return dose;
+//    }
+//
+//    public void setDose(List<String> dose) {
+//      this.dose = dose;
+//    }
+  }
+
+
+  private Map<String, String> getVitalFormattedText(List<PrescriptionVitalDto> vitalList) {
+
+    var vitalOpt = vitalList.stream().findFirst();
+
+    if (vitalOpt.isPresent()) {
+      var text1 = String.format("BP: %s/%s mm of Hg, Temp: %s°F",
+          vitalOpt.get().getBloodPressureDia(), vitalOpt.get().getBloodPressureSys(), vitalOpt.get().getTemperature());
+      var text2 = String.format("HT: %s, WT: %s kg, BMI: %s",
+          vitalOpt.get().getHeightCm(), vitalOpt.get().getWeight(), df.format(vitalOpt.get().getBmi()));
+
+      return Map.of("part1", text1, "part2", text2);
+
+    }
+
+    return null;
   }
 
 

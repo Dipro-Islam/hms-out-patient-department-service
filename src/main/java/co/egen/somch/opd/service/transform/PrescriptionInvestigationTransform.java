@@ -27,8 +27,8 @@ public class PrescriptionInvestigationTransform {
         .admissionId(investigationDto.getAdmissionId())
         .investigationId(investigationDto.getInvestigationId())
         .investigationName(investigationDto.getInvestigationName())
-        .investigationFindingId(investigationDto.getInvestigationFindingId())
-        .investigationFindingName(investigationDto.getInvestigationFindingName())
+//        .investigationFindingId(investigationDto.getInvestigationFindingId())
+//        .investigationFindingName(investigationDto.getInvestigationFindingName())
         .investigationFindingNote(investigationDto.getInvestigationFindingNote())
         .investigationType(investigationDto.getInvestigationType())
         .reportDepartment(investigationDto.getReportDepartment())
@@ -57,8 +57,8 @@ public class PrescriptionInvestigationTransform {
         .admissionId(investigation.getAdmissionId())
         .investigationId(investigation.getInvestigationId())
         .investigationName(investigation.getInvestigationName())
-        .investigationFindingId(investigation.getInvestigationFindingId())
-        .investigationFindingName(investigation.getInvestigationFindingName())
+//        .investigationFindingId(investigation.getInvestigationFindingId()) //todo add investigationFindingId in dto
+//        .investigationFindingName(investigation.getInvestigationFindingName()) //todo add investigationFindingName in dto
         .investigationFindingNote(investigation.getInvestigationFindingNote())
         .investigationType(investigation.getInvestigationType())
         .reportDepartment(investigation.getReportDepartment())

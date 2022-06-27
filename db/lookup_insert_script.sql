@@ -441,3 +441,22 @@ values
     ('565','Obstetrics & Gynecology', 'PROCEDURE','Procedure',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
     ('566','Splinting of the luxated teeth', 'PROCEDURE','Procedure',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845');
 
+
+insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at)
+values
+    ('569','P/V', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('570','NASAL', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('571','ORAL', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('572','IV', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('573','IM', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('574','Sublingual', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('575','NASAL SPRAY', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('576','Rectal', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('577','Topical', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('578','Intradermal', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('579','Intra articular', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('580','Transdermal', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('581','INH', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('582','SUBCUTANEOUS', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('583','EAR', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
+    ('584','EYE', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845');

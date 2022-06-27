@@ -98,7 +98,9 @@ public class PrescriptionService {
   public PrescriptionDto updatePrescriptionById(String id, PrescriptionDto prescriptionDto) {
     Prescription prescription = entityValidationService.validatePrescription(id);
     mapPrescription(prescription, prescriptionDto);
-    return mapPrescriptionDto(prescriptionRepository.save(prescription));
+    prescription = prescriptionRepository.save(prescription);
+    createPrescriptionChildren(prescription, prescriptionDto);
+    return mapPrescriptionDto(prescription);
   }
 
   @Transactional
