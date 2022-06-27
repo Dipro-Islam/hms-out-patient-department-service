@@ -266,8 +266,12 @@ public class PrescriptionReportService {
 
       var text2 = "";
       if (HeightType.FEET.equals(vitalOpt.get().getHeightType())) {
-        text2 = String.format("HT: %s ft, WT: %s kg, BMI: %s",
-            vitalOpt.get().getHeightCm(), vitalOpt.get().getWeight(), df.format(vitalOpt.get().getBmi()));
+        double dCentimeter = vitalOpt.get().getHeightCm();
+        int feetPart = (int) Math.floor((dCentimeter / 2.54) / 12);
+        int inchesPart = (int) Math.ceil((dCentimeter / 2.54) - (feetPart * 12));
+
+        text2 = String.format("HT: %s ft %s inch, WT: %s kg, BMI: %s",
+            feetPart, inchesPart, vitalOpt.get().getWeight(), df.format(vitalOpt.get().getBmi()));
       } else {
         text2 = String.format("HT: %s cm, WT: %s kg, BMI: %s",
             vitalOpt.get().getHeightCm(), vitalOpt.get().getWeight(), df.format(vitalOpt.get().getBmi()));
