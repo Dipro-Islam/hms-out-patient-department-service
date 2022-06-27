@@ -5,6 +5,7 @@ import co.egen.somch.opd.entity.QFavorite;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.util.CollectionUtils;
 
 import java.util.Objects;
 
@@ -24,7 +25,7 @@ public class FavoritePredicateService {
           "%" + searchDto.getFavouriteItemName().toLowerCase() + "%"
       ));
     }
-    if (Objects.nonNull(searchDto.getFavoriteEnumTypeList()) && !searchDto.getFavoriteEnumTypeList().isEmpty()) {
+    if (!CollectionUtils.isEmpty(searchDto.getFavoriteEnumTypeList())) {
       builder.and(favorite.favoriteType.in(searchDto.getFavoriteEnumTypeList()));
     }
 

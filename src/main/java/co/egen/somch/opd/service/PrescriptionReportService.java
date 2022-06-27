@@ -5,6 +5,7 @@ import co.egen.somch.common.dto.opd_service.PrescriptionMedicationDoseDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionVitalDto;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
+import co.egen.somch.common.enums.opd_service.HeightType;
 import co.egen.somch.common.enums.opd_service.MedicationType;
 import co.egen.somch.opd.proxy.registration_service.dto.EmployeeDepartmentProjection;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
@@ -134,30 +135,30 @@ public class PrescriptionReportService {
         MedicationType medicationType = obj.getPrescriptionMedicationDto().getMedicationType();
         if (MedicationType.SINGLE_MEDICATION_SINGLE_DOSE.equals(medicationType)) {
           String medication = "";
-          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getMedicinePackTypeName())) {
+          if (Objects.nonNull(obj.getPrescriptionMedicationDto().getMedicinePackTypeName())) {
             medication = medication + obj.getPrescriptionMedicationDto().getMedicinePackTypeName() + " ";
           }
-          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getGenericName())) {
+          if (Objects.nonNull(obj.getPrescriptionMedicationDto().getGenericName())) {
             medication = medication + obj.getPrescriptionMedicationDto().getGenericName() + " ";
           }
-          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getBrandName())) {
+          if (Objects.nonNull(obj.getPrescriptionMedicationDto().getBrandName())) {
             medication = medication + "(" + obj.getPrescriptionMedicationDto().getBrandName() + ")";
           }
-          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getRouteName())) {
+          if (Objects.nonNull(obj.getPrescriptionMedicationDto().getRouteName())) {
             medication = medication + "[" + obj.getPrescriptionMedicationDto().getRouteName() + "] ";
           }
 
           String dose = "";
-          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDosageName())) {
+          if (Objects.nonNull(obj.getPrescriptionDoseDto().getDosageName())) {
             dose = dose + obj.getPrescriptionDoseDto().getDosageName() + " ";
           }
-          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDuration())) {
+          if (Objects.nonNull(obj.getPrescriptionDoseDto().getDuration())) {
             dose = dose + "[" + obj.getPrescriptionDoseDto().getDuration() + " ";
           }
-          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDurationUnitName())) {
+          if (Objects.nonNull(obj.getPrescriptionDoseDto().getDurationUnitName())) {
             dose = dose + obj.getPrescriptionDoseDto().getDurationUnitName() + "] ";
           }
-          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDosageQuantity())) {
+          if (Objects.nonNull(obj.getPrescriptionDoseDto().getDosageQuantity())) {
             dose = dose + "Qty " + obj.getPrescriptionDoseDto().getDosageQuantity();
           }
           ResponseMedicationDose responseMedicationDose = new ResponseMedicationDose();
@@ -169,30 +170,30 @@ public class PrescriptionReportService {
         if (MedicationType.MULTI_MEDICATION_SINGLE_DOSE.equals(medicationType)) {
           //todo update logic
           String medication = "";
-          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getMedicinePackTypeName())) {
+          if (Objects.nonNull(obj.getPrescriptionMedicationDto().getMedicinePackTypeName())) {
             medication = medication + obj.getPrescriptionMedicationDto().getMedicinePackTypeName() + " ";
           }
-          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getGenericName())) {
+          if (Objects.nonNull(obj.getPrescriptionMedicationDto().getGenericName())) {
             medication = medication + obj.getPrescriptionMedicationDto().getGenericName() + " ";
           }
-          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getBrandName())) {
+          if (Objects.nonNull(obj.getPrescriptionMedicationDto().getBrandName())) {
             medication = medication + "(" + obj.getPrescriptionMedicationDto().getBrandName() + ")";
           }
-          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getRouteName())) {
+          if (Objects.nonNull(obj.getPrescriptionMedicationDto().getRouteName())) {
             medication = medication + "[" + obj.getPrescriptionMedicationDto().getRouteName() + "] ";
           }
 
           String dose = "";
-          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDosageName())) {
+          if (Objects.nonNull(obj.getPrescriptionDoseDto().getDosageName())) {
             dose = dose + obj.getPrescriptionDoseDto().getDosageName() + " ";
           }
-          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDuration())) {
+          if (Objects.nonNull(obj.getPrescriptionDoseDto().getDuration())) {
             dose = dose + "[" + obj.getPrescriptionDoseDto().getDuration() + " ";
           }
-          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDurationUnitName())) {
+          if (Objects.nonNull(obj.getPrescriptionDoseDto().getDurationUnitName())) {
             dose = dose + obj.getPrescriptionDoseDto().getDurationUnitName() + "] ";
           }
-          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDosageQuantity())) {
+          if (Objects.nonNull(obj.getPrescriptionDoseDto().getDosageQuantity())) {
             dose = dose + "Qty " + obj.getPrescriptionDoseDto().getDosageQuantity();
           }
           ResponseMedicationDose responseMedicationDose = new ResponseMedicationDose();
@@ -204,30 +205,30 @@ public class PrescriptionReportService {
         if (MedicationType.SINGLE_MEDICATION_MULTI_DOSE.equals(medicationType)) {
           //todo update logic
           String medication = "";
-          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getMedicinePackTypeName())) {
+          if (Objects.nonNull(obj.getPrescriptionMedicationDto().getMedicinePackTypeName())) {
             medication = medication + obj.getPrescriptionMedicationDto().getMedicinePackTypeName() + " ";
           }
-          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getGenericName())) {
+          if (Objects.nonNull(obj.getPrescriptionMedicationDto().getGenericName())) {
             medication = medication + obj.getPrescriptionMedicationDto().getGenericName() + " ";
           }
-          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getBrandName())) {
+          if (Objects.nonNull(obj.getPrescriptionMedicationDto().getBrandName())) {
             medication = medication + "(" + obj.getPrescriptionMedicationDto().getBrandName() + ")";
           }
-          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getRouteName())) {
+          if (Objects.nonNull(obj.getPrescriptionMedicationDto().getRouteName())) {
             medication = medication + "[" + obj.getPrescriptionMedicationDto().getRouteName() + "] ";
           }
 
           String dose = "";
-          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDosageName())) {
+          if (Objects.nonNull(obj.getPrescriptionDoseDto().getDosageName())) {
             dose = dose + obj.getPrescriptionDoseDto().getDosageName() + " ";
           }
-          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDuration())) {
+          if (Objects.nonNull(obj.getPrescriptionDoseDto().getDuration())) {
             dose = dose + "[" + obj.getPrescriptionDoseDto().getDuration() + " ";
           }
-          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDurationUnitName())) {
+          if (Objects.nonNull(obj.getPrescriptionDoseDto().getDurationUnitName())) {
             dose = dose + obj.getPrescriptionDoseDto().getDurationUnitName() + "] ";
           }
-          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDosageQuantity())) {
+          if (Objects.nonNull(obj.getPrescriptionDoseDto().getDosageQuantity())) {
             dose = dose + "Qty " + obj.getPrescriptionDoseDto().getDosageQuantity();
           }
           ResponseMedicationDose responseMedicationDose = new ResponseMedicationDose();
@@ -252,22 +253,6 @@ public class PrescriptionReportService {
   public static class ResponseMedicationDose {
     String medication;
     String dose;
-
-//    public List<String> getMedication() {
-//      return medication;
-//    }
-//
-//    public void setMedication(List<String> medication) {
-//      this.medication = medication;
-//    }
-//
-//    public List<String> getDose() {
-//      return dose;
-//    }
-//
-//    public void setDose(List<String> dose) {
-//      this.dose = dose;
-//    }
   }
 
 
@@ -276,10 +261,21 @@ public class PrescriptionReportService {
     var vitalOpt = vitalList.stream().findFirst();
 
     if (vitalOpt.isPresent()) {
-      var text1 = String.format("BP: %s/%s mm of Hg, Temp: %s°F",
-          vitalOpt.get().getBloodPressureDia(), vitalOpt.get().getBloodPressureSys(), vitalOpt.get().getTemperature());
-      var text2 = String.format("HT: %s, WT: %s kg, BMI: %s",
-          vitalOpt.get().getHeightCm(), vitalOpt.get().getWeight(), df.format(vitalOpt.get().getBmi()));
+      var text1 = String.format("Pulse: %s bpm (%s), BP: %s/%s mm of Hg, Temp: %s°F",
+          vitalOpt.get().getPulse(), vitalOpt.get().getPulseType().getValue(), vitalOpt.get().getBloodPressureSys(), vitalOpt.get().getBloodPressureDia(), vitalOpt.get().getTemperature());
+
+      var text2 = "";
+      if (HeightType.FEET.equals(vitalOpt.get().getHeightType())) {
+        double dCentimeter = vitalOpt.get().getHeightCm();
+        int feetPart = (int) Math.floor((dCentimeter / 2.54) / 12);
+        int inchesPart = (int) Math.ceil((dCentimeter / 2.54) - (feetPart * 12));
+
+        text2 = String.format("HT: %s ft %s inch, WT: %s kg, BMI: %s",
+            feetPart, inchesPart, vitalOpt.get().getWeight(), df.format(vitalOpt.get().getBmi()));
+      } else {
+        text2 = String.format("HT: %s cm, WT: %s kg, BMI: %s",
+            vitalOpt.get().getHeightCm(), vitalOpt.get().getWeight(), df.format(vitalOpt.get().getBmi()));
+      }
 
       return Map.of("part1", text1, "part2", text2);
 
