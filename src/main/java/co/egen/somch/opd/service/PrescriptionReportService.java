@@ -134,66 +134,105 @@ public class PrescriptionReportService {
         MedicationType medicationType = obj.getPrescriptionMedicationDto().getMedicationType();
         if (MedicationType.SINGLE_MEDICATION_SINGLE_DOSE.equals(medicationType)) {
           String medication = "";
-          medication = medication + obj.getPrescriptionMedicationDto().getMedicinePackTypeName() + " ";
-          medication = medication + obj.getPrescriptionMedicationDto().getGenericName() + " ";
-          medication = medication + "(" + obj.getPrescriptionMedicationDto().getBrandName() + ")";
-          medication = medication + "[" + obj.getPrescriptionMedicationDto().getRouteName() + "] ";
-          List<String> medicationList = new ArrayList<>();
-          medicationList.add(medication);
+          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getMedicinePackTypeName())) {
+            medication = medication + obj.getPrescriptionMedicationDto().getMedicinePackTypeName() + " ";
+          }
+          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getGenericName())) {
+            medication = medication + obj.getPrescriptionMedicationDto().getGenericName() + " ";
+          }
+          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getBrandName())) {
+            medication = medication + "(" + obj.getPrescriptionMedicationDto().getBrandName() + ")";
+          }
+          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getRouteName())) {
+            medication = medication + "[" + obj.getPrescriptionMedicationDto().getRouteName() + "] ";
+          }
+
           String dose = "";
-          dose = dose + obj.getPrescriptionDoseDto().getDosageName() + " ";
-          dose = dose + "[" + obj.getPrescriptionDoseDto().getDuration() + " ";
-          dose = dose + obj.getPrescriptionDoseDto().getDurationUnitName() + "] ";
-          dose = dose + "Qty " + obj.getPrescriptionDoseDto().getDosageQuantity();
-          List<String> doseList = new ArrayList<>();
-          doseList.add(dose);
+          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDosageName())) {
+            dose = dose + obj.getPrescriptionDoseDto().getDosageName() + " ";
+          }
+          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDuration())) {
+            dose = dose + "[" + obj.getPrescriptionDoseDto().getDuration() + " ";
+          }
+          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDurationUnitName())) {
+            dose = dose + obj.getPrescriptionDoseDto().getDurationUnitName() + "] ";
+          }
+          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDosageQuantity())) {
+            dose = dose + "Qty " + obj.getPrescriptionDoseDto().getDosageQuantity();
+          }
           ResponseMedicationDose responseMedicationDose = new ResponseMedicationDose();
-          responseMedicationDose.setMedication(medicationList);
-          responseMedicationDose.setDose(doseList);
+          responseMedicationDose.setMedication(medication);
+          responseMedicationDose.setDose(dose);
           medicationDoseList.add(responseMedicationDose);
         }
 
         if (MedicationType.MULTI_MEDICATION_SINGLE_DOSE.equals(medicationType)) {
           //todo update logic
           String medication = "";
-          medication = medication + obj.getPrescriptionMedicationDto().getMedicinePackTypeName() + " ";
-          medication = medication + obj.getPrescriptionMedicationDto().getGenericName() + " ";
-          medication = medication + "(" + obj.getPrescriptionMedicationDto().getBrandName() + ")";
-          medication = medication + "[" + obj.getPrescriptionMedicationDto().getRouteName() + "] ";
-          List<String> medicationList = new ArrayList<>();
-          medicationList.add(medication);
+          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getMedicinePackTypeName())) {
+            medication = medication + obj.getPrescriptionMedicationDto().getMedicinePackTypeName() + " ";
+          }
+          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getGenericName())) {
+            medication = medication + obj.getPrescriptionMedicationDto().getGenericName() + " ";
+          }
+          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getBrandName())) {
+            medication = medication + "(" + obj.getPrescriptionMedicationDto().getBrandName() + ")";
+          }
+          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getRouteName())) {
+            medication = medication + "[" + obj.getPrescriptionMedicationDto().getRouteName() + "] ";
+          }
+
           String dose = "";
-          dose = dose + obj.getPrescriptionDoseDto().getDosageName() + " ";
-          dose = dose + "[" + obj.getPrescriptionDoseDto().getDuration() + " ";
-          dose = dose + obj.getPrescriptionDoseDto().getDurationUnitName() + "] ";
-          dose = dose + "Qty " + obj.getPrescriptionDoseDto().getDosageQuantity();
-          List<String> doseList = new ArrayList<>();
-          doseList.add(dose);
+          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDosageName())) {
+            dose = dose + obj.getPrescriptionDoseDto().getDosageName() + " ";
+          }
+          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDuration())) {
+            dose = dose + "[" + obj.getPrescriptionDoseDto().getDuration() + " ";
+          }
+          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDurationUnitName())) {
+            dose = dose + obj.getPrescriptionDoseDto().getDurationUnitName() + "] ";
+          }
+          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDosageQuantity())) {
+            dose = dose + "Qty " + obj.getPrescriptionDoseDto().getDosageQuantity();
+          }
           ResponseMedicationDose responseMedicationDose = new ResponseMedicationDose();
-          responseMedicationDose.setMedication(medicationList);
-          responseMedicationDose.setDose(doseList);
+          responseMedicationDose.setMedication(medication);
+          responseMedicationDose.setDose(dose);
           medicationDoseList.add(responseMedicationDose);
         }
 
         if (MedicationType.SINGLE_MEDICATION_MULTI_DOSE.equals(medicationType)) {
           //todo update logic
           String medication = "";
-          medication = medication + obj.getPrescriptionMedicationDto().getMedicinePackTypeName() + " ";
-          medication = medication + obj.getPrescriptionMedicationDto().getGenericName() + " ";
-          medication = medication + "(" + obj.getPrescriptionMedicationDto().getBrandName() + ")";
-          medication = medication + "[" + obj.getPrescriptionMedicationDto().getRouteName() + "] ";
-          List<String> medicationList = new ArrayList<>();
-          medicationList.add(medication);
+          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getMedicinePackTypeName())) {
+            medication = medication + obj.getPrescriptionMedicationDto().getMedicinePackTypeName() + " ";
+          }
+          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getGenericName())) {
+            medication = medication + obj.getPrescriptionMedicationDto().getGenericName() + " ";
+          }
+          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getBrandName())) {
+            medication = medication + "(" + obj.getPrescriptionMedicationDto().getBrandName() + ")";
+          }
+          if(Objects.nonNull(obj.getPrescriptionMedicationDto().getRouteName())) {
+            medication = medication + "[" + obj.getPrescriptionMedicationDto().getRouteName() + "] ";
+          }
+
           String dose = "";
-          dose = dose + obj.getPrescriptionDoseDto().getDosageName() + " ";
-          dose = dose + "[" + obj.getPrescriptionDoseDto().getDuration() + " ";
-          dose = dose + obj.getPrescriptionDoseDto().getDurationUnitName() + "] ";
-          dose = dose + "Qty " + obj.getPrescriptionDoseDto().getDosageQuantity();
-          List<String> doseList = new ArrayList<>();
-          doseList.add(dose);
+          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDosageName())) {
+            dose = dose + obj.getPrescriptionDoseDto().getDosageName() + " ";
+          }
+          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDuration())) {
+            dose = dose + "[" + obj.getPrescriptionDoseDto().getDuration() + " ";
+          }
+          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDurationUnitName())) {
+            dose = dose + obj.getPrescriptionDoseDto().getDurationUnitName() + "] ";
+          }
+          if(Objects.nonNull(obj.getPrescriptionDoseDto().getDosageQuantity())) {
+            dose = dose + "Qty " + obj.getPrescriptionDoseDto().getDosageQuantity();
+          }
           ResponseMedicationDose responseMedicationDose = new ResponseMedicationDose();
-          responseMedicationDose.setMedication(medicationList);
-          responseMedicationDose.setDose(doseList);
+          responseMedicationDose.setMedication(medication);
+          responseMedicationDose.setDose(dose);
           medicationDoseList.add(responseMedicationDose);
         }
       }
@@ -211,8 +250,8 @@ public class PrescriptionReportService {
   @Getter
   @Setter
   public static class ResponseMedicationDose {
-    List<String> medication;
-    List<String> dose;
+    String medication;
+    String dose;
 
 //    public List<String> getMedication() {
 //      return medication;
