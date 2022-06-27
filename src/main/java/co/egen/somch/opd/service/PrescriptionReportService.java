@@ -253,22 +253,6 @@ public class PrescriptionReportService {
   public static class ResponseMedicationDose {
     String medication;
     String dose;
-
-//    public List<String> getMedication() {
-//      return medication;
-//    }
-//
-//    public void setMedication(List<String> medication) {
-//      this.medication = medication;
-//    }
-//
-//    public List<String> getDose() {
-//      return dose;
-//    }
-//
-//    public void setDose(List<String> dose) {
-//      this.dose = dose;
-//    }
   }
 
 
