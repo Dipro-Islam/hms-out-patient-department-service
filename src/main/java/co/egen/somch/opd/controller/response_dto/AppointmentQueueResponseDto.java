@@ -11,7 +11,9 @@ import lombok.NoArgsConstructor;
 public class AppointmentQueueResponseDto {
 	
 	private String appointmentNcId;
+	private Integer currentAppointmentSerialNo;
 	private String nextAppointmentNcId;
+	private Integer nextAppointmentSerialNo;
 	private String roomId;
 	private String roomName;
 	

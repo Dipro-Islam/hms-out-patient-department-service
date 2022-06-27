@@ -56,12 +56,16 @@ public class AppointmentQueueService {
                 if(b.isPresent()){
                     appointmentQueueResponseDto =new AppointmentQueueResponseDto(
                         a.get().getAppointmentNcId(),
+                        a.get().getSerialNo(),
                         b.get().getAppointmentNcId(),
+                        b.get().getSerialNo(),
                         a.get().getRoomId(),
                         a.get().getRoomName());
                 }else{
                     appointmentQueueResponseDto = new AppointmentQueueResponseDto(
                         a.get().getAppointmentNcId(),
+                        a.get().getSerialNo(),
+                        null,
                         null,
                         a.get().getRoomId(),
                         a.get().getRoomName());
