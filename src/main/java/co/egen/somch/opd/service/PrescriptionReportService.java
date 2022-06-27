@@ -238,8 +238,7 @@ public class PrescriptionReportService {
       }
     }
 
-    params.put("medicationDoseList", new JRBeanCollectionDataSource(medicationDoseList));
-
+    params.put("medicinesList", new JRBeanCollectionDataSource(medicationDoseList));
 
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
@@ -247,13 +246,29 @@ public class PrescriptionReportService {
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
-  @Getter
-  @Setter
+//  @Getter
+//  @Setter
   public static class ResponseMedicationDose {
     String medication;
     String dose;
 
-//    public List<String> getMedication() {
+  public String getMedication() {
+    return medication;
+  }
+
+  public void setMedication(String medication) {
+    this.medication = medication;
+  }
+
+  public String getDose() {
+    return dose;
+  }
+
+  public void setDose(String dose) {
+    this.dose = dose;
+  }
+
+  //    public List<String> getMedication() {
 //      return medication;
 //    }
 //
