@@ -90,6 +90,7 @@ public class FavoriteService {
         .fetch();
   }
 
+  @Transactional
   public void disableFavorite(String id) {
     Favorite favorite = entityValidationService.validateFavorite(id);
     if (Objects.nonNull(favorite)) {
