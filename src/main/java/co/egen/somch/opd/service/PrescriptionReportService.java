@@ -1,7 +1,9 @@
 package co.egen.somch.opd.service;
 
+import brave.internal.Nullable;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionMedicationDoseDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionVitalDto;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.opd.proxy.registration_service.dto.EmployeeDepartmentProjection;
@@ -16,10 +18,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
 import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Objects;
+import java.text.DecimalFormat;
+import java.util.*;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
@@ -32,6 +32,7 @@ public class PrescriptionReportService {
   private final ReportResourceService reportResourceService;
   private final PrescriptionService prescriptionService;
   private final RegistrationSupport registrationSupport;
+  private static final DecimalFormat df = new DecimalFormat("0.00");
 
   public byte[] printPrescriptionGeneral(String id) throws Exception {
 
@@ -111,6 +112,11 @@ public class PrescriptionReportService {
     params.put("visitDateTime", prescriptionDto.getPrescriptionDate().toString());
 
     params.put("adviceList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAdviceDtoList()));
+    Optional.ofNullable(getVitalFormattedText(prescriptionDto.getPrescriptionVitalDtoList()))
+                    .ifPresent(itm-> {
+                      params.put("vitalPart1", itm.get("part1"));
+                      params.put("vitalPart2", itm.get("part2"));
+                    });
     params.put("vitalList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionVitalDtoList()));
     params.put("allergyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAllergyDtoList()));
     params.put("chiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList()));
@@ -148,6 +154,24 @@ public class PrescriptionReportService {
 //    String medication;
 //    String dose;
 //  }
+
+
+  private Map<String,String> getVitalFormattedText(List<PrescriptionVitalDto> vitalList) {
+
+    var vitalOpt = vitalList.stream().findFirst();
+
+    if(vitalOpt.isPresent()) {
+      var text1 = String.format("BP: %s/%s mm of Hg, Temp: %s°F",
+              vitalOpt.get().getBloodPressureDia(), vitalOpt.get().getBloodPressureSys(), vitalOpt.get().getTemperature());
+      var text2 = String.format("HT: %s, WT: %s kg, BMI: %s",
+              vitalOpt.get().getHeightCm(), vitalOpt.get().getWeight(),  df.format(vitalOpt.get().getBmi()));
+
+      return Map.of("part1", text1, "part2", text2);
+
+    }
+
+    return null;
+  }
 
 
 }
