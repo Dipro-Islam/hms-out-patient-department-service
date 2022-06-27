@@ -26,6 +26,7 @@ public class EntityValidationService {
   private final TemplateSetupRepository templateSetupRepository;
   private final TemplateSetupDetailRepository templateSetupDetailRepository;
   private final TemplateSetupMedicineRepository templateSetupMedicineRepository;
+  private final FavoriteRepository favoriteRepository;
 
 
   public Ticket validateTicket(String id) {
@@ -131,5 +132,12 @@ public class EntityValidationService {
     return templateSetupMedicineRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
             .format("TemplateSetupMedicine not found with id: [%s]", id)));
+  }
+
+  public Favorite validateFavorite(String id) {
+    Objects.requireNonNull(id);
+    return favoriteRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException(String
+            .format("Favorite not found with id: [%s]", id)));
   }
 }

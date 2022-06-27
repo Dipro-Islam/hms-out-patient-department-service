@@ -1,9 +1,9 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.opd_service.FavoriteDto;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.FavoriteSearchDto;
 import co.egen.somch.opd.controller.response_dto.FavoriteByLookupEnumResponse;
-import co.egen.somch.common.dto.opd_service.FavoriteDto;
 import co.egen.somch.opd.entity.Favorite;
 import co.egen.somch.opd.entity.QFavorite;
 import co.egen.somch.opd.repository.FavoriteRepository;
@@ -22,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
@@ -53,6 +54,8 @@ public class FavoriteService {
   }
 
   public Page<FavoriteDto> searchFavoriteList(FavoriteSearchDto searchDto) {
+    //todo need to update
+    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
     Predicate predicate = getFavoritePredicate(searchDto);
     List<Favorite> favoriteList = getFavorites(predicate);
     List<FavoriteDto> resultList = favoriteList.stream()
@@ -62,6 +65,8 @@ public class FavoriteService {
   }
 
   public Page<FavoriteDto> searchFavoritePage(FavoriteSearchDto searchDto) {
+    //todo need to update
+    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
     Predicate predicate = getFavoritePredicate(searchDto);
     Pageable pageable = getPageable(searchDto, FavoriteSortKey.sortKeyMap);
     final QFavorite qFavorite = QFavorite.favorite;
@@ -83,5 +88,12 @@ public class FavoriteService {
     return query.from(qFavorite)
         .where(predicate)
         .fetch();
+  }
+
+  public void disableFavorite(String id) {
+    Favorite favorite = entityValidationService.validateFavorite(id);
+    if (Objects.nonNull(favorite)) {
+      favorite.setEnabled(false);
+    }
   }
 }
