@@ -454,6 +454,7 @@
 	<parameter name="investigationRadiologyList" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="investigationFindingsList" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="noteOrExamination" class="java.lang.String"/>
+	<parameter name="referredDepartment" class="java.lang.String"/>
 	<queryString language="SQL">
 		<![CDATA[select * from address]]>
 	</queryString>
@@ -716,7 +717,7 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="530">
+		<band height="483">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<componentElement>
 				<reportElement positionType="Float" x="300" y="52" width="251" height="140" uuid="efc8a363-9b3a-476c-898a-7e1091563263">
@@ -782,14 +783,14 @@
 				<text><![CDATA[x]]></text>
 			</staticText>
 			<componentElement>
-				<reportElement positionType="Float" x="1" y="33" width="279" height="30" uuid="e8917f6e-61fe-4754-a913-fad15fea4f82">
+				<reportElement positionType="Float" x="1" y="30" width="279" height="30" isRemoveLineWhenBlank="true" uuid="e8917f6e-61fe-4754-a913-fad15fea4f82">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 2_TH"/>
 					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 2_CH"/>
 					<property name="com.jaspersoft.studio.table.style.detail" value="Table 2_TD"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
 					<datasetRun subDataset="pastHistories" uuid="f3606b42-eaad-49a5-a5ef-9adea5925a72">
 						<dataSourceExpression><![CDATA[$P{pastHistoryList}]]></dataSourceExpression>
 					</datasetRun>
@@ -798,7 +799,7 @@
 							<property name="com.jaspersoft.studio.unit.height" value="px"/>
 							<staticText>
 								<reportElement x="0" y="0" width="250" height="15" uuid="7a7745f6-587d-443f-8d52-8a2a24f5600a"/>
-								<textElement verticalAlignment="Middle">
+								<textElement verticalAlignment="Bottom">
 									<font isBold="true"/>
 								</textElement>
 								<text><![CDATA[Past History]]></text>
@@ -816,14 +817,14 @@
 				</jr:table>
 			</componentElement>
 			<componentElement>
-				<reportElement positionType="Float" x="1" y="1" width="279" height="30" uuid="8a8ce85d-ea03-4026-b9d8-292e05e7a2cd">
+				<reportElement positionType="Float" x="1" y="1" width="279" height="27" isRemoveLineWhenBlank="true" uuid="8a8ce85d-ea03-4026-b9d8-292e05e7a2cd">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 					<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
 					<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
 					<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
 					<datasetRun subDataset="Dataset1" uuid="83881e87-603d-42d7-b10d-02adf0802c2d">
 						<dataSourceExpression><![CDATA[$P{chiefComplaintList}]]></dataSourceExpression>
 					</datasetRun>
@@ -832,7 +833,7 @@
 							<property name="com.jaspersoft.studio.unit.height" value="px"/>
 							<staticText>
 								<reportElement x="0" y="0" width="260" height="15" uuid="8e9b4075-553c-4003-8d6e-450ad6f01af8"/>
-								<textElement verticalAlignment="Middle">
+								<textElement verticalAlignment="Bottom">
 									<font isBold="true"/>
 								</textElement>
 								<text><![CDATA[Chief Complaints]]></text>
@@ -850,14 +851,14 @@
 				</jr:table>
 			</componentElement>
 			<componentElement>
-				<reportElement positionType="Float" x="0" y="65" width="280" height="40" uuid="e900d9b5-af81-48a2-84cd-7628e351f1a5">
+				<reportElement positionType="Float" x="0" y="62" width="280" height="30" isRemoveLineWhenBlank="true" uuid="e900d9b5-af81-48a2-84cd-7628e351f1a5">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 3_TH"/>
 					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 3_CH"/>
 					<property name="com.jaspersoft.studio.table.style.detail" value="Table 3_TD"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
 					<datasetRun subDataset="chronicDiseaseListDataset" uuid="c5708d11-28bd-40a9-8303-2572e992276b">
 						<dataSourceExpression><![CDATA[$P{chronicDiseaseList}]]></dataSourceExpression>
 					</datasetRun>
@@ -866,7 +867,7 @@
 							<property name="com.jaspersoft.studio.unit.height" value="px"/>
 							<staticText>
 								<reportElement x="0" y="0" width="261" height="15" uuid="f464f8da-02d9-4f05-bf1b-bb4a45e4d49e"/>
-								<textElement verticalAlignment="Middle">
+								<textElement verticalAlignment="Bottom">
 									<font isBold="true"/>
 								</textElement>
 								<text><![CDATA[Chronic Disease]]></text>
@@ -886,14 +887,14 @@
 				</jr:table>
 			</componentElement>
 			<componentElement>
-				<reportElement positionType="Float" x="0" y="107" width="280" height="40" uuid="44f75c97-7456-4309-a465-5f32c36c409a">
+				<reportElement positionType="Float" x="0" y="94" width="280" height="30" isRemoveLineWhenBlank="true" uuid="44f75c97-7456-4309-a465-5f32c36c409a">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 4_TH"/>
 					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 4_CH"/>
 					<property name="com.jaspersoft.studio.table.style.detail" value="Table 4_TD"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
 					<datasetRun subDataset="allergyDataset" uuid="dac7621a-4095-48e7-b316-4c89bd401258">
 						<dataSourceExpression><![CDATA[$P{allergyList}]]></dataSourceExpression>
 					</datasetRun>
@@ -920,14 +921,14 @@
 				</jr:table>
 			</componentElement>
 			<componentElement>
-				<reportElement positionType="Float" x="0" y="308" width="280" height="30" uuid="c2e7f41f-f0a4-414c-bf0a-5355350cbd6b">
+				<reportElement positionType="Float" x="0" y="258" width="280" height="30" isRemoveLineWhenBlank="true" uuid="c2e7f41f-f0a4-414c-bf0a-5355350cbd6b">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 6_TH"/>
 					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 6_CH"/>
 					<property name="com.jaspersoft.studio.table.style.detail" value="Table 6_TD"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
 					<datasetRun subDataset="diagnosisListDataset" uuid="d3528b47-cbd9-48ce-92e3-837b7bfb7ecc">
 						<dataSourceExpression><![CDATA[$P{diagnosisList}]]></dataSourceExpression>
 					</datasetRun>
@@ -954,14 +955,14 @@
 				</jr:table>
 			</componentElement>
 			<componentElement>
-				<reportElement positionType="Float" x="0" y="340" width="279" height="30" uuid="c704b3c9-b471-4002-ba1a-5dda25ff2965">
+				<reportElement positionType="Float" x="0" y="290" width="279" height="30" isRemoveLineWhenBlank="true" uuid="c704b3c9-b471-4002-ba1a-5dda25ff2965">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 7_TH"/>
 					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 7_CH"/>
 					<property name="com.jaspersoft.studio.table.style.detail" value="Table 7_TD"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
 					<datasetRun subDataset="procedureListDataset" uuid="fb05387b-8720-4ea4-a0b4-8359f66a45e8">
 						<dataSourceExpression><![CDATA[$P{procedureList}]]></dataSourceExpression>
 					</datasetRun>
@@ -988,11 +989,11 @@
 				</jr:table>
 			</componentElement>
 			<frame>
-				<reportElement positionType="Float" x="1" y="373" width="548" height="90" uuid="517d4cb0-5682-487f-a065-f00acfbcbacc">
+				<reportElement positionType="Float" x="1" y="321" width="548" height="105" uuid="517d4cb0-5682-487f-a065-f00acfbcbacc">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<staticText>
-					<reportElement x="0" y="3" width="50" height="20" uuid="624b0188-77d7-45d3-bcd5-a75911d89267">
+					<reportElement x="0" y="1" width="50" height="20" uuid="624b0188-77d7-45d3-bcd5-a75911d89267">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -1002,14 +1003,14 @@
 					<text><![CDATA[Disposal]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="61" y="3" width="290" height="20" uuid="f2ab51a4-3d9d-405d-8268-e05156fd4107">
+					<reportElement x="61" y="1" width="290" height="20" uuid="f2ab51a4-3d9d-405d-8268-e05156fd4107">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textElement verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA[$P{disposal}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="0" y="24" width="102" height="20" uuid="07e66530-b475-43d7-9309-b9e167033e47">
+					<reportElement x="0" y="22" width="102" height="20" uuid="07e66530-b475-43d7-9309-b9e167033e47">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -1019,14 +1020,14 @@
 					<text><![CDATA[Referred Hospital]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="113" y="24" width="238" height="20" uuid="ec1c4978-a701-4cf9-b6ce-2889ba75d9ea">
+					<reportElement x="113" y="22" width="238" height="20" uuid="ec1c4978-a701-4cf9-b6ce-2889ba75d9ea">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textElement verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA[$P{referredHospital}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="50" y="3" width="10" height="20" uuid="e608fcfb-1b78-4e27-83fe-403b69b730e4">
+					<reportElement x="50" y="1" width="10" height="20" uuid="e608fcfb-1b78-4e27-83fe-403b69b730e4">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -1036,7 +1037,7 @@
 					<text><![CDATA[:]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="102" y="24" width="10" height="20" uuid="5114bf12-1371-49a7-bdcb-b61af8c1b047">
+					<reportElement x="102" y="22" width="10" height="20" uuid="5114bf12-1371-49a7-bdcb-b61af8c1b047">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -1046,7 +1047,7 @@
 					<text><![CDATA[:]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="1" y="45" width="95" height="20" uuid="b0182dee-c651-4770-86f2-e988a94c80a0">
+					<reportElement x="1" y="43" width="95" height="20" uuid="b0182dee-c651-4770-86f2-e988a94c80a0">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -1056,7 +1057,7 @@
 					<text><![CDATA[Referred Doctor]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="97" y="45" width="10" height="20" uuid="68517f28-4006-4bcd-ba8e-9995f696aa85">
+					<reportElement x="97" y="43" width="10" height="20" uuid="68517f28-4006-4bcd-ba8e-9995f696aa85">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -1066,7 +1067,7 @@
 					<text><![CDATA[:]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="109" y="45" width="242" height="20" uuid="8c6df8d9-1936-48fc-b6d2-4c8b8e0e2d03">
+					<reportElement x="109" y="43" width="242" height="20" uuid="8c6df8d9-1936-48fc-b6d2-4c8b8e0e2d03">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -1074,7 +1075,7 @@
 					<textFieldExpression><![CDATA[$P{referredDoctor}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="3" y="67" width="110" height="20" uuid="66e6c5be-9908-436d-8808-12be10600b15">
+					<reportElement x="1" y="85" width="110" height="20" uuid="66e6c5be-9908-436d-8808-12be10600b15">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -1084,7 +1085,7 @@
 					<text><![CDATA[Note / Examination]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="114" y="67" width="10" height="20" uuid="c8b51b94-e078-42e6-95a1-45b19ad06df2">
+					<reportElement x="112" y="85" width="10" height="20" uuid="c8b51b94-e078-42e6-95a1-45b19ad06df2">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -1094,16 +1095,44 @@
 					<text><![CDATA[:]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="126" y="67" width="237" height="20" uuid="a100541d-3c32-4cf6-b70c-6fa83b74a7f1">
+					<reportElement x="124" y="85" width="237" height="20" uuid="a100541d-3c32-4cf6-b70c-6fa83b74a7f1">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA[$P{noteOrExamination}]]></textFieldExpression>
 				</textField>
+				<staticText>
+					<reportElement x="125" y="64" width="10" height="20" uuid="b0b4869c-cae6-4c3d-b708-6567268d8d80">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="0" y="64" width="125" height="20" uuid="1c3ba3ef-e91f-441b-93d7-29ce4bc79abd">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Referred Department]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="136" y="64" width="242" height="20" uuid="a46d7057-0b28-4a24-910c-23cd7f8b9edc">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$P{referredDepartment}]]></textFieldExpression>
+				</textField>
 			</frame>
 			<componentElement>
-				<reportElement positionType="Float" x="2" y="463" width="278" height="30" uuid="0e9a331f-86ac-4381-93a3-93bbc458e07e">
+				<reportElement positionType="Float" x="2" y="429" width="377" height="30" isRemoveLineWhenBlank="true" uuid="0e9a331f-86ac-4381-93a3-93bbc458e07e">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 8_TH"/>
 					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 8_CH"/>
@@ -1111,15 +1140,15 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
 					<datasetRun subDataset="adviceListDataset" uuid="0246b553-1557-4625-9253-14a0a16ad416">
 						<dataSourceExpression><![CDATA[$P{adviceList}]]></dataSourceExpression>
 					</datasetRun>
-					<jr:column width="270" uuid="26fe0ded-3c4c-44be-983a-b09152165861">
+					<jr:column width="370" uuid="26fe0ded-3c4c-44be-983a-b09152165861">
 						<jr:tableHeader style="Table 8_TH" height="15">
 							<property name="com.jaspersoft.studio.unit.height" value="px"/>
 							<staticText>
-								<reportElement x="0" y="0" width="270" height="15" uuid="76b8b1b2-d11e-4b66-8938-21197db302c9"/>
+								<reportElement x="0" y="0" width="370" height="15" uuid="76b8b1b2-d11e-4b66-8938-21197db302c9"/>
 								<textElement verticalAlignment="Middle">
 									<font isBold="true"/>
 								</textElement>
@@ -1129,7 +1158,7 @@
 						<jr:detailCell style="Table 8_TD" height="15">
 							<property name="com.jaspersoft.studio.unit.height" value="px"/>
 							<textField>
-								<reportElement x="0" y="0" width="270" height="15" uuid="7d8a9b90-fa9e-45dd-a58c-c8af1cdcb306">
+								<reportElement x="0" y="0" width="370" height="15" uuid="7d8a9b90-fa9e-45dd-a58c-c8af1cdcb306">
 									<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 								</reportElement>
 								<textElement verticalAlignment="Middle"/>
@@ -1140,11 +1169,11 @@
 				</jr:table>
 			</componentElement>
 			<frame>
-				<reportElement positionType="Float" x="1" y="496" width="539" height="30" uuid="619d6e1c-81b4-4488-a208-b21b0fb02314">
+				<reportElement positionType="Float" x="1" y="461" width="539" height="20" uuid="619d6e1c-81b4-4488-a208-b21b0fb02314">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<staticText>
-					<reportElement x="2" y="3" width="85" height="20" uuid="fc3cda92-6767-4f93-bedb-6b2685df9ebb">
+					<reportElement x="2" y="1" width="85" height="20" uuid="fc3cda92-6767-4f93-bedb-6b2685df9ebb">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -1154,7 +1183,7 @@
 					<text><![CDATA[Next Followup]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="87" y="3" width="10" height="20" uuid="12a66a50-a4b8-4f9e-8cd7-f174bd6d361d">
+					<reportElement x="87" y="1" width="10" height="20" uuid="12a66a50-a4b8-4f9e-8cd7-f174bd6d361d">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -1164,7 +1193,7 @@
 					<text><![CDATA[:]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="97" y="3" width="150" height="20" uuid="b739e62e-c550-419b-b877-9c8699f2c2a6">
+					<reportElement x="97" y="1" width="150" height="20" uuid="b739e62e-c550-419b-b877-9c8699f2c2a6">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
@@ -1173,7 +1202,7 @@
 				</textField>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="0" y="149" width="290" height="40" uuid="293fd784-9584-4fc6-8d4b-ab9f6b21964a">
+				<reportElement positionType="Float" x="0" y="126" width="290" height="35" uuid="293fd784-9584-4fc6-8d4b-ab9f6b21964a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -1196,14 +1225,14 @@
 				</textField>
 			</frame>
 			<componentElement>
-				<reportElement positionType="Float" x="1" y="191" width="278" height="40" uuid="5c9cb0ca-fa6e-4ff7-aff8-9079c1353089">
+				<reportElement positionType="Float" x="1" y="162" width="278" height="30" isRemoveLineWhenBlank="true" uuid="5c9cb0ca-fa6e-4ff7-aff8-9079c1353089">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 5_TH"/>
 					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 5_CH"/>
 					<property name="com.jaspersoft.studio.table.style.detail" value="Table 5_TD"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
 					<datasetRun subDataset="investigationPathologyListDataset" uuid="94d748d9-8039-4599-871f-09c4d252ca08">
 						<dataSourceExpression><![CDATA[$P{investigationPathologyList}]]></dataSourceExpression>
 					</datasetRun>
@@ -1212,7 +1241,7 @@
 							<property name="com.jaspersoft.studio.unit.height" value="px"/>
 							<staticText>
 								<reportElement x="0" y="0" width="278" height="15" uuid="aece0dab-55f6-47ef-a8cc-ee70b5ede632"/>
-								<textElement verticalAlignment="Middle">
+								<textElement verticalAlignment="Bottom">
 									<font isBold="true"/>
 								</textElement>
 								<text><![CDATA[Investigation - Pathology]]></text>
@@ -1230,14 +1259,14 @@
 				</jr:table>
 			</componentElement>
 			<componentElement>
-				<reportElement positionType="Float" x="1" y="233" width="279" height="40" uuid="97335a11-702a-4d23-90bf-b1f865a13b2b">
+				<reportElement positionType="Float" x="1" y="194" width="279" height="30" isRemoveLineWhenBlank="true" uuid="97335a11-702a-4d23-90bf-b1f865a13b2b">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 10_TH"/>
 					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 10_CH"/>
 					<property name="com.jaspersoft.studio.table.style.detail" value="Table 10_TD"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
 					<datasetRun subDataset="investigationFindingsListDataset" uuid="3cf08a13-d979-4bb3-b864-ab3d764520b1">
 						<dataSourceExpression><![CDATA[$P{investigationRadiologyList}]]></dataSourceExpression>
 					</datasetRun>
@@ -1246,7 +1275,7 @@
 							<property name="com.jaspersoft.studio.unit.height" value="px"/>
 							<staticText>
 								<reportElement x="0" y="0" width="270" height="15" uuid="9226e1c6-e2cd-41ce-9349-7952b7b7a6e3"/>
-								<textElement verticalAlignment="Middle">
+								<textElement verticalAlignment="Bottom">
 									<font isBold="true"/>
 								</textElement>
 								<text><![CDATA[Investigation - Radiology & Imaging]]></text>
@@ -1264,14 +1293,14 @@
 				</jr:table>
 			</componentElement>
 			<componentElement>
-				<reportElement positionType="Float" x="0" y="276" width="279" height="30" uuid="95c6e0d4-165e-47ce-8e29-7299ed5606d3">
+				<reportElement positionType="Float" x="0" y="226" width="279" height="30" isRemoveLineWhenBlank="true" uuid="95c6e0d4-165e-47ce-8e29-7299ed5606d3">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 11_TH"/>
 					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 11_CH"/>
 					<property name="com.jaspersoft.studio.table.style.detail" value="Table 11_TD"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
 					<datasetRun subDataset="investigationFindingsListDataset" uuid="f8ebbb87-0456-4a9e-b4ca-a9c7683901c1">
 						<dataSourceExpression><![CDATA[$P{investigationFindingsList}]]></dataSourceExpression>
 					</datasetRun>
@@ -1288,7 +1317,7 @@
 						</jr:tableHeader>
 						<jr:detailCell style="Table 11_TD" height="15">
 							<property name="com.jaspersoft.studio.unit.height" value="px"/>
-							<textField>
+							<textField isBlankWhenNull="true">
 								<reportElement x="0" y="0" width="270" height="15" uuid="50a023b7-8420-450a-b2c8-7c4305a03c01"/>
 								<textElement verticalAlignment="Middle"/>
 								<textFieldExpression><![CDATA[$F{investigationFindingNote}]]></textFieldExpression>
@@ -1331,11 +1360,11 @@
 			</staticText>
 		</band>
 	</pageFooter>
-	<summary>
-		<band height="150">
+	<lastPageFooter>
+		<band height="100">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField isBlankWhenNull="true">
-				<reportElement x="350" y="10" width="182" height="20" uuid="a05b1983-68ef-4abe-8c04-88a71e8376db">
+				<reportElement x="352" y="10" width="182" height="20" uuid="a05b1983-68ef-4abe-8c04-88a71e8376db">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -1344,7 +1373,7 @@
 				<textFieldExpression><![CDATA[$P{doctorName}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="352" y="31" width="180" height="20" uuid="1c878ee6-63dc-4d1c-87f1-8029a84bb1d3">
+				<reportElement x="354" y="31" width="180" height="20" uuid="1c878ee6-63dc-4d1c-87f1-8029a84bb1d3">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -1353,18 +1382,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{doctorDegree1}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="351" y="75" width="180" height="20" uuid="e77ff573-c53d-4b29-b14a-f0318e590ad6">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement verticalAlignment="Middle">
-					<font size="12"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{doctorChamber}]]></textFieldExpression>
-			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement x="350" y="52" width="200" height="20" uuid="3d31106d-0695-4046-b17e-c875c98115c3">
+				<reportElement x="352" y="52" width="200" height="20" uuid="3d31106d-0695-4046-b17e-c875c98115c3">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -1373,6 +1392,16 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Department of "+$P{doctorDepartments}]]></textFieldExpression>
 			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="353" y="75" width="180" height="20" uuid="e77ff573-c53d-4b29-b14a-f0318e590ad6">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{doctorChamber}]]></textFieldExpression>
+			</textField>
 		</band>
-	</summary>
+	</lastPageFooter>
 </jasperReport>
