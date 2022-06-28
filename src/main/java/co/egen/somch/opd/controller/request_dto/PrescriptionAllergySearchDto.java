@@ -36,6 +36,7 @@ public class PrescriptionAllergySearchDto extends SearchDto {
   private String doctorId;
   private String allergyId;
   private String allergyName;
+  private String opdLookupDetailNcId; //lookupDetail
   private String allergySeverityId;
   private String allergySeverityName;
   @Enumerated(EnumType.STRING)

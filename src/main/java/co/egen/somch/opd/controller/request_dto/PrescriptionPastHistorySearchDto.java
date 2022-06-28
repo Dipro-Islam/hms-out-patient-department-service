@@ -22,6 +22,7 @@ public class PrescriptionPastHistorySearchDto extends SearchDto {
   private String admissionId;
   private String pastHistoryId; //lookup
   private String pastHistory; //lookup
+  private String opdLookupDetailNcId; //lookupDetail
   private Double duration;
   private String durationUnitId; //lookup
   private String durationUnitName; //lookup

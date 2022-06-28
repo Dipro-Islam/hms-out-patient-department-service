@@ -61,6 +61,9 @@ public class PrescriptionMedication extends Auditable {
   @Column(name = "item_name")
   private String itemName;//lookup todo need to remove
 
+  @Column(name = "opd_lookup_detail_nc_id")
+  private String opdLookupDetailNcId; //lookupDetail
+
   @Column(name = "medicine_pack_type_id")
   private String medicinePackTypeId;
 

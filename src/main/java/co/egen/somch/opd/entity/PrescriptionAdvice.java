@@ -42,4 +42,7 @@ public class PrescriptionAdvice extends Auditable {
 
   @Column(name = "advice_name")
   private String adviceName; //lookup
+
+  @Column(name = "opd_lookup_detail_nc_id")
+  private String opdLookupDetailNcId; //lookupDetail
 }

@@ -30,6 +30,9 @@ public class PrescriptionProcedurePredicateService {
     if (!StringUtils.isEmpty(searchDto.getProcedureName())) {
       builder.and(procedure.procedureName.containsIgnoreCase(searchDto.getProcedureName()));
     }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
+      builder.and(procedure.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
+    }
     if (Objects.nonNull(searchDto.getCreatedDateFrom()) && Objects.nonNull(searchDto.getCreatedDateTo())) {
       LocalDateTime startOfDay = LocalDateTime.of(searchDto.getCreatedDateFrom(), LocalTime.MIN);
       LocalDateTime endOfDay = LocalDateTime.of(searchDto.getCreatedDateTo(), LocalTime.MAX);

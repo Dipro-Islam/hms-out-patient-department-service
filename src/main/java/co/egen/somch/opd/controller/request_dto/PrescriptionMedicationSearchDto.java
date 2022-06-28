@@ -22,6 +22,7 @@ public class PrescriptionMedicationSearchDto extends SearchDto {
   private String admissionId;
   private String itemId;
   private String itemName;
+  private String opdLookupDetailNcId; //lookupDetail
   private String medicinePackTypeId;
   private String medicinePackTypeName;
   private String genericId;

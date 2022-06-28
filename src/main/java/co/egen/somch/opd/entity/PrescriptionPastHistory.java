@@ -43,6 +43,9 @@ public class PrescriptionPastHistory extends Auditable {
   @Column(name = "past_history")
   private String pastHistory; //lookup
 
+  @Column(name = "opd_lookup_detail_nc_id")
+  private String opdLookupDetailNcId; //lookupDetail
+
   @Column(name = "duration")
   private Double duration;
 

@@ -48,6 +48,9 @@ public class PrescriptionAllergyPredicateService {
     if (!StringUtils.isEmpty(searchDto.getAllergyName())) {
       builder.and(prescriptionAllergy.allergyName.containsIgnoreCase(searchDto.getAllergyName()));
     }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
+      builder.and(prescriptionAllergy.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
+    }
     if (!StringUtils.isEmpty(searchDto.getAllergySeverityId())) {
       builder.and(prescriptionAllergy.allergySeverityId.eq(searchDto.getAllergySeverityId()));
     }

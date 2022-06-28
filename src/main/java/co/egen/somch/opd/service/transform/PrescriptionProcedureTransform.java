@@ -24,6 +24,7 @@ public class PrescriptionProcedureTransform {
         .admissionId(procedureDto.getAdmissionId())
         .procedureId(procedureDto.getProcedureId())
         .procedureName(procedureDto.getProcedureName())
+        .opdLookupDetailNcId(procedureDto.getOpdLookupDetailNcId())
         .build();
   }
 
@@ -42,6 +43,7 @@ public class PrescriptionProcedureTransform {
         .admissionId(procedure.getAdmissionId())
         .procedureId(procedure.getProcedureId())
         .procedureName(procedure.getProcedureName())
+        .opdLookupDetailNcId(procedure.getOpdLookupDetailNcId())
         .createdDate(procedure.getCreatedDate())
         .lastModifiedDate(procedure.getLastModifiedDate())
         .build();

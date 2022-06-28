@@ -30,6 +30,9 @@ public class PrescriptionChiefComplaintPredicateService {
     if (!StringUtils.isEmpty(searchDto.getChiefComplaint())) {
       builder.and(chiefComplaint.chiefComplaint.containsIgnoreCase(searchDto.getChiefComplaint()));
     }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
+      builder.and(chiefComplaint.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
+    }
     if (Objects.nonNull(searchDto.getDuration())) {
       builder.and(chiefComplaint.duration.eq(searchDto.getDuration()));
     }

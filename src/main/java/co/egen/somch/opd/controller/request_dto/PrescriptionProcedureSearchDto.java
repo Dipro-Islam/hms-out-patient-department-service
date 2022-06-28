@@ -22,6 +22,7 @@ public class PrescriptionProcedureSearchDto extends SearchDto {
   private String admissionId;
   private String procedureId; //lookup
   private String procedureName; //lookup
+  private String opdLookupDetailNcId; //lookupDetail
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDate createdDateFrom;
