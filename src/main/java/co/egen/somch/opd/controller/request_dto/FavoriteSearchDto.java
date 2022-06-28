@@ -20,6 +20,7 @@ public class FavoriteSearchDto extends SearchDto {
   private String doctorId;
   private String departmentId;
   private String favouriteItemName;
+  private String opdLookupDetailNcId; //lookupDetail
   @NonNull
   private List<FavoriteType> favoriteEnumTypeList;
 }
