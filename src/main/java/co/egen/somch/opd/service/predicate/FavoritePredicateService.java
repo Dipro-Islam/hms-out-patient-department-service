@@ -25,6 +25,9 @@ public class FavoritePredicateService {
           "%" + searchDto.getFavouriteItemName().toLowerCase() + "%"
       ));
     }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
+      builder.and(favorite.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
+    }
     if (!CollectionUtils.isEmpty(searchDto.getFavoriteEnumTypeList())) {
       builder.and(favorite.favoriteType.in(searchDto.getFavoriteEnumTypeList()));
     }

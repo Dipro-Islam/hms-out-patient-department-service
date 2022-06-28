@@ -125,9 +125,11 @@ public class PrescriptionReportService {
     params.put("chiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList()));
     params.put("chronicDiseaseList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChronicDiseaseDtoList()));
     params.put("diagnosisList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionDiagnosisDtoList()));
+    //todo add radiology or pathology
     params.put("investigationPathologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList()));
     params.put("investigationRadiologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList()));
-    params.put("investigationFindingsList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList()));
+    params.put("investigationFindingsList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList()
+        .stream().map(prescriptionInvestigationDto -> prescriptionInvestigationDto.getInvestigationFindingNote()).collect(Collectors.toList())));
     params.put("pastHistoryList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionPastHistoryDtoList()));
     params.put("procedureList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionProcedureDtoList()));
 
@@ -301,5 +303,8 @@ public class PrescriptionReportService {
     return null;
   }
 
+  private String capitalizeSentenceCase(String str) {
+    return str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase();
+  }
 
 }
