@@ -58,13 +58,13 @@ public class PrescriptionReportService {
 
     String age = "";
     if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear() > 0) {
-      age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear() + " y ";
+      age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear() + " Y ";
     }
     if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth() > 0) {
-      age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth() + " m ";
+      age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth() + " M ";
     }
     if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay() > 0) {
-      age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay() + " d ";
+      age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay() + " D ";
     }
     params.put("age", age);
 
@@ -136,7 +136,9 @@ public class PrescriptionReportService {
     //todo add radiology or pathology
     params.put("investigationPathologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList()));
     params.put("investigationRadiologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList()));
-    params.put("investigationFindingsList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList()));
+    params.put("investigationFindingsList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream().filter(
+        prescriptionInvestigationDto -> Objects.nonNull(prescriptionInvestigationDto.getInvestigationFindingNote())
+    ).collect(Collectors.toList())));
     params.put("pastHistoryList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionPastHistoryDtoList().stream()
         .map(prescriptionPastHistoryDto ->
             prescriptionPastHistoryDto.setDurationUnitName(
