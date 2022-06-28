@@ -26,6 +26,9 @@ public class OpdLookupDetailPredicateService {
         builder.or(qLookupDetail.lookupEnumKey.eq(OpdLookupEnum.valueOf(searchTerm)));
       }
     }
+    if (!StringUtils.isEmpty(lookupDetailSearchDto.getOpdLookupDetailNcId())) {
+      builder.and(qLookupDetail.opdLookupDetailNcId.eq(lookupDetailSearchDto.getOpdLookupDetailNcId()));
+    }
     builder.and(qLookupDetail.enabled.eq(true));
     return builder;
   }
@@ -39,6 +42,9 @@ public class OpdLookupDetailPredicateService {
     }
     if (null != lookupDetailSearchDto.getLookupEnumKeyList() && !lookupDetailSearchDto.getLookupEnumKeyList().isEmpty()) {
       builder.and(qLookupDetail.lookupEnumKey.in(lookupDetailSearchDto.getLookupEnumKeyList()));
+    }
+    if (!StringUtils.isEmpty(lookupDetailSearchDto.getOpdLookupDetailNcId())) {
+      builder.and(qLookupDetail.opdLookupDetailNcId.eq(lookupDetailSearchDto.getOpdLookupDetailNcId()));
     }
     builder.and(qLookupDetail.enabled.eq(true));
     return builder;
