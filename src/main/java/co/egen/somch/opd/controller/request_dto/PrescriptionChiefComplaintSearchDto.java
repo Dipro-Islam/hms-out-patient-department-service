@@ -22,6 +22,7 @@ public class PrescriptionChiefComplaintSearchDto extends SearchDto {
   private String admissionId;
   private String chiefComplaintId; //lookup
   private String chiefComplaint; //lookup
+  private String opdLookupDetailNcId; //lookupDetail
   private Double duration;
   private String durationUnitId; //lookup
   private String durationUnitName; //lookup

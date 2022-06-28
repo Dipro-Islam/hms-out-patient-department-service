@@ -66,6 +66,9 @@ public class PrescriptionAllergy extends Auditable {
   @Column(name = "allergy_name")
   private String allergyName;
 
+  @Column(name = "opd_lookup_detail_nc_id")
+  private String opdLookupDetailNcId; //lookupDetail
+
   @Column(name = "allergy_severity_id")
   private String allergySeverityId;//lookup
 

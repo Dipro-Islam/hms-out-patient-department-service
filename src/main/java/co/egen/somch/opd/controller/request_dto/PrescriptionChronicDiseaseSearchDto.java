@@ -26,6 +26,7 @@ public class PrescriptionChronicDiseaseSearchDto extends SearchDto {
   private String admissionId;
   private String chronicDiseaseId; //lookup
   private String chronicDiseaseName; //lookup
+  private String opdLookupDetailNcId; //lookupDetail
   private String chronicDiseaseSeverityId; //lookup
   private String chronicDiseaseSeverityName; //lookup
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)

@@ -21,6 +21,7 @@ public class PrescriptionAdviceTransform {
         .prescriptionNcId(prescription.getPrescriptionNcId())
         .adviceId(prescriptionAdviceDto.getAdviceId())
         .adviceName(prescriptionAdviceDto.getAdviceName())
+        .opdLookupDetailNcId(prescriptionAdviceDto.getOpdLookupDetailNcId())
         .build();
   }
 
@@ -39,6 +40,7 @@ public class PrescriptionAdviceTransform {
         .admissionId(advice.getAdmissionId())
         .adviceId(advice.getAdviceId())
         .adviceName(advice.getAdviceName())
+        .opdLookupDetailNcId(advice.getOpdLookupDetailNcId())
         .createdDate(advice.getCreatedDate())
         .lastModifiedDate(advice.getLastModifiedDate())
         .build();

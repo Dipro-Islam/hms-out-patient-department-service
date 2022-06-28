@@ -31,8 +31,9 @@ public class PrescriptionInvestigationSearchDto extends SearchDto {
   private String admissionId;
   private String investigationId; //lookup
   private String investigationName; //lookup
-  private String investigationFindingId; //lookup
-  private String investigationFindingName; //lookup
+  private String opdLookupDetailNcId; //lookupDetail
+//  private String investigationFindingId; //lookup
+//  private String investigationFindingName; //lookup
   private String investigationFindingNote;
   @NonNull
   @Enumerated(EnumType.STRING)

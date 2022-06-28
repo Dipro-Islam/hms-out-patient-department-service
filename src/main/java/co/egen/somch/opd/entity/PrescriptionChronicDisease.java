@@ -55,6 +55,9 @@ public class PrescriptionChronicDisease extends Auditable {
   @Column(name = "chronic_disease_name")
   private String chronicDiseaseName; //lookup
 
+  @Column(name = "opd_lookup_detail_nc_id")
+  private String opdLookupDetailNcId; //lookupDetail
+
   @Column(name = "chronic_disease_severity_id")
   private String chronicDiseaseSeverityId; //lookup
 
