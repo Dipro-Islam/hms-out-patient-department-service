@@ -248,11 +248,25 @@ public class PrescriptionReportService {
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
-  @Getter
-  @Setter
   public static class ResponseMedicationDose {
     String medication;
     String dose;
+
+    public String getMedication() {
+      return medication;
+    }
+
+    public void setMedication(String medication) {
+      this.medication = medication;
+    }
+
+    public String getDose() {
+      return dose;
+    }
+
+    public void setDose(String dose) {
+      this.dose = dose;
+    }
   }
 
 

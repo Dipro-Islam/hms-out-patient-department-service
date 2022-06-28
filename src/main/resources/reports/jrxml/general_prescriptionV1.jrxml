@@ -225,9 +225,10 @@
 		<queryString>
 			<![CDATA[]]>
 		</queryString>
-		<field name="prescribedByName" class="java.lang.String"/>
+		<field name="medication" class="java.lang.String"/>
+		<field name="dose" class="java.lang.String"/>
 		<variable name="serialNo" class="java.lang.Integer" calculation="Count">
-			<variableExpression><![CDATA[$F{prescribedByName}]]></variableExpression>
+			<variableExpression><![CDATA[$F{medication}]]></variableExpression>
 		</variable>
 	</subDataset>
 	<subDataset name="pastHistories" uuid="50fbfc82-76be-49e0-974a-ad4a65cea481">
@@ -584,7 +585,7 @@
 		<band height="550">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<componentElement>
-				<reportElement x="300" y="52" width="251" height="140" uuid="efc8a363-9b3a-476c-898a-7e1091563263">
+				<reportElement positionType="Float" x="300" y="52" width="251" height="140" uuid="efc8a363-9b3a-476c-898a-7e1091563263">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 1_TH"/>
 					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 1_CH"/>
@@ -596,9 +597,10 @@
 					</datasetRun>
 					<jr:column width="40" uuid="1611155f-6626-44d4-8694-95da2585a2c3">
 						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
-						<jr:detailCell style="Table 1_TD" height="30">
+						<jr:detailCell style="Table 1_TD" height="40">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
 							<textField>
-								<reportElement x="0" y="0" width="40" height="30" uuid="d6e4129f-731a-4600-bf15-8d2de1bc91a2">
+								<reportElement x="0" y="0" width="40" height="40" uuid="d6e4129f-731a-4600-bf15-8d2de1bc91a2">
 									<property name="com.jaspersoft.studio.unit.height" value="px"/>
 								</reportElement>
 								<textElement textAlignment="Center" verticalAlignment="Middle"/>
@@ -606,15 +608,15 @@
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="200" uuid="c8c3fdd0-80ad-4dd2-8cf0-1eb5721523b6">
+					<jr:column width="211" uuid="c8c3fdd0-80ad-4dd2-8cf0-1eb5721523b6">
 						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
-						<jr:detailCell style="Table 1_TD" height="30">
-							<textField>
-								<reportElement x="0" y="0" width="200" height="30" uuid="aa431d25-aada-4e5b-a44d-083cd4b0283a">
+						<jr:detailCell style="Table 1_TD" height="40">
+							<textField textAdjust="StretchHeight">
+								<reportElement x="0" y="0" width="211" height="40" uuid="aa431d25-aada-4e5b-a44d-083cd4b0283a">
 									<property name="com.jaspersoft.studio.unit.height" value="px"/>
 								</reportElement>
 								<textElement verticalAlignment="Middle"/>
-								<textFieldExpression><![CDATA[$F{prescribedByName}]]></textFieldExpression>
+								<textFieldExpression><![CDATA[$F{medication} +" [Iv] "+$F{dose}]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
 					</jr:column>
