@@ -7,6 +7,7 @@ import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.opd_service.HeightType;
 import co.egen.somch.common.enums.opd_service.MedicationType;
+import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.proxy.registration_service.dto.EmployeeDepartmentProjection;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
@@ -111,12 +112,12 @@ public class PrescriptionReportService {
     params.put("doctorChamber", "SOMCH");
     params.put("departmentName", prescriptionDto.getDepartmentName());
     params.put("prescriptionId", prescriptionDto.getPrescriptionNcId());
-    params.put("visitDateTime", prescriptionDto.getPrescriptionDate().toString());
+    params.put("visitDateTime", DateUtility.getStringFromDateTime(prescriptionDto.getPrescriptionDate(), "dd/MM/yyyy hh:mm a"));
 
     params.put("adviceList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAdviceDtoList()));
     Optional.ofNullable(getVitalFormattedText(prescriptionDto.getPrescriptionVitalDtoList()))
         .ifPresent(itm -> {
-          params.put("vitalPart1", itm.get("part1"));
+          params.put("vitalPart1", itm.get("part1").concat(", ").concat(itm.get("part2")));
           params.put("vitalPart2", itm.get("part2"));
         });
     params.put("vitalList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionVitalDtoList()));
@@ -124,7 +125,9 @@ public class PrescriptionReportService {
     params.put("chiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList()));
     params.put("chronicDiseaseList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChronicDiseaseDtoList()));
     params.put("diagnosisList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionDiagnosisDtoList()));
-    params.put("investigationList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList()));
+    params.put("investigationPathologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList()));
+    params.put("investigationRadiologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList()));
+    params.put("investigationFindingsList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList()));
     params.put("pastHistoryList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionPastHistoryDtoList()));
     params.put("procedureList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionProcedureDtoList()));
 
@@ -239,7 +242,7 @@ public class PrescriptionReportService {
       }
     }
 
-    params.put("medicationDoseList", new JRBeanCollectionDataSource(medicationDoseList));
+    params.put("medicinesList", new JRBeanCollectionDataSource(medicationDoseList));
 
 
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
