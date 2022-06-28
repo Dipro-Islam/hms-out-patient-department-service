@@ -147,7 +147,9 @@ public class PrescriptionReportService {
         //todo add radiology or pathology
         params.put("investigationPathologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList()));
         params.put("investigationRadiologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList()));
-        params.put("investigationFindingsList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList()));
+        params.put("investigationFindingsList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+                .filter(itm-> itm.getInvestigationFindingNote()!=null)
+                .collect(Collectors.toList())));
         params.put("pastHistoryList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionPastHistoryDtoList().stream()
                 .map(prescriptionPastHistoryDto -> {
                     Optional.ofNullable(prescriptionPastHistoryDto.getDuration())
