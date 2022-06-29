@@ -56,6 +56,9 @@ public class PrescriptionDose extends Auditable {
   @Column(name = "dosage_name")
   private String dosageName;
 
+  @Column(name = "opd_lookup_detail_nc_id")
+  private String opdLookupDetailNcId; //lookupDetail
+
   @Column(name = "dosage_quantity")
   private String dosageQuantity;
 

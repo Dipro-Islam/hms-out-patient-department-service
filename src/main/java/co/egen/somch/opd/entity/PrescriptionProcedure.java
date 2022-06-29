@@ -43,4 +43,6 @@ public class PrescriptionProcedure extends Auditable {
   @Column(name = "procedure_name")
   private String procedureName; //lookup
 
+  @Column(name = "opd_lookup_detail_nc_id")
+  private String opdLookupDetailNcId; //lookupDetail
 }

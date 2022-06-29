@@ -30,6 +30,9 @@ public class PrescriptionMedicationPredicateService {
     if (!StringUtils.isEmpty(searchDto.getItemName())) {
       builder.and(medication.itemName.containsIgnoreCase(searchDto.getItemName()));
     }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
+      builder.and(medication.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
+    }
     if (!StringUtils.isEmpty(searchDto.getMedicinePackTypeId())) {
       builder.and(medication.medicinePackTypeId.eq(searchDto.getMedicinePackTypeId()));
     }

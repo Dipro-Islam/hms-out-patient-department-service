@@ -26,6 +26,7 @@ public class PrescriptionDiagnosisSearchDto extends SearchDto {
   private String admissionId;
   private String diagnosisId; //lookup
   private String diagnosis; //lookup
+  private String opdLookupDetailNcId; //lookupDetail
   @NonNull
   @Enumerated(EnumType.STRING)
   private DiagnosisType diagnosisType;

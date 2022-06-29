@@ -30,6 +30,9 @@ public class PrescriptionDiagnosisPredicateService {
     if (!StringUtils.isEmpty(searchDto.getDiagnosis())) {
       builder.and(diagnosis.diagnosis.containsIgnoreCase(searchDto.getDiagnosis()));
     }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
+      builder.and(diagnosis.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
+    }
     if (Objects.nonNull(searchDto.getDiagnosisType())) {
       builder.and(diagnosis.diagnosisType.eq(searchDto.getDiagnosisType()));
     }

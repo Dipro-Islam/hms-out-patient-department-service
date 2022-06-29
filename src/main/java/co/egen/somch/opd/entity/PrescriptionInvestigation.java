@@ -20,7 +20,7 @@ import javax.persistence.*;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PrescriptionInvestigation extends Auditable {
-
+  //todo add radiology or pathology
   @Id
   @GeneratedValue(generator = "uuid")
   @GenericGenerator(name = "uuid", strategy = "uuid2")
@@ -57,11 +57,14 @@ public class PrescriptionInvestigation extends Auditable {
   @Column(name = "investigation_name")
   private String investigationName; //lookup
 
-  @Column(name = "investigation_finding_id")
-  private String investigationFindingId; //lookup
+  @Column(name = "opd_lookup_detail_nc_id")
+  private String opdLookupDetailNcId; //lookupDetail
 
-  @Column(name = "investigation_finding_name")
-  private String investigationFindingName; //lookup
+//  @Column(name = "investigation_finding_id")
+//  private String investigationFindingId; //lookup
+//
+//  @Column(name = "investigation_finding_name")
+//  private String investigationFindingName; //lookup
 
   @Column(name = "investigation_finding_note")
   private String investigationFindingNote;

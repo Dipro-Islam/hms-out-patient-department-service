@@ -30,7 +30,9 @@ public class PrescriptionAdvicePredicateService {
     if (!StringUtils.isEmpty(searchDto.getAdviceName())) {
       builder.and(prescriptionAdvice.adviceName.containsIgnoreCase(searchDto.getAdviceName()));
     }
-
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
+      builder.and(prescriptionAdvice.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
+    }
     if (Objects.nonNull(searchDto.getCreatedDateFrom()) && Objects.nonNull(searchDto.getCreatedDateTo())) {
       LocalDateTime startOfDay = LocalDateTime.of(searchDto.getCreatedDateFrom(), LocalTime.MIN);
       LocalDateTime endOfDay = LocalDateTime.of(searchDto.getCreatedDateTo(), LocalTime.MAX);
