@@ -58,13 +58,13 @@ public class PrescriptionReportService {
 
         String age = "";
         if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear() > 0) {
-            age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear() + " y ";
+            age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear() + " Y ";
         }
         if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth() > 0) {
-            age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth() + " m ";
+            age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth() + " M ";
         }
         if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay() > 0) {
-            age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay() + " d ";
+            age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay() + " D ";
         }
         params.put("age", age);
 
@@ -124,6 +124,7 @@ public class PrescriptionReportService {
         params.put("allergyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAllergyDtoList()));
         params.put("chiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList().stream()
                 .map(prescriptionChiefComplaintDto -> {
+                  prescriptionChiefComplaintDto.setChiefComplaint(capitalizeSentenceCase(prescriptionChiefComplaintDto.getChiefComplaint()));
                     Optional.ofNullable(prescriptionChiefComplaintDto.getDuration())
                             .ifPresent(itm -> {
                                 prescriptionChiefComplaintDto.setDurationUnitName(
@@ -134,6 +135,7 @@ public class PrescriptionReportService {
                 }).collect(Collectors.toList())));
         params.put("chronicDiseaseList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChronicDiseaseDtoList().stream()
                 .map(prescriptionChronicDiseaseDto -> {
+                  prescriptionChronicDiseaseDto.setChronicDiseaseName(capitalizeSentenceCase(prescriptionChronicDiseaseDto.getChronicDiseaseName()));
                     Optional.ofNullable(prescriptionChronicDiseaseDto.getDuration())
                             .ifPresent(itm -> {
                                 prescriptionChronicDiseaseDto.setDurationUnitName(
@@ -152,6 +154,7 @@ public class PrescriptionReportService {
                 .collect(Collectors.toList())));
         params.put("pastHistoryList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionPastHistoryDtoList().stream()
                 .map(prescriptionPastHistoryDto -> {
+                  prescriptionPastHistoryDto.setPastHistory(capitalizeSentenceCase(prescriptionPastHistoryDto.getPastHistory()));
                     Optional.ofNullable(prescriptionPastHistoryDto.getDuration())
                             .ifPresent(itm -> {
                                 prescriptionPastHistoryDto.setDurationUnitName(
