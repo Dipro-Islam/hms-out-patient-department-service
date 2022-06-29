@@ -720,7 +720,7 @@
 		<band height="400">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<componentElement>
-				<reportElement positionType="Float" x="300" y="52" width="251" height="140" uuid="efc8a363-9b3a-476c-898a-7e1091563263">
+				<reportElement positionType="Float" x="296" y="32" width="239" height="30" uuid="efc8a363-9b3a-476c-898a-7e1091563263">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 1_TH"/>
 					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 1_CH"/>
@@ -730,16 +730,16 @@
 					<datasetRun subDataset="medicines" uuid="156c5c33-ea47-481b-87c5-6a4c12fdc3e9">
 						<dataSourceExpression><![CDATA[$P{medicinesList}]]></dataSourceExpression>
 					</datasetRun>
-					<jr:column width="40" uuid="1611155f-6626-44d4-8694-95da2585a2c3">
+					<jr:column width="30" uuid="3d2bb18c-d099-4718-9bcd-3a453ca6f6c9">
 						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
 						<jr:detailCell style="Table 1_TD" height="30">
-							<property name="com.jaspersoft.studio.unit.height" value="px"/>
-							<textField>
-								<reportElement x="0" y="0" width="40" height="30" uuid="d6e4129f-731a-4600-bf15-8d2de1bc91a2">
-									<property name="com.jaspersoft.studio.unit.height" value="px"/>
-								</reportElement>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
-								<textFieldExpression><![CDATA[$V{serialNo} +"."]]></textFieldExpression>
+							<textField textAdjust="StretchHeight">
+								<reportElement x="0" y="0" width="30" height="30" uuid="83fbbcba-29b0-4a1e-9a54-c5eba4b8a5e8"/>
+								<box topPadding="0" leftPadding="0" bottomPadding="10" rightPadding="6"/>
+								<textElement textAlignment="Right" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$V{serialNo}+". "]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
 					</jr:column>
@@ -758,26 +758,27 @@
 				</jr:table>
 			</componentElement>
 			<line>
-				<reportElement x="295" y="13" width="1" height="210" uuid="54d603cd-a891-4ed6-b9e2-15190310c7fc">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-			</line>
-			<staticText>
-				<reportElement x="317" y="12" width="15" height="25" uuid="13bcb4e2-4f83-42b1-aae0-f4b8af280a6e">
+				<reportElement positionType="Float" x="295" y="3" width="1" height="200" uuid="54d603cd-a891-4ed6-b9e2-15190310c7fc">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement>
+			</line>
+			<staticText>
+				<reportElement x="312" y="0" width="15" height="25" uuid="13bcb4e2-4f83-42b1-aae0-f4b8af280a6e">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Top">
 					<font size="20" isBold="true"/>
 				</textElement>
 				<text><![CDATA[R]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="333" y="27" width="10" height="20" uuid="bf87bcd0-b958-4350-885b-24c54580bd4a">
+				<reportElement x="328" y="15" width="10" height="15" uuid="bf87bcd0-b958-4350-885b-24c54580bd4a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement>
+				<textElement verticalAlignment="Top">
 					<font size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[x]]></text>
@@ -989,7 +990,7 @@
 				</jr:table>
 			</componentElement>
 			<frame>
-				<reportElement positionType="Float" x="1" y="236" width="548" height="105" uuid="517d4cb0-5682-487f-a065-f00acfbcbacc">
+				<reportElement positionType="Float" x="1" y="236" width="479" height="105" uuid="517d4cb0-5682-487f-a065-f00acfbcbacc">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<staticText>
@@ -1320,7 +1321,7 @@
 							<textField isBlankWhenNull="true">
 								<reportElement x="0" y="0" width="270" height="15" uuid="50a023b7-8420-450a-b2c8-7c4305a03c01"/>
 								<textElement verticalAlignment="Middle"/>
-								<textFieldExpression><![CDATA[$F{investigationFindingNote}]]></textFieldExpression>
+								<textFieldExpression><![CDATA["• "+$F{investigationFindingNote}]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
 					</jr:column>
