@@ -58,13 +58,13 @@ public class PrescriptionReportService {
 
         String age = "";
         if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear() > 0) {
-            age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear() + " Y ";
+            age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear() + "Y ";
         }
         if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth() > 0) {
-            age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth() + " M ";
+            age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth() + "M ";
         }
         if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay() > 0) {
-            age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay() + " D ";
+            age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay() + "D ";
         }
         params.put("age", age);
 
