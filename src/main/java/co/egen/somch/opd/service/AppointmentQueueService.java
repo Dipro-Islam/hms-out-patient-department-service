@@ -39,35 +39,62 @@ public class AppointmentQueueService {
         
         //todo make it more functional
         for(String roomId: roomIdList){
-            
-            Optional<Appointment> a = appointmentList.stream()
+            AppointmentQueueResponseDto appointmentQueueResponseDto;
+            Optional<Appointment> currentPrescribingAppointment = appointmentList.stream()
                 .filter(e-> e.getAppointmentStatus().equals(AppointmentStatus.Prescribing)
                     && e.getRoomId().equals(roomId))
                 .findFirst();
-            
-            if(a.isPresent()){
-                AppointmentQueueResponseDto appointmentQueueResponseDto;
-                Optional<Appointment> b = appointmentList.stream()
+            if(currentPrescribingAppointment.isPresent()){
+                Optional<Appointment> nextPendingAppointment = appointmentList.stream()
+                    .filter(e-> e.getAppointmentStatus().equals(AppointmentStatus.Pending)
+                        && e.getRoomId().equals(roomId)
+                        && e.getSerialNo()> currentPrescribingAppointment.get().getSerialNo() )
+                    .findFirst();
+                if(nextPendingAppointment.isPresent()){
+                    appointmentQueueResponseDto =new AppointmentQueueResponseDto(
+                        currentPrescribingAppointment.get().getAppointmentNcId(),
+                        currentPrescribingAppointment.get().getSerialNo(),
+                        nextPendingAppointment.get().getAppointmentNcId(),
+                        nextPendingAppointment.get().getSerialNo(),
+                        currentPrescribingAppointment.get().getRoomId(),
+                        currentPrescribingAppointment.get().getRoomName());
+                }else{
+                    appointmentQueueResponseDto =new AppointmentQueueResponseDto(
+                        currentPrescribingAppointment.get().getAppointmentNcId(),
+                        currentPrescribingAppointment.get().getSerialNo(),
+                        null,
+                        null,
+                        currentPrescribingAppointment.get().getRoomId(),
+                        currentPrescribingAppointment.get().getRoomName());
+                }
+            }
+           else{
+                Optional<Appointment> nextPendingAppointment = appointmentList.stream()
                     .sorted(Comparator.comparingInt(Appointment::getSerialNo))
                     .filter(e-> e.getAppointmentStatus().equals(AppointmentStatus.Pending)
                         && e.getRoomId().equals(roomId))
                     .findFirst();
-                
-                if(b.isPresent()){
+                if(nextPendingAppointment.isPresent()){
                     appointmentQueueResponseDto =new AppointmentQueueResponseDto(
-                        a.get().getAppointmentNcId(),
-                        b.get().getAppointmentNcId(),
-                        a.get().getRoomId(),
-                        a.get().getRoomName());
-                }else{
-                    appointmentQueueResponseDto = new AppointmentQueueResponseDto(
-                        a.get().getAppointmentNcId(),
                         null,
-                        a.get().getRoomId(),
-                        a.get().getRoomName());
+                        null,
+                        nextPendingAppointment.get().getAppointmentNcId(),
+                        nextPendingAppointment.get().getSerialNo(),
+                        nextPendingAppointment.get().getRoomId(),
+                        nextPendingAppointment.get().getRoomName());
                 }
-                appointmentQueueResponseDtoList.add(appointmentQueueResponseDto);
+                else{
+                    appointmentQueueResponseDto =new AppointmentQueueResponseDto(
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null);
+                }
+
             }
+            appointmentQueueResponseDtoList.add(appointmentQueueResponseDto);
         }
         return appointmentQueueResponseDtoList;
     }
