@@ -323,7 +323,7 @@ public class PrescriptionReportService {
 
       var text2 = "";
       if (HeightType.FEET.equals(vitalOpt.get().getHeightType())) {
-        double dCentimeter = vitalOpt.get().getHeightCm();
+        double dCentimeter = Objects.requireNonNullElse(vitalOpt.get().getHeightCm(),0.0);
         int feetPart = 0;
         int inchesPart = 0;
         double bmi = 0;
