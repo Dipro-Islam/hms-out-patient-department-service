@@ -60,4 +60,11 @@ public class PrescriptionSearchDto extends SearchDto {
   @Enumerated(EnumType.STRING)
   private PrescriptionStatus prescriptionStatus;
 
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate createDateFrom;
+
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate createDateTo;
 }

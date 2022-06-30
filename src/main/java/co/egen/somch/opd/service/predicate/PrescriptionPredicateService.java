@@ -106,6 +106,18 @@ public class PrescriptionPredicateService {
       builder.and(prescription.prescriptionStatus.eq(searchDto.getPrescriptionStatus()));
     }
 
+    if (Objects.nonNull(searchDto.getCreateDateFrom()) && Objects.nonNull(searchDto.getCreateDateTo())) {
+      LocalDateTime startOfDay = LocalDateTime.of(searchDto.getCreateDateFrom(), LocalTime.MIN);
+      LocalDateTime endOfDay = LocalDateTime.of(searchDto.getCreateDateTo(), LocalTime.MAX);
+      builder.and(prescription.createdDate.between(startOfDay, endOfDay));
+    }
+
+    if (Objects.nonNull(searchDto.getCreateDateFrom()) && Objects.isNull(searchDto.getCreateDateTo())) {
+      LocalDateTime startOfDay = LocalDateTime.of(searchDto.getCreateDateFrom(), LocalTime.MIN);
+      LocalDateTime endOfDay = LocalDateTime.of(searchDto.getCreateDateFrom(), LocalTime.MAX);
+      builder.and(prescription.createdDate.between(startOfDay, endOfDay));
+    }
+
     builder.and(prescription.enabled.eq(true));
     return builder;
   }
