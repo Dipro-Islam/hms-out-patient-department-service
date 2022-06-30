@@ -26,7 +26,6 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.DateUtility.getStringFromDate;
-import static java.lang.Double.NaN;
 
 @Service
 @RequiredArgsConstructor
@@ -329,10 +328,10 @@ public class PrescriptionReportService {
         sb.append(", BP: ").append(vitalOpt.get().getBloodPressureSys());
       }
       if (Objects.nonNull(vitalOpt.get().getBloodPressureDia())) {
-        sb.append("/").append(vitalOpt.get().getBloodPressureDia() + " mm of Hg");
+        sb.append("/").append(vitalOpt.get().getBloodPressureDia()).append(" mm of Hg");
       }
       if (Objects.nonNull(vitalOpt.get().getTemperature())) {
-        sb.append(", Temp: ").append(vitalOpt.get().getTemperature() + "°F");
+        sb.append(", Temp: ").append(vitalOpt.get().getTemperature()).append("°F");
       }
       StringBuilder sb2 = new StringBuilder();
       if (Objects.nonNull(vitalOpt.get().getHeightCm())) {
