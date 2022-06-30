@@ -126,23 +126,21 @@ public class PrescriptionReportService {
     params.put("chiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList().stream()
         .map(prescriptionChiefComplaintDto -> {
           prescriptionChiefComplaintDto.setChiefComplaint(capitalizeSentenceCase(prescriptionChiefComplaintDto.getChiefComplaint()));
-          Optional.ofNullable(prescriptionChiefComplaintDto.getDuration())
-              .ifPresent(itm -> {
-                prescriptionChiefComplaintDto.setDurationUnitName(
-                    itm.intValue() + " " + capitalizeSentenceCase(prescriptionChiefComplaintDto.getDurationUnitName()));
-
-              });
+          if(Objects.nonNull(prescriptionChiefComplaintDto.getDuration())){
+            prescriptionChiefComplaintDto.setDurationUnitName(prescriptionChiefComplaintDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionChiefComplaintDto.getDurationUnitName()));
+          } else {
+            prescriptionChiefComplaintDto.setDurationUnitName("");
+          }
           return prescriptionChiefComplaintDto;
         }).collect(Collectors.toList())));
     params.put("chronicDiseaseList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChronicDiseaseDtoList().stream()
         .map(prescriptionChronicDiseaseDto -> {
               prescriptionChronicDiseaseDto.setChronicDiseaseName(capitalizeSentenceCase(prescriptionChronicDiseaseDto.getChronicDiseaseName()));
-              Optional.ofNullable(prescriptionChronicDiseaseDto.getDuration())
-                  .ifPresent(itm -> {
-                    prescriptionChronicDiseaseDto.setDurationUnitName(
-                        itm.intValue() + " " + capitalizeSentenceCase(prescriptionChronicDiseaseDto.getDurationUnitName()));
-
-                  });
+          if(Objects.nonNull(prescriptionChronicDiseaseDto.getDuration())){
+            prescriptionChronicDiseaseDto.setDurationUnitName(prescriptionChronicDiseaseDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionChronicDiseaseDto.getDurationUnitName()));
+          } else {
+            prescriptionChronicDiseaseDto.setDurationUnitName("");
+          }
               return prescriptionChronicDiseaseDto;
             }
         ).collect(Collectors.toList())));
@@ -164,12 +162,11 @@ public class PrescriptionReportService {
     params.put("pastHistoryList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionPastHistoryDtoList().stream()
         .map(prescriptionPastHistoryDto -> {
           prescriptionPastHistoryDto.setPastHistory(capitalizeSentenceCase(prescriptionPastHistoryDto.getPastHistory()));
-          Optional.ofNullable(prescriptionPastHistoryDto.getDuration())
-              .ifPresent(itm -> {
-                prescriptionPastHistoryDto.setDurationUnitName(
-                    itm.intValue() + " " + capitalizeSentenceCase(prescriptionPastHistoryDto.getDurationUnitName()));
-
-              });
+          if(Objects.nonNull(prescriptionPastHistoryDto.getDuration())){
+            prescriptionPastHistoryDto.setDurationUnitName(prescriptionPastHistoryDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionPastHistoryDto.getDurationUnitName()));
+          } else {
+            prescriptionPastHistoryDto.setDurationUnitName("");
+          }
           return prescriptionPastHistoryDto;
         }).collect(Collectors.toList())));
     params.put("procedureList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionProcedureDtoList()));
@@ -327,14 +324,25 @@ public class PrescriptionReportService {
       var text2 = "";
       if (HeightType.FEET.equals(vitalOpt.get().getHeightType())) {
         double dCentimeter = vitalOpt.get().getHeightCm();
-        int feetPart = (int) Math.floor((dCentimeter / 2.54) / 12);
-        int inchesPart = (int) Math.ceil((dCentimeter / 2.54) - (feetPart * 12));
-
+        int feetPart = 0;
+        int inchesPart = 0;
+        double bmi = 0;
+        if (Objects.nonNull(dCentimeter)) {
+          feetPart = (int) Math.floor((dCentimeter / 2.54) / 12);
+          inchesPart = (int) Math.ceil((dCentimeter / 2.54) - (feetPart * 12));
+        }
+        if (Objects.nonNull(vitalOpt.get().getBmi())) {
+          bmi = vitalOpt.get().getBmi();
+        }
         text2 = String.format("HT: %s ft %s inch, WT: %s kg, BMI: %s",
-            feetPart, inchesPart, vitalOpt.get().getWeight(), df.format(vitalOpt.get().getBmi()));
+            feetPart, inchesPart, vitalOpt.get().getWeight(), df.format(bmi));
       } else {
+        double ht = 0;
+        if(Objects.nonNull(vitalOpt.get().getHeightCm())){
+          ht = vitalOpt.get().getHeightCm();
+        }
         text2 = String.format("HT: %s cm, WT: %s kg, BMI: %s",
-            vitalOpt.get().getHeightCm(), vitalOpt.get().getWeight(), df.format(vitalOpt.get().getBmi()));
+            ht, vitalOpt.get().getWeight(), df.format(vitalOpt.get().getBmi()));
       }
 
       return Map.of("part1", text1, "part2", text2);
