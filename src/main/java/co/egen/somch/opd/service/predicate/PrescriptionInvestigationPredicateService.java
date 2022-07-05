@@ -36,29 +36,31 @@ public class PrescriptionInvestigationPredicateService {
     if (!StringUtils.isEmpty(searchDto.getAdmissionId())) {
       builder.and(investigation.admissionId.eq(searchDto.getAdmissionId()));
     }
+    if (Objects.nonNull(searchDto.getInvestigationType())) {
+      builder.and(investigation.investigationType.eq(searchDto.getInvestigationType()));
+    }
     if (!StringUtils.isEmpty(searchDto.getInvestigationId())) {
       builder.and(investigation.investigationId.eq(searchDto.getInvestigationId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getInvestigationCode())) {
+      builder.and(investigation.investigationCode.eq(searchDto.getInvestigationCode()));
     }
     if (!StringUtils.isEmpty(searchDto.getInvestigationName())) {
       builder.and(investigation.investigationName.containsIgnoreCase(searchDto.getInvestigationName()));
     }
-    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
-      builder.and(investigation.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
+    if (Objects.nonNull(searchDto.getDepartmentType())) {
+      builder.and(investigation.departmentType.eq(searchDto.getDepartmentType()));
     }
-//    if (!StringUtils.isEmpty(searchDto.getInvestigationFindingId())) {
-//      builder.and(investigation.investigationFindingId.eq(searchDto.getInvestigationFindingId()));
-//    }
-//    if (!StringUtils.isEmpty(searchDto.getInvestigationFindingName())) {
-//      builder.and(investigation.investigationFindingName.containsIgnoreCase(searchDto.getInvestigationFindingName()));
-//    }
+    if (Objects.nonNull(searchDto.getDepartmentId())) {
+      builder.and(investigation.departmentId.eq(searchDto.getDepartmentId()));
+    }
+    if (Objects.nonNull(searchDto.getDepartmentName())) {
+      builder.and(investigation.departmentName.containsIgnoreCase(searchDto.getDepartmentName()));
+    }if (Objects.nonNull(searchDto.getBranchId())) {
+      builder.and(investigation.branchId.eq(searchDto.getBranchId()));
+    }
     if (!StringUtils.isEmpty(searchDto.getInvestigationFindingNote())) {
       builder.and(investigation.investigationFindingNote.containsIgnoreCase(searchDto.getInvestigationFindingNote()));
-    }
-    if (Objects.nonNull(searchDto.getInvestigationType())) {
-      builder.and(investigation.investigationType.eq(searchDto.getInvestigationType()));
-    }
-    if (Objects.nonNull(searchDto.getReportDepartment())) {
-      builder.and(investigation.reportDepartment.eq(searchDto.getReportDepartment()));
     }
     if (!StringUtils.isEmpty(searchDto.getReportDeliveryStatus())) {
       builder.and(investigation.reportDeliveryStatus.eq(searchDto.getReportDeliveryStatus()));
