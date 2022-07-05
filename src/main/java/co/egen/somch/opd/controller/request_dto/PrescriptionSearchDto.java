@@ -1,6 +1,7 @@
 package co.egen.somch.opd.controller.request_dto;
 
 import co.egen.somch.common.enums.opd_service.PrescriptionStatus;
+import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -59,6 +60,9 @@ public class PrescriptionSearchDto extends SearchDto {
 
   @Enumerated(EnumType.STRING)
   private PrescriptionStatus prescriptionStatus;
+  @Enumerated(EnumType.STRING)
+  private PrescriptionType prescriptionTypeKey;
+  private String prescriptionTypeValue;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
