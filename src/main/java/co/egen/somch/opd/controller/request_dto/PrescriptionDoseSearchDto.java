@@ -22,6 +22,7 @@ public class PrescriptionDoseSearchDto extends SearchDto {
   private String admissionId;
   private String dosageId;
   private String dosageName;
+  private String opdLookupDetailNcId; //lookupDetail
   private String dosageQuantity;
   private Integer duration;
   private String durationUnitId; //lookup

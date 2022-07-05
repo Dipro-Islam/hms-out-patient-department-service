@@ -106,6 +106,40 @@ public class PrescriptionPredicateService {
       builder.and(prescription.prescriptionStatus.eq(searchDto.getPrescriptionStatus()));
     }
 
+    if (Objects.nonNull(searchDto.getCreateDateFrom()) && Objects.nonNull(searchDto.getCreateDateTo())) {
+      LocalDateTime startOfDay = LocalDateTime.of(searchDto.getCreateDateFrom(), LocalTime.MIN);
+      LocalDateTime endOfDay = LocalDateTime.of(searchDto.getCreateDateTo(), LocalTime.MAX);
+      builder.and(prescription.createdDate.between(startOfDay, endOfDay));
+    }
+
+    if (Objects.nonNull(searchDto.getCreateDateFrom()) && Objects.isNull(searchDto.getCreateDateTo())) {
+      LocalDateTime startOfDay = LocalDateTime.of(searchDto.getCreateDateFrom(), LocalTime.MIN);
+      LocalDateTime endOfDay = LocalDateTime.of(searchDto.getCreateDateFrom(), LocalTime.MAX);
+      builder.and(prescription.createdDate.between(startOfDay, endOfDay));
+    }
+
+    builder.and(prescription.enabled.eq(true));
+    return builder;
+  }
+
+  public static Predicate getOnePrescriptionPredicate(PrescriptionSearchDto searchDto) {
+    BooleanBuilder builder = new BooleanBuilder();
+
+    if (!StringUtils.isEmpty(searchDto.getPrescriptionId())) {
+      builder.and(prescription.id.eq(searchDto.getPrescriptionId()));
+    }
+
+    if (!StringUtils.isEmpty(searchDto.getPrescriptionNcId())) {
+      builder.and(prescription.prescriptionNcId.containsIgnoreCase(searchDto.getPrescriptionNcId()));
+    }
+
+    if (!StringUtils.isEmpty(searchDto.getAppointmentId())) {
+      builder.and(prescription.appointmentId.eq(searchDto.getAppointmentId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getAppointmentNcId())) {
+      builder.and(prescription.appointmentNcId.containsIgnoreCase(searchDto.getAppointmentNcId()));
+    }
+
     builder.and(prescription.enabled.eq(true));
     return builder;
   }

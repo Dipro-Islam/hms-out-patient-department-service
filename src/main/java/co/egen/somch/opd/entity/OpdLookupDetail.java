@@ -34,6 +34,9 @@ public class OpdLookupDetail extends Auditable {
   @Column(name = "serial_no")
   private Integer serialNo;
 
+  @Column(name = "opd_lookup_detail_nc_id")
+  private String opdLookupDetailNcId;
+
   @Column(name = "lookup_enum_key")
   @Enumerated(EnumType.STRING)
   private OpdLookupEnum lookupEnumKey;

@@ -27,6 +27,7 @@ public class PrescriptionInvestigationTransform {
         .admissionId(investigationDto.getAdmissionId())
         .investigationId(investigationDto.getInvestigationId())
         .investigationName(investigationDto.getInvestigationName())
+        .opdLookupDetailNcId(investigationDto.getOpdLookupDetailNcId())
 //        .investigationFindingId(investigationDto.getInvestigationFindingId())
 //        .investigationFindingName(investigationDto.getInvestigationFindingName())
         .investigationFindingNote(investigationDto.getInvestigationFindingNote())
@@ -57,6 +58,7 @@ public class PrescriptionInvestigationTransform {
         .admissionId(investigation.getAdmissionId())
         .investigationId(investigation.getInvestigationId())
         .investigationName(investigation.getInvestigationName())
+        .opdLookupDetailNcId(investigation.getOpdLookupDetailNcId())
 //        .investigationFindingId(investigation.getInvestigationFindingId()) //todo add investigationFindingId in dto
 //        .investigationFindingName(investigation.getInvestigationFindingName()) //todo add investigationFindingName in dto
         .investigationFindingNote(investigation.getInvestigationFindingNote())

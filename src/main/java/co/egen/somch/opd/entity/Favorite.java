@@ -30,7 +30,10 @@ public class Favorite extends Auditable {
 	
 	@Column(name = "favourite_item_name")
 	private String favouriteItemName;//lookup
-	
+
+	@Column(name = "opd_lookup_detail_nc_id")
+	private String opdLookupDetailNcId; //lookupDetail
+
 	@Column(name = "duration")
 	private Integer duration;
 	

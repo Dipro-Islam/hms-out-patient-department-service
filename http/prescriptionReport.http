@@ -1,5 +1,5 @@
 ###
-GET http://localhost:9015/api/v1/opd/prescription-report/print-general-prescription/70a49039-6143-4dc0-839a-0e3d6ead5112
+GET http://localhost:9015/api/v1/opd/prescription-report/print-general-prescription/4e3bb916-a007-4576-b5cb-29de92a2c4f6
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 

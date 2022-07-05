@@ -45,8 +45,9 @@ public enum PrescriptionSortKey {
   DISPOSAL_MEASUREMENT_UNIT("disposalMeasurementUnit", "disposalMeasurementUnit"),
   SMS_SEND_INDICATOR("smsSendIndicator", "smsSendIndicator"),
   REFERRED_HOSPITAL_NAME("referredHospitalName", "referredHospitalName"),
-  REFERRED_HOSPITAL_ID("referredHospitalId", "referredHospitalId");
-
+  REFERRED_HOSPITAL_ID("referredHospitalId", "referredHospitalId"),
+  CREATED_DATE("createdDate", "createdDate"),
+  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
   private String paramSortKey;
 

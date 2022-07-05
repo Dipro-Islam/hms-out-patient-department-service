@@ -44,6 +44,9 @@ public class PrescriptionDiagnosis extends Auditable {
   @Column(name = "diagnosis")
   private String diagnosis; //lookup
 
+  @Column(name = "opd_lookup_detail_nc_id")
+  private String opdLookupDetailNcId; //lookupDetail
+
   @Column(name = "diagnosis_type", nullable = false)
   @Enumerated(EnumType.STRING)
   private DiagnosisType diagnosisType;

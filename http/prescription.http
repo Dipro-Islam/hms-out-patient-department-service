@@ -24,9 +24,9 @@ Authorization: Bearer {{access_token}}
 
 {
   "page": 0,
-  "size": 10,
+  "size": 100,
   "sortKeyOrderMap": {
-    "patientName": "asc"
+    "createdDate": "desc"
   }
 }
 

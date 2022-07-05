@@ -30,7 +30,9 @@ public class PrescriptionPastHistoryPredicateService {
     if (!StringUtils.isEmpty(searchDto.getPastHistory())) {
       builder.and(pastHistory.pastHistory.containsIgnoreCase(searchDto.getPastHistory()));
     }
-
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
+      builder.and(pastHistory.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
+    }
     if (Objects.nonNull(searchDto.getDuration())) {
       builder.and(pastHistory.duration.eq(searchDto.getDuration()));
     }

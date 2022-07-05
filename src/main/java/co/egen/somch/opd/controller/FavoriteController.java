@@ -12,10 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.List;
@@ -67,6 +64,21 @@ public class FavoriteController {
       }
     } catch (Exception e) {
       log.error("Error in getting all favorite {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @DeleteMapping("/{id}")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
+    try {
+      favoriteService.disableFavorite(id);
+      return responseFactory.deleteResponse();
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      log.error("Error in favorite {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }

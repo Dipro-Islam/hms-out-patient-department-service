@@ -20,7 +20,6 @@ import javax.persistence.*;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PrescriptionInvestigation extends Auditable {
-
   @Id
   @GeneratedValue(generator = "uuid")
   @GenericGenerator(name = "uuid", strategy = "uuid2")
@@ -51,34 +50,38 @@ public class PrescriptionInvestigation extends Auditable {
   @Column(name = "admission_id")
   private String admissionId;
 
-  @Column(name = "investigation_id")
-  private String investigationId; //lookup
-
-  @Column(name = "investigation_name")
-  private String investigationName; //lookup
-
-  @Column(name = "investigation_finding_id")
-  private String investigationFindingId; //lookup
-
-  @Column(name = "investigation_finding_name")
-  private String investigationFindingName; //lookup
-
-  @Column(name = "investigation_finding_note")
-  private String investigationFindingNote;
-
   @Column(name = "investigation_type", nullable = false)
   @Enumerated(EnumType.STRING)
   private InvestigationType investigationType;
 
-  @Column(name = "report_department")
-  @Enumerated(EnumType.STRING)
-  private ReportDepartment reportDepartment;
+  @Column(name = "investigation_id")
+  private String investigationId; //lis, ris
+
+  @Column(name = "investigation_code")
+  private String investigationCode; //lis, ris
+
+  @Column(name = "investigation_name")
+  private String investigationName; //lis, ris
+
+  @Column(name = "department_type")
+  private String departmentType; //lis, ris
+
+  @Column(name = "department_id")
+  private String departmentId; //lis, ris
+
+  @Column(name = "department_name")
+  private String departmentName; //lis, ris
+
+  @Column(name = "branch_id")
+  private String branchId; //lis, ris
+
+  @Column(name = "investigation_finding_note")
+  private String investigationFindingNote;
 
   @Column(name = "report_delivery_status", length = 20)
   private String reportDeliveryStatus;//lookup
 
-  @Column(name = "report_id", length = 20)
-  private String reportId;//rediology or pathology report id
-
+  @Column(name = "report_id")
+  private String reportId; //rediology or pathology report id
 
 }
