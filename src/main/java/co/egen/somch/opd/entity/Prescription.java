@@ -181,9 +181,12 @@ public class Prescription extends Auditable {
   @Enumerated(EnumType.STRING)
   private PrescriptionStatus prescriptionStatus;
 
-  @Column(name = "prescription_type", nullable = false)
+  @Column(name = "prescription_type_key", nullable = false)
   @Enumerated(EnumType.STRING)
-  private PrescriptionType prescriptionType;
+  private PrescriptionType prescriptionTypeKey;
+
+  @Column(name = "prescription_type_value", nullable = false)
+  private String prescriptionTypeValue;
 
   @Column(name = "manual_prescription_date")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
