@@ -120,6 +120,37 @@ Authorization: Bearer {{access_token}}
   ]
 }
 
+###
+PUT http://localhost:9015/api/v1/opd/prescription/5d16f9f0-e07b-4bec-9ae1-873743b5d243
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "prescriptionStatus": "Edit",
+  "prescriptionInvestigationDtoList": [
+    {
+      "investigationType": "CURRENT_INVESTIGATION",
+      "investigationId": "9bf30f84-ab20-417d-abca-9745e1687fe4",
+      "investigationCode": "Xray Chest",
+      "investigationName": "X-ray Chest P/A View",
+      "departmentType": "Radiology",
+      "departmentId": "0634d25b-7ca7-4eb7-acd4-2bea01a260af",
+      "departmentName": "X-Ray",
+      "branchId": "1"
+    },
+    {
+      "investigationType": "CURRENT_INVESTIGATION",
+      "investigationId": "663d70bc-ccb4-42ff-bd6d-672d998dd3b0",
+      "investigationCode": "Xray Right Elbow",
+      "investigationName": "Xray Right Elbow Bv",
+      "departmentType": "Radiology",
+      "departmentId": "0634d25b-7ca7-4eb7-acd4-2bea01a260af",
+      "departmentName": "X-Ray",
+      "branchId": "1"
+    }
+  ]
+}
+
 ### save with medication
 POST http://localhost:9009/api/v1/opd/prescription
 Content-Type: application/json
