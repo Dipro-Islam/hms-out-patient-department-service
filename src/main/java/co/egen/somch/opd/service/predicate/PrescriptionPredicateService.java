@@ -113,6 +113,13 @@ public class PrescriptionPredicateService {
       builder.and(prescription.prescriptionTypeValue.containsIgnoreCase(searchDto.getPrescriptionTypeValue()));
     }
 
+    if (!CollectionUtils.isEmpty(searchDto.getPrescriptionTypeKeyList())) {
+      builder.and(prescription.prescriptionTypeKey.in(searchDto.getPrescriptionTypeKeyList()));
+    }
+    if (!CollectionUtils.isEmpty(searchDto.getPrescriptionTypeValueList())) {
+      builder.and(prescription.prescriptionTypeValue.in(searchDto.getPrescriptionTypeValueList()));
+    }
+
     if (Objects.nonNull(searchDto.getCreateDateFrom()) && Objects.nonNull(searchDto.getCreateDateTo())) {
       LocalDateTime startOfDay = LocalDateTime.of(searchDto.getCreateDateFrom(), LocalTime.MIN);
       LocalDateTime endOfDay = LocalDateTime.of(searchDto.getCreateDateTo(), LocalTime.MAX);
