@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionTemplateDto;
+import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTemplateSearchDto;
 import co.egen.somch.opd.entity.PrescriptionTemplate;
 import co.egen.somch.opd.entity.QPrescriptionTemplate;
@@ -39,9 +40,11 @@ public class PrescriptionTemplateService {
   private final PrescriptionTemplateRepository prescriptionTemplateRepository;
   private final PrescriptionTemplateDiagnosisRepository prescriptionTemplateDiagnosisRepository;
   private final PrescriptionTemplateDiagnosisService prescriptionTemplateDiagnosisService;
+  private final CurrentEmployeeProvider currentEmployeeProvider;
 
   @Transactional
   public PrescriptionTemplateDto savePrescriptionTemplate(PrescriptionTemplateDto prescriptionTemplateDto) {
+    prescriptionTemplateDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
     PrescriptionTemplate prescriptionTemplate = prescriptionTemplateRepository.save(mapPrescriptionTemplate(prescriptionTemplateDto));
     createPrescriptionTemplateChildren(prescriptionTemplate, prescriptionTemplateDto);
     return mapPrescriptionTemplateDto(prescriptionTemplate);

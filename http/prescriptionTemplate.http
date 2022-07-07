@@ -4,7 +4,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "name": "temp-10",
+  "name": "temp-11",
   "departmentId": "dept-1",
   "prescriptionTemplateNcId": "nc-1",
   "globalIndicator": true,
@@ -35,7 +35,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "name": "temp-10"
+  "name": "temp-11"
 }
 
 ###

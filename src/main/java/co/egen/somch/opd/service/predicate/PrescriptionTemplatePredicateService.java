@@ -26,6 +26,9 @@ public class PrescriptionTemplatePredicateService {
     if (!StringUtils.isEmpty(searchDto.getTemplateType())) {
       builder.and(prescriptionTemplate.templateType.eq(searchDto.getTemplateType()));
     }
+    if (!StringUtils.isEmpty(searchDto.getDoctorId())) {
+      builder.and(prescriptionTemplate.doctorId.eq(searchDto.getDoctorId()));
+    }
     if (!StringUtils.isEmpty(searchDto.getDepartmentId())) {
       builder.and(prescriptionTemplate.departmentId.eq(searchDto.getDepartmentId()));
     }

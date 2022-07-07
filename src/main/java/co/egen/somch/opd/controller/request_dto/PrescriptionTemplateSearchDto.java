@@ -13,6 +13,7 @@ public class PrescriptionTemplateSearchDto extends SearchDto {
   private String templateLink;
   private String name;
   private String templateType;
+  private String doctorId;
   private String departmentId;
   private String doctorRoomLogId;
   private Boolean ipdIndicator;

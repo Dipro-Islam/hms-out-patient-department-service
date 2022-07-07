@@ -37,7 +37,10 @@ public class PrescriptionTemplate extends Auditable {
 	
 	@Column(name = "template_type")
 	private String templateType;
-	
+
+	@Column(name = "doctor_id")
+	private String doctorId;
+
 	@Column(name = "department_id")
 	private String departmentId;
 	
