@@ -116,12 +116,16 @@ public class PrescriptionReportService {
 
     params.put("adviceList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAdviceDtoList().stream()
         .map(prescriptionAdviceDto -> prescriptionAdviceDto.setAdviceName(capitalizeSentenceCase(prescriptionAdviceDto.getAdviceName()))).collect(Collectors.toList())));
+    List<VitalResponse> vitalResponseList = new ArrayList<>();
     Optional.ofNullable(getVitalFormattedText(prescriptionDto.getPrescriptionVitalDtoList()))
         .ifPresent(itm -> {
+          VitalResponse vitalResponse = new VitalResponse();
+          vitalResponse.setVital(itm.get("part1").concat(itm.get("part2")));
+          vitalResponseList.add(vitalResponse);
           params.put("vitalPart1", itm.get("part1").concat(itm.get("part2")));
           params.put("vitalPart2", itm.get("part2"));
         });
-    params.put("vitalList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionVitalDtoList()));
+    params.put("vitalList", new JRBeanCollectionDataSource(vitalResponseList));
     params.put("allergyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAllergyDtoList()));
     params.put("chiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList().stream()
         .map(prescriptionChiefComplaintDto -> {
@@ -289,6 +293,18 @@ public class PrescriptionReportService {
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
+  }
+
+  public static class VitalResponse {
+    String vital;
+
+    public String getVital() {
+      return vital;
+    }
+
+    public void setVital(String vital) {
+      this.vital = vital;
+    }
   }
 
   public static class ResponseMedicationDose {
