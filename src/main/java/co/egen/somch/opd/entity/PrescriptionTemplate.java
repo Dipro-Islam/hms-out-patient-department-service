@@ -13,19 +13,22 @@ import java.util.List;
 
 
 @Entity
-@Table(name = "opd_template_setup")
+@Table(name = "opd_prescription_template")
 @Data
 @Builder
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class TemplateSetup extends Auditable {
+public class PrescriptionTemplate extends Auditable {
 	
 	@Id
 	@GeneratedValue(generator = "uuid")
 	@GenericGenerator(name = "uuid", strategy = "uuid2")
 	private String id;
-	
+
+	@Column(name = "prescription_template_nc_id", nullable = false)
+	private String prescriptionTemplateNcId;
+
 	@Column(name = "template_link")
 	private String templateLink;
 	
@@ -34,7 +37,10 @@ public class TemplateSetup extends Auditable {
 	
 	@Column(name = "template_type")
 	private String templateType;
-	
+
+	@Column(name = "doctor_id")
+	private String doctorId;
+
 	@Column(name = "department_id")
 	private String departmentId;
 	
@@ -65,9 +71,12 @@ public class TemplateSetup extends Auditable {
 	@Column(name = "global_indicator")
 	private Boolean globalIndicator;
 
-  @OneToMany(mappedBy = "templateSetup", fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
   private List<TemplateSetupDetail> templateSetupDetailList;
 
-  @OneToMany(mappedBy = "templateSetup", fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
   private List<TemplateSetupMedicine> templateSetupMedicineList;
+
+	@OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
+	private List<PrescriptionTemplateDiagnosis> prescriptionTemplateDiagnosisList;
 }

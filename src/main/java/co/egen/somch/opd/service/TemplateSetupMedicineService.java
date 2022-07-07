@@ -2,7 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.TemplateSetupMedicineSearchDto;
 import co.egen.somch.common.dto.opd_service.TemplateSetupMedicineDto;
-import co.egen.somch.opd.entity.QTemplateSetup;
+import co.egen.somch.opd.entity.QPrescriptionTemplate;
 import co.egen.somch.opd.entity.QTemplateSetupMedicine;
 import co.egen.somch.opd.entity.TemplateSetupMedicine;
 import co.egen.somch.opd.repository.TemplateSetupMedicineRepository;
@@ -64,11 +64,11 @@ public class TemplateSetupMedicineService {
     entityValidationService.validateTemplateSetupMedicine(id);
 
     final QTemplateSetupMedicine tsm = QTemplateSetupMedicine.templateSetupMedicine;
-    final QTemplateSetup ts = new QTemplateSetup("ts");
+    final QPrescriptionTemplate ts = new QPrescriptionTemplate("ts");
     final JPAQuery<TemplateSetupMedicine> query = new JPAQuery<>(entityManager);
 
     var templateSetupMedicine = query.from(tsm)
-        .leftJoin(tsm.templateSetup, ts)
+        .leftJoin(tsm.prescriptionTemplate, ts)
         .where(tsm.enabled.eq(true)
             .and(tsm.id.eq(id)))
         .fetchFirst();
@@ -81,12 +81,12 @@ public class TemplateSetupMedicineService {
     Pageable pageable = getPageable(searchDto, TemplateSetupMedicineSortKey.sortKeyMap);
 
     final QTemplateSetupMedicine tsm = QTemplateSetupMedicine.templateSetupMedicine;
-    final QTemplateSetup ts = new QTemplateSetup("ts");
+    final QPrescriptionTemplate ts = new QPrescriptionTemplate("ts");
     final JPAQuery<TemplateSetupMedicine> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(TemplateSetupMedicine.class));
     var templateSetupMedicineList = querydsl.applySorting(pageable.getSort(), query)
         .from(tsm)
-        .leftJoin(tsm.templateSetup, ts)
+        .leftJoin(tsm.prescriptionTemplate, ts)
         .where(predicate)
         .limit(pageable.getPageSize())
         .offset(pageable.getOffset())
@@ -103,11 +103,11 @@ public class TemplateSetupMedicineService {
     Predicate predicate = getTemplateSetupMedicinePredicate(searchDto);
 
     final QTemplateSetupMedicine tsm = QTemplateSetupMedicine.templateSetupMedicine;
-    final QTemplateSetup ts = new QTemplateSetup("ts");
+    final QPrescriptionTemplate ts = new QPrescriptionTemplate("ts");
     final JPAQuery<TemplateSetupMedicine> query = new JPAQuery<>(entityManager);
 
     var templateSetupMedicineList = query.from(tsm)
-        .leftJoin(tsm.templateSetup, ts)
+        .leftJoin(tsm.prescriptionTemplate, ts)
         .where(predicate)
         .fetch();
 

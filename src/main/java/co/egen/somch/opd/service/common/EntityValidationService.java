@@ -23,7 +23,7 @@ public class EntityValidationService {
   private final PatientVitalRepository patientVitalRepository;
   private final PrescriptionRepository prescriptionRepository;
   private final PrescriptionEyeRepository prescriptionEyeRepository;
-  private final TemplateSetupRepository templateSetupRepository;
+  private final PrescriptionTemplateRepository prescriptionTemplateRepository;
   private final TemplateSetupDetailRepository templateSetupDetailRepository;
   private final TemplateSetupMedicineRepository templateSetupMedicineRepository;
   private final FavoriteRepository favoriteRepository;
@@ -113,9 +113,9 @@ public class EntityValidationService {
             .format("PrescriptionEye not found with id: [%s]", id)));
   }
 
-  public TemplateSetup validateTemplateSetup(String id) {
+  public PrescriptionTemplate validatePrescriptionTemplate(String id) {
     Objects.requireNonNull(id);
-    return templateSetupRepository.findById(id)
+    return prescriptionTemplateRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
             .format("TemplateSetup not found with id: [%s]", id)));
   }

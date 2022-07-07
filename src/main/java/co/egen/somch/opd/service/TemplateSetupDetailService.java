@@ -2,7 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.opd.controller.request_dto.TemplateSetupDetailSearchDto;
 import co.egen.somch.common.dto.opd_service.TemplateSetupDetailDto;
-import co.egen.somch.opd.entity.QTemplateSetup;
+import co.egen.somch.opd.entity.QPrescriptionTemplate;
 import co.egen.somch.opd.entity.QTemplateSetupDetail;
 import co.egen.somch.opd.entity.TemplateSetupDetail;
 import co.egen.somch.opd.service.enums.TemplateSetupDetailSortKey;
@@ -64,11 +64,11 @@ public class TemplateSetupDetailService {
     entityValidationService.validateTemplateSetupDetail(id);
 
     final QTemplateSetupDetail tsd = QTemplateSetupDetail.templateSetupDetail;
-    final QTemplateSetup ts = new QTemplateSetup("ts");
+    final QPrescriptionTemplate ts = new QPrescriptionTemplate("ts");
     final JPAQuery<TemplateSetupDetail> query = new JPAQuery<>(entityManager);
 
     var templateSetupDetail = query.from(tsd)
-        .leftJoin(tsd.templateSetup, ts)
+        .leftJoin(tsd.prescriptionTemplate, ts)
         .where(tsd.enabled.eq(true)
             .and(tsd.id.eq(id)))
         .fetchFirst();
@@ -81,12 +81,12 @@ public class TemplateSetupDetailService {
     Pageable pageable = getPageable(searchDto, TemplateSetupDetailSortKey.sortKeyMap);
 
     final QTemplateSetupDetail tsd = QTemplateSetupDetail.templateSetupDetail;
-    final QTemplateSetup ts = new QTemplateSetup("ts");
+    final QPrescriptionTemplate ts = new QPrescriptionTemplate("ts");
     final JPAQuery<TemplateSetupDetail> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(TemplateSetupDetail.class));
     var templateSetupDetailList = querydsl.applySorting(pageable.getSort(), query)
         .from(tsd)
-        .leftJoin(tsd.templateSetup, ts)
+        .leftJoin(tsd.prescriptionTemplate, ts)
         .where(predicate)
         .limit(pageable.getPageSize())
         .offset(pageable.getOffset())
@@ -103,11 +103,11 @@ public class TemplateSetupDetailService {
     Predicate predicate = getTemplateSetupDetailPredicate(searchDto);
 
     final QTemplateSetupDetail tsd = QTemplateSetupDetail.templateSetupDetail;
-    final QTemplateSetup ts = new QTemplateSetup("ts");
+    final QPrescriptionTemplate ts = new QPrescriptionTemplate("ts");
     final JPAQuery<TemplateSetupDetail> query = new JPAQuery<>(entityManager);
 
     var templateSetupDetailList = query.from(tsd)
-        .leftJoin(tsd.templateSetup, ts)
+        .leftJoin(tsd.prescriptionTemplate, ts)
         .where(predicate)
         .fetch();
 

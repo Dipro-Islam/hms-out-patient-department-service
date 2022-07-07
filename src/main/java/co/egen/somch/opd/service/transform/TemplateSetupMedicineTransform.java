@@ -5,7 +5,7 @@ import co.egen.somch.opd.entity.TemplateSetupMedicine;
 
 import java.util.Objects;
 
-import static co.egen.somch.opd.service.transform.TemplateSetupTransform.mapTemplateSetupDto;
+import static co.egen.somch.opd.service.transform.PrescriptionTemplateTransform.mapPrescriptionTemplateDto;
 
 public class TemplateSetupMedicineTransform {
   public static TemplateSetupMedicineDto mapTemplateSetupMedicineDto(TemplateSetupMedicine templateSetupMedicine) {
@@ -23,9 +23,9 @@ public class TemplateSetupMedicineTransform {
         .relationWithMeal(templateSetupMedicine.getRelationWithMeal())
         .route(templateSetupMedicine.getRoute())
         .strength(templateSetupMedicine.getStrength())
-        .templateSetupDto(Objects.nonNull(templateSetupMedicine.getTemplateSetup()) ?
-            mapTemplateSetupDto(templateSetupMedicine.getTemplateSetup()) : null)
-        .templateSetupId(templateSetupMedicine.getTemplateSetupId())
+        .prescriptionTemplateDto(Objects.nonNull(templateSetupMedicine.getPrescriptionTemplate()) ?
+            mapPrescriptionTemplateDto(templateSetupMedicine.getPrescriptionTemplate()) : null)
+        .templateSetupId(templateSetupMedicine.getPrescriptionTemplateSetupId())
         .continueIndicator(templateSetupMedicine.getContinueIndicator())
         .durationComment(templateSetupMedicine.getDurationComment())
         .durationMonitorUnit(templateSetupMedicine.getDurationMonitorUnit())
@@ -55,7 +55,7 @@ public class TemplateSetupMedicineTransform {
         .relationWithMeal(templateSetupMedicineDto.getRelationWithMeal())
         .route(templateSetupMedicineDto.getRoute())
         .strength(templateSetupMedicineDto.getStrength())
-        .templateSetupId(templateSetupMedicineDto.getTemplateSetupId())
+        .prescriptionTemplateSetupId(templateSetupMedicineDto.getTemplateSetupId())
         .continueIndicator(templateSetupMedicineDto.getContinueIndicator())
         .durationComment(templateSetupMedicineDto.getDurationComment())
         .durationMonitorUnit(templateSetupMedicineDto.getDurationMonitorUnit())
@@ -81,7 +81,7 @@ public class TemplateSetupMedicineTransform {
     templateSetupMedicine.setRelationWithMeal(templateSetupMedicineDto.getRelationWithMeal());
     templateSetupMedicine.setRoute(templateSetupMedicineDto.getRoute());
     templateSetupMedicine.setStrength(templateSetupMedicineDto.getStrength());
-    templateSetupMedicine.setTemplateSetupId(templateSetupMedicineDto.getTemplateSetupId());
+    templateSetupMedicine.setPrescriptionTemplateSetupId(templateSetupMedicineDto.getTemplateSetupId());
     templateSetupMedicine.setContinueIndicator(templateSetupMedicineDto.getContinueIndicator());
     templateSetupMedicine.setDurationComment(templateSetupMedicineDto.getDurationComment());
     templateSetupMedicine.setDurationMonitorUnit(templateSetupMedicineDto.getDurationMonitorUnit());

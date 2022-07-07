@@ -8,10 +8,12 @@ import co.egen.somch.common.dto.SearchDto;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class TemplateSetupSearchDto extends SearchDto {
+public class PrescriptionTemplateSearchDto extends SearchDto {
+  private String prescriptionTemplateNcId;
   private String templateLink;
   private String name;
   private String templateType;
+  private String doctorId;
   private String departmentId;
   private String doctorRoomLogId;
   private Boolean ipdIndicator;

@@ -59,12 +59,12 @@ public class TemplateSetupMedicine extends Auditable {
 	@Column(name = "strength", length = 500)
 	private String strength;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "template_id", foreignKey = @ForeignKey(name = "fk_opd_template_setup_medicine_template_id"))
-  private TemplateSetup templateSetup;
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "prescription_template_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_template_diagnosis_prescription_template_diagnosis_id"))
+	private PrescriptionTemplate prescriptionTemplate;
 
-  @Column(name = "template_id", insertable = false, updatable = false)
-  private String templateSetupId;
+  @Column(name = "prescription_template_id", insertable = false, updatable = false)
+  private String prescriptionTemplateSetupId;
 
 	@Column(name = "continue_indicator")
 	private Boolean continueIndicator;

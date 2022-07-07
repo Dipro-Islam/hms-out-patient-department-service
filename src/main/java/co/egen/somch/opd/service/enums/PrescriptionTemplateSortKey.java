@@ -3,7 +3,7 @@ package co.egen.somch.opd.service.enums;
 import java.util.HashMap;
 import java.util.Map;
 
-public enum TemplateSetupSortKey {
+public enum PrescriptionTemplateSortKey {
   TEMPLATE_LINK("templateLink", "templateLink"),
   NAME("name", "name"),
   TEMPLATE_TYPE("templateType", "templateType"),
@@ -24,7 +24,7 @@ public enum TemplateSetupSortKey {
 
   public static Map<String, String> sortKeyMap = new HashMap<>();
 
-  TemplateSetupSortKey(String paramSortKey, String querySortKey) {
+  PrescriptionTemplateSortKey(String paramSortKey, String querySortKey) {
     this.paramSortKey = paramSortKey;
     this.querySortKey = querySortKey;
   }
@@ -38,7 +38,7 @@ public enum TemplateSetupSortKey {
   }
 
   static {
-    TemplateSetupSortKey[] sortKeys = TemplateSetupSortKey.values();
+    PrescriptionTemplateSortKey[] sortKeys = PrescriptionTemplateSortKey.values();
     for (int i = 0; i < sortKeys.length; i++) {
       sortKeyMap.put(sortKeys[i].getParamSortKey(), sortKeys[i].getQuerySortKey());
     }

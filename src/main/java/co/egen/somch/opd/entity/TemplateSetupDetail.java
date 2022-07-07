@@ -10,7 +10,6 @@ import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
-import javax.validation.constraints.Size;
 import java.time.LocalDate;
 
 
@@ -48,12 +47,12 @@ public class TemplateSetupDetail extends Auditable {
 	@Column(name = "prescription_data_type")
 	private Integer prescriptionDataType;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "template_id", foreignKey = @ForeignKey(name = "fk_opd_template_setup_detail_template_id"))
-  private TemplateSetup templateSetup;
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "prescription_template_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_template_diagnosis_prescription_template_diagnosis_id"))
+	private PrescriptionTemplate prescriptionTemplate;
 
-  @Column(name = "template_id", insertable = false, updatable = false)
-  private String templateSetupId;
+	@Column(name = "prescription_template_id", insertable = false, updatable = false)
+	private String prescriptionTemplateSetupId;
 
 	@Column(name = "finding", length = 500)
 	private String finding;
