@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.opd_service.PrescriptionTemplateDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTemplateSearchDto;
 import co.egen.somch.opd.entity.PrescriptionTemplate;
 import co.egen.somch.opd.entity.QPrescriptionTemplate;
+import co.egen.somch.opd.repository.PrescriptionTemplateDiagnosisRepository;
 import co.egen.somch.opd.repository.PrescriptionTemplateRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionTemplateSortKey;
@@ -17,6 +18,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
 import java.util.List;
@@ -25,6 +27,7 @@ import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionTemplatePredicateService.getPrescriptionTemplatePredicate;
+import static co.egen.somch.opd.service.transform.PrescriptionTemplateDiagnosisTransform.mapPrescriptionTemplateDiagnosisList;
 import static co.egen.somch.opd.service.transform.PrescriptionTemplateTransform.mapPrescriptionTemplate;
 import static co.egen.somch.opd.service.transform.PrescriptionTemplateTransform.mapPrescriptionTemplateDto;
 
@@ -34,19 +37,23 @@ public class PrescriptionTemplateService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
   private final PrescriptionTemplateRepository prescriptionTemplateRepository;
+  private final PrescriptionTemplateDiagnosisRepository prescriptionTemplateDiagnosisRepository;
+  private final PrescriptionTemplateDiagnosisService prescriptionTemplateDiagnosisService;
 
   @Transactional
-  public PrescriptionTemplateDto savePrescriptionTemplate(PrescriptionTemplateDto templateSetupDto) {
-    PrescriptionTemplate prescriptionTemplate = mapPrescriptionTemplate(templateSetupDto);
-    prescriptionTemplate = prescriptionTemplateRepository.save(prescriptionTemplate);
+  public PrescriptionTemplateDto savePrescriptionTemplate(PrescriptionTemplateDto prescriptionTemplateDto) {
+    PrescriptionTemplate prescriptionTemplate = prescriptionTemplateRepository.save(mapPrescriptionTemplate(prescriptionTemplateDto));
+    createPrescriptionTemplateChildren(prescriptionTemplate, prescriptionTemplateDto);
     return mapPrescriptionTemplateDto(prescriptionTemplate);
   }
 
   @Transactional
-  public PrescriptionTemplateDto updatePrescriptionTemplateById(String id, PrescriptionTemplateDto templateSetupDto) {
+  public PrescriptionTemplateDto updatePrescriptionTemplateById(String id, PrescriptionTemplateDto prescriptionTemplateDto) {
     PrescriptionTemplate prescriptionTemplate = entityValidationService.validatePrescriptionTemplate(id);
-    mapPrescriptionTemplate(prescriptionTemplate, templateSetupDto);
-    return mapPrescriptionTemplateDto(prescriptionTemplateRepository.save(prescriptionTemplate));
+    mapPrescriptionTemplate(prescriptionTemplate, prescriptionTemplateDto);
+    prescriptionTemplate = prescriptionTemplateRepository.save(prescriptionTemplate);
+    createPrescriptionTemplateChildren(prescriptionTemplate, prescriptionTemplateDto);
+    return mapPrescriptionTemplateDto(prescriptionTemplate);
   }
 
   @Transactional
@@ -101,5 +108,32 @@ public class PrescriptionTemplateService {
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
+  }
+
+  public PrescriptionTemplateDto getOnePrescriptionTemplate(PrescriptionTemplateSearchDto searchDto) {
+    Predicate predicate = getPrescriptionTemplatePredicate(searchDto);
+
+    final QPrescriptionTemplate qPrescriptionTemplate = QPrescriptionTemplate.prescriptionTemplate;
+    final JPAQuery<PrescriptionTemplate> query = new JPAQuery<>(entityManager);
+
+    var prescriptionTemplate = query.from(qPrescriptionTemplate)
+        .where(predicate)
+        .orderBy(qPrescriptionTemplate.createdDate.desc())
+        .fetchFirst();
+
+    return prepareResponsePrescriptionTemplateDto(prescriptionTemplate.getId(), prescriptionTemplate);
+  }
+
+  private PrescriptionTemplateDto prepareResponsePrescriptionTemplateDto(String prescriptionTemplateId, PrescriptionTemplate prescriptionTemplate) {
+    PrescriptionTemplateDto prescriptionTemplateDto = mapPrescriptionTemplateDto(prescriptionTemplate);
+    prescriptionTemplateDto.setPrescriptionTemplateDiagnosisDtoList(prescriptionTemplateDiagnosisService
+        .prescriptionTemplateDiagnosisDtoListByPrescriptionTemplateId(prescriptionTemplateId));
+    return prescriptionTemplateDto;
+  }
+
+  private void createPrescriptionTemplateChildren(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateDto prescriptionTemplateDto) {
+    if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateDiagnosisDtoList())) {
+      prescriptionTemplateDiagnosisRepository.saveAll(mapPrescriptionTemplateDiagnosisList(prescriptionTemplate, prescriptionTemplateDto));
+    }
   }
 }

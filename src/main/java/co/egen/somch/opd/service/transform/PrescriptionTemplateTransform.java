@@ -7,6 +7,7 @@ public class PrescriptionTemplateTransform {
   public static PrescriptionTemplateDto mapPrescriptionTemplateDto(PrescriptionTemplate prescriptionTemplate) {
     return PrescriptionTemplateDto.builder()
         .id(prescriptionTemplate.getId())
+        .prescriptionTemplateNcId(prescriptionTemplate.getPrescriptionTemplateNcId())
         .templateLink(prescriptionTemplate.getTemplateLink())
         .name(prescriptionTemplate.getName())
         .templateType(prescriptionTemplate.getTemplateType())
@@ -28,6 +29,7 @@ public class PrescriptionTemplateTransform {
   public static PrescriptionTemplate mapPrescriptionTemplate(PrescriptionTemplateDto prescriptionTemplateDto) {
     return PrescriptionTemplate.builder()
         .id(prescriptionTemplateDto.getId())
+        .prescriptionTemplateNcId(prescriptionTemplateDto.getPrescriptionTemplateNcId())
         .templateLink(prescriptionTemplateDto.getTemplateLink())
         .name(prescriptionTemplateDto.getName())
         .templateType(prescriptionTemplateDto.getTemplateType())

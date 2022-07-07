@@ -33,7 +33,7 @@ public class TemplateSetupDetailPredicateService {
       builder.and(templateSetupDetail.prescriptionDataType.eq(searchDto.getPrescriptionDataType()));
     }
     if (Objects.nonNull(searchDto.getTemplateSetupId())) {
-      builder.and(templateSetupDetail.templateSetupId.eq(searchDto.getTemplateSetupId()));
+      builder.and(templateSetupDetail.prescriptionTemplateSetupId.eq(searchDto.getTemplateSetupId()));
     }
     if (!StringUtils.isEmpty(searchDto.getFinding())) {
       builder.and(templateSetupDetail.finding.containsIgnoreCase(searchDto.getFinding()));

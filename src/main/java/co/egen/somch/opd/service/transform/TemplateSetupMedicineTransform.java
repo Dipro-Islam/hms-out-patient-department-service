@@ -25,7 +25,7 @@ public class TemplateSetupMedicineTransform {
         .strength(templateSetupMedicine.getStrength())
         .prescriptionTemplateDto(Objects.nonNull(templateSetupMedicine.getPrescriptionTemplate()) ?
             mapPrescriptionTemplateDto(templateSetupMedicine.getPrescriptionTemplate()) : null)
-        .templateSetupId(templateSetupMedicine.getTemplateSetupId())
+        .templateSetupId(templateSetupMedicine.getPrescriptionTemplateSetupId())
         .continueIndicator(templateSetupMedicine.getContinueIndicator())
         .durationComment(templateSetupMedicine.getDurationComment())
         .durationMonitorUnit(templateSetupMedicine.getDurationMonitorUnit())
@@ -55,7 +55,7 @@ public class TemplateSetupMedicineTransform {
         .relationWithMeal(templateSetupMedicineDto.getRelationWithMeal())
         .route(templateSetupMedicineDto.getRoute())
         .strength(templateSetupMedicineDto.getStrength())
-        .templateSetupId(templateSetupMedicineDto.getTemplateSetupId())
+        .prescriptionTemplateSetupId(templateSetupMedicineDto.getTemplateSetupId())
         .continueIndicator(templateSetupMedicineDto.getContinueIndicator())
         .durationComment(templateSetupMedicineDto.getDurationComment())
         .durationMonitorUnit(templateSetupMedicineDto.getDurationMonitorUnit())
@@ -81,7 +81,7 @@ public class TemplateSetupMedicineTransform {
     templateSetupMedicine.setRelationWithMeal(templateSetupMedicineDto.getRelationWithMeal());
     templateSetupMedicine.setRoute(templateSetupMedicineDto.getRoute());
     templateSetupMedicine.setStrength(templateSetupMedicineDto.getStrength());
-    templateSetupMedicine.setTemplateSetupId(templateSetupMedicineDto.getTemplateSetupId());
+    templateSetupMedicine.setPrescriptionTemplateSetupId(templateSetupMedicineDto.getTemplateSetupId());
     templateSetupMedicine.setContinueIndicator(templateSetupMedicineDto.getContinueIndicator());
     templateSetupMedicine.setDurationComment(templateSetupMedicineDto.getDurationComment());
     templateSetupMedicine.setDurationMonitorUnit(templateSetupMedicineDto.getDurationMonitorUnit());

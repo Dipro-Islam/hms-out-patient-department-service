@@ -98,4 +98,15 @@ public class PrescriptionTemplateController {
       return responseFactory.errorResponse("Error");
     }
   }
+
+  @PostMapping("/findOne")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<PrescriptionTemplateDto>> getOnePrescriptionTemplate(@RequestBody PrescriptionTemplateSearchDto searchDto) {
+    try {
+      return responseFactory.getResponse(prescriptionTemplateService.getOnePrescriptionTemplate(searchDto));
+    } catch (Exception e) {
+      log.error("Error in getting prescription template {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
 }

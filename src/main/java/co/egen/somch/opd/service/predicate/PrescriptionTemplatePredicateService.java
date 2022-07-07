@@ -14,6 +14,9 @@ public class PrescriptionTemplatePredicateService {
   public static Predicate getPrescriptionTemplatePredicate(PrescriptionTemplateSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
 
+    if (!StringUtils.isEmpty(searchDto.getPrescriptionTemplateNcId())) {
+      builder.and(prescriptionTemplate.prescriptionTemplateNcId.eq(searchDto.getPrescriptionTemplateNcId()));
+    }
     if (!StringUtils.isEmpty(searchDto.getTemplateLink())) {
       builder.and(prescriptionTemplate.templateLink.eq(searchDto.getTemplateLink()));
     }

@@ -4,15 +4,39 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "name": "temp-1",
+  "name": "temp-10",
   "departmentId": "dept-1",
-  "globalIndicator": true
+  "prescriptionTemplateNcId": "nc-1",
+  "globalIndicator": true,
+  "prescriptionTemplateDiagnosisDtoList": [
+    {
+      "admissionId": "admissionId",
+      "diagnosisId": "diagnosisId1",
+      "diagnosis": "diagnosis1",
+      "diagnosisType": "PROVISIONAL"
+    },
+    {
+      "admissionId": "admissionId",
+      "diagnosisId": "diagnosisId2",
+      "diagnosis": "diagnosis2",
+      "diagnosisType": "FINAL"
+    }
+  ]
 }
 
 ###
-GET http://localhost:9009/api/v1/opd/prescription-template/9ad0bfe1-913a-48d5-beaf-327d607118ec
+GET http://localhost:9009/api/v1/opd/prescription-template/f2010e68-2ac9-42a5-a55b-99b1f52ef374
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+###
+POST http://localhost:9009/api/v1/opd/prescription-template/findOne
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name": "temp-10"
+}
 
 ###
 POST http://localhost:9009/api/v1/opd/prescription-template/search

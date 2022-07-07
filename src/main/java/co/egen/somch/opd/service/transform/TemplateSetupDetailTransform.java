@@ -19,7 +19,7 @@ public class TemplateSetupDetailTransform {
         .prescriptionDataType(templateSetupDetail.getPrescriptionDataType())
         .prescriptionTemplateDto(Objects.nonNull(templateSetupDetail.getPrescriptionTemplate()) ?
             mapPrescriptionTemplateDto(templateSetupDetail.getPrescriptionTemplate()) : null)
-        .templateSetupId(templateSetupDetail.getTemplateSetupId())
+        .templateSetupId(templateSetupDetail.getPrescriptionTemplateSetupId())
         .finding(templateSetupDetail.getFinding())
         .quantity(templateSetupDetail.getQuantity())
         .createdDate(templateSetupDetail.getCreatedDate())
@@ -36,7 +36,7 @@ public class TemplateSetupDetailTransform {
         .inReportSerial(templateSetupDetailDto.getInReportSerial())
         .prescriptionData(templateSetupDetailDto.getPrescriptionData())
         .prescriptionDataType(templateSetupDetailDto.getPrescriptionDataType())
-        .templateSetupId(templateSetupDetailDto.getTemplateSetupId())
+        .prescriptionTemplateSetupId(templateSetupDetailDto.getTemplateSetupId())
         .finding(templateSetupDetailDto.getFinding())
         .quantity(templateSetupDetailDto.getQuantity())
         .build();
@@ -49,7 +49,7 @@ public class TemplateSetupDetailTransform {
     templateSetupDetail.setInReportSerial(templateSetupDetailDto.getInReportSerial());
     templateSetupDetail.setPrescriptionData(templateSetupDetailDto.getPrescriptionData());
     templateSetupDetail.setPrescriptionDataType(templateSetupDetailDto.getPrescriptionDataType());
-    templateSetupDetail.setTemplateSetupId(templateSetupDetailDto.getTemplateSetupId());
+    templateSetupDetail.setPrescriptionTemplateSetupId(templateSetupDetailDto.getTemplateSetupId());
     templateSetupDetail.setFinding(templateSetupDetailDto.getFinding());
     templateSetupDetail.setQuantity(templateSetupDetailDto.getQuantity());
   }

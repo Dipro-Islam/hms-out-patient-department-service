@@ -51,7 +51,7 @@ public class TemplateSetupMedicinePredicateService {
       builder.and(templateSetupMedicine.strength.eq(searchDto.getStrength()));
     }
     if (!StringUtils.isEmpty(searchDto.getTemplateSetupId())) {
-      builder.and(templateSetupMedicine.templateSetupId.eq(searchDto.getTemplateSetupId()));
+      builder.and(templateSetupMedicine.prescriptionTemplateSetupId.eq(searchDto.getTemplateSetupId()));
     }
     if (Objects.nonNull(searchDto.getContinueIndicator())) {
       builder.and(templateSetupMedicine.continueIndicator.eq(searchDto.getContinueIndicator()));

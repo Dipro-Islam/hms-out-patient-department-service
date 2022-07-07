@@ -13,7 +13,7 @@ import java.util.List;
 
 
 @Entity
-@Table(name = "opd_template_setup")
+@Table(name = "opd_prescription_template")
 @Data
 @Builder
 @Accessors(chain = true)
@@ -25,7 +25,10 @@ public class PrescriptionTemplate extends Auditable {
 	@GeneratedValue(generator = "uuid")
 	@GenericGenerator(name = "uuid", strategy = "uuid2")
 	private String id;
-	
+
+	@Column(name = "prescription_template_nc_id", nullable = false)
+	private String prescriptionTemplateNcId;
+
 	@Column(name = "template_link")
 	private String templateLink;
 	
@@ -70,4 +73,7 @@ public class PrescriptionTemplate extends Auditable {
 
   @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
   private List<TemplateSetupMedicine> templateSetupMedicineList;
+
+	@OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
+	private List<PrescriptionTemplateDiagnosis> prescriptionTemplateDiagnosisList;
 }
