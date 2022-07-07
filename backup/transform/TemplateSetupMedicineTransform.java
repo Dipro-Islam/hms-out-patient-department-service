@@ -2,7 +2,6 @@ package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.opd.dto.TemplateSetupDto;
 import co.egen.somch.opd.dto.TemplateSetupMedicineDto;
-import co.egen.somch.opd.entity.TemplateSetupMedicine;
 
 import java.util.Objects;
 

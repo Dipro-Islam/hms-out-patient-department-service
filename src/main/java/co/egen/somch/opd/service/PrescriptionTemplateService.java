@@ -5,6 +5,8 @@ import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTemplateSearchDto;
 import co.egen.somch.opd.entity.PrescriptionTemplate;
 import co.egen.somch.opd.entity.QPrescriptionTemplate;
+import co.egen.somch.opd.repository.PrescriptionTemplateAdviceRepository;
+import co.egen.somch.opd.repository.PrescriptionTemplateChiefComplaintRepository;
 import co.egen.somch.opd.repository.PrescriptionTemplateDiagnosisRepository;
 import co.egen.somch.opd.repository.PrescriptionTemplateRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
@@ -28,6 +30,8 @@ import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionTemplatePredicateService.getPrescriptionTemplatePredicate;
+import static co.egen.somch.opd.service.transform.PrescriptionTemplateAdviceTransform.mapPrescriptionTemplateAdviceList;
+import static co.egen.somch.opd.service.transform.PrescriptionTemplateChiefComplaintTransform.mapPrescriptionTemplateChiefComplaintList;
 import static co.egen.somch.opd.service.transform.PrescriptionTemplateDiagnosisTransform.mapPrescriptionTemplateDiagnosisList;
 import static co.egen.somch.opd.service.transform.PrescriptionTemplateTransform.mapPrescriptionTemplate;
 import static co.egen.somch.opd.service.transform.PrescriptionTemplateTransform.mapPrescriptionTemplateDto;
@@ -39,7 +43,11 @@ public class PrescriptionTemplateService {
   private final EntityManager entityManager;
   private final PrescriptionTemplateRepository prescriptionTemplateRepository;
   private final PrescriptionTemplateDiagnosisRepository prescriptionTemplateDiagnosisRepository;
+  private final PrescriptionTemplateAdviceRepository prescriptionTemplateAdviceRepository;
+  private final PrescriptionTemplateChiefComplaintRepository prescriptionTemplateChiefComplaintRepository;
   private final PrescriptionTemplateDiagnosisService prescriptionTemplateDiagnosisService;
+  private final PrescriptionTemplateAdviceService prescriptionTemplateAdviceService;
+  private final PrescriptionTemplateChiefComplaintService prescriptionTemplateChiefComplaintService;
   private final CurrentEmployeeProvider currentEmployeeProvider;
 
   @Transactional
@@ -129,14 +137,21 @@ public class PrescriptionTemplateService {
 
   private PrescriptionTemplateDto prepareResponsePrescriptionTemplateDto(String prescriptionTemplateId, PrescriptionTemplate prescriptionTemplate) {
     PrescriptionTemplateDto prescriptionTemplateDto = mapPrescriptionTemplateDto(prescriptionTemplate);
-    prescriptionTemplateDto.setPrescriptionTemplateDiagnosisDtoList(prescriptionTemplateDiagnosisService
-        .prescriptionTemplateDiagnosisDtoListByPrescriptionTemplateId(prescriptionTemplateId));
+    prescriptionTemplateDto.setPrescriptionTemplateDiagnosisDtoList(prescriptionTemplateDiagnosisService.prescriptionTemplateDiagnosisDtoListByPrescriptionTemplateId(prescriptionTemplateId));
+    prescriptionTemplateDto.setPrescriptionTemplateAdviceDtoList(prescriptionTemplateAdviceService.prescriptionTemplateAdviceDtoListByPrescriptionTemplateId(prescriptionTemplateId));
+    prescriptionTemplateDto.setPrescriptionTemplateChiefComplaintDtoList(prescriptionTemplateChiefComplaintService.prescriptionTemplateChiefComplaintDtoListByPrescriptionId(prescriptionTemplateId));
     return prescriptionTemplateDto;
   }
 
   private void createPrescriptionTemplateChildren(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateDto prescriptionTemplateDto) {
     if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateDiagnosisDtoList())) {
       prescriptionTemplateDiagnosisRepository.saveAll(mapPrescriptionTemplateDiagnosisList(prescriptionTemplate, prescriptionTemplateDto));
+    }
+    if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateAdviceDtoList())) {
+      prescriptionTemplateAdviceRepository.saveAll(mapPrescriptionTemplateAdviceList(prescriptionTemplate, prescriptionTemplateDto));
+    }
+    if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateChiefComplaintDtoList())) {
+      prescriptionTemplateChiefComplaintRepository.saveAll(mapPrescriptionTemplateChiefComplaintList(prescriptionTemplate, prescriptionTemplateDto));
     }
   }
 }

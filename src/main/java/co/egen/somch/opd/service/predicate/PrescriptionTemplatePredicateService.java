@@ -14,23 +14,29 @@ public class PrescriptionTemplatePredicateService {
   public static Predicate getPrescriptionTemplatePredicate(PrescriptionTemplateSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
 
-    if (!StringUtils.isEmpty(searchDto.getPrescriptionTemplateNcId())) {
-      builder.and(prescriptionTemplate.prescriptionTemplateNcId.eq(searchDto.getPrescriptionTemplateNcId()));
-    }
     if (!StringUtils.isEmpty(searchDto.getTemplateLink())) {
       builder.and(prescriptionTemplate.templateLink.eq(searchDto.getTemplateLink()));
     }
     if (!StringUtils.isEmpty(searchDto.getName())) {
       builder.and(prescriptionTemplate.name.containsIgnoreCase(searchDto.getName()));
     }
-    if (!StringUtils.isEmpty(searchDto.getTemplateType())) {
-      builder.and(prescriptionTemplate.templateType.eq(searchDto.getTemplateType()));
+    if (Objects.nonNull(searchDto.getTemplateTypeKey())) {
+      builder.and(prescriptionTemplate.templateTypeKey.eq(searchDto.getTemplateTypeKey()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getTemplateTypeValue())) {
+      builder.and(prescriptionTemplate.templateTypeValue.containsIgnoreCase(searchDto.getTemplateTypeValue()));
     }
     if (!StringUtils.isEmpty(searchDto.getDoctorId())) {
       builder.and(prescriptionTemplate.doctorId.eq(searchDto.getDoctorId()));
     }
+    if (!StringUtils.isEmpty(searchDto.getDoctorName())) {
+      builder.and(prescriptionTemplate.doctorName.containsIgnoreCase(searchDto.getDoctorName()));
+    }
     if (!StringUtils.isEmpty(searchDto.getDepartmentId())) {
       builder.and(prescriptionTemplate.departmentId.eq(searchDto.getDepartmentId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getDepartmentName())) {
+      builder.and(prescriptionTemplate.departmentName.containsIgnoreCase(searchDto.getDepartmentName()));
     }
     if (!StringUtils.isEmpty(searchDto.getDoctorRoomLogId())) {
       builder.and(prescriptionTemplate.doctorRoomLogId.eq(searchDto.getDoctorRoomLogId()));

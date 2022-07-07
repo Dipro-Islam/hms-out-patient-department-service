@@ -21,6 +21,9 @@ public class PrescriptionInvestigationPredicateService {
     if (!StringUtils.isEmpty(searchDto.getPrescriptionNcId())) {
       builder.and(investigation.prescriptionNcId.eq(searchDto.getPrescriptionNcId()));
     }
+    if (!StringUtils.isEmpty(searchDto.getPrescriptionTypeValue())) {
+      builder.and(investigation.prescription.prescriptionTypeValue.likeIgnoreCase("%" + searchDto.getPrescriptionTypeValue().toLowerCase() + "%"));
+    }
     if (!StringUtils.isEmpty(searchDto.getPrescribedById())) {
       builder.and(investigation.prescribedById.eq(searchDto.getPrescribedById()));
     }
@@ -56,7 +59,8 @@ public class PrescriptionInvestigationPredicateService {
     }
     if (Objects.nonNull(searchDto.getDepartmentName())) {
       builder.and(investigation.departmentName.containsIgnoreCase(searchDto.getDepartmentName()));
-    }if (Objects.nonNull(searchDto.getBranchId())) {
+    }
+    if (Objects.nonNull(searchDto.getBranchId())) {
       builder.and(investigation.branchId.eq(searchDto.getBranchId()));
     }
     if (!StringUtils.isEmpty(searchDto.getInvestigationFindingNote())) {

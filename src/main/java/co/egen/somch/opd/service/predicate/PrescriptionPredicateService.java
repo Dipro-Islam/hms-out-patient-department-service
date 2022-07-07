@@ -110,7 +110,7 @@ public class PrescriptionPredicateService {
       builder.and(prescription.prescriptionTypeKey.eq(searchDto.getPrescriptionTypeKey()));
     }
     if (!StringUtils.isEmpty(searchDto.getPrescriptionTypeValue())) {
-      builder.and(prescription.prescriptionTypeValue.containsIgnoreCase(searchDto.getPrescriptionTypeValue()));
+      builder.and(prescription.prescriptionTypeValue.likeIgnoreCase("%" + searchDto.getPrescriptionTypeValue().toLowerCase() + "%"));
     }
 
     if (!CollectionUtils.isEmpty(searchDto.getPrescriptionTypeKeyList())) {

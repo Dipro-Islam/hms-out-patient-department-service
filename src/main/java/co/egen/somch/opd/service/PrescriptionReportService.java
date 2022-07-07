@@ -26,6 +26,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.DateUtility.getStringFromDate;
+import static org.apache.logging.log4j.util.Strings.EMPTY;
 
 @Service
 @RequiredArgsConstructor
@@ -89,8 +90,11 @@ public class PrescriptionReportService {
     if (Objects.nonNull(prescriptionDto.getDisposalDurationUnitName())) {
       disposal = disposal + capitalizeSentenceCase(prescriptionDto.getDisposalDurationUnitName());
     }
-    params.put("disposal", disposal);
-
+    if(disposal.equals(EMPTY)){
+      params.put("disposal", null);
+    } else {
+      params.put("disposal", disposal);
+    }
     params.put("referredHospital", prescriptionDto.getReferredHospitalName());
     params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
     params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
