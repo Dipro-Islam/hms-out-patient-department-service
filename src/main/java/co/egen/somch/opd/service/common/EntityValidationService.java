@@ -13,7 +13,6 @@ import java.util.Objects;
 public class EntityValidationService {
   private final TicketRepository ticketRepository;
   private final AppointmentRepository appointmentRepository;
-  //private final OpdLookupRepository lookupRepository;
   private final OpdLookupDetailRepository lookupDetailRepository;
   private final DoctorRoomLogRepository doctorRoomLogRepository;
   private final FavoriteRepository favoriteSetupRepository;
@@ -24,8 +23,6 @@ public class EntityValidationService {
   private final PrescriptionRepository prescriptionRepository;
   private final PrescriptionEyeRepository prescriptionEyeRepository;
   private final PrescriptionTemplateRepository prescriptionTemplateRepository;
-  private final TemplateSetupDetailRepository templateSetupDetailRepository;
-  private final TemplateSetupMedicineRepository templateSetupMedicineRepository;
   private final FavoriteRepository favoriteRepository;
 
 
@@ -118,20 +115,6 @@ public class EntityValidationService {
     return prescriptionTemplateRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
             .format("TemplateSetup not found with id: [%s]", id)));
-  }
-
-  public TemplateSetupDetail validateTemplateSetupDetail(String id) {
-    Objects.requireNonNull(id);
-    return templateSetupDetailRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException(String
-            .format("TemplateSetupDetail not found with id: [%s]", id)));
-  }
-
-  public TemplateSetupMedicine validateTemplateSetupMedicine(String id) {
-    Objects.requireNonNull(id);
-    return templateSetupMedicineRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException(String
-            .format("TemplateSetupMedicine not found with id: [%s]", id)));
   }
 
   public Favorite validateFavorite(String id) {

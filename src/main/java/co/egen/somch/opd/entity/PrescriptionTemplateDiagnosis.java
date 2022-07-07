@@ -32,9 +32,6 @@ public class PrescriptionTemplateDiagnosis extends Auditable {
   @Column(name = "prescription_template_id", insertable = false, updatable = false)
   private String prescriptionTemplateId;
 
-  @Column(name = "prescription_template_nc_id", nullable = false)
-  private String prescriptionTemplateNcId;
-
   @Column(name = "admission_id")
   private String admissionId;
 

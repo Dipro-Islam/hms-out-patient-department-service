@@ -24,6 +24,7 @@ import java.time.LocalDate;
 public class PrescriptionInvestigationSearchDto extends SearchDto {
   private String prescriptionId;
   private String prescriptionNcId;
+  private String prescriptionTypeValue;
   private String prescribedById;
   private String prescribedByName;
   private String patientId;
