@@ -5,7 +5,7 @@ import co.egen.somch.opd.entity.TemplateSetupDetail;
 
 import java.util.Objects;
 
-import static co.egen.somch.opd.service.transform.TemplateSetupTransform.mapTemplateSetupDto;
+import static co.egen.somch.opd.service.transform.PrescriptionTemplateTransform.mapPrescriptionTemplateDto;
 
 public class TemplateSetupDetailTransform {
   public static TemplateSetupDetailDto mapTemplateSetupDetailDto(TemplateSetupDetail templateSetupDetail) {
@@ -17,8 +17,8 @@ public class TemplateSetupDetailTransform {
         .inReportSerial(templateSetupDetail.getInReportSerial())
         .prescriptionData(templateSetupDetail.getPrescriptionData())
         .prescriptionDataType(templateSetupDetail.getPrescriptionDataType())
-        .templateSetupDto(Objects.nonNull(templateSetupDetail.getTemplateSetup()) ?
-            mapTemplateSetupDto(templateSetupDetail.getTemplateSetup()) : null)
+        .prescriptionTemplateDto(Objects.nonNull(templateSetupDetail.getPrescriptionTemplate()) ?
+            mapPrescriptionTemplateDto(templateSetupDetail.getPrescriptionTemplate()) : null)
         .templateSetupId(templateSetupDetail.getTemplateSetupId())
         .finding(templateSetupDetail.getFinding())
         .quantity(templateSetupDetail.getQuantity())

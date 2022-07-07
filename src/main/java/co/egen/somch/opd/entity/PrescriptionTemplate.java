@@ -19,7 +19,7 @@ import java.util.List;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class TemplateSetup extends Auditable {
+public class PrescriptionTemplate extends Auditable {
 	
 	@Id
 	@GeneratedValue(generator = "uuid")
@@ -65,9 +65,9 @@ public class TemplateSetup extends Auditable {
 	@Column(name = "global_indicator")
 	private Boolean globalIndicator;
 
-  @OneToMany(mappedBy = "templateSetup", fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
   private List<TemplateSetupDetail> templateSetupDetailList;
 
-  @OneToMany(mappedBy = "templateSetup", fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
   private List<TemplateSetupMedicine> templateSetupMedicineList;
 }

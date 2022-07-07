@@ -61,7 +61,7 @@ public class TemplateSetupMedicine extends Auditable {
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "template_id", foreignKey = @ForeignKey(name = "fk_opd_template_setup_medicine_template_id"))
-  private TemplateSetup templateSetup;
+  private PrescriptionTemplate prescriptionTemplate;
 
   @Column(name = "template_id", insertable = false, updatable = false)
   private String templateSetupId;

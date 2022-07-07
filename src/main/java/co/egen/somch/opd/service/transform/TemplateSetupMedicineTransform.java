@@ -5,7 +5,7 @@ import co.egen.somch.opd.entity.TemplateSetupMedicine;
 
 import java.util.Objects;
 
-import static co.egen.somch.opd.service.transform.TemplateSetupTransform.mapTemplateSetupDto;
+import static co.egen.somch.opd.service.transform.PrescriptionTemplateTransform.mapPrescriptionTemplateDto;
 
 public class TemplateSetupMedicineTransform {
   public static TemplateSetupMedicineDto mapTemplateSetupMedicineDto(TemplateSetupMedicine templateSetupMedicine) {
@@ -23,8 +23,8 @@ public class TemplateSetupMedicineTransform {
         .relationWithMeal(templateSetupMedicine.getRelationWithMeal())
         .route(templateSetupMedicine.getRoute())
         .strength(templateSetupMedicine.getStrength())
-        .templateSetupDto(Objects.nonNull(templateSetupMedicine.getTemplateSetup()) ?
-            mapTemplateSetupDto(templateSetupMedicine.getTemplateSetup()) : null)
+        .prescriptionTemplateDto(Objects.nonNull(templateSetupMedicine.getPrescriptionTemplate()) ?
+            mapPrescriptionTemplateDto(templateSetupMedicine.getPrescriptionTemplate()) : null)
         .templateSetupId(templateSetupMedicine.getTemplateSetupId())
         .continueIndicator(templateSetupMedicine.getContinueIndicator())
         .durationComment(templateSetupMedicine.getDurationComment())

@@ -1,0 +1,48 @@
+###
+POST http://localhost:9009/api/v1/opd/prescription-template
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name": "temp-1",
+  "departmentId": "dept-1",
+  "globalIndicator": true
+}
+
+###
+GET http://localhost:9009/api/v1/opd/prescription-template/9ad0bfe1-913a-48d5-beaf-327d607118ec
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###
+POST http://localhost:9009/api/v1/opd/prescription-template/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page": 0,
+  "size": 10,
+  "sortKeyOrderMap": {
+    "name": "asc"
+  }
+}
+
+###
+POST http://localhost:9009/api/v1/opd/prescription-template/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "size": 10
+}
+
+###
+POST http://localhost:9009/api/v1/opd/prescription-template/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name": "dust",
+  "page": 0
+}
+
