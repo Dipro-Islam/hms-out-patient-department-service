@@ -25,7 +25,9 @@ import java.text.DecimalFormat;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.common.utill.DateUtility.getStringFromDate;
+import static co.egen.somch.common.utill.AgeUtil.AGE_SHORT_FORMATTER;
+import static co.egen.somch.common.utill.AgeUtil.getAge;
+import static co.egen.somch.common.utill.DateUtility.*;
 import static org.apache.logging.log4j.util.Strings.EMPTY;
 
 @Service
@@ -58,17 +60,7 @@ public class PrescriptionReportService {
     params.put("coName", patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
     params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
 
-    String age = "";
-    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear() > 0) {
-      age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear() + "Y ";
-    }
-    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth() > 0) {
-      age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth() + "M ";
-    }
-    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay() > 0) {
-      age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay() + "D ";
-    }
-    params.put("age", age);
+    params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
 
     params.put("doctorName", prescriptionDto.getPrescribedByName());
     params.put("doctorDegree1", employeeDto.getDegree1());
@@ -90,7 +82,7 @@ public class PrescriptionReportService {
     if (Objects.nonNull(prescriptionDto.getDisposalDurationUnitName())) {
       disposal = disposal + capitalizeSentenceCase(prescriptionDto.getDisposalDurationUnitName());
     }
-    if(disposal.equals(EMPTY)){
+    if (disposal.equals(EMPTY)) {
       params.put("disposal", null);
     } else {
       params.put("disposal", disposal);
@@ -126,8 +118,6 @@ public class PrescriptionReportService {
           VitalResponse vitalResponse = new VitalResponse();
           vitalResponse.setVital(itm.get("part1").concat(itm.get("part2")));
           vitalResponseList.add(vitalResponse);
-          params.put("vitalPart1", itm.get("part1").concat(itm.get("part2")));
-          params.put("vitalPart2", itm.get("part2"));
         });
     params.put("vitalList", new JRBeanCollectionDataSource(vitalResponseList));
     params.put("allergyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAllergyDtoList()));
@@ -365,7 +355,7 @@ public class PrescriptionReportService {
           sb2.append(", HT: ").append(vitalOpt.get().getHeightCm()).append(" cm");
         }
       }
-      if(Objects.nonNull(vitalOpt.get().getWeight())){
+      if (Objects.nonNull(vitalOpt.get().getWeight())) {
         sb2.append(", WT: ").append(vitalOpt.get().getWeight()).append(" kg");
       }
       if (Objects.nonNull(vitalOpt.get().getBmi()) && !vitalOpt.get().getBmi().isNaN()) {
