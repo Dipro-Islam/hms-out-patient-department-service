@@ -64,9 +64,6 @@ public class AppointmentResponse {
     private String patientName;
     private String phoneNumber;
     private String dob;
-    private Integer ageInDay;
-    private Integer ageInMonth;
-    private Integer ageInYear;
     private String genderId;
     private String genderName;
     private String bloodGroupId;

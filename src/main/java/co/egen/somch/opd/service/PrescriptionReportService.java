@@ -25,7 +25,10 @@ import java.text.DecimalFormat;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.common.utill.DateUtility.getStringFromDate;
+import static co.egen.somch.common.utill.AgeUtil.AGE_SHORT_FORMATTER;
+import static co.egen.somch.common.utill.AgeUtil.getAge;
+import static co.egen.somch.common.utill.DateUtility.*;
+import static org.apache.logging.log4j.util.Strings.EMPTY;
 
 @Service
 @RequiredArgsConstructor
@@ -57,17 +60,7 @@ public class PrescriptionReportService {
     params.put("coName", patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
     params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
 
-    String age = "";
-    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear() > 0) {
-      age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear() + "Y ";
-    }
-    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth() > 0) {
-      age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth() + "M ";
-    }
-    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay()) && patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay() > 0) {
-      age = age + patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay() + "D ";
-    }
-    params.put("age", age);
+    params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
 
     params.put("doctorName", prescriptionDto.getPrescribedByName());
     params.put("doctorDegree1", employeeDto.getDegree1());
@@ -89,8 +82,11 @@ public class PrescriptionReportService {
     if (Objects.nonNull(prescriptionDto.getDisposalDurationUnitName())) {
       disposal = disposal + capitalizeSentenceCase(prescriptionDto.getDisposalDurationUnitName());
     }
-    params.put("disposal", disposal);
-
+    if (disposal.equals(EMPTY)) {
+      params.put("disposal", null);
+    } else {
+      params.put("disposal", disposal);
+    }
     params.put("referredHospital", prescriptionDto.getReferredHospitalName());
     params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
     params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
@@ -116,12 +112,14 @@ public class PrescriptionReportService {
 
     params.put("adviceList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAdviceDtoList().stream()
         .map(prescriptionAdviceDto -> prescriptionAdviceDto.setAdviceName(capitalizeSentenceCase(prescriptionAdviceDto.getAdviceName()))).collect(Collectors.toList())));
+    List<VitalResponse> vitalResponseList = new ArrayList<>();
     Optional.ofNullable(getVitalFormattedText(prescriptionDto.getPrescriptionVitalDtoList()))
         .ifPresent(itm -> {
-          params.put("vitalPart1", itm.get("part1").concat(itm.get("part2")));
-          params.put("vitalPart2", itm.get("part2"));
+          VitalResponse vitalResponse = new VitalResponse();
+          vitalResponse.setVital(itm.get("part1").concat(itm.get("part2")));
+          vitalResponseList.add(vitalResponse);
         });
-    params.put("vitalList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionVitalDtoList()));
+    params.put("vitalList", new JRBeanCollectionDataSource(vitalResponseList));
     params.put("allergyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAllergyDtoList()));
     params.put("chiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList().stream()
         .map(prescriptionChiefComplaintDto -> {
@@ -291,6 +289,18 @@ public class PrescriptionReportService {
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
+  public static class VitalResponse {
+    String vital;
+
+    public String getVital() {
+      return vital;
+    }
+
+    public void setVital(String vital) {
+      this.vital = vital;
+    }
+  }
+
   public static class ResponseMedicationDose {
     String medication;
     String dose;
@@ -345,7 +355,7 @@ public class PrescriptionReportService {
           sb2.append(", HT: ").append(vitalOpt.get().getHeightCm()).append(" cm");
         }
       }
-      if(Objects.nonNull(vitalOpt.get().getWeight())){
+      if (Objects.nonNull(vitalOpt.get().getWeight())) {
         sb2.append(", WT: ").append(vitalOpt.get().getWeight()).append(" kg");
       }
       if (Objects.nonNull(vitalOpt.get().getBmi()) && !vitalOpt.get().getBmi().isNaN()) {

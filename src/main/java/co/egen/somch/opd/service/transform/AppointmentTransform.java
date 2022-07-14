@@ -13,6 +13,11 @@ import co.egen.somch.opd.entity.Ticket;
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 
+import static co.egen.somch.common.utill.AgeUtil.AGE_SHORT_FORMATTER;
+import static co.egen.somch.common.utill.AgeUtil.getAge;
+import static co.egen.somch.common.utill.DateUtility.getDate;
+import static co.egen.somch.common.utill.DateUtility.today;
+
 
 public class AppointmentTransform {
 
@@ -45,9 +50,6 @@ public class AppointmentTransform {
                 .patientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
                 .phoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())
                 .dob(patientRegInfoDto.getPatientRegInfoBasicDto().getDob())
-                .ageInDay(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay())
-                .ageInMonth(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth())
-                .ageInYear(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear())
                 .genderId(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderId())
                 .genderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())
                 .bloodGroupId(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupId())
@@ -121,14 +123,6 @@ public class AppointmentTransform {
             .build();
     }
 
-  public static String showAgeInYMD(Integer ageInYear,Integer ageInMonth, Integer ageInDay) {
-    return  new StringBuilder()
-      .append(ageInYear != null && ageInYear > 0 ? ageInYear + "Y " : "")
-      .append(ageInMonth != null && ageInMonth > 0 ? ageInMonth + "M " : "")
-      .append(ageInDay != null && ageInDay > 0 ? ageInDay + "D" : "")
-      .toString();
-  }
-
     public static AppointmentSerialSlipDto prepareAppointmentSerialSlipDto(AppointmentResponse appointmentResponse) {
       //todo: showAgeInYMD rewrite the function
         return AppointmentSerialSlipDto.builder()
@@ -136,8 +130,7 @@ public class AppointmentTransform {
                 .patientName(appointmentResponse.getPatientName())
                 .appointmentDate(DateTimeFormatter.ofPattern("dd-MM-yyyy")
                         .format(appointmentResponse.getAppointmentDate()))
-                .age(showAgeInYMD(appointmentResponse.getAgeInYear(),
-                  appointmentResponse.getAgeInMonth(), appointmentResponse.getAgeInDay()))
+                .age(getAge(getDate(appointmentResponse.getDob()), today(), AGE_SHORT_FORMATTER))
                 .departmentName(appointmentResponse.getDepartmentName())
                 .roomName(appointmentResponse.getRoomName())
                 .serialNo(String.valueOf(appointmentResponse.getSerialNo()))

@@ -1,0 +1,97 @@
+###
+POST http://localhost:9009/api/v1/opd/prescription-template
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name": "temp-11",
+  "departmentId": "dept-1",
+  "templateTypeKey": "OPD_GENERAL",
+  "templateTypeValue": "opd general",
+  "globalIndicator": true,
+  "prescriptionTemplateDiagnosisDtoList": [
+    {
+      "admissionId": "admissionId",
+      "diagnosisId": "diagnosisId1",
+      "diagnosis": "diagnosis1",
+      "diagnosisType": "PROVISIONAL"
+    },
+    {
+      "admissionId": "admissionId",
+      "diagnosisId": "diagnosisId2",
+      "diagnosis": "diagnosis2",
+      "diagnosisType": "FINAL"
+    }
+  ],
+  "prescriptionTemplateAdviceDtoList": [
+    {
+      "admissionId": "admissionId",
+      "adviceId": "adviceId1",
+      "adviceName": "adviceName1"
+    },
+    {
+      "admissionId": "admissionId",
+      "adviceId": "adviceId2",
+      "adviceName": "adviceName2"
+    }
+  ],
+  "prescriptionTemplateChiefComplaintDtoList": [
+    {
+      "admissionId": "admissionId",
+      "chiefComplaintId": "chiefComplaintId1",
+      "chiefComplaint": "chiefComplaint1"
+    },
+    {
+      "admissionId": "admissionId",
+      "chiefComplaintId": "chiefComplaintId2",
+      "chiefComplaint": "chiefComplaint2"
+    }
+  ]
+}
+
+###
+GET http://localhost:9009/api/v1/opd/prescription-template/f2010e68-2ac9-42a5-a55b-99b1f52ef374
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###
+POST http://localhost:9009/api/v1/opd/prescription-template/findOne
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name": "temp-11"
+}
+
+###
+POST http://localhost:9009/api/v1/opd/prescription-template/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page": 0,
+  "size": 10,
+  "sortKeyOrderMap": {
+    "name": "asc"
+  }
+}
+
+###
+POST http://localhost:9009/api/v1/opd/prescription-template/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "size": 10
+}
+
+###
+POST http://localhost:9009/api/v1/opd/prescription-template/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name": "dust",
+  "page": 0
+}
+
