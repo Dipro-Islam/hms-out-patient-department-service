@@ -59,9 +59,6 @@ public class TicketResponse {
 
   private String patientName;
   private String dob;
-  private Integer ageInDay;
-  private Integer ageInMonth;
-  private Integer ageInYear;
   private String genderId;
   private String genderName;
   private String bloodGroupId;

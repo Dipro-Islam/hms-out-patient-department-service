@@ -42,6 +42,10 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
+import static co.egen.somch.common.utill.AgeUtil.AGE_SHORT_FORMATTER;
+import static co.egen.somch.common.utill.AgeUtil.getAge;
+import static co.egen.somch.common.utill.DateUtility.getDate;
+import static co.egen.somch.common.utill.DateUtility.today;
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.TicketPredicateService.getTicketPredicate;
 import static co.egen.somch.opd.service.transform.TicketTransform.prepareTicket;
@@ -276,7 +280,7 @@ public class TicketService {
         TicketResponse ticketResponse = getTicketById(id);
         Map<String, Object> params = new HashMap<>();
 
-        params.put("age",getAge(ticketResponse.getDob()));
+        params.put("age", getAge(getDate(ticketResponse.getDob()), today(), AGE_SHORT_FORMATTER));
         params.put("price",ticketResponse.getPrice().toString());
         params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
         params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
@@ -301,15 +305,6 @@ public class TicketService {
             return true;
         }
         return false;
-    }
-
-
-    private static String getAge(String dob) {
-        Period period = Period.between(LocalDate.parse("1980-10-07"), LocalDate.now());
-        StringBuilder sb = new StringBuilder().append(period.getYears() + "Y ")
-                .append(period.getMonths() + "M ")
-                .append(period.getDays() + "D");
-        return sb.toString();
     }
 
   public void updateTicketStatus(String id, TicketStatus status) {
