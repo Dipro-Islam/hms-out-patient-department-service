@@ -1,0 +1,83 @@
+package co.egen.somch.opd.entity;
+
+
+import co.egen.somch.common.enums.opd_service.InvestigationType;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.experimental.Accessors;
+import org.hibernate.annotations.GenericGenerator;
+
+import javax.persistence.*;
+
+@Entity
+@Table(name = "opd_prescription_template_investigation")
+@Data
+@Builder
+@Accessors(chain = true)
+@NoArgsConstructor
+@AllArgsConstructor
+public class PrescriptionTemplateInvestigation extends Auditable {
+  @Id
+  @GeneratedValue(generator = "uuid")
+  @GenericGenerator(name = "uuid", strategy = "uuid2")
+  private String id;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "prescription_template_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_template_investigation_prescription_template_id"))
+  private PrescriptionTemplate prescriptionTemplate;
+
+  @Column(name = "prescription_template_id", insertable = false, updatable = false)
+  private String prescriptionTemplateId;
+
+  @Column(name = "prescribed_by_id")
+  private String prescribedById;
+
+  @Column(name = "prescribed_by_name")
+  private String prescribedByName;
+
+  @Column(name = "patient_id")
+  private String patientId;
+
+  @Column(name = "patient_reg_id")
+  private String patientRegId;
+
+  @Column(name = "admission_id")
+  private String admissionId;
+
+  @Column(name = "investigation_type", nullable = false)
+  @Enumerated(EnumType.STRING)
+  private InvestigationType investigationType;
+
+  @Column(name = "investigation_id")
+  private String investigationId; //lis, ris
+
+  @Column(name = "investigation_code")
+  private String investigationCode; //lis, ris
+
+  @Column(name = "investigation_name")
+  private String investigationName; //lis, ris
+
+  @Column(name = "department_type")
+  private String departmentType; //lis, ris
+
+  @Column(name = "department_id")
+  private String departmentId; //lis, ris
+
+  @Column(name = "department_name")
+  private String departmentName; //lis, ris
+
+  @Column(name = "branch_id")
+  private String branchId; //lis, ris
+
+  @Column(name = "investigation_finding_note")
+  private String investigationFindingNote;
+
+  @Column(name = "report_delivery_status", length = 20)
+  private String reportDeliveryStatus;//lookup
+
+  @Column(name = "report_id")
+  private String reportId; //rediology or pathology report id
+
+}

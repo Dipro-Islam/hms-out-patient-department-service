@@ -13,7 +13,7 @@ import javax.persistence.Enumerated;
 @NoArgsConstructor
 @Builder
 public class PrescriptionTemplateSearchDto extends SearchDto {
-  private String prescriptionTemplateNcId;
+  private String id;
   private String templateLink;
   private String name;
   private String matchedName;
