@@ -95,3 +95,22 @@ Authorization: Bearer {{access_token}}
   "page": 0
 }
 
+###
+POST http://localhost:9009/api/v1/opd/prescription-template/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "sortKeyOrderMap": {"createdDate":"desc"}
+}
+
+###
+POST http://localhost:9009/api/v1/opd/prescription-template/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page": 0,
+  "size": 10,
+  "sortKeyOrderMap": {"createdDate":"desc"}
+}

@@ -1,51 +1,48 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.common.dto.opd_service.PrescriptionDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionProcedureDto;
-import co.egen.somch.opd.entity.Prescription;
-import co.egen.somch.opd.entity.PrescriptionProcedure;
+import co.egen.somch.common.dto.opd_service.PrescriptionTemplateDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionTemplateProcedureDto;
+import co.egen.somch.opd.entity.PrescriptionTemplate;
+import co.egen.somch.opd.entity.PrescriptionTemplateProcedure;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 public class PrescriptionTemplateProcedureTransform {
-  public static List<PrescriptionProcedure> mapPrescriptionProcedureList(Prescription prescription, PrescriptionDto prescriptionDto) {
+  public static List<PrescriptionTemplateProcedure> mapPrescriptionTemplateProcedureList(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateDto prescriptionTemplateDto) {
 
-    return prescriptionDto.getPrescriptionProcedureDtoList().stream()
-        .map(procedureDto -> mapPrescriptionProcedure(prescription, procedureDto))
+    return prescriptionTemplateDto.getPrescriptionTemplateProcedureDtoList().stream()
+        .map(procedureTemplateDto -> mapPrescriptionTemplateProcedure(prescriptionTemplate, procedureTemplateDto))
         .collect(Collectors.toList());
   }
 
-  private static PrescriptionProcedure mapPrescriptionProcedure(Prescription prescription, PrescriptionProcedureDto procedureDto) {
+  private static PrescriptionTemplateProcedure mapPrescriptionTemplateProcedure(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateProcedureDto procedureTemplateDto) {
 
-    return PrescriptionProcedure.builder()
-        .prescription(prescription)
-        .prescriptionNcId(prescription.getPrescriptionNcId())
-        .admissionId(procedureDto.getAdmissionId())
-        .procedureId(procedureDto.getProcedureId())
-        .procedureName(procedureDto.getProcedureName())
-        .opdLookupDetailNcId(procedureDto.getOpdLookupDetailNcId())
+    return PrescriptionTemplateProcedure.builder()
+        .prescriptionTemplate(prescriptionTemplate)
+        .admissionId(procedureTemplateDto.getAdmissionId())
+        .procedureId(procedureTemplateDto.getProcedureId())
+        .procedureName(procedureTemplateDto.getProcedureName())
+        .opdLookupDetailNcId(procedureTemplateDto.getOpdLookupDetailNcId())
         .build();
   }
 
-  public static List<PrescriptionProcedureDto> mapPrescriptionProcedureDtoList(List<PrescriptionProcedure> prescriptionProcedureList) {
-    return prescriptionProcedureList.stream()
-        .map(prescriptionProcedure -> mapPrescriptionProcedureDto(prescriptionProcedure))
+  public static List<PrescriptionTemplateProcedureDto> mapPrescriptionTemplateProcedureDtoList(List<PrescriptionTemplateProcedure> prescriptionTemplateProcedureList) {
+    return prescriptionTemplateProcedureList.stream()
+        .map(prescriptionTemplateProcedure -> mapPrescriptionTemplateProcedureDto(prescriptionTemplateProcedure))
         .collect(Collectors.toList());
   }
 
-  public static PrescriptionProcedureDto mapPrescriptionProcedureDto(PrescriptionProcedure procedure) {
-    return PrescriptionProcedureDto.builder()
-        .id(procedure.getId())
-        .prescriptionId(procedure.getPrescriptionId())
-//        .prescriptionDto(prescriptionDto)
-        .prescriptionNcId(procedure.getPrescriptionNcId())
-        .admissionId(procedure.getAdmissionId())
-        .procedureId(procedure.getProcedureId())
-        .procedureName(procedure.getProcedureName())
-        .opdLookupDetailNcId(procedure.getOpdLookupDetailNcId())
-        .createdDate(procedure.getCreatedDate())
-        .lastModifiedDate(procedure.getLastModifiedDate())
+  public static PrescriptionTemplateProcedureDto mapPrescriptionTemplateProcedureDto(PrescriptionTemplateProcedure procedureTemplate) {
+    return PrescriptionTemplateProcedureDto.builder()
+        .id(procedureTemplate.getId())
+        .prescriptionTemplateId(procedureTemplate.getPrescriptionTemplateId())
+        .admissionId(procedureTemplate.getAdmissionId())
+        .procedureId(procedureTemplate.getProcedureId())
+        .procedureName(procedureTemplate.getProcedureName())
+        .opdLookupDetailNcId(procedureTemplate.getOpdLookupDetailNcId())
+        .createdDate(procedureTemplate.getCreatedDate())
+        .lastModifiedDate(procedureTemplate.getLastModifiedDate())
         .build();
   }
 }

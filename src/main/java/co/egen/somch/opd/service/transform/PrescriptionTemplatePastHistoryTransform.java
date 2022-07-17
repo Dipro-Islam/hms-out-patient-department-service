@@ -1,56 +1,53 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.common.dto.opd_service.PrescriptionDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionPastHistoryDto;
-import co.egen.somch.opd.entity.Prescription;
-import co.egen.somch.opd.entity.PrescriptionPastHistory;
+import co.egen.somch.common.dto.opd_service.PrescriptionTemplateDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionTemplatePastHistoryDto;
+import co.egen.somch.opd.entity.PrescriptionTemplate;
+import co.egen.somch.opd.entity.PrescriptionTemplatePastHistory;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 public class PrescriptionTemplatePastHistoryTransform {
-  public static List<PrescriptionPastHistory> mapPrescriptionPastHistoryList(Prescription prescription, PrescriptionDto prescriptionDto) {
+  public static List<PrescriptionTemplatePastHistory> mapPrescriptionTemplatePastHistoryList(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateDto prescriptionTemplateDto) {
 
-    return prescriptionDto.getPrescriptionPastHistoryDtoList().stream()
-        .map(pastHistoryDto -> mapPrescriptionPastHistory(prescription, pastHistoryDto))
+    return prescriptionTemplateDto.getPrescriptionTemplatePastHistoryDtoList().stream()
+        .map(pastHistoryDto -> mapPrescriptionTemplatePastHistory(prescriptionTemplate, pastHistoryDto))
         .collect(Collectors.toList());
   }
 
-  private static PrescriptionPastHistory mapPrescriptionPastHistory(Prescription prescription, PrescriptionPastHistoryDto pastHistoryDto) {
-    return PrescriptionPastHistory.builder()
-        .prescription(prescription)
-        .prescriptionNcId(prescription.getPrescriptionNcId())
-        .admissionId(pastHistoryDto.getAdmissionId())
-        .pastHistoryId(pastHistoryDto.getPastHistoryId())
-        .pastHistory(pastHistoryDto.getPastHistory())
-        .opdLookupDetailNcId(pastHistoryDto.getOpdLookupDetailNcId())
-        .duration(pastHistoryDto.getDuration())
-        .durationUnitId(pastHistoryDto.getDurationUnitId())
-        .durationUnitName(pastHistoryDto.getDurationUnitName())
+  private static PrescriptionTemplatePastHistory mapPrescriptionTemplatePastHistory(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplatePastHistoryDto pastHistoryTemplateDto) {
+    return PrescriptionTemplatePastHistory.builder()
+        .prescriptionTemplate(prescriptionTemplate)
+        .admissionId(pastHistoryTemplateDto.getAdmissionId())
+        .pastHistoryId(pastHistoryTemplateDto.getPastHistoryId())
+        .pastHistory(pastHistoryTemplateDto.getPastHistory())
+        .opdLookupDetailNcId(pastHistoryTemplateDto.getOpdLookupDetailNcId())
+        .duration(pastHistoryTemplateDto.getDuration())
+        .durationUnitId(pastHistoryTemplateDto.getDurationUnitId())
+        .durationUnitName(pastHistoryTemplateDto.getDurationUnitName())
         .build();
   }
 
-  public static List<PrescriptionPastHistoryDto> mapPrescriptionPastHistoryDtoList(List<PrescriptionPastHistory> prescriptionPastHistoryList) {
-    return prescriptionPastHistoryList.stream()
-        .map(prescriptionPastHistory -> mapPrescriptionPastHistoryDto(prescriptionPastHistory))
+  public static List<PrescriptionTemplatePastHistoryDto> mapPrescriptionTemplatePastHistoryDtoList(List<PrescriptionTemplatePastHistory> prescriptionTemplatePastHistoryList) {
+    return prescriptionTemplatePastHistoryList.stream()
+        .map(prescriptionPastHistory -> mapPrescriptionTemplatePastHistoryDto(prescriptionPastHistory))
         .collect(Collectors.toList());
   }
 
-  public static PrescriptionPastHistoryDto mapPrescriptionPastHistoryDto(PrescriptionPastHistory pastHistory) {
-    return PrescriptionPastHistoryDto.builder()
-        .id(pastHistory.getId())
-        .prescriptionId(pastHistory.getPrescriptionId())
-//        .prescriptionDto(prescriptionDto)
-        .prescriptionNcId(pastHistory.getPrescriptionNcId())
-        .admissionId(pastHistory.getAdmissionId())
-        .pastHistoryId(pastHistory.getPastHistoryId())
-        .pastHistory(pastHistory.getPastHistory())
-        .opdLookupDetailNcId(pastHistory.getOpdLookupDetailNcId())
-        .duration(pastHistory.getDuration())
-        .durationUnitId(pastHistory.getDurationUnitId())
-        .durationUnitName(pastHistory.getDurationUnitName())
-        .createdDate(pastHistory.getCreatedDate())
-        .lastModifiedDate(pastHistory.getLastModifiedDate())
+  public static PrescriptionTemplatePastHistoryDto mapPrescriptionTemplatePastHistoryDto(PrescriptionTemplatePastHistory templatePastHistory) {
+    return PrescriptionTemplatePastHistoryDto.builder()
+        .id(templatePastHistory.getId())
+        .prescriptionTemplateId(templatePastHistory.getPrescriptionTemplateId())
+        .admissionId(templatePastHistory.getAdmissionId())
+        .pastHistoryId(templatePastHistory.getPastHistoryId())
+        .pastHistory(templatePastHistory.getPastHistory())
+        .opdLookupDetailNcId(templatePastHistory.getOpdLookupDetailNcId())
+        .duration(templatePastHistory.getDuration())
+        .durationUnitId(templatePastHistory.getDurationUnitId())
+        .durationUnitName(templatePastHistory.getDurationUnitName())
+        .createdDate(templatePastHistory.getCreatedDate())
+        .lastModifiedDate(templatePastHistory.getLastModifiedDate())
         .build();
   }
 }
