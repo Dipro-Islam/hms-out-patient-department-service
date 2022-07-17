@@ -5,10 +5,7 @@ import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTemplateSearchDto;
 import co.egen.somch.opd.entity.PrescriptionTemplate;
 import co.egen.somch.opd.entity.QPrescriptionTemplate;
-import co.egen.somch.opd.repository.PrescriptionTemplateAdviceRepository;
-import co.egen.somch.opd.repository.PrescriptionTemplateChiefComplaintRepository;
-import co.egen.somch.opd.repository.PrescriptionTemplateDiagnosisRepository;
-import co.egen.somch.opd.repository.PrescriptionTemplateRepository;
+import co.egen.somch.opd.repository.*;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionTemplateSortKey;
 import com.querydsl.core.types.Predicate;
@@ -33,6 +30,7 @@ import static co.egen.somch.opd.service.predicate.PrescriptionTemplatePredicateS
 import static co.egen.somch.opd.service.transform.PrescriptionTemplateAdviceTransform.mapPrescriptionTemplateAdviceList;
 import static co.egen.somch.opd.service.transform.PrescriptionTemplateChiefComplaintTransform.mapPrescriptionTemplateChiefComplaintList;
 import static co.egen.somch.opd.service.transform.PrescriptionTemplateDiagnosisTransform.mapPrescriptionTemplateDiagnosisList;
+import static co.egen.somch.opd.service.transform.PrescriptionTemplateInvestigationTransform.mapPrescriptionTemplateInvestigationList;
 import static co.egen.somch.opd.service.transform.PrescriptionTemplateTransform.mapPrescriptionTemplate;
 import static co.egen.somch.opd.service.transform.PrescriptionTemplateTransform.mapPrescriptionTemplateDto;
 
@@ -49,6 +47,9 @@ public class PrescriptionTemplateService {
   private final PrescriptionTemplateAdviceService prescriptionTemplateAdviceService;
   private final PrescriptionTemplateChiefComplaintService prescriptionTemplateChiefComplaintService;
   private final CurrentEmployeeProvider currentEmployeeProvider;
+  private final PrescriptionTemplateProcedureRepository prescriptionTemplateProcedureRepository;
+  private final PrescriptionTemplatePastHistoryRepository prescriptionTemplatePastHistoryRepository;
+  private final PrescriptionTemplateInvestigationRepository prescriptionTemplateInvestigationRepository;
 
   @Transactional
   public PrescriptionTemplateDto savePrescriptionTemplate(PrescriptionTemplateDto prescriptionTemplateDto) {
@@ -155,5 +156,28 @@ public class PrescriptionTemplateService {
     if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateChiefComplaintDtoList())) {
       prescriptionTemplateChiefComplaintRepository.saveAll(mapPrescriptionTemplateChiefComplaintList(prescriptionTemplate, prescriptionTemplateDto));
     }
+
+//    if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplatePastHistoryDtoList())) {
+//      prescriptionTemplatePastHistoryRepository.saveAll(mapPrescriptionTemplatePastHistoryList(prescriptionTemplate, prescriptionTemplateDto));
+//    }
+    if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateInvestigationDtoList())) {
+      prescriptionTemplateInvestigationRepository.saveAll(mapPrescriptionTemplateInvestigationList(prescriptionTemplate, prescriptionTemplateDto));
+    }
+//    if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateProcedureDtoList())) {
+//      prescriptionTemplateProcedureRepository.saveAll(mapPrescriptionTemplateProcedureList(prescriptionTemplate, prescriptionTemplateDto));
+//    }
+//    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionMedicationDoseDtoList())) {
+//      List<PrescriptionMedicationDoseDto> prescriptionMedicationDoseDtoList = prescriptionDto.getPrescriptionMedicationDoseDtoList();
+//      for (PrescriptionMedicationDoseDto prescriptionMedicationDoseDto : prescriptionMedicationDoseDtoList) {
+//        MedicationType medicationType = prescriptionMedicationDoseDto.getPrescriptionMedicationDto().getMedicationType();
+//        if (MedicationType.SINGLE_MEDICATION_SINGLE_DOSE.equals(medicationType)) {
+//          saveMedicationDoseWithSingleMedicationAndDose(prescription, prescriptionMedicationDoseDto);
+//        } else if (MedicationType.MULTI_MEDICATION_SINGLE_DOSE.equals(medicationType)) {
+//          saveMedicationDoseWithMultipleMedication(prescription, prescriptionMedicationDoseDtoList, prescriptionMedicationDoseDto.getPrescriptionMedicationDto());
+//        } else if (MedicationType.SINGLE_MEDICATION_MULTI_DOSE.equals(medicationType)) {
+//          saveMedicationDoseWithMultipleDose(prescription, prescriptionMedicationDoseDtoList, prescriptionMedicationDoseDto.getPrescriptionDoseDto());
+//        }
+//      }
+//    }
   }
 }

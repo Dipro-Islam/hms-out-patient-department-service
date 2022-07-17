@@ -13,7 +13,7 @@ import javax.persistence.*;
 import java.util.List;
 
 @Entity
-@Table(name = "opd_prescription_medication")
+@Table(name = "opd_prescription_template_medication")
 @Data
 @Builder
 @Accessors(chain = true)
@@ -27,14 +27,11 @@ public class PrescriptionTemplateMedication extends Auditable {
   private String id;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_medication_prescription_id"))
-  private Prescription prescription;
+  @JoinColumn(name = "prescription_template_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_template_medication_prescription_template_id"))
+  private PrescriptionTemplate prescriptionTemplate;
 
-  @Column(name = "prescription_id", insertable = false, updatable = false)
-  private String prescriptionId;
-
-  @Column(name = "prescription_nc_id")
-  private String prescriptionNcId;
+  @Column(name = "prescription_template_id", insertable = false, updatable = false)
+  private String prescriptionTemplateId;
 
   @Column(name = "prescribed_by_id")
   private String prescribedById;
@@ -98,7 +95,7 @@ public class PrescriptionTemplateMedication extends Auditable {
   @Column(name = "medication_reference_id")
   private String medicationReferenceId;
 
-  @OneToMany(mappedBy = "prescriptionMedication", fetch = FetchType.LAZY)
-  private List<PrescriptionMedicationDose> prescriptionMedicationDoseList;
+  @OneToMany(mappedBy = "prescriptionTemplateMedication", fetch = FetchType.LAZY)
+  private List<PrescriptionTemplateMedicationDose> prescriptionTemplateMedicationDoseList;
 
 }
