@@ -188,10 +188,8 @@ public class PrescriptionService {
   }
 
   public PrescriptionDto getOnePrescription(PrescriptionSearchDto searchDto) {
-    if (StringUtils.isEmpty(searchDto.getAppointmentId())
-        && StringUtils.isEmpty(searchDto.getPrescriptionId())
-        && StringUtils.isEmpty(searchDto.getPrescriptionNcId())
-        && StringUtils.isEmpty(searchDto.getAppointmentNcId())) {
+    if (StringUtils.isEmpty(searchDto.getPrescriptionId())
+        && StringUtils.isEmpty(searchDto.getPrescriptionNcId())) {
       throw new NotFoundException("Invalid request data.");
     }
     Predicate predicate = getOnePrescriptionPredicate(searchDto);

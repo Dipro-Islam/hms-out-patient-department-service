@@ -7,7 +7,9 @@ public enum LookupDetailDepartmentSortKey {
   OPD_LOOKUP_DETAIL_ID("opdLookupDetailId", "opdLookupDetailId"),
   DEPARTMENT_ID("departmentId", "departmentId"),
   DEPARTMENT_NAME("departmentName", "departmentName"),
-  DEFAULT_INDICATOR("defaultIndicator", "defaultIndicator");
+  DEFAULT_INDICATOR("defaultIndicator", "defaultIndicator"),
+  CREATED_DATE("createdDate", "createdDate"),
+  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
   private String paramSortKey;
 

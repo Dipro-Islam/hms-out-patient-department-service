@@ -6,7 +6,9 @@ import java.util.Map;
 public enum DoctorRoomLogSortKey {
   ROOM_NAME("roomName", "roomName"),
   DEPARTMENT_NAME("departmentName", "departmentName"),
-  IN_OUT_STATUS("inoutStatus", "inoutStatus");
+  IN_OUT_STATUS("inoutStatus", "inoutStatus"),
+  CREATED_DATE("createdDate", "createdDate"),
+  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
   private String paramSortKey;
 

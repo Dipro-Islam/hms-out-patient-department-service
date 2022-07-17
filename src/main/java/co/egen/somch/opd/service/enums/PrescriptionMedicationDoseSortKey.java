@@ -10,7 +10,9 @@ public enum PrescriptionMedicationDoseSortKey {
   PATIENT_ID("patientId", "patientId"),
   PATIENT_REG_ID("patientRegId", "patientRegId"),
   PRESCRIBED_BY_ID("prescribedById", "prescribedById"),
-  PRESCRIBED_BY_NAME("prescribedByName", "prescribedByName");
+  PRESCRIBED_BY_NAME("prescribedByName", "prescribedByName"),
+  CREATED_DATE("createdDate", "createdDate"),
+  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
   private String paramSortKey;
 

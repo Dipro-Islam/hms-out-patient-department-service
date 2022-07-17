@@ -7,7 +7,9 @@ public enum PatientAllergySortKey {
   ALLERGY_NAME("allergyName", "allergyName"),
   ALLERGY_SEVERITY_TEXT("allergySeverityText", "allergySeverityText"),
   SEVERITY_TEXT("severityText", "severityText"),
-  REMARKS("remarks", "remarks");
+  REMARKS("remarks", "remarks"),
+  CREATED_DATE("createdDate", "createdDate"),
+  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
   private String paramSortKey;
 
