@@ -4,7 +4,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "name": "temp-11",
+  "name": "temp-13",
   "departmentId": "dept-1",
   "templateTypeKey": "OPD_GENERAL",
   "templateTypeValue": "opd general",
@@ -45,6 +45,44 @@ Authorization: Bearer {{access_token}}
       "admissionId": "admissionId",
       "chiefComplaintId": "chiefComplaintId2",
       "chiefComplaint": "chiefComplaint2"
+    }
+  ],
+  "prescriptionTemplatePastHistoryDtoList": [
+    {
+      "admissionId": "admissionId",
+      "pastHistory": "pastHistory1",
+      "pastHistoryId": "pastHistoryId1"
+    },
+    {
+      "admissionId": "admissionId",
+      "pastHistory": "pastHistory2",
+      "pastHistoryId": "pastHistoryId2"
+    }
+  ],
+  "prescriptionTemplateProcedureDtoList": [
+    {
+      "admissionId": "admissionId",
+      "procedureId": "procedureId1",
+      "procedureName": "procedureName1"
+    },
+    {
+      "admissionId": "admissionId",
+      "procedureId": "procedureId2",
+      "procedureName": "procedureName2"
+    }
+  ],
+  "prescriptionTemplateInvestigationDtoList": [
+    {
+      "admissionId": "admissionId",
+      "investigationId": "investigationId1",
+      "investigationCode": "investigationCode1",
+      "investigationName": "investigationName1"
+    },
+    {
+      "admissionId": "admissionId",
+      "investigationId": "investigationId2",
+      "investigationCode": "investigationCode2",
+      "investigationName": "investigationName1"
     }
   ]
 }
@@ -95,3 +133,22 @@ Authorization: Bearer {{access_token}}
   "page": 0
 }
 
+###
+POST http://localhost:9009/api/v1/opd/prescription-template/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "sortKeyOrderMap": {"createdDate":"desc"}
+}
+
+###
+POST http://localhost:9009/api/v1/opd/prescription-template/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page": 0,
+  "size": 10,
+  "sortKeyOrderMap": {"createdDate":"desc"}
+}

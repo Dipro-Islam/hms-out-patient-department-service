@@ -15,7 +15,9 @@ public enum FavoriteSetupSortKey {
   ITEM_QUANTITY("itemQuantity", "itemQuantity"),
   STRENGTH("strength", "strength"),
   DEPARTMENT_STATUS("departmentStatus", "departmentStatus"),
-  GENERIC_BARCODE("genericBarcode", "genericBarcode");
+  GENERIC_BARCODE("genericBarcode", "genericBarcode"),
+  CREATED_DATE("createdDate", "createdDate"),
+  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
   private String paramSortKey;
 

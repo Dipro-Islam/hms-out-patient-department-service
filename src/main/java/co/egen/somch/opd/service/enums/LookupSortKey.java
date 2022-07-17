@@ -5,7 +5,9 @@ import java.util.Map;
 
 public enum LookupSortKey {
     NAME("name", "name"),
-    PARENT_ID("parentId", "parentId");
+    PARENT_ID("parentId", "parentId"),
+    CREATED_DATE("createdDate", "createdDate"),
+    LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
     private String paramSortKey;
 

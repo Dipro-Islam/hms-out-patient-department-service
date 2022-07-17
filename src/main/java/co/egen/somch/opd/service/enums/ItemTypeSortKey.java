@@ -6,7 +6,9 @@ import java.util.Map;
 public enum ItemTypeSortKey {
   NAME("name", "name"),
   SERIAL_NO("serialNo", "serialNo"),
-  PARENT_ID("parentId", "parentId");
+  PARENT_ID("parentId", "parentId"),
+  CREATED_DATE("createdDate", "createdDate"),
+  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
   private String paramSortKey;
 

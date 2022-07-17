@@ -13,18 +13,23 @@ public class PrescriptionTemplatePredicateService {
 
   public static Predicate getPrescriptionTemplatePredicate(PrescriptionTemplateSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
-
+    if (!StringUtils.isEmpty(searchDto.getId())) {
+      builder.and(prescriptionTemplate.id.eq(searchDto.getId()));
+    }
     if (!StringUtils.isEmpty(searchDto.getTemplateLink())) {
       builder.and(prescriptionTemplate.templateLink.eq(searchDto.getTemplateLink()));
     }
     if (!StringUtils.isEmpty(searchDto.getName())) {
       builder.and(prescriptionTemplate.name.containsIgnoreCase(searchDto.getName()));
     }
+    if (!StringUtils.isEmpty(searchDto.getMatchedName())) {
+      builder.and(prescriptionTemplate.name.equalsIgnoreCase(searchDto.getMatchedName()));
+    }
     if (Objects.nonNull(searchDto.getTemplateTypeKey())) {
       builder.and(prescriptionTemplate.templateTypeKey.eq(searchDto.getTemplateTypeKey()));
     }
     if (!StringUtils.isEmpty(searchDto.getTemplateTypeValue())) {
-      builder.and(prescriptionTemplate.templateTypeValue.containsIgnoreCase(searchDto.getTemplateTypeValue()));
+      builder.and(prescriptionTemplate.templateTypeValue.likeIgnoreCase("%" + searchDto.getTemplateTypeValue().toLowerCase() + "%"));
     }
     if (!StringUtils.isEmpty(searchDto.getDoctorId())) {
       builder.and(prescriptionTemplate.doctorId.eq(searchDto.getDoctorId()));

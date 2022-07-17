@@ -196,6 +196,30 @@ public class Prescription extends Auditable {
   @Column(name = "place_of_prescription")
   private String placeOfPrescription;
 
+  @Column(name = "clinical_id")
+  private String clinicalId; //lookup
+
+  @Column(name = "clinical_name")
+  private String clinicalName; //lookup
+
+  @Column(name = "medico_legal_id")
+  private String medicoLegalId; //lookup
+
+  @Column(name = "medico_legal_name")
+  private String medicoLegalName; //lookup
+
+  @Column(name = "death_id")
+  private String deathId; //lookup
+
+  @Column(name = "death_name")
+  private String deathName; //lookup
+
+  @Column(name = "is_police_case")
+  private Boolean isPoliceCase; //lookup
+
+  @Column(name = "police_case_reason", length = 5000)
+  private String policeCaseReason; //lookup
+
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionAdvice> prescriptionAdviceList;
 

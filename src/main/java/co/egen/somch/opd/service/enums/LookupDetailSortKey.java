@@ -8,7 +8,9 @@ public enum LookupDetailSortKey {
   SERIAL_NO("serialNo", "serialNo"),
   OPD_LOOKUP_ID("opdLookupId", "opdLookupId"),
   PARENT_OPD_LOOKUP_DETAIL_ID("parentOpdLookupDetailId", "parentOpdLookupDetailId"),
-  DEFAULT_INDICATOR("defaultIndicator", "defaultIndicator");
+  DEFAULT_INDICATOR("defaultIndicator", "defaultIndicator"),
+  CREATED_DATE("createdDate", "createdDate"),
+  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
   private String paramSortKey;
 

@@ -27,7 +27,9 @@ public enum PrescriptionEyeSortKey {
   INDICATOR("indicator", "indicator"),
   REMARKS_TXT("remarksTxt", "remarksTxt"),
   GLASS_TYPE("glassType", "glassType"),
-  USAGE_TYPE("usageType", "usageType");
+  USAGE_TYPE("usageType", "usageType"),
+  CREATED_DATE("createdDate", "createdDate"),
+  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
   private String paramSortKey;
 

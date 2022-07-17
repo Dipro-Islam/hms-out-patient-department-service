@@ -35,6 +35,15 @@ Authorization: Bearer {{access_token}}
   "doctorId":"doctorId1"
 }
 
+###
+POST http://localhost:9009/api/v1/opd/favorite/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "sortKeyOrderMap": {"createdDate":"desc"}
+}
+
 ### without gateway
 POST http://localhost:9009/api/v1/opd/favorite/byEnumKeyList
 Content-Type: application/json
@@ -42,7 +51,7 @@ Authorization: Bearer {{access_token}}
 
 {
   "favouriteItemName": "Dia",
-  "favoriteEnumTypeList": ["PAST_HISTORY"]
+  "favoriteEnumTypeList": ["CLINICAL_HISTORY"]
 }
 
 ### without gateway

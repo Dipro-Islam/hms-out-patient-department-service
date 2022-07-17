@@ -9,6 +9,7 @@ import co.egen.somch.opd.entity.QFavorite;
 import co.egen.somch.opd.repository.FavoriteRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.FavoriteSortKey;
+import co.egen.somch.opd.service.enums.PrescriptionTemplateSortKey;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -16,6 +17,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,6 +28,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
+import static co.egen.somch.common.utill.PageSortUtil.getSort;
 import static co.egen.somch.opd.service.predicate.FavoritePredicateService.getFavoritePredicate;
 import static co.egen.somch.opd.service.transform.FavoriteTransform.*;
 
@@ -46,7 +49,7 @@ public class FavoriteService {
 
   public List<FavoriteByLookupEnumResponse<FavoriteDto>> getFavoriteListByEnumKeyListAndSearch(FavoriteSearchDto searchDto) {
     Predicate predicate = getFavoritePredicate(searchDto);
-    List<Favorite> favoriteList = getFavorites(predicate);
+    List<Favorite> favoriteList = getFavorites(searchDto, predicate);
     return searchDto.getFavoriteEnumTypeList()
         .stream()
         .map(key -> mapToFavoriteByLookupEnumResponse(key, favoriteList))
@@ -57,7 +60,7 @@ public class FavoriteService {
     //todo need to update
     searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
     Predicate predicate = getFavoritePredicate(searchDto);
-    List<Favorite> favoriteList = getFavorites(predicate);
+    List<Favorite> favoriteList = getFavorites(searchDto, predicate);
     List<FavoriteDto> resultList = favoriteList.stream()
         .map(favorite -> mapFavoriteDto(favorite))
         .collect(Collectors.toList());
@@ -82,10 +85,12 @@ public class FavoriteService {
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
-  private List<Favorite> getFavorites(Predicate predicate) {
+  private List<Favorite> getFavorites(FavoriteSearchDto searchDto, Predicate predicate) {
+    Sort sort = getSort(searchDto, FavoriteSortKey.sortKeyMap);
     final QFavorite qFavorite = QFavorite.favorite;
     final JPAQuery<Favorite> query = new JPAQuery<>(entityManager);
-    return query.from(qFavorite)
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Favorite.class));
+    return querydsl.applySorting(sort, query).from(qFavorite)
         .where(predicate)
         .fetch();
   }

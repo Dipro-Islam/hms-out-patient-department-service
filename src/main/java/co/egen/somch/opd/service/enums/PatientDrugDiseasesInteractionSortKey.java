@@ -9,7 +9,9 @@ public enum PatientDrugDiseasesInteractionSortKey {
   DISEASES_NAME("diseasesName", "diseasesName"),
   SEVERITY_TEXT("severityText", "severityText"),
   INTERACTION_ALERT_MESSAGE("interactionAlertMessage", "interactionAlertMessage"),
-  SEVERITY_INDICATOR("severityIndicator", "severityIndicator");
+  SEVERITY_INDICATOR("severityIndicator", "severityIndicator"),
+  CREATED_DATE("createdDate", "createdDate"),
+  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
   private String paramSortKey;
 
