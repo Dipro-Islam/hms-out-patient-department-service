@@ -6,7 +6,9 @@ import java.util.Map;
 public enum PackTypeMapWithDoseSortKey {
   OPD_LOOKUP_DETAIL_DOSE_ID("opdLookupDetailDoseId", "opdLookupDetailDoseId"),
   OPD_LOOKUP_DETAIL_PACK_TYPE_ID("opdLookupDetailPackTypeId", "opdLookupDetailPackTypeId"),
-  serial_No("serialNo", "serialNo");
+  serial_No("serialNo", "serialNo"),
+  CREATED_DATE("createdDate", "createdDate"),
+  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
   private String paramSortKey;
 

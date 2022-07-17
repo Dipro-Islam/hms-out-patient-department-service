@@ -5,7 +5,9 @@ import java.util.Map;
 
 public enum AllergySetupSortKey {
   NAME("name", "name"),
-  CATEGORY_ALLERGY("categoryAllergy", "categoryAllergy");
+  CATEGORY_ALLERGY("categoryAllergy", "categoryAllergy"),
+  CREATED_DATE("createdDate", "createdDate"),
+  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
   private String paramSortKey;
 

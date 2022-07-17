@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionTemplateDto;
+import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTemplateSearchDto;
 import co.egen.somch.opd.entity.PrescriptionTemplate;
@@ -12,6 +13,7 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -147,16 +149,10 @@ public class PrescriptionTemplateService {
   }
 
   public PrescriptionTemplateDto getOnePrescriptionTemplate(PrescriptionTemplateSearchDto searchDto) {
-    Predicate predicate = getPrescriptionTemplatePredicate(searchDto);
-
-    final QPrescriptionTemplate qPrescriptionTemplate = QPrescriptionTemplate.prescriptionTemplate;
-    final JPAQuery<PrescriptionTemplate> query = new JPAQuery<>(entityManager);
-
-    var prescriptionTemplate = query.from(qPrescriptionTemplate)
-        .where(predicate)
-        .orderBy(qPrescriptionTemplate.createdDate.desc())
-        .fetchFirst();
-
+    if (StringUtils.isEmpty(searchDto.getId())) {
+      throw new NotFoundException("Invalid request data.");
+    }
+    PrescriptionTemplate prescriptionTemplate = entityValidationService.validatePrescriptionTemplate(searchDto.getId());
     return prepareResponsePrescriptionTemplateDto(prescriptionTemplate.getId(), prescriptionTemplate);
   }
 

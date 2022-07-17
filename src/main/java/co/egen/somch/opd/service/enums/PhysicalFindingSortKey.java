@@ -9,7 +9,9 @@ public enum PhysicalFindingSortKey {
   DYNAMIC_GROUP_DETAIL_RELATION_NAME("dynamicGroupDetailRelationName", "dynamicGroupDetailRelationName"),
   SERIAL_NO("serialNo", "serialNo"),
   EYE_INDICATOR("eyeIndicator", "eyeIndicator"),
-  OTHER_VALUE("otherValue", "otherValue");
+  OTHER_VALUE("otherValue", "otherValue"),
+  CREATED_DATE("createdDate", "createdDate"),
+  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
   private String paramSortKey;
 

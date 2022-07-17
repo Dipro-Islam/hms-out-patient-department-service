@@ -460,3 +460,26 @@ values
     ('582','SUBCUTANEOUS', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
     ('583','EAR', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
     ('584','EYE', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845');
+
+
+
+
+
+insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at)
+values
+    ('585','First Aid', 'CLINICAL','Clinical',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-07-17 16:25:13.496845'),
+    ('586','Admission', 'CLINICAL','Clinical',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-07-17 16:25:13.496845'),
+    ('587','Referred to OPD', 'CLINICAL','Clinical',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-07-17 16:25:13.496845'),
+    ('588','IPD Referral', 'CLINICAL','Clinical',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-07-17 16:25:13.496845');
+
+
+insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at)
+values
+    ('589','Road Accident', 'MEDICO_LEGAL','Medico legal',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-07-17 16:25:13.496845'),
+    ('590','Sexual Harassment', 'MEDICO_LEGAL','Medico legal',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-07-17 16:25:13.496845'),
+    ('591','Physical Assault', 'MEDICO_LEGAL','Medico legal',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-07-17 16:25:13.496845');
+
+insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at)
+values
+    ('592','Brought Death', 'DEATH','Death',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-07-17 16:25:13.496845'),
+    ('593','Death', 'DEATH','Death',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-07-17 16:25:13.496845');

@@ -16,7 +16,9 @@ public enum PrescriptionDetailSortKey {
   DENTAL_TREATMENT_PLAN("dentalTreatmentPlan", "dentalTreatmentPlan"),
   OT_NOTE_TYPE("otNoteType", "otNoteType"),
   OT_REQUEST_ID("otRequestId", "otRequestId"),
-  UPDATE_PRESCRIPTION_DATA("updatePrescriptionData", "updatePrescriptionData");
+  UPDATE_PRESCRIPTION_DATA("updatePrescriptionData", "updatePrescriptionData"),
+  CREATED_DATE("createdDate", "createdDate"),
+  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
   private String paramSortKey;
 

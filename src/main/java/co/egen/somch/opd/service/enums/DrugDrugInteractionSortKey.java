@@ -8,7 +8,9 @@ public enum DrugDrugInteractionSortKey {
   DISEASE_NAME("interactDrugName", "interactDrugName"),
   INTERACTION_ALERT_MESSAGE("interactionAlertMsg", "interactionAlertMsg"),
   SEVERITY_INDICATOR("severityInd", "severityInd"),
-  SEVERITY_TEXT("severityText", "severityText");
+  SEVERITY_TEXT("severityText", "severityText"),
+  CREATED_DATE("createdDate", "createdDate"),
+  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
   private String paramSortKey;
 

@@ -7,7 +7,9 @@ public enum FavoriteSortKey {
   DOCTOR_ID("doctorId", "doctorId"),
   DEPARTMENT_ID("departmentId", "departmentId"),
   FAVOURITE_ITEM_NAME("favouriteItemName", "favouriteItemName"),
-  FAVORITE_ENUM_TYPE_LIST("favoriteEnumTypeList", "favoriteEnumTypeList");
+  FAVORITE_ENUM_TYPE_LIST("favoriteEnumTypeList", "favoriteEnumTypeList"),
+  CREATED_DATE("createdDate", "createdDate"),
+  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
   private String paramSortKey;
 

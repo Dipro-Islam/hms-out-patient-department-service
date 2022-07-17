@@ -16,7 +16,9 @@ public enum PatientVitalSortKey {
   CHIEF_COMPLAINTS("chiefComplaints", "chiefComplaints"),
   PULSE_TYPE("pulseType", "pulseType"),
   PULSE_TYPE_NAME("pulseTypeName", "pulseTypeName"),
-  PAST_MEDICINE_HISTORY("pastMedicineHistory", "pastMedicineHistory");
+  PAST_MEDICINE_HISTORY("pastMedicineHistory", "pastMedicineHistory"),
+  CREATED_DATE("createdDate", "createdDate"),
+  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
   private String paramSortKey;
 

@@ -36,7 +36,9 @@ public enum PrescriptionMedicineSortKey {
   MIX_MED_GROUP_NO("mixMedGroupNo", "mixMedGroupNo"),
   MIX_MED_GROUP_SEQUENCE("mixMedGroupSequence", "mixMedGroupSequence"),
   OT_NOTE_TYPE("otNoteType", "otNoteType"),
-  OT_REQUEST_ID("otRequestId", "otRequestId");
+  OT_REQUEST_ID("otRequestId", "otRequestId"),
+  CREATED_DATE("createdDate", "createdDate"),
+  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
   private String paramSortKey;
 
