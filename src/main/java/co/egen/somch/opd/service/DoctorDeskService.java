@@ -5,8 +5,10 @@ import co.egen.somch.opd.controller.response_dto.DoctorDeskDepartmentResponse;
 import co.egen.somch.opd.controller.response_dto.DoctorDeskRoomResponse;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
+import co.egen.somch.opd.proxy.registration_service.dto.DepartmentRoomResponse;
 import co.egen.somch.opd.repository.AppointmentRepository;
 import lombok.AllArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,12 +26,19 @@ public class DoctorDeskService {
     private final RegistrationAPI registrationAPI;
 
 
-    public List<DoctorDeskDepartmentResponse> getDoctorDeskStatus(String doctorId) {
-
-        var departmentRoomList = registrationAPI
+    public List<DoctorDeskDepartmentResponse> getDoctorDeskStatus(String doctorId,String departmentName) {
+    
+        List<DepartmentRoomResponse> departmentRoomList = registrationAPI
                 .getEmployeeDepartmentRoomList(doctorId).getBody().getData();
 
-        //todo: need to assign current date
+        if(StringUtils.isNotEmpty(departmentName) && departmentName.toLowerCase().contains("emergency")){
+            departmentRoomList = departmentRoomList.stream()
+                .filter(e-> e.getDepartmentName().toLowerCase().contains("emergency"))
+                .collect(Collectors.toList());
+        }
+        
+        
+        //todo: need to assign current date  ###p3
         var appointmentDate = LocalDate.of(2022, 4, 12);
 
         var appointmentList = appointmentRepository
