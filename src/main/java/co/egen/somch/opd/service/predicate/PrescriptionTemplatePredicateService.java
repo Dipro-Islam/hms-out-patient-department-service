@@ -20,6 +20,9 @@ public class PrescriptionTemplatePredicateService {
     if (!StringUtils.isEmpty(searchDto.getName())) {
       builder.and(prescriptionTemplate.name.containsIgnoreCase(searchDto.getName()));
     }
+    if (!StringUtils.isEmpty(searchDto.getMatchedName())) {
+      builder.and(prescriptionTemplate.name.equalsIgnoreCase(searchDto.getMatchedName()));
+    }
     if (Objects.nonNull(searchDto.getTemplateTypeKey())) {
       builder.and(prescriptionTemplate.templateTypeKey.eq(searchDto.getTemplateTypeKey()));
     }
