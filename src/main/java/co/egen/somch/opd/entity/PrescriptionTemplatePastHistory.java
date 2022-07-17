@@ -29,7 +29,7 @@ public class PrescriptionTemplatePastHistory extends Auditable {
   private PrescriptionTemplate prescriptionTemplate;
 
   @Column(name = "prescription_template_id", insertable = false, updatable = false)
-  private String prescriptionId;
+  private String prescriptionTemplateId;
 
   @Column(name = "admission_id")
   private String admissionId;

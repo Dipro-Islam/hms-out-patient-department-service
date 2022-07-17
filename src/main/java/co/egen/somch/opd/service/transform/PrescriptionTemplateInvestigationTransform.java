@@ -12,7 +12,7 @@ public class PrescriptionTemplateInvestigationTransform {
   public static List<PrescriptionTemplateInvestigation> mapPrescriptionTemplateInvestigationList(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateDto prescriptionTemplateDto) {
 
     return prescriptionTemplateDto.getPrescriptionTemplateInvestigationDtoList().stream()
-        .map(investigationDto -> mapPrescriptionTemplateInvestigation(prescriptionTemplate, investigationDto))
+        .map(templateInvestigationDto -> mapPrescriptionTemplateInvestigation(prescriptionTemplate, templateInvestigationDto))
         .collect(Collectors.toList());
   }
 
@@ -42,7 +42,7 @@ public class PrescriptionTemplateInvestigationTransform {
 
   public static List<PrescriptionTemplateInvestigationDto> mapPrescriptionTemplateInvestigationDtoList(List<PrescriptionTemplateInvestigation> prescriptionTemplateInvestigationList) {
     return prescriptionTemplateInvestigationList.stream()
-        .map(prescriptionInvestigation -> mapPrescriptionTemplateInvestigationDto(prescriptionInvestigation))
+        .map(prescriptionTemplateInvestigation -> mapPrescriptionTemplateInvestigationDto(prescriptionTemplateInvestigation))
         .collect(Collectors.toList());
   }
 

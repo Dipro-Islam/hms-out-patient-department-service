@@ -16,7 +16,9 @@ public enum PrescriptionTemplateSortKey {
   DISCHARGE_NOTE("dischargeNote", "dischargeNote"),
   PRE_OT_NOTE("preOtNote", "preOtNote"),
   POST_OT_NOTE("postOtNote", "postOtNote"),
-  GLOBAL_INDICATOR("globalIndicator", "globalIndicator");
+  GLOBAL_INDICATOR("globalIndicator", "globalIndicator"),
+  CREATED_DATE("createdDate", "createdDate"),
+  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
 
   private String paramSortKey;
 
