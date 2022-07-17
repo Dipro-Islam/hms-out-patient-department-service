@@ -91,6 +91,7 @@ public class PrescriptionTemplateService {
   }
 
   public Page<PrescriptionTemplateDto> searchPrescriptionTemplatePage(PrescriptionTemplateSearchDto searchDto) {
+    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
     Predicate predicate = getPrescriptionTemplatePredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PrescriptionTemplateSortKey.sortKeyMap);
 
@@ -105,6 +106,7 @@ public class PrescriptionTemplateService {
   }
 
   public Page<PrescriptionTemplateDto> searchPrescriptionTemplateList(PrescriptionTemplateSearchDto searchDto) {
+    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
     Predicate predicate = getPrescriptionTemplatePredicate(searchDto);
 
     final QPrescriptionTemplate ts = QPrescriptionTemplate.prescriptionTemplate;
