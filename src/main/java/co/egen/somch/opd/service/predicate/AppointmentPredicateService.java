@@ -6,6 +6,7 @@ import co.egen.somch.opd.entity.QTicket;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDate;
 import java.util.Objects;
@@ -48,6 +49,9 @@ public class AppointmentPredicateService {
     }
     if (!StringUtils.isEmpty(searchDto.getPatientRegId())) {
       builder.and(ticket.patientRegId.containsIgnoreCase(searchDto.getPatientRegId()));
+    }
+    if (!CollectionUtils.isEmpty(searchDto.getPatientRegIdList())) {
+      builder.and(appointment.patientRegId.in(searchDto.getPatientRegIdList()));
     }
     if (null != searchDto.getDepartmentIdList() && !searchDto.getDepartmentIdList().isEmpty()) {
       builder.and(appointment.departmentId.in(searchDto.getDepartmentIdList()));
