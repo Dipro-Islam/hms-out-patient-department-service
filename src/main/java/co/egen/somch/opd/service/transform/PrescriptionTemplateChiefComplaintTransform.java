@@ -37,6 +37,7 @@ public class PrescriptionTemplateChiefComplaintTransform {
   public static PrescriptionTemplateChiefComplaintDto mapPrescriptionTemplateChiefComplaintDto(PrescriptionTemplateChiefComplaint chiefComplaint) {
     PrescriptionTemplateChiefComplaintDto chiefComplaintDto = PrescriptionTemplateChiefComplaintDto.builder()
         .id(chiefComplaint.getId())
+        .prescriptionTemplateId(chiefComplaint.getPrescriptionTemplateId())
         .admissionId(chiefComplaint.getAdmissionId())
         .chiefComplaintId(chiefComplaint.getChiefComplaintId())
         .chiefComplaint(chiefComplaint.getChiefComplaint())
