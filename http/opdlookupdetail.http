@@ -5,9 +5,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "searchTerm": "fev",
-  "opdLookupDetailNcId": "",
-  "lookupEnumKeyList": ["CHIEF_COMPLAINT"]
+  "searchTerm": "Typ",
+  "lookupEnumKeyList": ["ICD10"]
 }
 
 ### through gateway
