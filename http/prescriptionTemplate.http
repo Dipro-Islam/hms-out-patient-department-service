@@ -76,13 +76,15 @@ Authorization: Bearer {{access_token}}
       "admissionId": "admissionId",
       "investigationId": "investigationId1",
       "investigationCode": "investigationCode1",
-      "investigationName": "investigationName1"
+      "investigationName": "investigationName1",
+      "investigationType": "CURRENT_INVESTIGATION"
     },
     {
       "admissionId": "admissionId",
       "investigationId": "investigationId2",
       "investigationCode": "investigationCode2",
-      "investigationName": "investigationName1"
+      "investigationName": "investigationName1",
+      "investigationType": "CURRENT_INVESTIGATION"
     }
   ]
 }
@@ -151,4 +153,13 @@ Authorization: Bearer {{access_token}}
   "page": 0,
   "size": 10,
   "sortKeyOrderMap": {"createdDate":"desc"}
+}
+
+###
+POST http://localhost:9009/api/v1/opd/prescription-template/findOne
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "id": "b2eae5bf-e6ae-4948-a94c-ecb59bd07336"
 }

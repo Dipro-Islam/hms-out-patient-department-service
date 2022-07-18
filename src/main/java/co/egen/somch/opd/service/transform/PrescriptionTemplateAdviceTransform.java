@@ -33,6 +33,7 @@ public class PrescriptionTemplateAdviceTransform {
   public static PrescriptionTemplateAdviceDto mapPrescriptionTemplateAdviceDto(PrescriptionTemplateAdvice advice) {
     return PrescriptionTemplateAdviceDto.builder()
         .id(advice.getId())
+        .prescriptionTemplateId(advice.getPrescriptionTemplateId())
         .admissionId(advice.getAdmissionId())
         .adviceId(advice.getAdviceId())
         .adviceName(advice.getAdviceName())
