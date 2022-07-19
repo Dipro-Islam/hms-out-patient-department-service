@@ -15,11 +15,11 @@ public class PrescriptionTransform {
     return PrescriptionDto.builder()
         .id(prescription.getId())
         .appointmentDto(Objects.nonNull(prescription.getAppointment()) ?
-            prepareAppointmentDto(prescription.getAppointment()) : null)
+                            prepareAppointmentDto(prescription.getAppointment()) : null)
         .appointmentId(prescription.getAppointmentId())
-      .appointmentNcId(prescription.getAppointmentNcId())
+        .appointmentNcId(prescription.getAppointmentNcId())
         .prescriptionNcId(prescription.getPrescriptionNcId())
-
+        
         .prescriptionDate(prescription.getPrescriptionDate())
         .prescribedById(prescription.getPrescribedById())
         .prescribedByName(prescription.getPrescribedByName())
@@ -32,23 +32,23 @@ public class PrescriptionTransform {
         .departmentName(prescription.getDepartmentName())
         .roomId(prescription.getRoomId())
         .roomName(prescription.getRoomName())
-
+        
         //.continueIndicator(prescription.getContinueIndicator())
         //.prescriptionContinueDto(Objects.nonNull(prescription.getPrescriptionContinue()) ?
-            //mapPrescriptionDto(prescription.getPrescriptionContinue()) : null)
+        //mapPrescriptionDto(prescription.getPrescriptionContinue()) : null)
         //.prescriptionContinueId(prescription.getPrescriptionContinueId())
         //.referredPrescriptionIndicator(prescription.getReferredPrescriptionIndicator())
         //.referredPrescriptionDto(Objects.nonNull(prescription.getReferredPrescription()) ?
-            //mapPrescriptionDto(prescription.getReferredPrescription()) : null)
+        //mapPrescriptionDto(prescription.getReferredPrescription()) : null)
         //.referredPrescriptionId(prescription.getReferredPrescriptionId())
-
+        
         .referredDoctorId(prescription.getReferredDoctorId())
         .referredDoctorName(prescription.getReferredDoctorName())
         .referredDepartmentId(prescription.getReferredDepartmentId())
         .referredDepartmentName(prescription.getReferredDepartmentName())
         .referredHospitalId(prescription.getReferredHospitalId())
         .referredHospitalName(prescription.getReferredHospitalName())
-
+        
         .disposalId(prescription.getDisposalId())
         .disposalName(prescription.getDisposalName())
         .disposalDuration(prescription.getDisposalDuration())
@@ -58,23 +58,33 @@ public class PrescriptionTransform {
         .followupDuration(prescription.getFollowupDuration())
         .followupDurationUnitId(prescription.getFollowupDurationUnitId())
         .followupDurationUnitName(prescription.getFollowupDurationUnitName())
-
+        
         .familyHistory(prescription.getFamilyHistory())
         .drugHistory(prescription.getDrugHistory())
         .personalHistory(prescription.getPersonalHistory())
         .travelHistory(prescription.getTravelHistory())
         .note(prescription.getNote())
-
+        
         .prescriptionStatus(prescription.getPrescriptionStatus())
         .prescriptionTypeKey(prescription.getPrescriptionTypeKey())
         .prescriptionTypeValue(prescription.getPrescriptionTypeValue())
         .manualPrescriptionDate(prescription.getManualPrescriptionDate())
         .placeOfPrescription(prescription.getPlaceOfPrescription())
+        
+        .clinicalId(prescription.getClinicalId())
+        .clinicalName(prescription.getClinicalName())
+        .medicoLegalId(prescription.getMedicoLegalId())
+        .medicoLegalName(prescription.getMedicoLegalName())
+        .deathId(prescription.getDeathId())
+        .deathName(prescription.getDeathName())
+        .isPoliceCase(prescription.getIsPoliceCase())
+        .policeCaseReason(prescription.getPoliceCaseReason())
+        
         .createdDate(prescription.getCreatedDate())
         .lastModifiedDate(prescription.getLastModifiedDate())
         .build();
   }
-
+  
   public static Prescription mapPrescription(PrescriptionDto prescriptionDto) {
     return Prescription.builder()
         .id(prescriptionDto.getId())
@@ -97,14 +107,14 @@ public class PrescriptionTransform {
         .prescriptionContinue(prescriptionDto.getPrescriptionContinueDto() != null ? new Prescription(prescriptionDto.getPrescriptionContinueDto().getId()) : null)
         .referredPrescriptionIndicator(prescriptionDto.getReferredPrescriptionIndicator())
         .referredPrescription(prescriptionDto.getReferredPrescriptionDto() != null ? new Prescription(prescriptionDto.getReferredPrescriptionDto().getId()) : null)
-
+        
         .referredDoctorId(prescriptionDto.getReferredDoctorId())
         .referredDoctorName(prescriptionDto.getReferredDoctorName())
         .referredDepartmentId(prescriptionDto.getReferredDepartmentId())
         .referredDepartmentName(prescriptionDto.getReferredDepartmentName())
         .referredHospitalId(prescriptionDto.getReferredHospitalId())
         .referredHospitalName(prescriptionDto.getReferredHospitalName())
-
+        
         .disposalId(prescriptionDto.getDisposalId())
         .disposalName(prescriptionDto.getDisposalName())
         .disposalDuration(prescriptionDto.getDisposalDuration())
@@ -114,21 +124,30 @@ public class PrescriptionTransform {
         .followupDuration(prescriptionDto.getFollowupDuration())
         .followupDurationUnitId(prescriptionDto.getFollowupDurationUnitId())
         .followupDurationUnitName(prescriptionDto.getFollowupDurationUnitName())
-
+        
         .familyHistory(prescriptionDto.getFamilyHistory())
         .drugHistory(prescriptionDto.getDrugHistory())
         .personalHistory(prescriptionDto.getPersonalHistory())
         .travelHistory(prescriptionDto.getTravelHistory())
         .note(prescriptionDto.getNote())
-
+        
         .prescriptionStatus(prescriptionDto.getPrescriptionStatus())
         .prescriptionTypeKey(prescriptionDto.getPrescriptionTypeKey())
         .prescriptionTypeValue(prescriptionDto.getPrescriptionTypeValue())
         .manualPrescriptionDate(prescriptionDto.getManualPrescriptionDate())
         .placeOfPrescription(prescriptionDto.getPlaceOfPrescription())
+        
+        .clinicalId(prescriptionDto.getClinicalId())
+        .clinicalName(prescriptionDto.getClinicalName())
+        .medicoLegalId(prescriptionDto.getMedicoLegalId())
+        .medicoLegalName(prescriptionDto.getMedicoLegalName())
+        .deathId(prescriptionDto.getDeathId())
+        .deathName(prescriptionDto.getDeathName())
+        .isPoliceCase(prescriptionDto.getIsPoliceCase())
+        .policeCaseReason(prescriptionDto.getPoliceCaseReason())
         .build();
   }
-
+  
   public static void mapPrescription(Prescription prescription, PrescriptionDto prescriptionDto) {
     prescription.setContinueIndicator(prescriptionDto.getContinueIndicator());
     prescription.setPrescriptionContinueId(prescriptionDto.getPrescriptionContinueId());
@@ -159,5 +178,13 @@ public class PrescriptionTransform {
     prescription.setPersonalHistory(prescriptionDto.getPersonalHistory());
     prescription.setTravelHistory(prescriptionDto.getTravelHistory());
     prescription.setNote(prescriptionDto.getNote());
+    prescription.setClinicalId(prescriptionDto.getClinicalId());
+    prescription.setClinicalName(prescriptionDto.getClinicalName());
+    prescription.setMedicoLegalId(prescriptionDto.getMedicoLegalId());
+    prescription.setMedicoLegalName(prescriptionDto.getMedicoLegalName());
+    prescription.setDeathId(prescriptionDto.getDeathId());
+    prescription.setDeathName(prescriptionDto.getDeathName());
+    prescription.setIsPoliceCase(prescriptionDto.getIsPoliceCase());
+    prescription.setPoliceCaseReason(prescriptionDto.getPoliceCaseReason());
   }
 }
