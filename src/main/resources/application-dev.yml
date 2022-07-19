@@ -4,7 +4,7 @@
 
 eureka:
   instance:
-    instanceId: opd-service
+    instance-id: ${spring.application.name}-dev:${server.port}
     hostname: 116.68.206.155
     preferIpAddress: false
 
