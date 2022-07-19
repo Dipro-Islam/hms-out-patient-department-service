@@ -14,6 +14,7 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -84,7 +85,9 @@ public class OpdLookupDetailService {
       .where(predicate)
       .fetch();
 
-    List<OpdLookupDetail> modifiedLookupDetailList = getOpdLookupDetailListStartWithSearchParam(lookupDetailSearchDto, lookupDetailList);
+    //List<OpdLookupDetail> modifiedLookupDetailList = getOpdLookupDetailListStartWithSearchParam(lookupDetailSearchDto, lookupDetailList);
+    List<OpdLookupDetail> modifiedLookupDetailList = !StringUtils.isEmpty(lookupDetailSearchDto.getSearchTerm()) ? getOpdLookupDetailListStartWithSearchParam(lookupDetailSearchDto, lookupDetailList) : lookupDetailList;
+
 
     return lookupDetailSearchDto.getLookupEnumKeyList()
       .stream()
@@ -104,7 +107,9 @@ public class OpdLookupDetailService {
         .where(predicate)
         .fetch();
 
-    List<OpdLookupDetail> modifiedLookupDetailList = getOpdLookupDetailListStartWithSearchParam(lookupDetailSearchDto, resultPageList);
+    //List<OpdLookupDetail> modifiedLookupDetailList = getOpdLookupDetailListStartWithSearchParam(lookupDetailSearchDto, resultPageList);
+    List<OpdLookupDetail> modifiedLookupDetailList = !StringUtils.isEmpty(lookupDetailSearchDto.getSearchTerm()) ? getOpdLookupDetailListStartWithSearchParam(lookupDetailSearchDto, resultPageList) : resultPageList;
+
 
     var resultList = modifiedLookupDetailList.stream()
       .map(l -> OpdLookupDetailTransformService.mapLookupDetailDto(l, new OpdLookupDetailDto()))
@@ -123,7 +128,7 @@ public class OpdLookupDetailService {
         .where(predicate)
         .fetch();
 
-    List<OpdLookupDetail> modifiedLookupDetailList = getOpdLookupDetailListStartWithSearchParam(lookupDetailSearchDto, resultPageList);
+    List<OpdLookupDetail> modifiedLookupDetailList = !StringUtils.isEmpty(lookupDetailSearchDto.getSearchTerm()) ? getOpdLookupDetailListStartWithSearchParam(lookupDetailSearchDto, resultPageList) : resultPageList;
 
     List<OpdLookupDetailDto> lookupDetailDtoList = modifiedLookupDetailList.stream()
       .map(l -> OpdLookupDetailTransformService.mapLookupDetailDto(l, new OpdLookupDetailDto()))
