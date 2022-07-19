@@ -32,7 +32,7 @@ public class TestController {
   private final TicketService ticketService;
   
   
-  @Value("${server.instance.id}")
+  @Value("${eureka.instance.instance-id}")
   String instanceId;
 
   @GetMapping()
