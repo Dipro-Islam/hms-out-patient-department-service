@@ -5,7 +5,7 @@ import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.dto.registration_service.RoomDto;
 import co.egen.somch.common.model.ApiResponse;
-import co.egen.somch.common.service.ProxyConfiguration;
+import co.egen.somch.opd.proxy.configuration.ProxyConfiguration;
 import co.egen.somch.opd.proxy.registration_service.dto.*;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.data.domain.Page;

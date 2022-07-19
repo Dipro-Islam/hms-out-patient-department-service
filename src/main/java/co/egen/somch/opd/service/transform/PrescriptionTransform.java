@@ -70,16 +70,6 @@ public class PrescriptionTransform {
         .prescriptionTypeValue(prescription.getPrescriptionTypeValue())
         .manualPrescriptionDate(prescription.getManualPrescriptionDate())
         .placeOfPrescription(prescription.getPlaceOfPrescription())
-
-        .clinicalId(prescription.getClinicalId())
-        .clinicalName(prescription.getClinicalName())
-        .medicoLegalId(prescription.getMedicoLegalId())
-        .medicoLegalName(prescription.getMedicoLegalName())
-        .deathId(prescription.getDeathId())
-        .deathName(prescription.getDeathName())
-        .isPoliceCase(prescription.getIsPoliceCase())
-        .policeCaseReason(prescription.getPoliceCaseReason())
-
         .createdDate(prescription.getCreatedDate())
         .lastModifiedDate(prescription.getLastModifiedDate())
         .build();
@@ -136,15 +126,6 @@ public class PrescriptionTransform {
         .prescriptionTypeValue(prescriptionDto.getPrescriptionTypeValue())
         .manualPrescriptionDate(prescriptionDto.getManualPrescriptionDate())
         .placeOfPrescription(prescriptionDto.getPlaceOfPrescription())
-
-        .clinicalId(prescriptionDto.getClinicalId())
-        .clinicalName(prescriptionDto.getClinicalName())
-        .medicoLegalId(prescriptionDto.getMedicoLegalId())
-        .medicoLegalName(prescriptionDto.getMedicoLegalName())
-        .deathId(prescriptionDto.getDeathId())
-        .deathName(prescriptionDto.getDeathName())
-        .isPoliceCase(prescriptionDto.getIsPoliceCase())
-        .policeCaseReason(prescriptionDto.getPoliceCaseReason())
         .build();
   }
 
@@ -178,13 +159,5 @@ public class PrescriptionTransform {
     prescription.setPersonalHistory(prescriptionDto.getPersonalHistory());
     prescription.setTravelHistory(prescriptionDto.getTravelHistory());
     prescription.setNote(prescriptionDto.getNote());
-    prescription.setClinicalId(prescriptionDto.getClinicalId());
-    prescription.setClinicalName(prescriptionDto.getClinicalName());
-    prescription.setMedicoLegalId(prescriptionDto.getMedicoLegalId());
-    prescription.setMedicoLegalName(prescriptionDto.getMedicoLegalName());
-    prescription.setDeathId(prescriptionDto.getDeathId());
-    prescription.setDeathName(prescriptionDto.getDeathName());
-    prescription.setIsPoliceCase(prescriptionDto.getIsPoliceCase());
-    prescription.setPoliceCaseReason(prescriptionDto.getPoliceCaseReason());
   }
 }

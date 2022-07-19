@@ -3,9 +3,3 @@
 GET http://localhost:9009/api/v1/opd/test
 Content-Type: application/json
 
-
-### through gateway
-GET http://116.68.206.155:9009/api/v1/opd/test
-Content-Type: application/json
-profile: dev
-
