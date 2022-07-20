@@ -1,8 +1,12 @@
 ###
-GET http://localhost:9015/api/v1/opd/prescription-report/print-general-prescription/4e3bb916-a007-4576-b5cb-29de92a2c4f6
+GET http://localhost:9015/api/v1/opd/prescription-report/print-general-prescription/4e3bb916-a007-4576-b5cb-29de92a2c4f6/OPD_GENERAL
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
+###
+GET http://localhost:9015/api/v1/opd/prescription-report/print-general-prescription/4e3bb916-a007-4576-b5cb-29de92a2c4f6/EMERGENCY_GENERAL
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 ###
 
