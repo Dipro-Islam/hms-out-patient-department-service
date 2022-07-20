@@ -1,5 +1,7 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.SearchDto;
+import co.egen.somch.common.dto.registration_service.EmployeeResourceAccessDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.utill.StringUtil;
@@ -28,9 +30,7 @@ import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -45,6 +45,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.AppointmentPredicateService.getAppointmentPredicate;
@@ -60,28 +61,28 @@ public class AppointmentService {
   private final ReportResourceService reportResourceService;
   private final RegistrationSupport registrationSupport;
   private final TicketService ticketService;
-
+  
   public AppointmentResponse saveAppointment(AppointmentDto appointmentDto) {
     synchronized (this) {
       Ticket ticket = entityValidationService.validateTicket(appointmentDto.getTicketId());
-
+      
       if (ticketService.ticketValidityCheck(ticket)) {
         if (patientCanAppointmentCheck(appointmentDto)) {
-
+          
           var patientRegInfoDto = this.getPatientRegInfoDto(
-            PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
+              PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
           );
-
+          
           //todo: need to implement with distributed lock
           appointmentDto.setAppointmentNcId(this.generateAppointmentNcId());
           appointmentDto.setSerialNo(this.getAppointmentSerialNo(appointmentDto));
           appointmentDto.setAppointmentStatus(AppointmentStatus.Pending);
-
+          
           Appointment appointment = prepareAppointment(appointmentDto);
           appointment.setTicket(ticket);
           appointment.setTicketNcId(ticket.getTicketNcId());
           appointmentRepository.save(appointment);
-
+          
           ticketService.updateTicketStatus(appointmentDto.getTicketId(), TicketStatus.Appointed);
           return AppointmentTransform.prepareAppointmentResponse(appointment, patientRegInfoDto);
         } else {
@@ -94,7 +95,7 @@ public class AppointmentService {
       }
     }
   }
-
+  
   private String generateAppointmentNcId() {
     //todo: need to implement with distributed lock
     synchronized (this) {
@@ -111,23 +112,23 @@ public class AppointmentService {
       }
       return appointmentIdAuto;
     }
-
+    
   }
-
+  
   private Appointment getFirstTicketByTicketNcId(String appointmentValue) {
     synchronized (this) {
       final QAppointment appointment = QAppointment.appointment;
       final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
       return query.from(appointment)
-        .where(
-          appointment.appointmentNcId.like("%" + appointmentValue + "%")
-        )
-        .orderBy(appointment.appointmentNcId.desc())
-        .fetchFirst();
+          .where(
+              appointment.appointmentNcId.like("%" + appointmentValue + "%")
+          )
+          .orderBy(appointment.appointmentNcId.desc())
+          .fetchFirst();
     }
   }
-
-
+  
+  
   private boolean patientCanAppointmentCheck(AppointmentDto appointmentDto) {
     //one appointment per department daily
     if (CollectionUtils.isEmpty(this.patientDepartmentWiseDailyAppointmentList(appointmentDto))) {
@@ -135,46 +136,46 @@ public class AppointmentService {
     }
     return false;
   }
-
+  
   private List<Appointment> patientDepartmentWiseDailyAppointmentList(AppointmentDto appointmentDto) {
-
+    
     final QAppointment appointment = QAppointment.appointment;
     final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
-
+    
     return query.from(appointment)
-      .where(
-        appointment.appointmentDate.eq(LocalDate.now())
-          .and(appointment.patientRegId.eq(appointmentDto.getPatientRegId()))
-          .and(appointment.departmentId.eq(appointmentDto.getDepartmentId()))
-          .and(appointment.enabled.eq(true))
-      )
-      .fetch();
+        .where(
+            appointment.appointmentDate.eq(LocalDate.now())
+                .and(appointment.patientRegId.eq(appointmentDto.getPatientRegId()))
+                .and(appointment.departmentId.eq(appointmentDto.getDepartmentId()))
+                .and(appointment.enabled.eq(true))
+        )
+        .fetch();
   }
-
+  
   public PatientRegInfoDto getPatientRegInfoDto(PatientRegistrationSearch patientRegistrationSearch) {
     return registrationSupport.getPatientRegInfo(patientRegistrationSearch);
   }
-
+  
   public List<PatientRegInfoDto> getPatientRegInfoList(PatientRegistrationSearch patientRegistrationSearch) {
     return registrationSupport.getPatientRegInfoList(patientRegistrationSearch);
   }
-
+  
   private Integer getAppointmentSerialNo(AppointmentDto appointmentDto) {
     synchronized (this) {
       //todo: need to implement distributed lock
-
+      
       final QAppointment appointment = QAppointment.appointment;
       final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
       Appointment appointmentDb = query.from(appointment)
-        .where(
-          appointment.appointmentDate.eq(appointmentDto.getAppointmentDate() != null ? appointmentDto.getAppointmentDate() : LocalDate.now())
-            .and(appointment.departmentId.eq(appointmentDto.getDepartmentId()))
-          //.and(appointment.roomId.eq(appointmentDto.getRoomId()))
-          //.and(appointment.doctorId.eq(appointmentDto.getDoctorId()))
-        )
-        .orderBy(appointment.serialNo.desc())
-        .fetchFirst();
-
+          .where(
+              appointment.appointmentDate.eq(appointmentDto.getAppointmentDate() != null ? appointmentDto.getAppointmentDate() : LocalDate.now())
+                  .and(appointment.departmentId.eq(appointmentDto.getDepartmentId()))
+              //.and(appointment.roomId.eq(appointmentDto.getRoomId()))
+              //.and(appointment.doctorId.eq(appointmentDto.getDoctorId()))
+          )
+          .orderBy(appointment.serialNo.desc())
+          .fetchFirst();
+      
       if (null == appointmentDb) {
         return 1;
       } else {
@@ -182,25 +183,25 @@ public class AppointmentService {
       }
     }
   }
-
+  
   public AppointmentResponse getAppointmentById(String id) throws Exception {
     Appointment appointment = entityValidationService.validateAppointment(id);
     Ticket ticket = entityValidationService.validateTicket(appointment.getTicketId());
     appointment.setTicket(ticket);
-
+    
     var patientRegInfoDto = this.getPatientRegInfoDto(
-      PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
+        PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
     );
-
+    
     return AppointmentTransform.prepareAppointmentResponse(appointment, patientRegInfoDto);
   }
-
+  
   public void appointmentStatusUpdate(AppointmentStatusUpdateDto appointmentStatusUpdateDto) {
     Appointment appointment = entityValidationService.validateAppointment(appointmentStatusUpdateDto.getId());
     appointment.setAppointmentStatus(appointmentStatusUpdateDto.getAppointmentStatus());
     appointmentRepository.save(appointment);
   }
-
+  
   /*    public AppointmentResponse updateAppointmentById(String id, AppointmentDto appointmentDto) {
    *//*        Appointment appointment = entityValidationService.validateAppointment(id);
         var ref = new Object() {
@@ -221,118 +222,118 @@ public class AppointmentService {
         }
         return new AppointmentResponse();//appointmentTransform.prepareAppointmentResponse(ref.updatedAppointment);
     }*/
-
+  
   public void updateAppointmentStatus(String id, AppointmentStatus status) {
     Appointment appointment = entityValidationService.validateAppointment(id);
     appointment.setAppointmentStatus(status);
     appointmentRepository.save(appointment);
   }
-
-
+  
+  
   public Page<AppointmentResponse> getAllAppointmentList(AppointmentSearchDto searchDto) {
     Predicate predicate = getAppointmentPredicate(searchDto);
-
+    
     final QAppointment appointment = QAppointment.appointment;
     final QTicket ticket = QTicket.ticket;
     final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
     var appointmentList = query.from(appointment)
-      .leftJoin(appointment.ticket, ticket)
-      .where(predicate)
-      .fetch();
-
+        .leftJoin(appointment.ticket, ticket)
+        .where(predicate)
+        .fetch();
+    
     var patientRegIdList = appointmentList.stream()
-      .map(apnt -> apnt.getTicket().getPatientRegId())
-      .distinct()
-      .collect(Collectors.toList());
-
+        .map(apnt -> apnt.getTicket().getPatientRegId())
+        .distinct()
+        .collect(Collectors.toList());
+    
     var patientRegInfoDtoList = this.getPatientRegInfoList(
-      PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
+        PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
     );
-
+    
     var resultList = appointmentList.stream()
-      .map(apnt -> this.prepareAppointmentResponse(apnt, patientRegInfoDtoList))
-      .collect(Collectors.toList());
+        .map(apnt -> this.prepareAppointmentResponse(apnt, patientRegInfoDtoList))
+        .collect(Collectors.toList());
     return new PageImpl<>(resultList);
   }
-
+  
   public Page<AppointmentResponse> searchAppointment(AppointmentSearchDto searchDto) {
     Predicate predicate = getAppointmentPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, AppointmentSortKey.sortKeyMap);
-
+    
     final QAppointment appointment = QAppointment.appointment;
     final QTicket ticket = QTicket.ticket;
     final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Appointment.class));
     var appointmentList = querydsl.applySorting(pageable.getSort(), query)
-      .from(appointment)
-      .leftJoin(appointment.ticket, ticket)
-      .where(predicate)
-      //.orderBy(appointment.createdDate.desc())
-      .limit(pageable.getPageSize())
-      .offset(pageable.getOffset())
-      .fetch();
-
+        .from(appointment)
+        .leftJoin(appointment.ticket, ticket)
+        .where(predicate)
+        //.orderBy(appointment.createdDate.desc())
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset())
+        .fetch();
+    
     var patientRegIdList = appointmentList.stream()
-      .map(apnt -> apnt.getTicket().getPatientRegId())
-      .distinct()
-      .collect(Collectors.toList());
-
+        .map(apnt -> apnt.getTicket().getPatientRegId())
+        .distinct()
+        .collect(Collectors.toList());
+    
     var patientRegInfoDtoList = this.getPatientRegInfoList(
-      PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
+        PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
     );
-
+    
     var resultList = appointmentList.stream()
-      .map(apnt -> this.prepareAppointmentResponse(apnt, patientRegInfoDtoList))
-      .collect(Collectors.toList());
-
+        .map(apnt -> this.prepareAppointmentResponse(apnt, patientRegInfoDtoList))
+        .collect(Collectors.toList());
+    
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
-
+  
   private AppointmentResponse prepareAppointmentResponse(Appointment appointment, List<PatientRegInfoDto> patientRegInfoDtoList) {
     var patientRegInfoDto = patientRegInfoDtoList.stream()
-      .filter(prid -> Objects.equals(prid.getPatientRegInfoBasicDto().getPatientRegId(), appointment.getTicket().getPatientRegId()))
-      .findFirst()
-      .get();
+        .filter(prid -> Objects.equals(prid.getPatientRegInfoBasicDto().getPatientRegId(), appointment.getTicket().getPatientRegId()))
+        .findFirst()
+        .get();
     return AppointmentTransform.prepareAppointmentResponse(appointment, patientRegInfoDto);
   }
-
+  
   public List<String> getAllDepartmentForLoginEmployee() {
     return registrationSupport.getAllEmployeeDepartmentByEmployeeId().stream()
-      .map(de -> de.getDepartmentId())
-      .distinct()
-      .collect(Collectors.toList());
+        .map(de -> de.getDepartmentId())
+        .distinct()
+        .collect(Collectors.toList());
   }
-
-
+  
+  
   public List<AppointmentRoomSummeryResponse> appointmentRoomSummery(String departmentId) {
-
+    
     final QAppointment appointment = QAppointment.appointment;
     final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
     var appointmentList = query.from(appointment)
-      .where(
-        appointment.departmentId.eq(departmentId)
-          .and(appointment.appointmentDate.eq(LocalDate.now()))
-      )
-      .fetch();
-
+        .where(
+            appointment.departmentId.eq(departmentId)
+                .and(appointment.appointmentDate.eq(LocalDate.now()))
+        )
+        .fetch();
+    
     var groupByRoom = appointmentList.stream()
-      .collect(Collectors.groupingBy(item -> item.getRoomId()));
-
+        .collect(Collectors.groupingBy(item -> item.getRoomId()));
+    
     var result = groupByRoom.entrySet().stream()
-      .map(itm -> {
-        var groupByStatus = itm.getValue().stream()
-          .collect(Collectors.groupingBy(item -> item.getAppointmentStatus()));
-
-        var totalPending = groupByStatus.containsKey(AppointmentStatus.Pending) ? groupByStatus.get(AppointmentStatus.Pending).size() : 0;
-        var totalPrescribed = groupByStatus.containsKey(AppointmentStatus.Prescribed) ? groupByStatus.get(AppointmentStatus.Prescribed).size() : 0;
-
-        return AppointmentRoomSummeryResponse.builder()
-          .roomId(itm.getKey())
-          .totalPending(totalPending)
-          .totalPrescribed(totalPrescribed)
-          .build();
-      }).collect(Collectors.toList());
-
+        .map(itm -> {
+          var groupByStatus = itm.getValue().stream()
+              .collect(Collectors.groupingBy(item -> item.getAppointmentStatus()));
+          
+          var totalPending = groupByStatus.containsKey(AppointmentStatus.Pending) ? groupByStatus.get(AppointmentStatus.Pending).size() : 0;
+          var totalPrescribed = groupByStatus.containsKey(AppointmentStatus.Prescribed) ? groupByStatus.get(AppointmentStatus.Prescribed).size() : 0;
+          
+          return AppointmentRoomSummeryResponse.builder()
+              .roomId(itm.getKey())
+              .totalPending(totalPending)
+              .totalPrescribed(totalPrescribed)
+              .build();
+        }).collect(Collectors.toList());
+    
     return result;
 
 
@@ -374,31 +375,31 @@ public class AppointmentService {
 
     return result.stream().flatMap(item -> item.stream()).collect(Collectors.toList());*/
   }
-
+  
   public byte[] generateDepartmentSerialSlip(String id) throws Exception {
-
+    
     InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_department_serial_slip_bn.jrxml");
-
+    
     var appointmentSerialSlipDto = AppointmentTransform.prepareAppointmentSerialSlipDto(getAppointmentById(id));
-
+    
     var params = new HashMap<String, Object>();
-
+    
     params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
     params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
     params.put("preparedAt", reportResourceService.getCurrentDateTime());
-
+    
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(appointmentSerialSlipDto)));
-
+    
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
-
-
+  
+  
   private boolean isAppointmentUsed(AppointmentStatus appointmentType) {
     return !appointmentType.equals(AppointmentStatus.Pending)
-      && !appointmentType.equals(AppointmentStatus.Absent);
+        && !appointmentType.equals(AppointmentStatus.Absent);
   }
-
+  
   public void updateAllAppointmentDateToToday() {
     //todo need to remove the sevice. use it with caution. do not use it on production.
     var appointmentList = appointmentRepository.findAll();
@@ -406,5 +407,20 @@ public class AppointmentService {
       appointment.setAppointmentDate(LocalDate.now());
       appointmentRepository.save(appointment);
     });
+  }
+  
+  
+  
+  public List<AppointmentDto> searchAppointmentDtoList(AppointmentSearchDto appointmentSearchDto) {
+    
+    Predicate predicate = getAppointmentPredicate(appointmentSearchDto);
+    Iterable<Appointment> appointmentIterable =  appointmentRepository.findAll(predicate);
+    List<AppointmentDto> appointmentDtoList = StreamSupport
+        .stream(appointmentIterable.spliterator(), true)
+        .collect(Collectors.toList()).stream()
+        .map(a -> AppointmentTransform.prepareAppointmentDto(a))
+        .collect(Collectors.toList());
+    
+    return appointmentDtoList;
   }
 }
