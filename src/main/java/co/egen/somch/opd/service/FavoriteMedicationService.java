@@ -20,7 +20,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.predicate.FavoriteMedicationPredicateService.getFavoriteMedicationPredicate;
@@ -30,6 +32,7 @@ import static co.egen.somch.opd.service.transform.FavoriteMedicationDoseTransfor
 import static co.egen.somch.opd.service.transform.FavoriteMedicationDoseTransform.mapFavoriteMedicationDoseDtoList;
 import static co.egen.somch.opd.service.transform.FavoriteMedicationTransform.mapFavoriteMedication;
 import static co.egen.somch.opd.service.transform.FavoriteMedicationTransform.mapFavoriteMedicationDto;
+import static org.springframework.data.util.Pair.toMap;
 
 @Service
 @AllArgsConstructor
@@ -120,17 +123,36 @@ public class FavoriteMedicationService {
 
   public Page<FavoriteMedicationRequestListDto> searchFavoriteMedicationList(FavoriteMedicationSearchDto searchDto) {
     Predicate predicate = getFavoriteMedicationPredicate(searchDto);
+    List<FavoriteMedication> favoriteMedicationList = getFavoriteMedications(predicate);
     List<FavoriteMedicationDose> favoriteMedicationDoseList = getFavoriteMedicationDoses(predicate);
-    List<FavoriteMedicationDoseDto> favoriteMedicationDoseDtoList = mapFavoriteMedicationDoseDtoList(favoriteMedicationDoseList);
-    for (FavoriteMedicationDose favoriteMedicationDose : favoriteMedicationDoseList) {
-      for (FavoriteMedicationDoseDto favoriteMedicationDoseDto : favoriteMedicationDoseDtoList) {
-        if (favoriteMedicationDoseDto.getId().equals(favoriteMedicationDose.getId())) {
-          favoriteMedicationDoseDto.setFavoriteDoseDto(mapFavoriteDoseDto(favoriteMedicationDose.getFavoriteDose()));
-          favoriteMedicationDoseDto.setFavoriteMedicationDto(mapFavoriteMedicationDto(favoriteMedicationDose.getFavoriteMedication()));
-        }
-      }
-    }
-    return new PageImpl<>(favoriteMedicationDoseDtoList);
+    List<String> doseIds = favoriteMedicationDoseList.stream().map(favoriteMedicationDose -> favoriteMedicationDose.getFavoriteDoseId()).collect(Collectors.toList());
+    List<FavoriteDose> favoriteDoseList = getFavoriteDoses(doseIds);
+
+    Map<String, List<FavoriteMedicationDto>> medicationMap = new HashMap<>();
+    Map<String, List<FavoriteDoseDto>> doseMap = new HashMap<>();
+
+
+
+
+    return new PageImpl<>();
+  }
+
+  private List<FavoriteDose> getFavoriteDoses(List<String> doseIds) {
+    final QFavoriteDose d = QFavoriteDose.favoriteDose;
+    final JPAQuery<FavoriteDose> query = new JPAQuery<>(entityManager);
+    return query.from(d)
+        .where(d.id.in(doseIds))
+        .orderBy(d.doseSequence.asc())
+        .fetch();
+  }
+
+  private List<FavoriteMedication> getFavoriteMedications(Predicate predicate) {
+    final QFavoriteMedication md = QFavoriteMedication.favoriteMedication;
+    final JPAQuery<FavoriteMedication> query = new JPAQuery<>(entityManager);
+    return query.from(md)
+        .where(predicate)
+        .orderBy(md.medicationSequence.asc())
+        .fetch();
   }
 
   private List<FavoriteMedicationDose> getFavoriteMedicationDoses(Predicate predicate) {
