@@ -3,6 +3,8 @@ package co.egen.somch.opd.controller;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.opd.controller.request_dto.FavoriteMedicationRequestDto;
+import co.egen.somch.opd.controller.request_dto.FavoriteMedicationRequestListDto;
 import co.egen.somch.opd.controller.request_dto.FavoriteMedicationRequestResponseDto;
 import co.egen.somch.opd.controller.request_dto.FavoriteMedicationSearchDto;
 import co.egen.somch.common.dto.opd_service.FavoriteMedicationDoseDto;
@@ -29,9 +31,9 @@ public class FavoriteMedicationController {
 
   @PostMapping()
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<FavoriteMedicationRequestResponseDto>> save(@Valid @RequestBody FavoriteMedicationRequestResponseDto favoriteMedicationRequestResponseDto) {
+  public ResponseEntity<ApiResponse<FavoriteMedicationRequestDto>> save(@Valid @RequestBody FavoriteMedicationRequestDto favoriteMedicationRequestDto) {
     try {
-      return responseFactory.saveResponse("favorite medication save success", favoriteMedicationService.saveFavoriteMedication(favoriteMedicationRequestResponseDto));
+      return responseFactory.saveResponse("favorite medication save success", favoriteMedicationService.saveFavoriteMedication(favoriteMedicationRequestDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
@@ -43,7 +45,7 @@ public class FavoriteMedicationController {
 
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<FavoriteMedicationDoseDto>>> searchFavorite(@RequestBody FavoriteMedicationSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<FavoriteMedicationRequestListDto>>> searchFavorite(@RequestBody FavoriteMedicationSearchDto searchDto) {
     try {
       return responseFactory.getResponse(favoriteMedicationService.searchFavoriteMedicationList(searchDto));
     } catch (Exception e) {
