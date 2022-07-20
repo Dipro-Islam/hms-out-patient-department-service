@@ -128,10 +128,9 @@ public class FavoriteMedicationService {
     List<String> doseIds = favoriteMedicationDoseList.stream().map(favoriteMedicationDose -> favoriteMedicationDose.getFavoriteDoseId()).collect(Collectors.toList());
     List<FavoriteDose> favoriteDoseList = getFavoriteDoses(doseIds);
 
-    Map<String, List<FavoriteMedicationDto>> medicationMap = new HashMap<>();
     Map<String, List<FavoriteDoseDto>> doseMap = new HashMap<>();
 
-
+    Map<String, List<FavoriteMedicationDto>> medicationMap = favoriteMedicationList.stream().collect(Collectors.toMap(favoriteMedication -> favoriteMedication.getMedicationReferenceId(), favoriteMedication -> favoriteMedication));
 
 
     return new PageImpl<>();
