@@ -1,126 +1,109 @@
 ###
-POST http://localhost:9009/api/v1/opd/favorite-medication/search
+POST http://localhost:9015/api/v1/opd/favorite-medication/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "doctorId": "doctorId1"
+  "doctorId": "d88373cf-383f-46cc-8d08-5471b7f8a062"
 }
 
-### save 1
-POST http://localhost:9009/api/v1/opd/favorite-medication
+###
+POST http://localhost:9015/api/v1/opd/favorite-medication/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "favoriteMedicationDoseDtoList": [
+  "page": 1,
+  "size": 1,
+  "doctorId": "d88373cf-383f-46cc-8d08-5471b7f8a062"
+}
+
+### save 1 dose 1
+POST http://localhost:9015/api/v1/opd/favorite-medication
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "favoriteMedicationDtoList": [
     {
-      "id": "00002",
-      "favoriteMedicationId": "Temp-Medi-001",
-      "favoriteMedicationDto": {
-        "id": "Temp-Medi-001",
-        "itemId": "Medication obj ",
-        "doctorId": "doctorId1",
-        "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
-        "medicationReferenceId": null
-      },
-      "favoriteDoseId": "Temp-Dose-002",
-      "favoriteDoseDto": {
-        "id": "Temp-Dose-002",
-        "dosageId": "Dose obj ",
-        "doseReferenceId": "DF-1"
-      }
+      "id": "Temp-Medi-005",
+      "itemId": "Medication obj ",
+      "doctorId": "doctorId1",
+      "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
+      "medicationSequence": 1,
+      "medicationReferenceId": "MR-1"
     },
     {
-      "id": "00003",
-      "favoriteMedicationId": "Temp-Medi-001",
-      "favoriteMedicationDto": {
-        "id": "Temp-Medi-001",
-        "itemId": "Medication obj ",
-        "doctorId": "doctorId1",
-        "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
-        "medicationReferenceId": null
-      },
-      "favoriteDoseId": "Temp-Dose-003",
-      "favoriteDoseDto": {
-        "id": "Temp-Dose-003",
-        "dosageId": "Dose obj",
-        "doseReferenceId": "DF-1"
-      }
+      "id": "Temp-Medi-006",
+      "itemId": "Medication obj ",
+      "doctorId": "doctorId1",
+      "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
+      "medicationSequence": 2,
+      "medicationReferenceId": "MR-1"
+    }
+  ],
+  "favoriteDoseDtoList": [
+    {
+      "id": "Temp-Dose-007",
+      "dosageId": "Dose obj ",
+      "doseReferenceId": "MR-1"
     }
   ]
 }
 
-### save 2
-POST http://localhost:9009/api/v1/opd/favorite-medication
+### save 2 medication 1
+POST http://localhost:9015/api/v1/opd/favorite-medication
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "favoriteMedicationDoseDtoList": [
+  "favoriteMedicationDtoList": [{
+    "id": "Temp-Medi-001",
+    "itemId": "Medication obj ",
+    "doctorId": "doctorId1",
+    "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
+    "medicationReferenceId": "DF-2"
+  }],
+  "favoriteDoseDtoList": [
     {
-      "id": "T-12:30:30",
-      "favoriteMedicationId": "Temp-Medi-001",
-      "favoriteMedicationDto": {
-        "id": "Temp-Medi-001",
-        "itemId": "Medication obj ",
-        "doctorId": "doctorId1",
-        "medicationType": "SINGLE_MEDICATION_SINGLE_DOSE",
-        "medicationReferenceId": null
-      },
-      "favoriteDoseId": "Temp-Dose-001",
-      "favoriteDoseDto": {
-        "id": "Temp-Dose-001",
-        "dosageId": "Dose obj ",
-        "doseReferenceId": null
-      }
-    }
-  ]
-}
-
-### save 3
-POST http://localhost:9009/api/v1/opd/favorite-medication
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
-
-{
-  "favoriteMedicationDoseDtoList": [
-    {
-      "id": "00004",
-      "favoriteMedicationId": "Temp-Medi-005",
-      "favoriteMedicationDto": {
-        "id": "Temp-Medi-005",
-        "itemId": "Medication obj ",
-        "doctorId": "doctorId1",
-        "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
-        "medicationReferenceId": "MR-1"
-      },
-      "favoriteDoseId": "Temp-Dose-007",
-      "favoriteDoseDto": {
-        "id": "Temp-Dose-007",
-        "dosageId": "Dose obj ",
-        "doseReferenceId": null
-      }
+      "id": "Temp-Dose-002",
+      "dosageId": "Dose obj ",
+      "doseSequence": 1,
+      "doseReferenceId": "DF-2"
     },
     {
-      "id": "00005",
-      "favoriteMedicationId": "Temp-Medi-006",
-      "favoriteMedicationDto": {
-        "id": "Temp-Medi-006",
-        "itemId": "Medication obj ",
-        "doctorId": "doctorId1",
-        "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
-        "medicationReferenceId": "MR-1"
-      },
-      "favoriteDoseId": "Temp-Dose-007",
-      "favoriteDoseDto": {
-        "id": "Temp-Dose-007",
-        "dosageId": "Dose obj ",
-        "doseReferenceId": null
-      }
+      "id": "Temp-Dose-003",
+      "dosageId": "Dose obj",
+      "doseSequence": 2,
+      "doseReferenceId": "DF-2"
     }
   ]
 }
+
+### save 3 both 1
+POST http://localhost:9015/api/v1/opd/favorite-medication
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "favoriteMedicationDtoList": [
+    {
+      "id": "Temp-Medi-001",
+      "itemId": "Medication obj ",
+      "doctorId": "doctorId1",
+      "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
+      "medicationReferenceId": "DF-3"
+    }
+  ],
+  "favoriteDoseDtoList": [
+    {
+      "id": "Temp-Dose-002",
+      "dosageId": "Dose obj ",
+      "doseReferenceId": "DF-3"
+    }
+  ]
+}
+
 
 
 
