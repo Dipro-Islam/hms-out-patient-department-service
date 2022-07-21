@@ -13,6 +13,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import java.time.LocalDate;
+import java.util.List;
 
 @Data
 @Builder
@@ -26,6 +27,7 @@ public class PrescriptionAllergySearchDto extends SearchDto {
   private String prescribedByName;
   private String patientId;
   private String patientRegId;
+  private List<String> patientRegIdList;
   private String admissionId;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")

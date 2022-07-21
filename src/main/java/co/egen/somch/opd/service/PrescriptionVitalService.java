@@ -50,7 +50,6 @@ public class PrescriptionVitalService {
   }
 
   public Page<PrescriptionVitalDto> searchPrescriptionVitalList(PrescriptionVitalSearchDto searchDto) {
-    entityValidationService.validatePrescription(searchDto.getPrescriptionId());
     Predicate predicate = getPrescriptionVitalPredicate(searchDto);
 
     final QPrescriptionVital pad = QPrescriptionVital.prescriptionVital;
@@ -69,7 +68,6 @@ public class PrescriptionVitalService {
   }
 
   public Page<PrescriptionVitalDto> searchPrescriptionVitalPage(PrescriptionVitalSearchDto searchDto) {
-    entityValidationService.validatePrescription(searchDto.getPrescriptionId());
     Predicate predicate = getPrescriptionVitalPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PrescriptionVitalSortKey.sortKeyMap);
 

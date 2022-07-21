@@ -50,7 +50,6 @@ public class PrescriptionPastHistoryService {
   }
 
   public Page<PrescriptionPastHistoryDto> searchPrescriptionPastHistoryList(PrescriptionPastHistorySearchDto searchDto) {
-    entityValidationService.validatePrescription(searchDto.getPrescriptionId());
     Predicate predicate = getPrescriptionPastHistoryPredicate(searchDto);
 
     final QPrescriptionPastHistory pad = QPrescriptionPastHistory.prescriptionPastHistory;
@@ -69,7 +68,6 @@ public class PrescriptionPastHistoryService {
   }
 
   public Page<PrescriptionPastHistoryDto> searchPrescriptionPastHistoryPage(PrescriptionPastHistorySearchDto searchDto) {
-    entityValidationService.validatePrescription(searchDto.getPrescriptionId());
     Predicate predicate = getPrescriptionPastHistoryPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PrescriptionPastHistorySortKey.sortKeyMap);
 
