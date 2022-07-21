@@ -50,7 +50,6 @@ public class PrescriptionChiefComplaintService {
   }
 
   public Page<PrescriptionChiefComplaintDto> searchPrescriptionChiefComplaintList(PrescriptionChiefComplaintSearchDto searchDto) {
-    entityValidationService.validatePrescription(searchDto.getPrescriptionId());
     Predicate predicate = getPrescriptionChiefComplaintPredicate(searchDto);
 
     final QPrescriptionChiefComplaint pad = QPrescriptionChiefComplaint.prescriptionChiefComplaint;
@@ -69,7 +68,6 @@ public class PrescriptionChiefComplaintService {
   }
 
   public Page<PrescriptionChiefComplaintDto> searchPrescriptionChiefComplaintPage(PrescriptionChiefComplaintSearchDto searchDto) {
-    entityValidationService.validatePrescription(searchDto.getPrescriptionId());
     Predicate predicate = getPrescriptionChiefComplaintPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PrescriptionChiefComplaintSortKey.sortKeyMap);
 

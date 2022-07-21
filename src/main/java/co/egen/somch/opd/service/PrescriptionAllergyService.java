@@ -50,7 +50,6 @@ public class PrescriptionAllergyService {
   }
 
   public Page<PrescriptionAllergyDto> searchPrescriptionAllergyList(PrescriptionAllergySearchDto searchDto) {
-    entityValidationService.validatePrescription(searchDto.getPrescriptionId());
     Predicate predicate = getPrescriptionAllergyPredicate(searchDto);
 
     final QPrescriptionAllergy pad = QPrescriptionAllergy.prescriptionAllergy;
@@ -69,7 +68,6 @@ public class PrescriptionAllergyService {
   }
 
   public Page<PrescriptionAllergyDto> searchPrescriptionAllergyPage(PrescriptionAllergySearchDto searchDto) {
-    entityValidationService.validatePrescription(searchDto.getPrescriptionId());
     Predicate predicate = getPrescriptionAllergyPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PrescriptionAllergySortKey.sortKeyMap);
 

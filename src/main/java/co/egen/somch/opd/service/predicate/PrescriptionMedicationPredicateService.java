@@ -5,6 +5,7 @@ import co.egen.somch.opd.entity.QPrescriptionMedication;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -23,6 +24,12 @@ public class PrescriptionMedicationPredicateService {
     }
     if (!StringUtils.isEmpty(searchDto.getAdmissionId())) {
       builder.and(medication.admissionId.eq(searchDto.getAdmissionId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPatientRegId())) {
+      builder.and(medication.patientRegId.containsIgnoreCase(searchDto.getPatientRegId()));
+    }
+    if (!CollectionUtils.isEmpty(searchDto.getPatientRegIdList())) {
+      builder.and(medication.patientRegId.in(searchDto.getPatientRegIdList()));
     }
     if (!StringUtils.isEmpty(searchDto.getItemId())) {
       builder.and(medication.itemId.eq(searchDto.getItemId()));

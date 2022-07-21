@@ -5,6 +5,7 @@ import co.egen.somch.opd.entity.QPrescriptionAllergy;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -32,6 +33,9 @@ public class PrescriptionAllergyPredicateService {
     }
     if (!StringUtils.isEmpty(searchDto.getPatientRegId())) {
       builder.and(prescriptionAllergy.patientRegId.eq(searchDto.getPatientRegId()));
+    }
+    if (!CollectionUtils.isEmpty(searchDto.getPatientRegIdList())) {
+      builder.and(prescriptionAllergy.patientRegId.in(searchDto.getPatientRegIdList()));
     }
     if (!StringUtils.isEmpty(searchDto.getAdmissionId())) {
       builder.and(prescriptionAllergy.admissionId.eq(searchDto.getAdmissionId()));

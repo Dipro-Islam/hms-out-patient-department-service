@@ -1,0 +1,18 @@
+package co.egen.somch.opd.controller.response_dto;
+
+import co.egen.somch.common.dto.opd_service.*;
+import lombok.*;
+import org.springframework.data.domain.Page;
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class EhrResponseDto {
+  private Page<PrescriptionDto> prescriptionDtoList;
+  private Page<PrescriptionMedicationDto> prescriptionMedicationDtoList;
+  private Page<PrescriptionInvestigationDto> prescriptionInvestigationDtoList;
+  private Page<PrescriptionChronicDiseaseDto> prescriptionChronicDiseaseDtoList;
+  private Page<PrescriptionAllergyDto> prescriptionAllergyDtoList;
+}

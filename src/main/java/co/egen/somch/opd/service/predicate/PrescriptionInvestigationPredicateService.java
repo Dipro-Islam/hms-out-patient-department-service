@@ -5,6 +5,7 @@ import co.egen.somch.opd.entity.QPrescriptionInvestigation;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -35,6 +36,9 @@ public class PrescriptionInvestigationPredicateService {
     }
     if (!StringUtils.isEmpty(searchDto.getPatientRegId())) {
       builder.and(investigation.patientRegId.eq(searchDto.getPatientRegId()));
+    }
+    if (!CollectionUtils.isEmpty(searchDto.getPatientRegIdList())) {
+      builder.and(investigation.patientRegId.in(searchDto.getPatientRegIdList()));
     }
     if (!StringUtils.isEmpty(searchDto.getAdmissionId())) {
       builder.and(investigation.admissionId.eq(searchDto.getAdmissionId()));

@@ -10,11 +10,11 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.lang.NonNull;
 
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import java.time.LocalDate;
+import java.util.List;
 
 @Data
 @Builder
@@ -29,8 +29,8 @@ public class PrescriptionInvestigationSearchDto extends SearchDto {
   private String prescribedByName;
   private String patientId;
   private String patientRegId;
+  private List<String> patientRegIdList;
   private String admissionId;
-  @NonNull
   @Enumerated(EnumType.STRING)
   private InvestigationType investigationType;
   private String investigationId; //lookup
