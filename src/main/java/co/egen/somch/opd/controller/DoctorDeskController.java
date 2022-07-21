@@ -30,16 +30,9 @@ public class DoctorDeskController {
     @GetMapping
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<List<DoctorDeskDepartmentResponse>>> getDoctorDeskStatus(
-        @RequestParam String departmentName,
-        Principal principal) {
-        
+        @RequestParam(defaultValue = "") String departmentName) {
         try {
-            //todo: configure doctor as user
-            System.out.println(principal.getName());
-            var doctorId = "5f76532a-01ef-4e6c-af2f-413e95b1018d";
-            
-            return responseFactory.getResponse(doctorDeskService.getDoctorDeskStatus(doctorId,departmentName));
-            
+            return responseFactory.getResponse(doctorDeskService.getDoctorDeskStatus(departmentName));
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());

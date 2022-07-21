@@ -82,6 +82,12 @@ public class PrescriptionMedication extends Auditable {
   @Column(name = "brand_name")
   private String brandName;
 
+  @Column(name = "alternate_brand_id")
+  private String alternateBrandId;
+
+  @Column(name = "alternate_brand_name")
+  private String alternateBrandName;
+
   @Column(name = "route_id")
   private String routeId;
 

@@ -1,5 +1,6 @@
 package co.egen.somch.opd.controller;
 
+import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.service.PrescriptionReportService;
@@ -25,8 +26,8 @@ public class PrescriptionReportController {
     private final ApiResponseEntityFactory responseFactory;
     private final PrescriptionReportService prescriptionReportService;
 
-    @GetMapping("/print-general-prescription/{id}")
-    public ResponseEntity<?> printGeneralPrescription(@PathVariable("id") String id) {
+    @GetMapping("/print-general-prescription/{id}/{prescriptionType}")
+    public ResponseEntity<?> printGeneralPrescription(@PathVariable("id") String id, @PathVariable("prescriptionType") PrescriptionType prescriptionType) {
         try {
             String fileName = UUID.randomUUID().toString().concat(".pdf");
             HttpHeaders headers = new HttpHeaders();
@@ -34,7 +35,7 @@ public class PrescriptionReportController {
             headers.setContentDispositionFormData("filename", fileName);
 
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(prescriptionReportService.printPrescriptionGeneral(id));
+                    .body(prescriptionReportService.printPrescriptionGeneral(id, prescriptionType));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();

@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.SearchDto;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
+import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
@@ -14,6 +15,7 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
+@Accessors(chain = true)
 public class AppointmentSearchDto extends SearchDto {
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)

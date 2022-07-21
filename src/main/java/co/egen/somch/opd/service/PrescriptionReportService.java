@@ -7,6 +7,7 @@ import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.opd_service.HeightType;
 import co.egen.somch.common.enums.opd_service.MedicationType;
+import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.proxy.registration_service.dto.EmployeeDepartmentProjection;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
@@ -39,10 +40,12 @@ public class PrescriptionReportService {
   private final RegistrationSupport registrationSupport;
   private static final DecimalFormat df = new DecimalFormat("0.00");
 
-  public byte[] printPrescriptionGeneral(String id) throws Exception {
-
-    InputStream reportFile = this.getClass()
-        .getResourceAsStream("/reports/jrxml/general_prescriptionV1.jrxml");
+  public byte[] printPrescriptionGeneral(String id, PrescriptionType prescriptionType) throws Exception {
+    InputStream reportFile = null;
+    if (PrescriptionType.OPD_GENERAL.equals(prescriptionType))
+      reportFile = this.getClass().getResourceAsStream("/reports/jrxml/general_prescriptionV1.jrxml");
+    else if (PrescriptionType.EMERGENCY_GENERAL.equals(prescriptionType))
+      reportFile = this.getClass().getResourceAsStream("/reports/jrxml/emergency_general_prescriptionV1.jrxml");
 
     PrescriptionDto prescriptionDto = prescriptionService.getPrescriptionById(id);
     PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
@@ -66,6 +69,15 @@ public class PrescriptionReportService {
     params.put("doctorDegree1", employeeDto.getDegree1());
     params.put("doctorDegree2", employeeDto.getDegree2());
     params.put("doctorDegree3", employeeDto.getDegree3());
+
+    params.put("clinicalId", prescriptionDto.getClinicalId());
+    params.put("clinicalName", prescriptionDto.getClinicalName());
+    params.put("medicoLegalId", prescriptionDto.getMedicoLegalId());
+    params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
+    params.put("deathId", prescriptionDto.getDeathId());
+    params.put("deathName", prescriptionDto.getDeathName());
+    params.put("isPoliceCase", prescriptionDto.getIsPoliceCase());
+    params.put("policeCaseReason", prescriptionDto.getPoliceCaseReason());
 
     var departments = employeeDepartmentProjectionList.stream()
         .map(itm -> itm.getDepartmentName())
