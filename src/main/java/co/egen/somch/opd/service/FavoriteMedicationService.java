@@ -20,10 +20,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
@@ -93,6 +90,20 @@ public class FavoriteMedicationService {
     favoriteDoseDto.setCreatedDate(favoriteDose.getCreatedDate());
     favoriteDoseDto.setLastModifiedDate(favoriteDose.getLastModifiedDate());
 
+    if (!Objects.nonNull(favoriteMedicationDtoList.get(0).getMedicationReferenceId())) {
+      String referenceId = UUID.randomUUID().toString();
+      for (FavoriteMedicationDto favoriteMedicationDto : favoriteMedicationDtoList) {
+        favoriteMedicationDto.setMedicationReferenceId(referenceId);
+      }
+      favoriteDoseDto.setDoseReferenceId(referenceId);
+    } else {
+      String referenceId = favoriteMedicationDtoList.get(0).getMedicationReferenceId();
+      for (FavoriteMedicationDto favoriteMedicationDto : favoriteMedicationDtoList) {
+        favoriteMedicationDto.setMedicationReferenceId(referenceId);
+      }
+      favoriteDoseDto.setDoseReferenceId(referenceId);
+    }
+
     List<FavoriteMedication> favoriteMedicationList = favoriteMedicationRepository.saveAll(favoriteMedicationDtoList.stream()
         .map(favoriteMedicationDto -> mapFavoriteMedication(favoriteMedicationDto)).collect(Collectors.toList()));
     List<FavoriteMedicationDto> savedFavoriteMedicationDtoList = favoriteMedicationList.stream()
@@ -114,6 +125,19 @@ public class FavoriteMedicationService {
     favoriteMedicationDto.setId(favoriteMedication.getId());
     favoriteMedicationDto.setCreatedDate(favoriteMedication.getCreatedDate());
     favoriteMedicationDto.setLastModifiedDate(favoriteMedication.getLastModifiedDate());
+
+    if (!Objects.nonNull(favoriteMedicationDto.getMedicationReferenceId())) {
+      String referenceId = UUID.randomUUID().toString();
+      for (FavoriteDoseDto favoriteDoseDto : favoriteDoseDtoList) {
+        favoriteDoseDto.setDoseReferenceId(referenceId);
+      }
+      favoriteMedicationDto.setMedicationReferenceId(referenceId);
+    } else {
+      String referenceId = favoriteMedicationDto.getMedicationReferenceId();
+      for (FavoriteDoseDto favoriteDoseDto : favoriteDoseDtoList) {
+        favoriteDoseDto.setDoseReferenceId(referenceId);
+      }
+    }
 
     List<FavoriteDose> favoriteDoseList = favoriteDoseRepository.saveAll(favoriteDoseDtoList.stream().map(doseDto -> mapFavoriteDose(doseDto)).collect(Collectors.toList()));
     List<FavoriteDoseDto> savedFavoriteDoseDtoList = favoriteDoseList.stream()
@@ -137,6 +161,10 @@ public class FavoriteMedicationService {
     favoriteDoseDto.setLastModifiedDate(favoriteDose.getLastModifiedDate());
 
     FavoriteMedicationDto favoriteMedicationDto = favoriteMedicationDtoList.get(0);
+    if (!Objects.nonNull(favoriteMedicationDto.getMedicationReferenceId())) {
+      favoriteMedicationDto.setMedicationReferenceId(UUID.randomUUID().toString());
+    }
+    favoriteDoseDto.setDoseReferenceId(favoriteMedicationDto.getMedicationReferenceId());
     FavoriteMedication favoriteMedication = favoriteMedicationRepository.save(mapFavoriteMedication(favoriteMedicationDto));
     favoriteMedicationDto.setId(favoriteMedication.getId());
     favoriteMedicationDto.setCreatedDate(favoriteMedication.getCreatedDate());
