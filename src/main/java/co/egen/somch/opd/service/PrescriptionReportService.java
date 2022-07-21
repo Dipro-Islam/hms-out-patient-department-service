@@ -214,6 +214,9 @@ public class PrescriptionReportService {
           if (Objects.nonNull(obj.getPrescriptionDoseDto().getDosageQuantity())) {
             dose = dose + "Qty " + obj.getPrescriptionDoseDto().getDosageQuantity();
           }
+          if(Objects.nonNull(obj.getPrescriptionDoseDto().getContinueIndicator()) && obj.getPrescriptionDoseDto().getContinueIndicator()){
+            dose = dose + " Continue";
+          }
           ResponseMedicationDose responseMedicationDose = new ResponseMedicationDose();
           responseMedicationDose.setMedication(medication);
           responseMedicationDose.setDose(dose);
