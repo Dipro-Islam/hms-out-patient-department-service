@@ -1,7 +1,6 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.FavoriteDoseDto;
-import co.egen.somch.common.dto.opd_service.FavoriteMedicationDoseDto;
 import co.egen.somch.common.dto.opd_service.FavoriteMedicationDto;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.FavoriteMedicationRequestDto;
@@ -14,12 +13,11 @@ import co.egen.somch.opd.repository.FavoriteMedicationRepository;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -29,10 +27,8 @@ import static co.egen.somch.opd.service.predicate.FavoriteMedicationPredicateSer
 import static co.egen.somch.opd.service.transform.FavoriteDoseTransform.mapFavoriteDose;
 import static co.egen.somch.opd.service.transform.FavoriteDoseTransform.mapFavoriteDoseDto;
 import static co.egen.somch.opd.service.transform.FavoriteMedicationDoseTransform.mapFavoriteMedicationDose;
-import static co.egen.somch.opd.service.transform.FavoriteMedicationDoseTransform.mapFavoriteMedicationDoseDtoList;
 import static co.egen.somch.opd.service.transform.FavoriteMedicationTransform.mapFavoriteMedication;
 import static co.egen.somch.opd.service.transform.FavoriteMedicationTransform.mapFavoriteMedicationDto;
-import static org.springframework.data.util.Pair.toMap;
 
 @Service
 @AllArgsConstructor
@@ -55,6 +51,17 @@ public class FavoriteMedicationService {
       return prepareFavoriteMedicationRequestResponseDtoWithMultipleDose(favoriteMedicationDtoList, favoriteDoseDtoList);
     }
     return FavoriteMedicationRequestDto.builder().build();
+  }
+
+  public FavoriteMedicationRequestListDto searchFavoriteMedicationList(FavoriteMedicationSearchDto searchDto) {
+    Predicate predicate = getFavoriteMedicationPredicate(searchDto);
+    List<FavoriteMedication> favoriteMedicationList = getFavoriteMedications(predicate);
+    List<FavoriteMedicationDose> favoriteMedicationDoseList = getFavoriteMedicationDoses(predicate);
+    List<String> doseIds = favoriteMedicationDoseList.stream().map(favoriteMedicationDose -> favoriteMedicationDose.getFavoriteDoseId()).collect(Collectors.toList());
+    List<FavoriteDose> favoriteDoseList = getFavoriteDoses(doseIds);
+    Map<String, List<FavoriteMedicationDto>> medicationMap = prepareFavoriteMedicationMap(favoriteMedicationList);
+    Map<String, List<FavoriteDoseDto>> doseMap = prepareFavoriteDoseMap(favoriteDoseList);
+    return prepareFavoriteMedicationRequestListDto(medicationMap, doseMap);
   }
 
   private FavoriteMedicationRequestDto prepareFavoriteMedicationRequestResponseDtoWithMultipleMedication(List<FavoriteMedicationDto> favoriteMedicationDtoList, List<FavoriteDoseDto> favoriteDoseDtoList) {
@@ -121,19 +128,45 @@ public class FavoriteMedicationService {
         .build();
   }
 
-  public Page<FavoriteMedicationRequestListDto> searchFavoriteMedicationList(FavoriteMedicationSearchDto searchDto) {
-    Predicate predicate = getFavoriteMedicationPredicate(searchDto);
-    List<FavoriteMedication> favoriteMedicationList = getFavoriteMedications(predicate);
-    List<FavoriteMedicationDose> favoriteMedicationDoseList = getFavoriteMedicationDoses(predicate);
-    List<String> doseIds = favoriteMedicationDoseList.stream().map(favoriteMedicationDose -> favoriteMedicationDose.getFavoriteDoseId()).collect(Collectors.toList());
-    List<FavoriteDose> favoriteDoseList = getFavoriteDoses(doseIds);
+  private FavoriteMedicationRequestListDto prepareFavoriteMedicationRequestListDto(Map<String, List<FavoriteMedicationDto>> medicationMap, Map<String, List<FavoriteDoseDto>> doseMap) {
+    FavoriteMedicationRequestListDto favoriteMedicationRequestListDto = new FavoriteMedicationRequestListDto();
+    List<FavoriteMedicationRequestDto> favoriteMedicationRequestDtoList = new ArrayList<>();
+    for (Map.Entry<String, List<FavoriteMedicationDto>> entry : medicationMap.entrySet()) {
+      FavoriteMedicationRequestDto favoriteMedicationRequestDto = new FavoriteMedicationRequestDto();
+      favoriteMedicationRequestDto.setFavoriteMedicationDtoList(medicationMap.get(entry.getKey()));
+      favoriteMedicationRequestDto.setFavoriteDoseDtoList(doseMap.get(entry.getKey()));
+      favoriteMedicationRequestDtoList.add(favoriteMedicationRequestDto);
+    }
+    favoriteMedicationRequestListDto.setFavoriteMedicationRequestDtoList(favoriteMedicationRequestDtoList);
+    return favoriteMedicationRequestListDto;
+  }
 
+  private Map<String, List<FavoriteDoseDto>> prepareFavoriteDoseMap(List<FavoriteDose> favoriteDoseList) {
     Map<String, List<FavoriteDoseDto>> doseMap = new HashMap<>();
+    for (FavoriteDose favoriteDose : favoriteDoseList) {
+      List<FavoriteDoseDto> doseDtoList = new ArrayList<>();
+      for (FavoriteDose temp : favoriteDoseList) {
+        if (favoriteDose.getDoseReferenceId().equals(temp.getDoseReferenceId())) {
+          doseDtoList.add(mapFavoriteDoseDto(temp));
+        }
+      }
+      doseMap.put(favoriteDose.getDoseReferenceId(), doseDtoList);
+    }
+    return doseMap;
+  }
 
-    Map<String, List<FavoriteMedicationDto>> medicationMap = favoriteMedicationList.stream().collect(Collectors.toMap(favoriteMedication -> favoriteMedication.getMedicationReferenceId(), favoriteMedication -> favoriteMedication));
-
-
-    return new PageImpl<>();
+  private Map<String, List<FavoriteMedicationDto>> prepareFavoriteMedicationMap(List<FavoriteMedication> favoriteMedicationList) {
+    Map<String, List<FavoriteMedicationDto>> medicationMap = new HashMap<>();
+    for (FavoriteMedication favoriteMedication : favoriteMedicationList) {
+      List<FavoriteMedicationDto> medicationDtoList = new ArrayList<>();
+      for (FavoriteMedication temp : favoriteMedicationList) {
+        if (favoriteMedication.getMedicationReferenceId().equals(temp.getMedicationReferenceId())) {
+          medicationDtoList.add(mapFavoriteMedicationDto(temp));
+        }
+      }
+      medicationMap.put(favoriteMedication.getMedicationReferenceId(), medicationDtoList);
+    }
+    return medicationMap;
   }
 
   private List<FavoriteDose> getFavoriteDoses(List<String> doseIds) {

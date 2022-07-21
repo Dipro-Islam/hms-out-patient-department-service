@@ -1,5 +1,5 @@
 ###
-POST http://localhost:9009/api/v1/opd/favorite-medication/search
+POST http://localhost:9015/api/v1/opd/favorite-medication/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -8,7 +8,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ### save 1 dose 1
-POST http://localhost:9009/api/v1/opd/favorite-medication
+POST http://localhost:9015/api/v1/opd/favorite-medication
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -19,6 +19,7 @@ Authorization: Bearer {{access_token}}
       "itemId": "Medication obj ",
       "doctorId": "doctorId1",
       "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
+      "medicationSequence": 1,
       "medicationReferenceId": "MR-1"
     },
     {
@@ -26,6 +27,7 @@ Authorization: Bearer {{access_token}}
       "itemId": "Medication obj ",
       "doctorId": "doctorId1",
       "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
+      "medicationSequence": 2,
       "medicationReferenceId": "MR-1"
     }
   ],
@@ -33,13 +35,13 @@ Authorization: Bearer {{access_token}}
     {
       "id": "Temp-Dose-007",
       "dosageId": "Dose obj ",
-      "doseReferenceId": null
+      "doseReferenceId": "MR-1"
     }
   ]
 }
 
 ### save 2 medication 1
-POST http://localhost:9009/api/v1/opd/favorite-medication
+POST http://localhost:9015/api/v1/opd/favorite-medication
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -49,24 +51,26 @@ Authorization: Bearer {{access_token}}
     "itemId": "Medication obj ",
     "doctorId": "doctorId1",
     "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
-    "medicationReferenceId": null
+    "medicationReferenceId": "DF-2"
   }],
   "favoriteDoseDtoList": [
     {
       "id": "Temp-Dose-002",
       "dosageId": "Dose obj ",
-      "doseReferenceId": "DF-1"
+      "doseSequence": 1,
+      "doseReferenceId": "DF-2"
     },
     {
       "id": "Temp-Dose-003",
       "dosageId": "Dose obj",
-      "doseReferenceId": "DF-1"
+      "doseSequence": 2,
+      "doseReferenceId": "DF-2"
     }
   ]
 }
 
 ### save 3 both 1
-POST http://localhost:9009/api/v1/opd/favorite-medication
+POST http://localhost:9015/api/v1/opd/favorite-medication
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -77,14 +81,14 @@ Authorization: Bearer {{access_token}}
       "itemId": "Medication obj ",
       "doctorId": "doctorId1",
       "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
-      "medicationReferenceId": null
+      "medicationReferenceId": "DF-3"
     }
   ],
   "favoriteDoseDtoList": [
     {
       "id": "Temp-Dose-002",
       "dosageId": "Dose obj ",
-      "doseReferenceId": "DF-1"
+      "doseReferenceId": "DF-3"
     }
   ]
 }
