@@ -1,6 +1,5 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionMedicationDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionMedication;
@@ -31,6 +30,8 @@ public class PrescriptionMedicationTransform {
         .detailNote(medicationDto.getDetailNote())
         .medicationSequence(medicationDto.getMedicationSequence())
         .medicationReferenceId(medicationDto.getMedicationReferenceId())
+        .alternateBrandId(medicationDto.getAlternateBrandId())
+        .alternateBrandName(medicationDto.getAlternateBrandName())
         .build();
   }
 
@@ -38,7 +39,6 @@ public class PrescriptionMedicationTransform {
     return PrescriptionMedicationDto.builder()
         .id(medication.getId())
         .prescriptionId(medication.getPrescriptionId())
-//        .prescriptionDto(prescriptionDto)
         .prescriptionNcId(medication.getPrescriptionNcId())
         .prescribedById(medication.getPrescribedById())
         .prescribedByName(medication.getPrescribedByName())
@@ -60,6 +60,8 @@ public class PrescriptionMedicationTransform {
         .detailNote(medication.getDetailNote())
         .medicationSequence(medication.getMedicationSequence())
         .medicationReferenceId(medication.getMedicationReferenceId())
+        .alternateBrandId(medication.getAlternateBrandId())
+        .alternateBrandName(medication.getAlternateBrandName())
         .createdDate(medication.getCreatedDate())
         .lastModifiedDate(medication.getLastModifiedDate())
         .build();

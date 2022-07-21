@@ -1,0 +1,34 @@
+###
+POST http://localhost:9015/api/v1/opd/ehr/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "patientRegId": "R012206000146",
+  "ehrSearchDetailDtoList": [
+    {
+      "requestedDetail": "Investigation",
+      "page": 0,
+      "size": 10
+    }
+  ]
+}
+
+###
+POST http://localhost:9015/api/v1/opd/ehr/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "patientRegIdList": [
+    "R012206000146",
+    "R012206000147"
+  ],
+  "ehrSearchDetailDtoList": [
+    {
+      "requestedDetail": "Investigation",
+      "page": 0,
+      "size": 10
+    }
+  ]
+}

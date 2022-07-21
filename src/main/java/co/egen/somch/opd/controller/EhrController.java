@@ -1,0 +1,36 @@
+package co.egen.somch.opd.controller;
+
+import co.egen.somch.common.model.ApiResponse;
+import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.opd.controller.request_dto.EhrSearchDto;
+import co.egen.somch.opd.controller.response_dto.EhrResponseDto;
+import co.egen.somch.opd.service.EhrService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping(path = "/ehr", produces = {"application/json"})
+@RequiredArgsConstructor
+@Slf4j
+public class EhrController {
+  private final ApiResponseEntityFactory responseFactory;
+  private final EhrService ehrService;
+
+  @PostMapping("/search")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<EhrResponseDto>> searchPrescriptionData(@RequestBody EhrSearchDto searchDto) {
+    try {
+      return responseFactory.getResponse(ehrService.searchPrescriptionData(searchDto));
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in getting ehr info {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+}
