@@ -9,6 +9,7 @@ import co.egen.somch.opd.controller.request_dto.FavoriteMedicationSearchDto;
 import co.egen.somch.opd.service.FavoriteMedicationService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.Valid;
+import java.util.Objects;
 
 @RestController
 @RequestMapping(path = "/favorite-medication", produces = {"application/json"})
@@ -42,9 +44,13 @@ public class FavoriteMedicationController {
 
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<FavoriteMedicationRequestListDto>> searchFavorite(@RequestBody FavoriteMedicationSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<FavoriteMedicationRequestDto>>> searchFavorite(@RequestBody FavoriteMedicationSearchDto searchDto) {
     try {
-      return responseFactory.getResponse(favoriteMedicationService.searchFavoriteMedicationList(searchDto));
+      if (Objects.nonNull(searchDto.getPage())) {
+        return responseFactory.getResponse(favoriteMedicationService.searchFavoriteMedicationPage(searchDto));
+      } else {
+        return responseFactory.getResponse(favoriteMedicationService.searchFavoriteMedicationList(searchDto));
+      }
     } catch (Exception e) {
       log.error("Error in getting all favorite medication {}", e.getMessage());
       return responseFactory.errorResponse("Error");

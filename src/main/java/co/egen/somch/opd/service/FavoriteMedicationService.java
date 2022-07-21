@@ -4,15 +4,18 @@ import co.egen.somch.common.dto.opd_service.FavoriteDoseDto;
 import co.egen.somch.common.dto.opd_service.FavoriteMedicationDto;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.FavoriteMedicationRequestDto;
-import co.egen.somch.opd.controller.request_dto.FavoriteMedicationRequestListDto;
 import co.egen.somch.opd.controller.request_dto.FavoriteMedicationSearchDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.FavoriteDoseRepository;
 import co.egen.somch.opd.repository.FavoriteMedicationDoseRepository;
 import co.egen.somch.opd.repository.FavoriteMedicationRepository;
+import co.egen.somch.opd.service.enums.FavoriteMedicationSortKey;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,6 +26,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.FavoriteMedicationPredicateService.getFavoriteMedicationPredicate;
 import static co.egen.somch.opd.service.transform.FavoriteDoseTransform.mapFavoriteDose;
 import static co.egen.somch.opd.service.transform.FavoriteDoseTransform.mapFavoriteDoseDto;
@@ -56,15 +60,30 @@ public class FavoriteMedicationService {
     return FavoriteMedicationRequestDto.builder().build();
   }
 
-  public FavoriteMedicationRequestListDto searchFavoriteMedicationList(FavoriteMedicationSearchDto searchDto) {
+  public Page<FavoriteMedicationRequestDto> searchFavoriteMedicationPage(FavoriteMedicationSearchDto searchDto) {
     Predicate predicate = getFavoriteMedicationPredicate(searchDto);
-    List<FavoriteMedication> favoriteMedicationList = getFavoriteMedications(predicate);
-    List<FavoriteMedicationDose> favoriteMedicationDoseList = getFavoriteMedicationDoses(predicate);
+    Pageable pageable = getPageable(searchDto, FavoriteMedicationSortKey.sortKeyMap);
+    final JPAQuery<FavoriteMedication> query = new JPAQuery<>(entityManager);
+    List<FavoriteMedication> favoriteMedicationList = getFavoriteMedicationWithPage(predicate, pageable, query);
+    List<String> medicationIds = favoriteMedicationList.stream().map(favoriteMedication -> favoriteMedication.getId()).collect(Collectors.toList());
+    List<FavoriteMedicationDose> favoriteMedicationDoseList = getFavoriteMedicationDoseList(predicate, medicationIds);
     List<String> doseIds = favoriteMedicationDoseList.stream().map(favoriteMedicationDose -> favoriteMedicationDose.getFavoriteDoseId()).collect(Collectors.toList());
-    List<FavoriteDose> favoriteDoseList = getFavoriteDoses(doseIds);
+    List<FavoriteDose> favoriteDoseList = getFavoriteDoseList(doseIds);
     Map<String, List<FavoriteMedicationDto>> medicationMap = prepareFavoriteMedicationMap(favoriteMedicationList);
     Map<String, List<FavoriteDoseDto>> doseMap = prepareFavoriteDoseMap(favoriteDoseList);
-    return prepareFavoriteMedicationRequestListDto(medicationMap, doseMap);
+    return new PageImpl<>(prepareFavoriteMedicationRequestListDto(medicationMap, doseMap), pageable, query.fetchCount());
+  }
+
+  public Page<FavoriteMedicationRequestDto> searchFavoriteMedicationList(FavoriteMedicationSearchDto searchDto) {
+    Predicate predicate = getFavoriteMedicationPredicate(searchDto);
+    List<FavoriteMedication> favoriteMedicationList = getFavoriteMedicationList(predicate);
+    List<String> medicationIds = favoriteMedicationList.stream().map(favoriteMedication -> favoriteMedication.getId()).collect(Collectors.toList());
+    List<FavoriteMedicationDose> favoriteMedicationDoseList = getFavoriteMedicationDoseList(predicate, medicationIds);
+    List<String> doseIds = favoriteMedicationDoseList.stream().map(favoriteMedicationDose -> favoriteMedicationDose.getFavoriteDoseId()).collect(Collectors.toList());
+    List<FavoriteDose> favoriteDoseList = getFavoriteDoseList(doseIds);
+    Map<String, List<FavoriteMedicationDto>> medicationMap = prepareFavoriteMedicationMap(favoriteMedicationList);
+    Map<String, List<FavoriteDoseDto>> doseMap = prepareFavoriteDoseMap(favoriteDoseList);
+    return new PageImpl<>(prepareFavoriteMedicationRequestListDto(medicationMap, doseMap));
   }
 
   private FavoriteMedicationRequestDto prepareFavoriteMedicationRequestResponseDtoWithMultipleMedication(List<FavoriteMedicationDto> favoriteMedicationDtoList, List<FavoriteDoseDto> favoriteDoseDtoList) {
@@ -131,8 +150,7 @@ public class FavoriteMedicationService {
         .build();
   }
 
-  private FavoriteMedicationRequestListDto prepareFavoriteMedicationRequestListDto(Map<String, List<FavoriteMedicationDto>> medicationMap, Map<String, List<FavoriteDoseDto>> doseMap) {
-    FavoriteMedicationRequestListDto favoriteMedicationRequestListDto = new FavoriteMedicationRequestListDto();
+  private List<FavoriteMedicationRequestDto> prepareFavoriteMedicationRequestListDto(Map<String, List<FavoriteMedicationDto>> medicationMap, Map<String, List<FavoriteDoseDto>> doseMap) {
     List<FavoriteMedicationRequestDto> favoriteMedicationRequestDtoList = new ArrayList<>();
     for (Map.Entry<String, List<FavoriteMedicationDto>> entry : medicationMap.entrySet()) {
       FavoriteMedicationRequestDto favoriteMedicationRequestDto = new FavoriteMedicationRequestDto();
@@ -140,8 +158,7 @@ public class FavoriteMedicationService {
       favoriteMedicationRequestDto.setFavoriteDoseDtoList(doseMap.get(entry.getKey()));
       favoriteMedicationRequestDtoList.add(favoriteMedicationRequestDto);
     }
-    favoriteMedicationRequestListDto.setFavoriteMedicationRequestDtoList(favoriteMedicationRequestDtoList);
-    return favoriteMedicationRequestListDto;
+    return favoriteMedicationRequestDtoList;
   }
 
   private Map<String, List<FavoriteDoseDto>> prepareFavoriteDoseMap(List<FavoriteDose> favoriteDoseList) {
@@ -172,7 +189,7 @@ public class FavoriteMedicationService {
     return medicationMap;
   }
 
-  private List<FavoriteDose> getFavoriteDoses(List<String> doseIds) {
+  private List<FavoriteDose> getFavoriteDoseList(List<String> doseIds) {
     final QFavoriteDose d = QFavoriteDose.favoriteDose;
     final JPAQuery<FavoriteDose> query = new JPAQuery<>(entityManager);
     return query.from(d)
@@ -181,7 +198,17 @@ public class FavoriteMedicationService {
         .fetch();
   }
 
-  private List<FavoriteMedication> getFavoriteMedications(Predicate predicate) {
+  private List<FavoriteMedication> getFavoriteMedicationWithPage(Predicate predicate, Pageable pageable, JPAQuery<FavoriteMedication> query) {
+    final QFavoriteMedication md = QFavoriteMedication.favoriteMedication;
+    return query.from(md)
+        .where(predicate)
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset())
+        .orderBy(md.medicationSequence.asc())
+        .fetch();
+  }
+
+  private List<FavoriteMedication> getFavoriteMedicationList(Predicate predicate) {
     final QFavoriteMedication md = QFavoriteMedication.favoriteMedication;
     final JPAQuery<FavoriteMedication> query = new JPAQuery<>(entityManager);
     return query.from(md)
@@ -190,7 +217,7 @@ public class FavoriteMedicationService {
         .fetch();
   }
 
-  private List<FavoriteMedicationDose> getFavoriteMedicationDoses(Predicate predicate) {
+  private List<FavoriteMedicationDose> getFavoriteMedicationDoseList(Predicate predicate, List<String> medicationIds) {
     final QFavoriteMedication m = QFavoriteMedication.favoriteMedication;
     final QFavoriteMedicationDose md = QFavoriteMedicationDose.favoriteMedicationDose;
     final QFavoriteDose d = new QFavoriteDose("d");
@@ -198,6 +225,7 @@ public class FavoriteMedicationService {
     return query.from(md)
         .leftJoin(md.favoriteMedication, m).fetchJoin()
         .leftJoin(md.favoriteDose, d).fetchJoin()
+        .where(md.favoriteMedicationId.in(medicationIds))
         .where(predicate)
         .orderBy(m.createdDate.asc())
         .orderBy(d.createdDate.asc())

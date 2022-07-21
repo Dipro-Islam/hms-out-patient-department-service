@@ -7,6 +7,17 @@ Authorization: Bearer {{access_token}}
   "doctorId": "d88373cf-383f-46cc-8d08-5471b7f8a062"
 }
 
+###
+POST http://localhost:9015/api/v1/opd/favorite-medication/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page": 1,
+  "size": 1,
+  "doctorId": "d88373cf-383f-46cc-8d08-5471b7f8a062"
+}
+
 ### save 1 dose 1
 POST http://localhost:9015/api/v1/opd/favorite-medication
 Content-Type: application/json
