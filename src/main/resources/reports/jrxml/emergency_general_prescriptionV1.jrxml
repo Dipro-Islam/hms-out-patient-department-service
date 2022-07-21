@@ -749,7 +749,7 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="500">
+		<band height="440">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<frame>
 				<reportElement positionType="Float" mode="Transparent" x="284" y="0" width="270" height="200" uuid="f51c0aa3-1027-4e0b-8bbd-ffd8454c60b6">
@@ -821,7 +821,7 @@
 				</line>
 			</frame>
 			<frame>
-				<reportElement mode="Transparent" x="2" y="0" width="278" height="440" uuid="40dea321-1773-45bd-a6fc-8a743b9eb785">
+				<reportElement positionType="Float" mode="Transparent" x="2" y="0" width="278" height="440" uuid="40dea321-1773-45bd-a6fc-8a743b9eb785">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<componentElement>
