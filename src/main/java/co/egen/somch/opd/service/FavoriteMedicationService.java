@@ -42,6 +42,9 @@ public class FavoriteMedicationService {
   @Transactional
   public FavoriteMedicationRequestDto saveFavoriteMedication(FavoriteMedicationRequestDto favoriteMedicationRequestDto) {
     List<FavoriteMedicationDto> favoriteMedicationDtoList = favoriteMedicationRequestDto.getFavoriteMedicationDtoList();
+    for (FavoriteMedicationDto favoriteMedicationDto : favoriteMedicationDtoList) {
+      favoriteMedicationDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
+    }
     List<FavoriteDoseDto> favoriteDoseDtoList = favoriteMedicationRequestDto.getFavoriteDoseDtoList();
     if (favoriteMedicationDtoList.size() == 1 && favoriteDoseDtoList.size() == 1) {
       return prepareFavoriteMedicationRequestResponseDtoWithSingleMedicationAndDose(favoriteMedicationDtoList, favoriteDoseDtoList);
