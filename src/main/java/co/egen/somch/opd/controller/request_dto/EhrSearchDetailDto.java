@@ -1,5 +1,6 @@
 package co.egen.somch.opd.controller.request_dto;
 
+import co.egen.somch.opd.enums.RequestedPrescriptionDetailEnum;
 import lombok.*;
 
 @Getter
@@ -8,7 +9,7 @@ import lombok.*;
 @NoArgsConstructor
 @Builder
 public class EhrSearchDetailDto {
-  private String requestedDetail;
+  private RequestedPrescriptionDetailEnum requestedDetail;
   private Integer page;
   private Integer size;
 }

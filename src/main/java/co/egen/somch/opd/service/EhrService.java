@@ -3,6 +3,7 @@ package co.egen.somch.opd.service;
 import co.egen.somch.common.dto.opd_service.*;
 import co.egen.somch.opd.controller.request_dto.*;
 import co.egen.somch.opd.controller.response_dto.EhrResponseDto;
+import co.egen.somch.opd.enums.RequestedPrescriptionDetailEnum;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
@@ -22,7 +23,7 @@ public class EhrService {
     EhrResponseDto ehrResponseDto = EhrResponseDto.builder().build();
     List<EhrSearchDetailDto> ehrSearchDetailDtoList = searchDto.getEhrSearchDetailDtoList();
     for (EhrSearchDetailDto ehrSearchDetailDto : ehrSearchDetailDtoList) {
-      if (ehrSearchDetailDto.getRequestedDetail().equals("Prescription")) {
+      if (ehrSearchDetailDto.getRequestedDetail().equals(RequestedPrescriptionDetailEnum.PRESCRIPTION)) {
         PrescriptionSearchDto detailSearchDto = PrescriptionSearchDto.builder()
             .patientRegId(searchDto.getPatientRegId())
             .patientRegIdList(searchDto.getPatientRegIdList())
@@ -32,7 +33,7 @@ public class EhrService {
         Page<PrescriptionDto> pagedDetailResponseDto = prescriptionService.searchPrescriptionPage(detailSearchDto);
         ehrResponseDto.setPrescriptionDtoList(pagedDetailResponseDto);
       }
-      if (ehrSearchDetailDto.getRequestedDetail().equals("Medication")) {
+      if (ehrSearchDetailDto.getRequestedDetail().equals(RequestedPrescriptionDetailEnum.MEDICATION)) {
         PrescriptionMedicationSearchDto detailSearchDto = PrescriptionMedicationSearchDto.builder()
             .patientRegId(searchDto.getPatientRegId())
             .patientRegIdList(searchDto.getPatientRegIdList())
@@ -42,7 +43,7 @@ public class EhrService {
         Page<PrescriptionMedicationDto> pagedDetailResponseDto = prescriptionMedicationService.searchPrescriptionMedicationPage(detailSearchDto);
         ehrResponseDto.setPrescriptionMedicationDtoList(pagedDetailResponseDto);
       }
-      if (ehrSearchDetailDto.getRequestedDetail().equals("ChronicDisease")) {
+      if (ehrSearchDetailDto.getRequestedDetail().equals(RequestedPrescriptionDetailEnum.CHRONIC_DISEASE)) {
         PrescriptionChronicDiseaseSearchDto detailSearchDto = PrescriptionChronicDiseaseSearchDto.builder()
             .patientRegId(searchDto.getPatientRegId())
             .patientRegIdList(searchDto.getPatientRegIdList())
@@ -52,7 +53,7 @@ public class EhrService {
         Page<PrescriptionChronicDiseaseDto> pagedDetailResponseDto = prescriptionChronicDiseaseService.searchPrescriptionChronicDiseasePage(detailSearchDto);
         ehrResponseDto.setPrescriptionChronicDiseaseDtoList(pagedDetailResponseDto);
       }
-      if (ehrSearchDetailDto.getRequestedDetail().equals("Allergy")) {
+      if (ehrSearchDetailDto.getRequestedDetail().equals(RequestedPrescriptionDetailEnum.ALLERGY)) {
         PrescriptionAllergySearchDto detailSearchDto = PrescriptionAllergySearchDto.builder()
             .patientRegId(searchDto.getPatientRegId())
             .patientRegIdList(searchDto.getPatientRegIdList())
@@ -62,7 +63,7 @@ public class EhrService {
         Page<PrescriptionAllergyDto> pagedDetailResponseDto = prescriptionAllergyService.searchPrescriptionAllergyPage(detailSearchDto);
         ehrResponseDto.setPrescriptionAllergyDtoList(pagedDetailResponseDto);
       }
-      if (ehrSearchDetailDto.getRequestedDetail().equals("Investigation")) {
+      if (ehrSearchDetailDto.getRequestedDetail().equals(RequestedPrescriptionDetailEnum.INVESTIGATION)) {
         PrescriptionInvestigationSearchDto detailSearchDto = PrescriptionInvestigationSearchDto.builder()
             .patientRegId(searchDto.getPatientRegId())
             .patientRegIdList(searchDto.getPatientRegIdList())

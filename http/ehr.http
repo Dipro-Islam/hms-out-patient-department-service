@@ -7,7 +7,7 @@ Authorization: Bearer {{access_token}}
   "patientRegId": "R012206000146",
   "ehrSearchDetailDtoList": [
     {
-      "requestedDetail": "Investigation",
+      "requestedDetail": "INVESTIGATION",
       "page": 0,
       "size": 10
     }
@@ -26,7 +26,7 @@ Authorization: Bearer {{access_token}}
   ],
   "ehrSearchDetailDtoList": [
     {
-      "requestedDetail": "Investigation",
+      "requestedDetail": "INVESTIGATION",
       "page": 0,
       "size": 10
     }
