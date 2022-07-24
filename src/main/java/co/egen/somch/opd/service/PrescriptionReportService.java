@@ -214,8 +214,11 @@ public class PrescriptionReportService {
           if (Objects.nonNull(obj.getPrescriptionDoseDto().getDosageQuantity())) {
             dose = dose + "Qty " + obj.getPrescriptionDoseDto().getDosageQuantity();
           }
-          if(Objects.nonNull(obj.getPrescriptionDoseDto().getContinueIndicator()) && obj.getPrescriptionDoseDto().getContinueIndicator()){
+          if (Objects.nonNull(obj.getPrescriptionDoseDto().getContinueIndicator()) && obj.getPrescriptionDoseDto().getContinueIndicator()) {
             dose = dose + " Continue";
+          }
+          if (Objects.nonNull(obj.getPrescriptionDoseDto().getInstructionName())) {
+            dose = dose + " " + obj.getPrescriptionDoseDto().getInstructionName();
           }
           ResponseMedicationDose responseMedicationDose = new ResponseMedicationDose();
           responseMedicationDose.setMedication(medication);
@@ -347,13 +350,13 @@ public class PrescriptionReportService {
         sb.append("Pulse: ").append(vitalOpt.get().getPulse());
       }
       if (Objects.nonNull(vitalOpt.get().getPulseType().getValue())) {
-        sb.append(" bpm: ").append(vitalOpt.get().getPulseType().getValue());
+        sb.append(" bpm: ").append(vitalOpt.get().getPulseType().getValue()).append(" kg/m\u00B2");
       }
       if (Objects.nonNull(vitalOpt.get().getBloodPressureSys())) {
-        sb.append(", BP: ").append(vitalOpt.get().getBloodPressureSys());
+        sb.append(", BP: ").append(vitalOpt.get().getBloodPressureSys().intValue());
       }
       if (Objects.nonNull(vitalOpt.get().getBloodPressureDia())) {
-        sb.append("/").append(vitalOpt.get().getBloodPressureDia()).append(" mm of Hg");
+        sb.append("/").append(vitalOpt.get().getBloodPressureDia().intValue()).append(" mm of Hg");
       }
       if (Objects.nonNull(vitalOpt.get().getTemperature())) {
         sb.append(", Temp: ").append(vitalOpt.get().getTemperature()).append("°F");
