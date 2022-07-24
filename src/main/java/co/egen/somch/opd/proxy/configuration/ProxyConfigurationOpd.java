@@ -6,8 +6,8 @@ import org.springframework.cloud.openfeign.support.SortJacksonModule;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-@Configuration
-public class ProxyConfiguration {
+/*@Configuration
+public class ProxyConfigurationOpd {
 
     @Bean
     AuthInterceptor authFeign() {
@@ -24,4 +24,10 @@ public class ProxyConfiguration {
         return new SortJacksonModule();
     }
     
+}*/
+
+public class ProxyConfigurationOpd {
+
+
+
 }
