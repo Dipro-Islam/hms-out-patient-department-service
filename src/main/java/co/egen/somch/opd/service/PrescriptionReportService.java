@@ -47,6 +47,7 @@ public class PrescriptionReportService {
     else if (PrescriptionType.EMERGENCY_GENERAL.equals(prescriptionType))
       reportFile = this.getClass().getResourceAsStream("/reports/jrxml/emergency_general_prescriptionV1.jrxml");
 
+
     PrescriptionDto prescriptionDto = prescriptionService.getPrescriptionById(id);
     PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
         .patientRegId(prescriptionDto.getPatientRegId())
@@ -107,9 +108,9 @@ public class PrescriptionReportService {
     if (Objects.nonNull(prescriptionDto.getFollowupDate())) {
       params.put("followupDate", getStringFromDate(prescriptionDto.getFollowupDate(), "dd/MM/yyyy"));
     } else {
-      String followupDate = "";
+      String followupDate = null;
       if (Objects.nonNull(prescriptionDto.getFollowupDuration())) {
-        followupDate = followupDate + prescriptionDto.getFollowupDuration() + " ";
+        followupDate = prescriptionDto.getFollowupDuration() + " ";
       }
       if (Objects.nonNull(prescriptionDto.getFollowupDurationUnitName())) {
         followupDate = followupDate + prescriptionDto.getFollowupDurationUnitName();
@@ -382,7 +383,7 @@ public class PrescriptionReportService {
     if (Objects.nonNull(str)) {
       return str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase();
     }
-    return "";
+    return null;
   }
 
 }
