@@ -1,0 +1,38 @@
+package co.egen.somch.opd.service.transform;
+
+import co.egen.somch.common.dto.opd_service.FavoriteInvestigationDto;
+import co.egen.somch.opd.entity.FavoriteInvestigation;
+
+public class FavoriteInvestigationTransform {
+  public static FavoriteInvestigationDto mapFavoriteInvestigationDto(FavoriteInvestigation favoriteInvestigation) {
+    return FavoriteInvestigationDto.builder()
+        .id(favoriteInvestigation.getId())
+        .investigationId(favoriteInvestigation.getInvestigationId())
+        .investigationCode(favoriteInvestigation.getInvestigationCode())
+        .investigationName(favoriteInvestigation.getInvestigationName())
+        .investigationDepartmentType(favoriteInvestigation.getInvestigationDepartmentType())
+        .investigationDepartmentId(favoriteInvestigation.getInvestigationDepartmentId())
+        .investigationDepartmentName(favoriteInvestigation.getInvestigationDepartmentName())
+        .investigationBranchId(favoriteInvestigation.getInvestigationBranchId())
+        .doctorId(favoriteInvestigation.getDoctorId())
+        .departmentId(favoriteInvestigation.getDepartmentId())
+        .departmentName(favoriteInvestigation.getDepartmentName())
+        .build();
+  }
+
+  public static FavoriteInvestigation mapFavoriteInvestigation(FavoriteInvestigationDto favoriteInvestigationDto) {
+    return FavoriteInvestigation.builder()
+        .id(favoriteInvestigationDto.getId())
+        .investigationId(favoriteInvestigationDto.getInvestigationId())
+        .investigationCode(favoriteInvestigationDto.getInvestigationCode())
+        .investigationName(favoriteInvestigationDto.getInvestigationName())
+        .investigationDepartmentType(favoriteInvestigationDto.getInvestigationDepartmentType())
+        .investigationDepartmentId(favoriteInvestigationDto.getInvestigationDepartmentId())
+        .investigationDepartmentName(favoriteInvestigationDto.getInvestigationDepartmentName())
+        .investigationBranchId(favoriteInvestigationDto.getInvestigationBranchId())
+        .doctorId(favoriteInvestigationDto.getDoctorId())
+        .departmentId(favoriteInvestigationDto.getDepartmentId())
+        .departmentName(favoriteInvestigationDto.getDepartmentName())
+        .build();
+  }
+}

@@ -1,7 +1,6 @@
 package co.egen.somch.opd.entity;
 
 
-import co.egen.somch.common.enums.opd_service.InvestigationType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

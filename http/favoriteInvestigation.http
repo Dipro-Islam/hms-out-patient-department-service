@@ -1,0 +1,31 @@
+### save
+POST http://localhost:9009/api/v1/opd/favorite-investigation
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "investigationId":"investigationId",
+  "investigationCode":"investigationCode",
+  "investigationName": "investigationName",
+  "investigationDepartmentType": "investigationDepartmentType",
+  "investigationDepartmentId": "investigationDepartmentId",
+  "investigationDepartmentName": "investigationDepartmentName",
+  "investigationBranchId": "investigationBranchId",
+  "departmentId": "departmentId",
+  "departmentName": "departmentName",
+  "departmentName": "departmentName"
+}
+
+
+###
+POST http://localhost:9009/api/v1/opd/favorite-investigation/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "departmentName":"departmentName"
+}
+
+
+
+
