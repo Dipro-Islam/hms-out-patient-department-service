@@ -43,10 +43,9 @@ public class PrescriptionReportService {
   public byte[] printPrescriptionGeneral(String id, PrescriptionType prescriptionType) throws Exception {
     InputStream reportFile = null;
     if (PrescriptionType.OPD_GENERAL.equals(prescriptionType))
-      reportFile = this.getClass().getResourceAsStream("/reports/jrxml/general_prescriptionV1.jrxml");
+      reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_general_prescriptionV1.jrxml");
     else if (PrescriptionType.EMERGENCY_GENERAL.equals(prescriptionType))
       reportFile = this.getClass().getResourceAsStream("/reports/jrxml/emergency_general_prescriptionV1.jrxml");
-
 
     PrescriptionDto prescriptionDto = prescriptionService.getPrescriptionById(id);
     PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
