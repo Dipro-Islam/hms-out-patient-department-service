@@ -3,11 +3,13 @@ package co.egen.somch.opd.service;
 import co.egen.somch.common.dto.opd_service.FavoriteInvestigationDto;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.FavoriteInvestigationSearchDto;
+import co.egen.somch.opd.entity.Favorite;
 import co.egen.somch.opd.entity.FavoriteInvestigation;
 import co.egen.somch.opd.entity.QFavoriteInvestigation;
 import co.egen.somch.opd.repository.FavoriteInvestigationRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.FavoriteInvestigationSortKey;
+import co.egen.somch.opd.service.enums.FavoriteSortKey;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -15,6 +17,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 
@@ -24,6 +27,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
+import static co.egen.somch.common.utill.PageSortUtil.getSort;
 import static co.egen.somch.opd.service.predicate.FavoriteInvestigationPredicateService.getFavoriteInvestigationPredicate;
 import static co.egen.somch.opd.service.transform.FavoriteInvestigationTransform.mapFavoriteInvestigation;
 import static co.egen.somch.opd.service.transform.FavoriteInvestigationTransform.mapFavoriteInvestigationDto;
@@ -69,11 +73,13 @@ public class FavoriteInvestigationService {
     //todo need to update
     searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
     Predicate predicate = getFavoriteInvestigationPredicate(searchDto);
+    Sort sort = getSort(searchDto, FavoriteSortKey.sortKeyMap);
 
     final QFavoriteInvestigation qFavoriteInvestigation = QFavoriteInvestigation.favoriteInvestigation;
     final JPAQuery<FavoriteInvestigation> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(FavoriteInvestigation.class));
 
-    List<FavoriteInvestigation> favoriteInvestigationList = query.from(qFavoriteInvestigation)
+    List<FavoriteInvestigation> favoriteInvestigationList = querydsl.applySorting(sort, query).from(qFavoriteInvestigation)
         .where(predicate)
         .fetch();
 
