@@ -89,24 +89,16 @@ public class FavoriteMedicationService {
   }
 
   private FavoriteMedicationRequestDto prepareFavoriteMedicationRequestResponseDtoWithMultipleMedication(List<FavoriteMedicationDto> favoriteMedicationDtoList, List<FavoriteDoseDto> favoriteDoseDtoList) {
+    String referenceId = UUID.randomUUID().toString();
     FavoriteDoseDto favoriteDoseDto = favoriteDoseDtoList.get(0);
+    favoriteDoseDto.setReferenceId(referenceId);
     FavoriteDose favoriteDose = favoriteDoseRepository.save(mapFavoriteDose(favoriteDoseDto));
     favoriteDoseDto.setId(favoriteDose.getId());
     favoriteDoseDto.setCreatedDate(favoriteDose.getCreatedDate());
     favoriteDoseDto.setLastModifiedDate(favoriteDose.getLastModifiedDate());
 
-    if (!Objects.nonNull(favoriteMedicationDtoList.get(0).getMedicationReferenceId())) {
-      String referenceId = UUID.randomUUID().toString();
-      for (FavoriteMedicationDto favoriteMedicationDto : favoriteMedicationDtoList) {
-        favoriteMedicationDto.setMedicationReferenceId(referenceId);
-      }
-      favoriteDoseDto.setDoseReferenceId(referenceId);
-    } else {
-      String referenceId = favoriteMedicationDtoList.get(0).getMedicationReferenceId();
-      for (FavoriteMedicationDto favoriteMedicationDto : favoriteMedicationDtoList) {
-        favoriteMedicationDto.setMedicationReferenceId(referenceId);
-      }
-      favoriteDoseDto.setDoseReferenceId(referenceId);
+    for (FavoriteMedicationDto favoriteMedicationDto : favoriteMedicationDtoList) {
+      favoriteMedicationDto.setReferenceId(referenceId);
     }
 
     List<FavoriteMedication> favoriteMedicationList = favoriteMedicationRepository.saveAll(favoriteMedicationDtoList.stream()
@@ -125,25 +117,17 @@ public class FavoriteMedicationService {
   }
 
   private FavoriteMedicationRequestDto prepareFavoriteMedicationRequestResponseDtoWithMultipleDose(List<FavoriteMedicationDto> favoriteMedicationDtoList, List<FavoriteDoseDto> favoriteDoseDtoList) {
+    String referenceId = UUID.randomUUID().toString();
     FavoriteMedicationDto favoriteMedicationDto = favoriteMedicationDtoList.get(0);
+    favoriteMedicationDto.setReferenceId(referenceId);
     FavoriteMedication favoriteMedication = favoriteMedicationRepository.save(mapFavoriteMedication(favoriteMedicationDto));
     favoriteMedicationDto.setId(favoriteMedication.getId());
     favoriteMedicationDto.setCreatedDate(favoriteMedication.getCreatedDate());
     favoriteMedicationDto.setLastModifiedDate(favoriteMedication.getLastModifiedDate());
 
-    if (!Objects.nonNull(favoriteMedicationDto.getMedicationReferenceId())) {
-      String referenceId = UUID.randomUUID().toString();
-      for (FavoriteDoseDto favoriteDoseDto : favoriteDoseDtoList) {
-        favoriteDoseDto.setDoseReferenceId(referenceId);
-      }
-      favoriteMedicationDto.setMedicationReferenceId(referenceId);
-    } else {
-      String referenceId = favoriteMedicationDto.getMedicationReferenceId();
-      for (FavoriteDoseDto favoriteDoseDto : favoriteDoseDtoList) {
-        favoriteDoseDto.setDoseReferenceId(referenceId);
-      }
+    for (FavoriteDoseDto favoriteDoseDto : favoriteDoseDtoList) {
+      favoriteDoseDto.setReferenceId(referenceId);
     }
-
     List<FavoriteDose> favoriteDoseList = favoriteDoseRepository.saveAll(favoriteDoseDtoList.stream().map(doseDto -> mapFavoriteDose(doseDto)).collect(Collectors.toList()));
     List<FavoriteDoseDto> savedFavoriteDoseDtoList = favoriteDoseList.stream()
         .map(favoriteDose -> mapFavoriteDoseDto(favoriteDose)).collect(Collectors.toList());
@@ -159,17 +143,16 @@ public class FavoriteMedicationService {
   }
 
   private FavoriteMedicationRequestDto prepareFavoriteMedicationRequestResponseDtoWithSingleMedicationAndDose(List<FavoriteMedicationDto> favoriteMedicationDtoList, List<FavoriteDoseDto> favoriteDoseDtoList) {
+    String referenceId = UUID.randomUUID().toString();
     FavoriteDoseDto favoriteDoseDto = favoriteDoseDtoList.get(0);
+    favoriteDoseDto.setReferenceId(referenceId);
     FavoriteDose favoriteDose = favoriteDoseRepository.save(mapFavoriteDose(favoriteDoseDto));
     favoriteDoseDto.setId(favoriteDose.getId());
     favoriteDoseDto.setCreatedDate(favoriteDose.getCreatedDate());
     favoriteDoseDto.setLastModifiedDate(favoriteDose.getLastModifiedDate());
 
     FavoriteMedicationDto favoriteMedicationDto = favoriteMedicationDtoList.get(0);
-    if (!Objects.nonNull(favoriteMedicationDto.getMedicationReferenceId())) {
-      favoriteMedicationDto.setMedicationReferenceId(UUID.randomUUID().toString());
-    }
-    favoriteDoseDto.setDoseReferenceId(favoriteMedicationDto.getMedicationReferenceId());
+    favoriteMedicationDto.setReferenceId(referenceId);
     FavoriteMedication favoriteMedication = favoriteMedicationRepository.save(mapFavoriteMedication(favoriteMedicationDto));
     favoriteMedicationDto.setId(favoriteMedication.getId());
     favoriteMedicationDto.setCreatedDate(favoriteMedication.getCreatedDate());
@@ -199,11 +182,11 @@ public class FavoriteMedicationService {
     for (FavoriteDose favoriteDose : favoriteDoseList) {
       List<FavoriteDoseDto> doseDtoList = new ArrayList<>();
       for (FavoriteDose temp : favoriteDoseList) {
-        if (favoriteDose.getDoseReferenceId().equals(temp.getDoseReferenceId())) {
+        if (favoriteDose.getReferenceId().equals(temp.getReferenceId())) {
           doseDtoList.add(mapFavoriteDoseDto(temp));
         }
       }
-      doseMap.put(favoriteDose.getDoseReferenceId(), doseDtoList);
+      doseMap.put(favoriteDose.getReferenceId(), doseDtoList);
     }
     return doseMap;
   }
@@ -213,11 +196,11 @@ public class FavoriteMedicationService {
     for (FavoriteMedication favoriteMedication : favoriteMedicationList) {
       List<FavoriteMedicationDto> medicationDtoList = new ArrayList<>();
       for (FavoriteMedication temp : favoriteMedicationList) {
-        if (favoriteMedication.getMedicationReferenceId().equals(temp.getMedicationReferenceId())) {
+        if (favoriteMedication.getReferenceId().equals(temp.getReferenceId())) {
           medicationDtoList.add(mapFavoriteMedicationDto(temp));
         }
       }
-      medicationMap.put(favoriteMedication.getMedicationReferenceId(), medicationDtoList);
+      medicationMap.put(favoriteMedication.getReferenceId(), medicationDtoList);
     }
     return medicationMap;
   }

@@ -14,6 +14,7 @@ public class FavoriteMedicationDoseTransform {
         .id(favoriteMedicationDose.getId())
         .favoriteMedicationId(favoriteMedicationDose.getFavoriteMedicationId())
         .favoriteDoseId(favoriteMedicationDose.getFavoriteDoseId())
+        .referenceId(favoriteMedicationDose.getReferenceId())
         .build();
   }
 
@@ -23,6 +24,7 @@ public class FavoriteMedicationDoseTransform {
         .favoriteDoseId(favoriteDose.getId())
         .favoriteMedication(favoriteMedication)
         .favoriteMedicationId(favoriteMedication.getId())
+        .referenceId(favoriteMedication.getReferenceId())
         .build();
   }
 
@@ -31,6 +33,7 @@ public class FavoriteMedicationDoseTransform {
         .id(favoriteMedicationDose.getId())
         .favoriteDoseId(favoriteMedicationDose.getFavoriteDoseId())
         .favoriteMedicationId(favoriteMedicationDose.getFavoriteMedicationId())
+        .referenceId(favoriteMedicationDose.getReferenceId())
         .build()).collect(Collectors.toList());
   }
 }

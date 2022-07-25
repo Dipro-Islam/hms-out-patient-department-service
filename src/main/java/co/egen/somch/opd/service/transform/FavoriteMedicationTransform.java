@@ -24,7 +24,7 @@ public class FavoriteMedicationTransform {
         .continueIndicator(favoriteMedication.getContinueIndicator())
         .detailNote(favoriteMedication.getDetailNote())
         .medicationSequence(favoriteMedication.getMedicationSequence())
-        .medicationReferenceId(favoriteMedication.getMedicationReferenceId())
+        .referenceId(favoriteMedication.getReferenceId())
         .createdDate(favoriteMedication.getCreatedDate())
         .lastModifiedDate(favoriteMedication.getLastModifiedDate())
         .build();
@@ -50,7 +50,7 @@ public class FavoriteMedicationTransform {
         .continueIndicator(favoriteMedicationDto.getContinueIndicator())
         .detailNote(favoriteMedicationDto.getDetailNote())
         .medicationSequence(favoriteMedicationDto.getMedicationSequence())
-        .medicationReferenceId(favoriteMedicationDto.getMedicationReferenceId())
+        .referenceId(favoriteMedicationDto.getReferenceId())
         .build();
   }
 }

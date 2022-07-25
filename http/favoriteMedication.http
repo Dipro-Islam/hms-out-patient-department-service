@@ -13,12 +13,12 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "page": 1,
-  "size": 1,
+  "page": 0,
+  "size": 10,
   "doctorId": "d88373cf-383f-46cc-8d08-5471b7f8a062"
 }
 
-### save 1 dose 1
+### save 1-> medication 2, dose 1
 POST http://localhost:9015/api/v1/opd/favorite-medication
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
@@ -31,7 +31,7 @@ Authorization: Bearer {{access_token}}
       "doctorId": "doctorId1",
       "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
       "medicationSequence": 1,
-      "medicationReferenceId": "MR-1"
+      "referenceId": "MR-1"
     },
     {
       "id": "Temp-Medi-006",
@@ -39,19 +39,19 @@ Authorization: Bearer {{access_token}}
       "doctorId": "doctorId1",
       "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
       "medicationSequence": 2,
-      "medicationReferenceId": "MR-1"
+      "referenceId": "MR-1"
     }
   ],
   "favoriteDoseDtoList": [
     {
       "id": "Temp-Dose-007",
       "dosageId": "Dose obj ",
-      "doseReferenceId": "MR-1"
+      "referenceId": "MR-1"
     }
   ]
 }
 
-### save 2 medication 1
+### save 2-> medication 1, dose 2
 POST http://localhost:9015/api/v1/opd/favorite-medication
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
@@ -62,25 +62,25 @@ Authorization: Bearer {{access_token}}
     "itemId": "Medication obj ",
     "doctorId": "doctorId1",
     "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
-    "medicationReferenceId": "DF-2"
+    "referenceId": "DF-2"
   }],
   "favoriteDoseDtoList": [
     {
       "id": "Temp-Dose-002",
       "dosageId": "Dose obj ",
       "doseSequence": 1,
-      "doseReferenceId": "DF-2"
+      "referenceId": "DF-2"
     },
     {
       "id": "Temp-Dose-003",
       "dosageId": "Dose obj",
       "doseSequence": 2,
-      "doseReferenceId": "DF-2"
+      "referenceId": "DF-2"
     }
   ]
 }
 
-### save 3 both 1
+### save 3-> both 1
 POST http://localhost:9015/api/v1/opd/favorite-medication
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
@@ -92,14 +92,14 @@ Authorization: Bearer {{access_token}}
       "itemId": "Medication obj ",
       "doctorId": "doctorId1",
       "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
-      "medicationReferenceId": "DF-3"
+      "referenceId": "DF-3"
     }
   ],
   "favoriteDoseDtoList": [
     {
       "id": "Temp-Dose-002",
       "dosageId": "Dose obj ",
-      "doseReferenceId": "DF-3"
+      "referenceId": "DF-3"
     }
   ]
 }

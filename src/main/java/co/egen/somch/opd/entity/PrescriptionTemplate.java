@@ -66,9 +66,7 @@ public class PrescriptionTemplate extends Auditable {
   @Column(name = "disposal_duration_unit_name")
   private String disposalDurationUnitName; //lookup
 
-  @Column(name = "note")
-  @Lob
-  @Type(type = "org.hibernate.type.TextType")
+  @Column(name = "note", length = 5000)
   private String note;
 
   @Column(name = "global_indicator")

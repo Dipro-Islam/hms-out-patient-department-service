@@ -37,4 +37,7 @@ public class FavoriteMedicationDose {
   @Column(name = "dose_id", insertable = false, updatable = false)
   private String favoriteDoseId;
 
+  @Column(name = "reference_id")
+  private String referenceId;
+
 }

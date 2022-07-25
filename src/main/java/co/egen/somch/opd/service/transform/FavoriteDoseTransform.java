@@ -19,7 +19,7 @@ public class FavoriteDoseTransform {
         .strength(favoriteDose.getStrength())
         .medicineNote(favoriteDose.getMedicineNote())
         .doseSequence(favoriteDose.getDoseSequence())
-        .doseReferenceId(favoriteDose.getDoseReferenceId())
+        .referenceId(favoriteDose.getReferenceId())
         .createdDate(favoriteDose.getCreatedDate())
         .lastModifiedDate(favoriteDose.getLastModifiedDate())
         .build();
@@ -40,7 +40,7 @@ public class FavoriteDoseTransform {
         .strength(favoriteDoseDto.getStrength())
         .medicineNote(favoriteDoseDto.getMedicineNote())
         .doseSequence(favoriteDoseDto.getDoseSequence())
-        .doseReferenceId(favoriteDoseDto.getDoseReferenceId())
+        .referenceId(favoriteDoseDto.getReferenceId())
         .build();
   }
 }
