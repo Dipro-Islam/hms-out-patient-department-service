@@ -16,7 +16,7 @@ import javax.persistence.*;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class FavoriteMedicationDose {
+public class FavoriteMedicationDose extends Auditable {
 
   @Id
   @GeneratedValue(generator = "uuid")

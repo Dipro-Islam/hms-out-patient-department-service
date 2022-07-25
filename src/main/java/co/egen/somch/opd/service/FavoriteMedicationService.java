@@ -26,6 +26,7 @@ import javax.persistence.EntityManager;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.common.enums.opd_service.MedicationType.*;
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.common.utill.PageSortUtil.getSort;
 import static co.egen.somch.opd.service.predicate.FavoriteMedicationPredicateService.getFavoriteMedicationPredicate;
@@ -64,18 +65,119 @@ public class FavoriteMedicationService {
   public Page<FavoriteMedicationRequestDto> searchFavoriteMedicationPage(FavoriteMedicationSearchDto searchDto) {
     Predicate predicate = getFavoriteMedicationPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, FavoriteMedicationSortKey.sortKeyMap);
-    final JPAQuery<FavoriteMedication> query = new JPAQuery<>(entityManager);
-    List<FavoriteMedication> favoriteMedicationList = getFavoriteMedicationWithPage(predicate, pageable, query);
-    List<FavoriteMedicationRequestDto> responseList = getFavoriteMedicationRequestDtoList(predicate, favoriteMedicationList);
-    return new PageImpl<>(responseList, pageable, query.fetchCount());
+
+    final QFavoriteMedication m = QFavoriteMedication.favoriteMedication;
+    final QFavoriteMedicationDose md = QFavoriteMedicationDose.favoriteMedicationDose;
+    final QFavoriteDose d = new QFavoriteDose("d");
+    final JPAQuery<FavoriteMedicationDose> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(FavoriteMedicationDose.class));
+    List<FavoriteMedicationDose> favoriteMedicationDoseList = querydsl.applySorting(pageable.getSort(), query).from(md)
+        .leftJoin(md.favoriteMedication, m).fetchJoin()
+        .leftJoin(md.favoriteDose, d).fetchJoin()
+        .where(predicate)
+        .fetch();
+
+    var referenceIdList = favoriteMedicationDoseList.stream()
+        .map(favoriteMedicationDose -> favoriteMedicationDose.getReferenceId())
+        .distinct()
+        .collect(Collectors.toList());
+
+    List<FavoriteMedicationRequestDto> favoriteMedicationRequestDtoList = new ArrayList<>();
+    for (String referenceId : referenceIdList) {
+      List<FavoriteMedicationDose> tempList = favoriteMedicationDoseList.stream()
+          .filter(favoriteMedicationDose -> favoriteMedicationDose.getReferenceId().equals(referenceId))
+          .collect(Collectors.toList());
+
+      FavoriteMedicationRequestDto favoriteMedicationRequestDto = new FavoriteMedicationRequestDto();
+      if (tempList.get(0).getFavoriteMedication().getMedicationType().equals(SINGLE_MEDICATION_SINGLE_DOSE)) {
+        List<FavoriteMedicationDto> favoriteMedicationDtoList = new ArrayList<>();
+        List<FavoriteDoseDto> favoriteDoseDtoList = new ArrayList<>();
+        favoriteMedicationDtoList.add(mapFavoriteMedicationDto(tempList.get(0).getFavoriteMedication()));
+        favoriteDoseDtoList.add(mapFavoriteDoseDto(tempList.get(0).getFavoriteDose()));
+        favoriteMedicationRequestDto.setFavoriteMedicationDtoList(favoriteMedicationDtoList);
+        favoriteMedicationRequestDto.setFavoriteDoseDtoList(favoriteDoseDtoList);
+      } else if (tempList.get(0).getFavoriteMedication().getMedicationType().equals(SINGLE_MEDICATION_MULTI_DOSE)) {
+        List<FavoriteMedicationDto> favoriteMedicationDtoList = new ArrayList<>();
+        List<FavoriteDoseDto> favoriteDoseDtoList = new ArrayList<>();
+        favoriteMedicationDtoList.add(mapFavoriteMedicationDto(tempList.get(0).getFavoriteMedication()));
+        for (FavoriteMedicationDose favoriteMedicationDose : tempList) {
+          favoriteDoseDtoList.add(mapFavoriteDoseDto(favoriteMedicationDose.getFavoriteDose()));
+        }
+        favoriteMedicationRequestDto.setFavoriteMedicationDtoList(favoriteMedicationDtoList);
+        favoriteMedicationRequestDto.setFavoriteDoseDtoList(favoriteDoseDtoList);
+      } else if (tempList.get(0).getFavoriteMedication().getMedicationType().equals(MULTI_MEDICATION_SINGLE_DOSE)) {
+        List<FavoriteMedicationDto> favoriteMedicationDtoList = new ArrayList<>();
+        List<FavoriteDoseDto> favoriteDoseDtoList = new ArrayList<>();
+        favoriteDoseDtoList.add(mapFavoriteDoseDto(tempList.get(0).getFavoriteDose()));
+        for (FavoriteMedicationDose favoriteMedicationDose : tempList) {
+          favoriteMedicationDtoList.add(mapFavoriteMedicationDto(favoriteMedicationDose.getFavoriteMedication()));
+        }
+        favoriteMedicationRequestDto.setFavoriteMedicationDtoList(favoriteMedicationDtoList);
+        favoriteMedicationRequestDto.setFavoriteDoseDtoList(favoriteDoseDtoList);
+      }
+      favoriteMedicationRequestDtoList.add(favoriteMedicationRequestDto);
+    }
+
+    return new PageImpl<>(favoriteMedicationRequestDtoList, pageable, query.fetchCount());
   }
+
 
   public Page<FavoriteMedicationRequestDto> searchFavoriteMedicationList(FavoriteMedicationSearchDto searchDto) {
     Predicate predicate = getFavoriteMedicationPredicate(searchDto);
     Sort sort = getSort(searchDto, FavoriteMedicationSortKey.sortKeyMap);
-    List<FavoriteMedication> favoriteMedicationList = getFavoriteMedicationList(predicate, sort);
-    List<FavoriteMedicationRequestDto> responseList = getFavoriteMedicationRequestDtoList(predicate, favoriteMedicationList);
-    return new PageImpl<>(responseList);
+    final QFavoriteMedication m = QFavoriteMedication.favoriteMedication;
+    final QFavoriteMedicationDose md = QFavoriteMedicationDose.favoriteMedicationDose;
+    final QFavoriteDose d = new QFavoriteDose("d");
+    final JPAQuery<FavoriteMedicationDose> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(FavoriteMedicationDose.class));
+    List<FavoriteMedicationDose> favoriteMedicationDoseList = querydsl.applySorting(sort, query).from(md)
+        .leftJoin(md.favoriteMedication, m).fetchJoin()
+        .leftJoin(md.favoriteDose, d).fetchJoin()
+        .where(predicate)
+        .fetch();
+
+    var referenceIdList = favoriteMedicationDoseList.stream()
+        .map(favoriteMedicationDose -> favoriteMedicationDose.getReferenceId())
+        .distinct()
+        .collect(Collectors.toList());
+
+    List<FavoriteMedicationRequestDto> favoriteMedicationRequestDtoList = new ArrayList<>();
+    for (String referenceId : referenceIdList) {
+      List<FavoriteMedicationDose> tempList = favoriteMedicationDoseList.stream()
+          .filter(favoriteMedicationDose -> favoriteMedicationDose.getReferenceId().equals(referenceId))
+          .collect(Collectors.toList());
+
+      FavoriteMedicationRequestDto favoriteMedicationRequestDto = new FavoriteMedicationRequestDto();
+      if (tempList.get(0).getFavoriteMedication().getMedicationType().equals(SINGLE_MEDICATION_SINGLE_DOSE)) {
+        List<FavoriteMedicationDto> favoriteMedicationDtoList = new ArrayList<>();
+        List<FavoriteDoseDto> favoriteDoseDtoList = new ArrayList<>();
+        favoriteMedicationDtoList.add(mapFavoriteMedicationDto(tempList.get(0).getFavoriteMedication()));
+        favoriteDoseDtoList.add(mapFavoriteDoseDto(tempList.get(0).getFavoriteDose()));
+        favoriteMedicationRequestDto.setFavoriteMedicationDtoList(favoriteMedicationDtoList);
+        favoriteMedicationRequestDto.setFavoriteDoseDtoList(favoriteDoseDtoList);
+      } else if (tempList.get(0).getFavoriteMedication().getMedicationType().equals(SINGLE_MEDICATION_MULTI_DOSE)) {
+        List<FavoriteMedicationDto> favoriteMedicationDtoList = new ArrayList<>();
+        List<FavoriteDoseDto> favoriteDoseDtoList = new ArrayList<>();
+        favoriteMedicationDtoList.add(mapFavoriteMedicationDto(tempList.get(0).getFavoriteMedication()));
+        for (FavoriteMedicationDose favoriteMedicationDose : tempList) {
+          favoriteDoseDtoList.add(mapFavoriteDoseDto(favoriteMedicationDose.getFavoriteDose()));
+        }
+        favoriteMedicationRequestDto.setFavoriteMedicationDtoList(favoriteMedicationDtoList);
+        favoriteMedicationRequestDto.setFavoriteDoseDtoList(favoriteDoseDtoList);
+      } else if (tempList.get(0).getFavoriteMedication().getMedicationType().equals(MULTI_MEDICATION_SINGLE_DOSE)) {
+        List<FavoriteMedicationDto> favoriteMedicationDtoList = new ArrayList<>();
+        List<FavoriteDoseDto> favoriteDoseDtoList = new ArrayList<>();
+        favoriteDoseDtoList.add(mapFavoriteDoseDto(tempList.get(0).getFavoriteDose()));
+        for (FavoriteMedicationDose favoriteMedicationDose : tempList) {
+          favoriteMedicationDtoList.add(mapFavoriteMedicationDto(favoriteMedicationDose.getFavoriteMedication()));
+        }
+        favoriteMedicationRequestDto.setFavoriteMedicationDtoList(favoriteMedicationDtoList);
+        favoriteMedicationRequestDto.setFavoriteDoseDtoList(favoriteDoseDtoList);
+      }
+      favoriteMedicationRequestDtoList.add(favoriteMedicationRequestDto);
+    }
+
+    return new PageImpl<>(favoriteMedicationRequestDtoList);
   }
 
   private List<FavoriteMedicationRequestDto> getFavoriteMedicationRequestDtoList(Predicate predicate, List<FavoriteMedication> favoriteMedicationList) {
