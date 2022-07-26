@@ -19,10 +19,12 @@ import java.util.List;
 @AllArgsConstructor
 public class PrescriptionMedicationSearchDto extends SearchDto {
   private String prescriptionNcId;
+  private List<String> prescriptionNcIdList;
   private String prescriptionId;
-  private String admissionId;
+  private List<String> prescriptionIdList;
   private String patientRegId;
   private List<String> patientRegIdList;
+  private String admissionId;
   private String itemId;
   private String itemName;
   private String opdLookupDetailNcId; //lookupDetail

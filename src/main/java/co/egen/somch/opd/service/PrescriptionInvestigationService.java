@@ -35,7 +35,7 @@ public class PrescriptionInvestigationService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
 
-  public List<PrescriptionInvestigationDto> prescriptionInvestigationDtoListByPrescriptionId(String prescriptionId, PrescriptionDto prescriptionDto) {
+  public List<PrescriptionInvestigationDto> prescriptionInvestigationDtoListByPrescriptionId(String prescriptionId) {
     final QPrescriptionInvestigation pinv = QPrescriptionInvestigation.prescriptionInvestigation;
     final JPAQuery<PrescriptionInvestigation> investigationQuery = new JPAQuery<>(entityManager);
     var prescriptionInvestigationList = investigationQuery.from(pinv)

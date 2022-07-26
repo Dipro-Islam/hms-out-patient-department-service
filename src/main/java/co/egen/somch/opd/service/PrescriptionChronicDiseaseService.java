@@ -35,7 +35,7 @@ public class PrescriptionChronicDiseaseService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
 
-  public List<PrescriptionChronicDiseaseDto> prescriptionChronicDiseaseDtoListByPrescriptionId(String prescriptionId, PrescriptionDto prescriptionDto) {
+  public List<PrescriptionChronicDiseaseDto> prescriptionChronicDiseaseDtoListByPrescriptionId(String prescriptionId) {
     final QPrescriptionChronicDisease pchr = QPrescriptionChronicDisease.prescriptionChronicDisease;
     final JPAQuery<PrescriptionChronicDisease> chronicQuery = new JPAQuery<>(entityManager);
     var prescriptionChronicDiseaseList = chronicQuery.from(pchr)

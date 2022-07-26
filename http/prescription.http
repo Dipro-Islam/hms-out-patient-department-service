@@ -255,3 +255,12 @@ Authorization: Bearer {{access_token}}
   "prescriptionId": "70a49039-6143-4dc0-839a-0e3d6ead5112"
 }
 
+### prescription medication
+POST http://localhost:9009/api/v1/opd/prescription/findOne
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "prescriptionId": "621cdf9e-33d1-42cd-bcf7-aecf454c7fed"
+}
+

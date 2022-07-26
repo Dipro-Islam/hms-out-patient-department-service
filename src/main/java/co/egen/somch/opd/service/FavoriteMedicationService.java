@@ -82,8 +82,8 @@ public class FavoriteMedicationService {
         .offset(pageable.getOffset())
         .fetch();
 
-    List<FavoriteMedicationRequestResponseDto> favoriteMedicationRequestDtoList = getFavoriteMedicationRequestDtoList(favoriteMedicationDoseList);
-    return new PageImpl<>(favoriteMedicationRequestDtoList, pageable, query.fetchCount());
+    List<FavoriteMedicationRequestResponseDto> favoriteMedicationRequestResponseDtoList = getFavoriteMedicationRequestResponseDtoList(favoriteMedicationDoseList);
+    return new PageImpl<>(favoriteMedicationRequestResponseDtoList, pageable, query.fetchCount());
   }
 
   public Page<FavoriteMedicationRequestResponseDto> searchFavoriteMedicationList(FavoriteMedicationSearchDto searchDto) {
@@ -100,8 +100,8 @@ public class FavoriteMedicationService {
         .where(predicate)
         .fetch();
 
-    List<FavoriteMedicationRequestResponseDto> favoriteMedicationRequestDtoList = getFavoriteMedicationRequestDtoList(favoriteMedicationDoseList);
-    return new PageImpl<>(favoriteMedicationRequestDtoList);
+    List<FavoriteMedicationRequestResponseDto> favoriteMedicationRequestResponseDtoList = getFavoriteMedicationRequestResponseDtoList(favoriteMedicationDoseList);
+    return new PageImpl<>(favoriteMedicationRequestResponseDtoList);
   }
 
   @Transactional
@@ -169,7 +169,7 @@ public class FavoriteMedicationService {
         .collect(Collectors.toList());
   }
 
-  private List<FavoriteMedicationRequestResponseDto> getFavoriteMedicationRequestDtoList(List<FavoriteMedicationDose> favoriteMedicationDoseList) {
+  private List<FavoriteMedicationRequestResponseDto> getFavoriteMedicationRequestResponseDtoList(List<FavoriteMedicationDose> favoriteMedicationDoseList) {
     sortMedicationDoseByMedicationSequence(favoriteMedicationDoseList);
     sortMedicationDoseByDoseSequence(favoriteMedicationDoseList);
     var referenceIdList = extractReferenceIdList(favoriteMedicationDoseList);

@@ -35,7 +35,7 @@ public class PrescriptionProcedureService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
 
-  public List<PrescriptionProcedureDto> prescriptionProcedureDtoListByPrescriptionId(String prescriptionId, PrescriptionDto prescriptionDto) {
+  public List<PrescriptionProcedureDto> prescriptionProcedureDtoListByPrescriptionId(String prescriptionId) {
     final QPrescriptionProcedure ppro = QPrescriptionProcedure.prescriptionProcedure;
     final JPAQuery<PrescriptionProcedure> procedureQuery = new JPAQuery<>(entityManager);
     var prescriptionProcedureList = procedureQuery.from(ppro)

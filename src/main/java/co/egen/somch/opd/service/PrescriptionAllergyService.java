@@ -35,7 +35,7 @@ public class PrescriptionAllergyService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
 
-  public List<PrescriptionAllergyDto> prescriptionAllergyDtoListByPrescriptionId(String prescriptionId, PrescriptionDto prescriptionDto) {
+  public List<PrescriptionAllergyDto> prescriptionAllergyDtoListByPrescriptionId(String prescriptionId) {
     final QPrescriptionAllergy pal = QPrescriptionAllergy.prescriptionAllergy;
     final JPAQuery<PrescriptionAllergy> allergyQuery = new JPAQuery<>(entityManager);
     var prescriptionAllergyList = allergyQuery.from(pal)

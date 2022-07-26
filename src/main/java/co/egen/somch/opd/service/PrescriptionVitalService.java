@@ -35,7 +35,7 @@ public class PrescriptionVitalService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
 
-  public List<PrescriptionVitalDto> prescriptionVitalDtoListByPrescriptionId(String prescriptionId, PrescriptionDto prescriptionDto) {
+  public List<PrescriptionVitalDto> prescriptionVitalDtoListByPrescriptionId(String prescriptionId) {
     final QPrescriptionVital pv = QPrescriptionVital.prescriptionVital;
     final JPAQuery<PrescriptionVital> vitalQuery = new JPAQuery<>(entityManager);
     var prescriptionVitalList = vitalQuery.from(pv)
