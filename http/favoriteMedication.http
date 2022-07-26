@@ -46,6 +46,7 @@ Authorization: Bearer {{access_token}}
     {
       "id": "Temp-Dose-007",
       "dosageId": "Dose obj ",
+      "doseSequence": 1,
       "referenceId": "MR-1"
     }
   ]
@@ -62,6 +63,7 @@ Authorization: Bearer {{access_token}}
     "itemId": "Medication obj ",
     "doctorId": "doctorId1",
     "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
+    "medicationSequence": 1,
     "referenceId": "DF-2"
   }],
   "favoriteDoseDtoList": [
@@ -92,6 +94,7 @@ Authorization: Bearer {{access_token}}
       "itemId": "Medication obj ",
       "doctorId": "doctorId1",
       "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
+      "medicationSequence": 1,
       "referenceId": "DF-3"
     }
   ],
@@ -99,11 +102,35 @@ Authorization: Bearer {{access_token}}
     {
       "id": "Temp-Dose-002",
       "dosageId": "Dose obj ",
+      "doseSequence": 1,
       "referenceId": "DF-3"
     }
   ]
 }
 
+### delete by medicationId
+POST http://localhost:9015/api/v1/opd/favorite-medication/delete
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
+{
+  "medicationId": "bcc8e613-70eb-4bff-9af9-ef60644182a8"
+}
 
+### delete by doseId
+POST http://localhost:9015/api/v1/opd/favorite-medication/delete
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
+{
+  "doseId": "e9fdd44f-0d46-4aaf-aa18-bca79a114879"
+}
+
+### delete by referenceId
+POST http://localhost:9015/api/v1/opd/favorite-medication/delete
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "referenceId": "82c9d2ea-3ec3-49e5-9469-892d1fddd719"
+}
