@@ -16,7 +16,7 @@ import javax.persistence.*;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class FavoriteMedicationDose {
+public class FavoriteMedicationDose extends Auditable {
 
   @Id
   @GeneratedValue(generator = "uuid")
@@ -36,5 +36,8 @@ public class FavoriteMedicationDose {
 
   @Column(name = "dose_id", insertable = false, updatable = false)
   private String favoriteDoseId;
+
+  @Column(name = "reference_id")
+  private String referenceId;
 
 }

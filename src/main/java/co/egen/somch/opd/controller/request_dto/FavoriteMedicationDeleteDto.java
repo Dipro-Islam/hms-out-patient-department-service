@@ -6,13 +6,13 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
-import java.util.List;
-
 @Data
 @Builder
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class FavoriteMedicationRequestListDto {
-  private List<FavoriteMedicationRequestDto> favoriteMedicationRequestDtoList;
+public class FavoriteMedicationDeleteDto {
+  private String medicationId;
+  private String doseId;
+  private String referenceId;
 }

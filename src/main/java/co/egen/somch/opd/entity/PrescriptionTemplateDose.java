@@ -80,8 +80,7 @@ public class PrescriptionTemplateDose extends Auditable {
   @Column(name = "strength")
   private String strength;
 
-  @Column(name = "medicine_note")
-  @Lob
+  @Column(name = "medicine_note", length = 5000)
   private String medicineNote;
 
   @Column(name = "dose_sequence")
