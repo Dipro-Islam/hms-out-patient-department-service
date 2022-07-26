@@ -4,6 +4,17 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "prescriptionId":"70dc541f-5974-49b7-85cd-f2f795f81707"
+  "prescriptionId":"621cdf9e-33d1-42cd-bcf7-aecf454c7fed"
+}
+
+###
+POST http://localhost:9009/api/v1/opd/prescription-medication/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page": 1,
+  "size": 1,
+  "prescriptionId":"621cdf9e-33d1-42cd-bcf7-aecf454c7fed"
 }
 
