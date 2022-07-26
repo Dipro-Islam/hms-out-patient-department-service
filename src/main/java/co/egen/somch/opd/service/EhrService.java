@@ -40,7 +40,7 @@ public class EhrService {
             .build();
         detailSearchDto.setPage(ehrSearchDetailDto.getPage());
         detailSearchDto.setSize(ehrSearchDetailDto.getSize());
-        Page<PrescriptionMedicationDto> pagedDetailResponseDto = prescriptionMedicationService.searchPrescriptionMedicationPage(detailSearchDto);
+        Page<PrescriptionMedicationRequestResponseDto> pagedDetailResponseDto = prescriptionMedicationService.searchPrescriptionMedicationPage(detailSearchDto);
         ehrResponseDto.setPrescriptionMedicationDtoList(pagedDetailResponseDto);
       }
       if (ehrSearchDetailDto.getRequestedDetail().equals(RequestedPrescriptionDetailEnum.CHRONIC_DISEASE)) {

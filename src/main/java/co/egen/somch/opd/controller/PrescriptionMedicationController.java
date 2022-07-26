@@ -1,6 +1,7 @@
 package co.egen.somch.opd.controller;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionMedicationDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionMedicationRequestResponseDto;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PrescriptionMedicationSearchDto;
@@ -27,7 +28,7 @@ public class PrescriptionMedicationController {
 
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<PrescriptionMedicationDto>>> searchPrescriptionMedication(@RequestBody PrescriptionMedicationSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<PrescriptionMedicationRequestResponseDto>>> searchPrescriptionMedication(@RequestBody PrescriptionMedicationSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(prescriptionMedicationService.searchPrescriptionMedicationPage(searchDto));
