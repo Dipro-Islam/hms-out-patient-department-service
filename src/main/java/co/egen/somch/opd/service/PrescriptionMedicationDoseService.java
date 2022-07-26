@@ -47,7 +47,7 @@ public class PrescriptionMedicationDoseService {
             .and(m.prescriptionId.eq(prescriptionId)))
 /*        .orderBy(m.createdDate.asc())
         .orderBy(d.createdDate.asc())*/
-        .orderBy(m.medicationReferenceId.asc())
+        .orderBy(m.referenceId.asc())
         .orderBy(m.medicationSequence.asc())
         .orderBy(d.doseSequence.asc())
         .fetch();

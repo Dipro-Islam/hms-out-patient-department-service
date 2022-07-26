@@ -37,4 +37,6 @@ public class PrescriptionMedicationDose {
   @Column(name = "dose_id", insertable = false, updatable = false)
   private String prescriptionDoseId;
 
+  @Column(name = "reference_id")
+  private String referenceId;
 }
