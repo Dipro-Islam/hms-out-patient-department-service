@@ -91,8 +91,8 @@ public class PrescriptionTemplateMedication extends Auditable {
   @Column(name = "medication_sequence")
   private Integer medicationSequence;
 
-  @Column(name = "medication_reference_id")
-  private String medicationReferenceId;
+  @Column(name = "reference_id")
+  private String referenceId;
 
   @OneToMany(mappedBy = "prescriptionTemplateMedication", fetch = FetchType.LAZY)
   private List<PrescriptionTemplateMedicationDose> prescriptionTemplateMedicationDoseList;
