@@ -157,8 +157,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "appointmentId": 0,
-  "appointmentNcId": 10,
+  "appointmentId": "3dd4cc95-6221-4a4c-aa0c-3e8b91f8d5de",
+  "appointmentNcId": "S0122070000001",
   "prescribedById": "doctorId",
   "prescribedByName": "doctorName",
   "patientId": "patientId",
@@ -168,72 +168,78 @@ Authorization: Bearer {{access_token}}
   "departmentName": "departmentName",
   "roomId": "roomId",
   "roomName": "roomName",
-  "prescriptionMedicationRequestDtoList": [
+  "prescriptionMedicationRequestResponseDtoList": [
     {
       "prescriptionMedicationDtoList": [
         {
-          "itemId": "i1",
-          "itemName": "in1",
-          "mixDoseReferenceId": "1"
-        },
-        {
-          "itemId": "i2",
-          "itemName": "in2",
-          "mixDoseReferenceId": "1"
-        },
-        {
-          "itemId": "i3",
-          "itemName": "in3",
-          "mixDoseReferenceId": "1"
+          "id": "Temp-Medi-001",
+          "itemId": "Medication obj ",
+          "doctorId": "doctorId1",
+          "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
+          "medicationSequence": 1,
+          "referenceId": "DF-3"
         }
       ],
       "prescriptionDoseDtoList": [
         {
-          "dosageId": "d1",
-          "dosageName": "dn1",
-          "mixDoseReferenceId": "1"
+          "id": "Temp-Dose-002",
+          "dosageId": "Dose obj ",
+          "doseSequence": 1,
+          "referenceId": "DF-3"
         }
       ]
     },
     {
       "prescriptionMedicationDtoList": [
         {
-          "itemId": "i1",
-          "itemName": "in1",
-          "mixDoseReferenceId": "2"
+          "id": "Temp-Medi-001",
+          "itemId": "Medication obj ",
+          "doctorId": "doctorId1",
+          "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
+          "medicationSequence": 1,
+          "referenceId": "DF-2"
         }
       ],
       "prescriptionDoseDtoList": [
         {
-          "dosageId": "d1",
-          "dosageName": "dn1",
-          "mixDoseReferenceId": "2"
+          "id": "Temp-Dose-002",
+          "dosageId": "Dose obj ",
+          "doseSequence": 1,
+          "referenceId": "DF-2"
+        },
+        {
+          "id": "Temp-Dose-003",
+          "dosageId": "Dose obj",
+          "doseSequence": 2,
+          "referenceId": "DF-2"
         }
       ]
     },
     {
       "prescriptionMedicationDtoList": [
         {
-          "itemId": "i1",
-          "itemName": "in1",
-          "mixDoseReferenceId": "3"
+          "id": "Temp-Medi-005",
+          "itemId": "Medication obj ",
+          "doctorId": "doctorId1",
+          "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
+          "medicationSequence": 1,
+          "referenceId": "MR-1"
+        },
+        {
+          "id": "Temp-Medi-006",
+          "itemId": "Medication obj ",
+          "doctorId": "doctorId1",
+          "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
+          "medicationSequence": 2,
+          "referenceId": "MR-1"
         }
       ],
       "prescriptionDoseDtoList": [
         {
-          "dosageId": "d1",
-          "dosageName": "dn1",
-          "mixDoseReferenceId": "3"
-        },
-        {
-          "dosageId": "d2",
-          "dosageName": "dn2",
-          "mixDoseReferenceId": "3"
-        },
-        {
-          "dosageId": "d3",
-          "dosageName": "dn3",
-          "mixDoseReferenceId": "3"
+          "id": "Temp-Dose-007",
+          "dosageId": "Dose obj ",
+          "doseSequence": 1,
+          "referenceId": "MR-1"
         }
       ]
     }

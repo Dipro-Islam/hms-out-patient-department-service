@@ -29,7 +29,7 @@ public class PrescriptionDoseTransform {
         .strength(doseDto.getStrength())
         .medicineNote(doseDto.getMedicineNote())
         .doseSequence(doseDto.getDoseSequence())
-        .doseReferenceId(doseDto.getDoseReferenceId())
+        .referenceId(doseDto.getReferenceId())
         .continueIndicator(doseDto.getContinueIndicator())
         .build();
   }
@@ -38,7 +38,6 @@ public class PrescriptionDoseTransform {
     return PrescriptionDoseDto.builder()
         .id(dose.getId())
         .prescriptionId(dose.getPrescriptionId())
-//        .prescriptionDto(prescriptionDto)
         .prescriptionNcId(dose.getPrescriptionNcId())
         .prescribedById(dose.getPrescribedById())
         .prescribedByName(dose.getPrescribedByName())
@@ -58,7 +57,7 @@ public class PrescriptionDoseTransform {
         .strength(dose.getStrength())
         .medicineNote(dose.getMedicineNote())
         .doseSequence(dose.getDoseSequence())
-        .doseReferenceId(dose.getDoseReferenceId())
+        .referenceId(dose.getReferenceId())
         .continueIndicator(dose.getContinueIndicator())
         .createdDate(dose.getCreatedDate())
         .lastModifiedDate(dose.getLastModifiedDate())

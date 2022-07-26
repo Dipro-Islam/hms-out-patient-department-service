@@ -85,6 +85,7 @@ public class PrescriptionMedicationDoseTransform {
     return PrescriptionMedicationDose.builder()
         .prescriptionDose(dose)
         .prescriptionMedication(medication)
+        .referenceId(medication.getReferenceId())
         .build();
   }
 
@@ -95,6 +96,7 @@ public class PrescriptionMedicationDoseTransform {
         .prescriptionMedicationDto(mapPrescriptionMedicationDto(medicationDose.getPrescriptionMedication()))
         .prescriptionMedicationId(medicationDose.getPrescriptionMedicationId())
         .prescriptionDoseDto(mapPrescriptionDoseDto(medicationDose.getPrescriptionDose()))
+        .referenceId(medicationDose.getReferenceId())
         .build();
   }
 

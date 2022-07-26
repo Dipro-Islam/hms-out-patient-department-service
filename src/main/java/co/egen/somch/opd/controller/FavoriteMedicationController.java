@@ -1,6 +1,6 @@
 package co.egen.somch.opd.controller;
 
-import co.egen.somch.common.dto.opd_service.FavoriteMedicationRequestDto;
+import co.egen.somch.common.dto.opd_service.FavoriteMedicationRequestResponseDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
@@ -12,7 +12,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.Valid;
 import java.util.Objects;
@@ -27,7 +30,7 @@ public class FavoriteMedicationController {
 
   @PostMapping()
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<FavoriteMedicationRequestDto>> save(@Valid @RequestBody FavoriteMedicationRequestDto favoriteMedicationRequestDto) {
+  public ResponseEntity<ApiResponse<FavoriteMedicationRequestResponseDto>> save(@Valid @RequestBody FavoriteMedicationRequestResponseDto favoriteMedicationRequestDto) {
     try {
       return responseFactory.saveResponse("favorite medication save success", favoriteMedicationService.saveFavoriteMedication(favoriteMedicationRequestDto));
     } catch (NotFoundException e) {
@@ -41,7 +44,7 @@ public class FavoriteMedicationController {
 
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<FavoriteMedicationRequestDto>>> searchFavoriteMedication(@RequestBody FavoriteMedicationSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<FavoriteMedicationRequestResponseDto>>> searchFavoriteMedication(@RequestBody FavoriteMedicationSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(favoriteMedicationService.searchFavoriteMedicationPage(searchDto));

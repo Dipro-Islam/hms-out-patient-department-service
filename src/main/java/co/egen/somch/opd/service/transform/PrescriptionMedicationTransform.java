@@ -29,7 +29,7 @@ public class PrescriptionMedicationTransform {
         .routeName(medicationDto.getRouteName())
         .detailNote(medicationDto.getDetailNote())
         .medicationSequence(medicationDto.getMedicationSequence())
-        .medicationReferenceId(medicationDto.getMedicationReferenceId())
+        .referenceId(medicationDto.getReferenceId())
         .alternateBrandId(medicationDto.getAlternateBrandId())
         .alternateBrandName(medicationDto.getAlternateBrandName())
         .build();
@@ -59,7 +59,7 @@ public class PrescriptionMedicationTransform {
         .routeName(medication.getRouteName())
         .detailNote(medication.getDetailNote())
         .medicationSequence(medication.getMedicationSequence())
-        .medicationReferenceId(medication.getMedicationReferenceId())
+        .referenceId(medication.getReferenceId())
         .alternateBrandId(medication.getAlternateBrandId())
         .alternateBrandName(medication.getAlternateBrandName())
         .createdDate(medication.getCreatedDate())

@@ -89,8 +89,8 @@ public class PrescriptionDose extends Auditable {
   @Column(name = "dose_sequence")
   private Integer doseSequence;
 
-  @Column(name = "dose_reference_id")
-  private String doseReferenceId;
+  @Column(name = "reference_id")
+  private String referenceId;
 
   @Column(name = "continue_indicator")
   private Boolean continueIndicator;
