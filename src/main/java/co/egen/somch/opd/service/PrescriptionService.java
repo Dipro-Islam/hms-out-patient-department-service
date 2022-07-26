@@ -92,7 +92,7 @@ public class PrescriptionService {
     Prescription prescription = createPrescription(prescriptionDto);
     createPrescriptionChildren(prescription, prescriptionDto);
 
-    appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentDto().getId(), AppointmentStatus.Prescribed);
+    appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
     return mapPrescriptionDto(prescription);
   }
 

@@ -89,7 +89,7 @@ public class PrescriptionTransform {
     return Prescription.builder()
         .id(prescriptionDto.getId())
         .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
-        .appointment(new Appointment(prescriptionDto.getAppointmentDto().getId()))
+        .appointment(new Appointment(prescriptionDto.getAppointmentId()))
         .appointmentNcId(prescriptionDto.getAppointmentNcId())
         .prescriptionDate(prescriptionDto.getPrescriptionDate())
         .prescribedById(prescriptionDto.getPrescribedById())
