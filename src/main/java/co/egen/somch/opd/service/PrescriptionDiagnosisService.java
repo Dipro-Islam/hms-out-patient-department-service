@@ -35,7 +35,7 @@ public class PrescriptionDiagnosisService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
 
-  public List<PrescriptionDiagnosisDto> prescriptionDiagnosisDtoListByPrescriptionId(String prescriptionId, PrescriptionDto prescriptionDto) {
+  public List<PrescriptionDiagnosisDto> prescriptionDiagnosisDtoListByPrescriptionId(String prescriptionId) {
     final QPrescriptionDiagnosis pdia = QPrescriptionDiagnosis.prescriptionDiagnosis;
     final JPAQuery<PrescriptionDiagnosis> diagnosisQuery = new JPAQuery<>(entityManager);
     var prescriptionDiagnosisList = diagnosisQuery.from(pdia)

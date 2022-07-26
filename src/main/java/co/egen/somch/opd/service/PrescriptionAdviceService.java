@@ -35,7 +35,7 @@ public class PrescriptionAdviceService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
 
-  public List<PrescriptionAdviceDto> prescriptionAdviceDtoListByPrescriptionId(String prescriptionId, PrescriptionDto responseDto) {
+  public List<PrescriptionAdviceDto> prescriptionAdviceDtoListByPrescriptionId(String prescriptionId) {
     final QPrescriptionAdvice pad = QPrescriptionAdvice.prescriptionAdvice;
     final JPAQuery<PrescriptionAdvice> adviceQuery = new JPAQuery<>(entityManager);
     var prescriptionAdviceList = adviceQuery.from(pad)
