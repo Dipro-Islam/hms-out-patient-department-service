@@ -1,10 +1,10 @@
 package co.egen.somch.opd.controller;
 
+import co.egen.somch.common.dto.opd_service.FavoriteMedicationRequestDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.FavoriteMedicationDeleteDto;
-import co.egen.somch.opd.controller.request_dto.FavoriteMedicationRequestDto;
 import co.egen.somch.opd.controller.request_dto.FavoriteMedicationSearchDto;
 import co.egen.somch.opd.service.FavoriteMedicationService;
 import lombok.RequiredArgsConstructor;

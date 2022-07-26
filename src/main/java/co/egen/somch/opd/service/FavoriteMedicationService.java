@@ -2,8 +2,8 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.FavoriteDoseDto;
 import co.egen.somch.common.dto.opd_service.FavoriteMedicationDto;
+import co.egen.somch.common.dto.opd_service.FavoriteMedicationRequestDto;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
-import co.egen.somch.opd.controller.request_dto.FavoriteMedicationRequestDto;
 import co.egen.somch.opd.controller.request_dto.FavoriteMedicationSearchDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.FavoriteDoseRepository;
