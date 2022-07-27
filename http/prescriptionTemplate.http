@@ -86,6 +86,82 @@ Authorization: Bearer {{access_token}}
       "investigationName": "investigationName1",
       "investigationType": "CURRENT_INVESTIGATION"
     }
+  ],
+  "prescriptionTemplateMedicationRequestResponseDtoList": [
+    {
+      "prescriptionTemplateMedicationDtoList": [
+        {
+          "id": "Temp-Medi-001",
+          "itemId": "Medication obj ",
+          "doctorId": "doctorId1",
+          "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
+          "medicationSequence": 1,
+          "referenceId": "DF-3"
+        }
+      ],
+      "prescriptionTemplateDoseDtoList": [
+        {
+          "id": "Temp-Dose-002",
+          "dosageId": "Dose obj ",
+          "doseSequence": 1,
+          "referenceId": "DF-3"
+        }
+      ]
+    },
+    {
+      "prescriptionTemplateMedicationDtoList": [
+        {
+          "id": "Temp-Medi-001",
+          "itemId": "Medication obj ",
+          "doctorId": "doctorId1",
+          "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
+          "medicationSequence": 1,
+          "referenceId": "DF-2"
+        }
+      ],
+      "prescriptionTemplateDoseDtoList": [
+        {
+          "id": "Temp-Dose-002",
+          "dosageId": "Dose obj ",
+          "doseSequence": 1,
+          "referenceId": "DF-2"
+        },
+        {
+          "id": "Temp-Dose-003",
+          "dosageId": "Dose obj",
+          "doseSequence": 2,
+          "referenceId": "DF-2"
+        }
+      ]
+    },
+    {
+      "prescriptionTemplateMedicationDtoList": [
+        {
+          "id": "Temp-Medi-005",
+          "itemId": "Medication obj ",
+          "doctorId": "doctorId1",
+          "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
+          "medicationSequence": 1,
+          "referenceId": "MR-1"
+        },
+        {
+          "id": "Temp-Medi-006",
+          "itemId": "Medication obj ",
+          "doctorId": "doctorId1",
+          "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
+          "medicationSequence": 2,
+          "referenceId": "MR-1"
+        }
+      ],
+      "prescriptionTemplateDoseDtoList": [
+        {
+          "id": "Temp-Dose-007",
+          "dosageId": "Dose obj ",
+          "doseSequence": 1,
+          "referenceId": "MR-1"
+        }
+      ]
+    }
   ]
 }
 
@@ -161,5 +237,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "id": "b2eae5bf-e6ae-4948-a94c-ecb59bd07336"
+  "id": "4d500044-b981-48c4-bbde-45d949a324d5"
 }
+
+
