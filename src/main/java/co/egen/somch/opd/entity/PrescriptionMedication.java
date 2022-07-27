@@ -55,15 +55,6 @@ public class PrescriptionMedication extends Auditable {
   @Enumerated(EnumType.STRING)
   private MedicationType medicationType;
 
-  @Column(name = "item_id")
-  private String itemId;//lookup todo need to remove
-
-  @Column(name = "item_name")
-  private String itemName;//lookup todo need to remove
-
-  @Column(name = "opd_lookup_detail_nc_id")
-  private String opdLookupDetailNcId; //lookupDetail
-
   @Column(name = "medicine_pack_type_id")
   private String medicinePackTypeId;
 
@@ -76,17 +67,17 @@ public class PrescriptionMedication extends Auditable {
   @Column(name = "generic_name")
   private String genericName;
 
-  @Column(name = "brand_id")
-  private String brandId;
+  @Column(name = "medicine_id")
+  private String medicineId;
 
-  @Column(name = "brand_name")
-  private String brandName;
+  @Column(name = "medicine_name")
+  private String medicineName;
 
-  @Column(name = "alternate_brand_id")
-  private String alternateBrandId;
+  @Column(name = "replace_medicine_id")
+  private String replaceMedicineId;
 
-  @Column(name = "alternate_brand_name")
-  private String alternateBrandName;
+  @Column(name = "replace_medicine_name")
+  private String replaceMedicineName;
 
   @Column(name = "route_id")
   private String routeId;

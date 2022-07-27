@@ -30,9 +30,6 @@ public class PrescriptionDosePredicateService {
     if (!StringUtils.isEmpty(searchDto.getDosageName())) {
       builder.and(dose.dosageName.containsIgnoreCase(searchDto.getDosageName()));
     }
-    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
-      builder.and(dose.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
-    }
     if (!StringUtils.isEmpty(searchDto.getDosageQuantity())) {
       builder.and(dose.dosageQuantity.containsIgnoreCase(searchDto.getDosageQuantity()));
     }
@@ -44,9 +41,6 @@ public class PrescriptionDosePredicateService {
     }
     if (!StringUtils.isEmpty(searchDto.getDurationUnitName())) {
       builder.and(dose.durationUnitName.containsIgnoreCase(searchDto.getDurationUnitName()));
-    }
-    if (Objects.nonNull(searchDto.getItemQuantity())) {
-      builder.and(dose.itemQuantity.eq(searchDto.getItemQuantity()));
     }
     if (!StringUtils.isEmpty(searchDto.getInstructionId())) {
       builder.and(dose.instructionId.eq(searchDto.getInstructionId()));

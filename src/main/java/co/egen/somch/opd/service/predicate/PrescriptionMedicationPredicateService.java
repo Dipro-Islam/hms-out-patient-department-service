@@ -16,6 +16,9 @@ public class PrescriptionMedicationPredicateService {
 
   public static Predicate getPrescriptionMedicationPredicate(PrescriptionMedicationSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
+    if (!StringUtils.isEmpty(searchDto.getId())) {
+      builder.and(medication.id.eq(searchDto.getId()));
+    }
     if (!StringUtils.isEmpty(searchDto.getPrescriptionId())) {
       builder.and(medication.prescriptionId.eq(searchDto.getPrescriptionId()));
     }
@@ -37,15 +40,6 @@ public class PrescriptionMedicationPredicateService {
     if (!CollectionUtils.isEmpty(searchDto.getPatientRegIdList())) {
       builder.and(medication.patientRegId.in(searchDto.getPatientRegIdList()));
     }
-    if (!StringUtils.isEmpty(searchDto.getItemId())) {
-      builder.and(medication.itemId.eq(searchDto.getItemId()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getItemName())) {
-      builder.and(medication.itemName.containsIgnoreCase(searchDto.getItemName()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
-      builder.and(medication.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
-    }
     if (!StringUtils.isEmpty(searchDto.getMedicinePackTypeId())) {
       builder.and(medication.medicinePackTypeId.eq(searchDto.getMedicinePackTypeId()));
     }
@@ -58,11 +52,17 @@ public class PrescriptionMedicationPredicateService {
     if (!StringUtils.isEmpty(searchDto.getGenericName())) {
       builder.and(medication.genericName.containsIgnoreCase(searchDto.getGenericName()));
     }
-    if (!StringUtils.isEmpty(searchDto.getBrandId())) {
-      builder.and(medication.brandId.eq(searchDto.getBrandId()));
+    if (!StringUtils.isEmpty(searchDto.getMedicineId())) {
+      builder.and(medication.medicineId.eq(searchDto.getMedicineId()));
     }
-    if (!StringUtils.isEmpty(searchDto.getBrandName())) {
-      builder.and(medication.brandName.containsIgnoreCase(searchDto.getBrandName()));
+    if (!StringUtils.isEmpty(searchDto.getMedicineName())) {
+      builder.and(medication.medicineName.containsIgnoreCase(searchDto.getMedicineName()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getReplaceMedicineId())) {
+      builder.and(medication.replaceMedicineId.eq(searchDto.getReplaceMedicineId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getReplaceMedicineName())) {
+      builder.and(medication.replaceMedicineName.containsIgnoreCase(searchDto.getReplaceMedicineName()));
     }
     if (!StringUtils.isEmpty(searchDto.getRouteId())) {
       builder.and(medication.routeId.eq(searchDto.getRouteId()));
@@ -70,22 +70,9 @@ public class PrescriptionMedicationPredicateService {
     if (!StringUtils.isEmpty(searchDto.getRouteName())) {
       builder.and(medication.routeName.containsIgnoreCase(searchDto.getRouteName()));
     }
-/*    if (Objects.nonNull(searchDto.getContinueIndicator())) {
-      builder.and(medication.continueIndicator.eq(searchDto.getContinueIndicator()));
-    }*/
     if (!StringUtils.isEmpty(searchDto.getDetailNote())) {
       builder.and(medication.detailNote.containsIgnoreCase(searchDto.getDetailNote()));
     }
-/*    if (Objects.nonNull(searchDto.getMixDoseIndicator())) {
-      builder.and(medication.mixDoseIndicator.eq(searchDto.getMixDoseIndicator()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getMixDoseReferenceId())) {
-      builder.and(medication.mixDoseReferenceId.containsIgnoreCase(searchDto.getMixDoseReferenceId()));
-    }*/
-    /*if (!StringUtils.isEmpty(searchDto.getMixMedicationSequence())) {
-      builder.and(medication.mixMedicationSequence.containsIgnoreCase(searchDto.getMixMedicationSequence()));
-    }*/
-
 
     if (Objects.nonNull(searchDto.getCreatedDateFrom()) && Objects.nonNull(searchDto.getCreatedDateTo())) {
       LocalDateTime startOfDay = LocalDateTime.of(searchDto.getCreatedDateFrom(), LocalTime.MIN);

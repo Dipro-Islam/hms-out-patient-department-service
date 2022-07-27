@@ -237,7 +237,13 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "id": "4d500044-b981-48c4-bbde-45d949a324d5"
+  "id": "971020f6-4794-461b-a7fc-ed6d0a10b824"
 }
+
+###
+DELETE http://localhost:9009/api/v1/opd/prescription-template/971020f6-4794-461b-a7fc-ed6d0a10b824
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
 
 

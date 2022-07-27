@@ -13,13 +13,14 @@ public class FavoriteDoseTransform {
         .duration(favoriteDose.getDuration())
         .durationUnitId(favoriteDose.getDurationUnitId())
         .durationUnitName(favoriteDose.getDurationUnitName())
-        .itemQuantity(favoriteDose.getItemQuantity())
+        .totalMedicineQuantity(favoriteDose.getTotalMedicineQuantity())
         .instructionId(favoriteDose.getInstructionId())
         .instructionName(favoriteDose.getInstructionName())
         .strength(favoriteDose.getStrength())
         .medicineNote(favoriteDose.getMedicineNote())
         .doseSequence(favoriteDose.getDoseSequence())
         .referenceId(favoriteDose.getReferenceId())
+        .continueIndicator(favoriteDose.getContinueIndicator())
         .createdDate(favoriteDose.getCreatedDate())
         .lastModifiedDate(favoriteDose.getLastModifiedDate())
         .build();
@@ -36,11 +37,12 @@ public class FavoriteDoseTransform {
         .durationUnitName(favoriteDoseDto.getDurationUnitName())
         .instructionId(favoriteDoseDto.getInstructionId())
         .instructionName(favoriteDoseDto.getInstructionName())
-        .itemQuantity(favoriteDoseDto.getItemQuantity())
+        .totalMedicineQuantity(favoriteDoseDto.getTotalMedicineQuantity())
         .strength(favoriteDoseDto.getStrength())
         .medicineNote(favoriteDoseDto.getMedicineNote())
         .doseSequence(favoriteDoseDto.getDoseSequence())
         .referenceId(favoriteDoseDto.getReferenceId())
+        .continueIndicator(favoriteDoseDto.getContinueIndicator())
         .build();
   }
 }

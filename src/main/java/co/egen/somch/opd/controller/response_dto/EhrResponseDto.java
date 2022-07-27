@@ -1,6 +1,7 @@
 package co.egen.somch.opd.controller.response_dto;
 
 import co.egen.somch.common.dto.opd_service.*;
+import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationRequestResponseDto;
 import lombok.*;
 import org.springframework.data.domain.Page;
 

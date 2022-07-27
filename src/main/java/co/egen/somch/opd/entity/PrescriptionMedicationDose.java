@@ -39,4 +39,10 @@ public class PrescriptionMedicationDose extends Auditable {
 
   @Column(name = "reference_id")
   private String referenceId;
+
+  @Column(name = "prescription_id")
+  private String prescriptionId;
+
+  @Column(name = "prescription_nc_id")
+  private String prescriptionNcId;
 }

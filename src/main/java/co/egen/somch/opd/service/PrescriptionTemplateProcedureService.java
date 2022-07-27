@@ -1,6 +1,5 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.dto.opd_service.PrescriptionTemplateDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionTemplateProcedureDto;
 import co.egen.somch.opd.entity.PrescriptionTemplateProcedure;
 import co.egen.somch.opd.entity.QPrescriptionTemplateProcedure;
@@ -23,12 +22,7 @@ public class PrescriptionTemplateProcedureService {
   private final EntityManager entityManager;
 
   public List<PrescriptionTemplateProcedureDto> prescriptionTemplateProcedureDtoListByPrescriptionTemplateId(String prescriptionTemplateId) {
-    final QPrescriptionTemplateProcedure ppro = QPrescriptionTemplateProcedure.prescriptionTemplateProcedure;
-    final JPAQuery<PrescriptionTemplateProcedure> procedureQuery = new JPAQuery<>(entityManager);
-    var prescriptionTemplateProcedureList = procedureQuery.from(ppro)
-        .where(ppro.enabled.eq(true)
-            .and(ppro.prescriptionTemplateId.eq(prescriptionTemplateId)))
-        .fetch();
+    List<PrescriptionTemplateProcedure> prescriptionTemplateProcedureList = getPrescriptionTemplateProcedureList(prescriptionTemplateId);
 
     if (!CollectionUtils.isEmpty(prescriptionTemplateProcedureList)) {
       return mapPrescriptionTemplateProcedureDtoList(prescriptionTemplateProcedureList);
@@ -36,43 +30,12 @@ public class PrescriptionTemplateProcedureService {
     return Collections.EMPTY_LIST;
   }
 
-//  public Page<PrescriptionProcedureDto> searchPrescriptionProcedureList(PrescriptionProcedureSearchDto searchDto) {
-//    entityValidationService.validatePrescription(searchDto.getPrescriptionId());
-//    Predicate predicate = getPrescriptionProcedurePredicate(searchDto);
-//
-//    final QPrescriptionProcedure pad = QPrescriptionProcedure.prescriptionProcedure;
-//    final QPrescription p = new QPrescription("p");
-//    final JPAQuery<PrescriptionProcedure> query = new JPAQuery<>(entityManager);
-//    var prescriptionProcedureList = query.from(pad)
-//        .leftJoin(pad.prescription, p)
-//        .where(predicate)
-//        .fetch();
-//
-//    List<PrescriptionProcedureDto> resultList = prescriptionProcedureList.stream()
-//        .map(prescriptionProcedure -> mapPrescriptionProcedureDto(prescriptionProcedure))
-//        .collect(Collectors.toList());
-//
-//    return new PageImpl<>(resultList);
-//  }
-//
-//  public Page<PrescriptionProcedureDto> searchPrescriptionProcedurePage(PrescriptionProcedureSearchDto searchDto) {
-//    entityValidationService.validatePrescription(searchDto.getPrescriptionId());
-//    Predicate predicate = getPrescriptionProcedurePredicate(searchDto);
-//    Pageable pageable = getPageable(searchDto, PrescriptionProcedureSortKey.sortKeyMap);
-//
-//    final QPrescriptionProcedure pad = QPrescriptionProcedure.prescriptionProcedure;
-//    final QPrescription p = new QPrescription("p");
-//    final JPAQuery<PrescriptionProcedure> query = new JPAQuery<>(entityManager);
-//    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionProcedure.class));
-//    var prescriptionProcedureList = querydsl.applySorting(pageable.getSort(), query).from(pad)
-//        .leftJoin(pad.prescription, p)
-//        .where(predicate)
-//        .fetch();
-//
-//    List<PrescriptionProcedureDto> resultList = prescriptionProcedureList.stream()
-//        .map(prescriptionProcedure -> mapPrescriptionProcedureDto(prescriptionProcedure))
-//        .collect(Collectors.toList());
-//
-//    return new PageImpl<>(resultList, pageable, query.fetchCount());
-//  }
+  private List<PrescriptionTemplateProcedure> getPrescriptionTemplateProcedureList(String prescriptionTemplateId) {
+    final QPrescriptionTemplateProcedure ppro = QPrescriptionTemplateProcedure.prescriptionTemplateProcedure;
+    final JPAQuery<PrescriptionTemplateProcedure> procedureQuery = new JPAQuery<>(entityManager);
+    return procedureQuery.from(ppro)
+        .where(ppro.enabled.eq(true)
+            .and(ppro.prescriptionTemplateId.eq(prescriptionTemplateId)))
+        .fetch();
+  }
 }

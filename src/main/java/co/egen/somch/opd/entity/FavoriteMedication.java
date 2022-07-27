@@ -30,12 +30,6 @@ public class FavoriteMedication extends Auditable {
   @Enumerated(EnumType.STRING)
   private MedicationType medicationType;
 
-  @Column(name = "item_id")
-  private String itemId;//lookup
-
-  @Column(name = "item_name", length = 500)
-  private String itemName;//lookup
-
   @Column(name = "doctor_id")
   private String doctorId;
 
@@ -57,11 +51,11 @@ public class FavoriteMedication extends Auditable {
   @Column(name = "generic_name")
   private String genericName;
 
-	@Column(name = "brand_id")
-	private String brandId;
+  @Column(name = "medicine_id")
+  private String medicineId;
 
-	@Column(name = "brand_name")
-	private String brandName;
+  @Column(name = "medicine_name")
+  private String medicineName;
 
   @Column(name = "route_id")
   private String routeId;
@@ -69,10 +63,7 @@ public class FavoriteMedication extends Auditable {
   @Column(name = "route_name")
   private String routeName;
 
-  @Column(name = "continue_indicator")
-  private Boolean continueIndicator;
-
-  @Column(name = "detail_note",length = 2000)
+  @Column(name = "detail_note",length = 5000)
   private String detailNote;
 
   @Column(name = "medication_sequence")

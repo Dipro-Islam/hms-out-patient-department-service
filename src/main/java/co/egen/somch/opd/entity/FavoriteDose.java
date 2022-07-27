@@ -43,8 +43,8 @@ public class FavoriteDose extends Auditable {
   @Column(name = "duration_unit_name")
   private String durationUnitName; //lookup
 
-  @Column(name = "item_quantity")
-  private Double itemQuantity;
+  @Column(name = "total_medicine_quantity")
+  private Double totalMedicineQuantity;
 
   @Column(name = "instruction_id")
   private String instructionId; //lookup
@@ -63,6 +63,9 @@ public class FavoriteDose extends Auditable {
 
   @Column(name = "reference_id")
   private String referenceId;
+
+  @Column(name = "continue_indicator")
+  private Boolean continueIndicator;
 
   @OneToMany(mappedBy = "favoriteDose", fetch = FetchType.LAZY)
   private List<FavoriteMedicationDose> favoriteMedicationDoseList;

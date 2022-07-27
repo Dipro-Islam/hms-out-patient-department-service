@@ -106,6 +106,9 @@ public class PrescriptionController {
   public ResponseEntity<ApiResponse<PrescriptionDto>> getOnePrescription(@RequestBody PrescriptionSearchDto searchDto) {
     try {
       return responseFactory.getResponse(prescriptionService.getOnePrescription(searchDto));
+    } catch (NotFoundException e) {
+      log.warn("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
     } catch (Exception e) {
       log.error("Error in getting prescription {}", e.getMessage());
       return responseFactory.errorResponse("Error");

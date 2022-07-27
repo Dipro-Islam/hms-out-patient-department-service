@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.*;
+import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationRequestResponseDto;
 import co.egen.somch.opd.controller.request_dto.*;
 import co.egen.somch.opd.controller.response_dto.EhrResponseDto;
 import co.egen.somch.opd.enums.RequestedPrescriptionDetailEnum;

@@ -261,6 +261,6 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "prescriptionId": "621cdf9e-33d1-42cd-bcf7-aecf454c7fed"
+  "prescriptionId": "0425af28-acc7-45c6-b3a9-49a68efceadf"
 }
 
