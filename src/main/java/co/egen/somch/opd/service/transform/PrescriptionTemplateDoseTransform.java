@@ -1,18 +1,14 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.common.dto.opd_service.PrescriptionDoseDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionTemplateDoseDto;
-import co.egen.somch.opd.entity.Prescription;
-import co.egen.somch.opd.entity.PrescriptionDose;
 import co.egen.somch.opd.entity.PrescriptionTemplate;
 import co.egen.somch.opd.entity.PrescriptionTemplateDose;
 
 public class PrescriptionTemplateDoseTransform {
-  public static PrescriptionTemplateDose mapPrescriptionTemplateDose(PrescriptionTemplate prescription, PrescriptionTemplateDoseDto doseDto) {
-    return PrescriptionDose.builder()
-        .prescription(prescription)
-        .prescriptionId(prescription.getId())
-        .prescriptionNcId(prescription.getPrescriptionNcId())
+  public static PrescriptionTemplateDose mapPrescriptionTemplateDose(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateDoseDto doseDto) {
+    return PrescriptionTemplateDose.builder()
+        .prescriptionTemplate(prescriptionTemplate)
+        .prescriptionTemplateId(prescriptionTemplate.getId())
         .prescribedById(doseDto.getPrescribedById())
         .prescribedByName(doseDto.getPrescribedByName())
         .patientId(doseDto.getPatientId())
@@ -37,10 +33,9 @@ public class PrescriptionTemplateDoseTransform {
   }
 
   public static PrescriptionTemplateDoseDto mapPrescriptionTemplateDoseDto(PrescriptionTemplateDose dose) {
-    return PrescriptionDoseDto.builder()
+    return PrescriptionTemplateDoseDto.builder()
         .id(dose.getId())
-        .prescriptionId(dose.getPrescriptionId())
-        .prescriptionNcId(dose.getPrescriptionNcId())
+        .prescriptionTemplateId(dose.getPrescriptionTemplateId())
         .prescribedById(dose.getPrescribedById())
         .prescribedByName(dose.getPrescribedByName())
         .patientId(dose.getPatientId())
