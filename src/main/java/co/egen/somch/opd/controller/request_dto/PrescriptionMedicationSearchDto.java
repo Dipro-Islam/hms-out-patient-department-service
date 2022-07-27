@@ -18,6 +18,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PrescriptionMedicationSearchDto extends SearchDto {
+  private String id;
   private String prescriptionNcId;
   private List<String> prescriptionNcIdList;
   private String prescriptionId;
@@ -25,15 +26,14 @@ public class PrescriptionMedicationSearchDto extends SearchDto {
   private String patientRegId;
   private List<String> patientRegIdList;
   private String admissionId;
-  private String itemId;
-  private String itemName;
-  private String opdLookupDetailNcId; //lookupDetail
   private String medicinePackTypeId;
   private String medicinePackTypeName;
   private String genericId;
   private String genericName;
-  private String brandId;
-  private String brandName;
+  private String medicineId;
+  private String medicineName;
+  private String replaceMedicineId;
+  private String replaceMedicineName;
   private String routeId;
   private String routeName;
   private Boolean continueIndicator;

@@ -2,7 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDoseDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionMedicationDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionMedicationRequestResponseDto;
+import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationRequestResponseDto;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.PrescriptionMedicationSearchDto;
 import co.egen.somch.opd.entity.*;

@@ -104,6 +104,9 @@ public class PrescriptionTemplateController {
   public ResponseEntity<ApiResponse<PrescriptionTemplateDto>> getOnePrescriptionTemplate(@RequestBody PrescriptionTemplateSearchDto searchDto) {
     try {
       return responseFactory.getResponse(prescriptionTemplateService.getOnePrescriptionTemplate(searchDto));
+    } catch (NotFoundException e) {
+      log.warn("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
     } catch (Exception e) {
       log.error("Error in getting prescription template {}", e.getMessage());
       return responseFactory.errorResponse("Error");

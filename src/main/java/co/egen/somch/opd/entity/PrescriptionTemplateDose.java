@@ -53,9 +53,6 @@ public class PrescriptionTemplateDose extends Auditable {
   @Column(name = "dosage_name")
   private String dosageName;
 
-  @Column(name = "opd_lookup_detail_nc_id")
-  private String opdLookupDetailNcId; //lookupDetail
-
   @Column(name = "dosage_quantity")
   private String dosageQuantity;
 
@@ -68,8 +65,8 @@ public class PrescriptionTemplateDose extends Auditable {
   @Column(name = "duration_unit_name")
   private String durationUnitName; //lookup
 
-  @Column(name = "item_quantity")
-  private Double itemQuantity;
+  @Column(name = "total_medicine_quantity")
+  private Double totalMedicineQuantity;
 
   @Column(name = "instruction_id")
   private String instructionId; //lookup

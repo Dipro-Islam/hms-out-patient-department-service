@@ -1,6 +1,6 @@
 package co.egen.somch.opd.controller;
 
-import co.egen.somch.common.dto.opd_service.FavoriteMedicationRequestResponseDto;
+import co.egen.somch.common.dto.opd_service.request_response.FavoriteMedicationRequestResponseDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;

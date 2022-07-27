@@ -7,16 +7,14 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
-import co.egen.somch.opd.entity.Prescription;
-import co.egen.somch.opd.entity.QAppointment;
-import co.egen.somch.opd.entity.QPrescription;
-import co.egen.somch.opd.entity.QTicket;
+import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.*;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionSortKey;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
+import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.AllArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
@@ -100,7 +98,17 @@ public class PrescriptionService {
   public void disablePrescription(String id) {
     Prescription prescription = entityValidationService.validatePrescription(id);
     if (Objects.nonNull(prescription)) {
-      prescription.setEnabled(false);
+      disablePrescription(prescription);
+      disablePrescriptionAdviceList(prescription);
+      disablePrescriptionVitalList(prescription);
+      disablePrescriptionAllergyList(prescription);
+      disablePrescriptionChiefComplaintList(prescription);
+      disablePrescriptionChronicDiseaseList(prescription);
+      disablePrescriptionDiagnosisList(prescription);
+      disablePrescriptionInvestigationList(prescription);
+      disablePrescriptionPastHistoryList(prescription);
+      disablePrescriptionProcedureList(prescription);
+      disablePrescriptionMedicationDoseList(prescription);
     }
   }
 
@@ -279,7 +287,7 @@ public class PrescriptionService {
       prescriptionMedicationService.savePrescriptionMedication(prescription, prescriptionDto.getPrescriptionMedicationRequestResponseDtoList());
     }
   }
-  
+
   private PrescriptionDto prepareResponsePrescriptionDto(String prescriptionId, Prescription prescription) {
     PrescriptionDto prescriptionDto = mapPrescriptionDto(prescription);
     prescriptionDto.setPrescriptionAdviceDtoList(prescriptionAdviceService.prescriptionAdviceDtoListByPrescriptionId(prescriptionId));
@@ -293,5 +301,136 @@ public class PrescriptionService {
     prescriptionDto.setPrescriptionProcedureDtoList(prescriptionProcedureService.prescriptionProcedureDtoListByPrescriptionId(prescriptionId));
     prescriptionDto.setPrescriptionMedicationRequestResponseDtoList(prescriptionMedicationService.prescriptionMedicationDoseDtoByPrescriptionId(prescriptionId));
     return prescriptionDto;
+  }
+
+  private void disablePrescriptionChronicDiseaseList(Prescription prescription) {
+    final QPrescriptionChronicDisease pinv = QPrescriptionChronicDisease.prescriptionChronicDisease;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(pinv)
+        .set(pinv.enabled, false)
+        .set(pinv.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(pinv.lastModifiedDate, LocalDateTime.now())
+        .where(pinv.prescriptionId.eq(prescription.getId()))
+        .execute();
+  }
+
+  private void disablePrescriptionAllergyList(Prescription prescription) {
+    final QPrescriptionAllergy pinv = QPrescriptionAllergy.prescriptionAllergy;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(pinv)
+        .set(pinv.enabled, false)
+        .set(pinv.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(pinv.lastModifiedDate, LocalDateTime.now())
+        .where(pinv.prescriptionId.eq(prescription.getId()))
+        .execute();
+  }
+
+  private void disablePrescriptionVitalList(Prescription prescription) {
+    final QPrescriptionVital pinv = QPrescriptionVital.prescriptionVital;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(pinv)
+        .set(pinv.enabled, false)
+        .set(pinv.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(pinv.lastModifiedDate, LocalDateTime.now())
+        .where(pinv.prescriptionId.eq(prescription.getId()))
+        .execute();
+  }
+
+  private void disablePrescriptionMedicationDoseList(Prescription prescription) {
+    final QPrescriptionMedication m = QPrescriptionMedication.prescriptionMedication;
+    final QPrescriptionMedicationDose md = QPrescriptionMedicationDose.prescriptionMedicationDose;
+    final QPrescriptionDose d = QPrescriptionDose.prescriptionDose;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(m)
+        .set(m.enabled, false)
+        .set(m.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(m.lastModifiedDate, LocalDateTime.now())
+        .where(m.prescriptionId.eq(prescription.getId()))
+        .execute();
+
+    jpaQueryFactory.update(md)
+        .set(md.enabled, false)
+        .set(md.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(md.lastModifiedDate, LocalDateTime.now())
+        .where(md.prescriptionId.eq(prescription.getId()))
+        .execute();
+
+    jpaQueryFactory.update(d)
+        .set(d.enabled, false)
+        .set(d.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(d.lastModifiedDate, LocalDateTime.now())
+        .where(d.prescriptionId.eq(prescription.getId()))
+        .execute();
+  }
+
+  private void disablePrescriptionInvestigationList(Prescription prescription) {
+    final QPrescriptionInvestigation pinv = QPrescriptionInvestigation.prescriptionInvestigation;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(pinv)
+        .set(pinv.enabled, false)
+        .set(pinv.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(pinv.lastModifiedDate, LocalDateTime.now())
+        .where(pinv.prescriptionId.eq(prescription.getId()))
+        .execute();
+  }
+
+  private void disablePrescriptionPastHistoryList(Prescription prescription) {
+    final QPrescriptionPastHistory phis = QPrescriptionPastHistory.prescriptionPastHistory;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(phis)
+        .set(phis.enabled, false)
+        .set(phis.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(phis.lastModifiedDate, LocalDateTime.now())
+        .where(phis.prescriptionId.eq(prescription.getId()))
+        .execute();
+  }
+
+  private void disablePrescriptionProcedureList(Prescription prescription) {
+    final QPrescriptionProcedure ppro = QPrescriptionProcedure.prescriptionProcedure;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(ppro)
+        .set(ppro.enabled, false)
+        .set(ppro.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(ppro.lastModifiedDate, LocalDateTime.now())
+        .where(ppro.prescriptionId.eq(prescription.getId()))
+        .execute();
+  }
+
+  private void disablePrescriptionChiefComplaintList(Prescription prescription) {
+    final QPrescriptionChiefComplaint pcom = QPrescriptionChiefComplaint.prescriptionChiefComplaint;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(pcom)
+        .set(pcom.enabled, false)
+        .set(pcom.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(pcom.lastModifiedDate, LocalDateTime.now())
+        .where(pcom.prescriptionId.eq(prescription.getId()))
+        .execute();
+  }
+
+  private void disablePrescriptionAdviceList(Prescription prescription) {
+    final QPrescriptionAdvice pad = QPrescriptionAdvice.prescriptionAdvice;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(pad)
+        .set(pad.enabled, false)
+        .set(pad.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(pad.lastModifiedDate, LocalDateTime.now())
+        .where(pad.prescriptionId.eq(prescription.getId()))
+        .execute();
+  }
+
+  private void disablePrescriptionDiagnosisList(Prescription prescription) {
+    final QPrescriptionDiagnosis pdia = QPrescriptionDiagnosis.prescriptionDiagnosis;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(pdia)
+        .set(pdia.enabled, false)
+        .set(pdia.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(pdia.lastModifiedDate, LocalDateTime.now())
+        .where(pdia.prescriptionId.eq(prescription.getId()))
+        .execute();
+  }
+
+  private void disablePrescription(Prescription prescription) {
+    prescription.setEnabled(false);
+    prescriptionRepository.save(prescription);
   }
 }

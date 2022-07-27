@@ -17,6 +17,7 @@ public class PrescriptionTemplateMedicationDoseTransform {
         .prescriptionTemplateDose(dose)
         .prescriptionTemplateMedication(medication)
         .referenceId(medication.getReferenceId())
+        .prescriptionTemplateId(medication.getPrescriptionTemplateId())
         .build();
   }
 
@@ -28,6 +29,7 @@ public class PrescriptionTemplateMedicationDoseTransform {
         .prescriptionTemplateMedicationId(medicationDose.getPrescriptionTemplateMedicationId())
         .prescriptionTemplateDoseDto(mapPrescriptionTemplateDoseDto(medicationDose.getPrescriptionTemplateDose()))
         .referenceId(medicationDose.getReferenceId())
+        .prescriptionTemplateId(medicationDose.getPrescriptionTemplateId())
         .build();
   }
 

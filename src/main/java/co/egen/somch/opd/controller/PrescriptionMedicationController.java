@@ -1,7 +1,6 @@
 package co.egen.somch.opd.controller;
 
-import co.egen.somch.common.dto.opd_service.PrescriptionMedicationDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionMedicationRequestResponseDto;
+import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationRequestResponseDto;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PrescriptionMedicationSearchDto;

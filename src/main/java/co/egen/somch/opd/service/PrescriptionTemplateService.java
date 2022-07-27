@@ -4,14 +4,14 @@ import co.egen.somch.common.dto.opd_service.PrescriptionTemplateDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTemplateSearchDto;
-import co.egen.somch.opd.entity.PrescriptionTemplate;
-import co.egen.somch.opd.entity.QPrescriptionTemplate;
+import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.*;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionTemplateSortKey;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
+import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.AllArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
@@ -24,6 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -39,7 +40,6 @@ import static co.egen.somch.opd.service.transform.PrescriptionTemplatePastHistor
 import static co.egen.somch.opd.service.transform.PrescriptionTemplateProcedureTransform.mapPrescriptionTemplateProcedureList;
 import static co.egen.somch.opd.service.transform.PrescriptionTemplateTransform.mapPrescriptionTemplate;
 import static co.egen.somch.opd.service.transform.PrescriptionTemplateTransform.mapPrescriptionTemplateDto;
-
 
 @Service
 @AllArgsConstructor
@@ -85,23 +85,23 @@ public class PrescriptionTemplateService {
   public void disablePrescriptionTemplate(String id) {
     PrescriptionTemplate prescriptionTemplate = entityValidationService.validatePrescriptionTemplate(id);
     if (Objects.nonNull(prescriptionTemplate)) {
-      prescriptionTemplate.setEnabled(false);
-      prescriptionTemplateRepository.save(prescriptionTemplate);
+      disablePrescriptionTemplate(prescriptionTemplate);
+      disablePrescriptionTemplateDiagnosisList(prescriptionTemplate);
+      disablePrescriptionTemplateAdviceList(prescriptionTemplate);
+      disablePrescriptionTemplateChiefComplaintList(prescriptionTemplate);
+      disablePrescriptionTemplateProcedureList(prescriptionTemplate);
+      disablePrescriptionTemplatePastHistoryList(prescriptionTemplate);
+      disablePrescriptionTemplateInvestigationList(prescriptionTemplate);
+      disablePrescriptionTemplateMedicationDoseList(prescriptionTemplate);
     }
   }
 
   public PrescriptionTemplateDto getPrescriptionTemplateById(String id) {
-    entityValidationService.validatePrescriptionTemplate(id);
-
-    final QPrescriptionTemplate ts = QPrescriptionTemplate.prescriptionTemplate;
-    final JPAQuery<PrescriptionTemplate> query = new JPAQuery<>(entityManager);
-
-    var prescriptionTemplate = query.from(ts)
-        .where(ts.enabled.eq(true)
-            .and(ts.id.eq(id)))
-        .fetchFirst();
-
-    return mapPrescriptionTemplateDto(prescriptionTemplate);
+    PrescriptionTemplate prescriptionTemplate = entityValidationService.validatePrescriptionTemplate(id);
+    if (Objects.nonNull(prescriptionTemplate) && prescriptionTemplate.getEnabled()) {
+      return mapPrescriptionTemplateDto(prescriptionTemplate);
+    }
+    throw new NotFoundException("Invalid request data.");
   }
 
   public Page<PrescriptionTemplateDto> searchPrescriptionTemplatePage(PrescriptionTemplateSearchDto searchDto) {
@@ -154,7 +154,10 @@ public class PrescriptionTemplateService {
       throw new NotFoundException("Invalid request data.");
     }
     PrescriptionTemplate prescriptionTemplate = entityValidationService.validatePrescriptionTemplate(searchDto.getId());
-    return prepareResponsePrescriptionTemplateDto(prescriptionTemplate.getId(), prescriptionTemplate);
+    if (Objects.nonNull(prescriptionTemplate) && prescriptionTemplate.getEnabled()) {
+      return prepareResponsePrescriptionTemplateDto(prescriptionTemplate.getId(), prescriptionTemplate);
+    }
+    throw new NotFoundException("Invalid request data.");
   }
 
   private PrescriptionTemplateDto prepareResponsePrescriptionTemplateDto(String prescriptionTemplateId, PrescriptionTemplate prescriptionTemplate) {
@@ -191,5 +194,103 @@ public class PrescriptionTemplateService {
     if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateMedicationRequestResponseDtoList())) {
       prescriptionTemplateMedicationService.savePrescriptionTemplateMedication(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateMedicationRequestResponseDtoList());
     }
+  }
+
+  private void disablePrescriptionTemplateMedicationDoseList(PrescriptionTemplate prescriptionTemplate) {
+    final QPrescriptionTemplateMedication m = QPrescriptionTemplateMedication.prescriptionTemplateMedication;
+    final QPrescriptionTemplateMedicationDose md = QPrescriptionTemplateMedicationDose.prescriptionTemplateMedicationDose;
+    final QPrescriptionTemplateDose d = QPrescriptionTemplateDose.prescriptionTemplateDose;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(m)
+        .set(m.enabled, false)
+        .set(m.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(m.lastModifiedDate, LocalDateTime.now())
+        .where(m.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
+        .execute();
+
+    jpaQueryFactory.update(md)
+        .set(md.enabled, false)
+        .set(md.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(md.lastModifiedDate, LocalDateTime.now())
+        .where(md.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
+        .execute();
+
+    jpaQueryFactory.update(d)
+        .set(d.enabled, false)
+        .set(d.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(d.lastModifiedDate, LocalDateTime.now())
+        .where(d.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
+        .execute();
+  }
+
+  private void disablePrescriptionTemplateInvestigationList(PrescriptionTemplate prescriptionTemplate) {
+    final QPrescriptionTemplateInvestigation pinv = QPrescriptionTemplateInvestigation.prescriptionTemplateInvestigation;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(pinv)
+        .set(pinv.enabled, false)
+        .set(pinv.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(pinv.lastModifiedDate, LocalDateTime.now())
+        .where(pinv.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
+        .execute();
+  }
+
+  private void disablePrescriptionTemplatePastHistoryList(PrescriptionTemplate prescriptionTemplate) {
+    final QPrescriptionTemplatePastHistory phis = QPrescriptionTemplatePastHistory.prescriptionTemplatePastHistory;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(phis)
+        .set(phis.enabled, false)
+        .set(phis.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(phis.lastModifiedDate, LocalDateTime.now())
+        .where(phis.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
+        .execute();
+  }
+
+  private void disablePrescriptionTemplateProcedureList(PrescriptionTemplate prescriptionTemplate) {
+    final QPrescriptionTemplateProcedure ppro = QPrescriptionTemplateProcedure.prescriptionTemplateProcedure;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(ppro)
+        .set(ppro.enabled, false)
+        .set(ppro.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(ppro.lastModifiedDate, LocalDateTime.now())
+        .where(ppro.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
+        .execute();
+  }
+
+  private void disablePrescriptionTemplateChiefComplaintList(PrescriptionTemplate prescriptionTemplate) {
+    final QPrescriptionTemplateChiefComplaint pcom = QPrescriptionTemplateChiefComplaint.prescriptionTemplateChiefComplaint;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(pcom)
+        .set(pcom.enabled, false)
+        .set(pcom.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(pcom.lastModifiedDate, LocalDateTime.now())
+        .where(pcom.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
+        .execute();
+  }
+
+  private void disablePrescriptionTemplateAdviceList(PrescriptionTemplate prescriptionTemplate) {
+    final QPrescriptionTemplateAdvice pad = QPrescriptionTemplateAdvice.prescriptionTemplateAdvice;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(pad)
+        .set(pad.enabled, false)
+        .set(pad.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(pad.lastModifiedDate, LocalDateTime.now())
+        .where(pad.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
+        .execute();
+  }
+
+  private void disablePrescriptionTemplateDiagnosisList(PrescriptionTemplate prescriptionTemplate) {
+    final QPrescriptionTemplateDiagnosis pdia = QPrescriptionTemplateDiagnosis.prescriptionTemplateDiagnosis;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(pdia)
+        .set(pdia.enabled, false)
+        .set(pdia.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(pdia.lastModifiedDate, LocalDateTime.now())
+        .where(pdia.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
+        .execute();
+  }
+
+  private void disablePrescriptionTemplate(PrescriptionTemplate prescriptionTemplate) {
+    prescriptionTemplate.setEnabled(false);
+    prescriptionTemplateRepository.save(prescriptionTemplate);
   }
 }

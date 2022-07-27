@@ -53,7 +53,7 @@ public class PrescriptionMedicationDoseService {
         .fetch();
 
     if (!CollectionUtils.isEmpty(prescriptionMedicationDoseList)) {
-      return mapPrescriptionMedicationDoseDtoList(prescriptionMedicationDoseList, prescriptionDto);
+      return mapPrescriptionMedicationDoseDtoList(prescriptionMedicationDoseList);
     }
     return Collections.EMPTY_LIST;
   }

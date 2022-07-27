@@ -2,7 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionTemplateDoseDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionTemplateMedicationDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionTemplateMedicationRequestResponseDto;
+import co.egen.somch.common.dto.opd_service.request_response.PrescriptionTemplateMedicationRequestResponseDto;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.PrescriptionTemplateDoseRepository;
@@ -52,16 +52,23 @@ public class PrescriptionTemplateMedicationService {
   }
 
   public List<PrescriptionTemplateMedicationRequestResponseDto> prescriptionTemplateMedicationDtoListByPrescriptionTemplateId(String prescriptionTemplateId) {
+    List<PrescriptionTemplateMedicationDose> prescriptionTemplateMedicationList = getPrescriptionTemplateMedicationDoseList(prescriptionTemplateId);
+    return getPrescriptionMedicationRequestResponseDtoList(prescriptionTemplateMedicationList);
+  }
+
+  private List<PrescriptionTemplateMedicationDose> getPrescriptionTemplateMedicationDoseList(String prescriptionTemplateId) {
     final QPrescriptionTemplateMedication m = QPrescriptionTemplateMedication.prescriptionTemplateMedication;
     final QPrescriptionTemplateMedicationDose md = QPrescriptionTemplateMedicationDose.prescriptionTemplateMedicationDose;
     final QPrescriptionTemplateDose d = QPrescriptionTemplateDose.prescriptionTemplateDose;
     final JPAQuery<PrescriptionTemplateMedicationDose> query = new JPAQuery<>(entityManager);
-    var prescriptionTemplateMedicationDtoList = query.from(md)
+    return query.from(md)
         .leftJoin(md.prescriptionTemplateMedication, m).fetchJoin()
         .leftJoin(md.prescriptionTemplateDose, d).fetchJoin()
-        .where(m.prescriptionTemplateId.eq(prescriptionTemplateId))
+        .where(m.prescriptionTemplateId.eq(prescriptionTemplateId)
+            .and(md.enabled.eq(true))
+            .and(m.enabled.eq(true))
+            .and(d.enabled.eq(true)))
         .fetch();
-    return getPrescriptionMedicationRequestResponseDtoList(prescriptionTemplateMedicationDtoList);
   }
 
   private PrescriptionTemplateMedicationRequestResponseDto preparePrescriptionTemplateMedicationRequestResponseDtoWithMultipleMedication(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateMedicationDto> prescriptionTemplateMedicationDtoList, List<PrescriptionTemplateDoseDto> prescriptionTemplateDoseDtoList) {

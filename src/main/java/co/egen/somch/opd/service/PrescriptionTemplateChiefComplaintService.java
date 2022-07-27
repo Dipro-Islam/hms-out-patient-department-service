@@ -22,12 +22,7 @@ public class PrescriptionTemplateChiefComplaintService {
   private final EntityManager entityManager;
 
   public List<PrescriptionTemplateChiefComplaintDto> prescriptionTemplateChiefComplaintDtoListByPrescriptionId(String prescriptionTemplateId) {
-    final QPrescriptionTemplateChiefComplaint pcom = QPrescriptionTemplateChiefComplaint.prescriptionTemplateChiefComplaint;
-    final JPAQuery<PrescriptionTemplateChiefComplaint> complaintQuery = new JPAQuery<>(entityManager);
-    var prescriptionTemplateChiefComplaintList = complaintQuery.from(pcom)
-        .where(pcom.enabled.eq(true)
-            .and(pcom.prescriptionTemplateId.eq(prescriptionTemplateId)))
-        .fetch();
+    List<PrescriptionTemplateChiefComplaint> prescriptionTemplateChiefComplaintList = getPrescriptionTemplateChiefComplaintList(prescriptionTemplateId);
 
     if (!CollectionUtils.isEmpty(prescriptionTemplateChiefComplaintList)) {
       return mapPrescriptionTemplateChiefComplaintDtoList(prescriptionTemplateChiefComplaintList);
@@ -35,43 +30,12 @@ public class PrescriptionTemplateChiefComplaintService {
     return Collections.EMPTY_LIST;
   }
 
-//  public Page<PrescriptionChiefComplaintDto> searchPrescriptionChiefComplaintList(PrescriptionChiefComplaintSearchDto searchDto) {
-//    entityValidationService.validatePrescription(searchDto.getPrescriptionId());
-//    Predicate predicate = getPrescriptionChiefComplaintPredicate(searchDto);
-//
-//    final QPrescriptionChiefComplaint pad = QPrescriptionChiefComplaint.prescriptionChiefComplaint;
-//    final QPrescription p = new QPrescription("p");
-//    final JPAQuery<PrescriptionChiefComplaint> query = new JPAQuery<>(entityManager);
-//    var prescriptionChiefComplaintList = query.from(pad)
-//        .leftJoin(pad.prescription, p)
-//        .where(predicate)
-//        .fetch();
-//
-//    List<PrescriptionChiefComplaintDto> resultList = prescriptionChiefComplaintList.stream()
-//        .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(prescriptionChiefComplaint))
-//        .collect(Collectors.toList());
-//
-//    return new PageImpl<>(resultList);
-//  }
-//
-//  public Page<PrescriptionChiefComplaintDto> searchPrescriptionChiefComplaintPage(PrescriptionChiefComplaintSearchDto searchDto) {
-//    entityValidationService.validatePrescription(searchDto.getPrescriptionId());
-//    Predicate predicate = getPrescriptionChiefComplaintPredicate(searchDto);
-//    Pageable pageable = getPageable(searchDto, PrescriptionChiefComplaintSortKey.sortKeyMap);
-//
-//    final QPrescriptionChiefComplaint pad = QPrescriptionChiefComplaint.prescriptionChiefComplaint;
-//    final QPrescription p = new QPrescription("p");
-//    final JPAQuery<PrescriptionChiefComplaint> query = new JPAQuery<>(entityManager);
-//    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionChiefComplaint.class));
-//    var prescriptionChiefComplaintList = querydsl.applySorting(pageable.getSort(), query).from(pad)
-//        .leftJoin(pad.prescription, p)
-//        .where(predicate)
-//        .fetch();
-//
-//    List<PrescriptionChiefComplaintDto> resultList = prescriptionChiefComplaintList.stream()
-//        .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(prescriptionChiefComplaint))
-//        .collect(Collectors.toList());
-//
-//    return new PageImpl<>(resultList, pageable, query.fetchCount());
-//  }
+  private List<PrescriptionTemplateChiefComplaint> getPrescriptionTemplateChiefComplaintList(String prescriptionTemplateId) {
+    final QPrescriptionTemplateChiefComplaint pcom = QPrescriptionTemplateChiefComplaint.prescriptionTemplateChiefComplaint;
+    final JPAQuery<PrescriptionTemplateChiefComplaint> complaintQuery = new JPAQuery<>(entityManager);
+    return complaintQuery.from(pcom)
+        .where(pcom.enabled.eq(true)
+            .and(pcom.prescriptionTemplateId.eq(prescriptionTemplateId)))
+        .fetch();
+  }
 }

@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.*;
+import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationRequestResponseDto;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.opd_service.HeightType;
@@ -187,8 +188,8 @@ public class PrescriptionReportService {
           if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getMedicinePackTypeName())) {
             medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getMedicinePackTypeName() + " ";
           }
-          if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getBrandName())) {
-            medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getBrandName() + " ";
+          if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getMedicineName())) {
+            medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getMedicineName() + " ";
           }
           if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getGenericName())) {
             medication = medication + "(" + obj.getPrescriptionMedicationDtoList().get(0).getGenericName() + ") ";
@@ -226,8 +227,8 @@ public class PrescriptionReportService {
             if (Objects.nonNull(prescriptionMedicationDto.getMedicinePackTypeName())) {
               medication = medication + prescriptionMedicationDto.getMedicinePackTypeName() + " ";
             }
-            if (Objects.nonNull(prescriptionMedicationDto.getBrandName())) {
-              medication = medication + prescriptionMedicationDto.getBrandName() + " ";
+            if (Objects.nonNull(prescriptionMedicationDto.getMedicineName())) {
+              medication = medication + prescriptionMedicationDto.getMedicineName() + " ";
             }
             if (Objects.nonNull(prescriptionMedicationDto.getGenericName())) {
               medication = medication + "(" + prescriptionMedicationDto.getGenericName() + ") ";
@@ -265,8 +266,8 @@ public class PrescriptionReportService {
           if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getMedicinePackTypeName())) {
             medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getMedicinePackTypeName() + " ";
           }
-          if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getBrandName())) {
-            medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getBrandName() + " ";
+          if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getMedicineName())) {
+            medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getMedicineName() + " ";
           }
           if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getGenericName())) {
             medication = medication + "(" + obj.getPrescriptionMedicationDtoList().get(0).getGenericName() + ") ";
