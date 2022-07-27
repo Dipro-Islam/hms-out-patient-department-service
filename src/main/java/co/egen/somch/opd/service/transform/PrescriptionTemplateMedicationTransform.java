@@ -5,11 +5,10 @@ import co.egen.somch.opd.entity.PrescriptionTemplate;
 import co.egen.somch.opd.entity.PrescriptionTemplateMedication;
 
 public class PrescriptionTemplateMedicationTransform {
-  public static PrescriptionTemplateMedication mapPrescriptionTemplateMedication(PrescriptionTemplate prescription, PrescriptionTemplateMedicationDto medicationDto) {
+  public static PrescriptionTemplateMedication mapPrescriptionTemplateMedication(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateMedicationDto medicationDto) {
     return PrescriptionTemplateMedication.builder()
-        .prescription(prescription)
-        .prescriptionId(prescription.getId())
-        .prescriptionNcId(prescription.getPrescriptionNcId())
+        .prescriptionTemplate(prescriptionTemplate)
+        .prescriptionTemplateId(prescriptionTemplate.getId())
         .prescribedById(medicationDto.getPrescribedById())
         .prescribedByName(medicationDto.getPrescribedByName())
         .patientId(medicationDto.getPatientId())
@@ -30,16 +29,13 @@ public class PrescriptionTemplateMedicationTransform {
         .detailNote(medicationDto.getDetailNote())
         .medicationSequence(medicationDto.getMedicationSequence())
         .referenceId(medicationDto.getReferenceId())
-        .alternateBrandId(medicationDto.getAlternateBrandId())
-        .alternateBrandName(medicationDto.getAlternateBrandName())
         .build();
   }
 
   public static PrescriptionTemplateMedicationDto mapPrescriptionTemplateMedicationDto(PrescriptionTemplateMedication medication) {
     return PrescriptionTemplateMedicationDto.builder()
         .id(medication.getId())
-        .prescriptionId(medication.getPrescriptionId())
-        .prescriptionNcId(medication.getPrescriptionNcId())
+        .prescriptionTemplateId(medication.getPrescriptionTemplateId())
         .prescribedById(medication.getPrescribedById())
         .prescribedByName(medication.getPrescribedByName())
         .patientId(medication.getPatientId())
@@ -60,8 +56,6 @@ public class PrescriptionTemplateMedicationTransform {
         .detailNote(medication.getDetailNote())
         .medicationSequence(medication.getMedicationSequence())
         .referenceId(medication.getReferenceId())
-        .alternateBrandId(medication.getAlternateBrandId())
-        .alternateBrandName(medication.getAlternateBrandName())
         .createdDate(medication.getCreatedDate())
         .lastModifiedDate(medication.getLastModifiedDate())
         .build();
