@@ -188,18 +188,8 @@ public class PrescriptionTemplateService {
     if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateProcedureDtoList())) {
       prescriptionTemplateProcedureRepository.saveAll(mapPrescriptionTemplateProcedureList(prescriptionTemplate, prescriptionTemplateDto));
     }
-//    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionMedicationDoseDtoList())) {
-//      List<PrescriptionMedicationDoseDto> prescriptionMedicationDoseDtoList = prescriptionDto.getPrescriptionMedicationDoseDtoList();
-//      for (PrescriptionMedicationDoseDto prescriptionMedicationDoseDto : prescriptionMedicationDoseDtoList) {
-//        MedicationType medicationType = prescriptionMedicationDoseDto.getPrescriptionMedicationDto().getMedicationType();
-//        if (MedicationType.SINGLE_MEDICATION_SINGLE_DOSE.equals(medicationType)) {
-//          saveMedicationDoseWithSingleMedicationAndDose(prescription, prescriptionMedicationDoseDto);
-//        } else if (MedicationType.MULTI_MEDICATION_SINGLE_DOSE.equals(medicationType)) {
-//          saveMedicationDoseWithMultipleMedication(prescription, prescriptionMedicationDoseDtoList, prescriptionMedicationDoseDto.getPrescriptionMedicationDto());
-//        } else if (MedicationType.SINGLE_MEDICATION_MULTI_DOSE.equals(medicationType)) {
-//          saveMedicationDoseWithMultipleDose(prescription, prescriptionMedicationDoseDtoList, prescriptionMedicationDoseDto.getPrescriptionDoseDto());
-//        }
-//      }
-//    }
+    if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateMedicationRequestResponseDtoList())) {
+      prescriptionTemplateMedicationService.savePrescriptionTemplateMedication(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateMedicationRequestResponseDtoList());
+    }
   }
 }
