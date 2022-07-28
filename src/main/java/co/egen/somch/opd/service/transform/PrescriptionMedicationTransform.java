@@ -1,6 +1,8 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionMedicationDto;
+import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationReplaceDto;
+import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationReplaceRequestResponseDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionMedication;
 
@@ -67,5 +69,18 @@ public class PrescriptionMedicationTransform {
         .createdDate(medication.getCreatedDate())
         .lastModifiedDate(medication.getLastModifiedDate())
         .build();
+  }
+
+  public static PrescriptionMedicationReplaceDto mapPrescriptionMedicationReplaceRequestResponseDto(PrescriptionMedication medication) {
+    return PrescriptionMedicationReplaceDto.builder()
+            .medicationId(medication.getId())
+            .prescriptionId(medication.getPrescriptionId())
+            .prescriptionNcId(medication.getPrescriptionNcId())
+            .replaceMedicineId(medication.getReplaceMedicineId())
+            .replaceMedicineName(medication.getReplaceMedicineName())
+            .givenReplaceMedicineQuantity(medication.getGivenReplaceMedicineQuantity())
+            .givenMedicineQuantity(medication.getGivenMedicineQuantity())
+            .replaceMedicineGivenBy(medication.getReplaceMedicineGivenBy())
+            .build();
   }
 }
