@@ -1,0 +1,4 @@
+curl  http://116.68.206.155:9012/api/v1/authentication/authenticate -X POST -H "Content-Type: application/json" -d '{
+  "username": "system-admin-shaiful",
+  "password": "123456"
+}'

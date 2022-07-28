@@ -2,9 +2,12 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDoseDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionMedicationDto;
+import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationReplaceDto;
+import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationReplaceRequestResponseDto;
 import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationRequestResponseDto;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.PrescriptionMedicationSearchDto;
+import co.egen.somch.opd.controller.response_dto.PrescriptionMedicationQuantityDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.PrescriptionDoseRepository;
 import co.egen.somch.opd.repository.PrescriptionMedicationDoseRepository;
@@ -14,6 +17,7 @@ import co.egen.somch.opd.service.enums.PrescriptionMedicationSortKey;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
+import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -23,6 +27,7 @@ import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -33,8 +38,7 @@ import static co.egen.somch.opd.service.predicate.PrescriptionMedicationPredicat
 import static co.egen.somch.opd.service.transform.PrescriptionDoseTransform.mapPrescriptionDose;
 import static co.egen.somch.opd.service.transform.PrescriptionDoseTransform.mapPrescriptionDoseDto;
 import static co.egen.somch.opd.service.transform.PrescriptionMedicationDoseTransform.mapPrescriptionMedicationDose;
-import static co.egen.somch.opd.service.transform.PrescriptionMedicationTransform.mapPrescriptionMedication;
-import static co.egen.somch.opd.service.transform.PrescriptionMedicationTransform.mapPrescriptionMedicationDto;
+import static co.egen.somch.opd.service.transform.PrescriptionMedicationTransform.*;
 
 @Service
 @AllArgsConstructor
@@ -51,6 +55,10 @@ public class PrescriptionMedicationService {
       List<PrescriptionMedicationDto> prescriptionMedicationDtoList = prescriptionMedicationRequestDto.getPrescriptionMedicationDtoList();
       for (PrescriptionMedicationDto prescriptionMedicationDto : prescriptionMedicationDtoList) {
         prescriptionMedicationDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getUserId());
+        prescriptionMedicationDto.setGivenMedicineQuantity(0.0);
+        prescriptionMedicationDto.setReplaceMedicineId(null);
+        prescriptionMedicationDto.setReplaceMedicineName(null);
+        prescriptionMedicationDto.setGivenReplaceMedicineQuantity(0.0);
       }
       List<PrescriptionDoseDto> prescriptionDoseDtoList = prescriptionMedicationRequestDto.getPrescriptionDoseDtoList();
       if (prescriptionMedicationDtoList.size() == 1 && prescriptionDoseDtoList.size() == 1) {
@@ -111,6 +119,93 @@ public class PrescriptionMedicationService {
     return getPrescriptionMedicationRequestResponseDtoList(prescriptionMedicationDtoList);
   }
 
+  public List<PrescriptionMedicationQuantityDto> getPrescriptionMedicationQuantityByPrescriptionId(String id) {
+    final QPrescriptionMedication m = QPrescriptionMedication.prescriptionMedication;
+    final QPrescriptionMedicationDose md = QPrescriptionMedicationDose.prescriptionMedicationDose;
+    final QPrescriptionDose d = QPrescriptionDose.prescriptionDose;
+    final JPAQuery<PrescriptionMedicationDose> query = new JPAQuery<>(entityManager);
+    var prescriptionMedicationDoseDtoList = query.from(md)
+            .leftJoin(md.prescriptionMedication, m).fetchJoin()
+            .leftJoin(md.prescriptionDose, d).fetchJoin()
+            .where(m.prescriptionId.eq(id))
+            .fetch();
+    return getPrescriptionMedicationQuantityDtoList(prescriptionMedicationDoseDtoList);
+  }
+
+  public PrescriptionMedicationReplaceRequestResponseDto updatePrescriptionMedicationReplaceData(PrescriptionMedicationReplaceRequestResponseDto prescriptionMedicationReplaceRequestResponseDto) {
+    final QPrescriptionMedication m = QPrescriptionMedication.prescriptionMedication;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    for (PrescriptionMedicationReplaceDto prescriptionMedicationReplaceDto : prescriptionMedicationReplaceRequestResponseDto.getPrescriptionMedicationReplaceDtoList()) {
+      jpaQueryFactory.update(m)
+              .set(m.givenMedicineQuantity, prescriptionMedicationReplaceDto.getGivenMedicineQuantity())
+              .set(m.givenReplaceMedicineQuantity, prescriptionMedicationReplaceDto.getGivenReplaceMedicineQuantity())
+              .set(m.replaceMedicineId, prescriptionMedicationReplaceDto.getReplaceMedicineId())
+              .set(m.replaceMedicineName, prescriptionMedicationReplaceDto.getReplaceMedicineName())
+              .set(m.replaceMedicineGivenBy, prescriptionMedicationReplaceDto.getReplaceMedicineGivenBy())
+              .where(m.prescriptionId.eq(prescriptionMedicationReplaceDto.getMedicationId())
+                      .and(m.prescriptionId.eq(prescriptionMedicationReplaceDto.getPrescriptionId()))
+                      .and(m.enabled.eq(true)))
+              .execute();
+    }
+    List<String> medicationIdList = prescriptionMedicationReplaceRequestResponseDto.getPrescriptionMedicationReplaceDtoList().stream()
+            .map(prescriptionMedicationReplaceDto -> prescriptionMedicationReplaceDto.getMedicationId())
+            .collect(Collectors.toList());
+    final JPAQuery<PrescriptionMedication> query = new JPAQuery<>(entityManager);
+    var prescriptionMedicationDtoList = query.from(m)
+            .where(m.prescriptionId.eq(prescriptionMedicationReplaceRequestResponseDto.getPrescriptionMedicationReplaceDtoList().get(0).getPrescriptionId())
+                    .and(m.id.in(medicationIdList)))
+            .fetch();
+
+    List<PrescriptionMedicationReplaceDto> prescriptionMedicationReplaceDtoList = prescriptionMedicationDtoList.stream()
+            .map(prescriptionMedication -> mapPrescriptionMedicationReplaceRequestResponseDto(prescriptionMedication)).collect(Collectors.toList());
+
+    return PrescriptionMedicationReplaceRequestResponseDto.builder()
+            .prescriptionMedicationReplaceDtoList(prescriptionMedicationReplaceDtoList)
+            .build();
+  }
+
+  private List<PrescriptionMedicationQuantityDto> getPrescriptionMedicationQuantityDtoList(List<PrescriptionMedicationDose> prescriptionMedicationDoseList) {
+    sortMedicationDoseByMedicationSequence(prescriptionMedicationDoseList);
+    sortMedicationDoseByDoseSequence(prescriptionMedicationDoseList);
+    var referenceIdList = extractReferenceIdList(prescriptionMedicationDoseList);
+
+    List<PrescriptionMedicationQuantityDto> prescriptionMedicationQuantityDtoList = new ArrayList<>();
+    for (String referenceId : referenceIdList) {
+      List<PrescriptionMedicationDose> tempList = prescriptionMedicationDoseList.stream()
+              .filter(prescriptionMedicationDose -> prescriptionMedicationDose.getReferenceId().equals(referenceId))
+              .collect(Collectors.toList());
+      if (tempList.get(0).getPrescriptionMedication().getMedicationType().equals(SINGLE_MEDICATION_SINGLE_DOSE)) {
+        PrescriptionMedicationQuantityDto prescriptionMedicationQuantityDto = new PrescriptionMedicationQuantityDto();
+        List<PrescriptionDoseDto> prescriptionDoseDtoList = new ArrayList<>();
+        prescriptionDoseDtoList.add(mapPrescriptionDoseDto(tempList.get(0).getPrescriptionDose()));
+        prescriptionMedicationQuantityDto.setPrescriptionMedicationDto(mapPrescriptionMedicationDto(tempList.get(0).getPrescriptionMedication()));
+        prescriptionMedicationQuantityDto.setPrescriptionDoseDtoList(prescriptionDoseDtoList);
+        prescriptionMedicationQuantityDtoList.add(prescriptionMedicationQuantityDto);
+      } else if (tempList.get(0).getPrescriptionMedication().getMedicationType().equals(SINGLE_MEDICATION_MULTI_DOSE)) {
+        PrescriptionMedicationQuantityDto prescriptionMedicationQuantityDto = new PrescriptionMedicationQuantityDto();
+        List<PrescriptionDoseDto> prescriptionDoseDtoList = new ArrayList<>();
+        prescriptionDoseDtoList.addAll(tempList.stream()
+                .map(favoriteMedicationDose -> mapPrescriptionDoseDto(favoriteMedicationDose.getPrescriptionDose()))
+                .collect(Collectors.toList()));
+        prescriptionMedicationQuantityDto.setPrescriptionMedicationDto(mapPrescriptionMedicationDto(tempList.get(0).getPrescriptionMedication()));
+        prescriptionMedicationQuantityDto.setPrescriptionDoseDtoList(prescriptionDoseDtoList);
+        prescriptionMedicationQuantityDtoList.add(prescriptionMedicationQuantityDto);
+      } else if (tempList.get(0).getPrescriptionMedication().getMedicationType().equals(MULTI_MEDICATION_SINGLE_DOSE)) {
+        List<PrescriptionDoseDto> prescriptionDoseDtoList = new ArrayList<>();
+        prescriptionDoseDtoList.add(mapPrescriptionDoseDto(tempList.get(0).getPrescriptionDose()));
+        List<PrescriptionMedicationQuantityDto> tempResponseList = tempList.stream()
+                .map(prescriptionMedicationDose -> {
+                  PrescriptionMedicationQuantityDto prescriptionMedicationRequestDto = new PrescriptionMedicationQuantityDto();
+                  prescriptionMedicationRequestDto.setPrescriptionMedicationDto(mapPrescriptionMedicationDto(prescriptionMedicationDose.getPrescriptionMedication()));
+                  prescriptionMedicationRequestDto.setPrescriptionDoseDtoList(prescriptionDoseDtoList);
+                  return prescriptionMedicationRequestDto;
+                        })
+                .collect(Collectors.toList());
+        prescriptionMedicationQuantityDtoList.addAll(tempResponseList);
+      }
+    }
+    return prescriptionMedicationQuantityDtoList;
+  }
   private PrescriptionMedicationRequestResponseDto preparePrescriptionMedicationRequestResponseDtoWithMultipleMedication(Prescription prescription, List<PrescriptionMedicationDto> prescriptionMedicationDtoList, List<PrescriptionDoseDto> prescriptionDoseDtoList) {
     String referenceId = UUID.randomUUID().toString();
     PrescriptionDoseDto prescriptionDoseDto = prescriptionDoseDtoList.get(0);
