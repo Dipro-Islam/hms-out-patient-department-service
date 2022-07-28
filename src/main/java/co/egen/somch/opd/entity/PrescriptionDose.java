@@ -71,12 +71,6 @@ public class PrescriptionDose extends Auditable {
   @Column(name = "total_medicine_quantity")
   private Double totalMedicineQuantity;
 
-  @Column(name = "total_given_medicine_quantity")
-  private Double totalGivenMedicineQuantity;
-
-  @Column(name = "total_given_replace_medicine_quantity")
-  private Double totalGivenReplaceMedicineQuantity;
-
   @Column(name = "instruction_id")
   private String instructionId; //lookup
 

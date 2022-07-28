@@ -57,6 +57,9 @@ public class FavoriteMedication extends Auditable {
   @Column(name = "medicine_name")
   private String medicineName;
 
+  @Column(name = "total_medicine_quantity")
+  private Double totalMedicineQuantity;
+
   @Column(name = "route_id")
   private String routeId;
 

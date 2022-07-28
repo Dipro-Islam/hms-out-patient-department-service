@@ -73,11 +73,20 @@ public class PrescriptionMedication extends Auditable {
   @Column(name = "medicine_name")
   private String medicineName;
 
+  @Column(name = "total_medicine_quantity")
+  private Double totalMedicineQuantity;
+
+  @Column(name = "total_given_medicine_quantity")
+  private Double givenMedicineQuantity;
+
   @Column(name = "replace_medicine_id")
   private String replaceMedicineId;
 
   @Column(name = "replace_medicine_name")
   private String replaceMedicineName;
+
+  @Column(name = "total_given_replace_medicine_quantity")
+  private Double givenReplaceMedicineQuantity;
 
   @Column(name = "route_id")
   private String routeId;
