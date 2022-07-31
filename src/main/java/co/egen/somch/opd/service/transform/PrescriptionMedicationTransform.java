@@ -1,10 +1,14 @@
 package co.egen.somch.opd.service.transform;
 
+import co.egen.somch.common.dto.opd_service.PrescriptionDoseDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionMedicationDto;
 import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationReplaceDto;
 import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationReplaceRequestResponseDto;
+import co.egen.somch.opd.controller.response_dto.PrescriptionMedicationQuantityDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionMedication;
+
+import java.util.List;
 
 public class PrescriptionMedicationTransform {
   public static PrescriptionMedication mapPrescriptionMedication(Prescription prescription, PrescriptionMedicationDto medicationDto) {
@@ -82,5 +86,34 @@ public class PrescriptionMedicationTransform {
             .givenMedicineQuantity(medication.getGivenMedicineQuantity())
             .replaceMedicineGivenBy(medication.getReplaceMedicineGivenBy())
             .build();
+  }
+
+  public static void mapPrescriptionMedicationQuantityDto(PrescriptionMedication medication, PrescriptionMedicationQuantityDto prescriptionMedicationQuantityDto, List<PrescriptionDoseDto> prescriptionDoseDtoList){
+    prescriptionMedicationQuantityDto.setId(medication.getId());
+    prescriptionMedicationQuantityDto.setPrescriptionId(medication.getPrescriptionId());
+    prescriptionMedicationQuantityDto.setPrescriptionNcId(medication.getPrescriptionNcId());
+    prescriptionMedicationQuantityDto.setPrescribedById(medication.getPrescribedById());
+    prescriptionMedicationQuantityDto.setPrescribedByName(medication.getPrescribedByName());
+    prescriptionMedicationQuantityDto.setPatientId(medication.getPatientId());
+    prescriptionMedicationQuantityDto.setPatientRegId(medication.getPatientRegId());
+    prescriptionMedicationQuantityDto.setAdmissionId(medication.getAdmissionId());
+    prescriptionMedicationQuantityDto.setMedicationType(medication.getMedicationType());
+    prescriptionMedicationQuantityDto.setMedicinePackTypeId(medication.getMedicinePackTypeId());
+    prescriptionMedicationQuantityDto.setMedicinePackTypeName(medication.getMedicinePackTypeName());
+    prescriptionMedicationQuantityDto.setGenericId(medication.getGenericId());
+    prescriptionMedicationQuantityDto.setGenericName(medication.getGenericName());
+    prescriptionMedicationQuantityDto.setMedicineId(medication.getMedicineId());
+    prescriptionMedicationQuantityDto.setMedicineName(medication.getMedicineName());
+    prescriptionMedicationQuantityDto.setTotalMedicineQuantity(medication.getTotalMedicineQuantity());
+    prescriptionMedicationQuantityDto.setGivenMedicineQuantity(medication.getGivenMedicineQuantity());
+    prescriptionMedicationQuantityDto.setReplaceMedicineId(medication.getReplaceMedicineId());
+    prescriptionMedicationQuantityDto.setReplaceMedicineName(medication.getReplaceMedicineName());
+    prescriptionMedicationQuantityDto.setGivenReplaceMedicineQuantity(medication.getGivenReplaceMedicineQuantity());
+    prescriptionMedicationQuantityDto.setRouteId(medication.getRouteId());
+    prescriptionMedicationQuantityDto.setRouteName(medication.getRouteName());
+    prescriptionMedicationQuantityDto.setDetailNote(medication.getDetailNote());
+    prescriptionMedicationQuantityDto.setMedicationSequence(medication.getMedicationSequence());
+    prescriptionMedicationQuantityDto.setReferenceId(medication.getReferenceId());
+    prescriptionMedicationQuantityDto.setPrescriptionDoseDtoList(prescriptionDoseDtoList);
   }
 }
