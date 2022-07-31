@@ -39,15 +39,6 @@ public class PrescriptionTemplateMedication extends Auditable {
   @Column(name = "prescribed_by_name")
   private String prescribedByName;
 
-  @Column(name = "patient_id")
-  private String patientId;
-
-  @Column(name = "patient_reg_id")
-  private String patientRegId;
-
-  @Column(name = "admission_id")
-  private String admissionId;
-
   @Column(name = "medication_type", nullable = false)
   @Enumerated(EnumType.STRING)
   private MedicationType medicationType;
