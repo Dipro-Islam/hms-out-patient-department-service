@@ -61,11 +61,11 @@ public class PrescriptionMedicationService {
         prescriptionMedicationDto.setGivenReplaceMedicineQuantity(0.0);
       }
       List<PrescriptionDoseDto> prescriptionDoseDtoList = prescriptionMedicationRequestDto.getPrescriptionDoseDtoList();
-      if (prescriptionMedicationDtoList.size() == 1 && prescriptionDoseDtoList.size() == 1) {
+      if (prescriptionMedicationRequestDto.getMedicationType().equals(SINGLE_MEDICATION_SINGLE_DOSE)) {
         preparePrescriptionMedicationRequestResponseDtoWithSingleMedicationAndDose(prescription, prescriptionMedicationDtoList, prescriptionDoseDtoList);
-      } else if (prescriptionMedicationDtoList.size() > 1 && prescriptionDoseDtoList.size() == 1) {
+      } else if (prescriptionMedicationRequestDto.getMedicationType().equals(MULTI_MEDICATION_SINGLE_DOSE)) {
         preparePrescriptionMedicationRequestResponseDtoWithMultipleMedication(prescription, prescriptionMedicationDtoList, prescriptionDoseDtoList);
-      } else if (prescriptionMedicationDtoList.size() == 1 && prescriptionDoseDtoList.size() > 1) {
+      } else if (prescriptionMedicationRequestDto.getMedicationType().equals(SINGLE_MEDICATION_MULTI_DOSE)) {
         preparePrescriptionMedicationRequestResponseDtoWithMultipleDose(prescription, prescriptionMedicationDtoList, prescriptionDoseDtoList);
       }
     }
@@ -174,13 +174,13 @@ public class PrescriptionMedicationService {
       List<PrescriptionMedicationDose> tempList = prescriptionMedicationDoseList.stream()
               .filter(prescriptionMedicationDose -> prescriptionMedicationDose.getReferenceId().equals(referenceId))
               .collect(Collectors.toList());
-      if (tempList.get(0).getPrescriptionMedication().getMedicationType().equals(SINGLE_MEDICATION_SINGLE_DOSE)) {
+      if (tempList.get(0).getMedicationType().equals(SINGLE_MEDICATION_SINGLE_DOSE)) {
         PrescriptionMedicationQuantityDto prescriptionMedicationQuantityDto = new PrescriptionMedicationQuantityDto();
         List<PrescriptionDoseDto> prescriptionDoseDtoList = new ArrayList<>();
         prescriptionDoseDtoList.add(mapPrescriptionDoseDto(tempList.get(0).getPrescriptionDose()));
         mapPrescriptionMedicationQuantityDto(tempList.get(0).getPrescriptionMedication(), prescriptionMedicationQuantityDto, prescriptionDoseDtoList);
         prescriptionMedicationQuantityDtoList.add(prescriptionMedicationQuantityDto);
-      } else if (tempList.get(0).getPrescriptionMedication().getMedicationType().equals(SINGLE_MEDICATION_MULTI_DOSE)) {
+      } else if (tempList.get(0).getMedicationType().equals(SINGLE_MEDICATION_MULTI_DOSE)) {
         PrescriptionMedicationQuantityDto prescriptionMedicationQuantityDto = new PrescriptionMedicationQuantityDto();
         List<PrescriptionDoseDto> prescriptionDoseDtoList = new ArrayList<>();
         prescriptionDoseDtoList.addAll(tempList.stream()
@@ -188,7 +188,7 @@ public class PrescriptionMedicationService {
                 .collect(Collectors.toList()));
         mapPrescriptionMedicationQuantityDto(tempList.get(0).getPrescriptionMedication(), prescriptionMedicationQuantityDto, prescriptionDoseDtoList);
         prescriptionMedicationQuantityDtoList.add(prescriptionMedicationQuantityDto);
-      } else if (tempList.get(0).getPrescriptionMedication().getMedicationType().equals(MULTI_MEDICATION_SINGLE_DOSE)) {
+      } else if (tempList.get(0).getMedicationType().equals(MULTI_MEDICATION_SINGLE_DOSE)) {
         List<PrescriptionDoseDto> prescriptionDoseDtoList = new ArrayList<>();
         prescriptionDoseDtoList.add(mapPrescriptionDoseDto(tempList.get(0).getPrescriptionDose()));
         List<PrescriptionMedicationQuantityDto> tempResponseList = tempList.stream()
@@ -222,7 +222,7 @@ public class PrescriptionMedicationService {
         .map(prescriptionMedication -> mapPrescriptionMedicationDto(prescriptionMedication)).collect(Collectors.toList());
 
     List<PrescriptionMedicationDose> prescriptionMedicationDoseList = prescriptionMedicationList.stream()
-        .map(prescriptionMedication -> mapPrescriptionMedicationDose(prescriptionMedication, prescriptionDose)).collect(Collectors.toList());
+        .map(prescriptionMedication -> mapPrescriptionMedicationDose(prescriptionMedication, prescriptionDose, MULTI_MEDICATION_SINGLE_DOSE)).collect(Collectors.toList());
     prescriptionMedicationDoseRepository.saveAll(prescriptionMedicationDoseList);
 
     return PrescriptionMedicationRequestResponseDto.builder()
@@ -249,7 +249,7 @@ public class PrescriptionMedicationService {
         .map(prescriptionDose -> mapPrescriptionDoseDto(prescriptionDose)).collect(Collectors.toList());
 
     List<PrescriptionMedicationDose> prescriptionMedicationDoseList = prescriptionDoseList.stream()
-        .map(prescriptionDose -> mapPrescriptionMedicationDose(prescriptionMedication, prescriptionDose)).collect(Collectors.toList());
+        .map(prescriptionDose -> mapPrescriptionMedicationDose(prescriptionMedication, prescriptionDose, SINGLE_MEDICATION_MULTI_DOSE)).collect(Collectors.toList());
     prescriptionMedicationDoseRepository.saveAll(prescriptionMedicationDoseList);
 
     return PrescriptionMedicationRequestResponseDto.builder()
@@ -274,7 +274,7 @@ public class PrescriptionMedicationService {
     prescriptionMedicationDto.setCreatedDate(prescriptionMedication.getCreatedDate());
     prescriptionMedicationDto.setLastModifiedDate(prescriptionMedication.getLastModifiedDate());
 
-    prescriptionMedicationDoseRepository.save(mapPrescriptionMedicationDose(prescriptionMedication, prescriptionDose));
+    prescriptionMedicationDoseRepository.save(mapPrescriptionMedicationDose(prescriptionMedication, prescriptionDose, SINGLE_MEDICATION_SINGLE_DOSE));
 
     return PrescriptionMedicationRequestResponseDto.builder()
         .prescriptionMedicationDtoList(prescriptionMedicationDtoList)
@@ -313,14 +313,15 @@ public class PrescriptionMedicationService {
           .collect(Collectors.toList());
 
       PrescriptionMedicationRequestResponseDto prescriptionMedicationRequestDto = new PrescriptionMedicationRequestResponseDto();
-      if (tempList.get(0).getPrescriptionMedication().getMedicationType().equals(SINGLE_MEDICATION_SINGLE_DOSE)) {
+      if (tempList.get(0).getMedicationType().equals(SINGLE_MEDICATION_SINGLE_DOSE)) {
         List<PrescriptionMedicationDto> prescriptionMedicationDtoList = new ArrayList<>();
         List<PrescriptionDoseDto> prescriptionDoseDtoList = new ArrayList<>();
         prescriptionMedicationDtoList.add(mapPrescriptionMedicationDto(tempList.get(0).getPrescriptionMedication()));
         prescriptionDoseDtoList.add(mapPrescriptionDoseDto(tempList.get(0).getPrescriptionDose()));
         prescriptionMedicationRequestDto.setPrescriptionMedicationDtoList(prescriptionMedicationDtoList);
         prescriptionMedicationRequestDto.setPrescriptionDoseDtoList(prescriptionDoseDtoList);
-      } else if (tempList.get(0).getPrescriptionMedication().getMedicationType().equals(SINGLE_MEDICATION_MULTI_DOSE)) {
+        prescriptionMedicationRequestDto.setMedicationType(tempList.get(0).getMedicationType());
+      } else if (tempList.get(0).getMedicationType().equals(SINGLE_MEDICATION_MULTI_DOSE)) {
         List<PrescriptionMedicationDto> prescriptionMedicationDtoList = new ArrayList<>();
         List<PrescriptionDoseDto> prescriptionDoseDtoList = new ArrayList<>();
         prescriptionMedicationDtoList.add(mapPrescriptionMedicationDto(tempList.get(0).getPrescriptionMedication()));
@@ -329,7 +330,8 @@ public class PrescriptionMedicationService {
             .collect(Collectors.toList()));
         prescriptionMedicationRequestDto.setPrescriptionMedicationDtoList(prescriptionMedicationDtoList);
         prescriptionMedicationRequestDto.setPrescriptionDoseDtoList(prescriptionDoseDtoList);
-      } else if (tempList.get(0).getPrescriptionMedication().getMedicationType().equals(MULTI_MEDICATION_SINGLE_DOSE)) {
+        prescriptionMedicationRequestDto.setMedicationType(tempList.get(0).getMedicationType());
+      } else if (tempList.get(0).getMedicationType().equals(MULTI_MEDICATION_SINGLE_DOSE)) {
         List<PrescriptionMedicationDto> prescriptionMedicationDtoList = new ArrayList<>();
         List<PrescriptionDoseDto> prescriptionDoseDtoList = new ArrayList<>();
         prescriptionDoseDtoList.add(mapPrescriptionDoseDto(tempList.get(0).getPrescriptionDose()));
@@ -338,6 +340,7 @@ public class PrescriptionMedicationService {
             .collect(Collectors.toList()));
         prescriptionMedicationRequestDto.setPrescriptionMedicationDtoList(prescriptionMedicationDtoList);
         prescriptionMedicationRequestDto.setPrescriptionDoseDtoList(prescriptionDoseDtoList);
+        prescriptionMedicationRequestDto.setMedicationType(tempList.get(0).getMedicationType());
       }
       prescriptionMedicationRequestDtoList.add(prescriptionMedicationRequestDto);
     }

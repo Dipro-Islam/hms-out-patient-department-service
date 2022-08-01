@@ -7,7 +7,6 @@ public class FavoriteMedicationTransform {
   public static FavoriteMedicationDto mapFavoriteMedicationDto(FavoriteMedication favoriteMedication) {
     return FavoriteMedicationDto.builder()
         .id(favoriteMedication.getId())
-        .medicationType(favoriteMedication.getMedicationType())
         .doctorId(favoriteMedication.getDoctorId())
         .departmentId(favoriteMedication.getDepartmentId())
         .departmentName(favoriteMedication.getDepartmentName())
@@ -31,7 +30,6 @@ public class FavoriteMedicationTransform {
   public static FavoriteMedication mapFavoriteMedication(FavoriteMedicationDto favoriteMedicationDto) {
     return FavoriteMedication.builder()
         .id(favoriteMedicationDto.getId())
-        .medicationType(favoriteMedicationDto.getMedicationType())
         .doctorId(favoriteMedicationDto.getDoctorId())
         .departmentId(favoriteMedicationDto.getDepartmentId())
         .departmentName(favoriteMedicationDto.getDepartmentName())

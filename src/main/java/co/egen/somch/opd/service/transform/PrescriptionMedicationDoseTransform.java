@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionMedicationDoseDto;
+import co.egen.somch.common.enums.opd_service.MedicationType;
 import co.egen.somch.opd.entity.PrescriptionDose;
 import co.egen.somch.opd.entity.PrescriptionMedication;
 import co.egen.somch.opd.entity.PrescriptionMedicationDose;
@@ -12,13 +13,14 @@ import static co.egen.somch.opd.service.transform.PrescriptionDoseTransform.mapP
 import static co.egen.somch.opd.service.transform.PrescriptionMedicationTransform.mapPrescriptionMedicationDto;
 
 public class PrescriptionMedicationDoseTransform {
-  public static PrescriptionMedicationDose mapPrescriptionMedicationDose(PrescriptionMedication medication, PrescriptionDose dose) {
+  public static PrescriptionMedicationDose mapPrescriptionMedicationDose(PrescriptionMedication medication, PrescriptionDose dose, MedicationType medicationType) {
     return PrescriptionMedicationDose.builder()
         .prescriptionDose(dose)
         .prescriptionMedication(medication)
         .referenceId(medication.getReferenceId())
         .prescriptionId(medication.getPrescriptionId())
         .prescriptionNcId(medication.getPrescriptionNcId())
+        .medicationType(medicationType)
         .build();
   }
 
@@ -32,6 +34,7 @@ public class PrescriptionMedicationDoseTransform {
         .referenceId(medicationDose.getReferenceId())
         .prescriptionId(medicationDose.getPrescriptionId())
         .prescriptionNcId(medicationDose.getPrescriptionNcId())
+        .medicationType(medicationDose.getMedicationType())
         .build();
   }
 

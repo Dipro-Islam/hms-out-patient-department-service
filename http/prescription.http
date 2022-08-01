@@ -170,12 +170,12 @@ Authorization: Bearer {{access_token}}
   "roomName": "roomName",
   "prescriptionMedicationRequestResponseDtoList": [
     {
+    "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
       "prescriptionMedicationDtoList": [
         {
           "id": "Temp-Medi-001",
           "itemId": "Medication obj ",
           "doctorId": "doctorId1",
-          "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
           "medicationSequence": 1,
           "referenceId": "DF-3"
         }
@@ -190,12 +190,12 @@ Authorization: Bearer {{access_token}}
       ]
     },
     {
+    "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
       "prescriptionMedicationDtoList": [
         {
           "id": "Temp-Medi-001",
           "itemId": "Medication obj ",
           "doctorId": "doctorId1",
-          "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
           "medicationSequence": 1,
           "referenceId": "DF-2"
         }
@@ -216,6 +216,7 @@ Authorization: Bearer {{access_token}}
       ]
     },
     {
+    "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
       "prescriptionMedicationDtoList": [
         {
           "id": "Temp-Medi-005",
@@ -229,7 +230,6 @@ Authorization: Bearer {{access_token}}
           "id": "Temp-Medi-006",
           "itemId": "Medication obj ",
           "doctorId": "doctorId1",
-          "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
           "medicationSequence": 2,
           "referenceId": "MR-1"
         }

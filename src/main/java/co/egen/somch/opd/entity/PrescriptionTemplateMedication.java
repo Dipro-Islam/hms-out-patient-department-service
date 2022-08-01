@@ -1,7 +1,6 @@
 package co.egen.somch.opd.entity;
 
 
-import co.egen.somch.common.enums.opd_service.MedicationType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -38,10 +37,6 @@ public class PrescriptionTemplateMedication extends Auditable {
 
   @Column(name = "prescribed_by_name")
   private String prescribedByName;
-
-  @Column(name = "medication_type", nullable = false)
-  @Enumerated(EnumType.STRING)
-  private MedicationType medicationType;
 
   @Column(name = "medicine_pack_type_id")
   private String medicinePackTypeId;
