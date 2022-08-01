@@ -41,6 +41,6 @@ public interface RegistrationAPI {
   
   @PostMapping("/api/v1/registration/employee-resource-access/search")
   @PreAuthorize("hasAnyRole('system-admin')")
-  ResponseEntity<ApiResponse<Page<EmployeeResourceAccessDto>>> searchEmployeeResourceAccess(
+  ResponseEntity<ApiResponse<Page<EmployeeResourceWiseAccessDto>>> searchEmployeeResourceAccess(
       @RequestBody EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto);
 }
