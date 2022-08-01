@@ -55,11 +55,11 @@ public class FavoriteMedicationService {
       favoriteMedicationDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
     }
     List<FavoriteDoseDto> favoriteDoseDtoList = favoriteMedicationRequestDto.getFavoriteDoseDtoList();
-    if (favoriteMedicationDtoList.size() == 1 && favoriteDoseDtoList.size() == 1) {
+    if (favoriteMedicationRequestDto.getMedicationType().equals(SINGLE_MEDICATION_SINGLE_DOSE)) {
       return prepareFavoriteMedicationRequestResponseDtoWithSingleMedicationAndDose(favoriteMedicationDtoList, favoriteDoseDtoList);
-    } else if (favoriteMedicationDtoList.size() > 1 && favoriteDoseDtoList.size() == 1) {
+    } else if (favoriteMedicationRequestDto.getMedicationType().equals(MULTI_MEDICATION_SINGLE_DOSE)) {
       return prepareFavoriteMedicationRequestResponseDtoWithMultipleMedication(favoriteMedicationDtoList, favoriteDoseDtoList);
-    } else if (favoriteMedicationDtoList.size() == 1 && favoriteDoseDtoList.size() > 1) {
+    } else if (favoriteMedicationRequestDto.getMedicationType().equals(SINGLE_MEDICATION_MULTI_DOSE)) {
       return prepareFavoriteMedicationRequestResponseDtoWithMultipleDose(favoriteMedicationDtoList, favoriteDoseDtoList);
     }
     return FavoriteMedicationRequestResponseDto.builder().build();
@@ -181,14 +181,15 @@ public class FavoriteMedicationService {
           .collect(Collectors.toList());
 
       FavoriteMedicationRequestResponseDto favoriteMedicationRequestDto = new FavoriteMedicationRequestResponseDto();
-      if (tempList.get(0).getFavoriteMedication().getMedicationType().equals(SINGLE_MEDICATION_SINGLE_DOSE)) {
+      if (tempList.get(0).getMedicationType().equals(SINGLE_MEDICATION_SINGLE_DOSE)) {
         List<FavoriteMedicationDto> favoriteMedicationDtoList = new ArrayList<>();
         List<FavoriteDoseDto> favoriteDoseDtoList = new ArrayList<>();
         favoriteMedicationDtoList.add(mapFavoriteMedicationDto(tempList.get(0).getFavoriteMedication()));
         favoriteDoseDtoList.add(mapFavoriteDoseDto(tempList.get(0).getFavoriteDose()));
         favoriteMedicationRequestDto.setFavoriteMedicationDtoList(favoriteMedicationDtoList);
         favoriteMedicationRequestDto.setFavoriteDoseDtoList(favoriteDoseDtoList);
-      } else if (tempList.get(0).getFavoriteMedication().getMedicationType().equals(SINGLE_MEDICATION_MULTI_DOSE)) {
+        favoriteMedicationRequestDto.setMedicationType(tempList.get(0).getMedicationType());
+      } else if (tempList.get(0).getMedicationType().equals(SINGLE_MEDICATION_MULTI_DOSE)) {
         List<FavoriteMedicationDto> favoriteMedicationDtoList = new ArrayList<>();
         List<FavoriteDoseDto> favoriteDoseDtoList = new ArrayList<>();
         favoriteMedicationDtoList.add(mapFavoriteMedicationDto(tempList.get(0).getFavoriteMedication()));
@@ -197,7 +198,8 @@ public class FavoriteMedicationService {
             .collect(Collectors.toList()));
         favoriteMedicationRequestDto.setFavoriteMedicationDtoList(favoriteMedicationDtoList);
         favoriteMedicationRequestDto.setFavoriteDoseDtoList(favoriteDoseDtoList);
-      } else if (tempList.get(0).getFavoriteMedication().getMedicationType().equals(MULTI_MEDICATION_SINGLE_DOSE)) {
+        favoriteMedicationRequestDto.setMedicationType(tempList.get(0).getMedicationType());
+      } else if (tempList.get(0).getMedicationType().equals(MULTI_MEDICATION_SINGLE_DOSE)) {
         List<FavoriteMedicationDto> favoriteMedicationDtoList = new ArrayList<>();
         List<FavoriteDoseDto> favoriteDoseDtoList = new ArrayList<>();
         favoriteDoseDtoList.add(mapFavoriteDoseDto(tempList.get(0).getFavoriteDose()));
@@ -206,6 +208,7 @@ public class FavoriteMedicationService {
             .collect(Collectors.toList()));
         favoriteMedicationRequestDto.setFavoriteMedicationDtoList(favoriteMedicationDtoList);
         favoriteMedicationRequestDto.setFavoriteDoseDtoList(favoriteDoseDtoList);
+        favoriteMedicationRequestDto.setMedicationType(tempList.get(0).getMedicationType());
       }
       favoriteMedicationRequestDtoList.add(favoriteMedicationRequestDto);
     }
@@ -231,7 +234,7 @@ public class FavoriteMedicationService {
         .map(favoriteMedication -> mapFavoriteMedicationDto(favoriteMedication)).collect(Collectors.toList());
 
     List<FavoriteMedicationDose> favoriteMedicationDoseList = favoriteMedicationList.stream()
-        .map(favoriteMedication -> mapFavoriteMedicationDose(favoriteMedication, favoriteDose)).collect(Collectors.toList());
+        .map(favoriteMedication -> mapFavoriteMedicationDose(favoriteMedication, favoriteDose, MULTI_MEDICATION_SINGLE_DOSE)).collect(Collectors.toList());
     favoriteMedicationDoseRepository.saveAll(favoriteMedicationDoseList);
 
     return FavoriteMedicationRequestResponseDto.builder()
@@ -257,7 +260,7 @@ public class FavoriteMedicationService {
         .map(favoriteDose -> mapFavoriteDoseDto(favoriteDose)).collect(Collectors.toList());
 
     List<FavoriteMedicationDose> favoriteMedicationDoseList = favoriteDoseList.stream()
-        .map(favoriteDose -> mapFavoriteMedicationDose(favoriteMedication, favoriteDose)).collect(Collectors.toList());
+        .map(favoriteDose -> mapFavoriteMedicationDose(favoriteMedication, favoriteDose, SINGLE_MEDICATION_MULTI_DOSE)).collect(Collectors.toList());
     favoriteMedicationDoseRepository.saveAll(favoriteMedicationDoseList);
 
     return FavoriteMedicationRequestResponseDto.builder()
@@ -282,7 +285,7 @@ public class FavoriteMedicationService {
     favoriteMedicationDto.setCreatedDate(favoriteMedication.getCreatedDate());
     favoriteMedicationDto.setLastModifiedDate(favoriteMedication.getLastModifiedDate());
 
-    favoriteMedicationDoseRepository.save(mapFavoriteMedicationDose(favoriteMedication, favoriteDose));
+    favoriteMedicationDoseRepository.save(mapFavoriteMedicationDose(favoriteMedication, favoriteDose, SINGLE_MEDICATION_SINGLE_DOSE));
 
     return FavoriteMedicationRequestResponseDto.builder()
         .favoriteMedicationDtoList(favoriteMedicationDtoList)

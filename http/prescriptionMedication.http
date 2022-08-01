@@ -4,7 +4,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "prescriptionId":"621cdf9e-33d1-42cd-bcf7-aecf454c7fed"
+  "prescriptionId":"f55a91d7-3b35-4cd5-942c-6f147946caa4"
 }
 
 ###
@@ -15,6 +15,6 @@ Authorization: Bearer {{access_token}}
 {
   "page": 1,
   "size": 1,
-  "prescriptionId":"621cdf9e-33d1-42cd-bcf7-aecf454c7fed"
+  "prescriptionId":"f55a91d7-3b35-4cd5-942c-6f147946caa4"
 }
 

@@ -21,7 +21,6 @@ public class PrescriptionMedicationTransform {
         .patientId(medicationDto.getPatientId())
         .patientRegId(medicationDto.getPatientRegId())
         .admissionId(medicationDto.getAdmissionId())
-        .medicationType(medicationDto.getMedicationType())
         .medicinePackTypeId(medicationDto.getMedicinePackTypeId())
         .medicinePackTypeName(medicationDto.getMedicinePackTypeName())
         .genericId(medicationDto.getGenericId())
@@ -53,7 +52,6 @@ public class PrescriptionMedicationTransform {
         .patientId(medication.getPatientId())
         .patientRegId(medication.getPatientRegId())
         .admissionId(medication.getAdmissionId())
-        .medicationType(medication.getMedicationType())
         .medicinePackTypeId(medication.getMedicinePackTypeId())
         .medicinePackTypeName(medication.getMedicinePackTypeName())
         .genericId(medication.getGenericId())
@@ -97,7 +95,6 @@ public class PrescriptionMedicationTransform {
     prescriptionMedicationQuantityDto.setPatientId(medication.getPatientId());
     prescriptionMedicationQuantityDto.setPatientRegId(medication.getPatientRegId());
     prescriptionMedicationQuantityDto.setAdmissionId(medication.getAdmissionId());
-    prescriptionMedicationQuantityDto.setMedicationType(medication.getMedicationType());
     prescriptionMedicationQuantityDto.setMedicinePackTypeId(medication.getMedicinePackTypeId());
     prescriptionMedicationQuantityDto.setMedicinePackTypeName(medication.getMedicinePackTypeName());
     prescriptionMedicationQuantityDto.setGenericId(medication.getGenericId());
