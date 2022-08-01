@@ -1,7 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.AppointmentDto;
-import co.egen.somch.common.dto.registration_service.EmployeeResourceAccessDto;
+import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
@@ -52,7 +52,7 @@ public class DoctorDeskService {
         System.out.println(employeeResourceAccessSearchDto.getResourceEnum());
         System.out.println(employeeResourceAccessSearchDto.getResourceWiseAccessEnum());
         
-        List<EmployeeResourceAccessDto> employeeResourceAccessDtoList = registrationAPI
+        List<EmployeeResourceWiseAccessDto> employeeResourceAccessDtoList = registrationAPI
             .searchEmployeeResourceAccess(employeeResourceAccessSearchDto).getBody().getData().getContent();
     
        
