@@ -45,6 +45,9 @@ public class PrescriptionPredicateService {
     if (!CollectionUtils.isEmpty(searchDto.getPrescriptionNcIdList())) {
       builder.and(prescription.prescriptionNcId.in(searchDto.getPrescriptionNcIdList()));
     }
+    if (!StringUtils.isEmpty(searchDto.getPrescriptionNcIdSearchTerm())) {
+      builder.and(prescription.prescriptionNcId.likeIgnoreCase("%" + searchDto.getPrescriptionTypeValue().toLowerCase() + "%"));
+    }
     if (!StringUtils.isEmpty(searchDto.getAppointmentId())) {
       builder.and(prescription.appointmentId.eq(searchDto.getAppointmentId()));
     }
@@ -81,7 +84,6 @@ public class PrescriptionPredicateService {
     if (!StringUtils.isEmpty(searchDto.getPatientName())) {
       builder.and(prescription.patientName.containsIgnoreCase(searchDto.getPatientName()));
     }
-
     if (!StringUtils.isEmpty(searchDto.getDepartmentId())) {
       builder.and(prescription.departmentId.eq(searchDto.getDepartmentId()));
     }
@@ -91,7 +93,6 @@ public class PrescriptionPredicateService {
     if (!CollectionUtils.isEmpty(searchDto.getDepartmentIdList())) {
       builder.and(prescription.departmentId.in(searchDto.getDepartmentIdList()));
     }
-
     if (Objects.nonNull(searchDto.getRoomId())) {
       builder.and(prescription.roomId.eq(searchDto.getRoomId()));
     }
@@ -101,11 +102,9 @@ public class PrescriptionPredicateService {
     if (!CollectionUtils.isEmpty(searchDto.getRoomIdList())) {
       builder.and(prescription.roomId.in(searchDto.getRoomIdList()));
     }
-
     if (Objects.nonNull(searchDto.getPrescriptionStatus())) {
       builder.and(prescription.prescriptionStatus.eq(searchDto.getPrescriptionStatus()));
     }
-
     if (Objects.nonNull(searchDto.getPrescriptionTypeKey())) {
       builder.and(prescription.prescriptionTypeKey.eq(searchDto.getPrescriptionTypeKey()));
     }

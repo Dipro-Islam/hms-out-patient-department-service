@@ -33,6 +33,7 @@ public class PrescriptionSearchDto extends SearchDto {
 
   private String prescriptionNcId;
   private List<String> prescriptionNcIdList;
+  private String prescriptionNcIdSearchTerm;
 
   private String appointmentId;
   private String appointmentNcId;

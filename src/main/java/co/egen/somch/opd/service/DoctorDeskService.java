@@ -32,30 +32,21 @@ import java.util.stream.Collectors;
 @Transactional
 @AllArgsConstructor
 public class DoctorDeskService {
-    
-    private AppointmentRepository appointmentRepository;
+
     private final RegistrationAPI registrationAPI;
     private final CurrentEmployeeProvider currentEmployeeProvider;
     private final AppointmentService appointmentService;
-    
-    //var doctorId = "5f76532a-01ef-4e6c-af2f-413e95b1018d";
+
     public List<DoctorDeskDepartmentResponse> getDoctorDeskStatus(String departmentName) {
-        
         String doctorId = currentEmployeeProvider.getCurrentEmployee().getUserId();
-  
         //get room resource list by employee id and CAN_PRESCRIBE_IN_ROOM
         EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto = new EmployeeResourceAccessSearchDto()
             .setEmployeeId(doctorId)
             .setResourceEnum(ResourceEnum.ROOM)
             .setResourceWiseAccessEnum(ResourceWiseAccessEnum.CAN_PRESCRIBE_IN_ROOM);
-        System.out.println(employeeResourceAccessSearchDto.getEmployeeId());
-        System.out.println(employeeResourceAccessSearchDto.getResourceEnum());
-        System.out.println(employeeResourceAccessSearchDto.getResourceWiseAccessEnum());
-        
+
         List<EmployeeResourceWiseAccessDto> employeeResourceAccessDtoList = registrationAPI
             .searchEmployeeResourceAccess(employeeResourceAccessSearchDto).getBody().getData().getContent();
-    
-       
         
         List<String> roomIdList = employeeResourceAccessDtoList.stream()
             .map(i -> i.getResourceId())
@@ -123,7 +114,8 @@ public class DoctorDeskService {
             .collect( Collectors.toList() )
             .size();
     }
-    
+
+    // todo move to common
     public static <T> Predicate<T> distinctByKey(Function<? super T, Object> keyExtractor){
         Map<Object, Boolean> map = new ConcurrentHashMap<>();
         return t -> map.putIfAbsent(keyExtractor.apply(t), Boolean.TRUE) == null;
