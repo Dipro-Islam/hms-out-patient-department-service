@@ -46,7 +46,7 @@ public class PrescriptionPredicateService {
       builder.and(prescription.prescriptionNcId.in(searchDto.getPrescriptionNcIdList()));
     }
     if (!StringUtils.isEmpty(searchDto.getPrescriptionNcIdSearchTerm())) {
-      builder.and(prescription.prescriptionNcId.likeIgnoreCase("%" + searchDto.getPrescriptionTypeValue().toLowerCase() + "%"));
+      builder.and(prescription.prescriptionNcId.likeIgnoreCase("%" + searchDto.getPrescriptionNcIdSearchTerm().toLowerCase() + "%"));
     }
     if (!StringUtils.isEmpty(searchDto.getAppointmentId())) {
       builder.and(prescription.appointmentId.eq(searchDto.getAppointmentId()));
