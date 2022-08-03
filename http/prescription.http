@@ -29,6 +29,14 @@ Authorization: Bearer {{access_token}}
     "createdDate": "desc"
   }
 }
+###
+POST http://localhost:9015/api/v1/opd/prescription/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "prescriptionNcIdSearchTerm": "000002"
+}
 
 ###
 POST http://localhost:9009/api/v1/opd/prescription/search
