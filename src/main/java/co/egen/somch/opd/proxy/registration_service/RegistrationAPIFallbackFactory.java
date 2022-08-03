@@ -42,7 +42,7 @@ public class RegistrationAPIFallbackFactory implements FallbackFactory<Registrat
             }
 
             @Override
-            public ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> getAllEmployeeDepartmentByEmployeeId(){
+            public ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> getAllEmployeeDepartmentByCurrentEmployee(){
                 return responseFactory.errorResponse("EmployeeDepartment of Registration-service  ERROR");
             }
             
