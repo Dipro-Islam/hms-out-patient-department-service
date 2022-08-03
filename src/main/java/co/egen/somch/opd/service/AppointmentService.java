@@ -325,11 +325,12 @@ public class AppointmentService {
               .collect(Collectors.groupingBy(item -> item.getAppointmentStatus()));
           
           var totalPending = groupByStatus.containsKey(AppointmentStatus.Pending) ? groupByStatus.get(AppointmentStatus.Pending).size() : 0;
+          var totalPrescribing = groupByStatus.containsKey(AppointmentStatus.Prescribing) ? groupByStatus.get(AppointmentStatus.Prescribing).size() : 0;
           var totalPrescribed = groupByStatus.containsKey(AppointmentStatus.Prescribed) ? groupByStatus.get(AppointmentStatus.Prescribed).size() : 0;
           
           return AppointmentRoomSummeryResponse.builder()
               .roomId(itm.getKey())
-              .totalPending(totalPending)
+              .totalPending(totalPending + totalPrescribing)
               .totalPrescribed(totalPrescribed)
               .build();
         }).collect(Collectors.toList());
@@ -337,7 +338,10 @@ public class AppointmentService {
     return result;
 
 
-/*    final QAppointment appointment = QAppointment.appointment;
+/* do not delete plz
+
+
+   final QAppointment appointment = QAppointment.appointment;
     final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
     var appointmentList = query.from(appointment)
         .where(
