@@ -52,7 +52,7 @@ public class RegistrationSupport {
 
     public List<EmployeeDepartmentProjection> getAllEmployeeDepartmentByEmployeeId() {
       ApiResponse<List<EmployeeDepartmentProjection>> apiRes =
-            registrationAPI.getAllEmployeeDepartmentByEmployeeId().getBody();
+            registrationAPI.getAllEmployeeDepartmentByCurrentEmployee().getBody();
         return apiRes.getData();
     }
 
