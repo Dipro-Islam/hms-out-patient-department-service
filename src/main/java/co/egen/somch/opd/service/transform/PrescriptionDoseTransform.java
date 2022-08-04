@@ -1,7 +1,6 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDoseDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionDose;
 
@@ -11,11 +10,11 @@ public class PrescriptionDoseTransform {
         .prescription(prescription)
         .prescriptionId(prescription.getId())
         .prescriptionNcId(prescription.getPrescriptionNcId())
-        .prescribedById(doseDto.getPrescribedById())
-        .prescribedByName(doseDto.getPrescribedByName())
-        .patientId(doseDto.getPatientId())
-        .patientRegId(doseDto.getPatientRegId())
-        .admissionId(doseDto.getAdmissionId())
+        .prescribedById(prescription.getPrescribedById())
+        .prescribedByName(prescription.getPrescribedByName())
+        .patientId(prescription.getPatientId())
+        .patientRegId(prescription.getPatientRegId())
+//        .admissionId(prescription.getAdmissionId())
         .dosageId(doseDto.getDosageId())
         .dosageName(doseDto.getDosageName())
         .dosageQuantity(doseDto.getDosageQuantity())

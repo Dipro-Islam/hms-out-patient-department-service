@@ -5,14 +5,18 @@ import co.egen.somch.common.dto.opd_service.PrescriptionMedicationDto;
 import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationReplaceDto;
 import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationReplaceRequestResponseDto;
 import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationRequestResponseDto;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.PrescriptionMedicationSearchDto;
 import co.egen.somch.opd.controller.response_dto.PrescriptionMedicationQuantityDto;
-import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.entity.Prescription;
+import co.egen.somch.opd.entity.PrescriptionDose;
+import co.egen.somch.opd.entity.PrescriptionMedication;
+import co.egen.somch.opd.entity.PrescriptionMedicationDose;
+import co.egen.somch.opd.entity.QPrescriptionDose;
+import co.egen.somch.opd.entity.QPrescriptionMedication;
+import co.egen.somch.opd.entity.QPrescriptionMedicationDose;
 import co.egen.somch.opd.repository.PrescriptionDoseRepository;
 import co.egen.somch.opd.repository.PrescriptionMedicationDoseRepository;
 import co.egen.somch.opd.repository.PrescriptionMedicationRepository;
-import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionMedicationSortKey;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
@@ -27,25 +31,31 @@ import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
-import java.time.LocalDateTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.common.enums.opd_service.MedicationType.*;
+import static co.egen.somch.common.enums.opd_service.MedicationType.MULTI_MEDICATION_SINGLE_DOSE;
+import static co.egen.somch.common.enums.opd_service.MedicationType.SINGLE_MEDICATION_MULTI_DOSE;
+import static co.egen.somch.common.enums.opd_service.MedicationType.SINGLE_MEDICATION_SINGLE_DOSE;
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.common.utill.PageSortUtil.getSort;
 import static co.egen.somch.opd.service.predicate.PrescriptionMedicationPredicateService.getPrescriptionMedicationPredicate;
 import static co.egen.somch.opd.service.transform.PrescriptionDoseTransform.mapPrescriptionDose;
 import static co.egen.somch.opd.service.transform.PrescriptionDoseTransform.mapPrescriptionDoseDto;
 import static co.egen.somch.opd.service.transform.PrescriptionMedicationDoseTransform.mapPrescriptionMedicationDose;
-import static co.egen.somch.opd.service.transform.PrescriptionMedicationTransform.*;
+import static co.egen.somch.opd.service.transform.PrescriptionMedicationTransform.mapPrescriptionMedication;
+import static co.egen.somch.opd.service.transform.PrescriptionMedicationTransform.mapPrescriptionMedicationDto;
+import static co.egen.somch.opd.service.transform.PrescriptionMedicationTransform.mapPrescriptionMedicationQuantityDto;
+import static co.egen.somch.opd.service.transform.PrescriptionMedicationTransform.mapPrescriptionMedicationReplaceRequestResponseDto;
 
 @Service
 @AllArgsConstructor
 public class PrescriptionMedicationService {
-  private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
-  private final CurrentEmployeeProvider currentEmployeeProvider;
   private final PrescriptionDoseRepository prescriptionDoseRepository;
   private final PrescriptionMedicationRepository prescriptionMedicationRepository;
   private final PrescriptionMedicationDoseRepository prescriptionMedicationDoseRepository;
@@ -54,7 +64,6 @@ public class PrescriptionMedicationService {
     for (PrescriptionMedicationRequestResponseDto prescriptionMedicationRequestDto : prescriptionMedicationRequestResponseDtoList) {
       List<PrescriptionMedicationDto> prescriptionMedicationDtoList = prescriptionMedicationRequestDto.getPrescriptionMedicationDtoList();
       for (PrescriptionMedicationDto prescriptionMedicationDto : prescriptionMedicationDtoList) {
-        prescriptionMedicationDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getUserId());
         prescriptionMedicationDto.setGivenMedicineQuantity(0.0);
         prescriptionMedicationDto.setReplaceMedicineId(null);
         prescriptionMedicationDto.setReplaceMedicineName(null);
