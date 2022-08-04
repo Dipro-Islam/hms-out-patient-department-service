@@ -9,6 +9,7 @@ import lombok.experimental.Accessors;
 
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
+import java.util.List;
 
 
 @Data
@@ -20,9 +21,11 @@ public class EmployeeResourceAccessSearchDto {
 	private String searchTerm;
 	
 	private String employeeId;
+	private List<String> employeeIdList;
 	
 	private String resourceId;
-	
+	private List<String> resourceIdList;
+
 	@Enumerated(EnumType.STRING)
 	private ResourceEnum resourceEnum;
 	

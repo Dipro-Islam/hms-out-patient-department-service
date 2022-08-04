@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.registration_service.*;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.service.ProxyConfiguration;
 import co.egen.somch.opd.proxy.registration_service.dto.*;
+import org.apache.james.mime4j.message.Entity;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -43,4 +44,16 @@ public interface RegistrationAPI {
   @PreAuthorize("hasAnyRole('system-admin')")
   ResponseEntity<ApiResponse<Page<EmployeeResourceWiseAccessDto>>> searchEmployeeResourceAccess(
       @RequestBody EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto);
+
+  @PostMapping("/api/v1/registration/department-room/search")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  ResponseEntity<ApiResponse<Page<DepartmentRoomProjection>>> searchDepartmentRoomProjectionList(
+      @RequestBody DepartmentRoomSearchDto departmentRoomSearchDto);
+
+
+  @PostMapping("/api/v1/registration/employee-resource-wise-access/employee-wise-room")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  ResponseEntity<ApiResponse<Page<EmployeeRoomProjection>>> getEmployeeWiseRoom(
+      @RequestBody EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto);
+
 }

@@ -9,18 +9,13 @@ import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.controller.response_dto.DoctorDeskDepartmentResponse;
 import co.egen.somch.opd.controller.response_dto.DoctorDeskRoomResponse;
 import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
-import co.egen.somch.opd.proxy.registration_service.dto.EmployeeResourceAccessSearchDto;
-import co.egen.somch.opd.repository.AppointmentRepository;
+import co.egen.somch.opd.proxy.registration_service.dto.*;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
-import lombok.NoArgsConstructor;
-import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -37,77 +32,99 @@ public class DoctorDeskService {
     private final CurrentEmployeeProvider currentEmployeeProvider;
     private final AppointmentService appointmentService;
 
-    public List<DoctorDeskDepartmentResponse> getDoctorDeskStatus(String departmentName) {
+    public List<EmployeeRoomProjection> getEmployeeRoomProjectionList(List<String> employeeIdList){
+        EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto = new EmployeeResourceAccessSearchDto()
+            .setEmployeeIdList(employeeIdList)
+            .setResourceEnum(ResourceEnum.ROOM)
+            .setResourceWiseAccessEnum(ResourceWiseAccessEnum.CAN_PRESCRIBE_IN_ROOM);
+        return registrationAPI.getEmployeeWiseRoom(employeeResourceAccessSearchDto)
+            .getBody().getData().getContent();
+    }
+
+    public List<EmployeeResourceWiseAccessDto> getEmployeeRoomListByCurrentEmployeeId(){
         String doctorId = currentEmployeeProvider.getCurrentEmployee().getUserId();
         //get room resource list by employee id and CAN_PRESCRIBE_IN_ROOM
         EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto = new EmployeeResourceAccessSearchDto()
             .setEmployeeId(doctorId)
             .setResourceEnum(ResourceEnum.ROOM)
             .setResourceWiseAccessEnum(ResourceWiseAccessEnum.CAN_PRESCRIBE_IN_ROOM);
+        return registrationAPI.searchEmployeeResourceAccess(employeeResourceAccessSearchDto)
+            .getBody().getData().getContent();
+    }
 
-        List<EmployeeResourceWiseAccessDto> employeeResourceAccessDtoList = registrationAPI
-            .searchEmployeeResourceAccess(employeeResourceAccessSearchDto).getBody().getData().getContent();
-        
-        List<String> roomIdList = employeeResourceAccessDtoList.stream()
+    public List<String> getRoomIdList(
+        List<EmployeeResourceWiseAccessDto> employeeResourceWiseAccessDtoList){
+        List<String> roomIdList = employeeResourceWiseAccessDtoList.stream()
             .map(i -> i.getResourceId())
             .collect(Collectors.toList());
-        
+        return roomIdList;
+    }
+
+    public List<AppointmentDto> getAppointmentDtoList(List<String> roomIdList){
         AppointmentSearchDto appointmentSearchDto = new AppointmentSearchDto()
             .setRoomIdList(roomIdList)
             .setStartDate(LocalDate.now())
             .setEndDate(LocalDate.now());
-        
-        List<AppointmentDto> appointmentDtoList = appointmentService.searchAppointmentDtoList(appointmentSearchDto);
-        
-        /*Map<String,List<AppointmentDto>> departmentIdWiseAppointmentDtoList = appointmentDtoList.stream()
-            .collect(Collectors.groupingBy(AppointmentDto::getDepartmentId));
-        List<DoctorDeskDepartmentResponse> collect =
-            appointmentDtoList.stream().sorted(Comparator.comparing(DoctorDeskDepartmentResponse::getDepartmentName))
-                .collect(Collectors.toList()); */
-        
-        List<DoctorDeskDepartmentResponse> doctorDeskDepartmentResponseList= appointmentDtoList.stream()
-            .filter( distinctByKey(a -> a.getDepartmentId()) )
-            .peek(e-> e.getId())
-            .map(e -> new DoctorDeskDepartmentResponse()
-                .setDepartmentId(e.getDepartmentId())
-                .setDepartmentName(e.getDepartmentName())
-                .setTotalPatientInDepartment(getTotalPatientInDepartment(e.getDepartmentId(),appointmentDtoList))
-                .setTotalRoomInDepartment(getTotalRoomInDepartment(e.getDepartmentId(),appointmentDtoList))
-                .setDoctorDeskRoomResponseList(getDoctorDeskRoomResponseList(e,appointmentDtoList))
-            )
-            .collect( Collectors.toList() );
-        
-        return doctorDeskDepartmentResponseList;
-        
+        return appointmentService.searchAppointmentDtoList(appointmentSearchDto);
     }
-    
+
     public Integer getTotalPatientInDepartment(String departmentId,List<AppointmentDto> appointmentDtoList){
         return  appointmentDtoList.stream()
             .filter( e -> e.getDepartmentId().equals(departmentId) )
             .collect( Collectors.toList() )
             .size();
     }
-    
+
     public Integer getTotalRoomInDepartment(String departmentId,List<AppointmentDto> appointmentDtoList){
         return  appointmentDtoList.stream()
             .filter( distinctByKey(a -> a.getDepartmentId()) )
             .collect( Collectors.toList() )
             .size();
     }
-    
-    public List<DoctorDeskRoomResponse> getDoctorDeskRoomResponseList(AppointmentDto appointmentDto, List<AppointmentDto> appointmentDtoList){
-        return  appointmentDtoList.stream()
+
+    public List<DoctorDeskDepartmentResponse> getDoctorDeskStatus() {
+        List<EmployeeResourceWiseAccessDto> employeeResourceWiseAccessDtoList = this.getEmployeeRoomListByCurrentEmployeeId();
+        List<String> roomIdList = this.getRoomIdList(employeeResourceWiseAccessDtoList);
+
+        DepartmentRoomSearchDto departmentRoomSearchDto= new DepartmentRoomSearchDto();
+        departmentRoomSearchDto.setRoomIdList(roomIdList);
+        List<DepartmentRoomProjection> departmentRoomProjectionList =registrationAPI
+            .searchDepartmentRoomProjectionList(departmentRoomSearchDto).getBody().getData().getContent();
+
+        List<AppointmentDto> appointmentDtoList = getAppointmentDtoList(roomIdList);
+
+        List<DoctorDeskDepartmentResponse> doctorDeskDepartmentResponseList= departmentRoomProjectionList.stream()
             .filter( distinctByKey(a -> a.getDepartmentId()) )
+            //.peek(e-> e.getId())
+            .map(e -> new DoctorDeskDepartmentResponse()
+                .setDepartmentId(e.getDepartmentId())
+                .setDepartmentName(e.getDepartmentName())
+                .setTotalPatientInDepartment(getTotalPatientInDepartment(e.getDepartmentId(),appointmentDtoList))
+                .setTotalRoomInDepartment(getTotalRoomInDepartment(e.getDepartmentId(),appointmentDtoList))
+                .setDoctorDeskRoomResponseList(
+                    getDoctorDeskRoomResponseList(e.getDepartmentId(), departmentRoomProjectionList,appointmentDtoList))
+            )
+            .collect( Collectors.toList() );
+        return doctorDeskDepartmentResponseList;
+    }
+
+    public List<DoctorDeskRoomResponse> getDoctorDeskRoomResponseList(
+        String departmentId,
+        List<DepartmentRoomProjection> departmentRoomProjectionList,
+        List<AppointmentDto> appointmentDtoList){
+
+        return  departmentRoomProjectionList.stream()
+            .filter( drp -> drp.getDepartmentId().equals(departmentId) )
+            .filter( distinctByKey(a -> a.getRoomId()) )
             .map(e -> new DoctorDeskRoomResponse()
-                .setTotalPatientInRoom(getTotalPatientInRoom(e.getRoomId(),appointmentDtoList))
                 .setRoomId(e.getRoomId())
                 .setRoomNumber(e.getRoomName())
-                .setEmployeeId(e.getDoctorId())
-                .setDoctorName(e.getDoctorName())
+                .setTotalPatientInRoom(getTotalPatientInRoom(e.getRoomId(),appointmentDtoList))
+                .setDoctorList(List.of())
             )
             .collect( Collectors.toList());
     }
-    
+
     public Integer getTotalPatientInRoom(String roomId,List<AppointmentDto> appointmentDtoList){
         return  appointmentDtoList.stream()
             .filter( distinctByKey(a -> a.getRoomId()) )
@@ -120,5 +137,5 @@ public class DoctorDeskService {
         Map<Object, Boolean> map = new ConcurrentHashMap<>();
         return t -> map.putIfAbsent(keyExtractor.apply(t), Boolean.TRUE) == null;
     }
-    
+
 }
