@@ -66,7 +66,9 @@ public class PrescriptionTemplateService {
 
   @Transactional
   public PrescriptionTemplateDto savePrescriptionTemplate(PrescriptionTemplateDto prescriptionTemplateDto) {
+    //todo update doctorId and name
     prescriptionTemplateDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
+    prescriptionTemplateDto.setDoctorName(currentEmployeeProvider.getCurrentEmployee().getUsername());
     PrescriptionTemplate prescriptionTemplate = prescriptionTemplateRepository.save(mapPrescriptionTemplate(prescriptionTemplateDto));
     createPrescriptionTemplateChildren(prescriptionTemplate, prescriptionTemplateDto);
     return mapPrescriptionTemplateDto(prescriptionTemplate);

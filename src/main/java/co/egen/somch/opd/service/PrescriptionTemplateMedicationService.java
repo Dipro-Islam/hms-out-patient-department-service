@@ -37,9 +37,6 @@ public class PrescriptionTemplateMedicationService {
   public void savePrescriptionTemplateMedication(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateMedicationRequestResponseDto> prescriptionTemplateMedicationRequestResponseDtoList) {
     for (PrescriptionTemplateMedicationRequestResponseDto prescriptionTemplateMedicationRequestResponseDto : prescriptionTemplateMedicationRequestResponseDtoList) {
       List<PrescriptionTemplateMedicationDto> prescriptionTemplateMedicationDtoList = prescriptionTemplateMedicationRequestResponseDto.getPrescriptionTemplateMedicationDtoList();
-      for (PrescriptionTemplateMedicationDto prescriptionTemplateMedicationDto : prescriptionTemplateMedicationDtoList) {
-        prescriptionTemplateMedicationDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getUserId());
-      }
       List<PrescriptionTemplateDoseDto> prescriptionTemplateDoseDtoList = prescriptionTemplateMedicationRequestResponseDto.getPrescriptionTemplateDoseDtoList();
       if (prescriptionTemplateMedicationRequestResponseDto.getMedicationType().equals(SINGLE_MEDICATION_SINGLE_DOSE)) {
         preparePrescriptionTemplateMedicationRequestResponseDtoWithSingleMedicationAndDose(prescriptionTemplate, prescriptionTemplateMedicationDtoList, prescriptionTemplateDoseDtoList);

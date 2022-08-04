@@ -3,7 +3,6 @@ package co.egen.somch.opd.service.transform;
 import co.egen.somch.common.dto.opd_service.PrescriptionDoseDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionMedicationDto;
 import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationReplaceDto;
-import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationReplaceRequestResponseDto;
 import co.egen.somch.opd.controller.response_dto.PrescriptionMedicationQuantityDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionMedication;
@@ -16,11 +15,11 @@ public class PrescriptionMedicationTransform {
         .prescription(prescription)
         .prescriptionId(prescription.getId())
         .prescriptionNcId(prescription.getPrescriptionNcId())
-        .prescribedById(medicationDto.getPrescribedById())
-        .prescribedByName(medicationDto.getPrescribedByName())
-        .patientId(medicationDto.getPatientId())
-        .patientRegId(medicationDto.getPatientRegId())
-        .admissionId(medicationDto.getAdmissionId())
+        .prescribedById(prescription.getPrescribedById())
+        .prescribedByName(prescription.getPrescribedByName())
+        .patientId(prescription.getPatientId())
+        .patientRegId(prescription.getPatientRegId())
+//        .admissionId(prescription.getAdmissionId())
         .medicinePackTypeId(medicationDto.getMedicinePackTypeId())
         .medicinePackTypeName(medicationDto.getMedicinePackTypeName())
         .genericId(medicationDto.getGenericId())
