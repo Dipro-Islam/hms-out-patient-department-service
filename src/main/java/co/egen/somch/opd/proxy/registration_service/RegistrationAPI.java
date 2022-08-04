@@ -31,9 +31,9 @@ public interface RegistrationAPI {
   ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchPatientRegInfo(
       @RequestBody PatientRegistrationSearch searchDto);
 
-  @GetMapping("/api/v1/registration/employee-department/getByEmployeeId")
+  @GetMapping("/api/v1/registration/employee-resource-wise-access/departmentListByCurrentEmployee")
   @PreAuthorize("hasAnyRole('system-admin')")
-  ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> getAllEmployeeDepartmentByEmployeeId();
+  ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> getAllEmployeeDepartmentByCurrentEmployee();
   
   @GetMapping("/api/v1/registration/employee/{id}")
   @PreAuthorize("hasAnyRole('system-admin')")
