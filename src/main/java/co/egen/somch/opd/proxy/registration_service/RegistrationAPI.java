@@ -39,7 +39,7 @@ public interface RegistrationAPI {
   @PreAuthorize("hasAnyRole('system-admin')")
   ResponseEntity<ApiResponse<EmployeeDto>> getEmployeeById(@PathVariable("id") String id);
   
-  @PostMapping("/api/v1/registration/employee-resource-access/search")
+  @PostMapping("/api/v1/registration/employee-resource-wise-access/search")
   @PreAuthorize("hasAnyRole('system-admin')")
   ResponseEntity<ApiResponse<Page<EmployeeResourceWiseAccessDto>>> searchEmployeeResourceAccess(
       @RequestBody EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto);
