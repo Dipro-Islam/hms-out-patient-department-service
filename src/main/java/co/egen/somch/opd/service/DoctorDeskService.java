@@ -18,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -70,17 +71,24 @@ public class DoctorDeskService {
 
     public Integer getTotalPatientInDepartment(String departmentId,List<AppointmentDto> appointmentDtoList){
         return  appointmentDtoList.stream()
-            .filter( e -> e.getDepartmentId().equals(departmentId) )
+            .filter( e -> Objects.equals(e.getDepartmentId(),departmentId) )
             .collect( Collectors.toList() )
             .size();
     }
 
-    public Integer getTotalRoomInDepartment(String departmentId,List<AppointmentDto> appointmentDtoList){
-        return  appointmentDtoList.stream()
-            .filter( distinctByKey(a -> a.getDepartmentId()) )
+    public Integer getTotalRoomInDepartment(String departmentId,List<DepartmentRoomProjection> departmentRoomProjectionList){
+        return  departmentRoomProjectionList.stream()
+            .filter( e -> Objects.equals(e.getDepartmentId(), departmentId)  )
+            .filter( distinctByKey(a -> a.getRoomId()) )
             .collect( Collectors.toList() )
             .size();
     }
+
+    // Get room list by current employee with authority can_prescribe
+    // Get department room by room list
+    // Get All appointment of today by those room list
+    // set Total Patient In Department by using department id and appointment list
+    // set Total Room In Department
 
     public List<DoctorDeskDepartmentResponse> getDoctorDeskStatus(String departmentName) {
         List<EmployeeResourceWiseAccessDto> employeeResourceWiseAccessDtoList = this.getEmployeeRoomListByCurrentEmployeeId();
@@ -91,7 +99,7 @@ public class DoctorDeskService {
         List<DepartmentRoomProjection> departmentRoomProjectionList =registrationAPI
             .searchDepartmentRoomProjectionList(departmentRoomSearchDto).getBody().getData().getContent();
 
-        List<AppointmentDto> appointmentDtoList = getAppointmentDtoList(roomIdList);
+        List<AppointmentDto> appointmentDtoListForToday = getAppointmentDtoList(roomIdList);
 
         List<DoctorDeskDepartmentResponse> doctorDeskDepartmentResponseList= departmentRoomProjectionList.stream()
             .filter( distinctByKey(a -> a.getDepartmentId()) )
@@ -99,22 +107,23 @@ public class DoctorDeskService {
             .map(e -> new DoctorDeskDepartmentResponse()
                 .setDepartmentId(e.getDepartmentId())
                 .setDepartmentName(e.getDepartmentName())
-                .setTotalPatientInDepartment(getTotalPatientInDepartment(e.getDepartmentId(),appointmentDtoList))
-                .setTotalRoomInDepartment(getTotalRoomInDepartment(e.getDepartmentId(),appointmentDtoList))
+                .setTotalPatientInDepartment(getTotalPatientInDepartment(e.getDepartmentId(),appointmentDtoListForToday))
+                .setTotalRoomInDepartment(getTotalRoomInDepartment(e.getDepartmentId(),departmentRoomProjectionList))
                 .setDoctorDeskRoomResponseList(
-                    getDoctorDeskRoomResponseList(e.getDepartmentId(), departmentRoomProjectionList,appointmentDtoList))
+                    getDoctorDeskRoomResponseList(e.getDepartmentId(), departmentRoomProjectionList,appointmentDtoListForToday))
             )
             .collect( Collectors.toList() );
         return doctorDeskDepartmentResponseList;
     }
 
+    //
     public List<DoctorDeskRoomResponse> getDoctorDeskRoomResponseList(
         String departmentId,
         List<DepartmentRoomProjection> departmentRoomProjectionList,
         List<AppointmentDto> appointmentDtoList){
 
         return  departmentRoomProjectionList.stream()
-            .filter( drp -> drp.getDepartmentId().equals(departmentId) )
+            .filter( drp -> Objects.equals(drp.getDepartmentId() , departmentId) )
             .filter( distinctByKey(a -> a.getRoomId()) )
             .map(e -> new DoctorDeskRoomResponse()
                 .setRoomId(e.getRoomId())
