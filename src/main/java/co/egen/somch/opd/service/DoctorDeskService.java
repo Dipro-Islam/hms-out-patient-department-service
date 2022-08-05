@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.AppointmentDto;
+import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
@@ -61,7 +62,7 @@ public class DoctorDeskService {
         return roomIdList;
     }
 
-    public List<AppointmentDto> getAppointmentDtoList(List<String> roomIdList){
+    public List<AppointmentDto> getAppointmentDtoListForToday(List<String> roomIdList){
         AppointmentSearchDto appointmentSearchDto = new AppointmentSearchDto()
             .setRoomIdList(roomIdList)
             .setStartDate(LocalDate.now())
@@ -86,10 +87,11 @@ public class DoctorDeskService {
 
     // Get room list by current employee with authority can_prescribe
     // Get department room by room list
-    // Get All appointment of today by those room list
+    // Get All appointment of today by those room list  appointmentDtoListForToday
     // set Total Patient In Department by using department id and appointment list
     // set Total Room In Department
-
+    // set DoctorDeskRoomResponse  by departmentId, departmentRoomProjectionList, appointmentDtoList
+    // getDoctorList(String roomId)
     public List<DoctorDeskDepartmentResponse> getDoctorDeskStatus(String departmentName) {
         List<EmployeeResourceWiseAccessDto> employeeResourceWiseAccessDtoList = this.getEmployeeRoomListByCurrentEmployeeId();
         List<String> roomIdList = this.getRoomIdList(employeeResourceWiseAccessDtoList);
@@ -99,7 +101,7 @@ public class DoctorDeskService {
         List<DepartmentRoomProjection> departmentRoomProjectionList =registrationAPI
             .searchDepartmentRoomProjectionList(departmentRoomSearchDto).getBody().getData().getContent();
 
-        List<AppointmentDto> appointmentDtoListForToday = getAppointmentDtoList(roomIdList);
+        List<AppointmentDto> appointmentDtoListForToday = getAppointmentDtoListForToday(roomIdList);
 
         List<DoctorDeskDepartmentResponse> doctorDeskDepartmentResponseList= departmentRoomProjectionList.stream()
             .filter( distinctByKey(a -> a.getDepartmentId()) )
@@ -116,7 +118,6 @@ public class DoctorDeskService {
         return doctorDeskDepartmentResponseList;
     }
 
-    //
     public List<DoctorDeskRoomResponse> getDoctorDeskRoomResponseList(
         String departmentId,
         List<DepartmentRoomProjection> departmentRoomProjectionList,
@@ -129,14 +130,33 @@ public class DoctorDeskService {
                 .setRoomId(e.getRoomId())
                 .setRoomNumber(e.getRoomName())
                 .setTotalPatientInRoom(getTotalPatientInRoom(e.getRoomId(),appointmentDtoList))
-                .setDoctorList(List.of())
+                .setDoctorList( getDoctorList(e.getRoomId()))
             )
             .collect( Collectors.toList());
     }
 
+    public List<EmployeeDto> getDoctorList(String roomId){
+        EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto = new EmployeeResourceAccessSearchDto()
+            .setResourceId(roomId)
+            .setResourceEnum(ResourceEnum.ROOM)
+            .setResourceWiseAccessEnum(ResourceWiseAccessEnum.CAN_PRESCRIBE_IN_ROOM);
+        List<EmployeeRoomProjection> employeeRoomProjectionList =
+            registrationAPI.getEmployeeWiseRoom(employeeResourceAccessSearchDto)
+            .getBody().getData().getContent();
+
+        return employeeRoomProjectionList.stream()
+            .filter( distinctByKey(a -> a.getEmployeeId()) )
+            .map(e -> new EmployeeDto()
+            .setId(e.getEmployeeId())
+            .setFullName(e.getFullName())
+        ).collect(Collectors.toList());
+
+    }
+
     public Integer getTotalPatientInRoom(String roomId,List<AppointmentDto> appointmentDtoList){
         return  appointmentDtoList.stream()
-            .filter( distinctByKey(a -> a.getRoomId()) )
+            .filter( e -> Objects.equals(e.getRoomId(), roomId ) )
+            //.filter( distinctByKey(a -> a.getRoomId()) )
             .collect( Collectors.toList() )
             .size();
     }
