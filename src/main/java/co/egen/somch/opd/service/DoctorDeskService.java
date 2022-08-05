@@ -82,7 +82,7 @@ public class DoctorDeskService {
             .size();
     }
 
-    public List<DoctorDeskDepartmentResponse> getDoctorDeskStatus() {
+    public List<DoctorDeskDepartmentResponse> getDoctorDeskStatus(String departmentName) {
         List<EmployeeResourceWiseAccessDto> employeeResourceWiseAccessDtoList = this.getEmployeeRoomListByCurrentEmployeeId();
         List<String> roomIdList = this.getRoomIdList(employeeResourceWiseAccessDtoList);
 
