@@ -1,5 +1,6 @@
 package co.egen.somch.opd.controller;
 
+import co.egen.somch.common.dto.opd_service.OpdLookupDetailDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
@@ -22,6 +23,23 @@ import java.util.Objects;
 public class OpdLookupDetailRelationController {
   private final ApiResponseEntityFactory responseFactory;
   private final OpdLookupDetailRelationService opdLookupDetailRelationService;
+
+  @PostMapping()
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<OpdLookupDetailRelationDto>> save(@RequestBody OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
+    try {
+      return responseFactory.saveResponse(
+              "Lookup detail relation save success",
+              opdLookupDetailRelationService.save(opdLookupDetailRelationDto));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in Lookup detail relation {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
 
   @GetMapping("/{id}")
   @PreAuthorize("hasAnyRole('system-admin')")
