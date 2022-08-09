@@ -60,6 +60,10 @@ public class OpdLookupDetail extends Auditable {
   @OneToMany(mappedBy = "opdLookupDetailMany", fetch = FetchType.LAZY)
   private List<OpdLookupDetailRelation> opdLookupDetailRelationListMany;
 
-  @OneToMany(mappedBy = "opdLookupDetail", fetch = FetchType.LAZY)
-  private List<OpdLookupDetailDepartment> opdLookupDetailDepartmentList;
+//  @OneToMany(mappedBy = "opdLookupDetail", fetch = FetchType.LAZY)
+//  private List<OpdLookupDetailDepartment> opdLookupDetailDepartmentList;
+
+  public OpdLookupDetail(String id) {
+    this.id = id;
+  }
 }

@@ -1,10 +1,15 @@
-###
-GET http://localhost:9009/api/v1/opd/lookup-detail-relation/1
+### without gateway
+POST http://localhost:9009/api/v1/opd/lookup-detail-relation
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
+{
+  "opdLookupDetailOneId": "20",
+  "opdLookupDetailManyId": "21"
+}
+
 ###
-GET http://localhost:9009/api/v1/opd/lookup-detail-relation/4
+GET http://localhost:9009/api/v1/opd/lookup-detail-relation/2f69e2b1-6b25-4df2-9008-ae549bf40bdd
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -16,7 +21,6 @@ Authorization: Bearer {{access_token}}
 {
   "page":0,
   "size":10,
-  "defaultIndicator":true,
   "sortKeyOrderMap": {"opdLookupDetailOneId":"asc"}
 }
 
@@ -26,8 +30,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "defaultIndicator":true,
-  "size":10
+
 }
 
 
@@ -37,8 +40,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "defaultIndicator":true,
-  "opdLookupDetailOneId":"1",
+  "opdLookupDetailOneId":"20",
   "page":0
 }
 

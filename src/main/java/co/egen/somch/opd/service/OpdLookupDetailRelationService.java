@@ -1,10 +1,12 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.opd.controller.request_dto.OpdLookupDetailRelationSearchDto;
 import co.egen.somch.common.dto.opd_service.OpdLookupDetailRelationDto;
+import co.egen.somch.opd.controller.request_dto.OpdLookupDetailRelationSearchDto;
+import co.egen.somch.opd.entity.OpdLookupDetail;
 import co.egen.somch.opd.entity.OpdLookupDetailRelation;
 import co.egen.somch.opd.entity.QOpdLookupDetail;
 import co.egen.somch.opd.entity.QOpdLookupDetailRelation;
+import co.egen.somch.opd.repository.OpdLookupDetailRelationRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.LookupDetailRelationSortKey;
 import com.querydsl.core.types.Predicate;
@@ -16,6 +18,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.util.List;
@@ -30,6 +33,19 @@ import static co.egen.somch.opd.service.transform.OpdLookupDetailRelationTransfo
 public class OpdLookupDetailRelationService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
+  private final OpdLookupDetailRelationRepository opdLookupDetailRelationRepository;
+
+  @Transactional
+  public OpdLookupDetailRelationDto save(OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
+    OpdLookupDetailRelation opdLookupDetailRelation = OpdLookupDetailRelation.builder()
+            .opdLookupDetailOne(new OpdLookupDetail(opdLookupDetailRelationDto.getOpdLookupDetailOneId()))
+            .opdLookupDetailOneId(opdLookupDetailRelationDto.getOpdLookupDetailOneId())
+            .opdLookupDetailMany(new OpdLookupDetail(opdLookupDetailRelationDto.getOpdLookupDetailManyId()))
+            .opdLookupDetailManyId(opdLookupDetailRelationDto.getOpdLookupDetailManyId())
+            .build();
+    OpdLookupDetailRelation savedOpdLookupDetailRelation = opdLookupDetailRelationRepository.save(opdLookupDetailRelation);
+    return mapLookupDetailRelationDto(savedOpdLookupDetailRelation);
+  }
 
   public OpdLookupDetailRelationDto getLookupDetailRelationById(String id) {
     entityValidationService.validateOpdLookupDetailRelation(id);
