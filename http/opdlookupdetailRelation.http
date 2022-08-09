@@ -4,8 +4,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "opdLookupDetailOneId": "20",
-  "opdLookupDetailManyId": "21"
+  "opdLookupDetailOneId": "30",
+  "opdLookupDetailManyId": "32"
 }
 
 ###
@@ -40,7 +40,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "opdLookupDetailOneId":"20",
+  "opdLookupDetailOneId":"30",
   "page":0
 }
 

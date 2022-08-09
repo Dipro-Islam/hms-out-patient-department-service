@@ -14,18 +14,16 @@ public class OpdLookupDetailRelationTransform {
         .id(lookupDetailRelation.getId())
         .opdLookupDetailOneId(lookupDetailRelation.getOpdLookupDetailOneId())
         .opdLookupDetailManyId(lookupDetailRelation.getOpdLookupDetailManyId())
-//        .opdLookupDetailOneDto(
-//            Objects.nonNull(lookupDetailRelation.getOpdLookupDetailOne()) ?
-//                mapLookupDetailDto(lookupDetailRelation.getOpdLookupDetailOne(), new OpdLookupDetailDto()) : null
-//        )
-//        .opdLookupDetailManyDto(
-//            Objects.nonNull(lookupDetailRelation.getOpdLookupDetailMany()) ?
-//                mapLookupDetailDto(lookupDetailRelation.getOpdLookupDetailMany(), new OpdLookupDetailDto()) : null
-//        )
+        .opdLookupDetailOneDto(
+            Objects.nonNull(lookupDetailRelation.getOpdLookupDetailOne()) ?
+                mapLookupDetailDto(lookupDetailRelation.getOpdLookupDetailOne(), new OpdLookupDetailDto()) : null
+        )
+        .opdLookupDetailManyDto(
+            Objects.nonNull(lookupDetailRelation.getOpdLookupDetailMany()) ?
+                mapLookupDetailDto(lookupDetailRelation.getOpdLookupDetailMany(), new OpdLookupDetailDto()) : null
+        )
         .createdDate(lookupDetailRelation.getCreatedDate())
         .lastModifiedDate(lookupDetailRelation.getLastModifiedDate())
         .build();
-
-    //todo: need to fix
   }
 }
