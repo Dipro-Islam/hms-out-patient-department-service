@@ -38,7 +38,6 @@ public class OpdLookupDetailRelation extends Auditable {
   @Column(name = "lookup_detail_type_one", nullable = false)
   private String opdLookupDetailTypeOne;
 
-
   @Column(name = "lookup_detail_id_many", nullable = false)
   private String opdLookupDetailIdMany;
 

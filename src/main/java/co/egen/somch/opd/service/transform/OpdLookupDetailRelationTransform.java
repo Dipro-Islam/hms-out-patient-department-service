@@ -12,16 +12,16 @@ public class OpdLookupDetailRelationTransform {
   public static OpdLookupDetailRelationDto mapLookupDetailRelationDto(OpdLookupDetailRelation lookupDetailRelation) {
     return OpdLookupDetailRelationDto.builder()
         .id(lookupDetailRelation.getId())
-        .opdLookupDetailOneId(lookupDetailRelation.getOpdLookupDetailOneId())
-        .opdLookupDetailManyId(lookupDetailRelation.getOpdLookupDetailManyId())
-        .opdLookupDetailOneDto(
-            Objects.nonNull(lookupDetailRelation.getOpdLookupDetailOne()) ?
-                mapLookupDetailDto(lookupDetailRelation.getOpdLookupDetailOne(), new OpdLookupDetailDto()) : null
-        )
-        .opdLookupDetailManyDto(
-            Objects.nonNull(lookupDetailRelation.getOpdLookupDetailMany()) ?
-                mapLookupDetailDto(lookupDetailRelation.getOpdLookupDetailMany(), new OpdLookupDetailDto()) : null
-        )
+//        .opdLookupDetailOneId(lookupDetailRelation.getOpdLookupDetailOneId())
+//        .opdLookupDetailManyId(lookupDetailRelation.getOpdLookupDetailManyId())
+//        .opdLookupDetailOneDto(
+//            Objects.nonNull(lookupDetailRelation.getOpdLookupDetailOne()) ?
+//                mapLookupDetailDto(lookupDetailRelation.getOpdLookupDetailOne(), new OpdLookupDetailDto()) : null
+//        )
+//        .opdLookupDetailManyDto(
+//            Objects.nonNull(lookupDetailRelation.getOpdLookupDetailMany()) ?
+//                mapLookupDetailDto(lookupDetailRelation.getOpdLookupDetailMany(), new OpdLookupDetailDto()) : null
+//        )
         .createdDate(lookupDetailRelation.getCreatedDate())
         .lastModifiedDate(lookupDetailRelation.getLastModifiedDate())
         .build();
