@@ -1,5 +1,6 @@
 package co.egen.somch.opd.entity;
 
+import co.egen.somch.common.enums.opd_service.LookupDetailRelationTypeEnum;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -7,7 +8,11 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
-import javax.persistence.*;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
+import javax.persistence.Table;
 
 @Entity
 @Table(name = "opd_lookup_detail_relation")
@@ -23,34 +28,34 @@ public class OpdLookupDetailRelation extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-  @Column(name = "lookup_detail_id_one", nullable = false)
-  private String opdLookupDetailIdOne;
+  @Column(name = "first_lookup_detail_id", nullable = false)
+  private String firstLookupDetailId;
 
-  @Column(name = "lookup_detail_name_one", nullable = false)
-  private String lookupDetailNameOne;
+  @Column(name = "first_lookup_detail_name", nullable = false)
+  private String firstLookupDetailName;
 
-  @Column(name = "lookup_enum_key_one")
-  private String lookupEnumKeyOne;
+  @Column(name = "first_lookup_enum_key")
+  private String firstLookupEnumKey;
 
-  @Column(name = "lookup_enum_value_one")
-  private String lookupEnumValueOne;
+  @Column(name = "first_lookup_enum_value")
+  private String firstLookupEnumValue;
 
-  @Column(name = "lookup_detail_type_one", nullable = false)
-  private String opdLookupDetailTypeOne;
+  @Column(name = "first_lookup_detail_type", nullable = false)
+  private LookupDetailRelationTypeEnum firstLookupDetailType;
 
-  @Column(name = "lookup_detail_id_many", nullable = false)
-  private String opdLookupDetailIdMany;
+  @Column(name = "second_lookup_detail_id", nullable = false)
+  private String secondLookupDetailId;
 
-  @Column(name = "lookup_detail_name_many", nullable = false)
-  private String lookupDetailNameMany;
+  @Column(name = "second_lookup_detail_name", nullable = false)
+  private String secondLookupDetailName;
 
-  @Column(name = "lookup_enum_key_many")
-  private String lookupEnumKeyMany;
+  @Column(name = "second_lookup_enum_key")
+  private String secondLookupEnumKey;
 
-  @Column(name = "lookup_enum_value_many")
-  private String lookupEnumValueMany;
+  @Column(name = "second_lookup_enum_value")
+  private String secondLookupEnumValue;
 
-  @Column(name = "lookup_detail_type_many", nullable = false)
-  private String opdLookupDetailTypeMany;
+  @Column(name = "second_lookup_detail_type", nullable = false)
+  private LookupDetailRelationTypeEnum secondLookupDetailType;
 
 }
