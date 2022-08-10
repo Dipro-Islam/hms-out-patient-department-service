@@ -14,12 +14,12 @@ public class OpdLookupDetailRelationPredicateService {
   public static Predicate getLookupDetailRelationPredicate(OpdLookupDetailRelationSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
 
-    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailOneId())) {
-      builder.and(lookupDetailRelation.opdLookupDetailOneId.eq(searchDto.getOpdLookupDetailOneId()));
-    }
-    if (Objects.nonNull(searchDto.getOpdLookupDetailManyId())) {
-      builder.and(lookupDetailRelation.opdLookupDetailManyId.eq(searchDto.getOpdLookupDetailManyId()));
-    }
+//    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailOneId())) {
+//      builder.and(lookupDetailRelation.opdLookupDetailOneId.eq(searchDto.getOpdLookupDetailOneId()));
+//    }
+//    if (Objects.nonNull(searchDto.getOpdLookupDetailManyId())) {
+//      builder.and(lookupDetailRelation.opdLookupDetailManyId.eq(searchDto.getOpdLookupDetailManyId()));
+//    }
 
     builder.and(lookupDetailRelation.enabled.eq(true));
     return builder;

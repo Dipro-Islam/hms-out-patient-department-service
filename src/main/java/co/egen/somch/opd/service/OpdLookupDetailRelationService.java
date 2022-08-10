@@ -41,13 +41,13 @@ public class OpdLookupDetailRelationService {
   @Transactional
   public OpdLookupDetailRelationDto save(OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
     OpdLookupDetailRelation opdLookupDetailRelation = OpdLookupDetailRelation.builder()
-            .opdLookupDetailOneId(opdLookupDetailRelationDto.getOpdLookupDetailOneId())
-            .opdLookupDetailManyId(opdLookupDetailRelationDto.getOpdLookupDetailManyId())
+//            .opdLookupDetailOneId(opdLookupDetailRelationDto.getOpdLookupDetailOneId())
+//            .opdLookupDetailManyId(opdLookupDetailRelationDto.getOpdLookupDetailManyId())
             .build();
-    opdLookupDetailRepository.findById(opdLookupDetailRelationDto.getOpdLookupDetailOneId())
-            .ifPresent(opdLookupDetail -> opdLookupDetailRelation.setOpdLookupDetailOne(opdLookupDetail));
-    opdLookupDetailRepository.findById(opdLookupDetailRelationDto.getOpdLookupDetailManyId())
-            .ifPresent(opdLookupDetail -> opdLookupDetailRelation.setOpdLookupDetailMany(opdLookupDetail));
+//    opdLookupDetailRepository.findById(opdLookupDetailRelationDto.getOpdLookupDetailOneId())
+//            .ifPresent(opdLookupDetail -> opdLookupDetailRelation.setOpdLookupDetailOne(opdLookupDetail));
+//    opdLookupDetailRepository.findById(opdLookupDetailRelationDto.getOpdLookupDetailManyId())
+//            .ifPresent(opdLookupDetail -> opdLookupDetailRelation.setOpdLookupDetailMany(opdLookupDetail));
     OpdLookupDetailRelation savedOpdLookupDetailRelation = opdLookupDetailRelationRepository.save(opdLookupDetailRelation);
     return mapLookupDetailRelationDto(savedOpdLookupDetailRelation);
   }
@@ -61,8 +61,8 @@ public class OpdLookupDetailRelationService {
     final JPAQuery<OpdLookupDetailRelation> query = new JPAQuery<>(entityManager);
 
     var lookupDetailRelation = query.from(oldr)
-        .leftJoin(oldr.opdLookupDetailOne, oldro).fetchJoin()
-        .leftJoin(oldr.opdLookupDetailMany, oldrm).fetchJoin()
+//        .leftJoin(oldr.opdLookupDetailOne, oldro).fetchJoin()
+//        .leftJoin(oldr.opdLookupDetailMany, oldrm).fetchJoin()
         .where(oldr.enabled.eq(true)
             .and(oldr.id.eq(id)))
         .fetchFirst();
@@ -81,8 +81,8 @@ public class OpdLookupDetailRelationService {
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(OpdLookupDetailRelation.class));
     var lookupDetailRelationList = querydsl.applySorting(pageable.getSort(), query)
         .from(oldr)
-        .leftJoin(oldr.opdLookupDetailOne, oldro).fetchJoin()
-        .leftJoin(oldr.opdLookupDetailMany, oldrm).fetchJoin()
+//        .leftJoin(oldr.opdLookupDetailOne, oldro).fetchJoin()
+//        .leftJoin(oldr.opdLookupDetailMany, oldrm).fetchJoin()
         .where(predicate)
         .limit(pageable.getPageSize())
         .offset(pageable.getOffset())
@@ -104,8 +104,8 @@ public class OpdLookupDetailRelationService {
     final JPAQuery<OpdLookupDetailRelation> query = new JPAQuery<>(entityManager);
 
     var lookupDetailRelationList = query.from(oldr)
-        .leftJoin(oldr.opdLookupDetailOne, oldro).fetchJoin()
-        .leftJoin(oldr.opdLookupDetailMany, oldrm).fetchJoin()
+//        .leftJoin(oldr.opdLookupDetailOne, oldro).fetchJoin()
+//        .leftJoin(oldr.opdLookupDetailMany, oldrm).fetchJoin()
         .where(predicate)
         .fetch();
 
