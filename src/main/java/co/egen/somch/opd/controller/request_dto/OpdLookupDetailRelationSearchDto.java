@@ -1,11 +1,14 @@
 package co.egen.somch.opd.controller.request_dto;
 
+import co.egen.somch.common.dto.SearchDto;
+import co.egen.somch.common.enums.opd_service.LookupDetailRelationTypeEnum;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
-import co.egen.somch.common.dto.SearchDto;
+
+import java.util.List;
 
 @Data
 @Builder
@@ -13,6 +16,18 @@ import co.egen.somch.common.dto.SearchDto;
 @NoArgsConstructor
 @AllArgsConstructor
 public class OpdLookupDetailRelationSearchDto extends SearchDto {
-  private String opdLookupDetailOneId;
-  private String opdLookupDetailManyId;
+  private String id;
+  private List<String> idList;
+  private String firstLookupDetailId;
+  private List<String> firstLookupDetailIdList;
+  private String firstLookupDetailName;
+  private String firstLookupEnumKey;
+  private String firstLookupEnumValue;
+  private LookupDetailRelationTypeEnum firstLookupDetailType;
+  private String secondLookupDetailId;
+  private List<String> secondLookupDetailIdList;
+  private String secondLookupDetailName;
+  private String secondLookupEnumKey;
+  private String secondLookupEnumValue;
+  private LookupDetailRelationTypeEnum secondLookupDetailType;
 }

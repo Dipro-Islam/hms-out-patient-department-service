@@ -4,10 +4,17 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum LookupDetailRelationSortKey {
-  OPD_LOOKUP_DETAIL_ONE_ID("opdLookupDetailOneId", "opdLookupDetailOneId"),
-  OPD_LOOKUP_DETAIL_MANY_ID("opdLookupDetailManyId", "opdLookupDetailManyId"),
-  CREATED_DATE("createdDate", "createdDate"),
-  LAST_MODIFIED_DATE("lastModifiedDate", "lastModifiedDate");
+  ID("id", "id"),
+  FIRST_LOOKUP_DETAIL_ID("firstLookupDetailId", "firstLookupDetailId"),
+  FIRST_LOOKUP_DETAIL_NAME("firstLookupDetailName", "firstLookupDetailName"),
+  FIRST_LOOKUP_ENUM_KEY("firstLookupEnumKey", "firstLookupEnumKey"),
+  FIRST_LOOKUP_ENUM_VALUE("firstLookupEnumValue", "firstLookupEnumValue"),
+  FIRST_LOOKUP_DETAIL_TYPE("firstLookupDetailType", "firstLookupDetailType"),
+  SECOND_LOOKUP_DETAIL_ID("secondLookupDetailId", "secondLookupDetailId"),
+  SECOND_LOOKUP_DETAIL_NAME("secondLookupDetailName", "secondLookupDetailName"),
+  SECOND_LOOKUP_ENUM_KEY("secondLookupEnumKey", "secondLookupEnumKey"),
+  SECOND_LOOKUP_ENUM_VALUE("secondLookupEnumValue", "secondLookupEnumValue"),
+  SECOND_LOOKUP_DETAIL_TYPE("secondLookupDetailType", "secondLookupDetailType");
 
   private String paramSortKey;
 
