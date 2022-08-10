@@ -39,10 +39,8 @@ public class OpdLookupDetailRelationService {
 
   @Transactional
   public OpdLookupDetailRelationDto save(OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
-    OpdLookupDetailRelation opdLookupDetailRelation = OpdLookupDetailRelation.builder()
-      .build();
-    OpdLookupDetailRelation savedOpdLookupDetailRelation = opdLookupDetailRelationRepository.save(opdLookupDetailRelation);
-    return mapLookupDetailRelationDto(savedOpdLookupDetailRelation);
+    OpdLookupDetailRelation opdLookupDetailRelation = mapLookupDetailRelationDto(opdLookupDetailRelationDto);
+    return mapLookupDetailRelationDto(opdLookupDetailRelationRepository.save(opdLookupDetailRelation));
   }
 
   public OpdLookupDetailRelationDto getLookupDetailRelationById(String id) {
