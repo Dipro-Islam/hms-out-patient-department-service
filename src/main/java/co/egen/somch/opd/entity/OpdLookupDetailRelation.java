@@ -1,6 +1,5 @@
 package co.egen.somch.opd.entity;
 
-
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -24,18 +23,35 @@ public class OpdLookupDetailRelation extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "lookup_detail_id_one", nullable = false, foreignKey = @ForeignKey(name = "fk_opd_lookup_detail_relation_lookup_detail_id_one"))
-  private OpdLookupDetail opdLookupDetailOne;
+  @Column(name = "lookup_detail_id_one", nullable = false)
+  private String opdLookupDetailIdOne;
 
-  @Column(name = "lookup_detail_id_one", insertable = false, updatable = false)
-  private String opdLookupDetailOneId;
+  @Column(name = "lookup_detail_name_one", nullable = false)
+  private String lookupDetailNameOne;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "lookup_detail_id_many", nullable = false, foreignKey = @ForeignKey(name = "fk_opd_lookup_detail_relation_lookup_detail_id_many"))
-  private OpdLookupDetail opdLookupDetailMany;
+  @Column(name = "lookup_enum_key_one")
+  private String lookupEnumKeyOne;
 
-  @Column(name = "lookup_detail_id_many", insertable = false, updatable = false)
-  private String opdLookupDetailManyId;
+  @Column(name = "lookup_enum_value_one")
+  private String lookupEnumValueOne;
+
+  @Column(name = "lookup_detail_type_one", nullable = false)
+  private String opdLookupDetailTypeOne;
+
+
+  @Column(name = "lookup_detail_id_many", nullable = false)
+  private String opdLookupDetailIdMany;
+
+  @Column(name = "lookup_detail_name_many", nullable = false)
+  private String lookupDetailNameMany;
+
+  @Column(name = "lookup_enum_key_many")
+  private String lookupEnumKeyMany;
+
+  @Column(name = "lookup_enum_value_many")
+  private String lookupEnumValueMany;
+
+  @Column(name = "lookup_detail_type_many", nullable = false)
+  private String opdLookupDetailTypeMany;
 
 }
