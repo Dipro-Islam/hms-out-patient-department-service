@@ -10,6 +10,8 @@ import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.Table;
@@ -41,6 +43,7 @@ public class OpdLookupDetailRelation extends Auditable {
   private String firstLookupEnumValue;
 
   @Column(name = "first_lookup_detail_type", nullable = false)
+  @Enumerated(EnumType.STRING)
   private LookupDetailRelationTypeEnum firstLookupDetailType;
 
   @Column(name = "second_lookup_detail_id", nullable = false)
@@ -56,6 +59,7 @@ public class OpdLookupDetailRelation extends Auditable {
   private String secondLookupEnumValue;
 
   @Column(name = "second_lookup_detail_type", nullable = false)
+  @Enumerated(EnumType.STRING)
   private LookupDetailRelationTypeEnum secondLookupDetailType;
 
 }
