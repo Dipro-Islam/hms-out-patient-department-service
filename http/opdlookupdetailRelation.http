@@ -8,16 +8,15 @@ Authorization: Bearer {{access_token}}
   "firstLookupDetailName":"",
   "firstLookupEnumKey": "",
   "firstLookupEnumValue":"",
-  "firstLookupDetailType": "",
   "secondLookupDetailId":"",
   "secondLookupDetailName": "",
   "secondLookupEnumKey":"",
   "secondLookupEnumValue": "",
-  "secondLookupDetailType":""
+  "lookupDetailType":""
 }
 
 ###
-GET http://localhost:9009/api/v1/opd/lookup-detail-relation/2f69e2b1-6b25-4df2-9008-ae549bf40bdd
+GET http://localhost:9009/api/v1/opd/lookup-detail-relation/21
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -29,7 +28,7 @@ Authorization: Bearer {{access_token}}
 {
   "page":0,
   "size":10,
-  "sortKeyOrderMap": {"firstLookupDetailType":"asc"}
+  "sortKeyOrderMap": {"firstLookupDetailName":"asc"}
 }
 
 ###
@@ -48,7 +47,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "firstLookupDetailType":"PHARMACY",
+  "firstLookupDetailName":"1+1+1",
   "page":0
 }
 

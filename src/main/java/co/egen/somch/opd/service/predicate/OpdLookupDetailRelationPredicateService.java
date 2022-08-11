@@ -35,9 +35,6 @@ public class OpdLookupDetailRelationPredicateService {
     if (!StringUtils.isEmpty(searchDto.getFirstLookupEnumValue())) {
       builder.and(lookupDetailRelation.firstLookupEnumValue.eq(searchDto.getFirstLookupEnumValue()));
     }
-    if (Objects.nonNull(searchDto.getFirstLookupDetailType())) {
-      builder.and(lookupDetailRelation.firstLookupDetailType.eq(searchDto.getFirstLookupDetailType()));
-    }
     if (!StringUtils.isEmpty(searchDto.getSecondLookupDetailId())) {
       builder.and(lookupDetailRelation.secondLookupDetailId.eq(searchDto.getSecondLookupDetailId()));
     }
@@ -53,8 +50,8 @@ public class OpdLookupDetailRelationPredicateService {
     if (!StringUtils.isEmpty(searchDto.getSecondLookupEnumValue())) {
       builder.and(lookupDetailRelation.secondLookupEnumValue.eq(searchDto.getSecondLookupEnumValue()));
     }
-    if (Objects.nonNull(searchDto.getSecondLookupDetailType())) {
-      builder.and(lookupDetailRelation.secondLookupDetailType.eq(searchDto.getSecondLookupDetailType()));
+    if (Objects.nonNull(searchDto.getLookupDetailType())) {
+      builder.and(lookupDetailRelation.lookupDetailType.eq(searchDto.getLookupDetailType()));
     }
     builder.and(lookupDetailRelation.enabled.eq(true));
     return builder;
