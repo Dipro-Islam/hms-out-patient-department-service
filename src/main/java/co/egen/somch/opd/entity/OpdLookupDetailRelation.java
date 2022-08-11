@@ -67,6 +67,6 @@ public class OpdLookupDetailRelation extends Auditable {
 
   @Column(name = "lookup_detail_type", nullable = false)
   @Enumerated(EnumType.STRING)
-  private OpdLookupDetailRelationTypeEnum secondLookupDetailType;
+  private OpdLookupDetailRelationTypeEnum lookupDetailType;
 
 }

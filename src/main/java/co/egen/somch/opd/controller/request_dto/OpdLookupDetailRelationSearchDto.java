@@ -23,11 +23,10 @@ public class OpdLookupDetailRelationSearchDto extends SearchDto {
   private String firstLookupDetailName;
   private String firstLookupEnumKey;
   private String firstLookupEnumValue;
-  private OpdLookupDetailRelationTypeEnum firstLookupDetailType;
   private String secondLookupDetailId;
   private List<String> secondLookupDetailIdList;
   private String secondLookupDetailName;
   private String secondLookupEnumKey;
   private String secondLookupEnumValue;
-  private OpdLookupDetailRelationTypeEnum secondLookupDetailType;
+  private OpdLookupDetailRelationTypeEnum lookupDetailType;
 }
