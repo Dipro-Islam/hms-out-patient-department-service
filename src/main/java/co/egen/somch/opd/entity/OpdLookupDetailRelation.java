@@ -1,6 +1,6 @@
 package co.egen.somch.opd.entity;
 
-import co.egen.somch.common.enums.opd_service.LookupDetailRelationTypeEnum;
+import co.egen.somch.common.enums.opd_service.OpdLookupDetailRelationTypeEnum;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -44,7 +44,7 @@ public class OpdLookupDetailRelation extends Auditable {
 
   @Column(name = "first_lookup_detail_type", nullable = false)
   @Enumerated(EnumType.STRING)
-  private LookupDetailRelationTypeEnum firstLookupDetailType;
+  private OpdLookupDetailRelationTypeEnum firstLookupDetailType;
 
   @Column(name = "second_lookup_detail_id", nullable = false)
   private String secondLookupDetailId;
@@ -60,6 +60,6 @@ public class OpdLookupDetailRelation extends Auditable {
 
   @Column(name = "second_lookup_detail_type", nullable = false)
   @Enumerated(EnumType.STRING)
-  private LookupDetailRelationTypeEnum secondLookupDetailType;
+  private OpdLookupDetailRelationTypeEnum secondLookupDetailType;
 
 }
