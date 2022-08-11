@@ -16,6 +16,11 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.Table;
 
+/**
+ *  all fist column will be the opd service lookup detail value
+ *  all second column will be the other service lookup detail value
+ *  */
+
 @Entity
 @Table(name = "opd_lookup_detail_relation")
 @Data
@@ -30,6 +35,7 @@ public class OpdLookupDetailRelation extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
+// 1st column
   @Column(name = "first_lookup_detail_id", nullable = false)
   private String firstLookupDetailId;
 
@@ -42,10 +48,9 @@ public class OpdLookupDetailRelation extends Auditable {
   @Column(name = "first_lookup_enum_value")
   private String firstLookupEnumValue;
 
-  @Column(name = "first_lookup_detail_type", nullable = false)
-  @Enumerated(EnumType.STRING)
-  private OpdLookupDetailRelationTypeEnum firstLookupDetailType;
 
+
+  //second column
   @Column(name = "second_lookup_detail_id", nullable = false)
   private String secondLookupDetailId;
 
@@ -58,7 +63,9 @@ public class OpdLookupDetailRelation extends Auditable {
   @Column(name = "second_lookup_enum_value")
   private String secondLookupEnumValue;
 
-  @Column(name = "second_lookup_detail_type", nullable = false)
+
+
+  @Column(name = "lookup_detail_type", nullable = false)
   @Enumerated(EnumType.STRING)
   private OpdLookupDetailRelationTypeEnum secondLookupDetailType;
 
