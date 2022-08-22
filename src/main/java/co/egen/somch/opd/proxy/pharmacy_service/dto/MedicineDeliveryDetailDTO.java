@@ -29,6 +29,10 @@ public class MedicineDeliveryDetailDTO {
   private String genericId;
   private String genericName;
   private Double totalMedicineQuantity;
+
+  private Integer medicationSequence;
+  private String medicationReferenceId;
+
   private String unitOfMeasure;
   private Double givenMedicineQuantity;
   private String givenMedicineUnitOfMeasure;
