@@ -1,13 +1,22 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.opd_service.AppointmentSummaryReportDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
+import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
+import co.egen.somch.common.enums.opd_service.MedicationType;
 import co.egen.somch.common.enums.opd_service.PrescriptionStatus;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
+import co.egen.somch.opd.controller.request_dto.PrescriptionMedicationSearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.proxy.pharmacy_service.dto.MedicineDeliveryDTO;
+import co.egen.somch.opd.proxy.pharmacy_service.dto.MedicineDeliveryDetailDTO;
+import co.egen.somch.opd.proxy.pharmacy_service.enums.DeliveryStatusEnum;
+import co.egen.somch.opd.proxy.pharmacy_service.support.PharmacySupport;
+import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.repository.*;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionSortKey;
@@ -21,6 +30,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.support.Querydsl;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -29,10 +39,12 @@ import javax.persistence.EntityManager;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.common.enums.opd_service.MedicationType.*;
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionPredicateService.getOnePrescriptionPredicate;
 import static co.egen.somch.opd.service.predicate.PrescriptionPredicateService.getPrescriptionPredicate;
@@ -76,13 +88,68 @@ public class PrescriptionService {
   private final PrescriptionMedicationService prescriptionMedicationService;
   private final CurrentEmployeeProvider currentEmployeeProvider;
 
+  private final PharmacySupport pharmacySupport;
+
   @Transactional
   public PrescriptionDto savePrescription(PrescriptionDto prescriptionDto) {
     Prescription prescription = createPrescription(prescriptionDto);
     createPrescriptionChildren(prescription, prescriptionDto);
 
     appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
+
+
+    System.out.println("before async func call");
+
+    this.callMedicineDeliverySave(prescription); //todo: need to refactor as event (not hard relation)
+
+    System.out.println("return after async func call");
+
     return mapPrescriptionDto(prescription);
+  }
+
+
+  public void callMedicineDeliverySave(Prescription prescription)  {
+
+    System.out.println("callMedicineDeliverySave..... ");
+
+
+    var treatmentList = prescriptionMedicationService.searchPrescriptionMedicationList(
+      PrescriptionMedicationSearchDto.builder().prescriptionId(prescription.getId()).build()
+    );
+
+    var medicineDeliveryDetailList = treatmentList
+      .stream()
+      .map(treatment -> {
+        return treatment.getPrescriptionMedicationDtoList()
+          .stream()
+          .map(prescriptionMedicationDto -> {
+            return MedicineDeliveryDetailDTO.builder()
+                .medicationType(treatment.getMedicationType())
+                .prescriptionMedicationId(prescriptionMedicationDto.getId())
+                .inventoryItemId(prescriptionMedicationDto.getMedicineId())
+                .inventoryItemName(prescriptionMedicationDto.getMedicineName())
+                .genericId(prescriptionMedicationDto.getGenericId())
+                .genericName(prescriptionMedicationDto.getGenericName())
+                .totalMedicineQuantity(prescriptionMedicationDto.getTotalMedicineQuantity())
+                .deliveryStatus(DeliveryStatusEnum.PENDING)
+                .build();
+            })
+          .collect(Collectors.toList());
+      }).flatMap(List::stream)
+      .collect(Collectors.toList());
+
+
+    var medicineDeliveryDTO = MedicineDeliveryDTO.builder()
+      .prescriptionId(prescription.getId())
+      .prescriptionNcId(prescription.getPrescriptionNcId())
+      .patientId(prescription.getPatientId())
+      .patientNcId(prescription.getPatientRegId())
+      .patientName(prescription.getPatientName())
+      .deliveryStatus(DeliveryStatusEnum.PENDING)
+      .medicineDeliveryDetailDTOList(medicineDeliveryDetailList)
+      .build();
+
+    pharmacySupport.saveMedicineDelivery(medicineDeliveryDTO);
   }
 
   @Transactional
