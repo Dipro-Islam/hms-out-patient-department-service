@@ -1,12 +1,10 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.common.dto.opd_service.*;
-import co.egen.somch.opd.entity.*;
+import co.egen.somch.common.dto.opd_service.PrescriptionDto;
+import co.egen.somch.opd.entity.Appointment;
+import co.egen.somch.opd.entity.Prescription;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.transform.AppointmentTransform.prepareAppointmentDto;
 
@@ -78,8 +76,9 @@ public class PrescriptionTransform {
         .deathId(prescription.getDeathId())
         .deathName(prescription.getDeathName())
         .isPoliceCase(prescription.getIsPoliceCase())
+        .policeCaseNcId(prescription.getPoliceCaseNcId())
         .policeCaseReason(prescription.getPoliceCaseReason())
-        
+
         .createdDate(prescription.getCreatedDate())
         .lastModifiedDate(prescription.getLastModifiedDate())
         .build();
@@ -144,6 +143,7 @@ public class PrescriptionTransform {
         .deathId(prescriptionDto.getDeathId())
         .deathName(prescriptionDto.getDeathName())
         .isPoliceCase(prescriptionDto.getIsPoliceCase())
+        .policeCaseNcId(prescriptionDto.getPoliceCaseNcId())
         .policeCaseReason(prescriptionDto.getPoliceCaseReason())
         .build();
   }
