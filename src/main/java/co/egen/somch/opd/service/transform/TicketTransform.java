@@ -26,8 +26,10 @@ public class TicketTransform {
                 .patientRegId(ticket.getPatientRegId())
                 .ticketStatus(ticket.getTicketStatus())
                 .phoneNumber(ticket.getPhoneNumber())
-                .invoiceNumber(ticket.getInvoiceNumber())
-                .billDate(ticket.getBillDate())
+                .invoiceId(ticket.getInvoiceId())
+                .invoiceNcId(ticket.getInvoiceNcId())
+                .invoiceDate(ticket.getInvoiceDate())
+                .ticketType(ticket.getTicketType())
                 .createdDate(ticket.getCreatedDate())
                 .lastModifiedDate(ticket.getLastModifiedDate())
                 .patientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
@@ -75,9 +77,10 @@ public class TicketTransform {
                 .patientRegId(ticketDto.getPatientRegId())
                 .ticketStatus(ticketDto.getTicketStatus())
                 .phoneNumber(ticketDto.getPhoneNumber())
-                .invoiceNumber(ticketDto.getInvoiceNumber())
-                .billDate(ticketDto.getBillDate())
-                //.createdDate()
+                .invoiceId(ticketDto.getInvoiceId())
+                .invoiceNcId(ticketDto.getInvoiceNcId())
+                .invoiceDate(ticketDto.getInvoiceDate())
+                .ticketType(ticketDto.getTicketType())
                 .patientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
                 .dob(patientRegInfoDto.getPatientRegInfoBasicDto().getDob())
                 .genderId(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderId())
@@ -109,7 +112,8 @@ public class TicketTransform {
 
 
   public static Ticket prepareTicket(Ticket ticket, TicketDto ticketDto) {
-    return ticket.setId(ticketDto.getId())
+    return ticket
+      .setId(ticketDto.getId())
       .setTicketNcId(ticketDto.getTicketNcId())
       .setPrice(ticketDto.getPrice())
       .setDepartmentId(ticketDto.getDepartmentId())
@@ -120,15 +124,18 @@ public class TicketTransform {
       .setTicketDate(ticketDto.getTicketDate() != null ? ticketDto.getTicketDate() : LocalDate.now())
       .setPatientId(ticketDto.getPatientId())
       .setPatientRegId(ticketDto.getPatientRegId())
-      .setTicketStatus(ticketDto.getTicketStatus())
       .setPhoneNumber(ticketDto.getPhoneNumber())
-      .setInvoiceNumber(ticketDto.getInvoiceNumber())
-      .setBillDate(ticketDto.getBillDate() != null ? ticketDto.getBillDate() : LocalDateTime.now());
+      .setInvoiceId(ticketDto.getInvoiceId())
+      .setInvoiceNcId(ticketDto.getInvoiceNcId())
+      .setInvoiceDate(ticketDto.getInvoiceDate())
+      .setTicketStatus(ticketDto.getTicketStatus())
+      .setTicketType(ticketDto.getTicketType());
 
   }
 
   public static TicketDto prepareTicketDto(Ticket ticket, TicketDto ticketDto) {
-    return ticketDto.setId(ticket.getId())
+    return ticketDto
+      .setId(ticket.getId())
       .setTicketNcId(ticket.getTicketNcId())
       .setPrice(ticket.getPrice())
       .setDepartmentId(ticket.getDepartmentId())
@@ -139,10 +146,13 @@ public class TicketTransform {
       .setTicketDate(ticket.getTicketDate() != null ? ticket.getTicketDate() : LocalDate.now())
       .setPatientId(ticket.getPatientId())
       .setPatientRegId(ticket.getPatientRegId())
-      .setTicketStatus(ticket.getTicketStatus())
       .setPhoneNumber(ticket.getPhoneNumber())
-      .setInvoiceNumber(ticket.getInvoiceNumber())
-      .setBillDate(ticket.getBillDate() != null ? ticket.getBillDate() : LocalDateTime.now());
+      .setInvoiceId(ticket.getInvoiceId())
+      .setInvoiceNcId(ticket.getInvoiceNcId())
+      .setInvoiceDate(ticket.getInvoiceDate())
+      .setTicketStatus(ticket.getTicketStatus())
+      .setTicketType(ticket.getTicketType());
+
   }
 
 }
