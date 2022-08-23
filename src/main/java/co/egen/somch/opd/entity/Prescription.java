@@ -217,7 +217,10 @@ public class Prescription extends Auditable {
   @Column(name = "is_police_case")
   private Boolean isPoliceCase; //lookup
 
-  @Column(name = "police_case_reason", length = 5000)
+  @Column(name = "police_case_nc_id")
+  private String policeCaseNcId;
+
+  @Column(name = "police_case_reason", length = 6000)
   private String policeCaseReason; //lookup
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)

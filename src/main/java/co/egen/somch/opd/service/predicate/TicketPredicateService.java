@@ -18,6 +18,9 @@ public class TicketPredicateService {
     if (Objects.nonNull(searchDto.getTicketStatus())) {
       builder.and(ticket.ticketStatus.eq(searchDto.getTicketStatus()));
     }
+    if (Objects.nonNull(searchDto.getInvoiceNcId())) {
+      builder.and(ticket.invoiceNcId.eq(searchDto.getInvoiceNcId()));
+    }
     if (!StringUtils.isEmpty(searchDto.getPatientRegId())) {
       builder.and(ticket.patientRegId.containsIgnoreCase(searchDto.getPatientRegId()));
     }
@@ -73,7 +76,7 @@ public class TicketPredicateService {
       orBuilder.or(ticket.phoneNumber.containsIgnoreCase(searchTerm));
       orBuilder.or(ticket.departmentName.containsIgnoreCase(searchTerm));
       orBuilder.or(ticket.ticketNcId.containsIgnoreCase(searchTerm));
-      orBuilder.or(ticket.invoiceNumber.containsIgnoreCase(searchTerm));
+      orBuilder.or(ticket.invoiceNcId.containsIgnoreCase(searchTerm));
     }
     return builder.and(orBuilder);
   }

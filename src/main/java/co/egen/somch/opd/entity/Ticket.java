@@ -1,6 +1,7 @@
 package co.egen.somch.opd.entity;
 
 import co.egen.somch.common.enums.opd_service.TicketStatus;
+import co.egen.somch.common.enums.opd_service.TicketType;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -66,17 +67,24 @@ public class Ticket extends Auditable {
   @Column(name = "phone_number")
   private String phoneNumber;
 
-  @Column(name = "invoice_number")
-  private String invoiceNumber;
+  @Column(name = "invoice_id")
+  private String invoiceId;
 
-  @Column(name = "bill_date")
+  @Column(name = "invoice_nc_id")
+  private String invoiceNcId;
+
+  @Column(name = "invoice_date")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime billDate;
+  private LocalDateTime invoiceDate;
 
   @Column(name = "ticket_status")
   @Enumerated(EnumType.STRING)
   private TicketStatus ticketStatus;
+
+  @Column(name = "ticket_type")
+  @Enumerated(EnumType.STRING)
+  private TicketType ticketType;
 
   @OneToMany(mappedBy = "ticket", fetch = FetchType.LAZY)
   private List<Appointment> appointmentList;

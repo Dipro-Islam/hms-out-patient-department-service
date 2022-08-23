@@ -42,5 +42,7 @@ public class TicketSearchDto extends SearchDto {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate toDate;
 
+  private String invoiceNcId;
+
   private String searchTerm;
 }

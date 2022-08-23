@@ -1,5 +1,6 @@
 package co.egen.somch.opd.controller.response_dto;
 
+import co.egen.somch.common.enums.opd_service.TicketType;
 import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
 import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
 import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
@@ -45,17 +46,13 @@ public class TicketResponse {
   private TicketStatus ticketStatus;
   private String phoneNumber;
 
-  private String invoiceNumber;
+  private String invoiceId;
+  private String invoiceNcId;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime billDate;
-
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime createdDate;
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime lastModifiedDate;
+  private LocalDateTime invoiceDate;
+  @Enumerated(EnumType.STRING)
+  private TicketType ticketType;
 
   private String patientName;
   private String dob;
@@ -94,6 +91,12 @@ public class TicketResponse {
   private String permanentAddressUpazila;
   private String permanentAddress;
 
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime createdDate;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime lastModifiedDate;
 
   private List<AppointmentDto> appointmentList;
 }

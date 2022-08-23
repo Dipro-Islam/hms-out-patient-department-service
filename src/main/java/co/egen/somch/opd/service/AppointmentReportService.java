@@ -202,7 +202,8 @@ public class AppointmentReportService {
         final QTicket ticket = QTicket.ticket;
         final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
 
-        List<TicketCollectionDetailReportDto> ticketCollectionDetailReportDTOList = query.select(ticket.ticketDate,ticket.ticketNcId,ticket.price,ticket.invoiceNumber,ticket.createdBy)
+        List<TicketCollectionDetailReportDto> ticketCollectionDetailReportDTOList =
+          query.select(ticket.ticketDate,ticket.ticketNcId,ticket.price,ticket.invoiceNcId,ticket.createdBy)
                 .from(ticket)
                 .where(predicate)
                 .orderBy(ticket.ticketNcId.asc())
