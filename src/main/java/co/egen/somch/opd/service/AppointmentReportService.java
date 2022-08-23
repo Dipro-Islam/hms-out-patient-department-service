@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.opd_service.AppointmentDetailReportDto;
 import co.egen.somch.common.dto.opd_service.AppointmentSummaryReportDto;
 import co.egen.somch.common.dto.opd_service.TicketCollectionDetailReportDto;
 import co.egen.somch.common.dto.opd_service.TicketCollectionSummaryDto;
+import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
@@ -12,6 +13,7 @@ import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
+import co.egen.somch.opd.proxy.registration_service.dto.EmployeeSearchDto;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.service.predicate.AppointmentPredicateReportService;
 import co.egen.somch.opd.service.transform.AppointmentTransform;
@@ -203,20 +205,40 @@ public class AppointmentReportService {
         final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
 
         List<TicketCollectionDetailReportDto> ticketCollectionDetailReportDTOList =
-          query.select(ticket.ticketDate,ticket.ticketNcId,ticket.price,ticket.invoiceNcId,ticket.createdBy)
-                .from(ticket)
-                .where(predicate)
-                .orderBy(ticket.ticketNcId.asc())
-                .fetch()
-                .stream()
-                .map(tuple -> TicketCollectionDetailReportDto.builder()
-                .ticketDate(tuple.get(0, LocalDate.class).toString())
-                .ticketNcId(tuple.get(1, String.class))
-                .price(tuple.get(2, Double.class))
-                .invoiceNumber(tuple.get(3, String.class))
-                .collectedBy("S.Sorkar")
-                .build()
-                ).collect(Collectors.toList());
+                query.select(ticket.ticketDate, ticket.ticketNcId, ticket.price, ticket.invoiceNcId, ticket.createdBy)
+                        .from(ticket)
+                        .where(predicate)
+                        .orderBy(ticket.ticketNcId.asc())
+                        .fetch()
+                        .stream()
+                        .map(tuple -> TicketCollectionDetailReportDto.builder()
+                                .ticketDate(tuple.get(0, LocalDate.class).toString())
+                                .ticketNcId(tuple.get(1, String.class))
+                                .price(tuple.get(2, Double.class))
+                                .invoiceNumber(tuple.get(3, String.class))
+                                .collectedBy(tuple.get(4, String.class))
+                                .build()
+                        ).collect(Collectors.toList());
+
+        var employeeList = ticketCollectionDetailReportDTOList.stream()
+                .map(itm -> itm.getCollectedBy())
+                .distinct()
+                .collect(Collectors.toList());
+
+        List<EmployeeDto> employeeDtoList = registrationAPI.searchEmployee(EmployeeSearchDto.builder()
+                .idList(employeeList).build())
+                .getBody().getData().getContent().stream()
+                .collect(Collectors.toList());
+
+        ticketCollectionDetailReportDTOList.stream().map(fs ->
+                employeeDtoList.stream()
+                        .filter(sec -> sec.getId().equals(fs.getCollectedBy()))
+                        .map(itm -> {
+                            fs.setCollectedBy(itm.getFullName());
+                            return fs;
+                        })
+                        .collect(Collectors.toList())
+        ).collect(Collectors.toList());
 
         var params = new HashMap<String, Object>();
         params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), DATE_PATTERN));
@@ -229,10 +251,6 @@ public class AppointmentReportService {
         return JasperExportManager.exportReportToPdf(jasperPrint);
 
     }
-
-
-
-
 
 
 }
