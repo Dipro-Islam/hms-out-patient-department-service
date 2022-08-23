@@ -10,6 +10,7 @@ import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Data
 @Builder
@@ -20,6 +21,9 @@ public class PrescriptionVitalSearchDto extends SearchDto {
   private String prescriptionId;
   private String prescriptionNcId;
   private String admissionId;
+  private String patientId;
+  private String patientRegId;
+  private List<String> patientRegIdList;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDate createdDateFrom;

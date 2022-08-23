@@ -1,10 +1,10 @@
-package co.egen.somch.opd.controller;
+package co.egen.somch.opd.ehr.controller;
 
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.EhrSearchDto;
 import co.egen.somch.opd.controller.response_dto.EhrResponseDto;
-import co.egen.somch.opd.service.EhrService;
+import co.egen.somch.opd.ehr.service.EhrService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
