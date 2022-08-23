@@ -16,4 +16,7 @@ public class EhrResponseDto {
   private Page<PrescriptionInvestigationDto> prescriptionInvestigationDtoList;
   private Page<PrescriptionChronicDiseaseDto> prescriptionChronicDiseaseDtoList;
   private Page<PrescriptionAllergyDto> prescriptionAllergyDtoList;
+  private Page<PrescriptionChiefComplaintDto> prescriptionChiefComplaintDtoList;
+  private Page<PrescriptionPastHistoryDto> prescriptionPastHistoryDtoList;
+  private Page<PrescriptionVitalDto> prescriptionVitalDtoList;
 }

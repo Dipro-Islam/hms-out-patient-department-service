@@ -10,6 +10,7 @@ import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Data
 @Builder
@@ -19,6 +20,9 @@ import java.time.LocalDate;
 public class PrescriptionChiefComplaintSearchDto extends SearchDto {
   private String prescriptionId;
   private String prescriptionNcId;
+  private String patientId;
+  private String patientRegId;
+  private List<String> patientRegIdList;
   private String admissionId;
   private String chiefComplaintId; //lookup
   private String chiefComplaint; //lookup

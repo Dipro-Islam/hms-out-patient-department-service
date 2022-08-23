@@ -5,6 +5,7 @@ import co.egen.somch.opd.entity.QPrescriptionPastHistory;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -23,6 +24,15 @@ public class PrescriptionPastHistoryPredicateService {
     }
     if (!StringUtils.isEmpty(searchDto.getAdmissionId())) {
       builder.and(pastHistory.admissionId.eq(searchDto.getAdmissionId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPatientId())) {
+      builder.and(pastHistory.prescription.patientId.eq(searchDto.getPatientId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPatientRegId())) {
+      builder.and(pastHistory.prescription.patientRegId.eq(searchDto.getPatientRegId()));
+    }
+    if (!CollectionUtils.isEmpty(searchDto.getPatientRegIdList())) {
+      builder.and(pastHistory.prescription.patientRegId.in(searchDto.getPatientRegIdList()));
     }
     if (!StringUtils.isEmpty(searchDto.getPastHistoryId())) {
       builder.and(pastHistory.pastHistoryId.eq(searchDto.getPastHistoryId()));

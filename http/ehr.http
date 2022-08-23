@@ -4,7 +4,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "patientRegId": "R012206000146",
+  "patientRegId": "R012208000010",
   "ehrSearchDetailDtoList": [
     {
       "requestedDetail": "INVESTIGATION",
@@ -21,12 +21,44 @@ Authorization: Bearer {{access_token}}
 
 {
   "patientRegIdList": [
-    "R012206000146",
-    "R012206000147"
+    "R012208000009",
+    "R012208000010"
   ],
   "ehrSearchDetailDtoList": [
     {
       "requestedDetail": "INVESTIGATION",
+      "page": 0,
+      "size": 10
+    }
+  ]
+}
+
+###
+POST http://localhost:9015/api/v1/opd/ehr/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "patientRegId": "R012208000010",
+  "ehrSearchDetailDtoList": [
+    {
+      "requestedDetail": "ALLERGY",
+      "page": 0,
+      "size": 10
+    }
+  ]
+}
+
+###
+POST http://localhost:9015/api/v1/opd/ehr/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "patientRegId": "R012208000049",
+  "ehrSearchDetailDtoList": [
+    {
+      "requestedDetail": "CHRONIC_DISEASE",
       "page": 0,
       "size": 10
     }
