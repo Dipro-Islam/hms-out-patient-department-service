@@ -79,7 +79,7 @@ public class TicketService {
           ticket.setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId());
           ticket.setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
 
-          ticket.setTicketNcId(this.generateInvoiceNumber());// todo need to get it from billing services
+          ticket.setInvoiceNcId(this.generateInvoiceNumber());// todo need to get it from billing services
           ticket = ticketRepository.save(ticket);
           return prepareTicketResponse(ticket, patientRegInfoDto);
         }
