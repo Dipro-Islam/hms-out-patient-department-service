@@ -36,7 +36,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Objects;
-import java.util.concurrent.Executors;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
@@ -57,6 +56,11 @@ import static co.egen.somch.opd.service.transform.PrescriptionVitalTransform.map
 @Service
 @AllArgsConstructor
 public class PrescriptionService {
+  private static final String YY = "yy";
+  private static final String MM = "MM";
+  public static final String FIRST_DAY = "01";
+  public static final String PRESCRIPTION_PREFIX = "P";
+  public static final String POLICE_CASE_PREFIX = "PC";
   private final AppointmentService appointmentService;
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
@@ -268,17 +272,17 @@ public class PrescriptionService {
     return prepareResponsePrescriptionDto(prescription.getId(), prescription);
   }
 
-  private String generatePrescriptionNcId() {
+  private String generateNcId(String prefix) {
     //todo: need to implement with distributed lock
     synchronized (this) {
       LocalDate localDate = LocalDate.now();
-      String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
-      String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
-      String prescriptionValue = "P" + "01" + year + month;
-      var prescriptionDb = getFirstPrescriptionByPrescriptionNcId(prescriptionValue);
+      String year = localDate.format(DateTimeFormatter.ofPattern(YY));
+      String month = localDate.format(DateTimeFormatter.ofPattern(MM));
+      String prescriptionValue = prefix + FIRST_DAY + year + month;
+      String prescriptionDb = getLastNcId(prescriptionValue, prefix);
       String prescriptionIdAuto;
-      if (null != prescriptionDb) {
-        prescriptionIdAuto = prescriptionValue + StringUtil.joinerStringLastPartIncrement(prescriptionDb.getPrescriptionNcId(), 7, 1);
+      if (StringUtils.isNotBlank(prescriptionDb)) {
+        prescriptionIdAuto = prescriptionValue + StringUtil.joinerStringLastPartIncrement(prescriptionDb, 7, 1);
       } else {
         prescriptionIdAuto = prescriptionValue + StringUtil.intToZeroAddedString(1, 7);
       }
@@ -287,25 +291,42 @@ public class PrescriptionService {
 
   }
 
-  private Prescription getFirstPrescriptionByPrescriptionNcId(String prescriptionValue) {
+  private String getLastNcId(String prescriptionValue, String prefix) {
     synchronized (this) {
       final QPrescription prescription = QPrescription.prescription;
       final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
-      return query.from(prescription)
-          .where(prescription.prescriptionNcId.like("%" + prescriptionValue + "%"))
-          .orderBy(prescription.prescriptionNcId.desc())
-          .fetchFirst();
+      if (PRESCRIPTION_PREFIX.equals(prefix)) {
+        Prescription data = query.from(prescription)
+                .where(prescription.prescriptionNcId.like("%" + prescriptionValue + "%"))
+                .orderBy(prescription.prescriptionNcId.desc())
+                .fetchFirst();
+        if(Objects.nonNull(data)) {
+          return data.getPrescriptionNcId();
+        }
+      } else if(POLICE_CASE_PREFIX.equals(prefix)){
+        Prescription data = query.from(prescription)
+                .where(prescription.policeCaseNcId.like("%" + prescriptionValue + "%"))
+                .orderBy(prescription.policeCaseNcId.desc())
+                .fetchFirst();
+        if(Objects.nonNull(data)) {
+          return data.getPoliceCaseNcId();
+        }
+      }
+      return StringUtils.EMPTY;
     }
   }
 
   private Prescription createPrescription(PrescriptionDto prescriptionDto) {
     //todo need to update currentEmployeeProvider
-    prescriptionDto.setPrescriptionNcId(generatePrescriptionNcId());
+    prescriptionDto.setPrescriptionNcId(generateNcId(PRESCRIPTION_PREFIX));
     prescriptionDto.setPrescriptionDate(LocalDateTime.now());
     prescriptionDto.setPrescriptionStatus(PrescriptionStatus.New);
     prescriptionDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getUserId());
     prescriptionDto.setPrescribedByName("Dr. Shaiful Islam"); // todo: currentEmployeeProvider.getCurrentEmployee().getUsername() need the value from security
     prescriptionDto.setAppointmentId(prescriptionDto.getAppointmentDto().getId());
+    if(prescriptionDto.getIsPoliceCase()){
+      prescriptionDto.setPoliceCaseNcId(generateNcId(POLICE_CASE_PREFIX));
+    }
     Prescription prescription = mapPrescription(prescriptionDto);
     return prescriptionRepository.save(prescription);
   }
