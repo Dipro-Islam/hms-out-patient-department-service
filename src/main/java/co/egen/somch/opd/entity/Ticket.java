@@ -82,7 +82,7 @@ public class Ticket extends Auditable {
   @Enumerated(EnumType.STRING)
   private TicketStatus ticketStatus;
 
-  @Column(name = "ticket_type")
+  @Column(name = "ticket_type", nullable = false)
   @Enumerated(EnumType.STRING)
   private TicketType ticketType;
 
