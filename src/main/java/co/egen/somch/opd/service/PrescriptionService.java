@@ -58,7 +58,7 @@ import static co.egen.somch.opd.service.transform.PrescriptionVitalTransform.map
 public class PrescriptionService {
   private static final String YY = "yy";
   private static final String MM = "MM";
-  public static final String FIRST_DAY = "01";
+  public static final String HOSPITAL_ID = "01";
   public static final String PRESCRIPTION_PREFIX = "P";
   public static final String POLICE_CASE_PREFIX = "PC";
   private final AppointmentService appointmentService;
@@ -278,7 +278,7 @@ public class PrescriptionService {
       LocalDate localDate = LocalDate.now();
       String year = localDate.format(DateTimeFormatter.ofPattern(YY));
       String month = localDate.format(DateTimeFormatter.ofPattern(MM));
-      String prescriptionValue = prefix + FIRST_DAY + year + month;
+      String prescriptionValue = prefix + HOSPITAL_ID + year + month;
       String prescriptionDb = getLastNcId(prescriptionValue, prefix);
       String prescriptionIdAuto;
       if (StringUtils.isNotBlank(prescriptionDb)) {
