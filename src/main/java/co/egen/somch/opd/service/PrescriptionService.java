@@ -58,6 +58,7 @@ import static co.egen.somch.opd.service.transform.PrescriptionVitalTransform.map
 public class PrescriptionService {
   private static final String YY = "yy";
   private static final String MM = "MM";
+  //todo HOSPITAL_ID will get from env
   public static final String HOSPITAL_ID = "01";
   public static final String PRESCRIPTION_PREFIX = "P";
   public static final String POLICE_CASE_PREFIX = "PC";
