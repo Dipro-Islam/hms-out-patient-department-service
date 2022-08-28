@@ -1,16 +1,23 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.billing_service.request.TicketInvoiceRequestDto;
+import co.egen.somch.common.dto.billing_service.request.TicketPatientDto;
+import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationReplaceDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
+import co.egen.somch.opd.controller.request_dto.PrescriptionMedicationSearchDto;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.controller.response_dto.TicketResponse;
 import co.egen.somch.common.dto.opd_service.TicketDto;
-import co.egen.somch.opd.entity.Appointment;
-import co.egen.somch.opd.entity.QTicket;
-import co.egen.somch.opd.entity.Ticket;
+import co.egen.somch.opd.entity.*;
 import co.egen.somch.common.enums.opd_service.TicketStatus;
+import co.egen.somch.opd.proxy.billing_service.support.BillingSupport;
+import co.egen.somch.opd.proxy.pharmacy_service.dto.MedicineDeliveryDTO;
+import co.egen.somch.opd.proxy.pharmacy_service.dto.MedicineDeliveryDetailDTO;
+import co.egen.somch.opd.proxy.pharmacy_service.enums.DeliveryStatusEnum;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.TicketRepository;
@@ -21,9 +28,11 @@ import co.egen.somch.opd.service.enums.TicketSortKey;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
+import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.AllArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -61,6 +70,8 @@ public class TicketService {
     private final RegistrationSupport registrationSupport;
     private final ReportResourceService reportResourceService;
     private final EntityValidationService entityValidationService;
+    private final BillingSupport billingSupport;
+    private final CurrentEmployeeProvider currentEmployeeProvider;
 
     public TicketResponse saveTicket(TicketDto ticketDto) {
 
@@ -72,15 +83,17 @@ public class TicketService {
           );
           ticketDto
             .setTicketNcId(this.generateTicketNcId())
-            .setTicketStatus(TicketStatus.Pending);
+            .setTicketStatus(TicketStatus.Pending)
+            .setPatientId(patientRegInfoDto.getId())
+            .setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
+            .setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
 
           Ticket ticket = prepareTicket(new Ticket(), ticketDto);
-          ticket.setPatientId(patientRegInfoDto.getId());
-          ticket.setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId());
-          ticket.setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
-
-          ticket.setTicketNcId(this.generateInvoiceNumber());// todo need to get it from billing services
           ticket = ticketRepository.save(ticket);
+
+          ticketDto.setId(ticket.getId());
+          this.callTicketInvoiceSave(ticketDto, patientRegInfoDto);
+
           return prepareTicketResponse(ticket, patientRegInfoDto);
         }
       }else {
@@ -88,6 +101,38 @@ public class TicketService {
         throw new NotFoundException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
       }
     }
+  public void callTicketInvoiceSave(TicketDto ticketDto, PatientRegInfoDto patientRegInfoDto){
+    var invoiceDto = billingSupport.saveTicketInvoice(
+      new TicketInvoiceRequestDto()
+      .setTicket(ticketDto)
+      .setTicketPatient(
+        new TicketPatientDto()
+          .setPatientId(patientRegInfoDto.getId())
+          .setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
+          .setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
+          .setDob(!StringUtils.isEmpty(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()) ? LocalDate.parse(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()) : null)
+          .setContactNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())
+          .setPatientTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumKey())
+          .setPatientTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumValue())
+          .setGenderId(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderId())
+          .setGenderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())
+          .setBloodGroupId(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupId())
+          .setBloodGroupName(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupName())
+      ));
+
+
+    final QTicket qTicket = QTicket.ticket;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+      jpaQueryFactory.update(qTicket)
+        .set(qTicket.invoiceId, invoiceDto.getId())
+        .set(qTicket.invoiceNcId, invoiceDto.getInvoiceNcId())
+        .set(qTicket.invoiceDate, invoiceDto.getInvoiceDate())
+        .set(qTicket.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(qTicket.lastModifiedDate, LocalDateTime.now())
+        .where(qTicket.id.eq(ticketDto.getId()))
+        .execute();
+
+  }
 
   private boolean patientCanBuyCheck(TicketDto ticketDto) {
       //one ticket daily
@@ -127,11 +172,6 @@ public class TicketService {
       )
       .fetch();
   }
-
-  private String generateInvoiceNumber() {
-        //todo: get this invoice number from billing services
-        return "I" + new Random().nextInt(1000);
-    }
 
     private String generateTicketNcId() {
         //todo: need to implement with distributed lock

@@ -67,6 +67,11 @@ public class RegistrationAPIFallbackFactory implements FallbackFactory<Registrat
             public ResponseEntity<ApiResponse<Page<EmployeeRoomProjection>>> getEmployeeWiseRoom(EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto) {
                 return responseFactory.errorResponse("getEmployeeWiseRoom of registration-service ERROR");
             }
+
+            @Override
+            public ResponseEntity<ApiResponse<Page<EmployeeDto>>> searchEmployee(EmployeeSearchDto searchDto) {
+                return responseFactory.errorResponse("RegistrationAPIFallbackFactory:searchEmployee  ERROR");
+            }
         };
     }
 }
