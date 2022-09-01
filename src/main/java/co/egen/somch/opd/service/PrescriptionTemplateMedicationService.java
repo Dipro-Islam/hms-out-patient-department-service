@@ -186,6 +186,7 @@ public class PrescriptionTemplateMedicationService {
         prescriptionTemplateMedicationRequestResponseDto.setPrescriptionTemplateMedicationDtoList(prescriptionTemplateMedicationDtoList);
         prescriptionTemplateMedicationRequestResponseDto.setPrescriptionTemplateDoseDtoList(prescriptionTemplateDoseDtoList);
         prescriptionTemplateMedicationRequestResponseDto.setMedicationType(tempList.get(0).getMedicationType());
+        prescriptionTemplateMedicationRequestResponseDto.setReferenceId(tempList.get(0).getReferenceId());
       } else if (tempList.get(0).getMedicationType().equals(SINGLE_MEDICATION_MULTI_DOSE)) {
         List<PrescriptionTemplateMedicationDto> prescriptionTemplateMedicationDtoList = new ArrayList<>();
         List<PrescriptionTemplateDoseDto> prescriptionTemplateDoseDtoList = new ArrayList<>();
@@ -196,6 +197,7 @@ public class PrescriptionTemplateMedicationService {
         prescriptionTemplateMedicationRequestResponseDto.setPrescriptionTemplateMedicationDtoList(prescriptionTemplateMedicationDtoList);
         prescriptionTemplateMedicationRequestResponseDto.setPrescriptionTemplateDoseDtoList(prescriptionTemplateDoseDtoList);
         prescriptionTemplateMedicationRequestResponseDto.setMedicationType(tempList.get(0).getMedicationType());
+        prescriptionTemplateMedicationRequestResponseDto.setReferenceId(tempList.get(0).getReferenceId());
       } else if (tempList.get(0).getMedicationType().equals(MULTI_MEDICATION_SINGLE_DOSE)) {
         List<PrescriptionTemplateMedicationDto> prescriptionTemplateMedicationDtoList = new ArrayList<>();
         List<PrescriptionTemplateDoseDto> prescriptionTemplateDoseDtoList = new ArrayList<>();
@@ -206,6 +208,7 @@ public class PrescriptionTemplateMedicationService {
         prescriptionTemplateMedicationRequestResponseDto.setPrescriptionTemplateMedicationDtoList(prescriptionTemplateMedicationDtoList);
         prescriptionTemplateMedicationRequestResponseDto.setPrescriptionTemplateDoseDtoList(prescriptionTemplateDoseDtoList);
         prescriptionTemplateMedicationRequestResponseDto.setMedicationType(tempList.get(0).getMedicationType());
+        prescriptionTemplateMedicationRequestResponseDto.setReferenceId(tempList.get(0).getReferenceId());
       }
       prescriptionTemplateMedicationRequestResponseDtoList.add(prescriptionTemplateMedicationRequestResponseDto);
     }
