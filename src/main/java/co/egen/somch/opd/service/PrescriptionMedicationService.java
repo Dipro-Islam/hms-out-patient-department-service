@@ -329,6 +329,7 @@ public class PrescriptionMedicationService {
         prescriptionMedicationRequestDto.setPrescriptionMedicationDtoList(prescriptionMedicationDtoList);
         prescriptionMedicationRequestDto.setPrescriptionDoseDtoList(prescriptionDoseDtoList);
         prescriptionMedicationRequestDto.setMedicationType(tempList.get(0).getMedicationType());
+        prescriptionMedicationRequestDto.setReferenceId(tempList.get(0).getReferenceId());
       } else if (tempList.get(0).getMedicationType().equals(SINGLE_MEDICATION_MULTI_DOSE)) {
         List<PrescriptionMedicationDto> prescriptionMedicationDtoList = new ArrayList<>();
         List<PrescriptionDoseDto> prescriptionDoseDtoList = new ArrayList<>();
@@ -339,6 +340,7 @@ public class PrescriptionMedicationService {
         prescriptionMedicationRequestDto.setPrescriptionMedicationDtoList(prescriptionMedicationDtoList);
         prescriptionMedicationRequestDto.setPrescriptionDoseDtoList(prescriptionDoseDtoList);
         prescriptionMedicationRequestDto.setMedicationType(tempList.get(0).getMedicationType());
+        prescriptionMedicationRequestDto.setReferenceId(tempList.get(0).getReferenceId());
       } else if (tempList.get(0).getMedicationType().equals(MULTI_MEDICATION_SINGLE_DOSE)) {
         List<PrescriptionMedicationDto> prescriptionMedicationDtoList = new ArrayList<>();
         List<PrescriptionDoseDto> prescriptionDoseDtoList = new ArrayList<>();
@@ -349,6 +351,7 @@ public class PrescriptionMedicationService {
         prescriptionMedicationRequestDto.setPrescriptionMedicationDtoList(prescriptionMedicationDtoList);
         prescriptionMedicationRequestDto.setPrescriptionDoseDtoList(prescriptionDoseDtoList);
         prescriptionMedicationRequestDto.setMedicationType(tempList.get(0).getMedicationType());
+        prescriptionMedicationRequestDto.setReferenceId(tempList.get(0).getReferenceId());
       }
       prescriptionMedicationRequestDtoList.add(prescriptionMedicationRequestDto);
     }
