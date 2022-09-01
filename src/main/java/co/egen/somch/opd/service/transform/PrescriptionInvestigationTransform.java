@@ -1,6 +1,5 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionInvestigationDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionInvestigation;
@@ -9,15 +8,15 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class PrescriptionInvestigationTransform {
-  public static List<PrescriptionInvestigation> mapPrescriptionInvestigationList(Prescription prescription, PrescriptionDto prescriptionDto) {
-
-    return prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+  public static List<PrescriptionInvestigation> mapPrescriptionInvestigationList(Prescription prescription, List<PrescriptionInvestigationDto> prescriptionInvestigationDtoList) {
+    return prescriptionInvestigationDtoList.stream()
         .map(investigationDto -> mapPrescriptionInvestigation(prescription, investigationDto))
         .collect(Collectors.toList());
   }
 
-  private static PrescriptionInvestigation mapPrescriptionInvestigation(Prescription prescription, PrescriptionInvestigationDto investigationDto) {
+  public static PrescriptionInvestigation mapPrescriptionInvestigation(Prescription prescription, PrescriptionInvestigationDto investigationDto) {
     return PrescriptionInvestigation.builder()
+        .id(investigationDto.getId())
         .prescription(prescription)
         .prescriptionId(prescription.getId())
         .prescriptionNcId(prescription.getPrescriptionNcId())

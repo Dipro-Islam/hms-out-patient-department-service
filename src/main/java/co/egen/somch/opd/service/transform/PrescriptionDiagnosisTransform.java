@@ -9,15 +9,16 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class PrescriptionDiagnosisTransform {
-  public static List<PrescriptionDiagnosis> mapPrescriptionDiagnosisList(Prescription prescription, PrescriptionDto prescriptionDto) {
-    return prescriptionDto.getPrescriptionDiagnosisDtoList().stream()
+  public static List<PrescriptionDiagnosis> mapPrescriptionDiagnosisList(Prescription prescription, List<PrescriptionDiagnosisDto> prescriptionDiagnosisDtoList) {
+    return prescriptionDiagnosisDtoList.stream()
         .map(diagnosisDto -> mapPrescriptionDiagnosis(prescription, diagnosisDto))
         .collect(Collectors.toList());
   }
 
-  private static PrescriptionDiagnosis mapPrescriptionDiagnosis(Prescription prescription, PrescriptionDiagnosisDto diagnosisDto) {
-
+  public static PrescriptionDiagnosis mapPrescriptionDiagnosis(Prescription prescription, PrescriptionDiagnosisDto diagnosisDto) {
     return PrescriptionDiagnosis.builder()
+        .id(diagnosisDto.getId())
+        .prescriptionId(prescription.getId())
         .prescription(prescription)
         .prescriptionNcId(prescription.getPrescriptionNcId())
         .admissionId(diagnosisDto.getAdmissionId())
