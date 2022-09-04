@@ -1,12 +1,9 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.opd.controller.request_dto.PrescriptionPastHistorySearchDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionPastHistoryDto;
-import co.egen.somch.opd.entity.PrescriptionPastHistory;
-import co.egen.somch.opd.entity.QPrescription;
-import co.egen.somch.opd.entity.QPrescriptionPastHistory;
-import co.egen.somch.opd.service.common.EntityValidationService;
+import co.egen.somch.opd.controller.request_dto.PrescriptionPastHistorySearchDto;
+import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.repository.PrescriptionPastHistoryRepository;
 import co.egen.somch.opd.service.enums.PrescriptionPastHistorySortKey;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
@@ -22,18 +19,26 @@ import org.springframework.util.CollectionUtils;
 import javax.persistence.EntityManager;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionPastHistoryPredicateService.getPrescriptionPastHistoryPredicate;
-import static co.egen.somch.opd.service.transform.PrescriptionPastHistoryTransform.mapPrescriptionPastHistoryDto;
-import static co.egen.somch.opd.service.transform.PrescriptionPastHistoryTransform.mapPrescriptionPastHistoryDtoList;
+import static co.egen.somch.opd.service.transform.PrescriptionChiefComplaintTransform.mapPrescriptionChiefComplaint;
+import static co.egen.somch.opd.service.transform.PrescriptionPastHistoryTransform.*;
 
 @Service
 @AllArgsConstructor
 public class PrescriptionPastHistoryService {
-  private final EntityValidationService entityValidationService;
+  private final PrescriptionPastHistoryRepository prescriptionPastHistoryRepository;
   private final EntityManager entityManager;
+
+  public void savePrescriptionPastHistory(Prescription prescription, List<PrescriptionPastHistoryDto> prescriptionPastHistoryDtoList){
+    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionPastHistoryDtoList)) {
+      prescriptionPastHistoryRepository.saveAll(mapPrescriptionPastHistoryList(prescription, prescriptionPastHistoryDtoList));
+    }
+  }
 
   public List<PrescriptionPastHistoryDto> prescriptionPastHistoryDtoListByPrescriptionId(String prescriptionId) {
     final QPrescriptionPastHistory phis = QPrescriptionPastHistory.prescriptionPastHistory;
@@ -85,5 +90,28 @@ public class PrescriptionPastHistoryService {
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
+  }
+
+  public void updatePrescriptionPastHistoryByPrescriptionId(Prescription prescription, List<PrescriptionPastHistoryDto> requestedPrescriptionPastHistoryDtoList) {
+    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionPastHistoryDtoList)) {
+      List<PrescriptionPastHistoryDto> fetchedPrescriptionPastHistoryDtoList = prescriptionPastHistoryDtoListByPrescriptionId(prescription.getId());
+      List<PrescriptionPastHistoryDto> deletedPrescriptionPastHistoryDtoList = fetchedPrescriptionPastHistoryDtoList.stream()
+              .filter(request -> !requestedPrescriptionPastHistoryDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
+              .collect(Collectors.toList());
+      List<PrescriptionPastHistory> deletedPrescriptionPastHistoryList = deletedPrescriptionPastHistoryDtoList.stream().map(
+              prescriptionPastHistoryDto -> {
+                PrescriptionPastHistory prescriptionPastHistory = mapPrescriptionPastHistory(prescription, prescriptionPastHistoryDto);
+                prescriptionPastHistory.setEnabled(false);
+                return prescriptionPastHistory;
+              }).collect(Collectors.toList());
+
+      List<PrescriptionPastHistory> requestedPrescriptionPastHistoryList = requestedPrescriptionPastHistoryDtoList.stream()
+              .map(prescriptionPastHistoryDto -> mapPrescriptionPastHistory(prescription, prescriptionPastHistoryDto))
+              .collect(Collectors.toList());
+      List<PrescriptionPastHistory> prescriptionPastHistoryList = Stream.concat(
+              deletedPrescriptionPastHistoryList.stream(),
+              requestedPrescriptionPastHistoryList.stream()).collect(Collectors.toList());
+      prescriptionPastHistoryRepository.saveAll(prescriptionPastHistoryList);
+    }
   }
 }

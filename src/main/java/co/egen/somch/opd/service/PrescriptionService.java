@@ -41,17 +41,8 @@ import java.util.stream.Collectors;
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionPredicateService.getOnePrescriptionPredicate;
 import static co.egen.somch.opd.service.predicate.PrescriptionPredicateService.getPrescriptionPredicate;
-import static co.egen.somch.opd.service.transform.PrescriptionAdviceTransform.mapPrescriptionAdviceList;
-import static co.egen.somch.opd.service.transform.PrescriptionAllergyTransform.mapPrescriptionAllergyList;
-import static co.egen.somch.opd.service.transform.PrescriptionChiefComplaintTransform.mapPrescriptionChiefComplaintList;
-import static co.egen.somch.opd.service.transform.PrescriptionChronicDiseaseTransform.mapPrescriptionChronicDiseaseList;
-import static co.egen.somch.opd.service.transform.PrescriptionDiagnosisTransform.mapPrescriptionDiagnosisList;
-import static co.egen.somch.opd.service.transform.PrescriptionInvestigationTransform.mapPrescriptionInvestigationList;
-import static co.egen.somch.opd.service.transform.PrescriptionPastHistoryTransform.mapPrescriptionPastHistoryList;
-import static co.egen.somch.opd.service.transform.PrescriptionProcedureTransform.mapPrescriptionProcedureList;
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescription;
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
-import static co.egen.somch.opd.service.transform.PrescriptionVitalTransform.mapPrescriptionVitalList;
 
 @Service
 @AllArgsConstructor
@@ -148,8 +139,9 @@ public class PrescriptionService {
   public PrescriptionDto updatePrescriptionById(String id, PrescriptionDto prescriptionDto) {
     Prescription prescription = entityValidationService.validatePrescription(id);
     mapPrescription(prescription, prescriptionDto);
+    prescription.setPrescriptionStatus(PrescriptionStatus.Edit);
     prescription = prescriptionRepository.save(prescription);
-    createPrescriptionChildren(prescription, prescriptionDto);
+    updatePrescriptionChildren(prescription, prescriptionDto);
     return mapPrescriptionDto(prescription);
   }
 
@@ -333,33 +325,31 @@ public class PrescriptionService {
   }
 
   private void createPrescriptionChildren(Prescription prescription, PrescriptionDto prescriptionDto) {
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionVitalDtoList())) {
-      prescriptionVitalRepository.saveAll(mapPrescriptionVitalList(prescription, prescriptionDto));
+    prescriptionVitalService.savePrescriptionVital(prescription, prescriptionDto.getPrescriptionVitalDtoList());
+    prescriptionChiefComplaintService.savePrescriptionChiefComplaint(prescription, prescriptionDto.getPrescriptionChiefComplaintDtoList());
+    prescriptionPastHistoryService.savePrescriptionPastHistory(prescription, prescriptionDto.getPrescriptionPastHistoryDtoList());
+    prescriptionAdviceService.savePrescriptionAdvice(prescription, prescriptionDto.getPrescriptionAdviceDtoList());
+    prescriptionAllergyService.savePrescriptionAllergy(prescription, prescriptionDto.getPrescriptionAllergyDtoList());
+    prescriptionDiagnosisService.savePrescriptionDiagnosis(prescription, prescriptionDto.getPrescriptionDiagnosisDtoList());
+    prescriptionChronicDiseaseService.savePrescriptionChronicDisease(prescription, prescriptionDto.getPrescriptionChronicDiseaseDtoList());
+    prescriptionInvestigationService.savePrescriptionInvestigation(prescription, prescriptionDto.getPrescriptionInvestigationDtoList());
+    prescriptionProcedureService.savePrescriptionProcedure(prescription, prescriptionDto.getPrescriptionProcedureDtoList());
+    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionMedicationRequestResponseDtoList())) {
+      prescriptionMedicationService.savePrescriptionMedication(prescription, prescriptionDto.getPrescriptionMedicationRequestResponseDtoList());
     }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionChiefComplaintDtoList())) {
-      prescriptionChiefComplaintRepository.saveAll(mapPrescriptionChiefComplaintList(prescription, prescriptionDto));
-    }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionPastHistoryDtoList())) {
-      prescriptionPastHistoryRepository.saveAll(mapPrescriptionPastHistoryList(prescription, prescriptionDto));
-    }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDiagnosisDtoList())) {
-      prescriptionDiagnosisRepository.saveAll(mapPrescriptionDiagnosisList(prescription, prescriptionDto));
-    }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionChronicDiseaseDtoList())) {
-      prescriptionChronicDiseaseRepository.saveAll(mapPrescriptionChronicDiseaseList(prescription, prescriptionDto));
-    }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionAllergyDtoList())) {
-      prescriptionAllergyRepository.saveAll(mapPrescriptionAllergyList(prescription, prescriptionDto));
-    }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionInvestigationDtoList())) {
-      prescriptionInvestigationRepository.saveAll(mapPrescriptionInvestigationList(prescription, prescriptionDto));
-    }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionAdviceDtoList())) {
-      prescriptionAdviceRepository.saveAll(mapPrescriptionAdviceList(prescription, prescriptionDto));
-    }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionProcedureDtoList())) {
-      prescriptionProcedureRepository.saveAll(mapPrescriptionProcedureList(prescription, prescriptionDto));
-    }
+  }
+
+  private void updatePrescriptionChildren(Prescription prescription, PrescriptionDto prescriptionDto) {
+    prescriptionAdviceService.updatePrescriptionAdviceByPrescriptionId(prescription, prescriptionDto.getPrescriptionAdviceDtoList());
+    prescriptionVitalService.updatePrescriptionVitalByPrescriptionId(prescription, prescriptionDto.getPrescriptionVitalDtoList());
+    prescriptionChiefComplaintService.updatePrescriptionChiefComplaintByPrescriptionId(prescription, prescriptionDto.getPrescriptionChiefComplaintDtoList());
+    prescriptionPastHistoryService.updatePrescriptionPastHistoryByPrescriptionId(prescription, prescriptionDto.getPrescriptionPastHistoryDtoList());
+    prescriptionAllergyService.updatePrescriptionAllergyByPrescriptionId(prescription, prescriptionDto.getPrescriptionAllergyDtoList());
+    prescriptionDiagnosisService.updatePrescriptionDiagnosisByPrescriptionId(prescription, prescriptionDto.getPrescriptionDiagnosisDtoList());
+    prescriptionChronicDiseaseService.updatePrescriptionChronicDiseaseByPrescriptionId(prescription, prescriptionDto.getPrescriptionChronicDiseaseDtoList());
+    prescriptionInvestigationService.updatePrescriptionInvestigationByPrescriptionId(prescription, prescriptionDto.getPrescriptionInvestigationDtoList());
+    prescriptionProcedureService.updatePrescriptionProcedureByPrescriptionId(prescription, prescriptionDto.getPrescriptionProcedureDtoList());
+    //todo need to work
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionMedicationRequestResponseDtoList())) {
       prescriptionMedicationService.savePrescriptionMedication(prescription, prescriptionDto.getPrescriptionMedicationRequestResponseDtoList());
     }

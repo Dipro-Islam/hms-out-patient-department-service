@@ -1,6 +1,5 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionProcedureDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionProcedure;
@@ -9,16 +8,17 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class PrescriptionProcedureTransform {
-  public static List<PrescriptionProcedure> mapPrescriptionProcedureList(Prescription prescription, PrescriptionDto prescriptionDto) {
-
-    return prescriptionDto.getPrescriptionProcedureDtoList().stream()
+  public static List<PrescriptionProcedure> mapPrescriptionProcedureList(Prescription prescription, List<PrescriptionProcedureDto> prescriptionProcedureDtoList) {
+    return prescriptionProcedureDtoList.stream()
         .map(procedureDto -> mapPrescriptionProcedure(prescription, procedureDto))
         .collect(Collectors.toList());
   }
 
-  private static PrescriptionProcedure mapPrescriptionProcedure(Prescription prescription, PrescriptionProcedureDto procedureDto) {
+  public static PrescriptionProcedure mapPrescriptionProcedure(Prescription prescription, PrescriptionProcedureDto procedureDto) {
 
     return PrescriptionProcedure.builder()
+        .id(procedureDto.getId())
+        .prescriptionId(prescription.getId())
         .prescription(prescription)
         .prescriptionNcId(prescription.getPrescriptionNcId())
         .admissionId(procedureDto.getAdmissionId())

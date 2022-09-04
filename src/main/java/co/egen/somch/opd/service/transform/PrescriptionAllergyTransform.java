@@ -9,14 +9,16 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class PrescriptionAllergyTransform {
-  public static List<PrescriptionAllergy> mapPrescriptionAllergyList(Prescription prescription, PrescriptionDto prescriptionDto) {
-    return prescriptionDto.getPrescriptionAllergyDtoList().stream()
+  public static List<PrescriptionAllergy> mapPrescriptionAllergyList(Prescription prescription, List<PrescriptionAllergyDto> prescriptionAllergyDtoList) {
+    return prescriptionAllergyDtoList.stream()
         .map(allergyDto -> mapPrescriptionAllergy(prescription, allergyDto))
         .collect(Collectors.toList());
   }
 
-  private static PrescriptionAllergy mapPrescriptionAllergy(Prescription prescription, PrescriptionAllergyDto allergyDto) {
+  public static PrescriptionAllergy mapPrescriptionAllergy(Prescription prescription, PrescriptionAllergyDto allergyDto) {
     return PrescriptionAllergy.builder()
+        .id(allergyDto.getId())
+        .prescriptionId(prescription.getId())
         .prescription(prescription)
         .prescriptionNcId(prescription.getPrescriptionNcId())
         .prescribedById(prescription.getPrescribedById())

@@ -1,5 +1,5 @@
 ###
-GET http://localhost:9015/api/v1/opd/prescription/70a49039-6143-4dc0-839a-0e3d6ead5112
+GET http://localhost:9015/api/v1/opd/prescription/40c0e6a3-03c7-4afa-88b1-49f9bec585bc
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -749,6 +749,25 @@ Authorization: Bearer {{access_token}}
           "continueIndicator": false
         }
       ]
+    }
+  ]
+}
+
+###
+PUT http://localhost:9015/api/v1/opd/prescription/40c0e6a3-03c7-4afa-88b1-49f9bec585bc
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "prescriptionAdviceDtoList": [
+    {
+      "id": "7784e173-522d-4c7b-8b77-6e6bb0269df2",
+      "adviceId": "550",
+      "adviceName": "Walk two hours everyday"
+    },
+    {
+      "adviceId": "559",
+      "adviceName": "Take Medicine Timely"
     }
   ]
 }

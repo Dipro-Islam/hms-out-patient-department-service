@@ -1,6 +1,5 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionVitalDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionVital;
@@ -10,14 +9,16 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class PrescriptionVitalTransform {
-  public static List<PrescriptionVital> mapPrescriptionVitalList(Prescription prescription, PrescriptionDto prescriptionDto) {
-    return prescriptionDto.getPrescriptionVitalDtoList().stream()
+  public static List<PrescriptionVital> mapPrescriptionVitalList(Prescription prescription, List<PrescriptionVitalDto> prescriptionVitalDtoList) {
+    return prescriptionVitalDtoList.stream()
         .map(prescriptionVitalDto -> mapPrescriptionVital(prescription, prescriptionVitalDto))
         .collect(Collectors.toList());
   }
 
-  private static PrescriptionVital mapPrescriptionVital(Prescription prescription, PrescriptionVitalDto prescriptionVitalDto) {
+  public static PrescriptionVital mapPrescriptionVital(Prescription prescription, PrescriptionVitalDto prescriptionVitalDto) {
     return PrescriptionVital.builder()
+        .id(prescriptionVitalDto.getId())
+        .prescriptionId(prescription.getId())
         .prescription(prescription)
         .prescriptionNcId(prescription.getPrescriptionNcId())
         .admissionId(prescriptionVitalDto.getAdmissionId())

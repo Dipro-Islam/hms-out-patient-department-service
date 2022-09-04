@@ -1,12 +1,9 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.opd.controller.request_dto.PrescriptionVitalSearchDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionVitalDto;
-import co.egen.somch.opd.entity.PrescriptionVital;
-import co.egen.somch.opd.entity.QPrescription;
-import co.egen.somch.opd.entity.QPrescriptionVital;
-import co.egen.somch.opd.service.common.EntityValidationService;
+import co.egen.somch.opd.controller.request_dto.PrescriptionVitalSearchDto;
+import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.repository.PrescriptionVitalRepository;
 import co.egen.somch.opd.service.enums.PrescriptionVitalSortKey;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
@@ -22,18 +19,26 @@ import org.springframework.util.CollectionUtils;
 import javax.persistence.EntityManager;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionVitalPredicateService.getPrescriptionVitalPredicate;
-import static co.egen.somch.opd.service.transform.PrescriptionVitalTransform.mapPrescriptionVitalDto;
-import static co.egen.somch.opd.service.transform.PrescriptionVitalTransform.mapPrescriptionVitalDtoList;
+import static co.egen.somch.opd.service.transform.PrescriptionAdviceTransform.mapPrescriptionAdvice;
+import static co.egen.somch.opd.service.transform.PrescriptionVitalTransform.*;
 
 @Service
 @AllArgsConstructor
 public class PrescriptionVitalService {
-  private final EntityValidationService entityValidationService;
+  private final PrescriptionVitalRepository prescriptionVitalRepository;
   private final EntityManager entityManager;
+
+  public void savePrescriptionVital(Prescription prescription, List<PrescriptionVitalDto> prescriptionVitalDtoList){
+    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionVitalDtoList)) {
+      prescriptionVitalRepository.saveAll(mapPrescriptionVitalList(prescription, prescriptionVitalDtoList));
+    }
+  }
 
   public List<PrescriptionVitalDto> prescriptionVitalDtoListByPrescriptionId(String prescriptionId) {
     final QPrescriptionVital pv = QPrescriptionVital.prescriptionVital;
@@ -85,5 +90,28 @@ public class PrescriptionVitalService {
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
+  }
+
+  public void updatePrescriptionVitalByPrescriptionId(Prescription prescription, List<PrescriptionVitalDto> requestedPrescriptionVitalDtoList) {
+    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionVitalDtoList)) {
+      List<PrescriptionVitalDto> fetchedPrescriptionVitalDtoList = prescriptionVitalDtoListByPrescriptionId(prescription.getId());
+      List<PrescriptionVitalDto> deletedPrescriptionVitalDtoList = fetchedPrescriptionVitalDtoList.stream()
+              .filter(request -> !requestedPrescriptionVitalDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
+              .collect(Collectors.toList());
+      List<PrescriptionVital> deletedPrescriptionVitalList = deletedPrescriptionVitalDtoList.stream().map(
+              prescriptionVitalDto -> {
+                PrescriptionVital prescriptionVital = mapPrescriptionVital(prescription, prescriptionVitalDto);
+                prescriptionVital.setEnabled(false);
+                return prescriptionVital;
+              }).collect(Collectors.toList());
+
+      List<PrescriptionVital> requestedPrescriptionVitalList = requestedPrescriptionVitalDtoList.stream()
+              .map(prescriptionVitalDto -> mapPrescriptionVital(prescription, prescriptionVitalDto))
+              .collect(Collectors.toList());
+      List<PrescriptionVital> prescriptionVitalList = Stream.concat(
+              deletedPrescriptionVitalList.stream(),
+              requestedPrescriptionVitalList.stream()).collect(Collectors.toList());
+      prescriptionVitalRepository.saveAll(prescriptionVitalList);
+    }
   }
 }

@@ -1,11 +1,11 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.opd_service.PrescriptionPastHistoryDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionAllergySearchDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionAllergyDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
-import co.egen.somch.opd.entity.PrescriptionAllergy;
-import co.egen.somch.opd.entity.QPrescription;
-import co.egen.somch.opd.entity.QPrescriptionAllergy;
+import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.repository.PrescriptionAllergyRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionAllergySortKey;
 import com.querydsl.core.types.Predicate;
@@ -22,18 +22,26 @@ import org.springframework.util.CollectionUtils;
 import javax.persistence.EntityManager;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionAllergyPredicateService.getPrescriptionAllergyPredicate;
-import static co.egen.somch.opd.service.transform.PrescriptionAllergyTransform.mapPrescriptionAllergyDto;
-import static co.egen.somch.opd.service.transform.PrescriptionAllergyTransform.mapPrescriptionAllergyDtoList;
+import static co.egen.somch.opd.service.transform.PrescriptionAllergyTransform.*;
+import static co.egen.somch.opd.service.transform.PrescriptionPastHistoryTransform.mapPrescriptionPastHistory;
 
 @Service
 @AllArgsConstructor
 public class PrescriptionAllergyService {
-  private final EntityValidationService entityValidationService;
+  private final PrescriptionAllergyRepository prescriptionAllergyRepository;
   private final EntityManager entityManager;
+
+  public void savePrescriptionAllergy(Prescription prescription, List<PrescriptionAllergyDto> prescriptionAllergyDtoList){
+    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionAllergyDtoList)) {
+      prescriptionAllergyRepository.saveAll(mapPrescriptionAllergyList(prescription, prescriptionAllergyDtoList));
+    }
+  }
 
   public List<PrescriptionAllergyDto> prescriptionAllergyDtoListByPrescriptionId(String prescriptionId) {
     final QPrescriptionAllergy pal = QPrescriptionAllergy.prescriptionAllergy;
@@ -85,5 +93,28 @@ public class PrescriptionAllergyService {
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
+  }
+
+  public void updatePrescriptionAllergyByPrescriptionId(Prescription prescription, List<PrescriptionAllergyDto> requestedPrescriptionAllergyDtoList) {
+    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionAllergyDtoList)) {
+      List<PrescriptionAllergyDto> fetchedPrescriptionAllergyDtoList = prescriptionAllergyDtoListByPrescriptionId(prescription.getId());
+      List<PrescriptionAllergyDto> deletedPrescriptionAllergyDtoList = fetchedPrescriptionAllergyDtoList.stream()
+              .filter(request -> !requestedPrescriptionAllergyDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
+              .collect(Collectors.toList());
+      List<PrescriptionAllergy> deletedPrescriptionAllergyList = deletedPrescriptionAllergyDtoList.stream().map(
+              prescriptionAllergyDto -> {
+                PrescriptionAllergy prescriptionAllergy = mapPrescriptionAllergy(prescription, prescriptionAllergyDto);
+                prescriptionAllergy.setEnabled(false);
+                return prescriptionAllergy;
+              }).collect(Collectors.toList());
+
+      List<PrescriptionAllergy> requestedPrescriptionAllergyList = requestedPrescriptionAllergyDtoList.stream()
+              .map(prescriptionAllergyDto -> mapPrescriptionAllergy(prescription, prescriptionAllergyDto))
+              .collect(Collectors.toList());
+      List<PrescriptionAllergy> prescriptionAllergyList = Stream.concat(
+              deletedPrescriptionAllergyList.stream(),
+              requestedPrescriptionAllergyList.stream()).collect(Collectors.toList());
+      prescriptionAllergyRepository.saveAll(prescriptionAllergyList);
+    }
   }
 }
