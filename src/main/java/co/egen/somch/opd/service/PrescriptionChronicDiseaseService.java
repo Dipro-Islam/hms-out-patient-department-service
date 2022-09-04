@@ -2,10 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionChronicDiseaseDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionChronicDiseaseSearchDto;
-import co.egen.somch.opd.entity.Prescription;
-import co.egen.somch.opd.entity.PrescriptionChronicDisease;
-import co.egen.somch.opd.entity.QPrescription;
-import co.egen.somch.opd.entity.QPrescriptionChronicDisease;
+import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.PrescriptionChronicDiseaseRepository;
 import co.egen.somch.opd.service.enums.PrescriptionChronicDiseaseSortKey;
 import com.querydsl.core.types.Predicate;
@@ -29,6 +26,7 @@ import java.util.stream.Stream;
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionChronicDiseasePredicateService.getPrescriptionChronicDiseasePredicate;
 import static co.egen.somch.opd.service.transform.PrescriptionChronicDiseaseTransform.*;
+import static co.egen.somch.opd.service.transform.PrescriptionDiagnosisTransform.mapPrescriptionDiagnosis;
 
 @Service
 @AllArgsConstructor
@@ -95,7 +93,7 @@ public class PrescriptionChronicDiseaseService {
   }
 
   public void updatePrescriptionChronicDiseaseByPrescriptionId(Prescription prescription, List<PrescriptionChronicDiseaseDto> requestedPrescriptionChronicDiseaseDtoList) {
-    if (Objects.nonNull(prescription)) {
+    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionChronicDiseaseDtoList)) {
       List<PrescriptionChronicDiseaseDto> fetchedPrescriptionChronicDiseaseDtoList = prescriptionChronicDiseaseDtoListByPrescriptionId(prescription.getId());
       List<PrescriptionChronicDiseaseDto> deletedPrescriptionChronicDiseaseDtoList = fetchedPrescriptionChronicDiseaseDtoList.stream()
               .filter(request -> !requestedPrescriptionChronicDiseaseDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
@@ -107,26 +105,12 @@ public class PrescriptionChronicDiseaseService {
                 return prescriptionChronicDisease;
               }).collect(Collectors.toList());
 
-      List<PrescriptionChronicDiseaseDto> savedPrescriptionChronicDiseaseDtoList = requestedPrescriptionChronicDiseaseDtoList.stream().filter(
-                      request -> !fetchedPrescriptionChronicDiseaseDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionChronicDisease> savedPrescriptionChronicDiseaseList = savedPrescriptionChronicDiseaseDtoList.stream()
+      List<PrescriptionChronicDisease> requestedPrescriptionChronicDiseaseList = requestedPrescriptionChronicDiseaseDtoList.stream()
               .map(prescriptionChronicDiseaseDto -> mapPrescriptionChronicDisease(prescription, prescriptionChronicDiseaseDto))
               .collect(Collectors.toList());
-
-      List<PrescriptionChronicDiseaseDto> updatedPrescriptionChronicDiseaseDtoList = requestedPrescriptionChronicDiseaseDtoList.stream().filter(
-                      request -> fetchedPrescriptionChronicDiseaseDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionChronicDisease> updatedPrescriptionChronicDiseaseList = updatedPrescriptionChronicDiseaseDtoList.stream()
-              .map(prescriptionChronicDiseaseDto -> mapPrescriptionChronicDisease(prescription, prescriptionChronicDiseaseDto))
-              .collect(Collectors.toList());
-
-      List<PrescriptionChronicDisease> tempList = Stream.concat(
-              deletedPrescriptionChronicDiseaseList.stream(),
-              savedPrescriptionChronicDiseaseList.stream()).collect(Collectors.toList());
       List<PrescriptionChronicDisease> prescriptionChronicDiseaseList = Stream.concat(
-              tempList.stream(),
-              updatedPrescriptionChronicDiseaseList.stream()).collect(Collectors.toList());
+              deletedPrescriptionChronicDiseaseList.stream(),
+              requestedPrescriptionChronicDiseaseList.stream()).collect(Collectors.toList());
       prescriptionChronicDiseaseRepository.saveAll(prescriptionChronicDiseaseList);
     }
   }

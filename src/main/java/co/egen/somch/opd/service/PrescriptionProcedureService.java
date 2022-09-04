@@ -2,10 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionProcedureDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionProcedureSearchDto;
-import co.egen.somch.opd.entity.Prescription;
-import co.egen.somch.opd.entity.PrescriptionProcedure;
-import co.egen.somch.opd.entity.QPrescription;
-import co.egen.somch.opd.entity.QPrescriptionProcedure;
+import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.PrescriptionProcedureRepository;
 import co.egen.somch.opd.service.enums.PrescriptionProcedureSortKey;
 import com.querydsl.core.types.Predicate;
@@ -28,6 +25,7 @@ import java.util.stream.Stream;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionProcedurePredicateService.getPrescriptionProcedurePredicate;
+import static co.egen.somch.opd.service.transform.PrescriptionInvestigationTransform.mapPrescriptionInvestigation;
 import static co.egen.somch.opd.service.transform.PrescriptionProcedureTransform.*;
 
 @Service
@@ -95,7 +93,7 @@ public class PrescriptionProcedureService {
   }
 
   public void updatePrescriptionProcedureByPrescriptionId(Prescription prescription, List<PrescriptionProcedureDto> requestedPrescriptionProcedureDtoList) {
-    if (Objects.nonNull(prescription)) {
+    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionProcedureDtoList)) {
       List<PrescriptionProcedureDto> fetchedPrescriptionProcedureDtoList = prescriptionProcedureDtoListByPrescriptionId(prescription.getId());
       List<PrescriptionProcedureDto> deletedPrescriptionProcedureDtoList = fetchedPrescriptionProcedureDtoList.stream()
               .filter(request -> !requestedPrescriptionProcedureDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
@@ -107,26 +105,12 @@ public class PrescriptionProcedureService {
                 return prescriptionProcedure;
               }).collect(Collectors.toList());
 
-      List<PrescriptionProcedureDto> savedPrescriptionProcedureDtoList = requestedPrescriptionProcedureDtoList.stream().filter(
-                      request -> !fetchedPrescriptionProcedureDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionProcedure> savedPrescriptionProcedureList = savedPrescriptionProcedureDtoList.stream()
+      List<PrescriptionProcedure> requestedPrescriptionProcedureList = requestedPrescriptionProcedureDtoList.stream()
               .map(prescriptionProcedureDto -> mapPrescriptionProcedure(prescription, prescriptionProcedureDto))
               .collect(Collectors.toList());
-
-      List<PrescriptionProcedureDto> updatedPrescriptionProcedureDtoList = requestedPrescriptionProcedureDtoList.stream().filter(
-                      request -> fetchedPrescriptionProcedureDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionProcedure> updatedPrescriptionProcedureList = updatedPrescriptionProcedureDtoList.stream()
-              .map(prescriptionProcedureDto -> mapPrescriptionProcedure(prescription, prescriptionProcedureDto))
-              .collect(Collectors.toList());
-
-      List<PrescriptionProcedure> tempList = Stream.concat(
-              deletedPrescriptionProcedureList.stream(),
-              savedPrescriptionProcedureList.stream()).collect(Collectors.toList());
       List<PrescriptionProcedure> prescriptionProcedureList = Stream.concat(
-              tempList.stream(),
-              updatedPrescriptionProcedureList.stream()).collect(Collectors.toList());
+              deletedPrescriptionProcedureList.stream(),
+              requestedPrescriptionProcedureList.stream()).collect(Collectors.toList());
       prescriptionProcedureRepository.saveAll(prescriptionProcedureList);
     }
   }

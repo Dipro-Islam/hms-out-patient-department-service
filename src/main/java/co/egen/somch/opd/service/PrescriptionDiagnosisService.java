@@ -29,6 +29,7 @@ import java.util.stream.Stream;
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionDiagnosisPredicateService.getPrescriptionDiagnosisPredicate;
 import static co.egen.somch.opd.service.transform.PrescriptionAdviceTransform.mapPrescriptionAdvice;
+import static co.egen.somch.opd.service.transform.PrescriptionAllergyTransform.mapPrescriptionAllergy;
 import static co.egen.somch.opd.service.transform.PrescriptionDiagnosisTransform.*;
 
 @Service
@@ -96,7 +97,7 @@ public class PrescriptionDiagnosisService {
   }
 
   public void updatePrescriptionDiagnosisByPrescriptionId(Prescription prescription, List<PrescriptionDiagnosisDto> requestedPrescriptionDiagnosisDtoList) {
-    if (Objects.nonNull(prescription)) {
+    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionDiagnosisDtoList)) {
       List<PrescriptionDiagnosisDto> fetchedPrescriptionDiagnosisDtoList = prescriptionDiagnosisDtoListByPrescriptionId(prescription.getId());
       List<PrescriptionDiagnosisDto> deletedPrescriptionDiagnosisDtoList = fetchedPrescriptionDiagnosisDtoList.stream()
               .filter(request -> !requestedPrescriptionDiagnosisDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
@@ -108,26 +109,12 @@ public class PrescriptionDiagnosisService {
                 return prescriptionDiagnosis;
               }).collect(Collectors.toList());
 
-      List<PrescriptionDiagnosisDto> savedPrescriptionDiagnosisDtoList = requestedPrescriptionDiagnosisDtoList.stream().filter(
-                      request -> !fetchedPrescriptionDiagnosisDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionDiagnosis> savedPrescriptionDiagnosisList = savedPrescriptionDiagnosisDtoList.stream()
+      List<PrescriptionDiagnosis> requestedPrescriptionDiagnosisList = requestedPrescriptionDiagnosisDtoList.stream()
               .map(prescriptionDiagnosisDto -> mapPrescriptionDiagnosis(prescription, prescriptionDiagnosisDto))
               .collect(Collectors.toList());
-
-      List<PrescriptionDiagnosisDto> updatedPrescriptionDiagnosisDtoList = requestedPrescriptionDiagnosisDtoList.stream().filter(
-                      request -> fetchedPrescriptionDiagnosisDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionDiagnosis> updatedPrescriptionDiagnosisList = updatedPrescriptionDiagnosisDtoList.stream()
-              .map(prescriptionDiagnosisDto -> mapPrescriptionDiagnosis(prescription, prescriptionDiagnosisDto))
-              .collect(Collectors.toList());
-
-      List<PrescriptionDiagnosis> tempList = Stream.concat(
-              deletedPrescriptionDiagnosisList.stream(),
-              savedPrescriptionDiagnosisList.stream()).collect(Collectors.toList());
       List<PrescriptionDiagnosis> prescriptionDiagnosisList = Stream.concat(
-              tempList.stream(),
-              updatedPrescriptionDiagnosisList.stream()).collect(Collectors.toList());
+              deletedPrescriptionDiagnosisList.stream(),
+              requestedPrescriptionDiagnosisList.stream()).collect(Collectors.toList());
       prescriptionDiagnosisRepository.saveAll(prescriptionDiagnosisList);
     }
   }

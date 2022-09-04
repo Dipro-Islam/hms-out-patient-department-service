@@ -2,10 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionPastHistoryDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionPastHistorySearchDto;
-import co.egen.somch.opd.entity.Prescription;
-import co.egen.somch.opd.entity.PrescriptionPastHistory;
-import co.egen.somch.opd.entity.QPrescription;
-import co.egen.somch.opd.entity.QPrescriptionPastHistory;
+import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.PrescriptionPastHistoryRepository;
 import co.egen.somch.opd.service.enums.PrescriptionPastHistorySortKey;
 import com.querydsl.core.types.Predicate;
@@ -28,6 +25,7 @@ import java.util.stream.Stream;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionPastHistoryPredicateService.getPrescriptionPastHistoryPredicate;
+import static co.egen.somch.opd.service.transform.PrescriptionChiefComplaintTransform.mapPrescriptionChiefComplaint;
 import static co.egen.somch.opd.service.transform.PrescriptionPastHistoryTransform.*;
 
 @Service
@@ -95,7 +93,7 @@ public class PrescriptionPastHistoryService {
   }
 
   public void updatePrescriptionPastHistoryByPrescriptionId(Prescription prescription, List<PrescriptionPastHistoryDto> requestedPrescriptionPastHistoryDtoList) {
-    if (Objects.nonNull(prescription)) {
+    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionPastHistoryDtoList)) {
       List<PrescriptionPastHistoryDto> fetchedPrescriptionPastHistoryDtoList = prescriptionPastHistoryDtoListByPrescriptionId(prescription.getId());
       List<PrescriptionPastHistoryDto> deletedPrescriptionPastHistoryDtoList = fetchedPrescriptionPastHistoryDtoList.stream()
               .filter(request -> !requestedPrescriptionPastHistoryDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
@@ -107,26 +105,12 @@ public class PrescriptionPastHistoryService {
                 return prescriptionPastHistory;
               }).collect(Collectors.toList());
 
-      List<PrescriptionPastHistoryDto> savedPrescriptionPastHistoryDtoList = requestedPrescriptionPastHistoryDtoList.stream().filter(
-                      request -> !fetchedPrescriptionPastHistoryDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionPastHistory> savedPrescriptionPastHistoryList = savedPrescriptionPastHistoryDtoList.stream()
+      List<PrescriptionPastHistory> requestedPrescriptionPastHistoryList = requestedPrescriptionPastHistoryDtoList.stream()
               .map(prescriptionPastHistoryDto -> mapPrescriptionPastHistory(prescription, prescriptionPastHistoryDto))
               .collect(Collectors.toList());
-
-      List<PrescriptionPastHistoryDto> updatedPrescriptionPastHistoryDtoList = requestedPrescriptionPastHistoryDtoList.stream().filter(
-                      request -> fetchedPrescriptionPastHistoryDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionPastHistory> updatedPrescriptionPastHistoryList = updatedPrescriptionPastHistoryDtoList.stream()
-              .map(prescriptionPastHistoryDto -> mapPrescriptionPastHistory(prescription, prescriptionPastHistoryDto))
-              .collect(Collectors.toList());
-
-      List<PrescriptionPastHistory> tempList = Stream.concat(
-              deletedPrescriptionPastHistoryList.stream(),
-              savedPrescriptionPastHistoryList.stream()).collect(Collectors.toList());
       List<PrescriptionPastHistory> prescriptionPastHistoryList = Stream.concat(
-              tempList.stream(),
-              updatedPrescriptionPastHistoryList.stream()).collect(Collectors.toList());
+              deletedPrescriptionPastHistoryList.stream(),
+              requestedPrescriptionPastHistoryList.stream()).collect(Collectors.toList());
       prescriptionPastHistoryRepository.saveAll(prescriptionPastHistoryList);
     }
   }

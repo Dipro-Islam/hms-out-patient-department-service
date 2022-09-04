@@ -96,7 +96,7 @@ public class PrescriptionAllergyService {
   }
 
   public void updatePrescriptionAllergyByPrescriptionId(Prescription prescription, List<PrescriptionAllergyDto> requestedPrescriptionAllergyDtoList) {
-    if (Objects.nonNull(prescription)) {
+    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionAllergyDtoList)) {
       List<PrescriptionAllergyDto> fetchedPrescriptionAllergyDtoList = prescriptionAllergyDtoListByPrescriptionId(prescription.getId());
       List<PrescriptionAllergyDto> deletedPrescriptionAllergyDtoList = fetchedPrescriptionAllergyDtoList.stream()
               .filter(request -> !requestedPrescriptionAllergyDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
@@ -108,26 +108,12 @@ public class PrescriptionAllergyService {
                 return prescriptionAllergy;
               }).collect(Collectors.toList());
 
-      List<PrescriptionAllergyDto> savedPrescriptionAllergyDtoList = requestedPrescriptionAllergyDtoList.stream().filter(
-                      request -> !fetchedPrescriptionAllergyDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionAllergy> savedPrescriptionAllergyList = savedPrescriptionAllergyDtoList.stream()
+      List<PrescriptionAllergy> requestedPrescriptionAllergyList = requestedPrescriptionAllergyDtoList.stream()
               .map(prescriptionAllergyDto -> mapPrescriptionAllergy(prescription, prescriptionAllergyDto))
               .collect(Collectors.toList());
-
-      List<PrescriptionAllergyDto> updatedPrescriptionAllergyDtoList = requestedPrescriptionAllergyDtoList.stream().filter(
-                      request -> fetchedPrescriptionAllergyDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionAllergy> updatedPrescriptionAllergyList = updatedPrescriptionAllergyDtoList.stream()
-              .map(prescriptionAllergyDto -> mapPrescriptionAllergy(prescription, prescriptionAllergyDto))
-              .collect(Collectors.toList());
-
-      List<PrescriptionAllergy> tempList = Stream.concat(
-              deletedPrescriptionAllergyList.stream(),
-              savedPrescriptionAllergyList.stream()).collect(Collectors.toList());
       List<PrescriptionAllergy> prescriptionAllergyList = Stream.concat(
-              tempList.stream(),
-              updatedPrescriptionAllergyList.stream()).collect(Collectors.toList());
+              deletedPrescriptionAllergyList.stream(),
+              requestedPrescriptionAllergyList.stream()).collect(Collectors.toList());
       prescriptionAllergyRepository.saveAll(prescriptionAllergyList);
     }
   }
