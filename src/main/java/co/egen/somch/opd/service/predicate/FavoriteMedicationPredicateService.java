@@ -18,6 +18,12 @@ public class FavoriteMedicationPredicateService {
     if (!StringUtils.isEmpty(searchDto.getDepartmentId())) {
       builder.and(medicationDose.favoriteMedication.departmentId.eq(searchDto.getDepartmentId()));
     }
+    if (!StringUtils.isEmpty(searchDto.getGenericName())) {
+      builder.and(medicationDose.favoriteMedication.genericName.containsIgnoreCase(searchDto.getGenericName()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getMedicineName())) {
+      builder.and(medicationDose.favoriteMedication.medicineName.containsIgnoreCase(searchDto.getMedicineName()));
+    }
 
     builder.and(medicationDose.favoriteMedication.enabled.eq(true));
     return builder;

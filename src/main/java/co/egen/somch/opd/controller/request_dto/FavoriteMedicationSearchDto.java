@@ -15,4 +15,6 @@ import lombok.experimental.Accessors;
 public class FavoriteMedicationSearchDto extends SearchDto {
   private String doctorId;
   private String departmentId;
+  private String genericName;
+  private String medicineName;
 }

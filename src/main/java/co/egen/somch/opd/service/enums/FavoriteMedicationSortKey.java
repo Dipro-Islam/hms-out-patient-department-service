@@ -5,7 +5,9 @@ import java.util.Map;
 
 public enum FavoriteMedicationSortKey {
   DOCTOR_ID("doctorId", "doctorId"),
-  DEPARTMENT_ID("departmentId", "departmentId");
+  DEPARTMENT_ID("departmentId", "departmentId"),
+  GENERIC_NAME("genericName", "genericName"),
+  MEDICINE_NAME("medicineName", "medicineName");
 
   private String paramSortKey;
 
