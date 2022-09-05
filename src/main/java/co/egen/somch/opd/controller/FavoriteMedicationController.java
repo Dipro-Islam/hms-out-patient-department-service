@@ -4,7 +4,6 @@ import co.egen.somch.common.dto.opd_service.request_response.FavoriteMedicationR
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.opd.controller.request_dto.FavoriteMedicationDeleteDto;
 import co.egen.somch.opd.controller.request_dto.FavoriteMedicationSearchDto;
 import co.egen.somch.opd.service.FavoriteMedicationService;
 import lombok.RequiredArgsConstructor;
@@ -12,10 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.Objects;
@@ -57,16 +53,12 @@ public class FavoriteMedicationController {
     }
   }
 
-  @PostMapping("/delete")
+  @DeleteMapping("/{referenceId}")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Object>> delete(@RequestBody FavoriteMedicationDeleteDto deleteDto) {
+  public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("referenceId") String referenceId) {
     try {
-      if (Objects.nonNull(deleteDto.getMedicationId())) {
-        favoriteMedicationService.deleteFavoriteMedication(deleteDto.getMedicationId());
-      } else if (Objects.nonNull(deleteDto.getDoseId())) {
-        favoriteMedicationService.deleteFavoriteDose(deleteDto.getDoseId());
-      } else if (Objects.nonNull(deleteDto.getReferenceId())) {
-        favoriteMedicationService.deleteFavoriteMedicationAndDose(deleteDto.getReferenceId());
+      if (Objects.nonNull(referenceId)) {
+        favoriteMedicationService.deleteFavoriteMedicationAndDose(referenceId);
       }
       return responseFactory.deleteResponse();
     } catch (NotFoundException e) {
