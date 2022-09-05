@@ -1,6 +1,5 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.common.dto.opd_service.PrescriptionTemplateDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionTemplatePastHistoryDto;
 import co.egen.somch.opd.entity.PrescriptionTemplate;
 import co.egen.somch.opd.entity.PrescriptionTemplatePastHistory;
@@ -9,14 +8,14 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class PrescriptionTemplatePastHistoryTransform {
-  public static List<PrescriptionTemplatePastHistory> mapPrescriptionTemplatePastHistoryList(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateDto prescriptionTemplateDto) {
+  public static List<PrescriptionTemplatePastHistory> mapPrescriptionTemplatePastHistoryList(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplatePastHistoryDto> prescriptionTemplatePastHistoryDtoList) {
 
-    return prescriptionTemplateDto.getPrescriptionTemplatePastHistoryDtoList().stream()
+    return prescriptionTemplatePastHistoryDtoList.stream()
         .map(pastHistoryDto -> mapPrescriptionTemplatePastHistory(prescriptionTemplate, pastHistoryDto))
         .collect(Collectors.toList());
   }
 
-  private static PrescriptionTemplatePastHistory mapPrescriptionTemplatePastHistory(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplatePastHistoryDto pastHistoryTemplateDto) {
+  public static PrescriptionTemplatePastHistory mapPrescriptionTemplatePastHistory(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplatePastHistoryDto pastHistoryTemplateDto) {
     return PrescriptionTemplatePastHistory.builder()
         .prescriptionTemplate(prescriptionTemplate)
         .admissionId(pastHistoryTemplateDto.getAdmissionId())

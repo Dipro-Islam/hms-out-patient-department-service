@@ -1,7 +1,6 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionTemplateAdviceDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionTemplateDto;
 import co.egen.somch.opd.entity.PrescriptionTemplate;
 import co.egen.somch.opd.entity.PrescriptionTemplateAdvice;
 
@@ -9,8 +8,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class PrescriptionTemplateAdviceTransform {
-  public static List<PrescriptionTemplateAdvice> mapPrescriptionTemplateAdviceList(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateDto prescriptionTemplateDto) {
-    return prescriptionTemplateDto.getPrescriptionTemplateAdviceDtoList().stream()
+  public static List<PrescriptionTemplateAdvice> mapPrescriptionTemplateAdviceList(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateAdviceDto> prescriptionTemplateAdviceDtoList) {
+    return prescriptionTemplateAdviceDtoList.stream()
         .map(prescriptionTemplateAdviceDto -> mapPrescriptionTemplateAdvice(prescriptionTemplate, prescriptionTemplateAdviceDto))
         .collect(Collectors.toList());
   }

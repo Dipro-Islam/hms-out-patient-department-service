@@ -105,30 +105,6 @@ public class FavoriteMedicationService {
   }
 
   @Transactional
-  public void deleteFavoriteMedication(String medicationId) {
-    FavoriteMedication favoriteMedication = entityValidationService.validateFavoriteMedication(medicationId);
-    FavoriteMedicationDose favoriteMedicationDose = favoriteMedicationDoseRepository.getFavoriteMedicationDoseByFavoriteMedicationId(medicationId);
-    if (Objects.nonNull(favoriteMedication)) {
-      favoriteMedicationRepository.delete(favoriteMedication);
-    }
-    if (Objects.nonNull(favoriteMedicationDose)) {
-      favoriteMedicationDoseRepository.delete(favoriteMedicationDose);
-    }
-  }
-
-  @Transactional
-  public void deleteFavoriteDose(String doseId) {
-    FavoriteDose favoriteDose = entityValidationService.validateFavoriteDose(doseId);
-    FavoriteMedicationDose favoriteMedicationDose = favoriteMedicationDoseRepository.getFavoriteMedicationDoseByFavoriteDoseId(doseId);
-    if (Objects.nonNull(favoriteDose)) {
-      favoriteDoseRepository.delete(favoriteDose);
-    }
-    if (Objects.nonNull(favoriteMedicationDose)) {
-      favoriteMedicationDoseRepository.delete(favoriteMedicationDose);
-    }
-  }
-
-  @Transactional
   public void deleteFavoriteMedicationAndDose(String referenceId) {
     List<FavoriteMedication> favoriteMedicationList = favoriteMedicationRepository.getFavoriteMedicationByReferenceId(referenceId);
     List<FavoriteDose> favoriteDoseList = favoriteDoseRepository.getFavoriteDoseByReferenceId(referenceId);
