@@ -23,6 +23,7 @@ public class EhrService {
   private PrescriptionChiefComplaintService prescriptionChiefComplaintService;
   private PrescriptionPastHistoryService prescriptionPastHistoryService;
   private PrescriptionVitalService prescriptionVitalService;
+  private PrescriptionDiagnosisService prescriptionDiagnosisService;
 
   public EhrResponseDto searchPrescriptionData(EhrSearchDto searchDto) {
     EhrResponseDto ehrResponseDto = EhrResponseDto.builder().build();
@@ -123,6 +124,18 @@ public class EhrService {
         detailSearchDto.setSize(ehrSearchDetailDto.getSize());
         Page<PrescriptionVitalDto> pagedDetailResponseDto = prescriptionVitalService.searchPrescriptionVitalPage(detailSearchDto);
         ehrResponseDto.setPrescriptionVitalDtoList(pagedDetailResponseDto);
+      }
+      if (ehrSearchDetailDto.getRequestedDetail().equals(RequestedPrescriptionDetailEnum.DIAGNOSIS)) {
+        PrescriptionDiagnosisSearchDto detailSearchDto = PrescriptionDiagnosisSearchDto.builder()
+                .patientRegId(searchDto.getPatientRegId())
+                .patientRegIdList(searchDto.getPatientRegIdList())
+                .createdDateFrom(searchDto.getCreatedDateFrom())
+                .createdDateTo(searchDto.getCreatedDateTo())
+                .build();
+        detailSearchDto.setPage(ehrSearchDetailDto.getPage());
+        detailSearchDto.setSize(ehrSearchDetailDto.getSize());
+        Page<PrescriptionDiagnosisDto> pagedDetailResponseDto = prescriptionDiagnosisService.searchPrescriptionDiagnosisPage(detailSearchDto);
+        ehrResponseDto.setPrescriptionDiagnosisDtoList(pagedDetailResponseDto);
       }
     }
     return ehrResponseDto;

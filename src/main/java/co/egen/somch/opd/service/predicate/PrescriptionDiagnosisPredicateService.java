@@ -5,6 +5,7 @@ import co.egen.somch.opd.entity.QPrescriptionDiagnosis;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -35,6 +36,15 @@ public class PrescriptionDiagnosisPredicateService {
     }
     if (Objects.nonNull(searchDto.getDiagnosisType())) {
       builder.and(diagnosis.diagnosisType.eq(searchDto.getDiagnosisType()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPatientId())) {
+      builder.and(diagnosis.prescription.patientId.eq(searchDto.getPatientId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPatientRegId())) {
+      builder.and(diagnosis.prescription.patientRegId.eq(searchDto.getPatientRegId()));
+    }
+    if (!CollectionUtils.isEmpty(searchDto.getPatientRegIdList())) {
+      builder.and(diagnosis.prescription.patientRegId.in(searchDto.getPatientRegIdList()));
     }
     if (Objects.nonNull(searchDto.getCreatedDateFrom()) && Objects.nonNull(searchDto.getCreatedDateTo())) {
       LocalDateTime startOfDay = LocalDateTime.of(searchDto.getCreatedDateFrom(), LocalTime.MIN);

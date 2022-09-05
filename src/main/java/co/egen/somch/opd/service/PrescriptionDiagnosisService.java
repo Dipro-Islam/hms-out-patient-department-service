@@ -1,12 +1,12 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.dto.opd_service.PrescriptionAdviceDto;
-import co.egen.somch.opd.controller.request_dto.PrescriptionDiagnosisSearchDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDiagnosisDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionDto;
-import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.controller.request_dto.PrescriptionDiagnosisSearchDto;
+import co.egen.somch.opd.entity.Prescription;
+import co.egen.somch.opd.entity.PrescriptionDiagnosis;
+import co.egen.somch.opd.entity.QPrescription;
+import co.egen.somch.opd.entity.QPrescriptionDiagnosis;
 import co.egen.somch.opd.repository.PrescriptionDiagnosisRepository;
-import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionDiagnosisSortKey;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
@@ -24,12 +24,9 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionDiagnosisPredicateService.getPrescriptionDiagnosisPredicate;
-import static co.egen.somch.opd.service.transform.PrescriptionAdviceTransform.mapPrescriptionAdvice;
-import static co.egen.somch.opd.service.transform.PrescriptionAllergyTransform.mapPrescriptionAllergy;
 import static co.egen.somch.opd.service.transform.PrescriptionDiagnosisTransform.*;
 
 @Service
