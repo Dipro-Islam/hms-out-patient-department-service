@@ -41,25 +41,10 @@ public class PrescriptionTemplateDiagnosisService {
 
   public void updatePrescriptionTemplateDiagnosis(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateDiagnosisDto> requestedPrescriptionTemplateDiagnosisDtoList){
     if (Objects.nonNull(prescriptionTemplate) && !CollectionUtils.isEmpty(requestedPrescriptionTemplateDiagnosisDtoList)) {
-      List<PrescriptionTemplateDiagnosisDto> fetchedPrescriptionTemplateDiagnosisDtoList = prescriptionTemplateDiagnosisDtoListByPrescriptionTemplateId(prescriptionTemplate.getId());
-      List<PrescriptionTemplateDiagnosisDto> deletedPrescriptionTemplateDiagnosisDtoList = fetchedPrescriptionTemplateDiagnosisDtoList.stream()
-              .filter(request -> !requestedPrescriptionTemplateDiagnosisDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionTemplateDiagnosis> deletedPrescriptionTemplateDiagnosisList = deletedPrescriptionTemplateDiagnosisDtoList.stream().map(
-              prescriptionTemplateDiagnosisDto -> {
-                PrescriptionTemplateDiagnosis prescriptionTemplateDiagnosis = mapPrescriptionTemplateDiagnosis(prescriptionTemplate, prescriptionTemplateDiagnosisDto);
-                prescriptionTemplateDiagnosis.setEnabled(false);
-                return prescriptionTemplateDiagnosis;
-              }).collect(Collectors.toList());
-
       List<PrescriptionTemplateDiagnosis> requestedPrescriptionTemplateDiagnosisList = requestedPrescriptionTemplateDiagnosisDtoList.stream()
               .map(prescriptionTemplateDiagnosisDto -> mapPrescriptionTemplateDiagnosis(prescriptionTemplate, prescriptionTemplateDiagnosisDto))
               .collect(Collectors.toList());
-      List<PrescriptionTemplateDiagnosis> prescriptionTemplateDiagnosisList = Stream.concat(
-              deletedPrescriptionTemplateDiagnosisList.stream(),
-              requestedPrescriptionTemplateDiagnosisList.stream()).collect(Collectors.toList());
-
-      prescriptionTemplateDiagnosisRepository.saveAll(prescriptionTemplateDiagnosisList);
+      prescriptionTemplateDiagnosisRepository.saveAll(requestedPrescriptionTemplateDiagnosisList);
     }
   }
 

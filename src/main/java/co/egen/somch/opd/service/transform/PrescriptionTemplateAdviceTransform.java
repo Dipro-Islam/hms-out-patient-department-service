@@ -5,6 +5,7 @@ import co.egen.somch.opd.entity.PrescriptionTemplate;
 import co.egen.somch.opd.entity.PrescriptionTemplateAdvice;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class PrescriptionTemplateAdviceTransform {
@@ -15,12 +16,16 @@ public class PrescriptionTemplateAdviceTransform {
   }
 
   public static PrescriptionTemplateAdvice mapPrescriptionTemplateAdvice(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateAdviceDto prescriptionTemplateAdviceDto) {
-    return PrescriptionTemplateAdvice.builder()
+    PrescriptionTemplateAdvice prescriptionTemplateAdvice = PrescriptionTemplateAdvice.builder()
         .prescriptionTemplate(prescriptionTemplate)
         .adviceId(prescriptionTemplateAdviceDto.getAdviceId())
         .adviceName(prescriptionTemplateAdviceDto.getAdviceName())
         .opdLookupDetailNcId(prescriptionTemplateAdviceDto.getOpdLookupDetailNcId())
         .build();
+    if (Objects.nonNull(prescriptionTemplateAdviceDto.getEnabled()) && prescriptionTemplateAdviceDto.getEnabled() == false) {
+      prescriptionTemplateAdvice.setEnabled(false);
+    }
+    return prescriptionTemplateAdvice;
   }
 
   public static List<PrescriptionTemplateAdviceDto> mapPrescriptionTemplateAdviceDtoList(List<PrescriptionTemplateAdvice> prescriptionTemplateAdviceList) {

@@ -66,6 +66,7 @@ public class FavoriteMedicationService {
   }
 
   public Page<FavoriteMedicationRequestResponseDto> searchFavoriteMedicationPage(FavoriteMedicationSearchDto searchDto) {
+    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
     Predicate predicate = getFavoriteMedicationPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, FavoriteMedicationSortKey.sortKeyMap);
 
@@ -87,6 +88,7 @@ public class FavoriteMedicationService {
   }
 
   public Page<FavoriteMedicationRequestResponseDto> searchFavoriteMedicationList(FavoriteMedicationSearchDto searchDto) {
+    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
     Predicate predicate = getFavoriteMedicationPredicate(searchDto);
     Sort sort = getSort(searchDto, FavoriteMedicationSortKey.sortKeyMap);
     final QFavoriteMedication m = QFavoriteMedication.favoriteMedication;
@@ -109,20 +111,15 @@ public class FavoriteMedicationService {
     List<FavoriteMedication> favoriteMedicationList = favoriteMedicationRepository.getFavoriteMedicationByReferenceId(referenceId);
     List<FavoriteDose> favoriteDoseList = favoriteDoseRepository.getFavoriteDoseByReferenceId(referenceId);
     List<FavoriteMedicationDose> favoriteMedicationDoseList = favoriteMedicationDoseRepository.getFavoriteMedicationDoseByReferenceId(referenceId);
+
     if (!CollectionUtils.isEmpty(favoriteMedicationList)) {
-      for (FavoriteMedication favoriteMedication : favoriteMedicationList) {
-        favoriteMedicationRepository.delete(favoriteMedication);
-      }
+      favoriteMedicationRepository.deleteAll(favoriteMedicationList);
     }
     if (!CollectionUtils.isEmpty(favoriteDoseList)) {
-      for (FavoriteDose favoriteDose : favoriteDoseList) {
-        favoriteDoseRepository.delete(favoriteDose);
-      }
+      favoriteDoseRepository.deleteAll(favoriteDoseList);
     }
     if (!CollectionUtils.isEmpty(favoriteMedicationDoseList)) {
-      for (FavoriteMedicationDose favoriteMedicationDose : favoriteMedicationDoseList) {
-        favoriteMedicationDoseRepository.delete(favoriteMedicationDose);
-      }
+      favoriteMedicationDoseRepository.deleteAll(favoriteMedicationDoseList);
     }
   }
 

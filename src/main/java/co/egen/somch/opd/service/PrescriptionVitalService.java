@@ -94,24 +94,10 @@ public class PrescriptionVitalService {
 
   public void updatePrescriptionVitalByPrescriptionId(Prescription prescription, List<PrescriptionVitalDto> requestedPrescriptionVitalDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionVitalDtoList)) {
-      List<PrescriptionVitalDto> fetchedPrescriptionVitalDtoList = prescriptionVitalDtoListByPrescriptionId(prescription.getId());
-      List<PrescriptionVitalDto> deletedPrescriptionVitalDtoList = fetchedPrescriptionVitalDtoList.stream()
-              .filter(request -> !requestedPrescriptionVitalDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionVital> deletedPrescriptionVitalList = deletedPrescriptionVitalDtoList.stream().map(
-              prescriptionVitalDto -> {
-                PrescriptionVital prescriptionVital = mapPrescriptionVital(prescription, prescriptionVitalDto);
-                prescriptionVital.setEnabled(false);
-                return prescriptionVital;
-              }).collect(Collectors.toList());
-
       List<PrescriptionVital> requestedPrescriptionVitalList = requestedPrescriptionVitalDtoList.stream()
               .map(prescriptionVitalDto -> mapPrescriptionVital(prescription, prescriptionVitalDto))
               .collect(Collectors.toList());
-      List<PrescriptionVital> prescriptionVitalList = Stream.concat(
-              deletedPrescriptionVitalList.stream(),
-              requestedPrescriptionVitalList.stream()).collect(Collectors.toList());
-      prescriptionVitalRepository.saveAll(prescriptionVitalList);
+      prescriptionVitalRepository.saveAll(requestedPrescriptionVitalList);
     }
   }
 }

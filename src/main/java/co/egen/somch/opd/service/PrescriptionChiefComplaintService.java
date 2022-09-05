@@ -94,24 +94,10 @@ public class PrescriptionChiefComplaintService {
 
   public void updatePrescriptionChiefComplaintByPrescriptionId(Prescription prescription, List<PrescriptionChiefComplaintDto> requestedPrescriptionChiefComplaintDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionChiefComplaintDtoList)) {
-      List<PrescriptionChiefComplaintDto> fetchedPrescriptionChiefComplaintDtoList = prescriptionChiefComplaintDtoListByPrescriptionId(prescription.getId());
-      List<PrescriptionChiefComplaintDto> deletedPrescriptionChiefComplaintDtoList = fetchedPrescriptionChiefComplaintDtoList.stream()
-              .filter(request -> !requestedPrescriptionChiefComplaintDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionChiefComplaint> deletedPrescriptionChiefComplaintList = deletedPrescriptionChiefComplaintDtoList.stream().map(
-              prescriptionChiefComplaintDto -> {
-                PrescriptionChiefComplaint prescriptionChiefComplaint = mapPrescriptionChiefComplaint(prescription, prescriptionChiefComplaintDto);
-                prescriptionChiefComplaint.setEnabled(false);
-                return prescriptionChiefComplaint;
-              }).collect(Collectors.toList());
-
       List<PrescriptionChiefComplaint> requestedPrescriptionChiefComplaintList = requestedPrescriptionChiefComplaintDtoList.stream()
               .map(prescriptionChiefComplaintDto -> mapPrescriptionChiefComplaint(prescription, prescriptionChiefComplaintDto))
               .collect(Collectors.toList());
-      List<PrescriptionChiefComplaint> prescriptionChiefComplaintList = Stream.concat(
-              deletedPrescriptionChiefComplaintList.stream(),
-              requestedPrescriptionChiefComplaintList.stream()).collect(Collectors.toList());
-      prescriptionChiefComplaintRepository.saveAll(prescriptionChiefComplaintList);
+      prescriptionChiefComplaintRepository.saveAll(requestedPrescriptionChiefComplaintList);
     }
   }
 }

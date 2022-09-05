@@ -5,6 +5,7 @@ import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionPastHistory;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class PrescriptionPastHistoryTransform {
@@ -16,7 +17,7 @@ public class PrescriptionPastHistoryTransform {
   }
 
   public static PrescriptionPastHistory mapPrescriptionPastHistory(Prescription prescription, PrescriptionPastHistoryDto pastHistoryDto) {
-    return PrescriptionPastHistory.builder()
+    PrescriptionPastHistory prescriptionPastHistory = PrescriptionPastHistory.builder()
         .id(pastHistoryDto.getId())
         .prescriptionId(prescription.getId())
         .prescription(prescription)
@@ -29,6 +30,10 @@ public class PrescriptionPastHistoryTransform {
         .durationUnitId(pastHistoryDto.getDurationUnitId())
         .durationUnitName(pastHistoryDto.getDurationUnitName())
         .build();
+    if (Objects.nonNull(pastHistoryDto.getEnabled()) && pastHistoryDto.getEnabled() == false) {
+      prescriptionPastHistory.setEnabled(false);
+    }
+    return prescriptionPastHistory;
   }
 
   public static List<PrescriptionPastHistoryDto> mapPrescriptionPastHistoryDtoList(List<PrescriptionPastHistory> prescriptionPastHistoryList) {

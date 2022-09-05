@@ -6,6 +6,7 @@ import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionDiagnosis;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class PrescriptionDiagnosisTransform {
@@ -16,7 +17,7 @@ public class PrescriptionDiagnosisTransform {
   }
 
   public static PrescriptionDiagnosis mapPrescriptionDiagnosis(Prescription prescription, PrescriptionDiagnosisDto diagnosisDto) {
-    return PrescriptionDiagnosis.builder()
+    PrescriptionDiagnosis prescriptionDiagnosis = PrescriptionDiagnosis.builder()
         .id(diagnosisDto.getId())
         .prescriptionId(prescription.getId())
         .prescription(prescription)
@@ -27,6 +28,10 @@ public class PrescriptionDiagnosisTransform {
         .opdLookupDetailNcId(diagnosisDto.getOpdLookupDetailNcId())
         .diagnosisType(diagnosisDto.getDiagnosisType())
         .build();
+    if (Objects.nonNull(diagnosisDto.getEnabled()) && diagnosisDto.getEnabled() == false) {
+      prescriptionDiagnosis.setEnabled(false);
+    }
+    return prescriptionDiagnosis;
   }
 
   public static List<PrescriptionDiagnosisDto> mapPrescriptionDiagnosisDtoList(List<PrescriptionDiagnosis> prescriptionDiagnosisList) {

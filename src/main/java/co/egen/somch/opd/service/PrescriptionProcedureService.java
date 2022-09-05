@@ -94,24 +94,10 @@ public class PrescriptionProcedureService {
 
   public void updatePrescriptionProcedureByPrescriptionId(Prescription prescription, List<PrescriptionProcedureDto> requestedPrescriptionProcedureDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionProcedureDtoList)) {
-      List<PrescriptionProcedureDto> fetchedPrescriptionProcedureDtoList = prescriptionProcedureDtoListByPrescriptionId(prescription.getId());
-      List<PrescriptionProcedureDto> deletedPrescriptionProcedureDtoList = fetchedPrescriptionProcedureDtoList.stream()
-              .filter(request -> !requestedPrescriptionProcedureDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionProcedure> deletedPrescriptionProcedureList = deletedPrescriptionProcedureDtoList.stream().map(
-              prescriptionProcedureDto -> {
-                PrescriptionProcedure prescriptionProcedure = mapPrescriptionProcedure(prescription, prescriptionProcedureDto);
-                prescriptionProcedure.setEnabled(false);
-                return prescriptionProcedure;
-              }).collect(Collectors.toList());
-
       List<PrescriptionProcedure> requestedPrescriptionProcedureList = requestedPrescriptionProcedureDtoList.stream()
               .map(prescriptionProcedureDto -> mapPrescriptionProcedure(prescription, prescriptionProcedureDto))
               .collect(Collectors.toList());
-      List<PrescriptionProcedure> prescriptionProcedureList = Stream.concat(
-              deletedPrescriptionProcedureList.stream(),
-              requestedPrescriptionProcedureList.stream()).collect(Collectors.toList());
-      prescriptionProcedureRepository.saveAll(prescriptionProcedureList);
+      prescriptionProcedureRepository.saveAll(requestedPrescriptionProcedureList);
     }
   }
 }

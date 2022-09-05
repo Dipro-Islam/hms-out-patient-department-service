@@ -45,25 +45,10 @@ public class PrescriptionTemplateProcedureService {
 
   public void updatePrescriptionTemplateProcedure(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateProcedureDto> requestedPrescriptionTemplateProcedureDtoList){
     if (Objects.nonNull(prescriptionTemplate) && !CollectionUtils.isEmpty(requestedPrescriptionTemplateProcedureDtoList)) {
-      List<PrescriptionTemplateProcedureDto> fetchedPrescriptionTemplateProcedureDtoList = prescriptionTemplateProcedureDtoListByPrescriptionTemplateId(prescriptionTemplate.getId());
-      List<PrescriptionTemplateProcedureDto> deletedPrescriptionTemplateProcedureDtoList = fetchedPrescriptionTemplateProcedureDtoList.stream()
-              .filter(request -> !requestedPrescriptionTemplateProcedureDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionTemplateProcedure> deletedPrescriptionTemplateProcedureList = deletedPrescriptionTemplateProcedureDtoList.stream().map(
-              prescriptionTemplateProcedureDto -> {
-                PrescriptionTemplateProcedure prescriptionTemplateProcedure = mapPrescriptionTemplateProcedure(prescriptionTemplate, prescriptionTemplateProcedureDto);
-                prescriptionTemplateProcedure.setEnabled(false);
-                return prescriptionTemplateProcedure;
-              }).collect(Collectors.toList());
-
       List<PrescriptionTemplateProcedure> requestedPrescriptionTemplateProcedureList = requestedPrescriptionTemplateProcedureDtoList.stream()
               .map(prescriptionTemplateProcedureDto -> mapPrescriptionTemplateProcedure(prescriptionTemplate, prescriptionTemplateProcedureDto))
               .collect(Collectors.toList());
-      List<PrescriptionTemplateProcedure> prescriptionTemplateProcedureList = Stream.concat(
-              deletedPrescriptionTemplateProcedureList.stream(),
-              requestedPrescriptionTemplateProcedureList.stream()).collect(Collectors.toList());
-
-      prescriptionTemplateProcedureRepository.saveAll(prescriptionTemplateProcedureList);
+      prescriptionTemplateProcedureRepository.saveAll(requestedPrescriptionTemplateProcedureList);
     }
   }
 

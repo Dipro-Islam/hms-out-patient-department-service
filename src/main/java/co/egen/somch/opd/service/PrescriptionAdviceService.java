@@ -96,25 +96,10 @@ public class PrescriptionAdviceService {
 
   public void updatePrescriptionAdviceByPrescriptionId(Prescription prescription, List<PrescriptionAdviceDto> requestedPrescriptionAdviceDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionAdviceDtoList)) {
-      List<PrescriptionAdviceDto> fetchedPrescriptionAdviceDtoList = prescriptionAdviceDtoListByPrescriptionId(prescription.getId());
-      List<PrescriptionAdviceDto> deletedPrescriptionAdviceDtoList = fetchedPrescriptionAdviceDtoList.stream()
-              .filter(request -> !requestedPrescriptionAdviceDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionAdvice> deletedPrescriptionAdviceList = deletedPrescriptionAdviceDtoList.stream().map(
-              prescriptionAdviceDto -> {
-                PrescriptionAdvice prescriptionAdvice = mapPrescriptionAdvice(prescription, prescriptionAdviceDto);
-                prescriptionAdvice.setEnabled(false);
-                return prescriptionAdvice;
-              }).collect(Collectors.toList());
-
       List<PrescriptionAdvice> requestedPrescriptionAdviceList = requestedPrescriptionAdviceDtoList.stream()
               .map(prescriptionAdviceDto -> mapPrescriptionAdvice(prescription, prescriptionAdviceDto))
               .collect(Collectors.toList());
-      List<PrescriptionAdvice> prescriptionAdviceList = Stream.concat(
-              deletedPrescriptionAdviceList.stream(),
-              requestedPrescriptionAdviceList.stream()).collect(Collectors.toList());
-
-      prescriptionAdviceRepository.saveAll(prescriptionAdviceList);
+      prescriptionAdviceRepository.saveAll(requestedPrescriptionAdviceList);
     }
   }
 }

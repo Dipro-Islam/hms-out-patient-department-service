@@ -94,24 +94,10 @@ public class PrescriptionInvestigationService {
 
   public void updatePrescriptionInvestigationByPrescriptionId(Prescription prescription, List<PrescriptionInvestigationDto> requestedPrescriptionInvestigationDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionInvestigationDtoList)) {
-      List<PrescriptionInvestigationDto> fetchedPrescriptionInvestigationDtoList = prescriptionInvestigationDtoListByPrescriptionId(prescription.getId());
-      List<PrescriptionInvestigationDto> deletedPrescriptionInvestigationDtoList = fetchedPrescriptionInvestigationDtoList.stream()
-              .filter(request -> !requestedPrescriptionInvestigationDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionInvestigation> deletedPrescriptionInvestigationList = deletedPrescriptionInvestigationDtoList.stream().map(
-              prescriptionInvestigationDto -> {
-                PrescriptionInvestigation prescriptionInvestigation = mapPrescriptionInvestigation(prescription, prescriptionInvestigationDto);
-                prescriptionInvestigation.setEnabled(false);
-                return prescriptionInvestigation;
-              }).collect(Collectors.toList());
-
       List<PrescriptionInvestigation> requestedPrescriptionInvestigationList = requestedPrescriptionInvestigationDtoList.stream()
               .map(prescriptionInvestigationDto -> mapPrescriptionInvestigation(prescription, prescriptionInvestigationDto))
               .collect(Collectors.toList());
-      List<PrescriptionInvestigation> prescriptionInvestigationList = Stream.concat(
-              deletedPrescriptionInvestigationList.stream(),
-              requestedPrescriptionInvestigationList.stream()).collect(Collectors.toList());
-      prescriptionInvestigationRepository.saveAll(prescriptionInvestigationList);
+      prescriptionInvestigationRepository.saveAll(requestedPrescriptionInvestigationList);
     }
   }
 }

@@ -46,25 +46,10 @@ public class PrescriptionTemplatePastHistoryService {
 
   public void updatePrescriptionTemplatePastHistory(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplatePastHistoryDto> requestedPrescriptionTemplatePastHistoryDtoList){
     if (Objects.nonNull(prescriptionTemplate) && !CollectionUtils.isEmpty(requestedPrescriptionTemplatePastHistoryDtoList)) {
-      List<PrescriptionTemplatePastHistoryDto> fetchedPrescriptionTemplatePastHistoryDtoList = prescriptionTemplatePastHistoryDtoListByPrescriptionTemplateId(prescriptionTemplate.getId());
-      List<PrescriptionTemplatePastHistoryDto> deletedPrescriptionTemplatePastHistoryDtoList = fetchedPrescriptionTemplatePastHistoryDtoList.stream()
-              .filter(request -> !requestedPrescriptionTemplatePastHistoryDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionTemplatePastHistory> deletedPrescriptionTemplatePastHistoryList = deletedPrescriptionTemplatePastHistoryDtoList.stream().map(
-              prescriptionTemplatePastHistoryDto -> {
-                PrescriptionTemplatePastHistory prescriptionTemplatePastHistory = mapPrescriptionTemplatePastHistory(prescriptionTemplate, prescriptionTemplatePastHistoryDto);
-                prescriptionTemplatePastHistory.setEnabled(false);
-                return prescriptionTemplatePastHistory;
-              }).collect(Collectors.toList());
-
       List<PrescriptionTemplatePastHistory> requestedPrescriptionTemplatePastHistoryList = requestedPrescriptionTemplatePastHistoryDtoList.stream()
               .map(prescriptionTemplatePastHistoryDto -> mapPrescriptionTemplatePastHistory(prescriptionTemplate, prescriptionTemplatePastHistoryDto))
               .collect(Collectors.toList());
-      List<PrescriptionTemplatePastHistory> prescriptionTemplatePastHistoryList = Stream.concat(
-              deletedPrescriptionTemplatePastHistoryList.stream(),
-              requestedPrescriptionTemplatePastHistoryList.stream()).collect(Collectors.toList());
-
-      prescriptionTemplatePastHistoryRepository.saveAll(prescriptionTemplatePastHistoryList);
+      prescriptionTemplatePastHistoryRepository.saveAll(requestedPrescriptionTemplatePastHistoryList);
     }
   }
 
