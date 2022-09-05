@@ -66,6 +66,7 @@ public class FavoriteMedicationService {
   }
 
   public Page<FavoriteMedicationRequestResponseDto> searchFavoriteMedicationPage(FavoriteMedicationSearchDto searchDto) {
+    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
     Predicate predicate = getFavoriteMedicationPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, FavoriteMedicationSortKey.sortKeyMap);
 
@@ -87,6 +88,7 @@ public class FavoriteMedicationService {
   }
 
   public Page<FavoriteMedicationRequestResponseDto> searchFavoriteMedicationList(FavoriteMedicationSearchDto searchDto) {
+    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
     Predicate predicate = getFavoriteMedicationPredicate(searchDto);
     Sort sort = getSort(searchDto, FavoriteMedicationSortKey.sortKeyMap);
     final QFavoriteMedication m = QFavoriteMedication.favoriteMedication;
