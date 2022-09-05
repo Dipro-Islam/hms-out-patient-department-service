@@ -6,6 +6,7 @@ import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionAllergy;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class PrescriptionAllergyTransform {
@@ -16,7 +17,7 @@ public class PrescriptionAllergyTransform {
   }
 
   public static PrescriptionAllergy mapPrescriptionAllergy(Prescription prescription, PrescriptionAllergyDto allergyDto) {
-    return PrescriptionAllergy.builder()
+    PrescriptionAllergy prescriptionAllergy = PrescriptionAllergy.builder()
         .id(allergyDto.getId())
         .prescriptionId(prescription.getId())
         .prescription(prescription)
@@ -36,6 +37,11 @@ public class PrescriptionAllergyTransform {
         .allergyType(allergyDto.getAllergyType())
         .remarks(allergyDto.getRemarks())
         .build();
+
+    if (Objects.nonNull(allergyDto.getEnabled()) && allergyDto.getEnabled() == false) {
+      prescriptionAllergy.setEnabled(false);
+    }
+    return prescriptionAllergy;
   }
 
   public static List<PrescriptionAllergyDto> mapPrescriptionAllergyDtoList(List<PrescriptionAllergy> prescriptionAllergyList) {

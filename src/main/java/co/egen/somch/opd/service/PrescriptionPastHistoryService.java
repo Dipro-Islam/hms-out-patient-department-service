@@ -94,24 +94,10 @@ public class PrescriptionPastHistoryService {
 
   public void updatePrescriptionPastHistoryByPrescriptionId(Prescription prescription, List<PrescriptionPastHistoryDto> requestedPrescriptionPastHistoryDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionPastHistoryDtoList)) {
-      List<PrescriptionPastHistoryDto> fetchedPrescriptionPastHistoryDtoList = prescriptionPastHistoryDtoListByPrescriptionId(prescription.getId());
-      List<PrescriptionPastHistoryDto> deletedPrescriptionPastHistoryDtoList = fetchedPrescriptionPastHistoryDtoList.stream()
-              .filter(request -> !requestedPrescriptionPastHistoryDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionPastHistory> deletedPrescriptionPastHistoryList = deletedPrescriptionPastHistoryDtoList.stream().map(
-              prescriptionPastHistoryDto -> {
-                PrescriptionPastHistory prescriptionPastHistory = mapPrescriptionPastHistory(prescription, prescriptionPastHistoryDto);
-                prescriptionPastHistory.setEnabled(false);
-                return prescriptionPastHistory;
-              }).collect(Collectors.toList());
-
       List<PrescriptionPastHistory> requestedPrescriptionPastHistoryList = requestedPrescriptionPastHistoryDtoList.stream()
               .map(prescriptionPastHistoryDto -> mapPrescriptionPastHistory(prescription, prescriptionPastHistoryDto))
               .collect(Collectors.toList());
-      List<PrescriptionPastHistory> prescriptionPastHistoryList = Stream.concat(
-              deletedPrescriptionPastHistoryList.stream(),
-              requestedPrescriptionPastHistoryList.stream()).collect(Collectors.toList());
-      prescriptionPastHistoryRepository.saveAll(prescriptionPastHistoryList);
+      prescriptionPastHistoryRepository.saveAll(requestedPrescriptionPastHistoryList);
     }
   }
 }

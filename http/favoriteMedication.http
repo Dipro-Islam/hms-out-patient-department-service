@@ -108,26 +108,8 @@ Authorization: Bearer {{access_token}}
   ]
 }
 
-### delete by medicationId
-POST http://localhost:9015/api/v1/opd/favorite-medication/delete
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
-
-{
-  "medicationId": "bcc8e613-70eb-4bff-9af9-ef60644182a8"
-}
-
-### delete by doseId
-POST http://localhost:9015/api/v1/opd/favorite-medication/delete
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
-
-{
-  "doseId": "e9fdd44f-0d46-4aaf-aa18-bca79a114879"
-}
-
 ### delete by referenceId
-POST http://localhost:9015/api/v1/opd/favorite-medication/delete
+DELETE http://localhost:9015/api/v1/opd/favorite-medication/delete
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 

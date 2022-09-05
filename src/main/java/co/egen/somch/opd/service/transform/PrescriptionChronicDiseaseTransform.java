@@ -6,6 +6,7 @@ import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionChronicDisease;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class PrescriptionChronicDiseaseTransform {
@@ -16,7 +17,7 @@ public class PrescriptionChronicDiseaseTransform {
   }
 
   public static PrescriptionChronicDisease mapPrescriptionChronicDisease(Prescription prescription, PrescriptionChronicDiseaseDto chronicDiseaseDto) {
-    return PrescriptionChronicDisease.builder()
+    PrescriptionChronicDisease prescriptionChronicDisease = PrescriptionChronicDisease.builder()
         .id(chronicDiseaseDto.getId())
         .prescriptionId(prescription.getId())
         .prescription(prescription)
@@ -35,6 +36,10 @@ public class PrescriptionChronicDiseaseTransform {
         .durationUnitId(chronicDiseaseDto.getDurationUnitId())
         .durationUnitName(chronicDiseaseDto.getDurationUnitName())
         .build();
+    if (Objects.nonNull(chronicDiseaseDto.getEnabled()) && chronicDiseaseDto.getEnabled() == false) {
+      prescriptionChronicDisease.setEnabled(false);
+    }
+    return prescriptionChronicDisease;
   }
 
   public static List<PrescriptionChronicDiseaseDto> mapPrescriptionChronicDiseaseDtoList(List<PrescriptionChronicDisease> prescriptionChronicDiseaseList) {

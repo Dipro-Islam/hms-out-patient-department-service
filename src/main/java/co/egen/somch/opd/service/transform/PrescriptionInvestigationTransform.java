@@ -5,6 +5,7 @@ import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionInvestigation;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class PrescriptionInvestigationTransform {
@@ -15,7 +16,7 @@ public class PrescriptionInvestigationTransform {
   }
 
   public static PrescriptionInvestigation mapPrescriptionInvestigation(Prescription prescription, PrescriptionInvestigationDto investigationDto) {
-    return PrescriptionInvestigation.builder()
+    PrescriptionInvestigation prescriptionInvestigation = PrescriptionInvestigation.builder()
         .id(investigationDto.getId())
         .prescription(prescription)
         .prescriptionId(prescription.getId())
@@ -37,6 +38,10 @@ public class PrescriptionInvestigationTransform {
         .reportDeliveryStatus(investigationDto.getReportDeliveryStatus())
         .reportId(investigationDto.getReportId())
         .build();
+    if (Objects.nonNull(investigationDto.getEnabled()) && investigationDto.getEnabled() == false) {
+      prescriptionInvestigation.setEnabled(false);
+    }
+    return prescriptionInvestigation;
   }
 
 

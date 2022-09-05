@@ -16,7 +16,7 @@ public class PrescriptionVitalTransform {
   }
 
   public static PrescriptionVital mapPrescriptionVital(Prescription prescription, PrescriptionVitalDto prescriptionVitalDto) {
-    return PrescriptionVital.builder()
+    PrescriptionVital prescriptionVital = PrescriptionVital.builder()
         .id(prescriptionVitalDto.getId())
         .prescriptionId(prescription.getId())
         .prescription(prescription)
@@ -39,6 +39,10 @@ public class PrescriptionVitalTransform {
         .heartRate(prescriptionVitalDto.getHeartRate())
         .heartRateTime(prescriptionVitalDto.getHeartRateTime())
         .build();
+    if (Objects.nonNull(prescriptionVitalDto.getEnabled()) && prescriptionVitalDto.getEnabled() == false) {
+      prescriptionVital.setEnabled(false);
+    }
+    return prescriptionVital;
   }
 
   public static List<PrescriptionVitalDto> mapPrescriptionVitalDtoList(List<PrescriptionVital> prescriptionVitalList) {

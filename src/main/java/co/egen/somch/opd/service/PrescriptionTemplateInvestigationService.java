@@ -44,25 +44,10 @@ public class PrescriptionTemplateInvestigationService {
 
   public void updatePrescriptionTemplateInvestigation(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateInvestigationDto> requestedPrescriptionTemplateInvestigationDtoList){
     if (Objects.nonNull(prescriptionTemplate) && !CollectionUtils.isEmpty(requestedPrescriptionTemplateInvestigationDtoList)) {
-      List<PrescriptionTemplateInvestigationDto> fetchedPrescriptionTemplateInvestigationDtoList = prescriptionTemplateInvestigationDtoListByPrescriptionTemplateId(prescriptionTemplate.getId());
-      List<PrescriptionTemplateInvestigationDto> deletedPrescriptionTemplateInvestigationDtoList = fetchedPrescriptionTemplateInvestigationDtoList.stream()
-              .filter(request -> !requestedPrescriptionTemplateInvestigationDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionTemplateInvestigation> deletedPrescriptionTemplateInvestigationList = deletedPrescriptionTemplateInvestigationDtoList.stream().map(
-              prescriptionTemplateInvestigationDto -> {
-                PrescriptionTemplateInvestigation prescriptionTemplateInvestigation = mapPrescriptionTemplateInvestigation(prescriptionTemplate, prescriptionTemplateInvestigationDto);
-                prescriptionTemplateInvestigation.setEnabled(false);
-                return prescriptionTemplateInvestigation;
-              }).collect(Collectors.toList());
-
       List<PrescriptionTemplateInvestigation> requestedPrescriptionTemplateInvestigationList = requestedPrescriptionTemplateInvestigationDtoList.stream()
               .map(prescriptionTemplateInvestigationDto -> mapPrescriptionTemplateInvestigation(prescriptionTemplate, prescriptionTemplateInvestigationDto))
               .collect(Collectors.toList());
-      List<PrescriptionTemplateInvestigation> prescriptionTemplateInvestigationList = Stream.concat(
-              deletedPrescriptionTemplateInvestigationList.stream(),
-              requestedPrescriptionTemplateInvestigationList.stream()).collect(Collectors.toList());
-
-      prescriptionTemplateInvestigationRepository.saveAll(prescriptionTemplateInvestigationList);
+      prescriptionTemplateInvestigationRepository.saveAll(requestedPrescriptionTemplateInvestigationList);
     }
   }
 

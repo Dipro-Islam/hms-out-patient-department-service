@@ -6,6 +6,7 @@ import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionChiefComplaint;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class PrescriptionChiefComplaintTransform {
@@ -16,7 +17,7 @@ public class PrescriptionChiefComplaintTransform {
   }
 
   public static PrescriptionChiefComplaint mapPrescriptionChiefComplaint(Prescription prescription, PrescriptionChiefComplaintDto prescriptionChiefComplaintDto) {
-    return PrescriptionChiefComplaint.builder()
+    PrescriptionChiefComplaint prescriptionChiefComplaint = PrescriptionChiefComplaint.builder()
         .id(prescriptionChiefComplaintDto.getId())
         .prescriptionId(prescription.getId())
         .prescription(prescription)
@@ -29,6 +30,11 @@ public class PrescriptionChiefComplaintTransform {
         .durationUnitId(prescriptionChiefComplaintDto.getDurationUnitId())
         .durationUnitName(prescriptionChiefComplaintDto.getDurationUnitName())
         .build();
+
+    if (Objects.nonNull(prescriptionChiefComplaintDto.getEnabled()) && prescriptionChiefComplaintDto.getEnabled() == false) {
+      prescriptionChiefComplaint.setEnabled(false);
+    }
+    return prescriptionChiefComplaint;
   }
 
   public static List<PrescriptionChiefComplaintDto> mapPrescriptionChiefComplaintDtoList(List<PrescriptionChiefComplaint> prescriptionChiefComplaintList) {

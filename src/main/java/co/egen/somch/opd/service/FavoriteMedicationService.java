@@ -109,20 +109,15 @@ public class FavoriteMedicationService {
     List<FavoriteMedication> favoriteMedicationList = favoriteMedicationRepository.getFavoriteMedicationByReferenceId(referenceId);
     List<FavoriteDose> favoriteDoseList = favoriteDoseRepository.getFavoriteDoseByReferenceId(referenceId);
     List<FavoriteMedicationDose> favoriteMedicationDoseList = favoriteMedicationDoseRepository.getFavoriteMedicationDoseByReferenceId(referenceId);
+
     if (!CollectionUtils.isEmpty(favoriteMedicationList)) {
-      for (FavoriteMedication favoriteMedication : favoriteMedicationList) {
-        favoriteMedicationRepository.delete(favoriteMedication);
-      }
+      favoriteMedicationRepository.deleteAll(favoriteMedicationList);
     }
     if (!CollectionUtils.isEmpty(favoriteDoseList)) {
-      for (FavoriteDose favoriteDose : favoriteDoseList) {
-        favoriteDoseRepository.delete(favoriteDose);
-      }
+      favoriteDoseRepository.deleteAll(favoriteDoseList);
     }
     if (!CollectionUtils.isEmpty(favoriteMedicationDoseList)) {
-      for (FavoriteMedicationDose favoriteMedicationDose : favoriteMedicationDoseList) {
-        favoriteMedicationDoseRepository.delete(favoriteMedicationDose);
-      }
+      favoriteMedicationDoseRepository.deleteAll(favoriteMedicationDoseList);
     }
   }
 

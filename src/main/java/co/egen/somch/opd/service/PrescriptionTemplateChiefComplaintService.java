@@ -42,25 +42,10 @@ public class PrescriptionTemplateChiefComplaintService {
 
   public void updatePrescriptionTemplateChiefComplaint(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateChiefComplaintDto> requestedPrescriptionTemplateChiefComplaintDtoList){
     if (Objects.nonNull(prescriptionTemplate) && !CollectionUtils.isEmpty(requestedPrescriptionTemplateChiefComplaintDtoList)) {
-      List<PrescriptionTemplateChiefComplaintDto> fetchedPrescriptionTemplateChiefComplaintDtoList = prescriptionTemplateChiefComplaintDtoListByPrescriptionId(prescriptionTemplate.getId());
-      List<PrescriptionTemplateChiefComplaintDto> deletedPrescriptionTemplateChiefComplaintDtoList = fetchedPrescriptionTemplateChiefComplaintDtoList.stream()
-              .filter(request -> !requestedPrescriptionTemplateChiefComplaintDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionTemplateChiefComplaint> deletedPrescriptionTemplateChiefComplaintList = deletedPrescriptionTemplateChiefComplaintDtoList.stream().map(
-              prescriptionTemplateChiefComplaintDto -> {
-                PrescriptionTemplateChiefComplaint prescriptionTemplateChiefComplaint = mapPrescriptionTemplateChiefComplaint(prescriptionTemplate, prescriptionTemplateChiefComplaintDto);
-                prescriptionTemplateChiefComplaint.setEnabled(false);
-                return prescriptionTemplateChiefComplaint;
-              }).collect(Collectors.toList());
-
       List<PrescriptionTemplateChiefComplaint> requestedPrescriptionTemplateChiefComplaintList = requestedPrescriptionTemplateChiefComplaintDtoList.stream()
               .map(prescriptionTemplateChiefComplaintDto -> mapPrescriptionTemplateChiefComplaint(prescriptionTemplate, prescriptionTemplateChiefComplaintDto))
               .collect(Collectors.toList());
-      List<PrescriptionTemplateChiefComplaint> prescriptionTemplateChiefComplaintList = Stream.concat(
-              deletedPrescriptionTemplateChiefComplaintList.stream(),
-              requestedPrescriptionTemplateChiefComplaintList.stream()).collect(Collectors.toList());
-
-      prescriptionTemplateChiefComplaintRepository.saveAll(prescriptionTemplateChiefComplaintList);
+      prescriptionTemplateChiefComplaintRepository.saveAll(requestedPrescriptionTemplateChiefComplaintList);
     }
   }
 

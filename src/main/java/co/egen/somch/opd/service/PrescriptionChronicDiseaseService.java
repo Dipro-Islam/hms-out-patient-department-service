@@ -94,24 +94,10 @@ public class PrescriptionChronicDiseaseService {
 
   public void updatePrescriptionChronicDiseaseByPrescriptionId(Prescription prescription, List<PrescriptionChronicDiseaseDto> requestedPrescriptionChronicDiseaseDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionChronicDiseaseDtoList)) {
-      List<PrescriptionChronicDiseaseDto> fetchedPrescriptionChronicDiseaseDtoList = prescriptionChronicDiseaseDtoListByPrescriptionId(prescription.getId());
-      List<PrescriptionChronicDiseaseDto> deletedPrescriptionChronicDiseaseDtoList = fetchedPrescriptionChronicDiseaseDtoList.stream()
-              .filter(request -> !requestedPrescriptionChronicDiseaseDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionChronicDisease> deletedPrescriptionChronicDiseaseList = deletedPrescriptionChronicDiseaseDtoList.stream().map(
-              prescriptionChronicDiseaseDto -> {
-                PrescriptionChronicDisease prescriptionChronicDisease = mapPrescriptionChronicDisease(prescription, prescriptionChronicDiseaseDto);
-                prescriptionChronicDisease.setEnabled(false);
-                return prescriptionChronicDisease;
-              }).collect(Collectors.toList());
-
       List<PrescriptionChronicDisease> requestedPrescriptionChronicDiseaseList = requestedPrescriptionChronicDiseaseDtoList.stream()
               .map(prescriptionChronicDiseaseDto -> mapPrescriptionChronicDisease(prescription, prescriptionChronicDiseaseDto))
               .collect(Collectors.toList());
-      List<PrescriptionChronicDisease> prescriptionChronicDiseaseList = Stream.concat(
-              deletedPrescriptionChronicDiseaseList.stream(),
-              requestedPrescriptionChronicDiseaseList.stream()).collect(Collectors.toList());
-      prescriptionChronicDiseaseRepository.saveAll(prescriptionChronicDiseaseList);
+      prescriptionChronicDiseaseRepository.saveAll(requestedPrescriptionChronicDiseaseList);
     }
   }
 }

@@ -42,25 +42,10 @@ public class PrescriptionTemplateAdviceService {
 
   public void updatePrescriptionTemplateAdvice(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateAdviceDto> requestedPrescriptionTemplateAdviceDtoList){
     if (Objects.nonNull(prescriptionTemplate) && !CollectionUtils.isEmpty(requestedPrescriptionTemplateAdviceDtoList)) {
-      List<PrescriptionTemplateAdviceDto> fetchedPrescriptionTemplateAdviceDtoList = prescriptionTemplateAdviceDtoListByPrescriptionTemplateId(prescriptionTemplate.getId());
-      List<PrescriptionTemplateAdviceDto> deletedPrescriptionTemplateAdviceDtoList = fetchedPrescriptionTemplateAdviceDtoList.stream()
-              .filter(request -> !requestedPrescriptionTemplateAdviceDtoList.stream().anyMatch(saved -> Objects.equals(request.getId(), saved.getId())))
-              .collect(Collectors.toList());
-      List<PrescriptionTemplateAdvice> deletedPrescriptionTemplateAdviceList = deletedPrescriptionTemplateAdviceDtoList.stream().map(
-              prescriptionTemplateAdviceDto -> {
-                PrescriptionTemplateAdvice prescriptionTemplateAdvice = mapPrescriptionTemplateAdvice(prescriptionTemplate, prescriptionTemplateAdviceDto);
-                prescriptionTemplateAdvice.setEnabled(false);
-                return prescriptionTemplateAdvice;
-              }).collect(Collectors.toList());
-
       List<PrescriptionTemplateAdvice> requestedPrescriptionTemplateAdviceList = requestedPrescriptionTemplateAdviceDtoList.stream()
               .map(prescriptionTemplateAdviceDto -> mapPrescriptionTemplateAdvice(prescriptionTemplate, prescriptionTemplateAdviceDto))
               .collect(Collectors.toList());
-      List<PrescriptionTemplateAdvice> prescriptionTemplateAdviceList = Stream.concat(
-              deletedPrescriptionTemplateAdviceList.stream(),
-              requestedPrescriptionTemplateAdviceList.stream()).collect(Collectors.toList());
-
-      prescriptionTemplateAdviceRepository.saveAll(prescriptionTemplateAdviceList);
+      prescriptionTemplateAdviceRepository.saveAll(requestedPrescriptionTemplateAdviceList);
     }
   }
 
