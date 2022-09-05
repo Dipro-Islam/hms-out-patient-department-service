@@ -2,6 +2,7 @@ package co.egen.somch.opd.enums;
 
 public enum RequestedPrescriptionDetailEnum {
     PRESCRIPTION("Prescription"),
+    DIAGNOSIS("Diagnosis"),
     ALLERGY("Allergy"),
     CHIEF_COMPLAINT("ChiefComplaint"),
     CHRONIC_DISEASE("ChronicDisease"),

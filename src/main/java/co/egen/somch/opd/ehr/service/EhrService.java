@@ -23,6 +23,7 @@ public class EhrService {
   private PrescriptionChiefComplaintService prescriptionChiefComplaintService;
   private PrescriptionPastHistoryService prescriptionPastHistoryService;
   private PrescriptionVitalService prescriptionVitalService;
+  private PrescriptionDiagnosisService prescriptionDiagnosisService;
 
   public EhrResponseDto searchPrescriptionData(EhrSearchDto searchDto) {
     EhrResponseDto ehrResponseDto = EhrResponseDto.builder().build();
@@ -30,9 +31,11 @@ public class EhrService {
     for (EhrSearchDetailDto ehrSearchDetailDto : ehrSearchDetailDtoList) {
       if (ehrSearchDetailDto.getRequestedDetail().equals(RequestedPrescriptionDetailEnum.PRESCRIPTION)) {
         PrescriptionSearchDto detailSearchDto = PrescriptionSearchDto.builder()
-            .patientRegId(searchDto.getPatientRegId())
-            .patientRegIdList(searchDto.getPatientRegIdList())
-            .build();
+                .patientRegId(searchDto.getPatientRegId())
+                .patientRegIdList(searchDto.getPatientRegIdList())
+                .createDateFrom(searchDto.getCreatedDateFrom())
+                .createDateTo(searchDto.getCreatedDateTo())
+                .build();
         detailSearchDto.setPage(ehrSearchDetailDto.getPage());
         detailSearchDto.setSize(ehrSearchDetailDto.getSize());
         Page<PrescriptionDto> pagedDetailResponseDto = prescriptionService.searchPrescriptionPage(detailSearchDto);
@@ -42,6 +45,8 @@ public class EhrService {
         PrescriptionAllergySearchDto detailSearchDto = PrescriptionAllergySearchDto.builder()
                 .patientRegId(searchDto.getPatientRegId())
                 .patientRegIdList(searchDto.getPatientRegIdList())
+                .createdDateFrom(searchDto.getCreatedDateFrom())
+                .createdDateTo(searchDto.getCreatedDateTo())
                 .build();
         detailSearchDto.setPage(ehrSearchDetailDto.getPage());
         detailSearchDto.setSize(ehrSearchDetailDto.getSize());
@@ -52,6 +57,8 @@ public class EhrService {
         PrescriptionChiefComplaintSearchDto detailSearchDto = PrescriptionChiefComplaintSearchDto.builder()
                 .patientRegId(searchDto.getPatientRegId())
                 .patientRegIdList(searchDto.getPatientRegIdList())
+                .createdDateFrom(searchDto.getCreatedDateFrom())
+                .createdDateTo(searchDto.getCreatedDateTo())
                 .build();
         detailSearchDto.setPage(ehrSearchDetailDto.getPage());
         detailSearchDto.setSize(ehrSearchDetailDto.getSize());
@@ -62,6 +69,8 @@ public class EhrService {
         PrescriptionChronicDiseaseSearchDto detailSearchDto = PrescriptionChronicDiseaseSearchDto.builder()
                 .patientRegId(searchDto.getPatientRegId())
                 .patientRegIdList(searchDto.getPatientRegIdList())
+                .createdDateFrom(searchDto.getCreatedDateFrom())
+                .createdDateTo(searchDto.getCreatedDateTo())
                 .build();
         detailSearchDto.setPage(ehrSearchDetailDto.getPage());
         detailSearchDto.setSize(ehrSearchDetailDto.getSize());
@@ -70,9 +79,11 @@ public class EhrService {
       }
       if (ehrSearchDetailDto.getRequestedDetail().equals(RequestedPrescriptionDetailEnum.MEDICATION)) {
         PrescriptionMedicationSearchDto detailSearchDto = PrescriptionMedicationSearchDto.builder()
-            .patientRegId(searchDto.getPatientRegId())
-            .patientRegIdList(searchDto.getPatientRegIdList())
-            .build();
+                .patientRegId(searchDto.getPatientRegId())
+                .patientRegIdList(searchDto.getPatientRegIdList())
+                .createdDateFrom(searchDto.getCreatedDateFrom())
+                .createdDateTo(searchDto.getCreatedDateTo())
+                .build();
         detailSearchDto.setPage(ehrSearchDetailDto.getPage());
         detailSearchDto.setSize(ehrSearchDetailDto.getSize());
         Page<PrescriptionMedicationRequestResponseDto> pagedDetailResponseDto = prescriptionMedicationService.searchPrescriptionMedicationPage(detailSearchDto);
@@ -80,9 +91,11 @@ public class EhrService {
       }
       if (ehrSearchDetailDto.getRequestedDetail().equals(RequestedPrescriptionDetailEnum.INVESTIGATION)) {
         PrescriptionInvestigationSearchDto detailSearchDto = PrescriptionInvestigationSearchDto.builder()
-            .patientRegId(searchDto.getPatientRegId())
-            .patientRegIdList(searchDto.getPatientRegIdList())
-            .build();
+                .patientRegId(searchDto.getPatientRegId())
+                .patientRegIdList(searchDto.getPatientRegIdList())
+                .createdDateFrom(searchDto.getCreatedDateFrom())
+                .createdDateTo(searchDto.getCreatedDateTo())
+                .build();
         detailSearchDto.setPage(ehrSearchDetailDto.getPage());
         detailSearchDto.setSize(ehrSearchDetailDto.getSize());
         Page<PrescriptionInvestigationDto> pagedDetailResponseDto = prescriptionInvestigationService.searchPrescriptionInvestigationPage(detailSearchDto);
@@ -92,6 +105,8 @@ public class EhrService {
         PrescriptionPastHistorySearchDto detailSearchDto = PrescriptionPastHistorySearchDto.builder()
                 .patientRegId(searchDto.getPatientRegId())
                 .patientRegIdList(searchDto.getPatientRegIdList())
+                .createdDateFrom(searchDto.getCreatedDateFrom())
+                .createdDateTo(searchDto.getCreatedDateTo())
                 .build();
         detailSearchDto.setPage(ehrSearchDetailDto.getPage());
         detailSearchDto.setSize(ehrSearchDetailDto.getSize());
@@ -99,14 +114,28 @@ public class EhrService {
         ehrResponseDto.setPrescriptionPastHistoryDtoList(pagedDetailResponseDto);
       }
       if (ehrSearchDetailDto.getRequestedDetail().equals(RequestedPrescriptionDetailEnum.VITAL)) {
-          PrescriptionVitalSearchDto detailSearchDto = PrescriptionVitalSearchDto.builder()
+        PrescriptionVitalSearchDto detailSearchDto = PrescriptionVitalSearchDto.builder()
                 .patientRegId(searchDto.getPatientRegId())
                 .patientRegIdList(searchDto.getPatientRegIdList())
+                .createdDateFrom(searchDto.getCreatedDateFrom())
+                .createdDateTo(searchDto.getCreatedDateTo())
                 .build();
         detailSearchDto.setPage(ehrSearchDetailDto.getPage());
         detailSearchDto.setSize(ehrSearchDetailDto.getSize());
         Page<PrescriptionVitalDto> pagedDetailResponseDto = prescriptionVitalService.searchPrescriptionVitalPage(detailSearchDto);
         ehrResponseDto.setPrescriptionVitalDtoList(pagedDetailResponseDto);
+      }
+      if (ehrSearchDetailDto.getRequestedDetail().equals(RequestedPrescriptionDetailEnum.DIAGNOSIS)) {
+        PrescriptionDiagnosisSearchDto detailSearchDto = PrescriptionDiagnosisSearchDto.builder()
+                .patientRegId(searchDto.getPatientRegId())
+                .patientRegIdList(searchDto.getPatientRegIdList())
+                .createdDateFrom(searchDto.getCreatedDateFrom())
+                .createdDateTo(searchDto.getCreatedDateTo())
+                .build();
+        detailSearchDto.setPage(ehrSearchDetailDto.getPage());
+        detailSearchDto.setSize(ehrSearchDetailDto.getSize());
+        Page<PrescriptionDiagnosisDto> pagedDetailResponseDto = prescriptionDiagnosisService.searchPrescriptionDiagnosisPage(detailSearchDto);
+        ehrResponseDto.setPrescriptionDiagnosisDtoList(pagedDetailResponseDto);
       }
     }
     return ehrResponseDto;

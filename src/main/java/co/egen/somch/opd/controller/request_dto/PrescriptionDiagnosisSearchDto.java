@@ -14,6 +14,7 @@ import org.springframework.lang.NonNull;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import java.time.LocalDate;
+import java.util.List;
 
 @Data
 @Builder
@@ -27,6 +28,9 @@ public class PrescriptionDiagnosisSearchDto extends SearchDto {
   private String diagnosisId; //lookup
   private String diagnosis; //lookup
   private String opdLookupDetailNcId; //lookupDetail
+  private String patientId;
+  private String patientRegId;
+  private List<String> patientRegIdList;
   @NonNull
   @Enumerated(EnumType.STRING)
   private DiagnosisType diagnosisType;
