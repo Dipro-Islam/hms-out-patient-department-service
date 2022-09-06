@@ -1,5 +1,6 @@
 package co.egen.somch.opd.service.predicate;
 
+import co.egen.somch.common.enums.opd_service.DiagnosisType;
 import co.egen.somch.opd.controller.request_dto.PrescriptionDiagnosisSearchDto;
 import co.egen.somch.opd.entity.QPrescriptionDiagnosis;
 import com.querydsl.core.BooleanBuilder;
@@ -34,8 +35,8 @@ public class PrescriptionDiagnosisPredicateService {
     if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
       builder.and(diagnosis.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
     }
-    if (Objects.nonNull(searchDto.getDiagnosisType())) {
-      builder.and(diagnosis.diagnosisType.eq(searchDto.getDiagnosisType()));
+    if (!CollectionUtils.isEmpty(searchDto.getDiagnosisTypeList())) {
+      builder.and(diagnosis.diagnosisType.in(searchDto.getDiagnosisTypeList()));
     }
     if (!StringUtils.isEmpty(searchDto.getPatientId())) {
       builder.and(diagnosis.prescription.patientId.eq(searchDto.getPatientId()));
