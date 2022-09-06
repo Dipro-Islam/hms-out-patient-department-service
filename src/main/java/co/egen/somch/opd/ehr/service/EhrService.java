@@ -3,8 +3,8 @@ package co.egen.somch.opd.ehr.service;
 import co.egen.somch.common.dto.opd_service.*;
 import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationRequestResponseDto;
 import co.egen.somch.opd.controller.request_dto.*;
-import co.egen.somch.opd.controller.response_dto.EhrResponseDto;
-import co.egen.somch.opd.controller.response_dto.PatientTimelineResponseDto;
+import co.egen.somch.opd.ehr.controller.response_dto.EhrResponseDto;
+import co.egen.somch.opd.ehr.controller.response_dto.PatientTimelineResponseDto;
 import co.egen.somch.opd.enums.RequestedPrescriptionDetailEnum;
 import co.egen.somch.opd.service.*;
 import lombok.AllArgsConstructor;
@@ -13,6 +13,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @Service
 @AllArgsConstructor
@@ -62,9 +64,41 @@ public class EhrService {
     return ehrResponseDto;
   }
 
-  public PatientTimelineResponseDto getPatientTimeline(EhrSearchDto searchDto) {
-    //todo which data shown in timeline?
-    return null;
+  public List<PatientTimelineResponseDto> getPatientTimeline(EhrSearchDto searchDto) {
+    //todo which data shown in timeline? prescription, investigation
+    PrescriptionSearchDto detailSearchDto = PrescriptionSearchDto.builder()
+            .patientRegId(searchDto.getPatientRegId())
+            .createDateFrom(searchDto.getFromDate())
+            .createDateTo(searchDto.getToDate())
+            .build();
+    Page<PrescriptionDto> prescriptionDtoList = prescriptionService.searchPrescriptionList(detailSearchDto);
+    List<PatientTimelineResponseDto> patientTimelineResponseDtoForPrescriptionList = prescriptionDtoList.stream().map(prescriptionDto -> {
+      PatientTimelineResponseDto patientTimelineResponseDto = PatientTimelineResponseDto.builder()
+              .id(prescriptionDto.getId())
+              .event("prescription")
+              .createdDate(prescriptionDto.getCreatedDate())
+              .build();
+      return patientTimelineResponseDto;
+    }).collect(Collectors.toList());
+
+    PrescriptionInvestigationSearchDto prescriptionInvestigationSearchDto = PrescriptionInvestigationSearchDto.builder()
+            .patientRegId(searchDto.getPatientRegId())
+            .createdDateFrom(searchDto.getFromDate())
+            .createdDateTo(searchDto.getToDate())
+            .build();
+    Page<PrescriptionInvestigationDto> investigationDtoList = prescriptionInvestigationService.searchPrescriptionInvestigationPage(prescriptionInvestigationSearchDto);
+    List<PatientTimelineResponseDto> patientTimelineResponseDtoForInvestigationList = investigationDtoList.stream().map(investigationDto -> {
+      PatientTimelineResponseDto patientTimelineResponseDto = PatientTimelineResponseDto.builder()
+              .id(investigationDto.getId())
+              .event(investigationDto.getInvestigationName())
+              .createdDate(investigationDto.getCreatedDate())
+              .build();
+      return patientTimelineResponseDto;
+    }).collect(Collectors.toList());
+
+    List<PatientTimelineResponseDto> responseDtoList = Stream.concat(patientTimelineResponseDtoForPrescriptionList.stream(), patientTimelineResponseDtoForInvestigationList.stream())
+            .collect(Collectors.toList());
+    return responseDtoList;
   }
 
   private void searchDiagnosis(EhrSearchDto searchDto, EhrResponseDto ehrResponseDto, EhrSearchDetailDto ehrSearchDetailDto) {
@@ -73,7 +107,6 @@ public class EhrService {
     }
     PrescriptionDiagnosisSearchDto detailSearchDto = PrescriptionDiagnosisSearchDto.builder()
             .patientRegId(searchDto.getPatientRegId())
-            .patientRegIdList(searchDto.getPatientRegIdList())
             .diagnosisTypeList(searchDto.getDiagnosisTypeList())
             .createdDateFrom(searchDto.getFromDate())
             .createdDateTo(searchDto.getToDate())
@@ -87,7 +120,6 @@ public class EhrService {
   private void searchVitals(EhrSearchDto searchDto, EhrResponseDto ehrResponseDto, EhrSearchDetailDto ehrSearchDetailDto) {
     PrescriptionVitalSearchDto detailSearchDto = PrescriptionVitalSearchDto.builder()
             .patientRegId(searchDto.getPatientRegId())
-            .patientRegIdList(searchDto.getPatientRegIdList())
             .createdDateFrom(searchDto.getFromDate())
             .createdDateTo(searchDto.getToDate())
             .build();
@@ -100,7 +132,6 @@ public class EhrService {
   private void searchPastHistories(EhrSearchDto searchDto, EhrResponseDto ehrResponseDto, EhrSearchDetailDto ehrSearchDetailDto) {
     PrescriptionPastHistorySearchDto detailSearchDto = PrescriptionPastHistorySearchDto.builder()
             .patientRegId(searchDto.getPatientRegId())
-            .patientRegIdList(searchDto.getPatientRegIdList())
             .createdDateFrom(searchDto.getFromDate())
             .createdDateTo(searchDto.getToDate())
             .build();
@@ -113,7 +144,6 @@ public class EhrService {
   private void searchInvestigations(EhrSearchDto searchDto, EhrResponseDto ehrResponseDto, EhrSearchDetailDto ehrSearchDetailDto) {
     PrescriptionInvestigationSearchDto detailSearchDto = PrescriptionInvestigationSearchDto.builder()
             .patientRegId(searchDto.getPatientRegId())
-            .patientRegIdList(searchDto.getPatientRegIdList())
             .createdDateFrom(searchDto.getFromDate())
             .createdDateTo(searchDto.getToDate())
             .build();
@@ -126,7 +156,6 @@ public class EhrService {
   private void searchMedications(EhrSearchDto searchDto, EhrResponseDto ehrResponseDto, EhrSearchDetailDto ehrSearchDetailDto) {
     PrescriptionMedicationSearchDto detailSearchDto = PrescriptionMedicationSearchDto.builder()
             .patientRegId(searchDto.getPatientRegId())
-            .patientRegIdList(searchDto.getPatientRegIdList())
             .createdDateFrom(searchDto.getFromDate())
             .createdDateTo(searchDto.getToDate())
             .build();
@@ -139,7 +168,6 @@ public class EhrService {
   private void searchChronicDiseases(EhrSearchDto searchDto, EhrResponseDto ehrResponseDto, EhrSearchDetailDto ehrSearchDetailDto) {
     PrescriptionChronicDiseaseSearchDto detailSearchDto = PrescriptionChronicDiseaseSearchDto.builder()
             .patientRegId(searchDto.getPatientRegId())
-            .patientRegIdList(searchDto.getPatientRegIdList())
             .createdDateFrom(searchDto.getFromDate())
             .createdDateTo(searchDto.getToDate())
             .build();
@@ -152,7 +180,6 @@ public class EhrService {
   private void searchChiefComplaints(EhrSearchDto searchDto, EhrResponseDto ehrResponseDto, EhrSearchDetailDto ehrSearchDetailDto) {
     PrescriptionChiefComplaintSearchDto detailSearchDto = PrescriptionChiefComplaintSearchDto.builder()
             .patientRegId(searchDto.getPatientRegId())
-            .patientRegIdList(searchDto.getPatientRegIdList())
             .createdDateFrom(searchDto.getFromDate())
             .createdDateTo(searchDto.getToDate())
             .build();
@@ -165,7 +192,6 @@ public class EhrService {
   private void searchAllergies(EhrSearchDto searchDto, EhrResponseDto ehrResponseDto, EhrSearchDetailDto ehrSearchDetailDto) {
     PrescriptionAllergySearchDto detailSearchDto = PrescriptionAllergySearchDto.builder()
             .patientRegId(searchDto.getPatientRegId())
-            .patientRegIdList(searchDto.getPatientRegIdList())
             .createdDateFrom(searchDto.getFromDate())
             .createdDateTo(searchDto.getToDate())
             .build();
@@ -178,7 +204,6 @@ public class EhrService {
   private void searchPrescriptions(EhrSearchDto searchDto, EhrResponseDto ehrResponseDto, EhrSearchDetailDto ehrSearchDetailDto) {
     PrescriptionSearchDto detailSearchDto = PrescriptionSearchDto.builder()
             .patientRegId(searchDto.getPatientRegId())
-            .patientRegIdList(searchDto.getPatientRegIdList())
             .createDateFrom(searchDto.getFromDate())
             .createDateTo(searchDto.getToDate())
             .build();

@@ -3,8 +3,8 @@ package co.egen.somch.opd.ehr.controller;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.EhrSearchDto;
-import co.egen.somch.opd.controller.response_dto.EhrResponseDto;
-import co.egen.somch.opd.controller.response_dto.PatientTimelineResponseDto;
+import co.egen.somch.opd.ehr.controller.response_dto.EhrResponseDto;
+import co.egen.somch.opd.ehr.controller.response_dto.PatientTimelineResponseDto;
 import co.egen.somch.opd.ehr.service.EhrService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @RestController
 @RequestMapping(path = "/ehr", produces = {"application/json"})
@@ -37,7 +39,7 @@ public class EhrController {
 
   @PostMapping("/patient-timeline")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<PatientTimelineResponseDto>> getPatientTimeline(@RequestBody EhrSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<List<PatientTimelineResponseDto>>> getPatientTimeline(@RequestBody EhrSearchDto searchDto) {
     try {
       return responseFactory.getResponse(ehrService.getPatientTimeline(searchDto));
     } catch (Exception e) {

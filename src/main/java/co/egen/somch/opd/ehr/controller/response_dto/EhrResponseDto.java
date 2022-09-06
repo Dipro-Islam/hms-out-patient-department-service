@@ -1,4 +1,4 @@
-package co.egen.somch.opd.controller.response_dto;
+package co.egen.somch.opd.ehr.controller.response_dto;
 
 import co.egen.somch.common.dto.opd_service.*;
 import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationRequestResponseDto;

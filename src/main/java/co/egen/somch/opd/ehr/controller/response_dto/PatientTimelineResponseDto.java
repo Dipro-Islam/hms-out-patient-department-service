@@ -1,8 +1,8 @@
-package co.egen.somch.opd.controller.response_dto;
+package co.egen.somch.opd.ehr.controller.response_dto;
 
 import lombok.*;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -10,7 +10,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @Builder
 public class PatientTimelineResponseDto {
-  private LocalDate date;
+  private LocalDateTime createdDate;
   private String event;
   private String id;
 }
