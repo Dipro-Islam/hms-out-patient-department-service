@@ -2,7 +2,7 @@ package co.egen.somch.opd.ehr.controller;
 
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.opd.controller.request_dto.EhrSearchDto;
+import co.egen.somch.opd.ehr.controller.request_dto.EhrSearchDto;
 import co.egen.somch.opd.ehr.controller.response_dto.EhrResponseDto;
 import co.egen.somch.opd.ehr.controller.response_dto.PatientTimelineResponseDto;
 import co.egen.somch.opd.ehr.service.EhrService;

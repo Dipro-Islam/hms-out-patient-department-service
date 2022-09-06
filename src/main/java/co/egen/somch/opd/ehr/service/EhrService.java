@@ -3,6 +3,7 @@ package co.egen.somch.opd.ehr.service;
 import co.egen.somch.common.dto.opd_service.*;
 import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationRequestResponseDto;
 import co.egen.somch.opd.controller.request_dto.*;
+import co.egen.somch.opd.ehr.controller.request_dto.EhrSearchDto;
 import co.egen.somch.opd.ehr.controller.response_dto.EhrResponseDto;
 import co.egen.somch.opd.ehr.controller.response_dto.PatientTimelineResponseDto;
 import co.egen.somch.opd.enums.RequestedPrescriptionDetailEnum;

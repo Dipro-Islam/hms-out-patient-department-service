@@ -1,6 +1,7 @@
-package co.egen.somch.opd.controller.request_dto;
+package co.egen.somch.opd.ehr.controller.request_dto;
 
 import co.egen.somch.common.enums.opd_service.DiagnosisType;
+import co.egen.somch.opd.controller.request_dto.EhrSearchDetailDto;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import org.springframework.format.annotation.DateTimeFormat;
