@@ -55,10 +55,11 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "patientRegId": "R012208000049",
+  "patientRegId": "R012208000103",
+  "diagnosisTypeList": ["FINAL", "PROVISIONAL", "DIFFERENTIAL"],
   "ehrSearchDetailDtoList": [
     {
-      "requestedDetail": "CHRONIC_DISEASE",
+      "requestedDetail": "DIAGNOSIS",
       "page": 0,
       "size": 10
     }

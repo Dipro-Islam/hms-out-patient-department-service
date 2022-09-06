@@ -33,7 +33,7 @@ public class PrescriptionDiagnosisSearchDto extends SearchDto {
   private List<String> patientRegIdList;
   @NonNull
   @Enumerated(EnumType.STRING)
-  private DiagnosisType diagnosisType;
+  private List<DiagnosisType> diagnosisTypeList;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDate createdDateFrom;
