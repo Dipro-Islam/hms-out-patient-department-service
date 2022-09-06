@@ -20,10 +20,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "patientRegIdList": [
-    "R012208000009",
-    "R012208000010"
-  ],
+  "patientRegId": "R012208000010",
   "ehrSearchDetailDtoList": [
     {
       "requestedDetail": "INVESTIGATION",
@@ -64,4 +61,16 @@ Authorization: Bearer {{access_token}}
       "size": 10
     }
   ]
+}
+
+### prescription, investigation
+POST http://localhost:9015/api/v1/opd/ehr/patient-timeline
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "patientRegId": "R012208000103",
+  "diagnosisTypeList": ["FINAL", "PROVISIONAL"],
+  "fromDate": "2022-08-01",
+  "toDate": "2022-09-06"
 }
