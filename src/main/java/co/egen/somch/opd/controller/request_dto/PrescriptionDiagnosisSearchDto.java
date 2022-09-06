@@ -9,7 +9,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.lang.NonNull;
 
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
@@ -31,7 +30,8 @@ public class PrescriptionDiagnosisSearchDto extends SearchDto {
   private String patientId;
   private String patientRegId;
   private List<String> patientRegIdList;
-  @NonNull
+  @Enumerated(EnumType.STRING)
+  private DiagnosisType diagnosisType;
   @Enumerated(EnumType.STRING)
   private List<DiagnosisType> diagnosisTypeList;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
