@@ -12,6 +12,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -98,6 +99,7 @@ public class EhrService {
 
     List<PatientTimelineResponseDto> responseDtoList = Stream.concat(patientTimelineResponseDtoForPrescriptionList.stream(), patientTimelineResponseDtoForInvestigationList.stream())
             .collect(Collectors.toList());
+    responseDtoList.sort(Comparator.comparing(PatientTimelineResponseDto::getCreatedDate));
     return responseDtoList;
   }
 
