@@ -23,8 +23,8 @@ public class EhrSearchDto {
   private List<EhrSearchDetailDto> ehrSearchDetailDtoList;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDate createdDateFrom;
+  private LocalDate fromDate;
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDate createdDateTo;
+  private LocalDate toDate;
 }
