@@ -47,8 +47,14 @@ public class AppointmentPredicateService {
     if (!StringUtils.isEmpty(searchDto.getPhoneNumber())) {
       builder.and(ticket.phoneNumber.containsIgnoreCase(searchDto.getPhoneNumber()));
     }
+    if (!StringUtils.isEmpty(searchDto.getPatientId())) {
+      builder.and(appointment.patientId.containsIgnoreCase(searchDto.getPatientId()));
+    }
+    if (!CollectionUtils.isEmpty(searchDto.getPatientRegIdList())) {
+      builder.and(appointment.patientId.in(searchDto.getPatientIdList()));
+    }
     if (!StringUtils.isEmpty(searchDto.getPatientRegId())) {
-      builder.and(ticket.patientRegId.containsIgnoreCase(searchDto.getPatientRegId()));
+      builder.and(appointment.patientRegId.containsIgnoreCase(searchDto.getPatientRegId()));
     }
     if (!CollectionUtils.isEmpty(searchDto.getPatientRegIdList())) {
       builder.and(appointment.patientRegId.in(searchDto.getPatientRegIdList()));
