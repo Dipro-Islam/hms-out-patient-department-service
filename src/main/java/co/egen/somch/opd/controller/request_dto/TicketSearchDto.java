@@ -21,6 +21,9 @@ public class TicketSearchDto extends SearchDto {
   @Enumerated(EnumType.STRING)
   private TicketStatus ticketStatus;
 
+  private String patientId;
+  private List<String> patientIdList;
+
   private String patientRegId;
   private List<String> patientRegIdList;
   private String phoneNumber;

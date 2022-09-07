@@ -21,6 +21,12 @@ public class TicketPredicateService {
     if (Objects.nonNull(searchDto.getInvoiceNcId())) {
       builder.and(ticket.invoiceNcId.eq(searchDto.getInvoiceNcId()));
     }
+    if (!StringUtils.isEmpty(searchDto.getPatientId())) {
+      builder.and(ticket.patientId.containsIgnoreCase(searchDto.getPatientId()));
+    }
+    if (null != searchDto.getPatientIdList() && !searchDto.getPatientIdList().isEmpty()) {
+      builder.and(ticket.patientId.in(searchDto.getPatientIdList()));
+    }
     if (!StringUtils.isEmpty(searchDto.getPatientRegId())) {
       builder.and(ticket.patientRegId.containsIgnoreCase(searchDto.getPatientRegId()));
     }
