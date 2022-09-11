@@ -171,4 +171,7 @@ GET http://localhost:9009/api/v1/opd/appointment/updateAllAppointmentDateToToday
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
-###
+### AppointmentController::downloadTicketAppointmentSlip
+GET http://localhost:9015/api/v1/opd/appointment/download-ticket-appointment-slip/f1486fd9-a23f-4070-964e-777c418dc6df
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
