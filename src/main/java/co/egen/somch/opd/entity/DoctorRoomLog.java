@@ -3,10 +3,7 @@ package co.egen.somch.opd.entity;
 
 import co.egen.somch.common.enums.opd_service.InOutStatus;
 import co.egen.somch.common.enums.opd_service.TicketStatus;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
@@ -14,11 +11,12 @@ import javax.persistence.*;
 
 @Entity
 @Table(name = "opd_doctor_room_inout_log")
-@Data
-@Builder
-@Accessors(chain = true)
+@Setter
+@Getter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
+@Accessors(chain = true)
 public class DoctorRoomLog extends Auditable {
 
   @Id

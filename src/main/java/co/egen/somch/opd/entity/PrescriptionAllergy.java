@@ -2,10 +2,7 @@ package co.egen.somch.opd.entity;
 
 import co.egen.somch.common.enums.opd_service.AllergyType;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -15,11 +12,12 @@ import java.time.LocalDate;
 
 @Entity
 @Table(name = "opd_prescription_allergy")
-@Data
-@Builder
-@Accessors(chain = true)
+@Setter
+@Getter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
+@Accessors(chain = true)
 public class PrescriptionAllergy extends Auditable {
 
   @Id
