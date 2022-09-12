@@ -130,4 +130,22 @@ public class PrescriptionController {
       return responseFactory.errorResponse("Error");
     }
   }
+
+  @PostMapping("/search-with-dental")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionDental(@RequestBody PrescriptionSearchDto searchDto) {
+    try {
+      if (Objects.nonNull(searchDto.getPage())) {
+        //todo need to work
+        return responseFactory.getResponse(prescriptionService.searchPrescriptionEyePage(searchDto));
+      } else {
+        //todo need to work
+        return responseFactory.getResponse(prescriptionService.searchPrescriptionEyeList(searchDto));
+      }
+
+    } catch (Exception e) {
+      log.error("Error in getting all prescription {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
 }
