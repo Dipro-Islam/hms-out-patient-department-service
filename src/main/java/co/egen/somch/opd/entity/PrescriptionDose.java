@@ -1,10 +1,7 @@
 package co.egen.somch.opd.entity;
 
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
@@ -13,11 +10,12 @@ import java.util.List;
 
 @Entity
 @Table(name = "opd_prescription_dose")
-@Data
-@Builder
-@Accessors(chain = true)
+@Setter
+@Getter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
+@Accessors(chain = true)
 public class PrescriptionDose extends Auditable {
 
   @Id

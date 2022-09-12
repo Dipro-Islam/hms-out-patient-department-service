@@ -3,10 +3,7 @@ package co.egen.somch.opd.entity;
 import co.egen.somch.common.enums.opd_service.TicketStatus;
 import co.egen.somch.common.enums.opd_service.TicketType;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -20,11 +17,12 @@ import java.util.List;
 @Table(name = "opd_ticket", uniqueConstraints = {
   @UniqueConstraint(name = "uk_opd_ticket_ticket_nc_id", columnNames = "ticket_nc_id")
 })
-@Data
-@Builder
-@Accessors(chain = true)
+@Setter
+@Getter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
+@Accessors(chain = true)
 public class Ticket extends Auditable {
 
   @Id

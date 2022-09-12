@@ -3,10 +3,7 @@ package co.egen.somch.opd.entity;
 import co.egen.somch.common.enums.opd_service.PrescriptionStatus;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 import org.hibernate.annotations.Type;
@@ -21,11 +18,12 @@ import java.util.List;
 @Table(name = "opd_prescription", uniqueConstraints = {
     @UniqueConstraint(name = "uk_opd_prescription_prescription_nc_id", columnNames = "prescription_nc_id")
 })
-@Data
-@Builder
-@Accessors(chain = true)
+@Setter
+@Getter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
+@Accessors(chain = true)
 public class Prescription extends Auditable {
   @Id
   @GeneratedValue(generator = "uuid")
@@ -258,6 +256,12 @@ public class Prescription extends Auditable {
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionProcedure> prescriptionProcedureList;
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PrescriptionDentalTreatmentPlan> prescriptionDentalTreatmentPlanList;
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PrescriptionDentalClinicalFinding> prescriptionDentalClinicalFindingList;
 
   public Prescription(String id) {
     this.id = id;

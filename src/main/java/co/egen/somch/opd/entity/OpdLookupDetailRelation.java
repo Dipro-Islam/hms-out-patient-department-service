@@ -1,10 +1,7 @@
 package co.egen.somch.opd.entity;
 
 import co.egen.somch.common.enums.opd_service.OpdLookupDetailRelationTypeEnum;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
@@ -23,11 +20,12 @@ import javax.persistence.Table;
 
 @Entity
 @Table(name = "opd_lookup_detail_relation")
-@Data
-@Builder
-@Accessors(chain = true)
+@Setter
+@Getter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
+@Accessors(chain = true)
 public class OpdLookupDetailRelation extends Auditable {
 
   @Id

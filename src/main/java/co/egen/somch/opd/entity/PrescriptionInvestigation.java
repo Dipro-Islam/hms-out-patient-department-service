@@ -3,10 +3,7 @@ package co.egen.somch.opd.entity;
 
 import co.egen.somch.common.enums.opd_service.InvestigationType;
 import co.egen.somch.common.enums.opd_service.ReportDepartment;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
@@ -14,11 +11,12 @@ import javax.persistence.*;
 
 @Entity
 @Table(name = "opd_prescription_investigation")
-@Data
-@Builder
-@Accessors(chain = true)
+@Setter
+@Getter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
+@Accessors(chain = true)
 public class PrescriptionInvestigation extends Auditable {
   @Id
   @GeneratedValue(generator = "uuid")
