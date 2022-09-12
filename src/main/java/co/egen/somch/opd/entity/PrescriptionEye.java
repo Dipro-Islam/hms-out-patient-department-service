@@ -334,29 +334,29 @@ public class PrescriptionEye extends Auditable {
   private String ocularRemarks;
 
   //Ophthalmology Examination
-  @Column(name = "right_ophthal_visual acuity_id")
+  @Column(name = "right_ophthal_visual_acuity_id")
   private String rightOphthalVisualAcuityId;
-  @Column(name = "right_ophthal_visual acuity_name")
+  @Column(name = "right_ophthal_visual_acuity_name")
   private String rightOphthalVisualAcuityName;
 
-  @Column(name = "right_ophthal_light perception id")
+  @Column(name = "right_ophthal_light_perception_id")
   private String rightOphthalLightPerceptionId;
-  @Column(name = "right_ophthal_light perception name")
+  @Column(name = "right_ophthal_light_perception_name")
   private String rightOphthalLightPerceptionName;
 
-  @Column(name = "right_ophthal_colour perception id")
+  @Column(name = "right_ophthal_colour_perception_id")
   private String rightOphthalColourPerceptionId;
-  @Column(name = "right_ophthal_colour perception name")
+  @Column(name = "right_ophthal_colour_perception_name")
   private String rightOphthalColourPerceptionName;
 
-  @Column(name = "right_ophthal_visual field id")
+  @Column(name = "right_ophthal_visual_field_id")
   private String rightOphthalVisualFieldId;
-  @Column(name = "right_ophthal_visual field name")
+  @Column(name = "right_ophthal_visual_field_name")
   private String rightOphthalVisualFieldName;
 
-  @Column(name = "right_ophthal_ocular motility_id")
+  @Column(name = "right_ophthal_ocular_motility_id")
   private String rightOphthalOcularMotilityId;
-  @Column(name = "right_ophthal_ocular motility_name")
+  @Column(name = "right_ophthal_ocular_motility_name")
   private String rightOphthalOcularMotilityName;
 
   @Column(name = "right_ophthal_eyelid_id")
@@ -374,60 +374,60 @@ public class PrescriptionEye extends Auditable {
   @Column(name = "right_ophthal_corneal_name")
   private String rightOphthalCornealName;
 
-  @Column(name = "right ophthal_anterior_chamber_id")
+  @Column(name = "right_ophthal_anterior_chamber_id")
   private String rightOphthalAnteriorChamberId;
-  @Column(name = "right ophthal_anterior_chamber_name")
+  @Column(name = "right_ophthal_anterior_chamber_name")
   private String rightOphthalAnteriorChamberName;
 
-  @Column(name = "right ophthal_angle_anterior_chamber_id")
+  @Column(name = "right_ophthal_angle_anterior_chamber_id")
   private String rightOphthalAngleAnteriorChamberId;
-  @Column(name = "right ophthal_angle_anterior_chamber_name")
+  @Column(name = "right_ophthal_angle_anterior_chamber_name")
   private String rightOphthalAngleAnteriorChamberName;
 
-  @Column(name = "right ophthal_iris_id")
+  @Column(name = "right_ophthal_iris_id")
   private String rightOphthalIrisId;
-  @Column(name = "right ophthal_iris_name")
+  @Column(name = "right_ophthal_iris_name")
   private String rightOphthalIrisName;
 
-  @Column(name = "right ophthal_pupil_id")
+  @Column(name = "right_ophthal_pupil_id")
   private String rightOphthalPupilId;
-  @Column(name = "right ophthal_pupil_name")
+  @Column(name = "right_ophthal_pupil_name")
   private String rightOphthalPupilName;
 
-  @Column(name = "right ophthal_crystalline lens_id")
+  @Column(name = "right_ophthal_crystalline_lens_id")
   private String rightOphthalCrystallineLensId;
-  @Column(name = "right ophthal_crystalline lens_name")
+  @Column(name = "right_ophthal_crystalline_lens_name")
   private String rightOphthalCrystallineLensName;
 
-  @Column(name = "right ophthal_direct_id")
+  @Column(name = "right_ophthal_direct_id")
   private String rightOphthalDirectId;
-  @Column(name = "right ophthal_direct_name")
+  @Column(name = "right_ophthal_direct_name")
   private String rightOphthalDirectName;
 
 
-  @Column(name = "left_ophthal_visual acuity_id")
+  @Column(name = "left_ophthal_visual_acuity_id")
   private String leftOphthalVisualAcuityId;
-  @Column(name = "left_ophthal_visual acuity_name")
+  @Column(name = "left_ophthal_visual_acuity_name")
   private String leftOphthalVisualAcuityName;
 
-  @Column(name = "left_ophthal_light perception id")
+  @Column(name = "left_ophthal_light_perception_id")
   private String leftOphthalLightPerceptionId;
-  @Column(name = "left_ophthal_light perception name")
+  @Column(name = "left_ophthal_light_perception_name")
   private String leftOphthalLightPerceptionName;
 
-  @Column(name = "left_ophthal_colour perception id")
+  @Column(name = "left_ophthal_colour_perception_id")
   private String leftOphthalColourPerceptionId;
-  @Column(name = "left_ophthal_colour perception name")
+  @Column(name = "left_ophthal_colour_perception_name")
   private String leftOphthalColourPerceptionName;
 
-  @Column(name = "left_ophthal_visual field id")
+  @Column(name = "left_ophthal_visual_field_id")
   private String leftOphthalVisualFieldId;
-  @Column(name = "left_ophthal_visual field name")
+  @Column(name = "left_ophthal_visual_field_name")
   private String leftOphthalVisualFieldName;
 
-  @Column(name = "left_ophthal_ocular motility_id")
+  @Column(name = "left_ophthal_ocular_motility_id")
   private String leftOphthalOcularMotilityId;
-  @Column(name = "left_ophthal_ocular motility_name")
+  @Column(name = "left_ophthal_ocular_motility_name")
   private String leftOphthalOcularMotilityName;
 
   @Column(name = "left_ophthal_eyelid_id")
@@ -445,34 +445,34 @@ public class PrescriptionEye extends Auditable {
   @Column(name = "left_ophthal_corneal_name")
   private String leftOphthalCornealName;
 
-  @Column(name = "left ophthal_anterior_chamber_id")
+  @Column(name = "left_ophthal_anterior_chamber_id")
   private String leftOphthalAnteriorChamberId;
-  @Column(name = "left ophthal_anterior_chamber_name")
+  @Column(name = "left_ophthal_anterior_chamber_name")
   private String leftOphthalAnteriorChamberName;
 
-  @Column(name = "left ophthal_angle_anterior_chamber_id")
+  @Column(name = "left_ophthal_angle_anterior_chamber_id")
   private String leftOphthalAngleAnteriorChamberId;
-  @Column(name = "left ophthal_angle_anterior_chamber_name")
+  @Column(name = "left_ophthal_angle_anterior_chamber_name")
   private String leftOphthalAngleAnteriorChamberName;
 
-  @Column(name = "left ophthal_iris_id")
+  @Column(name = "left_ophthal_iris_id")
   private String leftOphthalIrisId;
-  @Column(name = "left ophthal_iris_name")
+  @Column(name = "left_ophthal_iris_name")
   private String leftOphthalIrisName;
 
-  @Column(name = "left ophthal_pupil_id")
+  @Column(name = "left_ophthal_pupil_id")
   private String leftOphthalPupilId;
-  @Column(name = "left ophthal_pupil_name")
+  @Column(name = "left_ophthal_pupil_name")
   private String leftOphthalPupilName;
 
-  @Column(name = "left ophthal_crystalline lens_id")
+  @Column(name = "left_ophthal_crystalline_lens_id")
   private String leftOphthalCrystallineLensId;
-  @Column(name = "left ophthal_crystalline lens_name")
+  @Column(name = "left_ophthal_crystalline_lens_name")
   private String leftOphthalCrystallineLensName;
 
-  @Column(name = "left ophthal_direct_id")
+  @Column(name = "left_ophthal_direct_id")
   private String leftOphthalDirectId;
-  @Column(name = "left ophthal_direct_name")
+  @Column(name = "left_ophthal_direct_name")
   private String leftOphthalDirectName;
 
 }

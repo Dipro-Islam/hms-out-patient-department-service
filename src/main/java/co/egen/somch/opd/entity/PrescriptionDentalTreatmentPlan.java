@@ -52,7 +52,7 @@ public class PrescriptionDentalTreatmentPlan extends Auditable {
   @Column(name = "description", length = 1000)
   private String description;
 
-  @Column(name = "planned date")
+  @Column(name = "planned_date")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate plannedDate;
