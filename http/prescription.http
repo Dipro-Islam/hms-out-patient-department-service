@@ -777,3 +777,49 @@ Authorization: Bearer {{access_token}}
     }
   ]
 }
+
+### save with eye
+POST http://localhost:9009/api/v1/opd/prescription
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "appointmentDto": {
+    "id": "a3dcfd4f-f561-4d8e-adec-2c8c9cde9f3a",
+    "appointmentNcId": "S0122090000001"
+  },
+  "appointmentId": "a3dcfd4f-f561-4d8e-adec-2c8c9cde9f3a",
+  "appointmentNcId": "S0122090000001",
+  "patientId": "8fc30626-01ab-4f1d-9d94-ca812420a41b",
+  "patientRegId": "R012207000024",
+  "patientName": "Atiq",
+  "dob": "1975-01-01",
+  "genderName": "Male",
+  "departmentId": "310b4618-2f3b-4b94-87c5-c31ec5f1ab28",
+  "departmentName": "Medicine",
+  "roomId": "a07cb518-ee76-488b-a370-29d158a7b8ea",
+  "roomName": "R -301 A",
+  "prescriptionTypeKey": "OPD_EYE",
+  "prescriptionTypeValue": "opd eye",
+  "isPoliceCase": false,
+  "prescriptionEyeDto":
+    {
+      "rightSphDv": "-0.5",
+      "rightSphNv": "+.1.75",
+      "leftSphDv": "-1.25",
+      "leftSphNv": "-2.50"
+    }
+}
+
+### search-with-eye
+POST http://localhost:9015/api/v1/opd/prescription/search-with-eye
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page": 0,
+  "size": 100,
+  "sortKeyOrderMap": {
+    "createdDate": "desc"
+  }
+}
