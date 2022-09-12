@@ -40,8 +40,8 @@ public class PrescriptionDentalClinicalFinding extends Auditable {
   private String teethId;
   @Column(name = "teeth_name")
   private String teethName;
-  @Column(name = "teeth_number")
-  private String teethNumber;
+  @Column(name = "teeth_nc_id")
+  private String teethNcId;
 
   @Column(name = "clinical_finding_id")
   private String clinicalFindingId;
