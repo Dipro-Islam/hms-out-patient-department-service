@@ -189,4 +189,23 @@ public class AppointmentController {
       return responseFactory.errorResponse("Failed to Update. Please try again.");
     }
   }
+
+  @GetMapping("/download-ticket-appointment-slip/{id}")
+  public ResponseEntity<?> downloadTicketAppointmentSlip(@PathVariable String id) {
+    try {
+      String fileName = UUID.randomUUID().toString().concat(".pdf");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_PDF);
+      headers.setContentDispositionFormData("filename", fileName);
+      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+          .body(appointmentService.generateTicketAppointmentSlip(id));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound();
+    } catch (Exception e) {
+      log.error("Error in department serial slip {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
 }

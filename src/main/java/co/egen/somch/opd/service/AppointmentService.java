@@ -1,11 +1,10 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.dto.SearchDto;
-import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
+import co.egen.somch.opd.controller.request_dto.AppointmentSerialSlipDto;
 import co.egen.somch.opd.controller.request_dto.AppointmentStatusUpdateDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
 import co.egen.somch.opd.controller.response_dto.AppointmentRoomSummeryResponse;
@@ -28,6 +27,7 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.springframework.data.domain.*;
@@ -44,6 +44,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
@@ -53,7 +54,7 @@ import static co.egen.somch.opd.service.transform.AppointmentTransform.prepareAp
 
 @Service
 @Transactional
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class AppointmentService {
   private final EntityManager entityManager;
   private final EntityValidationService entityValidationService;
@@ -61,6 +62,7 @@ public class AppointmentService {
   private final ReportResourceService reportResourceService;
   private final RegistrationSupport registrationSupport;
   private final TicketService ticketService;
+  private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
   
   public AppointmentResponse saveAppointment(AppointmentDto appointmentDto) {
     synchronized (this) {
@@ -426,5 +428,25 @@ public class AppointmentService {
         .collect(Collectors.toList());
     
     return appointmentDtoList;
+  }
+
+
+
+  public byte[] generateTicketAppointmentSlip(String id) throws Exception {
+
+    InputStream reportFile = functionInputStream.apply("/reports/jrxml/ticket_appointment_slipV1.jrxml");
+
+    AppointmentSerialSlipDto appointmentSerialSlipDto = AppointmentTransform.prepareAppointmentSerialSlipDto(getAppointmentById(id));
+
+    var params = new HashMap<String, Object>();
+
+    params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
+    params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+    params.put("preparedAt", reportResourceService.getCurrentDateTime());
+
+    JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+    JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(appointmentSerialSlipDto)));
+
+    return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 }
