@@ -38,11 +38,12 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.common.enums.opd_service.PrescriptionType.OPD_DENTAL;
+import static co.egen.somch.common.enums.opd_service.PrescriptionType.OPD_EYE;
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionPredicateService.getOnePrescriptionPredicate;
 import static co.egen.somch.opd.service.predicate.PrescriptionPredicateService.getPrescriptionPredicate;
-import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescription;
-import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
+import static co.egen.somch.opd.service.transform.PrescriptionTransform.*;
 
 @Service
 @AllArgsConstructor
@@ -57,15 +58,6 @@ public class PrescriptionService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
   private final PrescriptionRepository prescriptionRepository;
-  private final PrescriptionAdviceRepository prescriptionAdviceRepository;
-  private final PrescriptionAllergyRepository prescriptionAllergyRepository;
-  private final PrescriptionChiefComplaintRepository prescriptionChiefComplaintRepository;
-  private final PrescriptionChronicDiseaseRepository prescriptionChronicDiseaseRepository;
-  private final PrescriptionDiagnosisRepository prescriptionDiagnosisRepository;
-  private final PrescriptionInvestigationRepository prescriptionInvestigationRepository;
-  private final PrescriptionPastHistoryRepository prescriptionPastHistoryRepository;
-  private final PrescriptionProcedureRepository prescriptionProcedureRepository;
-  private final PrescriptionVitalRepository prescriptionVitalRepository;
   private final PrescriptionAdviceService prescriptionAdviceService;
   private final PrescriptionVitalService prescriptionVitalService;
   private final PrescriptionAllergyService prescriptionAllergyService;
@@ -76,6 +68,7 @@ public class PrescriptionService {
   private final PrescriptionPastHistoryService prescriptionPastHistoryService;
   private final PrescriptionProcedureService prescriptionProcedureService;
   private final PrescriptionMedicationService prescriptionMedicationService;
+  private final PrescriptionEyeService prescriptionEyeService;
   private final CurrentEmployeeProvider currentEmployeeProvider;
 
   private final PharmacySupport pharmacySupport;
@@ -160,6 +153,7 @@ public class PrescriptionService {
       disablePrescriptionPastHistoryList(prescription);
       disablePrescriptionProcedureList(prescription);
       disablePrescriptionMedicationDoseList(prescription);
+      disablePrescriptionEye(prescription);
     }
   }
 
@@ -265,6 +259,67 @@ public class PrescriptionService {
     return prepareResponsePrescriptionDto(prescription.getId(), prescription);
   }
 
+  public Page<PrescriptionDto> searchPrescriptionEyePage(PrescriptionSearchDto searchDto) {
+    Predicate predicate = getPrescriptionPredicate(searchDto);
+    Pageable pageable = getPageable(searchDto, PrescriptionSortKey.sortKeyMap);
+
+    final QPrescription qPrescription = QPrescription.prescription;
+    final QAppointment ap = new QAppointment("ap");
+    final QTicket t = new QTicket("t");
+    final QPrescription co = new QPrescription("co");
+    final QPrescription rf = new QPrescription("rf");
+    final QPrescriptionEye pe = new QPrescriptionEye("pe");
+    final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Prescription.class));
+
+    var prescriptionList = querydsl.applySorting(pageable.getSort(), query)
+            .from(qPrescription)
+            .leftJoin(qPrescription.appointment, ap).fetchJoin()
+            .leftJoin(ap.ticket, t).fetchJoin()
+            //.leftJoin(qPrescription.prescriptionContinue, co).fetchJoin()
+            //.leftJoin(qPrescription.referredPrescription, rf).fetchJoin()
+            .leftJoin(qPrescription.prescriptionEye, pe).fetchJoin()
+            .where(predicate)
+            .where(pe.id.isNotNull())
+            .limit(pageable.getPageSize())
+            .offset(pageable.getOffset())
+            .fetch();
+
+    List<PrescriptionDto> resultList = prescriptionList.stream()
+            .map(prescription -> mapPrescriptionWithEyeDto(prescription))
+            .collect(Collectors.toList());
+
+    return new PageImpl<>(resultList, pageable, query.fetchCount());
+  }
+
+  public Page<PrescriptionDto> searchPrescriptionEyeList(PrescriptionSearchDto searchDto) {
+    Predicate predicate = getPrescriptionPredicate(searchDto);
+
+    final QPrescription qPrescription = QPrescription.prescription;
+    final QAppointment ap = new QAppointment("ap");
+    final QTicket t = new QTicket("t");
+    final QPrescription co = new QPrescription("co");
+    final QPrescription rf = new QPrescription("rf");
+    final QPrescriptionEye pe = new QPrescriptionEye("pe");
+    final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
+
+    var prescriptionList = query.from(qPrescription)
+            .leftJoin(qPrescription.appointment, ap).fetchJoin()
+            .leftJoin(ap.ticket, t).fetchJoin()
+//        .leftJoin(qPrescription.prescriptionContinue, co).fetchJoin()
+//        .leftJoin(qPrescription.referredPrescription, rf).fetchJoin()
+            .leftJoin(qPrescription.prescriptionEye, pe).fetchJoin()
+            .where(predicate)
+            .where(pe.id.isNotNull())
+            .fetch();
+
+    List<PrescriptionDto> resultList = prescriptionList.stream()
+            .map(prescription -> mapPrescriptionWithEyeDto(prescription))
+            .collect(Collectors.toList());
+
+    return new PageImpl<>(resultList);
+  }
+
   private String generateNcId(String prefix) {
     //todo: need to implement with distributed lock
     synchronized (this) {
@@ -337,6 +392,12 @@ public class PrescriptionService {
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionMedicationRequestResponseDtoList())) {
       prescriptionMedicationService.savePrescriptionMedication(prescription, prescriptionDto.getPrescriptionMedicationRequestResponseDtoList());
     }
+    if(Objects.nonNull(prescriptionDto.getPrescriptionEyeDto())) {
+      prescriptionEyeService.savePrescriptionEye(prescription, prescriptionDto.getPrescriptionEyeDto());
+    }
+    if(OPD_DENTAL.equals(prescriptionDto.getPrescriptionTypeKey())) {
+
+    }
   }
 
   private void updatePrescriptionChildren(Prescription prescription, PrescriptionDto prescriptionDto) {
@@ -353,6 +414,12 @@ public class PrescriptionService {
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionMedicationRequestResponseDtoList())) {
       prescriptionMedicationService.savePrescriptionMedication(prescription, prescriptionDto.getPrescriptionMedicationRequestResponseDtoList());
     }
+    if(Objects.nonNull(prescriptionDto.getPrescriptionEyeDto())) {
+      prescriptionEyeService.updatePrescriptionEye(prescription, prescriptionDto.getPrescriptionEyeDto());
+    }
+    if(OPD_DENTAL.equals(prescriptionDto.getPrescriptionTypeKey())) {
+
+    }
   }
 
   private PrescriptionDto prepareResponsePrescriptionDto(String prescriptionId, Prescription prescription) {
@@ -367,6 +434,12 @@ public class PrescriptionService {
     prescriptionDto.setPrescriptionPastHistoryDtoList(prescriptionPastHistoryService.prescriptionPastHistoryDtoListByPrescriptionId(prescriptionId));
     prescriptionDto.setPrescriptionProcedureDtoList(prescriptionProcedureService.prescriptionProcedureDtoListByPrescriptionId(prescriptionId));
     prescriptionDto.setPrescriptionMedicationRequestResponseDtoList(prescriptionMedicationService.prescriptionMedicationDoseDtoByPrescriptionId(prescriptionId));
+    if(Objects.nonNull(prescription.getPrescriptionEye())) {
+      prescriptionDto.setPrescriptionEyeDto(prescriptionEyeService.getPrescriptionEyeById(prescriptionId));
+    }
+    if(OPD_DENTAL.equals(prescriptionDto.getPrescriptionTypeKey())) {
+
+    }
     return prescriptionDto;
   }
 
@@ -450,6 +523,17 @@ public class PrescriptionService {
         .set(phis.lastModifiedDate, LocalDateTime.now())
         .where(phis.prescriptionId.eq(prescription.getId()))
         .execute();
+  }
+
+  private void disablePrescriptionEye(Prescription prescription) {
+    final QPrescriptionEye pe = QPrescriptionEye.prescriptionEye;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(pe)
+            .set(pe.enabled, false)
+            .set(pe.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+            .set(pe.lastModifiedDate, LocalDateTime.now())
+            .where(pe.prescriptionId.eq(prescription.getId()))
+            .execute();
   }
 
   private void disablePrescriptionProcedureList(Prescription prescription) {
