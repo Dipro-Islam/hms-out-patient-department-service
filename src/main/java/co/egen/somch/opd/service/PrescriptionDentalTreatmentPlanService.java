@@ -1,23 +1,55 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDentalTreatmentPlanDto;
+import co.egen.somch.opd.entity.Prescription;
+import co.egen.somch.opd.entity.PrescriptionDentalTreatmentPlan;
+import co.egen.somch.opd.entity.QPrescriptionDentalTreatmentPlan;
+import co.egen.somch.opd.repository.PrescriptionDentalTreatmentPlanRepository;
+import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
+import javax.persistence.EntityManager;
+import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
+
+import static co.egen.somch.opd.service.transform.PrescriptionDentalTreatmentPlanTransform.*;
 
 @Service
 @AllArgsConstructor
 public class PrescriptionDentalTreatmentPlanService {
-  void save() {
+  private final PrescriptionDentalTreatmentPlanRepository prescriptionDentalTreatmentPlanRepository;
+  private final EntityManager entityManager;
 
+  void savePrescriptionDentalTreatmentPlan(Prescription prescription, List<PrescriptionDentalTreatmentPlanDto> prescriptionDentalTreatmentPlanDtoList) {
+    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionDentalTreatmentPlanDtoList)) {
+      prescriptionDentalTreatmentPlanRepository.saveAll(mapPrescriptionDentalTreatmentPlanList(prescription, prescriptionDentalTreatmentPlanDtoList));
+    }
   }
 
-  void update() {
-
+  void updatePrescriptionDentalTreatmentPlan(Prescription prescription, List<PrescriptionDentalTreatmentPlanDto> prescriptionDentalTreatmentPlanDtoList) {
+    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionDentalTreatmentPlanDtoList)) {
+      List<PrescriptionDentalTreatmentPlan> prescriptionDentalTreatmentPlanList = prescriptionDentalTreatmentPlanDtoList.stream()
+              .map(prescriptionDentalTreatmentPlanDto -> mapPrescriptionDentalTreatmentPlan(prescription, prescriptionDentalTreatmentPlanDto))
+              .collect(Collectors.toList());
+      prescriptionDentalTreatmentPlanRepository.saveAll(prescriptionDentalTreatmentPlanList);
+    }
   }
 
-  List<PrescriptionDentalTreatmentPlanDto> list() {
-    return null;
+  List<PrescriptionDentalTreatmentPlanDto> prescriptionDentalTreatmentPlanDtoListByPrescriptionId(String prescriptionId) {
+    final QPrescriptionDentalTreatmentPlan pdtp = QPrescriptionDentalTreatmentPlan.prescriptionDentalTreatmentPlan;
+    final JPAQuery<PrescriptionDentalTreatmentPlan> query = new JPAQuery<>(entityManager);
+    var prescriptionDentalTreatmentPlanList = query.from(pdtp)
+            .where(pdtp.enabled.eq(true)
+                    .and(pdtp.prescriptionId.eq(prescriptionId)))
+            .fetch();
+
+    if (!CollectionUtils.isEmpty(prescriptionDentalTreatmentPlanList)) {
+      return mapPrescriptionDentalTreatmentPlanDtoList(prescriptionDentalTreatmentPlanList);
+    }
+    return Collections.EMPTY_LIST;
   }
 }
