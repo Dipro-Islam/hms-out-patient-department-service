@@ -350,7 +350,7 @@ public class PrescriptionService {
 
     List<String> ids = prescriptionDentalClinicalFindingList.stream().map(prescription -> prescription.getId()).collect(Collectors.toList());
 
-     prescriptionDentalClinicalFindingList = querydsl.applySorting(pageable.getSort(), queryTreatment)
+    var prescriptionDentalTreatmentPlanList = querydsl.applySorting(pageable.getSort(), queryTreatment)
             .from(qPrescription)
             .leftJoin(qPrescription.appointment, ap).fetchJoin()
             .leftJoin(ap.ticket, t).fetchJoin()
@@ -358,8 +358,11 @@ public class PrescriptionService {
             //.leftJoin(qPrescription.referredPrescription, rf).fetchJoin()
             .leftJoin(qPrescription.prescriptionDentalTreatmentPlanList, pdtp).fetchJoin()
             .where(pdtp.id.isNotNull())
-            .where(qPrescription.id.in(ids))
+            .where(predicate)
+//            .where(qPrescription.id.in(ids))
             .fetch();
+
+//    prescriptionDentalTreatmentPlanList.stream().
 
     List<PrescriptionDto> resultList = prescriptionDentalClinicalFindingList.stream()
             .map(prescription -> mapPrescriptionWithDentalDto(prescription))
