@@ -34,7 +34,7 @@ public class PrescriptionPastHistoryService {
   private final PrescriptionPastHistoryRepository prescriptionPastHistoryRepository;
   private final EntityManager entityManager;
 
-  public void savePrescriptionPastHistory(Prescription prescription, List<PrescriptionPastHistoryDto> prescriptionPastHistoryDtoList){
+  public void savePrescriptionPastHistory(Prescription prescription, List<PrescriptionPastHistoryDto> prescriptionPastHistoryDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionPastHistoryDtoList)) {
       prescriptionPastHistoryRepository.saveAll(mapPrescriptionPastHistoryList(prescription, prescriptionPastHistoryDtoList));
     }
@@ -44,9 +44,9 @@ public class PrescriptionPastHistoryService {
     final QPrescriptionPastHistory phis = QPrescriptionPastHistory.prescriptionPastHistory;
     final JPAQuery<PrescriptionPastHistory> pastHistoryQuery = new JPAQuery<>(entityManager);
     var prescriptionPastHistoryList = pastHistoryQuery.from(phis)
-        .where(phis.enabled.eq(true)
-            .and(phis.prescriptionId.eq(prescriptionId)))
-        .fetch();
+            .where(phis.enabled.eq(true)
+                    .and(phis.prescriptionId.eq(prescriptionId)))
+            .fetch();
 
     if (!CollectionUtils.isEmpty(prescriptionPastHistoryList)) {
       return mapPrescriptionPastHistoryDtoList(prescriptionPastHistoryList);
@@ -61,13 +61,13 @@ public class PrescriptionPastHistoryService {
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionPastHistory> query = new JPAQuery<>(entityManager);
     var prescriptionPastHistoryList = query.from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-        .fetch();
+            .leftJoin(pad.prescription, p)
+            .where(predicate)
+            .fetch();
 
     List<PrescriptionPastHistoryDto> resultList = prescriptionPastHistoryList.stream()
-        .map(prescriptionPastHistory -> mapPrescriptionPastHistoryDto(prescriptionPastHistory))
-        .collect(Collectors.toList());
+            .map(prescriptionPastHistory -> mapPrescriptionPastHistoryDto(prescriptionPastHistory))
+            .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
   }
@@ -81,13 +81,15 @@ public class PrescriptionPastHistoryService {
     final JPAQuery<PrescriptionPastHistory> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionPastHistory.class));
     var prescriptionPastHistoryList = querydsl.applySorting(pageable.getSort(), query).from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-        .fetch();
+            .leftJoin(pad.prescription, p)
+            .where(predicate)
+            .limit(pageable.getPageSize())
+            .offset(pageable.getOffset())
+            .fetch();
 
     List<PrescriptionPastHistoryDto> resultList = prescriptionPastHistoryList.stream()
-        .map(prescriptionPastHistory -> mapPrescriptionPastHistoryDto(prescriptionPastHistory))
-        .collect(Collectors.toList());
+            .map(prescriptionPastHistory -> mapPrescriptionPastHistoryDto(prescriptionPastHistory))
+            .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }

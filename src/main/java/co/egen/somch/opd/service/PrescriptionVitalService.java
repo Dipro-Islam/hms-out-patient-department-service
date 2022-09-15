@@ -34,7 +34,7 @@ public class PrescriptionVitalService {
   private final PrescriptionVitalRepository prescriptionVitalRepository;
   private final EntityManager entityManager;
 
-  public void savePrescriptionVital(Prescription prescription, List<PrescriptionVitalDto> prescriptionVitalDtoList){
+  public void savePrescriptionVital(Prescription prescription, List<PrescriptionVitalDto> prescriptionVitalDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionVitalDtoList)) {
       prescriptionVitalRepository.saveAll(mapPrescriptionVitalList(prescription, prescriptionVitalDtoList));
     }
@@ -44,9 +44,9 @@ public class PrescriptionVitalService {
     final QPrescriptionVital pv = QPrescriptionVital.prescriptionVital;
     final JPAQuery<PrescriptionVital> vitalQuery = new JPAQuery<>(entityManager);
     var prescriptionVitalList = vitalQuery.from(pv)
-        .where(pv.enabled.eq(true)
-            .and(pv.prescriptionId.eq(prescriptionId)))
-        .fetch();
+            .where(pv.enabled.eq(true)
+                    .and(pv.prescriptionId.eq(prescriptionId)))
+            .fetch();
 
     if (!CollectionUtils.isEmpty(prescriptionVitalList)) {
       return mapPrescriptionVitalDtoList(prescriptionVitalList);
@@ -61,13 +61,13 @@ public class PrescriptionVitalService {
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionVital> query = new JPAQuery<>(entityManager);
     var prescriptionVitalList = query.from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-        .fetch();
+            .leftJoin(pad.prescription, p)
+            .where(predicate)
+            .fetch();
 
     List<PrescriptionVitalDto> resultList = prescriptionVitalList.stream()
-        .map(prescriptionVital -> mapPrescriptionVitalDto(prescriptionVital))
-        .collect(Collectors.toList());
+            .map(prescriptionVital -> mapPrescriptionVitalDto(prescriptionVital))
+            .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
   }
@@ -81,13 +81,15 @@ public class PrescriptionVitalService {
     final JPAQuery<PrescriptionVital> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionVital.class));
     var prescriptionVitalList = querydsl.applySorting(pageable.getSort(), query).from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-        .fetch();
+            .leftJoin(pad.prescription, p)
+            .where(predicate)
+            .limit(pageable.getPageSize())
+            .offset(pageable.getOffset())
+            .fetch();
 
     List<PrescriptionVitalDto> resultList = prescriptionVitalList.stream()
-        .map(prescriptionVital -> mapPrescriptionVitalDto(prescriptionVital))
-        .collect(Collectors.toList());
+            .map(prescriptionVital -> mapPrescriptionVitalDto(prescriptionVital))
+            .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }

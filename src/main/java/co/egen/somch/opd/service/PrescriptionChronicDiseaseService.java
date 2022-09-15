@@ -34,7 +34,7 @@ public class PrescriptionChronicDiseaseService {
   private final PrescriptionChronicDiseaseRepository prescriptionChronicDiseaseRepository;
   private final EntityManager entityManager;
 
-  public void savePrescriptionChronicDisease(Prescription prescription, List<PrescriptionChronicDiseaseDto> prescriptionChronicDiseaseDtoList){
+  public void savePrescriptionChronicDisease(Prescription prescription, List<PrescriptionChronicDiseaseDto> prescriptionChronicDiseaseDtoList) {
     if (!CollectionUtils.isEmpty(prescriptionChronicDiseaseDtoList)) {
       prescriptionChronicDiseaseRepository.saveAll(mapPrescriptionChronicDiseaseList(prescription, prescriptionChronicDiseaseDtoList));
     }
@@ -44,9 +44,9 @@ public class PrescriptionChronicDiseaseService {
     final QPrescriptionChronicDisease pchr = QPrescriptionChronicDisease.prescriptionChronicDisease;
     final JPAQuery<PrescriptionChronicDisease> chronicQuery = new JPAQuery<>(entityManager);
     var prescriptionChronicDiseaseList = chronicQuery.from(pchr)
-        .where(pchr.enabled.eq(true)
-            .and(pchr.prescriptionId.eq(prescriptionId)))
-        .fetch();
+            .where(pchr.enabled.eq(true)
+                    .and(pchr.prescriptionId.eq(prescriptionId)))
+            .fetch();
 
     if (!CollectionUtils.isEmpty(prescriptionChronicDiseaseList)) {
       return mapPrescriptionChronicDiseaseDtoList(prescriptionChronicDiseaseList);
@@ -61,13 +61,13 @@ public class PrescriptionChronicDiseaseService {
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionChronicDisease> query = new JPAQuery<>(entityManager);
     var prescriptionChronicDiseaseList = query.from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-        .fetch();
+            .leftJoin(pad.prescription, p)
+            .where(predicate)
+            .fetch();
 
     List<PrescriptionChronicDiseaseDto> resultList = prescriptionChronicDiseaseList.stream()
-        .map(prescriptionChronicDisease -> mapPrescriptionChronicDiseaseDto(prescriptionChronicDisease))
-        .collect(Collectors.toList());
+            .map(prescriptionChronicDisease -> mapPrescriptionChronicDiseaseDto(prescriptionChronicDisease))
+            .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
   }
@@ -81,13 +81,15 @@ public class PrescriptionChronicDiseaseService {
     final JPAQuery<PrescriptionChronicDisease> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionChronicDisease.class));
     var prescriptionChronicDiseaseList = querydsl.applySorting(pageable.getSort(), query).from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-        .fetch();
+            .leftJoin(pad.prescription, p)
+            .where(predicate)
+            .limit(pageable.getPageSize())
+            .offset(pageable.getOffset())
+            .fetch();
 
     List<PrescriptionChronicDiseaseDto> resultList = prescriptionChronicDiseaseList.stream()
-        .map(prescriptionChronicDisease -> mapPrescriptionChronicDiseaseDto(prescriptionChronicDisease))
-        .collect(Collectors.toList());
+            .map(prescriptionChronicDisease -> mapPrescriptionChronicDiseaseDto(prescriptionChronicDisease))
+            .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }

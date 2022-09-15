@@ -35,7 +35,7 @@ public class PrescriptionDiagnosisService {
   private final PrescriptionDiagnosisRepository prescriptionDiagnosisRepository;
   private final EntityManager entityManager;
 
-  public void savePrescriptionDiagnosis(Prescription prescription, List<PrescriptionDiagnosisDto> prescriptionDiagnosisDtoList){
+  public void savePrescriptionDiagnosis(Prescription prescription, List<PrescriptionDiagnosisDto> prescriptionDiagnosisDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionDiagnosisDtoList)) {
       prescriptionDiagnosisRepository.saveAll(mapPrescriptionDiagnosisList(prescription, prescriptionDiagnosisDtoList));
     }
@@ -45,9 +45,9 @@ public class PrescriptionDiagnosisService {
     final QPrescriptionDiagnosis pdia = QPrescriptionDiagnosis.prescriptionDiagnosis;
     final JPAQuery<PrescriptionDiagnosis> diagnosisQuery = new JPAQuery<>(entityManager);
     var prescriptionDiagnosisList = diagnosisQuery.from(pdia)
-        .where(pdia.enabled.eq(true)
-            .and(pdia.prescriptionId.eq(prescriptionId)))
-        .fetch();
+            .where(pdia.enabled.eq(true)
+                    .and(pdia.prescriptionId.eq(prescriptionId)))
+            .fetch();
 
     if (!CollectionUtils.isEmpty(prescriptionDiagnosisList)) {
       return mapPrescriptionDiagnosisDtoList(prescriptionDiagnosisList);
@@ -62,13 +62,13 @@ public class PrescriptionDiagnosisService {
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionDiagnosis> query = new JPAQuery<>(entityManager);
     var prescriptionDiagnosisList = query.from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-        .fetch();
+            .leftJoin(pad.prescription, p)
+            .where(predicate)
+            .fetch();
 
     List<PrescriptionDiagnosisDto> resultList = prescriptionDiagnosisList.stream()
-        .map(prescriptionDiagnosis -> mapPrescriptionDiagnosisDto(prescriptionDiagnosis))
-        .collect(Collectors.toList());
+            .map(prescriptionDiagnosis -> mapPrescriptionDiagnosisDto(prescriptionDiagnosis))
+            .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
   }
@@ -82,13 +82,15 @@ public class PrescriptionDiagnosisService {
     final JPAQuery<PrescriptionDiagnosis> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionDiagnosis.class));
     var prescriptionDiagnosisList = querydsl.applySorting(pageable.getSort(), query).from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-        .fetch();
+            .leftJoin(pad.prescription, p)
+            .where(predicate)
+            .limit(pageable.getPageSize())
+            .offset(pageable.getOffset())
+            .fetch();
 
     List<PrescriptionDiagnosisDto> resultList = prescriptionDiagnosisList.stream()
-        .map(prescriptionDiagnosis -> mapPrescriptionDiagnosisDto(prescriptionDiagnosis))
-        .collect(Collectors.toList());
+            .map(prescriptionDiagnosis -> mapPrescriptionDiagnosisDto(prescriptionDiagnosis))
+            .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }

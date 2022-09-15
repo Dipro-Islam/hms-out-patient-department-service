@@ -34,7 +34,7 @@ public class PrescriptionChiefComplaintService {
   private final PrescriptionChiefComplaintRepository prescriptionChiefComplaintRepository;
   private final EntityManager entityManager;
 
-  public void savePrescriptionChiefComplaint(Prescription prescription, List<PrescriptionChiefComplaintDto> prescriptionChiefComplaintDtoList){
+  public void savePrescriptionChiefComplaint(Prescription prescription, List<PrescriptionChiefComplaintDto> prescriptionChiefComplaintDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionChiefComplaintDtoList)) {
       prescriptionChiefComplaintRepository.saveAll(mapPrescriptionChiefComplaintList(prescription, prescriptionChiefComplaintDtoList));
     }
@@ -44,9 +44,9 @@ public class PrescriptionChiefComplaintService {
     final QPrescriptionChiefComplaint pcom = QPrescriptionChiefComplaint.prescriptionChiefComplaint;
     final JPAQuery<PrescriptionChiefComplaint> complaintQuery = new JPAQuery<>(entityManager);
     var prescriptionChiefComplaintList = complaintQuery.from(pcom)
-        .where(pcom.enabled.eq(true)
-            .and(pcom.prescriptionId.eq(prescriptionId)))
-        .fetch();
+            .where(pcom.enabled.eq(true)
+                    .and(pcom.prescriptionId.eq(prescriptionId)))
+            .fetch();
 
     if (!CollectionUtils.isEmpty(prescriptionChiefComplaintList)) {
       return mapPrescriptionChiefComplaintDtoList(prescriptionChiefComplaintList);
@@ -61,13 +61,13 @@ public class PrescriptionChiefComplaintService {
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionChiefComplaint> query = new JPAQuery<>(entityManager);
     var prescriptionChiefComplaintList = query.from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-        .fetch();
+            .leftJoin(pad.prescription, p)
+            .where(predicate)
+            .fetch();
 
     List<PrescriptionChiefComplaintDto> resultList = prescriptionChiefComplaintList.stream()
-        .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(prescriptionChiefComplaint))
-        .collect(Collectors.toList());
+            .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(prescriptionChiefComplaint))
+            .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
   }
@@ -81,13 +81,15 @@ public class PrescriptionChiefComplaintService {
     final JPAQuery<PrescriptionChiefComplaint> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionChiefComplaint.class));
     var prescriptionChiefComplaintList = querydsl.applySorting(pageable.getSort(), query).from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-        .fetch();
+            .leftJoin(pad.prescription, p)
+            .where(predicate)
+            .limit(pageable.getPageSize())
+            .offset(pageable.getOffset())
+            .fetch();
 
     List<PrescriptionChiefComplaintDto> resultList = prescriptionChiefComplaintList.stream()
-        .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(prescriptionChiefComplaint))
-        .collect(Collectors.toList());
+            .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(prescriptionChiefComplaint))
+            .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
