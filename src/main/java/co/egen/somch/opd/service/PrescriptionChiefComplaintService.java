@@ -83,6 +83,8 @@ public class PrescriptionChiefComplaintService {
     var prescriptionChiefComplaintList = querydsl.applySorting(pageable.getSort(), query).from(pad)
         .leftJoin(pad.prescription, p)
         .where(predicate)
+            .limit(pageable.getPageSize())
+            .offset(pageable.getOffset())
         .fetch();
 
     List<PrescriptionChiefComplaintDto> resultList = prescriptionChiefComplaintList.stream()
