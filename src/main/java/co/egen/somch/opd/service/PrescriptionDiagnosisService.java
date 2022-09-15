@@ -84,6 +84,8 @@ public class PrescriptionDiagnosisService {
     var prescriptionDiagnosisList = querydsl.applySorting(pageable.getSort(), query).from(pad)
         .leftJoin(pad.prescription, p)
         .where(predicate)
+            .limit(pageable.getPageSize())
+            .offset(pageable.getOffset())
         .fetch();
 
     List<PrescriptionDiagnosisDto> resultList = prescriptionDiagnosisList.stream()

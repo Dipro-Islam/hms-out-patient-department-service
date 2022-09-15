@@ -85,6 +85,8 @@ public class PrescriptionAdviceService {
     var prescriptionAdviceList = querydsl.applySorting(pageable.getSort(), query).from(pad)
         .leftJoin(pad.prescription, p)
         .where(predicate)
+            .limit(pageable.getPageSize())
+            .offset(pageable.getOffset())
         .fetch();
 
     List<PrescriptionAdviceDto> resultList = prescriptionAdviceList.stream()
