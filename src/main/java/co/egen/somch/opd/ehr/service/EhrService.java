@@ -165,7 +165,7 @@ public class EhrService {
     detailSearchDto.setPage(ehrSearchDetailDto.getPage());
     detailSearchDto.setSize(ehrSearchDetailDto.getSize());
     Page<PrescriptionMedicationRequestResponseDto> pagedDetailResponseDto = prescriptionMedicationService.searchPrescriptionMedicationPage(detailSearchDto);
-    ehrResponseDto.setPrescriptionMedicationDtoList(pagedDetailResponseDto);
+    ehrResponseDto.setPrescriptionMedicationRequestResponseDtoList(pagedDetailResponseDto);
   }
 
   private void searchChronicDiseases(EhrSearchDto searchDto, EhrResponseDto ehrResponseDto, EhrSearchDetailDto ehrSearchDetailDto) {

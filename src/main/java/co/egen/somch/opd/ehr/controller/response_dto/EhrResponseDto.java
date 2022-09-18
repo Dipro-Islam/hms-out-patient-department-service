@@ -12,7 +12,7 @@ import org.springframework.data.domain.Page;
 @Builder
 public class EhrResponseDto {
   private Page<PrescriptionDto> prescriptionDtoList;
-  private Page<PrescriptionMedicationRequestResponseDto> prescriptionMedicationDtoList;
+  private Page<PrescriptionMedicationRequestResponseDto> prescriptionMedicationRequestResponseDtoList;
   private Page<PrescriptionInvestigationDto> prescriptionInvestigationDtoList;
   private Page<PrescriptionChronicDiseaseDto> prescriptionChronicDiseaseDtoList;
   private Page<PrescriptionAllergyDto> prescriptionAllergyDtoList;
