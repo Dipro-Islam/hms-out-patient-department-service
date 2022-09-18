@@ -14,6 +14,7 @@ import co.egen.somch.opd.controller.response_dto.TicketResponse;
 import co.egen.somch.common.dto.opd_service.TicketDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.common.enums.opd_service.TicketStatus;
+import co.egen.somch.opd.proxy.APIProxyService;
 import co.egen.somch.opd.proxy.billing_service.support.BillingSupport;
 import co.egen.somch.opd.proxy.pharmacy_service.dto.MedicineDeliveryDTO;
 import co.egen.somch.opd.proxy.pharmacy_service.dto.MedicineDeliveryDetailDTO;
@@ -72,6 +73,7 @@ public class TicketService {
     private final EntityValidationService entityValidationService;
     private final BillingSupport billingSupport;
     private final CurrentEmployeeProvider currentEmployeeProvider;
+    private final APIProxyService apiProxyService;
 
     public TicketResponse saveTicket(TicketDto ticketDto) {
 
@@ -328,8 +330,7 @@ public class TicketService {
         params.put("ticketNo", ticketResponse.getTicketNcId());
         params.put("appointmentDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy"));
         params.put("preparedAt", reportResourceService.getCurrentDateTime());
-        //todo: current user need to configure
-        params.put("preparedBy", "system admin");
+        params.put("preparedBy", apiProxyService.getCurrentUser().getFullName());
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(ticketResponse)));
