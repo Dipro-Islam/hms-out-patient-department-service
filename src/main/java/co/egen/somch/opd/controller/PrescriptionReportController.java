@@ -40,7 +40,7 @@ public class PrescriptionReportController {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
         } catch (Exception e) {
-            log.error("Error in AppointmentReportController:generateTicketAppointmentDetailReport {}", e.getMessage());
+            log.error("Error in AppointmentReportController:printGeneralPrescription {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
