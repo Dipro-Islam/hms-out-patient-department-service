@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
-public class APIProxyService {
+public class EmployeeInfoService {
 
   private final RegistrationAPI registrationAPI;
   private final CurrentEmployeeProvider currentEmployeeProvider;

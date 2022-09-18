@@ -2,23 +2,18 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.billing_service.request.TicketInvoiceRequestDto;
 import co.egen.somch.common.dto.billing_service.request.TicketPatientDto;
-import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationReplaceDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
-import co.egen.somch.opd.controller.request_dto.PrescriptionMedicationSearchDto;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.controller.response_dto.TicketResponse;
 import co.egen.somch.common.dto.opd_service.TicketDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.common.enums.opd_service.TicketStatus;
-import co.egen.somch.opd.proxy.APIProxyService;
+import co.egen.somch.opd.proxy.EmployeeInfoService;
 import co.egen.somch.opd.proxy.billing_service.support.BillingSupport;
-import co.egen.somch.opd.proxy.pharmacy_service.dto.MedicineDeliveryDTO;
-import co.egen.somch.opd.proxy.pharmacy_service.dto.MedicineDeliveryDetailDTO;
-import co.egen.somch.opd.proxy.pharmacy_service.enums.DeliveryStatusEnum;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.TicketRepository;
@@ -46,7 +41,6 @@ import javax.persistence.EntityManager;
 import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.Period;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -73,7 +67,7 @@ public class TicketService {
     private final EntityValidationService entityValidationService;
     private final BillingSupport billingSupport;
     private final CurrentEmployeeProvider currentEmployeeProvider;
-    private final APIProxyService apiProxyService;
+    private final EmployeeInfoService employeeInfoService;
 
     public TicketResponse saveTicket(TicketDto ticketDto) {
 
@@ -330,7 +324,7 @@ public class TicketService {
         params.put("ticketNo", ticketResponse.getTicketNcId());
         params.put("appointmentDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy"));
         params.put("preparedAt", reportResourceService.getCurrentDateTime());
-        params.put("preparedBy", apiProxyService.getCurrentUser().getFullName());
+        params.put("preparedBy", employeeInfoService.getCurrentUser().getFullName());
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(ticketResponse)));
