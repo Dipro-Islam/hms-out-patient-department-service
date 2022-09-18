@@ -15,6 +15,7 @@ import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.enums.opd_service.TicketStatus;
+import co.egen.somch.opd.proxy.APIProxyService;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.AppointmentRepository;
@@ -62,6 +63,7 @@ public class AppointmentService {
   private final ReportResourceService reportResourceService;
   private final RegistrationSupport registrationSupport;
   private final TicketService ticketService;
+  private final APIProxyService apiProxyService;
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
   
   public AppointmentResponse saveAppointment(AppointmentDto appointmentDto) {
@@ -392,6 +394,7 @@ public class AppointmentService {
     
     params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
     params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+    params.put("preparedBy", apiProxyService.getCurrentUser().getFullName());
     params.put("preparedAt", reportResourceService.getCurrentDateTime());
     
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
