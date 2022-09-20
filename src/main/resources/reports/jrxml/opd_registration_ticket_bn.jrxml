@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="opd_department_serial_slip_bn" pageWidth="300" pageHeight="350" whenNoDataType="BlankPage" columnWidth="280" leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10" uuid="ab6f71e8-8385-4e36-8c57-cd557152dc0c">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="opd_department_serial_slip_bn" pageWidth="300" pageHeight="310" whenNoDataType="BlankPage" columnWidth="280" leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10" uuid="ab6f71e8-8385-4e36-8c57-cd557152dc0c">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<style name="barcode" hTextAlign="Center" hImageAlign="Center" vImageAlign="Middle"/>
 	<parameter name="preparedAt" class="java.lang.String"/>
@@ -19,7 +19,8 @@
 	<field name="departmentName" class="java.lang.String"/>
 	<field name="phoneNumber" class="java.lang.String"/>
 	<pageHeader>
-		<band height="72">
+		<band height="116">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
 				<reportElement positionType="Float" x="0" y="0" width="220" height="20" uuid="d8b31862-8ee1-4771-a569-17e168e55fa0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -38,7 +39,7 @@
 				<text><![CDATA[সিলেট এমএজি ওসমানী মেডিকেল কলেজ হাসপাতাল]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" x="0" y="20" width="220" height="20" forecolor="#5E5B5B" uuid="1feaef37-a51d-4db0-b561-6c12e5a2e08f">
+				<reportElement positionType="Float" x="0" y="20" width="220" height="20" forecolor="#000000" uuid="1feaef37-a51d-4db0-b561-6c12e5a2e08f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
 				</reportElement>
@@ -56,7 +57,7 @@
 				<text><![CDATA[বহির্বিভাগীয় টিকেট]]></text>
 			</staticText>
 			<textField>
-				<reportElement positionType="Float" x="0" y="40" width="220" height="20" forecolor="#5E5B5B" uuid="7cfc24f0-a616-4650-9776-c62ca89264f1">
+				<reportElement positionType="Float" x="0" y="40" width="220" height="20" forecolor="#000000" uuid="7cfc24f0-a616-4650-9776-c62ca89264f1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
 				</reportElement>
@@ -74,27 +75,25 @@
 				<textFieldExpression><![CDATA[Double.parseDouble($P{price}) > 0.0  ?  ("মূল্য "+$P{price}+" টাকা")  :  "ফ্রি টিকেট"]]></textFieldExpression>
 			</textField>
 			<componentElement>
-				<reportElement x="230" y="0" width="40" height="60" uuid="6489bbdc-60db-4912-b427-392f06eb32fb">
+				<reportElement x="230" y="0" width="40" height="110" uuid="6489bbdc-60db-4912-b427-392f06eb32fb">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<jr:Code128 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" orientation="left" quietZone="10.0">
 					<jr:codeExpression><![CDATA[$P{ticketNo}]]></jr:codeExpression>
 				</jr:Code128>
 			</componentElement>
-		</band>
-	</pageHeader>
-	<columnHeader>
-		<band height="50">
 			<componentElement>
-				<reportElement x="0" y="0" width="280" height="40" uuid="a9ab6ca0-3d3e-4b24-9cfe-f2231081aadd">
+				<reportElement x="0" y="61" width="150" height="40" uuid="a9ab6ca0-3d3e-4b24-9cfe-f2231081aadd">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<jr:Code128 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" quietZone="10.0">
 					<jr:codeExpression><![CDATA[$F{patientRegId}]]></jr:codeExpression>
 				</jr:Code128>
 			</componentElement>
 		</band>
-	</columnHeader>
+	</pageHeader>
 	<detail>
 		<band height="164">
 			<frame>
@@ -230,12 +229,12 @@
 					</textElement>
 					<text><![CDATA[তারিখঃ]]></text>
 				</staticText>
-				<textField isBlankWhenNull="true">
-					<reportElement positionType="Float" x="60" y="130" width="220" height="15" forecolor="#5BB2F0" uuid="348310f0-338a-4964-b5eb-806c31a3c3f7">
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement positionType="Float" x="0" y="130" width="280" height="15" forecolor="#000000" uuid="348310f0-338a-4964-b5eb-806c31a3c3f7">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box leftPadding="3"/>
-					<textElement textAlignment="Center" verticalAlignment="Middle">
+					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font fontName="SansSerif" size="8" isBold="false"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Prepared by: "+$P{preparedBy}+", "+$P{preparedAt}]]></textFieldExpression>
@@ -273,27 +272,15 @@
 					<textFieldExpression><![CDATA[$F{phoneNumber}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement positionType="Float" x="60" y="145" width="128" height="15" uuid="6f96dfce-1476-4ba1-a1a9-7e873bace77e">
+					<reportElement positionType="Float" x="60" y="145" width="220" height="15" uuid="6f96dfce-1476-4ba1-a1a9-7e873bace77e">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box leftPadding="3"/>
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font fontName="SansSerif" size="9" isBold="false"/>
 					</textElement>
-					<text><![CDATA[Developed by:]]></text>
+					<text><![CDATA[Developed by: eGeneration Ltd & MARS]]></text>
 				</staticText>
-				<image hAlign="Center" vAlign="Middle">
-					<reportElement x="193" y="145" width="42" height="15" uuid="ba703a7a-ceff-4c11-8371-9e2d00440e84">
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					</reportElement>
-					<imageExpression><![CDATA[$P{eGenerationLogo}]]></imageExpression>
-				</image>
-				<image hAlign="Center" vAlign="Middle">
-					<reportElement x="240" y="146" width="40" height="15" uuid="9162b981-8964-4308-b422-a9bb19334988">
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					</reportElement>
-					<imageExpression><![CDATA[$P{marsLogo}]]></imageExpression>
-				</image>
 			</frame>
 		</band>
 	</detail>

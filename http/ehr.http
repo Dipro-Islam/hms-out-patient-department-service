@@ -74,3 +74,19 @@ Authorization: Bearer {{access_token}}
   "fromDate": "2022-08-01",
   "toDate": "2022-09-06"
 }
+
+###
+POST http://localhost:9015/api/v1/opd/ehr/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "patientRegId": "R012209000001",
+  "ehrSearchDetailDtoList": [
+    {
+      "requestedDetail": "MEDICATION",
+      "page": 0,
+      "size": 10
+    }
+  ]
+}
