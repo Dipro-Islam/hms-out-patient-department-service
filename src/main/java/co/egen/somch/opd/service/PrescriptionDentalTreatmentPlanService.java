@@ -24,13 +24,13 @@ public class PrescriptionDentalTreatmentPlanService {
   private final PrescriptionDentalTreatmentPlanRepository prescriptionDentalTreatmentPlanRepository;
   private final EntityManager entityManager;
 
-  void savePrescriptionDentalTreatmentPlan(Prescription prescription, List<PrescriptionDentalTreatmentPlanDto> prescriptionDentalTreatmentPlanDtoList) {
+  public void savePrescriptionDentalTreatmentPlan(Prescription prescription, List<PrescriptionDentalTreatmentPlanDto> prescriptionDentalTreatmentPlanDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionDentalTreatmentPlanDtoList)) {
       prescriptionDentalTreatmentPlanRepository.saveAll(mapPrescriptionDentalTreatmentPlanList(prescription, prescriptionDentalTreatmentPlanDtoList));
     }
   }
 
-  void updatePrescriptionDentalTreatmentPlan(Prescription prescription, List<PrescriptionDentalTreatmentPlanDto> prescriptionDentalTreatmentPlanDtoList) {
+  public void updatePrescriptionDentalTreatmentPlan(Prescription prescription, List<PrescriptionDentalTreatmentPlanDto> prescriptionDentalTreatmentPlanDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionDentalTreatmentPlanDtoList)) {
       List<PrescriptionDentalTreatmentPlan> prescriptionDentalTreatmentPlanList = prescriptionDentalTreatmentPlanDtoList.stream()
               .map(prescriptionDentalTreatmentPlanDto -> mapPrescriptionDentalTreatmentPlan(prescription, prescriptionDentalTreatmentPlanDto))
@@ -39,7 +39,7 @@ public class PrescriptionDentalTreatmentPlanService {
     }
   }
 
-  List<PrescriptionDentalTreatmentPlanDto> prescriptionDentalTreatmentPlanDtoListByPrescriptionId(String prescriptionId) {
+  public List<PrescriptionDentalTreatmentPlanDto> prescriptionDentalTreatmentPlanDtoListByPrescriptionId(String prescriptionId) {
     final QPrescriptionDentalTreatmentPlan pdtp = QPrescriptionDentalTreatmentPlan.prescriptionDentalTreatmentPlan;
     final JPAQuery<PrescriptionDentalTreatmentPlan> query = new JPAQuery<>(entityManager);
     var prescriptionDentalTreatmentPlanList = query.from(pdtp)

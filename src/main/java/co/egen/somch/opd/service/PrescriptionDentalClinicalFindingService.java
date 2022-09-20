@@ -24,13 +24,13 @@ public class PrescriptionDentalClinicalFindingService {
   private final PrescriptionDentalClinicalFindingRepository prescriptionDentalClinicalFindingRepository;
   private final EntityManager entityManager;
 
-  void savePrescriptionDentalClinicalFinding(Prescription prescription, List<PrescriptionDentalClinicalFindingDto> prescriptionDentalClinicalFindingDtoList) {
+  public void savePrescriptionDentalClinicalFinding(Prescription prescription, List<PrescriptionDentalClinicalFindingDto> prescriptionDentalClinicalFindingDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionDentalClinicalFindingDtoList)) {
       prescriptionDentalClinicalFindingRepository.saveAll(mapPrescriptionDentalClinicalFindingList(prescription, prescriptionDentalClinicalFindingDtoList));
     }
   }
 
-  void updatePrescriptionDentalClinicalFinding(Prescription prescription, List<PrescriptionDentalClinicalFindingDto> prescriptionDentalClinicalFindingDtoList) {
+  public void updatePrescriptionDentalClinicalFinding(Prescription prescription, List<PrescriptionDentalClinicalFindingDto> prescriptionDentalClinicalFindingDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionDentalClinicalFindingDtoList)) {
       List<PrescriptionDentalClinicalFinding> requestedPrescriptionAdviceList = prescriptionDentalClinicalFindingDtoList.stream()
               .map(prescriptionDentalClinicalFindingDto -> mapPrescriptionDentalClinicalFinding(prescription, prescriptionDentalClinicalFindingDto))
@@ -39,7 +39,7 @@ public class PrescriptionDentalClinicalFindingService {
     }
   }
 
-  List<PrescriptionDentalClinicalFindingDto> prescriptionDentalClinicalFindingDtoListByPrescriptionId(String prescriptionId) {
+  public List<PrescriptionDentalClinicalFindingDto> prescriptionDentalClinicalFindingDtoListByPrescriptionId(String prescriptionId) {
     final QPrescriptionDentalClinicalFinding pdcf = QPrescriptionDentalClinicalFinding.prescriptionDentalClinicalFinding;
     final JPAQuery<PrescriptionDentalClinicalFinding> query = new JPAQuery<>(entityManager);
     var prescriptionDentalClinicalFindingList = query.from(pdcf)
