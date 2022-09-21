@@ -126,8 +126,40 @@ public class PrescriptionController {
       }
 
     } catch (Exception e) {
-      log.error("Error in getting all prescription {}", e.getMessage());
+      log.error("Error in getting all prescription with eye {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
+
+  @PostMapping("/search-with-dental")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionDentalClinicalFinding(@RequestBody PrescriptionSearchDto searchDto) {
+    try {
+      if (Objects.nonNull(searchDto.getPage())) {
+        return responseFactory.getResponse(prescriptionService.searchPrescriptionDentalPage(searchDto));
+      } else {
+        return responseFactory.getResponse(prescriptionService.searchPrescriptionDentalList(searchDto));
+      }
+
+    } catch (Exception e) {
+      log.error("Error in getting all prescription with dental {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+//  @PostMapping("/search-with-dental-treatment-plan")
+//  @PreAuthorize("hasAnyRole('system-admin')")
+//  public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionDentalTreatmentPlan(@RequestBody PrescriptionSearchDto searchDto) {
+//    try {
+//      if (Objects.nonNull(searchDto.getPage())) {
+//        return responseFactory.getResponse(prescriptionService.searchPrescriptionDentalTreatmentPlanPage(searchDto));
+//      } else {
+//        return responseFactory.getResponse(prescriptionService.searchPrescriptionDentalTreatmentPlanList(searchDto));
+//      }
+//
+//    } catch (Exception e) {
+//      log.error("Error in getting all prescription with dental treatment plan {}", e.getMessage());
+//      return responseFactory.errorResponse("Error");
+//    }
+//  }
 }
