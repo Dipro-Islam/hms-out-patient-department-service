@@ -162,7 +162,7 @@ public class PrescriptionTransform {
             .build();
   }
 
-  public static PrescriptionDto mapPrescriptionWithDentalDto(Prescription prescription) {
+  public static PrescriptionDto mapPrescriptionWithDentalClinicalFindingDto(Prescription prescription) {
     return PrescriptionDto.builder()
             .id(prescription.getId())
             .appointmentDto(Objects.nonNull(prescription.getAppointment()) ?
@@ -232,86 +232,85 @@ public class PrescriptionTransform {
             .policeCaseNcId(prescription.getPoliceCaseNcId())
             .policeCaseReason(prescription.getPoliceCaseReason())
             .prescriptionDentalClinicalFindingDtoList(mapPrescriptionDentalClinicalFindingDtoList(prescription.getPrescriptionDentalClinicalFindingList()))
-            .prescriptionDentalTreatmentPlanDtoList(mapPrescriptionDentalTreatmentPlanDtoList(prescription.getPrescriptionDentalTreatmentPlanList()))
             .createdDate(prescription.getCreatedDate())
             .lastModifiedDate(prescription.getLastModifiedDate())
             .build();
   }
 
-//  public static PrescriptionDto mapPrescriptionWithDentalTreatmentPlanDto(Prescription prescription) {
-//    return PrescriptionDto.builder()
-//            .id(prescription.getId())
-//            .appointmentDto(Objects.nonNull(prescription.getAppointment()) ?
-//                    prepareAppointmentDto(prescription.getAppointment()) : null)
-//            .appointmentId(prescription.getAppointmentId())
-//            .appointmentNcId(prescription.getAppointmentNcId())
-//            .prescriptionNcId(prescription.getPrescriptionNcId())
-//
-//            .prescriptionDate(prescription.getPrescriptionDate())
-//            .prescribedById(prescription.getPrescribedById())
-//            .prescribedByName(prescription.getPrescribedByName())
-//            .patientId(prescription.getPatientId())
-//            .patientRegId(prescription.getPatientRegId())
-//            .patientName(prescription.getPatientName())
-//            .dob(prescription.getDob())
-//            .genderName(prescription.getGenderName())
-//            .departmentId(prescription.getDepartmentId())
-//            .departmentName(prescription.getDepartmentName())
-//            .roomId(prescription.getRoomId())
-//            .roomName(prescription.getRoomName())
-//
-//            //.continueIndicator(prescription.getContinueIndicator())
-//            //.prescriptionContinueDto(Objects.nonNull(prescription.getPrescriptionContinue()) ?
-//            //mapPrescriptionDto(prescription.getPrescriptionContinue()) : null)
-//            //.prescriptionContinueId(prescription.getPrescriptionContinueId())
-//            //.referredPrescriptionIndicator(prescription.getReferredPrescriptionIndicator())
-//            //.referredPrescriptionDto(Objects.nonNull(prescription.getReferredPrescription()) ?
-//            //mapPrescriptionDto(prescription.getReferredPrescription()) : null)
-//            //.referredPrescriptionId(prescription.getReferredPrescriptionId())
-//
-//            .referredDoctorId(prescription.getReferredDoctorId())
-//            .referredDoctorName(prescription.getReferredDoctorName())
-//            .referredDepartmentId(prescription.getReferredDepartmentId())
-//            .referredDepartmentName(prescription.getReferredDepartmentName())
-//            .referredHospitalId(prescription.getReferredHospitalId())
-//            .referredHospitalName(prescription.getReferredHospitalName())
-//
-//            .disposalId(prescription.getDisposalId())
-//            .disposalName(prescription.getDisposalName())
-//            .disposalDuration(prescription.getDisposalDuration())
-//            .disposalDurationUnitId(prescription.getDisposalDurationUnitId())
-//            .disposalDurationUnitName(prescription.getDisposalDurationUnitName())
-//            .followupDate(prescription.getFollowupDate())
-//            .followupDuration(prescription.getFollowupDuration())
-//            .followupDurationUnitId(prescription.getFollowupDurationUnitId())
-//            .followupDurationUnitName(prescription.getFollowupDurationUnitName())
-//
-//            .familyHistory(prescription.getFamilyHistory())
-//            .drugHistory(prescription.getDrugHistory())
-//            .personalHistory(prescription.getPersonalHistory())
-//            .travelHistory(prescription.getTravelHistory())
-//            .note(prescription.getNote())
-//
-//            .prescriptionStatus(prescription.getPrescriptionStatus())
-//            .prescriptionTypeKey(prescription.getPrescriptionTypeKey())
-//            .prescriptionTypeValue(prescription.getPrescriptionTypeValue())
-//            .manualPrescriptionDate(prescription.getManualPrescriptionDate())
-//            .placeOfPrescription(prescription.getPlaceOfPrescription())
-//
-//            .clinicalId(prescription.getClinicalId())
-//            .clinicalName(prescription.getClinicalName())
-//            .medicoLegalId(prescription.getMedicoLegalId())
-//            .medicoLegalName(prescription.getMedicoLegalName())
-//            .deathId(prescription.getDeathId())
-//            .deathName(prescription.getDeathName())
-//            .isPoliceCase(prescription.getIsPoliceCase())
-//            .policeCaseNcId(prescription.getPoliceCaseNcId())
-//            .policeCaseReason(prescription.getPoliceCaseReason())
-//            .prescriptionDentalTreatmentPlanDtoList(mapPrescriptionDentalTreatmentPlanDtoList(prescription.getPrescriptionDentalTreatmentPlanList()))
-//            .createdDate(prescription.getCreatedDate())
-//            .lastModifiedDate(prescription.getLastModifiedDate())
-//            .build();
-//  }
+  public static PrescriptionDto mapPrescriptionWithDentalTreatmentPlanDto(Prescription prescription) {
+    return PrescriptionDto.builder()
+            .id(prescription.getId())
+            .appointmentDto(Objects.nonNull(prescription.getAppointment()) ?
+                    prepareAppointmentDto(prescription.getAppointment()) : null)
+            .appointmentId(prescription.getAppointmentId())
+            .appointmentNcId(prescription.getAppointmentNcId())
+            .prescriptionNcId(prescription.getPrescriptionNcId())
+
+            .prescriptionDate(prescription.getPrescriptionDate())
+            .prescribedById(prescription.getPrescribedById())
+            .prescribedByName(prescription.getPrescribedByName())
+            .patientId(prescription.getPatientId())
+            .patientRegId(prescription.getPatientRegId())
+            .patientName(prescription.getPatientName())
+            .dob(prescription.getDob())
+            .genderName(prescription.getGenderName())
+            .departmentId(prescription.getDepartmentId())
+            .departmentName(prescription.getDepartmentName())
+            .roomId(prescription.getRoomId())
+            .roomName(prescription.getRoomName())
+
+            //.continueIndicator(prescription.getContinueIndicator())
+            //.prescriptionContinueDto(Objects.nonNull(prescription.getPrescriptionContinue()) ?
+            //mapPrescriptionDto(prescription.getPrescriptionContinue()) : null)
+            //.prescriptionContinueId(prescription.getPrescriptionContinueId())
+            //.referredPrescriptionIndicator(prescription.getReferredPrescriptionIndicator())
+            //.referredPrescriptionDto(Objects.nonNull(prescription.getReferredPrescription()) ?
+            //mapPrescriptionDto(prescription.getReferredPrescription()) : null)
+            //.referredPrescriptionId(prescription.getReferredPrescriptionId())
+
+            .referredDoctorId(prescription.getReferredDoctorId())
+            .referredDoctorName(prescription.getReferredDoctorName())
+            .referredDepartmentId(prescription.getReferredDepartmentId())
+            .referredDepartmentName(prescription.getReferredDepartmentName())
+            .referredHospitalId(prescription.getReferredHospitalId())
+            .referredHospitalName(prescription.getReferredHospitalName())
+
+            .disposalId(prescription.getDisposalId())
+            .disposalName(prescription.getDisposalName())
+            .disposalDuration(prescription.getDisposalDuration())
+            .disposalDurationUnitId(prescription.getDisposalDurationUnitId())
+            .disposalDurationUnitName(prescription.getDisposalDurationUnitName())
+            .followupDate(prescription.getFollowupDate())
+            .followupDuration(prescription.getFollowupDuration())
+            .followupDurationUnitId(prescription.getFollowupDurationUnitId())
+            .followupDurationUnitName(prescription.getFollowupDurationUnitName())
+
+            .familyHistory(prescription.getFamilyHistory())
+            .drugHistory(prescription.getDrugHistory())
+            .personalHistory(prescription.getPersonalHistory())
+            .travelHistory(prescription.getTravelHistory())
+            .note(prescription.getNote())
+
+            .prescriptionStatus(prescription.getPrescriptionStatus())
+            .prescriptionTypeKey(prescription.getPrescriptionTypeKey())
+            .prescriptionTypeValue(prescription.getPrescriptionTypeValue())
+            .manualPrescriptionDate(prescription.getManualPrescriptionDate())
+            .placeOfPrescription(prescription.getPlaceOfPrescription())
+
+            .clinicalId(prescription.getClinicalId())
+            .clinicalName(prescription.getClinicalName())
+            .medicoLegalId(prescription.getMedicoLegalId())
+            .medicoLegalName(prescription.getMedicoLegalName())
+            .deathId(prescription.getDeathId())
+            .deathName(prescription.getDeathName())
+            .isPoliceCase(prescription.getIsPoliceCase())
+            .policeCaseNcId(prescription.getPoliceCaseNcId())
+            .policeCaseReason(prescription.getPoliceCaseReason())
+            .prescriptionDentalTreatmentPlanDtoList(mapPrescriptionDentalTreatmentPlanDtoList(prescription.getPrescriptionDentalTreatmentPlanList()))
+            .createdDate(prescription.getCreatedDate())
+            .lastModifiedDate(prescription.getLastModifiedDate())
+            .build();
+  }
 
   public static Prescription mapPrescription(PrescriptionDto prescriptionDto) {
     return Prescription.builder()
