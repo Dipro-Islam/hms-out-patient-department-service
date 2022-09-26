@@ -320,7 +320,7 @@ public class PrescriptionService {
     return new PageImpl<>(resultList);
   }
 
-  public Page<PrescriptionDto> searchPrescriptionDentalPage(PrescriptionSearchDto searchDto) {
+  public Page<PrescriptionDto> searchPrescriptionDentalClinicalFindingPage(PrescriptionSearchDto searchDto) {
     Predicate predicate = getPrescriptionPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PrescriptionSortKey.sortKeyMap);
 
@@ -330,9 +330,7 @@ public class PrescriptionService {
     final QPrescription co = new QPrescription("co");
     final QPrescription rf = new QPrescription("rf");
     final QPrescriptionDentalClinicalFinding pdcf = new QPrescriptionDentalClinicalFinding("pdcf");
-    final QPrescriptionDentalTreatmentPlan pdtp = new QPrescriptionDentalTreatmentPlan("pdtp");
     final JPAQuery<Prescription> queryFinding = new JPAQuery<>(entityManager);
-    final JPAQuery<Prescription> queryTreatment = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Prescription.class));
 
     var prescriptionDentalClinicalFindingList = querydsl.applySorting(pageable.getSort(), queryFinding)
@@ -347,31 +345,14 @@ public class PrescriptionService {
             .limit(pageable.getPageSize())
             .offset(pageable.getOffset())
             .fetch();
-
-    List<String> ids = prescriptionDentalClinicalFindingList.stream().map(prescription -> prescription.getId()).collect(Collectors.toList());
-
-    var prescriptionDentalTreatmentPlanList = querydsl.applySorting(pageable.getSort(), queryTreatment)
-            .from(qPrescription)
-            .leftJoin(qPrescription.appointment, ap).fetchJoin()
-            .leftJoin(ap.ticket, t).fetchJoin()
-            //.leftJoin(qPrescription.prescriptionContinue, co).fetchJoin()
-            //.leftJoin(qPrescription.referredPrescription, rf).fetchJoin()
-            .leftJoin(qPrescription.prescriptionDentalTreatmentPlanList, pdtp).fetchJoin()
-            .where(pdtp.id.isNotNull())
-            .where(predicate)
-//            .where(qPrescription.id.in(ids))
-            .fetch();
-
-//    prescriptionDentalTreatmentPlanList.stream().
-
     List<PrescriptionDto> resultList = prescriptionDentalClinicalFindingList.stream()
-            .map(prescription -> mapPrescriptionWithDentalDto(prescription))
+            .map(prescription -> mapPrescriptionWithDentalClinicalFindingDto(prescription))
             .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, queryFinding.fetchCount());
   }
 
-  public Page<PrescriptionDto> searchPrescriptionDentalList(PrescriptionSearchDto searchDto) {
+  public Page<PrescriptionDto> searchPrescriptionDentalClinicalFindingList(PrescriptionSearchDto searchDto) {
     Predicate predicate = getPrescriptionPredicate(searchDto);
 
     final QPrescription qPrescription = QPrescription.prescription;
@@ -380,7 +361,6 @@ public class PrescriptionService {
     final QPrescription co = new QPrescription("co");
     final QPrescription rf = new QPrescription("rf");
     final QPrescriptionDentalClinicalFinding pdcf = new QPrescriptionDentalClinicalFinding("pdcf");
-    final QPrescriptionDentalTreatmentPlan pdtp = new QPrescriptionDentalTreatmentPlan("pdtp");
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
 
     var prescriptionWithDentalClinicalFindingList = query.from(qPrescription)
@@ -393,83 +373,73 @@ public class PrescriptionService {
             .where(pdcf.id.isNotNull())
             .fetch();
 
-    var prescriptionWithDentalTreatmentPlanList = query.from(qPrescription)
+    List<PrescriptionDto> resultList = prescriptionWithDentalClinicalFindingList.stream()
+            .map(prescription -> mapPrescriptionWithDentalClinicalFindingDto(prescription))
+            .collect(Collectors.toList());
+
+    return new PageImpl<>(resultList);
+  }
+
+  public Page<PrescriptionDto> searchPrescriptionDentalTreatmentPlanPage(PrescriptionSearchDto searchDto) {
+    Predicate predicate = getPrescriptionPredicate(searchDto);
+    Pageable pageable = getPageable(searchDto, PrescriptionSortKey.sortKeyMap);
+
+    final QPrescription qPrescription = QPrescription.prescription;
+    final QAppointment ap = new QAppointment("ap");
+    final QTicket t = new QTicket("t");
+    final QPrescription co = new QPrescription("co");
+    final QPrescription rf = new QPrescription("rf");
+    final QPrescriptionDentalTreatmentPlan pdtp = new QPrescriptionDentalTreatmentPlan("pdtp");
+    final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Prescription.class));
+
+    var prescriptionList = querydsl.applySorting(pageable.getSort(), query)
+            .from(qPrescription)
+            .leftJoin(qPrescription.appointment, ap).fetchJoin()
+            .leftJoin(ap.ticket, t).fetchJoin()
+            //.leftJoin(qPrescription.prescriptionContinue, co).fetchJoin()
+            //.leftJoin(qPrescription.referredPrescription, rf).fetchJoin()
+            .leftJoin(qPrescription.prescriptionDentalTreatmentPlanList, pdtp).fetchJoin()
+            .where(predicate)
+            .where(pdtp.id.isNotNull())
+            .limit(pageable.getPageSize())
+            .offset(pageable.getOffset())
+            .fetch();
+
+    List<PrescriptionDto> resultList = prescriptionList.stream()
+            .map(prescription -> mapPrescriptionWithDentalTreatmentPlanDto(prescription))
+            .collect(Collectors.toList());
+
+    return new PageImpl<>(resultList, pageable, query.fetchCount());
+  }
+
+  public Page<PrescriptionDto> searchPrescriptionDentalTreatmentPlanList(PrescriptionSearchDto searchDto) {
+    Predicate predicate = getPrescriptionPredicate(searchDto);
+
+    final QPrescription qPrescription = QPrescription.prescription;
+    final QAppointment ap = new QAppointment("ap");
+    final QTicket t = new QTicket("t");
+    final QPrescription co = new QPrescription("co");
+    final QPrescription rf = new QPrescription("rf");
+    final QPrescriptionDentalTreatmentPlan pdtp = new QPrescriptionDentalTreatmentPlan("pdtp");
+    final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
+
+    var prescriptionList = query.from(qPrescription)
             .leftJoin(qPrescription.appointment, ap).fetchJoin()
             .leftJoin(ap.ticket, t).fetchJoin()
 //        .leftJoin(qPrescription.prescriptionContinue, co).fetchJoin()
 //        .leftJoin(qPrescription.referredPrescription, rf).fetchJoin()
             .leftJoin(qPrescription.prescriptionDentalTreatmentPlanList, pdtp).fetchJoin()
             .where(predicate)
-            .where(pdcf.id.isNotNull())
+            .where(pdtp.id.isNotNull())
             .fetch();
 
-    List<PrescriptionDto> resultList = prescriptionWithDentalClinicalFindingList.stream()
-            .map(prescription -> mapPrescriptionWithDentalDto(prescription))
+    List<PrescriptionDto> resultList = prescriptionList.stream()
+            .map(prescription -> mapPrescriptionWithDentalTreatmentPlanDto(prescription))
             .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
   }
-
-//  public Page<PrescriptionDto> searchPrescriptionDentalTreatmentPlanPage(PrescriptionSearchDto searchDto) {
-//    Predicate predicate = getPrescriptionPredicate(searchDto);
-//    Pageable pageable = getPageable(searchDto, PrescriptionSortKey.sortKeyMap);
-//
-//    final QPrescription qPrescription = QPrescription.prescription;
-//    final QAppointment ap = new QAppointment("ap");
-//    final QTicket t = new QTicket("t");
-//    final QPrescription co = new QPrescription("co");
-//    final QPrescription rf = new QPrescription("rf");
-//    final QPrescriptionDentalTreatmentPlan pdtp = new QPrescriptionDentalTreatmentPlan("pdtp");
-//    final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
-//    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Prescription.class));
-//
-//    var prescriptionList = querydsl.applySorting(pageable.getSort(), query)
-//            .from(qPrescription)
-//            .leftJoin(qPrescription.appointment, ap).fetchJoin()
-//            .leftJoin(ap.ticket, t).fetchJoin()
-//            //.leftJoin(qPrescription.prescriptionContinue, co).fetchJoin()
-//            //.leftJoin(qPrescription.referredPrescription, rf).fetchJoin()
-//            .leftJoin(qPrescription.prescriptionDentalTreatmentPlanList, pdtp).fetchJoin()
-//            .where(predicate)
-//            .where(pdtp.id.isNotNull())
-//            .limit(pageable.getPageSize())
-//            .offset(pageable.getOffset())
-//            .fetch();
-//
-//    List<PrescriptionDto> resultList = prescriptionList.stream()
-//            .map(prescription -> mapPrescriptionWithDentalTreatmentPlanDto(prescription))
-//            .collect(Collectors.toList());
-//
-//    return new PageImpl<>(resultList, pageable, query.fetchCount());
-//  }
-//
-//  public Page<PrescriptionDto> searchPrescriptionDentalTreatmentPlanList(PrescriptionSearchDto searchDto) {
-//    Predicate predicate = getPrescriptionPredicate(searchDto);
-//
-//    final QPrescription qPrescription = QPrescription.prescription;
-//    final QAppointment ap = new QAppointment("ap");
-//    final QTicket t = new QTicket("t");
-//    final QPrescription co = new QPrescription("co");
-//    final QPrescription rf = new QPrescription("rf");
-//    final QPrescriptionDentalTreatmentPlan pdtp = new QPrescriptionDentalTreatmentPlan("pdtp");
-//    final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
-//
-//    var prescriptionList = query.from(qPrescription)
-//            .leftJoin(qPrescription.appointment, ap).fetchJoin()
-//            .leftJoin(ap.ticket, t).fetchJoin()
-////        .leftJoin(qPrescription.prescriptionContinue, co).fetchJoin()
-////        .leftJoin(qPrescription.referredPrescription, rf).fetchJoin()
-//            .leftJoin(qPrescription.prescriptionDentalTreatmentPlanList, pdtp).fetchJoin()
-//            .where(predicate)
-//            .where(pdtp.id.isNotNull())
-//            .fetch();
-//
-//    List<PrescriptionDto> resultList = prescriptionList.stream()
-//            .map(prescription -> mapPrescriptionWithDentalTreatmentPlanDto(prescription))
-//            .collect(Collectors.toList());
-//
-//    return new PageImpl<>(resultList);
-//  }
 
   private String generateNcId(String prefix) {
     //todo: need to implement with distributed lock

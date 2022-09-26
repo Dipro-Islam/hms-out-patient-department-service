@@ -871,8 +871,8 @@ Authorization: Bearer {{access_token}}
   ]
 }
 
-### search-with-dental
-POST http://localhost:9015/api/v1/opd/prescription/search-with-dental
+### search-with-dental-clinical-finding
+POST http://localhost:9015/api/v1/opd/prescription/search-with-dental-clinical-finding
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 

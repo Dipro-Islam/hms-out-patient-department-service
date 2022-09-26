@@ -131,14 +131,14 @@ public class PrescriptionController {
     }
   }
 
-  @PostMapping("/search-with-dental")
+  @PostMapping("/search-with-dental-clinical-finding")
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionDentalClinicalFinding(@RequestBody PrescriptionSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
-        return responseFactory.getResponse(prescriptionService.searchPrescriptionDentalPage(searchDto));
+        return responseFactory.getResponse(prescriptionService.searchPrescriptionDentalClinicalFindingPage(searchDto));
       } else {
-        return responseFactory.getResponse(prescriptionService.searchPrescriptionDentalList(searchDto));
+        return responseFactory.getResponse(prescriptionService.searchPrescriptionDentalClinicalFindingList(searchDto));
       }
 
     } catch (Exception e) {
@@ -147,19 +147,19 @@ public class PrescriptionController {
     }
   }
 
-//  @PostMapping("/search-with-dental-treatment-plan")
-//  @PreAuthorize("hasAnyRole('system-admin')")
-//  public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionDentalTreatmentPlan(@RequestBody PrescriptionSearchDto searchDto) {
-//    try {
-//      if (Objects.nonNull(searchDto.getPage())) {
-//        return responseFactory.getResponse(prescriptionService.searchPrescriptionDentalTreatmentPlanPage(searchDto));
-//      } else {
-//        return responseFactory.getResponse(prescriptionService.searchPrescriptionDentalTreatmentPlanList(searchDto));
-//      }
-//
-//    } catch (Exception e) {
-//      log.error("Error in getting all prescription with dental treatment plan {}", e.getMessage());
-//      return responseFactory.errorResponse("Error");
-//    }
-//  }
+  @PostMapping("/search-with-dental-treatment-plan")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionDentalTreatmentPlan(@RequestBody PrescriptionSearchDto searchDto) {
+    try {
+      if (Objects.nonNull(searchDto.getPage())) {
+        return responseFactory.getResponse(prescriptionService.searchPrescriptionDentalTreatmentPlanPage(searchDto));
+      } else {
+        return responseFactory.getResponse(prescriptionService.searchPrescriptionDentalTreatmentPlanList(searchDto));
+      }
+
+    } catch (Exception e) {
+      log.error("Error in getting all prescription with dental treatment plan {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
 }
