@@ -7,7 +7,7 @@ import co.egen.somch.opd.entity.Prescription;
 import java.util.Objects;
 
 import static co.egen.somch.opd.service.transform.AppointmentTransform.prepareAppointmentDto;
-import static co.egen.somch.opd.service.transform.PrescriptionDentalClinicalFindingTransform.mapPrescriptionDentalClinicalFindingDtoList;
+//import static co.egen.somch.opd.service.transform.PrescriptionDentalClinicalFindingTransform.mapPrescriptionDentalClinicalFindingDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionDentalTreatmentPlanTransform.mapPrescriptionDentalTreatmentPlanDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionEyeTransform.mapPrescriptionEyeDto;
 
@@ -231,7 +231,8 @@ public class PrescriptionTransform {
             .isPoliceCase(prescription.getIsPoliceCase())
             .policeCaseNcId(prescription.getPoliceCaseNcId())
             .policeCaseReason(prescription.getPoliceCaseReason())
-            .prescriptionDentalClinicalFindingDtoList(mapPrescriptionDentalClinicalFindingDtoList(prescription.getPrescriptionDentalClinicalFindingList()))
+            //.prescriptionDentalClinicalFindingDtoList(mapPrescriptionDentalClinicalFindingDtoList(prescription.getPrescriptionDentalClinicalFindingList()))
+            .prescriptionDentalTreatmentPlanDtoList(mapPrescriptionDentalTreatmentPlanDtoList(prescription.getPrescriptionDentalTreatmentPlanList()))
             .createdDate(prescription.getCreatedDate())
             .lastModifiedDate(prescription.getLastModifiedDate())
             .build();
