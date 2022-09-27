@@ -5,8 +5,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "searchTerm": "Typ",
-  "lookupEnumKeyList": ["ICD10"]
+  "searchTerm": "",
+  "lookupEnumKeyList": ["TOOTH"]
 }
 
 ### through gateway
