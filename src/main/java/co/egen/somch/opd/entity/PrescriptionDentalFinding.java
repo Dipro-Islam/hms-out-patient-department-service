@@ -6,25 +6,25 @@ import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
+import java.util.List;
 
 @Entity
-@Table(name = "opd_prescription_dental_clinical_finding")
+@Table(name = "opd_prescription_dental_finding")
 @Setter
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 @Accessors(chain = true)
-public class PrescriptionDentalClinicalFinding extends Auditable {
+public class PrescriptionDentalFinding extends Auditable {
 
   @Id
   @GeneratedValue(generator = "uuid")
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_dental_clinical_finding_prescription_id"))
+  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_dental_finding_prescription_id"))
   private Prescription prescription;
 
   @Column(name = "prescription_id", insertable = false, updatable = false)
@@ -43,9 +43,6 @@ public class PrescriptionDentalClinicalFinding extends Auditable {
   @Column(name = "teeth_nc_id")
   private String teethNcId;
 
-  @Column(name = "clinical_finding_id")
-  private String clinicalFindingId;
-  @Column(name = "clinical_finding_name")
-  private String clinicalFindingName;
-
+  @OneToMany(mappedBy = "prescriptionDentalFinding", fetch = FetchType.LAZY)
+  private List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailList;
 }

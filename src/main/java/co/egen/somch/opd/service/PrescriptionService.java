@@ -329,7 +329,7 @@ public class PrescriptionService {
     final QTicket t = new QTicket("t");
     final QPrescription co = new QPrescription("co");
     final QPrescription rf = new QPrescription("rf");
-    final QPrescriptionDentalClinicalFinding pdcf = new QPrescriptionDentalClinicalFinding("pdcf");
+    final QPrescriptionDentalFinding pdcf = new QPrescriptionDentalFinding("pdcf");
     final QPrescriptionDentalTreatmentPlan pdtp = new QPrescriptionDentalTreatmentPlan("pdtp");
     final JPAQuery<Prescription> queryFinding = new JPAQuery<>(entityManager);
     final JPAQuery<Prescription> queryTreatment = new JPAQuery<>(entityManager);
@@ -341,7 +341,7 @@ public class PrescriptionService {
             .leftJoin(ap.ticket, t).fetchJoin()
             //.leftJoin(qPrescription.prescriptionContinue, co).fetchJoin()
             //.leftJoin(qPrescription.referredPrescription, rf).fetchJoin()
-            .leftJoin(qPrescription.prescriptionDentalClinicalFindingList, pdcf).fetchJoin()
+            //.leftJoin(qPrescription.prescriptionDentalClinicalFindingList, pdcf).fetchJoin()
             .where(predicate)
             .where(pdcf.id.isNotNull())
             .limit(pageable.getPageSize())
@@ -379,7 +379,7 @@ public class PrescriptionService {
     final QTicket t = new QTicket("t");
     final QPrescription co = new QPrescription("co");
     final QPrescription rf = new QPrescription("rf");
-    final QPrescriptionDentalClinicalFinding pdcf = new QPrescriptionDentalClinicalFinding("pdcf");
+    final QPrescriptionDentalFinding pdcf = new QPrescriptionDentalFinding("pdcf");
     final QPrescriptionDentalTreatmentPlan pdtp = new QPrescriptionDentalTreatmentPlan("pdtp");
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
 
@@ -388,7 +388,7 @@ public class PrescriptionService {
             .leftJoin(ap.ticket, t).fetchJoin()
 //        .leftJoin(qPrescription.prescriptionContinue, co).fetchJoin()
 //        .leftJoin(qPrescription.referredPrescription, rf).fetchJoin()
-            .leftJoin(qPrescription.prescriptionDentalClinicalFindingList, pdcf).fetchJoin()
+            //.leftJoin(qPrescription.prescriptionDentalClinicalFindingList, pdcf).fetchJoin()
             .where(predicate)
             .where(pdcf.id.isNotNull())
             .fetch();
@@ -546,8 +546,8 @@ public class PrescriptionService {
     if (Objects.nonNull(prescriptionDto.getPrescriptionEyeDto())) {
       prescriptionEyeService.savePrescriptionEye(prescription, prescriptionDto.getPrescriptionEyeDto());
     }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalClinicalFindingDtoList())) {
-      prescriptionDentalClinicalFindingService.savePrescriptionDentalClinicalFinding(prescription, prescriptionDto.getPrescriptionDentalClinicalFindingDtoList());
+    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalFindingDtoList())) {
+      //prescriptionDentalClinicalFindingService.savePrescriptionDentalClinicalFinding(prescription, prescriptionDto.getPrescriptionDentalClinicalFindingDtoList());
     }
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList())) {
       prescriptionDentalTreatmentPlanService.savePrescriptionDentalTreatmentPlan(prescription, prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList());
@@ -571,8 +571,8 @@ public class PrescriptionService {
     if (Objects.nonNull(prescriptionDto.getPrescriptionEyeDto())) {
       prescriptionEyeService.updatePrescriptionEye(prescription, prescriptionDto.getPrescriptionEyeDto());
     }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalClinicalFindingDtoList())) {
-      prescriptionDentalClinicalFindingService.updatePrescriptionDentalClinicalFinding(prescription, prescriptionDto.getPrescriptionDentalClinicalFindingDtoList());
+    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalFindingDtoList())) {
+      //prescriptionDentalClinicalFindingService.updatePrescriptionDentalClinicalFinding(prescription, prescriptionDto.getPrescriptionDentalClinicalFindingDtoList());
     }
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList())) {
       prescriptionDentalTreatmentPlanService.updatePrescriptionDentalTreatmentPlan(prescription, prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList());
@@ -594,8 +594,8 @@ public class PrescriptionService {
     if (Objects.nonNull(prescription.getPrescriptionEye())) {
       prescriptionDto.setPrescriptionEyeDto(prescriptionEyeService.getPrescriptionEyeById(prescriptionId));
     }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalClinicalFindingDtoList())) {
-      prescriptionDto.setPrescriptionDentalClinicalFindingDtoList(prescriptionDentalClinicalFindingService.prescriptionDentalClinicalFindingDtoListByPrescriptionId(prescriptionId));
+    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalFindingDtoList())) {
+      //prescriptionDto.setPrescriptionDentalClinicalFindingDtoList(prescriptionDentalClinicalFindingService.prescriptionDentalClinicalFindingDtoListByPrescriptionId(prescriptionId));
     }
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList())) {
       prescriptionDto.setPrescriptionDentalTreatmentPlanDtoList(prescriptionDentalTreatmentPlanService.prescriptionDentalTreatmentPlanDtoListByPrescriptionId(prescriptionId));
