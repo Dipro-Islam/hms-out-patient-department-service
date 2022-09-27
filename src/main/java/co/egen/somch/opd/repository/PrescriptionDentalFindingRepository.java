@@ -4,5 +4,5 @@ import co.egen.somch.opd.entity.PrescriptionDentalFinding;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.querydsl.QuerydslPredicateExecutor;
 
-public interface PrescriptionDentalClinicalFindingRepository extends JpaRepository<PrescriptionDentalFinding, String>, QuerydslPredicateExecutor<PrescriptionDentalFinding> {
+public interface PrescriptionDentalFindingRepository extends JpaRepository<PrescriptionDentalFinding, String>, QuerydslPredicateExecutor<PrescriptionDentalFinding> {
 }

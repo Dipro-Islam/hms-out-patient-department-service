@@ -1,0 +1,63 @@
+package co.egen.somch.opd.service;
+
+import co.egen.somch.common.dto.opd_service.PrescriptionDentalFindingDetailDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionDentalFindingDto;
+import co.egen.somch.opd.entity.Prescription;
+import co.egen.somch.opd.entity.PrescriptionDentalFinding;
+import co.egen.somch.opd.entity.PrescriptionDentalFindingDetail;
+import co.egen.somch.opd.entity.QPrescriptionDentalFinding;
+import co.egen.somch.opd.repository.PrescriptionDentalFindingDetailRepository;
+import co.egen.somch.opd.repository.PrescriptionDentalFindingRepository;
+import com.querydsl.jpa.impl.JPAQuery;
+import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
+
+import javax.persistence.EntityManager;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
+
+import static co.egen.somch.opd.service.transform.PrescriptionDentalFindingDetailTransform.mapPrescriptionDentalFindingDetailList;
+import static co.egen.somch.opd.service.transform.PrescriptionDentalFindingTransform.*;
+
+@Service
+@AllArgsConstructor
+public class PrescriptionDentalFindingService {
+    private final PrescriptionDentalFindingRepository prescriptionDentalFindingRepository;
+    private final PrescriptionDentalFindingDetailService prescriptionDentalFindingDetailService;
+    private final EntityManager entityManager;
+
+    public void savePrescriptionDentalFinding(Prescription prescription, List<PrescriptionDentalFindingDto> prescriptionDentalFindingDtoList) {
+        if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionDentalFindingDtoList)) {
+            List<PrescriptionDentalFinding> prescriptionDentalFindingList = prescriptionDentalFindingRepository
+                    .saveAll(mapPrescriptionDentalFindingList(prescription, prescriptionDentalFindingDtoList));
+            prescriptionDentalFindingDetailService.savePrescriptionDentalFindingDetail(prescriptionDentalFindingList, prescriptionDentalFindingDtoList);
+        }
+    }
+
+    public void updatePrescriptionDentalFinding(Prescription prescription, List<PrescriptionDentalFindingDto> prescriptionDentalFindingDtoList) {
+        if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionDentalFindingDtoList)) {
+            List<PrescriptionDentalFinding> requestedPrescriptionAdviceList = prescriptionDentalFindingDtoList.stream()
+                    .map(prescriptionDentalFindingDto -> mapPrescriptionDentalFinding(prescription, prescriptionDentalFindingDto))
+                    .collect(Collectors.toList());
+            prescriptionDentalFindingRepository.saveAll(requestedPrescriptionAdviceList);
+        }
+    }
+
+    public List<PrescriptionDentalFindingDto> prescriptionDentalFindingDtoListByPrescriptionId(String prescriptionId) {
+        final QPrescriptionDentalFinding pdcf = QPrescriptionDentalFinding.prescriptionDentalFinding;
+        final JPAQuery<PrescriptionDentalFinding> query = new JPAQuery<>(entityManager);
+        var prescriptionDentalFindingList = query.from(pdcf)
+                .where(pdcf.enabled.eq(true)
+                        .and(pdcf.prescriptionId.eq(prescriptionId)))
+                .fetch();
+
+        if (!CollectionUtils.isEmpty(prescriptionDentalFindingList)) {
+            return mapPrescriptionDentalFindingDtoList(prescriptionDentalFindingList);
+        }
+        return Collections.EMPTY_LIST;
+    }
+}
