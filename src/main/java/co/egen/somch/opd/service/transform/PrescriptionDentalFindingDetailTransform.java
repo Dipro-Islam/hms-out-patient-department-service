@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDentalFindingDetailDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionDentalFindingDto;
 import co.egen.somch.opd.entity.PrescriptionDentalFinding;
 import co.egen.somch.opd.entity.PrescriptionDentalFindingDetail;
 
@@ -20,6 +21,22 @@ public class PrescriptionDentalFindingDetailTransform {
                 .prescriptionDentalFinding(prescriptionDentalFinding)
                 .clinicalFindingId(prescriptionDentalFindingDetailDto.getClinicalFindingId())
                 .clinicalFindingName(prescriptionDentalFindingDetailDto.getClinicalFindingName())
+                .build();
+    }
+
+    public static List<PrescriptionDentalFindingDetailDto> mapPrescriptionDentalFindingDetailDtoList(List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailList) {
+        return prescriptionDentalFindingDetailList.stream().map(prescriptionDentalFindingDetail -> mapPrescriptionDentalFindingDetailDto(prescriptionDentalFindingDetail)).collect(Collectors.toList());
+    }
+
+    public static PrescriptionDentalFindingDetailDto mapPrescriptionDentalFindingDetailDto(PrescriptionDentalFindingDetail prescriptionDentalFindingDetail) {
+        return PrescriptionDentalFindingDetailDto.builder()
+                .id(prescriptionDentalFindingDetail.getId())
+                .prescriptionDentalFindingId(prescriptionDentalFindingDetail.getPrescriptionDentalFindingId())
+                .clinicalFindingId(prescriptionDentalFindingDetail.getClinicalFindingId())
+                .clinicalFindingName(prescriptionDentalFindingDetail.getClinicalFindingName())
+                .enabled(prescriptionDentalFindingDetail.getEnabled())
+                .createdDate(prescriptionDentalFindingDetail.getCreatedDate())
+                .lastModifiedDate(prescriptionDentalFindingDetail.getLastModifiedDate())
                 .build();
     }
 }

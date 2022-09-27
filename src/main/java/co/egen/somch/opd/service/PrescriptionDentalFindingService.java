@@ -1,12 +1,10 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.dto.opd_service.PrescriptionDentalFindingDetailDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDentalFindingDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionDentalFinding;
 import co.egen.somch.opd.entity.PrescriptionDentalFindingDetail;
 import co.egen.somch.opd.entity.QPrescriptionDentalFinding;
-import co.egen.somch.opd.repository.PrescriptionDentalFindingDetailRepository;
 import co.egen.somch.opd.repository.PrescriptionDentalFindingRepository;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
@@ -16,11 +14,10 @@ import org.springframework.util.CollectionUtils;
 import javax.persistence.EntityManager;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.transform.PrescriptionDentalFindingDetailTransform.mapPrescriptionDentalFindingDetailList;
+import static co.egen.somch.opd.service.transform.PrescriptionDentalFindingDetailTransform.mapPrescriptionDentalFindingDetailDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionDentalFindingTransform.*;
 
 @Service
@@ -56,7 +53,13 @@ public class PrescriptionDentalFindingService {
                 .fetch();
 
         if (!CollectionUtils.isEmpty(prescriptionDentalFindingList)) {
-            return mapPrescriptionDentalFindingDtoList(prescriptionDentalFindingList);
+            List<PrescriptionDentalFindingDto> prescriptionDentalFindingDtoList = mapPrescriptionDentalFindingDtoList(prescriptionDentalFindingList);
+            for (PrescriptionDentalFindingDto prescriptionDentalFindingDto : prescriptionDentalFindingDtoList) {
+                List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailList = prescriptionDentalFindingDetailService
+                        .prescriptionDentalFindingDetailListByPrescriptionDentalFindingId(prescriptionDentalFindingDto.getId());
+                prescriptionDentalFindingDto.setPrescriptionDentalFindingDetailDtoList(mapPrescriptionDentalFindingDetailDtoList(prescriptionDentalFindingDetailList));
+            }
+            return prescriptionDentalFindingDtoList;
         }
         return Collections.EMPTY_LIST;
     }

@@ -3,6 +3,7 @@ package co.egen.somch.opd.service;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.enums.opd_service.PrescriptionStatus;
+import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
@@ -570,10 +571,8 @@ public class PrescriptionService {
     if (Objects.nonNull(prescription.getPrescriptionEye())) {
       prescriptionDto.setPrescriptionEyeDto(prescriptionEyeService.getPrescriptionEyeById(prescriptionId));
     }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalFindingDtoList())) {
+    if (PrescriptionType.OPD_DENTAL.equals(prescription.getPrescriptionTypeKey())) {
       prescriptionDto.setPrescriptionDentalFindingDtoList(prescriptionDentalFindingService.prescriptionDentalFindingDtoListByPrescriptionId(prescriptionId));
-    }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList())) {
       prescriptionDto.setPrescriptionDentalTreatmentPlanDtoList(prescriptionDentalTreatmentPlanService.prescriptionDentalTreatmentPlanDtoListByPrescriptionId(prescriptionId));
     }
     return prescriptionDto;

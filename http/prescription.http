@@ -919,8 +919,8 @@ Authorization: Bearer {{access_token}}
   "departmentName": "Medicine",
   "roomId": "a07cb518-ee76-488b-a370-29d158a7b8ea",
   "roomName": "R -301 A",
-  "prescriptionTypeKey": "OPD_EYE",
-  "prescriptionTypeValue": "opd eye",
+  "prescriptionTypeKey": "OPD_DENTAL",
+  "prescriptionTypeValue": "opd dental",
   "isPoliceCase": false,
   "prescriptionDentalFindingDtoList":[
     {
@@ -939,4 +939,14 @@ Authorization: Bearer {{access_token}}
       ]
     }
   ]
+}
+
+
+###
+POST http://localhost:9009/api/v1/opd/prescription/findOne
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "prescriptionId": "c8761fdf-19b9-44cb-ad67-151d32cdf25b"
 }
