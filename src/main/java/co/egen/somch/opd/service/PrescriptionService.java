@@ -3,6 +3,7 @@ package co.egen.somch.opd.service;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.enums.opd_service.PrescriptionStatus;
+import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
@@ -67,7 +68,7 @@ public class PrescriptionService {
   private final PrescriptionProcedureService prescriptionProcedureService;
   private final PrescriptionMedicationService prescriptionMedicationService;
   private final PrescriptionEyeService prescriptionEyeService;
-  private final PrescriptionDentalClinicalFindingService prescriptionDentalClinicalFindingService;
+  private final PrescriptionDentalFindingService prescriptionDentalFindingService;
   private final PrescriptionDentalTreatmentPlanService prescriptionDentalTreatmentPlanService;
   private final CurrentEmployeeProvider currentEmployeeProvider;
 
@@ -523,7 +524,7 @@ public class PrescriptionService {
       prescriptionEyeService.savePrescriptionEye(prescription, prescriptionDto.getPrescriptionEyeDto());
     }
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalFindingDtoList())) {
-      //prescriptionDentalClinicalFindingService.savePrescriptionDentalClinicalFinding(prescription, prescriptionDto.getPrescriptionDentalClinicalFindingDtoList());
+      prescriptionDentalFindingService.savePrescriptionDentalFinding(prescription, prescriptionDto.getPrescriptionDentalFindingDtoList());
     }
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList())) {
       prescriptionDentalTreatmentPlanService.savePrescriptionDentalTreatmentPlan(prescription, prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList());
@@ -548,7 +549,7 @@ public class PrescriptionService {
       prescriptionEyeService.updatePrescriptionEye(prescription, prescriptionDto.getPrescriptionEyeDto());
     }
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalFindingDtoList())) {
-      //prescriptionDentalClinicalFindingService.updatePrescriptionDentalClinicalFinding(prescription, prescriptionDto.getPrescriptionDentalClinicalFindingDtoList());
+      prescriptionDentalFindingService.updatePrescriptionDentalFinding(prescription, prescriptionDto.getPrescriptionDentalFindingDtoList());
     }
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList())) {
       prescriptionDentalTreatmentPlanService.updatePrescriptionDentalTreatmentPlan(prescription, prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList());
@@ -570,10 +571,8 @@ public class PrescriptionService {
     if (Objects.nonNull(prescription.getPrescriptionEye())) {
       prescriptionDto.setPrescriptionEyeDto(prescriptionEyeService.getPrescriptionEyeById(prescriptionId));
     }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalFindingDtoList())) {
-      //prescriptionDto.setPrescriptionDentalClinicalFindingDtoList(prescriptionDentalClinicalFindingService.prescriptionDentalClinicalFindingDtoListByPrescriptionId(prescriptionId));
-    }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList())) {
+    if (PrescriptionType.OPD_DENTAL.equals(prescription.getPrescriptionTypeKey())) {
+      prescriptionDto.setPrescriptionDentalFindingDtoList(prescriptionDentalFindingService.prescriptionDentalFindingDtoListByPrescriptionId(prescriptionId));
       prescriptionDto.setPrescriptionDentalTreatmentPlanDtoList(prescriptionDentalTreatmentPlanService.prescriptionDentalTreatmentPlanDtoListByPrescriptionId(prescriptionId));
     }
     return prescriptionDto;
