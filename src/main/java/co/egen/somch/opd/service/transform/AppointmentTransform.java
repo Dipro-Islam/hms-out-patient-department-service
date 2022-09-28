@@ -9,6 +9,7 @@ import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.common.dto.opd_service.TicketDto;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Ticket;
+import org.apache.commons.lang3.StringUtils;
 
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;
@@ -20,6 +21,8 @@ import static co.egen.somch.common.utill.DateUtility.today;
 
 
 public class AppointmentTransform {
+
+  private static final String DATE_FORMAT = "dd/MM/yyyy";
 
     public static AppointmentResponse prepareAppointmentResponse(
             Appointment appointment,
@@ -128,12 +131,12 @@ public class AppointmentTransform {
         return AppointmentSerialSlipDto.builder()
                 .patientRegId(appointmentResponse.getPatientRegId())
                 .patientName(appointmentResponse.getPatientName())
-                .appointmentDate(DateTimeFormatter.ofPattern("dd-MM-yyyy")
+                .appointmentDate(DateTimeFormatter.ofPattern(DATE_FORMAT)
                         .format(appointmentResponse.getAppointmentDate()))
                 .age(getAge(getDate(appointmentResponse.getDob()), today(), AGE_SHORT_FORMATTER))
                 .departmentName(appointmentResponse.getDepartmentName())
                 .roomName(appointmentResponse.getRoomName())
-                .serialNo(String.valueOf(appointmentResponse.getSerialNo()))
+                .serialNo(StringUtils.leftPad(""+appointmentResponse.getSerialNo(), 2, '0'))
                 .build();
     }
 
