@@ -130,7 +130,9 @@ public class PrescriptionReportService {
           vitalResponseList.add(vitalResponse);
         });
     params.put("vitalList", new JRBeanCollectionDataSource(vitalResponseList));
+
     params.put("allergyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAllergyDtoList()));
+
     params.put("chiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList().stream()
         .map(prescriptionChiefComplaintDto -> {
           prescriptionChiefComplaintDto.setChiefComplaint(capitalizeSentenceCase(prescriptionChiefComplaintDto.getChiefComplaint()));
@@ -141,6 +143,7 @@ public class PrescriptionReportService {
           }
           return prescriptionChiefComplaintDto;
         }).collect(Collectors.toList())));
+
     params.put("chronicDiseaseList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChronicDiseaseDtoList().stream()
         .map(prescriptionChronicDiseaseDto -> {
               prescriptionChronicDiseaseDto.setChronicDiseaseName(capitalizeSentenceCase(prescriptionChronicDiseaseDto.getChronicDiseaseName()));
@@ -152,21 +155,26 @@ public class PrescriptionReportService {
               return prescriptionChronicDiseaseDto;
             }
         ).collect(Collectors.toList())));
+
     params.put("diagnosisList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionDiagnosisDtoList()));
-    //todo add radiology or pathology
+
     params.put("investigationPathologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
-        .filter(prescriptionInvestigationDto -> prescriptionInvestigationDto.getInvestigationFindingNote() == null)
+        .filter(prescriptionInvestigationDto -> (prescriptionInvestigationDto.getInvestigationFindingNote() == null) &&
+                (prescriptionInvestigationDto.getDepartmentType().equals("Pathology")))
         .collect(Collectors.toList())));
-//        params.put("investigationRadiologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
-//            .filter(prescriptionInvestigationDto -> prescriptionInvestigationDto.getInvestigationFindingNote() == null)
-//            .collect(Collectors.toList())));
-    params.put("investigationRadiologyList", null);
+
+    params.put("investigationRadiologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+            .filter(prescriptionInvestigationDto -> (prescriptionInvestigationDto.getInvestigationFindingNote() == null) &&
+            (prescriptionInvestigationDto.getDepartmentType().equals("Radiology")))
+            .collect(Collectors.toList())));
+
     params.put("investigationFindingsList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
         .filter(prescriptionInvestigationDto -> prescriptionInvestigationDto.getInvestigationFindingNote() != null)
         .map(prescriptionInvestigationDto -> {
           prescriptionInvestigationDto.setInvestigationFindingNote(prescriptionInvestigationDto.getInvestigationName() + " " + prescriptionInvestigationDto.getInvestigationFindingNote());
           return prescriptionInvestigationDto;
         }).collect(Collectors.toList())));
+
     params.put("pastHistoryList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionPastHistoryDtoList().stream()
         .map(prescriptionPastHistoryDto -> {
           prescriptionPastHistoryDto.setPastHistory(capitalizeSentenceCase(prescriptionPastHistoryDto.getPastHistory()));
@@ -177,6 +185,7 @@ public class PrescriptionReportService {
           }
           return prescriptionPastHistoryDto;
         }).collect(Collectors.toList())));
+
     params.put("procedureList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionProcedureDtoList()));
 
     List<ResponseMedicationDose> medicationDoseList = new ArrayList<>();
@@ -359,7 +368,7 @@ public class PrescriptionReportService {
         sb.append("Pulse: ").append(vitalOpt.get().getPulse());
       }
       if (Objects.nonNull(vitalOpt.get().getPulseType().getValue())) {
-        sb.append(" bpm: ").append(vitalOpt.get().getPulseType().getValue()).append(" kg/m\u00B2");
+        sb.append(" bpm: ").append(vitalOpt.get().getPulseType().getValue());
       }
       if (Objects.nonNull(vitalOpt.get().getBloodPressureSys())) {
         sb.append(", BP: ").append(vitalOpt.get().getBloodPressureSys().intValue());
@@ -386,7 +395,7 @@ public class PrescriptionReportService {
         sb2.append(", WT: ").append(vitalOpt.get().getWeight()).append(" kg");
       }
       if (Objects.nonNull(vitalOpt.get().getBmi()) && !vitalOpt.get().getBmi().isNaN()) {
-        sb2.append(", BMI: ").append(df.format(vitalOpt.get().getBmi()));
+        sb2.append(", BMI: ").append(df.format(vitalOpt.get().getBmi())).append(" kg/m\u00B2");
       }
       return Map.of("part1", sb.toString(), "part2", sb2.toString());
     }
