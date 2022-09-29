@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="opd_department_serial_slip_bn" pageWidth="295" pageHeight="300" whenNoDataType="BlankPage" columnWidth="275" leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10" uuid="ab6f71e8-8385-4e36-8c57-cd557152dc0c">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="opd_department_serial_slip_bn" pageWidth="295" pageHeight="300" whenNoDataType="BlankPage" columnWidth="285" leftMargin="5" rightMargin="5" topMargin="5" bottomMargin="5" uuid="ab6f71e8-8385-4e36-8c57-cd557152dc0c">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
 	<style name="barcode" hTextAlign="Center" hImageAlign="Center" vImageAlign="Middle"/>
 	<parameter name="preparedAt" class="java.lang.String"/>
 	<parameter name="eGenerationLogo" class="java.lang.Object"/>
@@ -20,9 +29,10 @@
 	<pageHeader>
 		<band height="92">
 			<staticText>
-				<reportElement positionType="Float" x="0" y="0" width="258" height="20" uuid="d8b31862-8ee1-4771-a569-17e168e55fa0">
+				<reportElement positionType="Float" x="0" y="0" width="285" height="20" uuid="d8b31862-8ee1-4771-a569-17e168e55fa0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -55,7 +65,7 @@
 				<text><![CDATA[বহির্বিভাগীয় সিরিয়াল স্লিপ]]></text>
 			</staticText>
 			<frame>
-				<reportElement x="195" y="14" width="76" height="70" uuid="4ff43293-e154-4a9c-8727-b74735bca669">
+				<reportElement x="208" y="14" width="76" height="70" uuid="4ff43293-e154-4a9c-8727-b74735bca669">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<ellipse>
@@ -78,26 +88,17 @@
 				<textField>
 					<reportElement x="13" y="10" width="50" height="50" forecolor="#080808" backcolor="#FFFFFF" uuid="7ca0f8e2-1f9c-4232-b7c5-6833b69ceb4f"/>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font size="16" isBold="true"/>
+						<font fontName="SansSerif" size="16" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{serialNo}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<componentElement>
-				<reportElement positionType="Float" x="2" y="41" width="150" height="30" uuid="8c4e4f44-a399-4ec0-ae8e-3e9854c523e6">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<jr:Code128 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" moduleWidth="1.0" textPosition="none" quietZone="1.0" verticalQuietZone="1.0">
+				<reportElement x="0" y="40" width="215" height="30" isPrintWhenDetailOverflows="true" uuid="492a6ebe-e4af-4647-a19c-42cf3b448fab"/>
+				<jr:Code128 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" moduleWidth="1.2" textPosition="none" quietZone="4.0" verticalQuietZone="1.0">
 					<jr:codeExpression><![CDATA[$F{patientRegId}]]></jr:codeExpression>
 				</jr:Code128>
 			</componentElement>
-			<textField>
-				<reportElement x="25" y="70" width="100" height="20" uuid="a9d25ec9-aa29-4584-94a9-07482fbd41b8">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textFieldExpression><![CDATA[$F{patientRegId}]]></textFieldExpression>
-			</textField>
 		</band>
 	</pageHeader>
 	<detail>
@@ -323,6 +324,14 @@
 						<font fontName="SansSerif" size="10"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{appointmentDate}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="38" y="-26" width="100" height="20" uuid="a9d25ec9-aa29-4584-94a9-07482fbd41b8">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					</reportElement>
+					<textFieldExpression><![CDATA[$F{patientRegId}]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>
