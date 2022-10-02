@@ -1,0 +1,99 @@
+package co.egen.somch.opd.entity;
+
+import co.egen.somch.common.enums.opd_service.ReferredType;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.*;
+import lombok.experimental.Accessors;
+import org.hibernate.annotations.GenericGenerator;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import javax.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "opd_referred_patient")
+@Setter
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Accessors(chain = true)
+public class ReferredPatient extends Auditable {
+
+  @Id
+  @GeneratedValue(generator = "uuid")
+  @GenericGenerator(name = "uuid", strategy = "uuid2")
+  private String id;
+
+  @Column(name = "referred_date")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime referredDate;
+
+  @Column(name = "referred_by_id")
+  private String referredById;
+
+  @Column(name = "referred_by_name")
+  private String referredByName;
+
+  @Column(name = "from_department_id")
+  private String fromDepartmentId;
+
+  @Column(name = "from_department_name")
+  private String fromDepartmentName;
+
+  @Column(name = "patient_id")
+  private String patientId;
+
+  @Column(name = "patient_reg_id")
+  private String patientRegId;
+
+  @Column(name = "patient_name")
+  private String patientName;
+
+  @Column(name = "to_department_id")
+  private String toDepartmentId;
+
+  @Column(name = "to_department_name")
+  private String toDepartmentName;
+
+  @Column(name = "referred_to_id")
+  private String referredToId;
+
+  @Column(name = "referred_to_name")
+  private String referredToName;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_referred_patient_prescription_id"))
+  private Prescription prescription;
+
+  @Column(name = "referred_prescription_id", insertable = false, updatable = false)
+  private String prescriptionId;
+
+  @Column(name = "prescription_nc_id")
+  private String prescriptionNcId;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "appointment_id", foreignKey = @ForeignKey(name = "fk_opd_referred_patient_appointment_id"))
+  private Appointment appointment;
+
+  @Column(name = "appointment_id", insertable = false, updatable = false)
+  private String appointmentId;
+
+  @Column(name = "appointment_nc_id")
+  private String appointmentNcId;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "ticket_id", foreignKey = @ForeignKey(name = "fk_opd_referred_patient_ticket_id"))
+  private Ticket ticket;
+
+  @Column(name = "ticket_id", insertable = false, updatable = false)
+  private String ticketId;
+
+  @Column(name = "ticket_nc_id")
+  private String ticketNcId;
+
+  @Column(name = "referred_type", nullable = false)
+  @Enumerated(EnumType.STRING)
+  private ReferredType referredType;
+}

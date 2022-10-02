@@ -95,6 +95,7 @@ public class Appointment extends Auditable {
   @OneToMany(mappedBy = "appointment", fetch = FetchType.LAZY)
   private List<Prescription> prescriptionList;
 
-
+  @OneToMany(mappedBy = "appointment", fetch = FetchType.LAZY)
+  private List<ReferredPatient> referredPatientList;
 
 }
