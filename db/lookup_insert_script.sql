@@ -670,8 +670,15 @@ insert into opd_lookup_detail(id, name,opd_lookup_detail_nc_id, enabled, lookup_
 
 
 
+insert into opd_lookup_detail(id, name,  lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
+('690','Unifocal','GLASS_TYPE','Glass type', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('691','Plastic','GLASS_TYPE','Glass type', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('692','Metal','GLASS_TYPE','Glass type', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
 
 
+insert into opd_lookup_detail(id, name,  lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
+('693','Constant use','USAGE_TYPE','Usage type', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('694','For reading/hear work only','USAGE_TYPE','Usage type', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
 
 
 
