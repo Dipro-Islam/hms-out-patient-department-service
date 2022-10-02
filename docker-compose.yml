@@ -1,10 +1,24 @@
 version: "3"
 
 services:
-  opd-service-1:
+  opd-service-dev-1:
     image: shaiful365/opd-service-0.0.1
-    container_name: opd-service-1
+    container_name: opd-service-dev-1
+    profiles:
+      - "dev"
     ports :
       - '9015:9015'
+    environment:
+      - JAVA_TOOL_OPTIONS= "-Dspring.profiles.active=dev"
+
+  opd-service-qa-1:
+    image: shaiful365/opd-service-0.0.1
+    container_name: opd-service-qa-1
+    profiles:
+      - "qa"
+    ports:
+      - '9015:9015'
+    environment:
+      - JAVA_TOOL_OPTIONS= "-Dspring.profiles.active=qa"
 
 # docker-compose -f docker-compose.yml up -d
