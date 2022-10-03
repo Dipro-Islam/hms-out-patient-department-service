@@ -14,8 +14,10 @@ import javax.persistence.Id;
 import javax.persistence.Table;
 
 /**
- *  all fist column will be the opd service lookup detail value
- *  all second column will be the other service lookup detail value
+ *  1. all fist column will be the opd service lookup detail value
+ *  and all second column will be the other service lookup detail value
+ *
+ *  2. 2nd column should consider as one and 1st column as many (one to many will be 2nd column to 1st column)
  *  */
 
 @Entity

@@ -435,24 +435,24 @@ public class PrescriptionEye extends Auditable {
   @Column(name = "right_ophthal_crystalline_lens_other")
   private String rightOphthalCrystallineLensOther;
 
-  @Column(name = "right_ophthal_direct_id")
-  private String rightOphthalDirectId;
-  @Column(name = "right_ophthal_direct_name")
-  private String rightOphthalDirectName;
-  @Column(name = "right_ophthal_direct_value1_id")
-  private String rightOphthalDirectValue1Id;
-  @Column(name = "right_ophthal_direct_value1_name")
-  private String rightOphthalDirectValue1Name;
-  @Column(name = "right_ophthal_direct_value1_other")
-  private String rightOphthalDirectValue1Other;
-  @Column(name = "right_ophthal_direct_value2_id")
-  private String rightOphthalDirectValue2Id;
-  @Column(name = "right_ophthal_direct_value2_name")
-  private String rightOphthalDirectValue2Name;
-  @Column(name = "right_ophthal_direct_value3_id")
-  private String rightOphthalDirectValue3Id;
-  @Column(name = "right_ophthal_direct_value3_name")
-  private String rightOphthalDirectValue3Name;
+  @Column(name = "right_ophthalmoscopy_id")
+  private String rightOphthalmoscopyId;
+  @Column(name = "right_ophthalmoscopy_name")
+  private String rightOphthalmoscopyName;
+  @Column(name = "right_ophthalmoscopy_value1_id")
+  private String rightOphthalmoscopyValue1Id;
+  @Column(name = "right_ophthalmoscopy_value1_name")
+  private String rightOphthalmoscopyValue1Name;
+  @Column(name = "right_ophthalmoscopy_value1_other")
+  private String rightOphthalmoscopyValue1Other;
+  @Column(name = "right_ophthalmoscopy_value2_id")
+  private String rightOphthalmoscopyValue2Id;
+  @Column(name = "right_ophthalmoscopy_value2_name")
+  private String rightOphthalmoscopyValue2Name;
+  @Column(name = "right_ophthalmoscopy_value3_id")
+  private String rightOphthalmoscopyValue3Id;
+  @Column(name = "right_ophthalmoscopy_value3_name")
+  private String rightOphthalmoscopyValue3Name;
 
   @Column(name = "left_ophthal_visual_acuity_id")
   private String leftOphthalVisualAcuityId;
@@ -555,23 +555,23 @@ public class PrescriptionEye extends Auditable {
   @Column(name = "left_ophthal_crystalline_lens_other")
   private String leftOphthalCrystallineLensOther;
 
-  @Column(name = "left_ophthal_direct_id")
-  private String leftOphthalDirectId;
-  @Column(name = "left_ophthal_direct_name")
-  private String leftOphthalDirectName;
-  @Column(name = "left_ophthal_direct_value1_id")
-  private String leftOphthalDirectValue1Id;
-  @Column(name = "left_ophthal_direct_value1_name")
-  private String leftOphthalDirectValue1Name;
-  @Column(name = "left_ophthal_direct_value1_other")
-  private String leftOphthalDirectValue1Other;
-  @Column(name = "left_ophthal_direct_value2_id")
-  private String leftOphthalDirectValue2Id;
-  @Column(name = "left_ophthal_direct_value2_name")
-  private String leftOphthalDirectValue2Name;
-  @Column(name = "left_ophthal_direct_value3_id")
-  private String leftOphthalDirectValue3Id;
-  @Column(name = "left_ophthal_direct_value3_name")
-  private String leftOphthalDirectValue3Name;
+  @Column(name = "left_ophthalmoscopy_id")
+  private String leftOphthalmoscopyId;
+  @Column(name = "left_ophthalmoscopy_name")
+  private String leftOphthalmoscopyName;
+  @Column(name = "left_ophthalmoscopy_value1_id")
+  private String leftOphthalmoscopyValue1Id;
+  @Column(name = "left_ophthalmoscopy_value1_name")
+  private String leftOphthalmoscopyValue1Name;
+  @Column(name = "left_ophthalmoscopy_value1_other")
+  private String leftOphthalmoscopyValue1Other;
+  @Column(name = "left_ophthalmoscopy_value2_id")
+  private String leftOphthalmoscopyValue2Id;
+  @Column(name = "left_ophthalmoscopy_value2_name")
+  private String leftOphthalmoscopyValue2Name;
+  @Column(name = "left_ophthalmoscopy_value3_id")
+  private String leftOphthalmoscopyValue3Id;
+  @Column(name = "left_ophthalmoscopy_value3_name")
+  private String leftOphthalmoscopyValue3Name;
 
 }
