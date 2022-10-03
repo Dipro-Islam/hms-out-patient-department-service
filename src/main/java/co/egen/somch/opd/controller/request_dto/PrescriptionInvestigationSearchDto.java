@@ -4,11 +4,7 @@ import co.egen.somch.common.dto.SearchDto;
 import co.egen.somch.common.enums.opd_service.InvestigationType;
 import co.egen.somch.common.enums.opd_service.ReportDepartment;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.experimental.Accessors;
+import lombok.*;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.EnumType;
@@ -16,11 +12,11 @@ import javax.persistence.Enumerated;
 import java.time.LocalDate;
 import java.util.List;
 
-@Data
-@Builder
-@Accessors(chain = true)
-@NoArgsConstructor
+@Getter
+@Setter
 @AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class PrescriptionInvestigationSearchDto extends SearchDto {
   private String prescriptionId;
   private String prescriptionNcId;

@@ -1,21 +1,13 @@
 package co.egen.somch.opd.controller.request_dto;
 
 import co.egen.somch.common.dto.SearchDto;
-import co.egen.somch.common.enums.opd_service.FavoriteType;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.experimental.Accessors;
-import org.springframework.lang.NonNull;
+import lombok.*;
 
-import java.util.List;
-
-@Data
-@Builder
-@Accessors(chain = true)
-@NoArgsConstructor
+@Getter
+@Setter
 @AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class FavoriteInvestigationSearchDto extends SearchDto {
   private String id;
   private String investigationId;
