@@ -1,14 +1,12 @@
 package co.egen.somch.opd.controller.request_dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
-@Data
-@Builder
+@Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 public class AppointmentSerialSlipDto {
 
     private String patientRegId;
