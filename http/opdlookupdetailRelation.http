@@ -51,3 +51,15 @@ Authorization: Bearer {{access_token}}
   "page":0
 }
 
+###
+POST http://localhost:9009/api/v1/opd/lookup-detail-relation/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "size": 10,
+  "secondLookupDetailName": "Syrp.",
+  "lookupDetailType": "OPD_DOSE__PHARMACY_PACK_TYPE"
+}
+
+###
