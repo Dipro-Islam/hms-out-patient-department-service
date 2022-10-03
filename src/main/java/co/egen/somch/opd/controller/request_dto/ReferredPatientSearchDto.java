@@ -8,6 +8,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Getter
 @Setter
@@ -15,47 +16,41 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Builder
 public class ReferredPatientSearchDto extends SearchDto {
-    private String id;
+  private String id;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDate referredDateTo;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate referredDateTo;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDate referredDateFrom;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate referredDateFrom;
 
-    private String referredById;
-    private String referredByName;
-    private String fromDepartmentId;
-    private String fromDepartmentName;
-    private String patientId;
-    private String patientRegId;
-    private String patientName;
-    private String toDepartmentId;
-    private String toDepartmentName;
-    private String referredToId;
-    private String referredToName;
-    private String prescriptionId;
-    private String prescriptionNcId;
-    private String appointmentId;
-    private String appointmentNcId;
-    private String ticketId;
-    private String ticketNcId;
-    private ReferredType referredType;
+  private String referredById;
+  private String referredByName;
+  private String fromDepartmentId;
+  private String fromDepartmentName;
+  private String patientId;
+  private String patientRegId;
+  private String patientName;
+  private String toDepartmentId;
+  private String toDepartmentName;
+  private String referredToId;
+  private String referredToName;
+  private String prescriptionId;
+  private String prescriptionNcId;
+  private String appointmentId;
+  private String appointmentNcId;
+  private String ticketId;
+  private String ticketNcId;
+  private List<ReferredType> referredTypeList;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    private LocalDate createDateFrom;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate createDateFrom;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    private LocalDate createDateTo;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate createDateTo;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDate lastModifiedDateFrom;
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDate lastModifiedDateTo;
 }

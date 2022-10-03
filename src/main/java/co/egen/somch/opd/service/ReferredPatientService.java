@@ -93,24 +93,42 @@ public class ReferredPatientService {
                 .offset(pageable.getOffset())
                 .fetch();
 
-        List<String> prescriptionIds = referredPatientList.stream().map(referredPatient -> referredPatient.getPrescriptionId()).collect(Collectors.toList());
+        List<String> prescriptionIdList = referredPatientList.stream()
+          .filter(referredPatient -> referredPatient.getPrescriptionId() != null)
+          .map(referredPatient -> referredPatient.getPrescriptionId())
+          .distinct()
+          .collect(Collectors.toList());
+
         final JPAQuery<Prescription> pQuery = new JPAQuery<>(entityManager);
         var prescriptionList = pQuery.from(p)
-                .where(p.id.in(prescriptionIds))
+                .where(p.id.in(prescriptionIdList))
                 .fetch();
-        Map<String, Prescription> prescriptionMap = prescriptionList.stream().collect(Collectors.toMap(prescription -> prescription.getId(), prescription -> prescription));
 
-        List<String> appointmentIds = referredPatientList.stream().map(referredPatient -> referredPatient.getAppointmentId()).collect(Collectors.toList());
+        Map<String, Prescription> prescriptionMap = prescriptionList.stream()
+          .collect(Collectors.toMap(prescription -> prescription.getId(), prescription -> prescription));
+
+        List<String> appointmentIdList = referredPatientList.stream()
+          .filter(referredPatient -> referredPatient.getAppointmentId() != null)
+          .map(referredPatient -> referredPatient.getAppointmentId())
+          .distinct()
+          .collect(Collectors.toList());
+
         final JPAQuery<Appointment> aQuery = new JPAQuery<>(entityManager);
         var appointmentList = aQuery.from(a)
-                .where(a.id.in(appointmentIds))
+                .where(a.id.in(appointmentIdList))
                 .fetch();
-        Map<String, Appointment> appointmentMap = appointmentList.stream().collect(Collectors.toMap(appointment -> appointment.getId(), appointment -> appointment));
+        Map<String, Appointment> appointmentMap = appointmentList.stream()
+          .collect(Collectors.toMap(appointment -> appointment.getId(), appointment -> appointment));
 
-        List<String> ticketIds = referredPatientList.stream().map(referredPatient -> referredPatient.getTicketId()).collect(Collectors.toList());
+        List<String> ticketIdList = referredPatientList.stream()
+          .filter(referredPatient -> referredPatient.getTicketId() != null)
+          .map(referredPatient -> referredPatient.getTicketId())
+          .distinct()
+          .collect(Collectors.toList());
+
         final JPAQuery<Ticket> tQuery = new JPAQuery<>(entityManager);
         var ticketList = tQuery.from(t)
-                .where(t.id.in(ticketIds))
+                .where(t.id.in(ticketIdList))
                 .fetch();
         Map<String, Ticket> ticketMap = ticketList.stream().collect(Collectors.toMap(ticket -> ticket.getId(), ticket -> ticket));
 
@@ -143,38 +161,56 @@ public class ReferredPatientService {
                 .where(predicate)
                 .fetch();
 
-        List<String> prescriptionIds = referredPatientList.stream().map(referredPatient -> referredPatient.getPrescriptionId()).collect(Collectors.toList());
-        final JPAQuery<Prescription> pQuery = new JPAQuery<>(entityManager);
-        var prescriptionList = pQuery.from(p)
-                .where(p.id.in(prescriptionIds))
-                .fetch();
-        Map<String, Prescription> prescriptionMap = prescriptionList.stream().collect(Collectors.toMap(prescription -> prescription.getId(), prescription -> prescription));
+      List<String> prescriptionIdList = referredPatientList.stream()
+        .filter(referredPatient -> referredPatient.getPrescriptionId() != null)
+        .map(referredPatient -> referredPatient.getPrescriptionId())
+        .distinct()
+        .collect(Collectors.toList());
 
-        List<String> appointmentIds = referredPatientList.stream().map(referredPatient -> referredPatient.getAppointmentId()).collect(Collectors.toList());
-        final JPAQuery<Appointment> aQuery = new JPAQuery<>(entityManager);
-        var appointmentList = aQuery.from(a)
-                .where(a.id.in(appointmentIds))
-                .fetch();
-        Map<String, Appointment> appointmentMap = appointmentList.stream().collect(Collectors.toMap(appointment -> appointment.getId(), appointment -> appointment));
+      final JPAQuery<Prescription> pQuery = new JPAQuery<>(entityManager);
+      var prescriptionList = pQuery.from(p)
+        .where(p.id.in(prescriptionIdList))
+        .fetch();
 
-        List<String> ticketIds = referredPatientList.stream().map(referredPatient -> referredPatient.getTicketId()).collect(Collectors.toList());
-        final JPAQuery<Ticket> tQuery = new JPAQuery<>(entityManager);
-        var ticketList = tQuery.from(t)
-                .where(t.id.in(ticketIds))
-                .fetch();
-        Map<String, Ticket> ticketMap = ticketList.stream().collect(Collectors.toMap(ticket -> ticket.getId(), ticket -> ticket));
+      Map<String, Prescription> prescriptionMap = prescriptionList.stream()
+        .collect(Collectors.toMap(prescription -> prescription.getId(), prescription -> prescription));
 
-        referredPatientList.stream()
-                .map(referredPatient -> {
-                    referredPatient.setPrescription(prescriptionMap.get(referredPatient.getPrescriptionId()));
-                    referredPatient.setAppointment(appointmentMap.get(referredPatient.getAppointmentId()));
-                    referredPatient.setTicket(ticketMap.get(referredPatient.getTicketId()));
-                    return referredPatient;
-                }).collect(Collectors.toList());
+      List<String> appointmentIdList = referredPatientList.stream()
+        .filter(referredPatient -> referredPatient.getAppointmentId() != null)
+        .map(referredPatient -> referredPatient.getAppointmentId())
+        .distinct()
+        .collect(Collectors.toList());
 
-        List<ReferredPatientDto> resultList = referredPatientList.stream()
-                .map(referredPatient -> mapReferredPatientDto(referredPatient))
-                .collect(Collectors.toList());
+      final JPAQuery<Appointment> aQuery = new JPAQuery<>(entityManager);
+      var appointmentList = aQuery.from(a)
+        .where(a.id.in(appointmentIdList))
+        .fetch();
+      Map<String, Appointment> appointmentMap = appointmentList.stream()
+        .collect(Collectors.toMap(appointment -> appointment.getId(), appointment -> appointment));
+
+      List<String> ticketIdList = referredPatientList.stream()
+        .filter(referredPatient -> referredPatient.getTicketId() != null)
+        .map(referredPatient -> referredPatient.getTicketId())
+        .distinct()
+        .collect(Collectors.toList());
+
+      final JPAQuery<Ticket> tQuery = new JPAQuery<>(entityManager);
+      var ticketList = tQuery.from(t)
+        .where(t.id.in(ticketIdList))
+        .fetch();
+      Map<String, Ticket> ticketMap = ticketList.stream().collect(Collectors.toMap(ticket -> ticket.getId(), ticket -> ticket));
+
+      referredPatientList.stream()
+        .map(referredPatient -> {
+          referredPatient.setPrescription(prescriptionMap.get(referredPatient.getPrescriptionId()));
+          referredPatient.setAppointment(appointmentMap.get(referredPatient.getAppointmentId()));
+          referredPatient.setTicket(ticketMap.get(referredPatient.getTicketId()));
+          return referredPatient;
+        }).collect(Collectors.toList());
+
+      List<ReferredPatientDto> resultList = referredPatientList.stream()
+        .map(referredPatient -> mapReferredPatientDto(referredPatient))
+        .collect(Collectors.toList());
 
         return new PageImpl<>(resultList);
     }
