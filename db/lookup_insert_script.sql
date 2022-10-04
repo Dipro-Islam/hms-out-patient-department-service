@@ -983,7 +983,6 @@ insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enable
 ('896','Painless Swollen','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
 ('897','Lid growth','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
 ('898','Lid Inflammation','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('899','Others input field','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
 ('900','Lagophthalmos','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
 ('901','Others','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
 
@@ -1079,8 +1078,7 @@ insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enable
 ('963','A-V Crossing Changed','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
 ('964','Attached','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
 ('965','Detached','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('966','Degenerated','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('967','Break','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('966','Degenerated Break','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
 ('968','Hole','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
 ('969','Hemorrhage','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
 ('970','Normal','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
