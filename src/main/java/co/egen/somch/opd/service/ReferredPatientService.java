@@ -17,6 +17,7 @@ import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import javax.transaction.Transactional;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -35,9 +36,33 @@ public class ReferredPatientService {
     private final EntityManager entityManager;
     private final ReferredPatientRepository referredPatientRepository;
 
+    @Transactional
     public ReferredPatientDto saveReferredPatient(ReferredPatientDto referredPatientDto) {
+        final QReferredPatient rp = QReferredPatient.referredPatient;
+        final JPAQuery<ReferredPatient> query = new JPAQuery<>(entityManager);
+        var savedReferredPatient = query.from(rp)
+                .where(rp.prescriptionId.eq(referredPatientDto.getPrescriptionId()))
+                .fetchFirst();
         ReferredPatient referredPatient = mapReferredPatient(referredPatientDto);
-        return mapReferredPatientDto(referredPatientRepository.save(referredPatient));
+        if (Objects.isNull(savedReferredPatient)) {
+            referredPatient.setIsAppointed(false);
+            return mapReferredPatientDto(referredPatientRepository.save(referredPatient));
+        } else if (!savedReferredPatient.getIsAppointed()) {
+            referredPatient.setId(savedReferredPatient.getId());
+            return mapReferredPatientDto(referredPatientRepository.save(referredPatient));
+        }
+        return mapReferredPatientDto(savedReferredPatient);
+    }
+
+    @Transactional
+    public ReferredPatientDto updateAppointmentStatus(ReferredPatientDto referredPatientDto) {
+        final QReferredPatient rp = QReferredPatient.referredPatient;
+        final JPAQuery<ReferredPatient> query = new JPAQuery<>(entityManager);
+        var referredPatient = query.from(rp)
+                .where(rp.id.eq(referredPatientDto.getId()))
+                .fetchFirst();
+        referredPatient.setIsAppointed(referredPatientDto.getIsAppointed());
+        return mapReferredPatientDto(referredPatient);
     }
 
     public Page<ReferredPatientDto> searchReferredPatientPage(ReferredPatientSearchDto searchDto) {
