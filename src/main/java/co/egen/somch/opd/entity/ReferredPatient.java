@@ -96,4 +96,7 @@ public class ReferredPatient extends Auditable {
   @Column(name = "referred_type", nullable = false)
   @Enumerated(EnumType.STRING)
   private ReferredType referredType;
+
+  @Column(name = "appointment_taken")
+  private Boolean appointmentTaken;
 }
