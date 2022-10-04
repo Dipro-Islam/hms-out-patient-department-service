@@ -950,21 +950,21 @@ insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enable
 
 
 insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('873','Adduction','OCULAR_MOTILITY_VALUE','Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('874','Abduction','OCULAR_MOTILITY_VALUE','Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('875','Supraduction','OCULAR_MOTILITY_VALUE','Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('876','Infraduction','OCULAR_MOTILITY_VALUE','Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('877','Infraduction','OCULAR_MOTILITY_VALUE','Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('878','Intorsion','OCULAR_MOTILITY_VALUE','Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('879','Extortion','OCULAR_MOTILITY_VALUE','Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('880','Dextroversion','OCULAR_MOTILITY_VALUE','Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('881','Levoversion','OCULAR_MOTILITY_VALUE','Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('882','Supraversion','OCULAR_MOTILITY_VALUE','Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('883','Infraversion','OCULAR_MOTILITY_VALUE','Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('884','Dextrocycloversion','OCULAR_MOTILITY_VALUE','Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('885','Levocycloversion','OCULAR_MOTILITY_VALUE','Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('886','Convergence','OCULAR_MOTILITY_VALUE','Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('887','Divergence','OCULAR_MOTILITY_VALUE','Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
+('873','Adduction','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('874','Abduction','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('875','Supraduction','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('876','Infraduction','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('877','Infraduction','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('878','Intorsion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('879','Extortion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('880','Dextroversion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('881','Levoversion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('882','Supraversion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('883','Infraversion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('884','Dextrocycloversion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('885','Levocycloversion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('886','Convergence','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('887','Divergence','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
 
 
 insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
@@ -975,17 +975,17 @@ insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enable
 
 
 insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('891','Normal','EYELID_VALUE','Eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('892','Ectropion','EYELID_VALUE','Eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('893','Abnormal','EYELID_VALUE','Eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('894','Painfull Swollen','EYELID_VALUE','Eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('895','Entropion','EYELID_VALUE','Eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('896','Painless Swollen','EYELID_VALUE','Eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('897','Lid growth','EYELID_VALUE','Eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('898','Lid Inflammation','EYELID_VALUE','Eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('899','Others input field','EYELID_VALUE','Eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('900','Lagophthalmos','EYELID_VALUE','Eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('901','Others','EYELID_VALUE','Eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
+('891','Normal','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('892','Ectropion','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('893','Abnormal','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('894','Painfull Swollen','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('895','Entropion','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('896','Painless Swollen','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('897','Lid growth','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('898','Lid Inflammation','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('899','Others input field','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('900','Lagophthalmos','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('901','Others','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
 
 
 insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
@@ -1037,18 +1037,18 @@ insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enable
 
 
 insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('932','Normal','PUPIL_VALUE','Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('933','Round','PUPIL_VALUE','Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('934','Yes','PUPIL_VALUE','Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('935','Present','PUPIL_VALUE','Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('936','Reacts','PUPIL_VALUE','Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('937','Large','PUPIL_VALUE','Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('938','Irregular','PUPIL_VALUE','Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('939','No','PUPIL_VALUE','Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('940','Absent','PUPIL_VALUE','Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('941','Poorly','PUPIL_VALUE','Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('942','Small','PUPIL_VALUE','Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('943','Fully','PUPIL_VALUE','Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
+('932','Normal','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('933','Round','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('934','Yes','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('935','Present','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('936','Reacts','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('937','Large','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('938','Irregular','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('939','No','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('940','Absent','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('941','Poorly','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('942','Small','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('943','Fully','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
 
 insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
 ('944','Transparent','CRYSTALLINE_LENS','Crystalline lens', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
@@ -1056,51 +1056,51 @@ insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enable
 ('946','Others','CRYSTALLINE_LENS','Crystalline lens', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
 
 insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('947','Vitreous','DIRECT_OPHTHALMOSCOPY','Direct ophthalmoscopy', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('948','Retina','DIRECT_OPHTHALMOSCOPY','Direct ophthalmoscopy', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
+('947','Vitreous','OPHTHALMOSCOPY','Ophthalmoscopy', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('948','Retina','OPHTHALMOSCOPY','Ophthalmoscopy', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
 
 insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('949','Transparent','DIRECT_OPHTHALMOSCOPY_VALUE1','Direct ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('950','Opaque','DIRECT_OPHTHALMOSCOPY_VALUE1','Direct ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('951','Hemorrhage','DIRECT_OPHTHALMOSCOPY_VALUE1','Direct ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('952','Others','DIRECT_OPHTHALMOSCOPY_VALUE1','Direct ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('953','Optic Disc','DIRECT_OPHTHALMOSCOPY_VALUE1','Direct ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('954','Blood Vessel','DIRECT_OPHTHALMOSCOPY_VALUE1','Direct ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('955','Retinal Periphery','DIRECT_OPHTHALMOSCOPY_VALUE1','Direct ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('956','Macula','DIRECT_OPHTHALMOSCOPY_VALUE1','Direct ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
+('949','Transparent','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('950','Opaque','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('951','Hemorrhage','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('952','Others','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('953','Optic Disc','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('954','Blood Vessel','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('955','Retinal Periphery','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('956','Macula','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
 
 insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('957','Color','DIRECT_OPHTHALMOSCOPY_VALUE2','Direct ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('958','Contour','DIRECT_OPHTHALMOSCOPY_VALUE2','Direct ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('959','Cupping','DIRECT_OPHTHALMOSCOPY_VALUE2','Direct ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('960','Normal','DIRECT_OPHTHALMOSCOPY_VALUE2','Direct ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('961','Tortuosity and Dilated','DIRECT_OPHTHALMOSCOPY_VALUE2','Direct ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('962','Narrowing of Vessel','DIRECT_OPHTHALMOSCOPY_VALUE2','Direct ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('963','A-V Crossing Changed','DIRECT_OPHTHALMOSCOPY_VALUE2','Direct ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('964','Attached','DIRECT_OPHTHALMOSCOPY_VALUE2','Direct ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('965','Detached','DIRECT_OPHTHALMOSCOPY_VALUE2','Direct ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('966','Degenerated','DIRECT_OPHTHALMOSCOPY_VALUE2','Direct ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('967','Break','DIRECT_OPHTHALMOSCOPY_VALUE2','Direct ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('968','Hole','DIRECT_OPHTHALMOSCOPY_VALUE2','Direct ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('969','Hemorrhage','DIRECT_OPHTHALMOSCOPY_VALUE2','Direct ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('970','Normal','DIRECT_OPHTHALMOSCOPY_VALUE2','Direct ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('971','Macular Edema','DIRECT_OPHTHALMOSCOPY_VALUE2','Direct ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('972','Foveal Reflex Present','DIRECT_OPHTHALMOSCOPY_VALUE2','Direct ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('973','Foveal Reflex Dull','DIRECT_OPHTHALMOSCOPY_VALUE2','Direct ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('974','Foveal Reflex Absent','DIRECT_OPHTHALMOSCOPY_VALUE2','Direct ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
+('957','Color','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('958','Contour','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('959','Cupping','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('960','Normal','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('961','Tortuosity and Dilated','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('962','Narrowing of Vessel','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('963','A-V Crossing Changed','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('964','Attached','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('965','Detached','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('966','Degenerated','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('967','Break','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('968','Hole','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('969','Hemorrhage','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('970','Normal','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('971','Macular Edema','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('972','Foveal Reflex Present','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('973','Foveal Reflex Dull','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('974','Foveal Reflex Absent','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
 
 
 insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('975','Normal Pale Pink','DIRECT_OPHTHALMOSCOPY_VALUE3','Direct ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('976','ISNT rule Intact','DIRECT_OPHTHALMOSCOPY_VALUE3','Direct ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('977','ISNT rule broken','DIRECT_OPHTHALMOSCOPY_VALUE3','Direct ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('978','Normal','DIRECT_OPHTHALMOSCOPY_VALUE3','Direct ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('979','Abnormal','DIRECT_OPHTHALMOSCOPY_VALUE3','Direct ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('980','Flame Shapped','DIRECT_OPHTHALMOSCOPY_VALUE3','Direct ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('981','Dot','DIRECT_OPHTHALMOSCOPY_VALUE3','Direct ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('982','Blot','DIRECT_OPHTHALMOSCOPY_VALUE3','Direct ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('983','Deep Retinal','DIRECT_OPHTHALMOSCOPY_VALUE3','Direct ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('984','Pre-retinal','DIRECT_OPHTHALMOSCOPY_VALUE3','Direct ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
+('975','Normal Pale Pink','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('976','ISNT rule Intact','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('977','ISNT rule broken','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('978','Normal','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('979','Abnormal','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('980','Flame Shapped','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('981','Dot','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('982','Blot','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('983','Deep Retinal','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
+('984','Pre-retinal','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
 
 
 
