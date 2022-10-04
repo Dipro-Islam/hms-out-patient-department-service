@@ -41,7 +41,8 @@ public class ReferredPatientService {
         final QReferredPatient rp = QReferredPatient.referredPatient;
         final JPAQuery<ReferredPatient> query = new JPAQuery<>(entityManager);
         var savedReferredPatient = query.from(rp)
-                .where(rp.prescriptionId.eq(referredPatientDto.getPrescriptionId()))
+                .where(rp.prescriptionId.eq(referredPatientDto.getPrescriptionId())
+                        .and(rp.referredType.eq(referredPatientDto.getReferredType())))
                 .fetchFirst();
         ReferredPatient referredPatient = mapReferredPatient(referredPatientDto);
         if (Objects.isNull(savedReferredPatient)) {
