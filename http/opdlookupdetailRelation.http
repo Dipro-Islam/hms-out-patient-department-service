@@ -63,3 +63,17 @@ Authorization: Bearer {{access_token}}
 }
 
 ###
+
+
+
+###
+POST http://localhost:9009/api/v1/opd/lookup-detail-relation/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "secondLookupDetailId": "872",
+  "lookupDetailType": "OPD_OPHTHAL_OCULAR_MOTILITY_VALUE__OPD_OPHTHAL_OCULAR_MOTILITY"
+}
+
+###
