@@ -53,6 +53,11 @@ public class OpdLookupDetailRelationPredicateService {
     if (Objects.nonNull(searchDto.getLookupDetailType())) {
       builder.and(lookupDetailRelation.lookupDetailType.eq(searchDto.getLookupDetailType()));
     }
+
+    if (!CollectionUtils.isEmpty(searchDto.getLookupDetailTypeList())) {
+      builder.and(lookupDetailRelation.lookupDetailType.in(searchDto.getLookupDetailTypeList()));
+    }
+
     builder.and(lookupDetailRelation.enabled.eq(true));
     return builder;
   }
