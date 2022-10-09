@@ -1,7 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.FavoriteDto;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.FavoriteSearchDto;
 import co.egen.somch.opd.controller.response_dto.FavoriteByLookupEnumResponse;
 import co.egen.somch.opd.entity.Favorite;
@@ -9,7 +9,6 @@ import co.egen.somch.opd.entity.QFavorite;
 import co.egen.somch.opd.repository.FavoriteRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.FavoriteSortKey;
-import co.egen.somch.opd.service.enums.PrescriptionTemplateSortKey;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -43,7 +42,7 @@ public class FavoriteService {
   @Transactional
   public FavoriteDto saveFavorite(FavoriteDto favoriteDto) {
     Favorite favorite = mapFavorite(favoriteDto);
-    favorite.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
+    favorite.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
     return mapFavoriteDto(favoriteRepository.save(favorite));
   }
 
@@ -58,7 +57,7 @@ public class FavoriteService {
 
   public Page<FavoriteDto> searchFavoriteList(FavoriteSearchDto searchDto) {
     //todo need to update
-    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
+    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
     Predicate predicate = getFavoritePredicate(searchDto);
     List<Favorite> favoriteList = getFavorites(searchDto, predicate);
     List<FavoriteDto> resultList = favoriteList.stream()
@@ -69,7 +68,7 @@ public class FavoriteService {
 
   public Page<FavoriteDto> searchFavoritePage(FavoriteSearchDto searchDto) {
     //todo need to update
-    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
+    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
     Predicate predicate = getFavoritePredicate(searchDto);
     Pageable pageable = getPageable(searchDto, FavoriteSortKey.sortKeyMap);
     final QFavorite qFavorite = QFavorite.favorite;

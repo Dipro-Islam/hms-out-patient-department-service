@@ -5,14 +5,16 @@ import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.controller.response_dto.DoctorDeskDepartmentResponse;
 import co.egen.somch.opd.controller.response_dto.DoctorDeskRoomResponse;
 import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
-import co.egen.somch.opd.proxy.registration_service.dto.*;
+import co.egen.somch.opd.proxy.registration_service.dto.DepartmentRoomProjection;
+import co.egen.somch.opd.proxy.registration_service.dto.DepartmentRoomSearchDto;
+import co.egen.somch.opd.proxy.registration_service.dto.EmployeeResourceAccessSearchDto;
+import co.egen.somch.opd.proxy.registration_service.dto.EmployeeRoomProjection;
 import lombok.AllArgsConstructor;
-import lombok.Data;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -44,10 +46,10 @@ public class DoctorDeskService {
     }
 
     public List<EmployeeResourceWiseAccessDto> getEmployeeRoomListByCurrentEmployeeId(){
-        String doctorId = currentEmployeeProvider.getCurrentEmployee().getUserId();
+        String currentDoctorId = currentEmployeeProvider.getCurrentEmployee().getId();
         //get room resource list by employee id and CAN_PRESCRIBE_IN_ROOM
         EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto = new EmployeeResourceAccessSearchDto()
-            .setEmployeeId(doctorId)
+            .setEmployeeId(currentDoctorId)
             .setResourceEnum(ResourceEnum.ROOM)
             .setResourceWiseAccessEnum(ResourceWiseAccessEnum.CAN_PRESCRIBE_IN_ROOM);
         return registrationAPI.searchEmployeeResourceAccess(employeeResourceAccessSearchDto)
@@ -140,6 +142,7 @@ public class DoctorDeskService {
             .setResourceId(roomId)
             .setResourceEnum(ResourceEnum.ROOM)
             .setResourceWiseAccessEnum(ResourceWiseAccessEnum.CAN_PRESCRIBE_IN_ROOM);
+
         List<EmployeeRoomProjection> employeeRoomProjectionList =
             registrationAPI.getEmployeeWiseRoom(employeeResourceAccessSearchDto)
             .getBody().getData().getContent();

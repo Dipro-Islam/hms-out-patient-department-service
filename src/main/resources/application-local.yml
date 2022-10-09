@@ -1,6 +1,3 @@
-#######################################################
-#         Cloud Properties                            #
-#######################################################
 eureka:
   client:
     serviceUrl:
@@ -9,34 +6,15 @@ eureka:
     hostname: localhost
     instance-id: ${spring.application.name}:${server.port}
 
+security:
+  oauth2:
+    resource:
+      jwk:
+        key-set-uri: http://116.68.206.155:9012/api/v1/authentication/oauth2/jwk
+
 hystrix:
   shareSecurityContext: true
 
-feign:
-  hystrix:
-    enabled: true
-  client:
-    config:
-      default:
-        connectTimeout: 15000
-        readTimeout: 15000
-        loggerLevel: basic
-########################################################
-#         KeyCloak Properties                          #
-########################################################
-keycloak:
-  realm: somch-dev-realm
-  auth-server-url: http://116.68.206.155:9010/auth
-  resource: somch-dev-client
-  public-client: false
-  bearer-only: true
-  credentials:
-    secret: GTiXng4w6246mkzS3Pc8kswQwS4Tior3
-  ssl-required: none
-
-########################################################
-#         JPA Properties                               #
-########################################################
 spring:
   datasource:
     hikari:
@@ -64,7 +42,6 @@ spring:
     show-sql: true
     open-in-view: false
 
-
   servlet:
     multipart:
       max-file-size: 500MB
@@ -75,6 +52,7 @@ spring:
   cloud:
     config:
       uri: http://localhost:9015
+
 logging:
   level:
     org:
@@ -84,11 +62,6 @@ logging:
           descriptor:
             sql:
               BasicBinder: TRACE
-  ########################################################
-  #         Zipkin Properties                            #
-  ########################################################
-  zipkin:
-    base-url: http://116.68.206.155:9411
 
 management:
   endpoints:
@@ -100,3 +73,13 @@ management:
       show-details: always
     metrics:
       enabled: true
+
+feign:
+  hystrix:
+    enabled: true
+  client:
+    config:
+      default:
+        connectTimeout: 15000
+        readTimeout: 15000
+        loggerLevel: basic

@@ -1,5 +1,0 @@
-
-### through gateway
-GET http://localhost:9009/api/v1/opd/test
-Content-Type: application/json
-

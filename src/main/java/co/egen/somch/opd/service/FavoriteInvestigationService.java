@@ -1,9 +1,8 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.FavoriteInvestigationDto;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.FavoriteInvestigationSearchDto;
-import co.egen.somch.opd.entity.Favorite;
 import co.egen.somch.opd.entity.FavoriteInvestigation;
 import co.egen.somch.opd.entity.QFavoriteInvestigation;
 import co.egen.somch.opd.repository.FavoriteInvestigationRepository;
@@ -42,13 +41,13 @@ public class FavoriteInvestigationService {
 
   public FavoriteInvestigationDto saveFavoriteInvestigation(FavoriteInvestigationDto favoriteInvestigationDto) {
     FavoriteInvestigation favoriteInvestigation = mapFavoriteInvestigation(favoriteInvestigationDto);
-    favoriteInvestigation.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
+    favoriteInvestigation.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
     return mapFavoriteInvestigationDto(favoriteInvestigationRepository.save(favoriteInvestigation));
   }
 
   public Page<FavoriteInvestigationDto> searchFavoriteInvestigationPage(FavoriteInvestigationSearchDto searchDto) {
     //todo need to update
-    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
+    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
     Predicate predicate = getFavoriteInvestigationPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, FavoriteInvestigationSortKey.sortKeyMap);
 
@@ -71,7 +70,7 @@ public class FavoriteInvestigationService {
 
   public Page<FavoriteInvestigationDto> searchFavoriteInvestigationList(FavoriteInvestigationSearchDto searchDto) {
     //todo need to update
-    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
+    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
     Predicate predicate = getFavoriteInvestigationPredicate(searchDto);
     Sort sort = getSort(searchDto, FavoriteSortKey.sortKeyMap);
 

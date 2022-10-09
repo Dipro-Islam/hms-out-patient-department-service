@@ -1,15 +1,13 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.ReferredPatientDto;
-import co.egen.somch.common.dto.opd_service.TicketDto;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.enums.opd_service.PrescriptionStatus;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import co.egen.somch.common.enums.opd_service.ReferredType;
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionMedicationSearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
@@ -540,7 +538,7 @@ public class PrescriptionService {
     prescriptionDto.setPrescriptionNcId(generateNcId(PRESCRIPTION_PREFIX));
     prescriptionDto.setPrescriptionDate(LocalDateTime.now());
     prescriptionDto.setPrescriptionStatus(PrescriptionStatus.New);
-    prescriptionDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getUserId());
+    prescriptionDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
     prescriptionDto.setPrescribedByName("Dr. Shaiful Islam"); // todo: currentEmployeeProvider.getCurrentEmployee().getUsername() need the value from security
     prescriptionDto.setAppointmentId(prescriptionDto.getAppointmentDto().getId());
     if (prescriptionDto.getIsPoliceCase()) {
@@ -626,7 +624,7 @@ public class PrescriptionService {
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pinv)
       .set(pinv.enabled, false)
-      .set(pinv.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+      .set(pinv.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
       .set(pinv.lastModifiedDate, LocalDateTime.now())
       .where(pinv.prescriptionId.eq(prescription.getId()))
       .execute();
@@ -637,7 +635,7 @@ public class PrescriptionService {
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pinv)
       .set(pinv.enabled, false)
-      .set(pinv.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+      .set(pinv.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
       .set(pinv.lastModifiedDate, LocalDateTime.now())
       .where(pinv.prescriptionId.eq(prescription.getId()))
       .execute();
@@ -648,7 +646,7 @@ public class PrescriptionService {
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pinv)
       .set(pinv.enabled, false)
-      .set(pinv.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+      .set(pinv.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
       .set(pinv.lastModifiedDate, LocalDateTime.now())
       .where(pinv.prescriptionId.eq(prescription.getId()))
       .execute();
@@ -661,21 +659,21 @@ public class PrescriptionService {
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(m)
       .set(m.enabled, false)
-      .set(m.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+      .set(m.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
       .set(m.lastModifiedDate, LocalDateTime.now())
       .where(m.prescriptionId.eq(prescription.getId()))
       .execute();
 
     jpaQueryFactory.update(md)
       .set(md.enabled, false)
-      .set(md.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+      .set(md.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
       .set(md.lastModifiedDate, LocalDateTime.now())
       .where(md.prescriptionId.eq(prescription.getId()))
       .execute();
 
     jpaQueryFactory.update(d)
       .set(d.enabled, false)
-      .set(d.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+      .set(d.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
       .set(d.lastModifiedDate, LocalDateTime.now())
       .where(d.prescriptionId.eq(prescription.getId()))
       .execute();
@@ -686,7 +684,7 @@ public class PrescriptionService {
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pinv)
       .set(pinv.enabled, false)
-      .set(pinv.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+      .set(pinv.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
       .set(pinv.lastModifiedDate, LocalDateTime.now())
       .where(pinv.prescriptionId.eq(prescription.getId()))
       .execute();
@@ -697,7 +695,7 @@ public class PrescriptionService {
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(phis)
       .set(phis.enabled, false)
-      .set(phis.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+      .set(phis.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
       .set(phis.lastModifiedDate, LocalDateTime.now())
       .where(phis.prescriptionId.eq(prescription.getId()))
       .execute();
@@ -708,7 +706,7 @@ public class PrescriptionService {
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pe)
       .set(pe.enabled, false)
-      .set(pe.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+      .set(pe.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
       .set(pe.lastModifiedDate, LocalDateTime.now())
       .where(pe.prescriptionId.eq(prescription.getId()))
       .execute();
@@ -719,7 +717,7 @@ public class PrescriptionService {
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(ppro)
       .set(ppro.enabled, false)
-      .set(ppro.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+      .set(ppro.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
       .set(ppro.lastModifiedDate, LocalDateTime.now())
       .where(ppro.prescriptionId.eq(prescription.getId()))
       .execute();
@@ -730,7 +728,7 @@ public class PrescriptionService {
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pcom)
       .set(pcom.enabled, false)
-      .set(pcom.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+      .set(pcom.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
       .set(pcom.lastModifiedDate, LocalDateTime.now())
       .where(pcom.prescriptionId.eq(prescription.getId()))
       .execute();
@@ -741,7 +739,7 @@ public class PrescriptionService {
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pad)
       .set(pad.enabled, false)
-      .set(pad.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+      .set(pad.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
       .set(pad.lastModifiedDate, LocalDateTime.now())
       .where(pad.prescriptionId.eq(prescription.getId()))
       .execute();
@@ -752,7 +750,7 @@ public class PrescriptionService {
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pdia)
       .set(pdia.enabled, false)
-      .set(pdia.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+      .set(pdia.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
       .set(pdia.lastModifiedDate, LocalDateTime.now())
       .where(pdia.prescriptionId.eq(prescription.getId()))
       .execute();
