@@ -80,23 +80,22 @@ public class PrescriptionService {
   public PrescriptionDto savePrescription(PrescriptionDto prescriptionDto) {
     Prescription prescription = createPrescription(prescriptionDto);
     createPrescriptionChildren(prescription, prescriptionDto);
-
     appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
-    var savedPrescriptionDto = mapPrescriptionDto(prescription);
+
     this.callMedicineDeliverySave(prescription);  //todo: need to refactor as event with kafka
     if(!StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId())){
-      this.referredPatientSave(savedPrescriptionDto, ReferredType.Department);  //todo: need to refactor as event with kafka
+      this.referredPatientSave(prescription, prescriptionDto, ReferredType.Department);  //todo: need to refactor as event with kafka
     }
     if(!StringUtils.isEmpty(prescriptionDto.getReferredDoctorId())){
-      this.referredPatientSave(savedPrescriptionDto, ReferredType.Doctor);  //todo: need to refactor as event with kafka
+      this.referredPatientSave(prescription, prescriptionDto, ReferredType.Doctor);  //todo: need to refactor as event with kafka
     }
     if(!StringUtils.isEmpty(prescriptionDto.getReferredHospitalId())){
-      this.referredPatientSave(savedPrescriptionDto, ReferredType.Hospital);  //todo: need to refactor as event with kafka
+      this.referredPatientSave(prescription, prescriptionDto, ReferredType.Hospital);  //todo: need to refactor as event with kafka
     }
-    return savedPrescriptionDto;
+    return mapPrescriptionDto(prescription);
   }
 
-  public ReferredPatientDto referredPatientSave(PrescriptionDto prescriptionDto, ReferredType referredType) {
+  public ReferredPatientDto referredPatientSave(Prescription prescription, PrescriptionDto prescriptionDto, ReferredType referredType) {
 
     var referredPatientDto = ReferredPatientDto.builder()
       .referredDate(LocalDateTime.now())
@@ -111,15 +110,15 @@ public class PrescriptionService {
       .toDepartmentName(prescriptionDto.getReferredDepartmentName())
       .referredToId(prescriptionDto.getReferredDoctorId())
       .referredToName(prescriptionDto.getReferredDoctorName())
-      .prescriptionDto(prescriptionDto)
-      .prescriptionId(prescriptionDto.getId())
-      .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
+      .prescriptionDto(new PrescriptionDto(prescription.getId()))
+      .prescriptionId(prescription.getId())
+      .prescriptionNcId(prescription.getPrescriptionNcId())
       .appointmentDto(prescriptionDto.getAppointmentDto())
-      .appointmentId(prescriptionDto.getAppointmentId())
-      .appointmentNcId(prescriptionDto.getAppointmentNcId())
+      .appointmentId(prescriptionDto.getAppointmentDto().getId())
+      .appointmentNcId(prescriptionDto.getAppointmentDto().getAppointmentNcId())
       .ticketDto(prescriptionDto.getAppointmentDto().getTicket())
-      .ticketId(prescriptionDto.getAppointmentDto().getTicketId())
-      .ticketNcId(prescriptionDto.getAppointmentDto().getTicketNcId())
+      .ticketId(prescriptionDto.getAppointmentDto().getTicket().getId())
+      .ticketNcId(prescriptionDto.getAppointmentDto().getTicket().getTicketNcId())
       .referredType(referredType)
       .isAppointed(false)
       .build();
@@ -539,7 +538,7 @@ public class PrescriptionService {
     prescriptionDto.setPrescriptionDate(LocalDateTime.now());
     prescriptionDto.setPrescriptionStatus(PrescriptionStatus.New);
     prescriptionDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
-    prescriptionDto.setPrescribedByName("Dr. Shaiful Islam"); // todo: currentEmployeeProvider.getCurrentEmployee().getUsername() need the value from security
+    prescriptionDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
     prescriptionDto.setAppointmentId(prescriptionDto.getAppointmentDto().getId());
     if (prescriptionDto.getIsPoliceCase()) {
       prescriptionDto.setPoliceCaseNcId(generateNcId(POLICE_CASE_PREFIX));
