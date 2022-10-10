@@ -1,0 +1,11 @@
+POST http://localhost:9015/api/v1/opd/prescription/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page": 0,
+  "size": 10,
+  "sortKeyOrderMap": {
+    "createdDate": "desc"
+  }
+}

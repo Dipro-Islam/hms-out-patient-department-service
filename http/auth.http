@@ -1,0 +1,10 @@
+### employee login
+POST http://116.68.206.155:9009/api/v1/authentication/employee/authenticate
+Content-Type: application/json
+
+{
+  "username": "system-admin-shaiful",
+  "password": "123456"
+}
+
+> {% client.global.set("access_token", response.body.access_token);  %}
