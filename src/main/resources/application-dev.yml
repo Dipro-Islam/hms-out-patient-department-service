@@ -13,6 +13,9 @@ security:
         key-set-uri: http://116.68.206.155:9012/api/v1/authentication/oauth2/jwk
 
 spring:
+  cloud:
+    config:
+      uri: http://116.68.206.155:9015
   datasource:
     hikari:
       connection-timeout: 60000
@@ -24,7 +27,6 @@ spring:
     name: somch_opd_dev_liquibase
     username: somch_dev_user
     password: somch_dev@user
-
   jpa:
     hibernate:
       naming:
@@ -39,7 +41,6 @@ spring:
     show-sql: true
     open-in-view: false
 
-
   servlet:
     multipart:
       max-file-size: 500MB
@@ -47,9 +48,6 @@ spring:
   jackson:
     serialization:
       FAIL_ON_EMPTY_BEANS: false
-  cloud:
-    config:
-      uri: http://116.68.206.155:9015
 
 logging:
   level:
@@ -71,6 +69,9 @@ management:
       show-details: always
     metrics:
       enabled: true
+
+hystrix:
+  shareSecurityContext: true
 
 feign:
   hystrix:

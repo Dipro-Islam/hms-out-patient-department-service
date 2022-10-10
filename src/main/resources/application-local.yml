@@ -12,10 +12,10 @@ security:
       jwk:
         key-set-uri: http://116.68.206.155:9012/api/v1/authentication/oauth2/jwk
 
-hystrix:
-  shareSecurityContext: true
-
 spring:
+  cloud:
+    config:
+      uri: http://localhost:9015
   datasource:
     hikari:
       connection-timeout: 60000
@@ -49,9 +49,7 @@ spring:
   jackson:
     serialization:
       FAIL_ON_EMPTY_BEANS: false
-  cloud:
-    config:
-      uri: http://localhost:9015
+
 
 logging:
   level:
@@ -73,6 +71,9 @@ management:
       show-details: always
     metrics:
       enabled: true
+
+hystrix:
+  shareSecurityContext: true
 
 feign:
   hystrix:
