@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/favorite", produces = {"application/json"})
+@RequestMapping(path = "/favorite")
 @RequiredArgsConstructor
 @Slf4j
 public class FavoriteController {
@@ -27,7 +27,6 @@ public class FavoriteController {
   private final FavoriteService favoriteService;
 
   @PostMapping()
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<FavoriteDto>> save(@Valid @RequestBody FavoriteDto favoriteDto) {
     try {
       return responseFactory.saveResponse("favorite save success", favoriteService.saveFavorite(favoriteDto));

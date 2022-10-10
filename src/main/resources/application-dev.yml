@@ -1,47 +1,22 @@
-#######################################################
-#         Cloud Properties                            #
-#######################################################
-
 eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://116.68.206.155:9011/eureka/
   instance:
     instanceId: opd-service
     hostname: 116.68.206.155
-    preferIpAddress: false
+    instance-id: ${spring.application.name}:${server.port}
 
-  client:
-    serviceUrl:
-      defaultZone: http://116.68.206.155:9011/eureka
+security:
+  oauth2:
+    resource:
+      jwk:
+        key-set-uri: http://116.68.206.155:9012/api/v1/authentication/oauth2/jwk
 
-
-hystrix:
-  shareSecurityContext: true
-
-feign:
-  hystrix:
-    enabled: true
-  client:
-    config:
-      default:
-        connectTimeout: 15000
-        readTimeout: 15000
-        loggerLevel: basic
-########################################################
-#         KeyCloak Properties                          #
-########################################################
-keycloak:
-  realm: somch-dev-realm
-  auth-server-url: http://116.68.206.155:9010/auth
-  resource: somch-dev-client
-  public-client: false
-  bearer-only: true
-  credentials:
-    secret: GTiXng4w6246mkzS3Pc8kswQwS4Tior3
-  ssl-required: none
-
-########################################################
-#         JPA Properties                               #
-########################################################
 spring:
+  cloud:
+    config:
+      uri: http://116.68.206.155:9015
   datasource:
     hikari:
       connection-timeout: 60000
@@ -53,7 +28,6 @@ spring:
     name: somch_opd_dev_liquibase
     username: somch_dev_user
     password: somch_dev@user
-
   jpa:
     hibernate:
       naming:
@@ -64,6 +38,9 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+    open-in-view: false
 
   servlet:
     multipart:
@@ -82,11 +59,6 @@ logging:
           descriptor:
             sql:
               BasicBinder: TRACE
-  ########################################################
-  #         Zipkin Properties                            #
-  ########################################################
-  zipkin:
-    base-url: http://116.68.206.155:9411
 
 management:
   endpoints:
@@ -98,3 +70,16 @@ management:
       show-details: always
     metrics:
       enabled: true
+
+hystrix:
+  shareSecurityContext: true
+
+feign:
+  hystrix:
+    enabled: true
+  client:
+    config:
+      default:
+        connectTimeout: 15000
+        readTimeout: 15000
+        loggerLevel: basic

@@ -1,7 +1,7 @@
 package co.egen.somch.opd.proxy;
 
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
 import co.egen.somch.opd.proxy.registration_service.dto.EmployeeSearchDto;
 import lombok.RequiredArgsConstructor;
@@ -28,7 +28,7 @@ public class EmployeeInfoService {
   }
 
   public EmployeeDto getCurrentUser() {
-    var userId = currentEmployeeProvider.getCurrentEmployee().getUserId();
+    var userId = currentEmployeeProvider.getCurrentEmployee().getId();
     return getEmployeeDtoMap(List.of(userId)).get(userId);
   }
 }

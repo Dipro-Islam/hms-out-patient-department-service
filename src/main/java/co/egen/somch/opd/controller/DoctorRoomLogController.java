@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/doctor-room-log", produces = {"application/json"})
+@RequestMapping(path = "/doctor-room-log")
 @RequiredArgsConstructor
 @Slf4j
 public class DoctorRoomLogController {
@@ -24,7 +24,6 @@ public class DoctorRoomLogController {
   private final DoctorRoomLogService doctorRoomLogService;
 
   @GetMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<DoctorRoomLogDto>> getById(@PathVariable("id") String id) {
     try {
       return responseFactory.getResponse(doctorRoomLogService.getDoctorRoomLogById(id));
@@ -38,8 +37,8 @@ public class DoctorRoomLogController {
   }
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<DoctorRoomLogDto>>> searchDoctorRoomLog(@RequestBody DoctorRoomLogSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<DoctorRoomLogDto>>> searchDoctorRoomLog(
+    @RequestBody DoctorRoomLogSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(doctorRoomLogService.searchDoctorRoomLogPage(searchDto));

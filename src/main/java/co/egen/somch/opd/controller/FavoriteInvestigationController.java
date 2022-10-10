@@ -25,10 +25,11 @@ public class FavoriteInvestigationController {
   private final FavoriteInvestigationService favoriteInvestigationService;
 
   @PostMapping()
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<FavoriteInvestigationDto>> save(@Valid @RequestBody FavoriteInvestigationDto favoriteInvestigationDto) {
+  public ResponseEntity<ApiResponse<FavoriteInvestigationDto>> save(
+    @Valid @RequestBody FavoriteInvestigationDto favoriteInvestigationDto) {
     try {
-      return responseFactory.saveResponse("favorite investigation save success", favoriteInvestigationService.saveFavoriteInvestigation(favoriteInvestigationDto));
+      return responseFactory.saveResponse("favorite investigation save success",
+        favoriteInvestigationService.saveFavoriteInvestigation(favoriteInvestigationDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
@@ -39,8 +40,8 @@ public class FavoriteInvestigationController {
   }
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<FavoriteInvestigationDto>>> searchFavorite(@RequestBody FavoriteInvestigationSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<FavoriteInvestigationDto>>> searchFavorite(
+    @RequestBody FavoriteInvestigationSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(favoriteInvestigationService.searchFavoriteInvestigationPage(searchDto));
@@ -54,7 +55,6 @@ public class FavoriteInvestigationController {
   }
 
   @DeleteMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
     try {
       favoriteInvestigationService.disableFavoriteInvestigation(id);

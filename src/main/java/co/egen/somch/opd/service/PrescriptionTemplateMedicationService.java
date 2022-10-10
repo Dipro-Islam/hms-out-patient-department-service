@@ -3,7 +3,7 @@ package co.egen.somch.opd.service;
 import co.egen.somch.common.dto.opd_service.PrescriptionTemplateDoseDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionTemplateMedicationDto;
 import co.egen.somch.common.dto.opd_service.request_response.PrescriptionTemplateMedicationRequestResponseDto;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.PrescriptionTemplateDoseRepository;
 import co.egen.somch.opd.repository.PrescriptionTemplateMedicationDoseRepository;

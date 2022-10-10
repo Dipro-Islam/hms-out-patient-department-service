@@ -25,7 +25,6 @@ public class PrescriptionTemplateController {
   private final PrescriptionTemplateService prescriptionTemplateService;
 
   @PostMapping()
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PrescriptionTemplateDto>> save(@Valid @RequestBody PrescriptionTemplateDto prescriptionTemplateDto) {
     try {
       return responseFactory.saveResponse(
@@ -40,7 +39,6 @@ public class PrescriptionTemplateController {
   }
 
   @PutMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PrescriptionTemplateDto>> update(@PathVariable("id") String id, @Valid @RequestBody PrescriptionTemplateDto prescriptionTemplateDto) {
     try {
       return responseFactory.updateResponse("Successfully Updated", prescriptionTemplateService.updatePrescriptionTemplateById(id, prescriptionTemplateDto));
@@ -55,7 +53,6 @@ public class PrescriptionTemplateController {
   }
 
   @DeleteMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
     try {
       prescriptionTemplateService.disablePrescriptionTemplate(id);
@@ -70,7 +67,6 @@ public class PrescriptionTemplateController {
   }
 
   @GetMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PrescriptionTemplateDto>> getById(@PathVariable("id") String id) {
     try {
       return responseFactory.getResponse(prescriptionTemplateService.getPrescriptionTemplateById(id));
@@ -84,8 +80,8 @@ public class PrescriptionTemplateController {
   }
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<PrescriptionTemplateDto>>> searchPrescriptionTemplate(@RequestBody PrescriptionTemplateSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<PrescriptionTemplateDto>>> searchPrescriptionTemplate(
+    @RequestBody PrescriptionTemplateSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(prescriptionTemplateService.searchPrescriptionTemplatePage(searchDto));
@@ -100,8 +96,8 @@ public class PrescriptionTemplateController {
   }
 
   @PostMapping("/findOne")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<PrescriptionTemplateDto>> getOnePrescriptionTemplate(@RequestBody PrescriptionTemplateSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<PrescriptionTemplateDto>> getOnePrescriptionTemplate(
+    @RequestBody PrescriptionTemplateSearchDto searchDto) {
     try {
       return responseFactory.getResponse(prescriptionTemplateService.getOnePrescriptionTemplate(searchDto));
     } catch (NotFoundException e) {

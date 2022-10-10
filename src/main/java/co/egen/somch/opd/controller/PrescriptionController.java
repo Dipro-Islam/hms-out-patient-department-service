@@ -25,7 +25,6 @@ public class PrescriptionController {
   private final PrescriptionService prescriptionService;
 
   @PostMapping()
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PrescriptionDto>> save(
       @Valid @RequestBody PrescriptionDto prescriptionDto) {
     try {
@@ -42,10 +41,11 @@ public class PrescriptionController {
   }
 
   @PutMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<PrescriptionDto>> update(@PathVariable("id") String id, @Valid @RequestBody PrescriptionDto prescriptionDto) {
+  public ResponseEntity<ApiResponse<PrescriptionDto>> update(
+    @PathVariable("id") String id, @Valid @RequestBody PrescriptionDto prescriptionDto) {
     try {
-      return responseFactory.updateResponse("Successfully Updated", prescriptionService.updatePrescriptionById(id, prescriptionDto));
+      return responseFactory.updateResponse("Successfully Updated",
+        prescriptionService.updatePrescriptionById(id, prescriptionDto));
     } catch (NotFoundException e) {
       log.warn("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
@@ -57,7 +57,6 @@ public class PrescriptionController {
   }
 
   @DeleteMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
     try {
       prescriptionService.disablePrescription(id);
@@ -72,7 +71,6 @@ public class PrescriptionController {
   }
 
   @GetMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PrescriptionDto>> getById(@PathVariable("id") String id) {
     try {
       return responseFactory.getResponse(prescriptionService.getPrescriptionById(id));
@@ -86,8 +84,8 @@ public class PrescriptionController {
   }
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescription(@RequestBody PrescriptionSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescription(
+    @RequestBody PrescriptionSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(prescriptionService.searchPrescriptionPage(searchDto));
@@ -102,7 +100,6 @@ public class PrescriptionController {
   }
 
   @PostMapping("/findOne")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PrescriptionDto>> getOnePrescription(@RequestBody PrescriptionSearchDto searchDto) {
     try {
       return responseFactory.getResponse(prescriptionService.getOnePrescription(searchDto));
@@ -116,8 +113,8 @@ public class PrescriptionController {
   }
 
   @PostMapping("/search-with-eye")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionEye(@RequestBody PrescriptionSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionEye(
+    @RequestBody PrescriptionSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(prescriptionService.searchPrescriptionEyePage(searchDto));
@@ -132,8 +129,8 @@ public class PrescriptionController {
   }
 
   @PostMapping("/search-with-dental-clinical-finding")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionDentalClinicalFinding(@RequestBody PrescriptionSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionDentalClinicalFinding(
+    @RequestBody PrescriptionSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(prescriptionService.searchPrescriptionDentalClinicalFindingPage(searchDto));
@@ -148,8 +145,8 @@ public class PrescriptionController {
   }
 
   @PostMapping("/search-with-dental-treatment-plan")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionDentalTreatmentPlan(@RequestBody PrescriptionSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionDentalTreatmentPlan(
+    @RequestBody PrescriptionSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(prescriptionService.searchPrescriptionDentalTreatmentPlanPage(searchDto));

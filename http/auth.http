@@ -1,5 +1,5 @@
-### request to authentication service to authenticate using KC
-POST http://116.68.206.155:9012/api/v1/authentication/authenticate
+### employee login
+POST http://116.68.206.155:9009/api/v1/authentication/employee/authenticate
 Content-Type: application/json
 
 {
@@ -7,7 +7,4 @@ Content-Type: application/json
   "password": "123456"
 }
 
-> {% client.global.set("access_token", response.body.data.access_token);
- client.global.set("refresh_token", response.body.data.refresh_token);  %}
-
-
+> {% client.global.set("access_token", response.body.access_token);  %}

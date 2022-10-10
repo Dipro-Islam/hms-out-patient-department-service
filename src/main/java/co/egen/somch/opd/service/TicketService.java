@@ -4,7 +4,7 @@ import co.egen.somch.common.dto.billing_service.request.TicketInvoiceRequestDto;
 import co.egen.somch.common.dto.billing_service.request.TicketPatientDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
@@ -123,7 +123,7 @@ public class TicketService {
         .set(qTicket.invoiceId, invoiceDto.getId())
         .set(qTicket.invoiceNcId, invoiceDto.getInvoiceNcId())
         .set(qTicket.invoiceDate, invoiceDto.getInvoiceDate())
-        .set(qTicket.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getUserId())
+        .set(qTicket.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
         .set(qTicket.lastModifiedDate, LocalDateTime.now())
         .where(qTicket.id.eq(ticketDto.getId()))
         .execute();

@@ -26,7 +26,6 @@ public class OpdLookupDetailController {
   private final OpdLookupDetailService lookupDetailService;
 
   @PostMapping()
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<OpdLookupDetailDto>> save(@RequestBody OpdLookupDetailDto lookupDetailDto) {
     try {
       return responseFactory.saveResponse(
@@ -43,7 +42,6 @@ public class OpdLookupDetailController {
   }
 
   @PutMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<OpdLookupDetailDto>> update(
     @PathVariable("id") String id, @RequestBody OpdLookupDetailDto lookupDetailDto) {
     try {
@@ -59,7 +57,6 @@ public class OpdLookupDetailController {
   }
 
   @DeleteMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
     try {
       lookupDetailService.disable(id);
@@ -74,7 +71,6 @@ public class OpdLookupDetailController {
   }
 
   @GetMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<OpdLookupDetailDto>> getById(@PathVariable("id") String id) {
     try {
       return responseFactory.getResponse(lookupDetailService.getLookupDetailById(id));
@@ -88,7 +84,6 @@ public class OpdLookupDetailController {
   }
 
   @PostMapping("/byEnumKeyList")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<List<OpdLookupDetailByLookupEnumResponse<OpdLookupDetailDto>>>>
   searchLookupDetailByEnumKeyList(
     @RequestBody OpdLookupDetailSearchDto lookupDetailSearchDto) {
@@ -101,9 +96,7 @@ public class OpdLookupDetailController {
     }
   }
 
-
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<OpdLookupDetailDto>>> searchLookupDetailPage(
     @RequestBody OpdLookupDetailSearchDto lookupDetailSearchDto) {
     try {

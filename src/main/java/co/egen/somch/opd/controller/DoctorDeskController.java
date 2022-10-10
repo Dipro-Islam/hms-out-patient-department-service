@@ -19,7 +19,7 @@ import java.security.Principal;
 import java.util.List;
 
 @RestController
-@RequestMapping(path = "/doctor-desk", produces = {"application/json"})
+@RequestMapping(path = "/doctor-desk")
 @Slf4j
 @AllArgsConstructor
 public class DoctorDeskController {
@@ -28,7 +28,6 @@ public class DoctorDeskController {
     private final ApiResponseEntityFactory responseFactory;
     
     @GetMapping
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<List<DoctorDeskDepartmentResponse>>> getDoctorDeskStatus(
         @RequestParam(defaultValue = "") String departmentName) {
         try {

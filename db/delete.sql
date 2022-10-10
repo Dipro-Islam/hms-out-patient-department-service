@@ -15,9 +15,13 @@ delete from opd_prescription_chief_complaint;
 delete from opd_prescription_allergy;
 delete from opd_prescription_advice;
 
-delete from opd_prescription;
-delete from opd_appointment;
-delete from opd_ticket;
+delete from opd_prescription_dental_finding_detail where id <> '00001';
+delete from opd_prescription_dental_finding where id <> '00001';
+delete from opd_prescription_dental_treatment_plan where id <> '00001';
+
+delete from opd_prescription where id <> '00001';
+delete from opd_appointment where id <> '00001';
+delete from opd_ticket where id <> '00001';
 
 
 

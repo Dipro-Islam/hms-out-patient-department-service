@@ -1,43 +1,22 @@
-#######################################################
-#         Cloud Properties                            #
-#######################################################
 eureka:
   client:
     serviceUrl:
       defaultZone: http://localhost:9011/eureka/
   instance:
+    instanceId: opd-service
     hostname: localhost
     instance-id: ${spring.application.name}:${server.port}
 
-hystrix:
-  shareSecurityContext: true
+security:
+  oauth2:
+    resource:
+      jwk:
+        key-set-uri: http://116.68.206.155:9012/api/v1/authentication/oauth2/jwk
 
-feign:
-  hystrix:
-    enabled: true
-  client:
-    config:
-      default:
-        connectTimeout: 15000
-        readTimeout: 15000
-        loggerLevel: basic
-########################################################
-#         KeyCloak Properties                          #
-########################################################
-keycloak:
-  realm: somch-dev-realm
-  auth-server-url: http://116.68.206.155:9010/auth
-  resource: somch-dev-client
-  public-client: false
-  bearer-only: true
-  credentials:
-    secret: GTiXng4w6246mkzS3Pc8kswQwS4Tior3
-  ssl-required: none
-
-########################################################
-#         JPA Properties                               #
-########################################################
 spring:
+  cloud:
+    config:
+      uri: http://localhost:9015
   datasource:
     hikari:
       connection-timeout: 60000
@@ -62,8 +41,6 @@ spring:
         dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
     show-sql: true
-    open-in-view: false
-
 
   servlet:
     multipart:
@@ -72,9 +49,7 @@ spring:
   jackson:
     serialization:
       FAIL_ON_EMPTY_BEANS: false
-  cloud:
-    config:
-      uri: http://localhost:9015
+
 logging:
   level:
     org:
@@ -84,11 +59,6 @@ logging:
           descriptor:
             sql:
               BasicBinder: TRACE
-  ########################################################
-  #         Zipkin Properties                            #
-  ########################################################
-  zipkin:
-    base-url: http://116.68.206.155:9411
 
 management:
   endpoints:
@@ -100,3 +70,16 @@ management:
       show-details: always
     metrics:
       enabled: true
+
+hystrix:
+  shareSecurityContext: true
+
+feign:
+  hystrix:
+    enabled: true
+  client:
+    config:
+      default:
+        connectTimeout: 15000
+        readTimeout: 15000
+        loggerLevel: basic

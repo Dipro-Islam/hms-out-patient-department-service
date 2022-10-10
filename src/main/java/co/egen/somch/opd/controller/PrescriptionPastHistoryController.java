@@ -28,8 +28,8 @@ public class PrescriptionPastHistoryController {
   private final PrescriptionPastHistoryService prescriptionPastHistoryService;
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<PrescriptionPastHistoryDto>>> searchPrescriptionPastHistory(@RequestBody PrescriptionPastHistorySearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<PrescriptionPastHistoryDto>>> searchPrescriptionPastHistory(
+    @RequestBody PrescriptionPastHistorySearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(prescriptionPastHistoryService.searchPrescriptionPastHistoryPage(searchDto));

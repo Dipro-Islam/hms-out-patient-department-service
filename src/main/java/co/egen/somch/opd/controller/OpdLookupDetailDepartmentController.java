@@ -24,7 +24,6 @@ public class OpdLookupDetailDepartmentController {
   private final OpdLookupDetailDepartmentService opdLookupDetailDepartmentService;
 
   @GetMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<OpdLookupDetailDepartmentDto>> getById(@PathVariable("id") String id) {
     try {
       return responseFactory.getResponse(opdLookupDetailDepartmentService.getLookupDetailDepartmentById(id));
@@ -38,7 +37,6 @@ public class OpdLookupDetailDepartmentController {
   }
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<OpdLookupDetailDepartmentDto>>> searchLookupDetailDepartment(@RequestBody OpdLookupDetailDepartmentSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
@@ -46,7 +44,6 @@ public class OpdLookupDetailDepartmentController {
       } else {
         return responseFactory.getResponse(opdLookupDetailDepartmentService.searchLookupDetailDepartmentList(searchDto));
       }
-
     } catch (Exception e) {
       log.error("Error in getting all lookup detail department {}", e.getMessage());
       return responseFactory.errorResponse("Error");

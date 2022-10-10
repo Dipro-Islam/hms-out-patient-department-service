@@ -3,7 +3,7 @@ package co.egen.somch.opd.service;
 import co.egen.somch.common.dto.opd_service.FavoriteDoseDto;
 import co.egen.somch.common.dto.opd_service.FavoriteMedicationDto;
 import co.egen.somch.common.dto.opd_service.request_response.FavoriteMedicationRequestResponseDto;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.FavoriteMedicationSearchDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.FavoriteDoseRepository;
@@ -52,7 +52,7 @@ public class FavoriteMedicationService {
   public FavoriteMedicationRequestResponseDto saveFavoriteMedication(FavoriteMedicationRequestResponseDto favoriteMedicationRequestDto) {
     List<FavoriteMedicationDto> favoriteMedicationDtoList = favoriteMedicationRequestDto.getFavoriteMedicationDtoList();
     for (FavoriteMedicationDto favoriteMedicationDto : favoriteMedicationDtoList) {
-      favoriteMedicationDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
+      favoriteMedicationDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
     }
     List<FavoriteDoseDto> favoriteDoseDtoList = favoriteMedicationRequestDto.getFavoriteDoseDtoList();
     if (favoriteMedicationRequestDto.getMedicationType().equals(SINGLE_MEDICATION_SINGLE_DOSE)) {
@@ -66,7 +66,7 @@ public class FavoriteMedicationService {
   }
 
   public Page<FavoriteMedicationRequestResponseDto> searchFavoriteMedicationPage(FavoriteMedicationSearchDto searchDto) {
-    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
+    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
     Predicate predicate = getFavoriteMedicationPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, FavoriteMedicationSortKey.sortKeyMap);
 
@@ -88,7 +88,7 @@ public class FavoriteMedicationService {
   }
 
   public Page<FavoriteMedicationRequestResponseDto> searchFavoriteMedicationList(FavoriteMedicationSearchDto searchDto) {
-    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getUserId());
+    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
     Predicate predicate = getFavoriteMedicationPredicate(searchDto);
     Sort sort = getSort(searchDto, FavoriteMedicationSortKey.sortKeyMap);
     final QFavoriteMedication m = QFavoriteMedication.favoriteMedication;

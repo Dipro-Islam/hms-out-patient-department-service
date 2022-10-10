@@ -1,10 +1,9 @@
 package co.egen.somch.opd.proxy.registration_service;
 
 import co.egen.somch.common.dto.registration_service.*;
+import co.egen.somch.common.feign.FeignProxyConfig;
 import co.egen.somch.common.model.ApiResponse;
-import co.egen.somch.common.service.ProxyConfiguration;
 import co.egen.somch.opd.proxy.registration_service.dto.*;
-import org.apache.james.mime4j.message.Entity;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -17,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import java.util.List;
 
 @FeignClient(name = "registration-service", fallbackFactory = RegistrationAPIFallbackFactory.class,
-        configuration = ProxyConfiguration.class)
+        configuration = FeignProxyConfig.class)
 public interface RegistrationAPI {
 
     @GetMapping("/api/v1/registration/room/{id}")

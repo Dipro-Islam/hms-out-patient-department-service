@@ -25,35 +25,34 @@ import java.util.Objects;
 import java.util.UUID;
 
 @RestController
-@RequestMapping(path = "/appointment", produces = {"application/json"})
+@RequestMapping(path = "/appointment")
 @RequiredArgsConstructor
 @Slf4j
 public class AppointmentController {
-    private final ApiResponseEntityFactory responseFactory;
-    private final AppointmentService appointmentService;
+  private final ApiResponseEntityFactory responseFactory;
+  private final AppointmentService appointmentService;
 
-    @PostMapping()
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<AppointmentResponse>> save(@Valid @RequestBody AppointmentDto appointmentDto) {
-        try {
-            return responseFactory.saveResponse(
-                    "appointment save success", appointmentService.saveAppointment(appointmentDto));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in save appointment {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
+  @PostMapping()
+  public ResponseEntity<ApiResponse<AppointmentResponse>> save(@Valid @RequestBody AppointmentDto appointmentDto) {
+    try {
+      return responseFactory.saveResponse(
+        "appointment save success", appointmentService.saveAppointment(appointmentDto));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      log.error("Error in save appointment {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
     }
+  }
 
 /*    @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<AppointmentResponse>> update(
             @PathVariable("id") String id,
             @Valid @RequestBody AppointmentDto appointmentDto) {
         try {
-            return responseFactory.updateResponse("Successfully Updated", appointmentService.updateAppointmentById(id, appointmentDto));
+            return responseFactory.updateResponse("Successfully Updated",
+            appointmentService.updateAppointmentById(id, appointmentDto));
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -65,62 +64,58 @@ public class AppointmentController {
     }*/
 
 
-    @PutMapping("/updateStatus")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Object>> appointmentStatusUpdate(
-            @Valid @RequestBody AppointmentStatusUpdateDto appointmentStatusUpdateDto) {
-        try {
+  @PutMapping("/updateStatus")
+  public ResponseEntity<ApiResponse<Object>> appointmentStatusUpdate(
+    @Valid @RequestBody AppointmentStatusUpdateDto appointmentStatusUpdateDto) {
+    try {
 
-          appointmentService.appointmentStatusUpdate(appointmentStatusUpdateDto);
-            return responseFactory.updateResponse("Successfully Updated");
-        } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in updating appointment {}", e.getMessage());
-            return responseFactory.errorResponse("Failed to Update. Please try again.");
-        }
+      appointmentService.appointmentStatusUpdate(appointmentStatusUpdateDto);
+      return responseFactory.updateResponse("Successfully Updated");
+    } catch (NotFoundException e) {
+      log.warn("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in updating appointment {}", e.getMessage());
+      return responseFactory.errorResponse("Failed to Update. Please try again.");
     }
+  }
 
-    @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<AppointmentResponse>> getById(@PathVariable("id") String id) {
-        try {
-            return responseFactory.getResponse(appointmentService.getAppointmentById(id));
-        } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in getting appointment info by id {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
+  @GetMapping("/{id}")
+  public ResponseEntity<ApiResponse<AppointmentResponse>> getById(@PathVariable("id") String id) {
+    try {
+      return responseFactory.getResponse(appointmentService.getAppointmentById(id));
+    } catch (NotFoundException e) {
+      log.warn("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      log.error("Error in getting appointment info by id {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
     }
+  }
 
-    @PostMapping("/search")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Page<AppointmentResponse>>> searchAppointment(@RequestBody AppointmentSearchDto searchDto) {
-        try {
-          var departmentIdList = appointmentService.getAllDepartmentForLoginEmployee();
-          if(departmentIdList.size() == 0){
-            return responseFactory.getResponse(null);
-          }
-          searchDto.setDepartmentIdList(departmentIdList);
+  @PostMapping("/search")
+  public ResponseEntity<ApiResponse<Page<AppointmentResponse>>> searchAppointment(@RequestBody AppointmentSearchDto searchDto) {
+    try {
+      var departmentIdList = appointmentService.getAllDepartmentForLoginEmployee();
+      if(departmentIdList.size() == 0){
+        return responseFactory.getResponse(null);
+      }
+      searchDto.setDepartmentIdList(departmentIdList);
 
-          if (Objects.nonNull(searchDto.getPage())) {
-              return responseFactory.getResponse(appointmentService.searchAppointment(searchDto));
-          } else {
-              return responseFactory.getResponse(appointmentService.getAllAppointmentList(searchDto));
-          }
-        } catch (Exception e) {
-          e.printStackTrace();
-            log.error("Error in getting appointments info {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
+      if (Objects.nonNull(searchDto.getPage())) {
+        return responseFactory.getResponse(appointmentService.searchAppointment(searchDto));
+      } else {
+        return responseFactory.getResponse(appointmentService.getAllAppointmentList(searchDto));
+      }
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in getting appointments info {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
     }
+  }
 
   @GetMapping("/appointmentRoomSummery/department/{departmentId}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<List<AppointmentRoomSummeryResponse>>> appointmentRoomSummery(
     @PathVariable String departmentId) {
     try {
@@ -137,7 +132,6 @@ public class AppointmentController {
     }
   }
 
-
 /*    @PostMapping("/search-appointed-patient")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> searchAppointedPatient(@Valid @RequestBody AppointmentSearchDto searchDto) {
@@ -153,28 +147,27 @@ public class AppointmentController {
     }*/
 
 
-    @GetMapping("/download-department-serial-slip/{id}")
-    public ResponseEntity<?> getDepartmentSerialSlip(@PathVariable String id) {
-        try {
-            String fileName = UUID.randomUUID().toString().concat(".pdf");
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", fileName);
-            return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(appointmentService.generateDepartmentSerialSlip(id));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound();
-        } catch (Exception e) {
-            log.error("Error in department serial slip {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
+  @GetMapping("/download-department-serial-slip/{id}")
+  public ResponseEntity<?> getDepartmentSerialSlip(@PathVariable String id) {
+    try {
+      String fileName = UUID.randomUUID().toString().concat(".pdf");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_PDF);
+      headers.setContentDispositionFormData("filename", fileName);
+      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+        .body(appointmentService.generateDepartmentSerialSlip(id));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound();
+    } catch (Exception e) {
+      log.error("Error in department serial slip {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
     }
+  }
 
 
-    //todo need to remove the endpoint. use it with caution. do not use it on production.
+  //todo need to remove the endpoint. use it with caution. do not use it on production.
   @GetMapping("/updateAllAppointmentDateToToday")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Object>> updateAllAppointmentDateToToday() {
     try {
 
@@ -198,7 +191,7 @@ public class AppointmentController {
       headers.setContentType(MediaType.APPLICATION_PDF);
       headers.setContentDispositionFormData("filename", fileName);
       return ResponseEntity.status(HttpStatus.OK).headers(headers)
-          .body(appointmentService.generateTicketAppointmentSlip(id));
+        .body(appointmentService.generateTicketAppointmentSlip(id));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound();

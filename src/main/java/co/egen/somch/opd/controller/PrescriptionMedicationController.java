@@ -28,8 +28,8 @@ public class PrescriptionMedicationController {
     private final PrescriptionMedicationService prescriptionMedicationService;
 
     @PostMapping("/search")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Page<PrescriptionMedicationRequestResponseDto>>> searchPrescriptionMedication(@RequestBody PrescriptionMedicationSearchDto searchDto) {
+    public ResponseEntity<ApiResponse<Page<PrescriptionMedicationRequestResponseDto>>> searchPrescriptionMedication(
+      @RequestBody PrescriptionMedicationSearchDto searchDto) {
         try {
             if (Objects.nonNull(searchDto.getPage())) {
                 return responseFactory.getResponse(prescriptionMedicationService.searchPrescriptionMedicationPage(searchDto));
@@ -44,9 +44,11 @@ public class PrescriptionMedicationController {
 
 //    @GetMapping("/quantity/{id}")
 //    @PreAuthorize("hasAnyRole('system-admin')")
-//    public ResponseEntity<ApiResponse<List<PrescriptionMedicationQuantityDto>>> getPrescriptionMedicationQuantityByPrescriptionId(@PathVariable("id") String prescriptionId) {
+//    public ResponseEntity<ApiResponse<List<PrescriptionMedicationQuantityDto>>> qid(
+//                  @PathVariable("id") String prescriptionId) {
 //        try {
-//            return responseFactory.getResponse(prescriptionMedicationService.getPrescriptionMedicationQuantityByPrescriptionId(prescriptionId));
+//            return responseFactory.getResponse(prescriptionMedicationService
+//            .getPrescriptionMedicationQuantityByPrescriptionId(prescriptionId));
 //        } catch (NotFoundException e) {
 //            log.warn("{}", e.getMessage());
 //            return responseFactory.notFound(e.getMessage());
@@ -58,9 +60,11 @@ public class PrescriptionMedicationController {
 
     @PutMapping("/replace-quantity")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<PrescriptionMedicationReplaceRequestResponseDto>> updatePrescriptionMedicationReplaceData(@RequestBody PrescriptionMedicationReplaceRequestResponseDto prescriptionMedicationReplaceRequestResponseDto) {
+    public ResponseEntity<ApiResponse<PrescriptionMedicationReplaceRequestResponseDto>> replaceQuantity(
+      @RequestBody PrescriptionMedicationReplaceRequestResponseDto prescriptionMedicationReplaceRequestResponseDto) {
         try {
-            return responseFactory.getResponse(prescriptionMedicationService.updatePrescriptionMedicationReplaceData(prescriptionMedicationReplaceRequestResponseDto));
+            return responseFactory.getResponse(prescriptionMedicationService.updatePrescriptionMedicationReplaceData(
+              prescriptionMedicationReplaceRequestResponseDto));
         } catch (Exception e) {
             log.error("Error in getting all prescription medication {}", e.getMessage());
             return responseFactory.errorResponse("Error");
