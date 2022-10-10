@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/lookup-detail-relation", produces = {"application/json"})
+@RequestMapping(path = "/lookup-detail-relation")
 @RequiredArgsConstructor
 @Slf4j
 public class OpdLookupDetailRelationController {
@@ -25,7 +25,6 @@ public class OpdLookupDetailRelationController {
   private final OpdLookupDetailRelationService opdLookupDetailRelationService;
 
   @PostMapping()
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<OpdLookupDetailRelationDto>> save(@RequestBody OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
     try {
       return responseFactory.saveResponse(
@@ -42,7 +41,6 @@ public class OpdLookupDetailRelationController {
   }
 
   @GetMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<OpdLookupDetailRelationDto>> getById(@PathVariable("id") String id) {
     try {
       return responseFactory.getResponse(opdLookupDetailRelationService.getLookupDetailRelationById(id));
@@ -56,7 +54,6 @@ public class OpdLookupDetailRelationController {
   }
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<OpdLookupDetailRelationDto>>> searchLookupDetailRelation(@RequestBody OpdLookupDetailRelationSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {

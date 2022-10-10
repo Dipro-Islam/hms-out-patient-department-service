@@ -25,7 +25,6 @@ public class ReferredPatientController {
     private final ReferredPatientService referredPatientService;
 
     @PostMapping()
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<ReferredPatientDto>> save(@Valid @RequestBody ReferredPatientDto referredPatientDto) {
         try {
             return responseFactory.saveResponse("referred patient save success",
@@ -41,7 +40,6 @@ public class ReferredPatientController {
     }
 
     @PostMapping("/search")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Page<ReferredPatientDto>>> searchReferredPatient(@RequestBody ReferredPatientSearchDto searchDto) {
         try {
             if (Objects.nonNull(searchDto.getPage())) {
@@ -56,7 +54,6 @@ public class ReferredPatientController {
     }
 
     @PostMapping("/search-with-detail")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Page<ReferredPatientDto>>> searchReferredPatientWithDetail(@RequestBody ReferredPatientSearchDto searchDto) {
         try {
             if (Objects.nonNull(searchDto.getPage())) {
@@ -71,7 +68,6 @@ public class ReferredPatientController {
     }
 
     @PutMapping("/update-appointment-status")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<ReferredPatientDto>> updateAppointmentStatus(@RequestBody ReferredPatientDto referredPatientDto) {
         try {
             return responseFactory.updateResponse("referred patient update successfully",

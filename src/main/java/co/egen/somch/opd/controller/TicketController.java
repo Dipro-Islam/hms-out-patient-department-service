@@ -30,7 +30,6 @@ public class TicketController {
   private final TicketService ticketService;
 
   @PostMapping()
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<TicketResponse>> save(@Valid @RequestBody TicketDto ticketDto) {
     try {
       return responseFactory.saveResponse("Data Saved Successfully.",
@@ -45,7 +44,6 @@ public class TicketController {
   }
 
   @PutMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<TicketResponse>> update(
     @PathVariable("id") String id,
     @Valid @RequestBody TicketDto ticketDto) {
@@ -63,7 +61,6 @@ public class TicketController {
   }
 
   @GetMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<TicketResponse>> getById(@PathVariable("id") String id) {
     try {
       return responseFactory.getResponse(ticketService.getTicketById(id));
@@ -77,7 +74,6 @@ public class TicketController {
   }
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<TicketResponse>>> searchTicket(@RequestBody TicketSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
@@ -93,7 +89,6 @@ public class TicketController {
     }
   }
 
-  @PreAuthorize("hasAnyRole('system-admin')")
   @GetMapping("/download-registration-ticket/{id}/{ticketType}")
   public ResponseEntity<?> getDepartmentSerialSlip(@PathVariable String id, @PathVariable String ticketType) {
     try {

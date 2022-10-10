@@ -27,7 +27,6 @@ public class PrescriptionVitalController {
   private final PrescriptionVitalService prescriptionVitalService;
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<PrescriptionVitalDto>>> searchPrescriptionVital(@RequestBody PrescriptionVitalSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {

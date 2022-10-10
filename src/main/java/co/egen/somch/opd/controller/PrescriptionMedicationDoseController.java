@@ -26,8 +26,8 @@ public class PrescriptionMedicationDoseController {
   private final PrescriptionMedicationDoseService prescriptionMedicationDoseService;
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<PrescriptionMedicationDoseDto>>> searchPrescriptionMedicationDose(@RequestBody PrescriptionMedicationDoseSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<PrescriptionMedicationDoseDto>>> searchPrescriptionMedicationDose(
+    @RequestBody PrescriptionMedicationDoseSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(prescriptionMedicationDoseService.searchPrescriptionMedicationDosePage(searchDto));

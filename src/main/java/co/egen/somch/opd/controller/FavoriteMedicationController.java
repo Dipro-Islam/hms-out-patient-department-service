@@ -25,10 +25,11 @@ public class FavoriteMedicationController {
   private final FavoriteMedicationService favoriteMedicationService;
 
   @PostMapping()
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<FavoriteMedicationRequestResponseDto>> save(@Valid @RequestBody FavoriteMedicationRequestResponseDto favoriteMedicationRequestDto) {
+  public ResponseEntity<ApiResponse<FavoriteMedicationRequestResponseDto>> save(
+    @Valid @RequestBody FavoriteMedicationRequestResponseDto favoriteMedicationRequestDto) {
     try {
-      return responseFactory.saveResponse("favorite medication save success", favoriteMedicationService.saveFavoriteMedication(favoriteMedicationRequestDto));
+      return responseFactory.saveResponse("favorite medication save success",
+        favoriteMedicationService.saveFavoriteMedication(favoriteMedicationRequestDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
@@ -39,8 +40,8 @@ public class FavoriteMedicationController {
   }
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<FavoriteMedicationRequestResponseDto>>> searchFavoriteMedication(@RequestBody FavoriteMedicationSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<FavoriteMedicationRequestResponseDto>>> searchFavoriteMedication(
+    @RequestBody FavoriteMedicationSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(favoriteMedicationService.searchFavoriteMedicationPage(searchDto));
@@ -54,7 +55,6 @@ public class FavoriteMedicationController {
   }
 
   @DeleteMapping("/{referenceId}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("referenceId") String referenceId) {
     try {
       if (Objects.nonNull(referenceId)) {

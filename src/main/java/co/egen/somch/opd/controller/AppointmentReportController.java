@@ -23,7 +23,6 @@ public class AppointmentReportController {
     private final ApiResponseEntityFactory responseFactory;
     private final AppointmentReportService appointmentReportService;
 
-
     @PostMapping("/generate-ticket-appointment-detail-report")
     public ResponseEntity<?> generateTicketAppointmentDetailReport(@RequestBody AppointmentSearchDto searchDto) {
         try {
@@ -42,7 +41,6 @@ public class AppointmentReportController {
             return responseFactory.errorResponse("Error");
         }
     }
-
 
     @PostMapping("/generate-ticket-collection-summary-report")
     public ResponseEntity<?> generateTicketCollectionSummaryReport(@RequestBody AppointmentSearchDto searchDto) {

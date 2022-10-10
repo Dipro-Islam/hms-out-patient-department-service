@@ -27,7 +27,8 @@ public class PrescriptionReportController {
     private final PrescriptionReportService prescriptionReportService;
 
     @GetMapping("/print-general-prescription/{id}/{prescriptionType}")
-    public ResponseEntity<?> printGeneralPrescription(@PathVariable("id") String id, @PathVariable("prescriptionType") PrescriptionType prescriptionType) {
+    public ResponseEntity<?> printGeneralPrescription(
+      @PathVariable("id") String id, @PathVariable("prescriptionType") PrescriptionType prescriptionType) {
         try {
             String fileName = UUID.randomUUID().toString().concat(".pdf");
             HttpHeaders headers = new HttpHeaders();

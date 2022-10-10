@@ -37,6 +37,5 @@ public class AppointmentQueueController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
-    
+
 }

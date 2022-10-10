@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/prescription-diagnosis", produces = {"application/json"})
+@RequestMapping(path = "/prescription-diagnosis")
 @RequiredArgsConstructor
 @Slf4j
 public class PrescriptionDiagnosisController {
@@ -26,8 +26,8 @@ public class PrescriptionDiagnosisController {
   private final PrescriptionDiagnosisService prescriptionDiagnosisService;
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<PrescriptionDiagnosisDto>>> searchPrescriptionDiagnosis(@RequestBody PrescriptionDiagnosisSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<PrescriptionDiagnosisDto>>> searchPrescriptionDiagnosis(
+    @RequestBody PrescriptionDiagnosisSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(prescriptionDiagnosisService.searchPrescriptionDiagnosisPage(searchDto));

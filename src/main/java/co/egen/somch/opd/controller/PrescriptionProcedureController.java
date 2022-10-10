@@ -26,7 +26,6 @@ public class PrescriptionProcedureController {
   private final PrescriptionProcedureService prescriptionProcedureService;
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<PrescriptionProcedureDto>>> searchPrescriptionProcedure(@RequestBody PrescriptionProcedureSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
