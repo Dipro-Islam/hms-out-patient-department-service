@@ -1,0 +1,85 @@
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://116.68.206.155:9011/eureka/
+  instance:
+    instanceId: opd-service
+    hostname: 119.148.6.90
+    instance-id: ${spring.application.name}:${server.port}
+
+security:
+  oauth2:
+    resource:
+      jwk:
+        key-set-uri: http://119.148.6.90:9012/api/v1/authentication/oauth2/jwk
+
+spring:
+  cloud:
+    config:
+      uri: http://119.148.6.90:9015
+  datasource:
+    hikari:
+      connection-timeout: 60000
+      minimum-idle: 15
+      maximum-pool-size: 100
+      idle-timeout: 10000
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://192.168.10.146:5432/somch_opd_qa
+    name: somch_opd_dev_liquibase
+    username: somch_dev_user
+    password: somch_dev@user
+  jpa:
+    hibernate:
+      naming:
+        implicit-strategy: org.hibernate.boot.model.naming.ImplicitNamingStrategyLegacyJpaImpl
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+    open-in-view: false
+
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
+  jackson:
+    serialization:
+      FAIL_ON_EMPTY_BEANS: false
+
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: DEBUG
+        type:
+          descriptor:
+            sql:
+              BasicBinder: TRACE
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+    metrics:
+      enabled: true
+
+hystrix:
+  shareSecurityContext: true
+
+feign:
+  hystrix:
+    enabled: true
+  client:
+    config:
+      default:
+        connectTimeout: 15000
+        readTimeout: 15000
+        loggerLevel: basic
