@@ -11,7 +11,7 @@ security:
   oauth2:
     resource:
       jwk:
-        key-set-uri: http://116.68.206.155:9012/api/v1/authentication/oauth2/jwk
+        key-set-uri: http://116.68.206.155:9009/api/v1/authentication/oauth2/jwk
 
 spring:
   cloud:
