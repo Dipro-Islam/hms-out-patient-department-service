@@ -12,6 +12,7 @@ import co.egen.somch.opd.service.AppointmentService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -20,6 +21,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -97,12 +99,26 @@ public class AppointmentController {
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<AppointmentResponse>>> searchAppointment(@RequestBody AppointmentSearchDto searchDto) {
     try {
+      if (Objects.nonNull(searchDto.getPage())) {
+        return responseFactory.getResponse(appointmentService.searchAppointment(searchDto));
+      } else {
+        return responseFactory.getResponse(appointmentService.getAllAppointmentList(searchDto));
+      }
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in getting appointments info {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @PostMapping("/search/currentEmployee")
+  public ResponseEntity<ApiResponse<Page<AppointmentResponse>>> searchAppointmentByCurrentEmployee(@RequestBody AppointmentSearchDto searchDto) {
+    try {
       var departmentIdList = appointmentService.getAllDepartmentForLoginEmployee();
       if(departmentIdList.size() == 0){
-        return responseFactory.getResponse(null);
+        return responseFactory.getResponse(new PageImpl<>(Collections.EMPTY_LIST));
       }
       searchDto.setDepartmentIdList(departmentIdList);
-
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(appointmentService.searchAppointment(searchDto));
       } else {
