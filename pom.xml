@@ -311,9 +311,15 @@
 			</properties>
 		</profile>
 		<profile>
-			<id>test</id>
+			<id>qa</id>
 			<properties>
-				<spring.active.profile>test</spring.active.profile>
+				<spring.active.profile>qa</spring.active.profile>
+			</properties>
+		</profile>
+		<profile>
+			<id>stage</id>
+			<properties>
+				<spring.active.profile>stage</spring.active.profile>
 			</properties>
 		</profile>
 		<profile>

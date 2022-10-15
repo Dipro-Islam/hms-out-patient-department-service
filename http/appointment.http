@@ -29,13 +29,10 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "size":10,
-  "patientName": "Ferdous Wahid Bonny",
-  "departmentName": "eye",
-  "roomName": "room-1020",
-  "appointmentStatus": 1,
-  "patientRegId": "R01220200002",
-  "phoneNumber": "324242"
+  "size":100,
+  "roomId":"eye-301",
+  "sortKeyOrderMap":{"serialNo":"asc"},
+  "page":0
 }
 
 ###

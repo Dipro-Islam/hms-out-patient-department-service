@@ -4,7 +4,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ###
-POST http://localhost:9009/api/v1/opd/ticket/search
+POST http://116.68.206.155:9009/api/v1/opd/ticket/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -14,14 +14,6 @@ Authorization: Bearer {{access_token}}
   "sortKeyOrderMap": {"createdDate":"desc"}
 }
 
-###
-POST http://localhost:9009/api/v1/opd/ticket/search
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
-
-{
-  "size":10
-}
 
 ###
 POST http://localhost:9009/api/v1/opd/ticket/search
