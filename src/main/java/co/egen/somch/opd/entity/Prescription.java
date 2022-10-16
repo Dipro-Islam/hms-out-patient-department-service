@@ -2,6 +2,7 @@ package co.egen.somch.opd.entity;
 
 import co.egen.somch.common.enums.opd_service.PrescriptionStatus;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
+import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import lombok.experimental.Accessors;
@@ -62,6 +63,13 @@ public class Prescription extends Auditable {
 
   @Column(name = "patient_name")
   private String patientName;
+
+  @Column(name = "patient_Type_Enum_Key")
+  @Enumerated(EnumType.STRING)
+  private PatientTypeEnum patientTypeEnumKey;
+
+  @Column(name = "patient_Type_Enum_Value")
+  private String patientTypeEnumValue;
 
   @Column(name = "dob")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
