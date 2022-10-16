@@ -55,19 +55,22 @@ public class PrescriptionDose extends Auditable {
   private String dosageName;
 
   @Column(name = "dosage_quantity")
-  private String dosageQuantity;
+  private String dosageQuantity; // 1+1+1
+
+  @Column(name = "number_of_dosage_quantity")
+  private Integer numberOfDosageQuantity; // 3
 
   @Column(name = "duration")
-  private Integer duration;
+  private Integer duration; // for how many days patient will have these dose
 
   @Column(name = "duration_unit_id")
-  private String durationUnitId; //lookup
+  private String durationUnitId; //lookup day month year
 
   @Column(name = "duration_unit_name")
   private String durationUnitName; //lookup
 
   @Column(name = "total_medicine_quantity")
-  private Double totalMedicineQuantity;
+  private Double totalMedicineQuantity; // 21
 
   @Column(name = "instruction_id")
   private String instructionId; //lookup
