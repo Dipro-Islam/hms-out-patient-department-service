@@ -96,7 +96,6 @@ public class PrescriptionService {
   }
 
   public ReferredPatientDto referredPatientSave(Prescription prescription, PrescriptionDto prescriptionDto, ReferredType referredType) {
-
     var referredPatientDto = ReferredPatientDto.builder()
       .referredDate(LocalDateTime.now())
       .referredById(prescriptionDto.getPrescribedById())
@@ -110,6 +109,8 @@ public class PrescriptionService {
       .toDepartmentName(prescriptionDto.getReferredDepartmentName())
       .referredToId(prescriptionDto.getReferredDoctorId())
       .referredToName(prescriptionDto.getReferredDoctorName())
+      .referredToHospitalId(prescriptionDto.getReferredHospitalId())
+      .referredToHospitalName(prescriptionDto.getReferredHospitalName())
       .prescriptionDto(new PrescriptionDto(prescription.getId()))
       .prescriptionId(prescription.getId())
       .prescriptionNcId(prescription.getPrescriptionNcId())
@@ -127,7 +128,6 @@ public class PrescriptionService {
   }
 
   public void callMedicineDeliverySave(Prescription prescription) {
-    System.out.println("callMedicineDeliverySave calling.......");
     var treatmentList = prescriptionMedicationService.searchPrescriptionMedicationList(
       PrescriptionMedicationSearchDto.builder().prescriptionId(prescription.getId()).build()
     );
