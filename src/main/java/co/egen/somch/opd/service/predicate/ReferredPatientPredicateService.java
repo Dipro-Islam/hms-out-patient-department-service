@@ -51,9 +51,6 @@ public class ReferredPatientPredicateService {
     if (!StringUtils.isEmpty(searchDto.getPatientName())) {
       builder.and(referredPatient.patientName.containsIgnoreCase(searchDto.getPatientName()));
     }
-    if (!StringUtils.isEmpty(searchDto.getToDepartmentId())) {
-      builder.and(referredPatient.toDepartmentId.eq(searchDto.getToDepartmentId()));
-    }
     if (Objects.nonNull(searchDto.getToDepartmentName())) {
       builder.and(referredPatient.toDepartmentName.containsIgnoreCase(searchDto.getToDepartmentName()));
     }
@@ -81,11 +78,12 @@ public class ReferredPatientPredicateService {
     if (!StringUtils.isEmpty(searchDto.getTicketNcId())) {
       builder.and(referredPatient.ticketNcId.eq(searchDto.getTicketNcId()));
     }
-
     if (!CollectionUtils.isEmpty(searchDto.getReferredTypeList())) {
       builder.and(referredPatient.referredType.in(searchDto.getReferredTypeList()));
     }
-
+    if (!CollectionUtils.isEmpty(searchDto.getToDepartmentIdList())) {
+      builder.and(referredPatient.toDepartmentId.in(searchDto.getToDepartmentIdList()));
+    }
     if (Objects.nonNull(searchDto.getCreateDateFrom()) && Objects.nonNull(searchDto.getCreateDateTo())) {
       LocalDateTime startOfDay = LocalDateTime.of(searchDto.getCreateDateFrom(), LocalTime.MIN);
       LocalDateTime endOfDay = LocalDateTime.of(searchDto.getCreateDateTo(), LocalTime.MAX);
@@ -98,6 +96,14 @@ public class ReferredPatientPredicateService {
     }
 
     builder.and(referredPatient.enabled.eq(true));
-    return builder;
+
+    BooleanBuilder orBuilder = new BooleanBuilder();
+    if(!StringUtils.isEmpty(searchDto.getSearchTerm())) {
+      String searchTerm = searchDto.getSearchTerm();
+      orBuilder.or(referredPatient.prescriptionNcId.containsIgnoreCase(searchTerm));
+      orBuilder.or(referredPatient.ticketNcId.containsIgnoreCase(searchTerm));
+      orBuilder.or(referredPatient.patientRegId.containsIgnoreCase(searchTerm));
+    }
+    return builder.and(orBuilder);
   }
 }

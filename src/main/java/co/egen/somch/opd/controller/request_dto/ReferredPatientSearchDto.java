@@ -33,10 +33,12 @@ public class ReferredPatientSearchDto extends SearchDto {
   private String patientId;
   private String patientRegId;
   private String patientName;
-  private String toDepartmentId;
+  private List<String> toDepartmentIdList;
   private String toDepartmentName;
   private String referredToId;
   private String referredToName;
+  private String referredToHospitalId;
+  private String referredToHospitalName;
   private String prescriptionId;
   private String prescriptionNcId;
   private String appointmentId;
@@ -44,6 +46,7 @@ public class ReferredPatientSearchDto extends SearchDto {
   private String ticketId;
   private String ticketNcId;
   private List<ReferredType> referredTypeList;
+  private String searchTerm;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")

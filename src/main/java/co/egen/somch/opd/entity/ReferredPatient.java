@@ -63,6 +63,12 @@ public class ReferredPatient extends Auditable {
   @Column(name = "referred_to_name")
   private String referredToName;
 
+  @Column(name = "referred_to_hospital_id")
+  private String referredToHospitalId;
+
+  @Column(name = "referred_to_hospital_name")
+  private String referredToHospitalName;
+
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_referred_patient_prescription_id"))
   private Prescription prescription;
