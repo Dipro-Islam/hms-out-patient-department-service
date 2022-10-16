@@ -81,7 +81,6 @@ public class TicketController {
       } else {
         return responseFactory.getResponse(ticketService.searchTicketList(searchDto));
       }
-
     } catch (Exception e) {
       e.printStackTrace();
       log.error("Error in getting all ticket {}", e.getMessage());
