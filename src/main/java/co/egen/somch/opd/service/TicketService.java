@@ -329,6 +329,8 @@ public class TicketService {
     params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
     params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
     params.put("ticketNo", ticketResponse.getTicketNcId());
+    //todo: need to integrate
+    params.put("duplicate", null);
     params.put("appointmentDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd/MM/yyyy"));
     params.put("preparedAt", reportResourceService.getCurrentDateTime());
     params.put("preparedBy", employeeInfoService.getCurrentUser().getFullName());
