@@ -23,6 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
@@ -46,6 +47,21 @@ public class OpdLookupDetailRelationService {
   public OpdLookupDetailRelationDto save(OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
     OpdLookupDetailRelation opdLookupDetailRelation = mapLookupDetailRelationDto(opdLookupDetailRelationDto);
     return mapLookupDetailRelationDto(opdLookupDetailRelationRepository.save(opdLookupDetailRelation));
+  }
+
+  @Transactional
+  public OpdLookupDetailRelationDto update(OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
+    OpdLookupDetailRelation opdLookupDetailRelation = mapLookupDetailRelationDto(opdLookupDetailRelationDto);
+    return mapLookupDetailRelationDto(opdLookupDetailRelationRepository.save(opdLookupDetailRelation));
+  }
+
+  @Transactional
+  public void disable(String id) {
+    OpdLookupDetailRelation lookupDetailRelation = entityValidationService.validateOpdLookupDetailRelation(id);
+    if (Objects.nonNull(lookupDetailRelation)) {
+      lookupDetailRelation.setEnabled(false);
+      opdLookupDetailRelationRepository.save(lookupDetailRelation);
+    }
   }
 
   public OpdLookupDetailRelationDto getLookupDetailRelationById(String id) {
@@ -100,12 +116,4 @@ public class OpdLookupDetailRelationService {
 
     return new PageImpl<>(resultList);
   }
-
-  public void update(OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
-  }
-
-  public void disable(String id) {
-  }
-
-
 }

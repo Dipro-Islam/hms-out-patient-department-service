@@ -55,11 +55,10 @@ public class OpdLookupDetailRelationController {
   }
 
   @PutMapping()
-  public ResponseEntity<ApiResponse<OpdLookupDetailDto>> update(
+  public ResponseEntity<ApiResponse<OpdLookupDetailRelationDto>> update(
           @RequestBody OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
     try {
-      opdLookupDetailRelationService.update(opdLookupDetailRelationDto);
-      return responseFactory.updateResponse("Lookup detail relation updated successfully");
+      return responseFactory.updateResponse("Lookup detail relation updated successfully", opdLookupDetailRelationService.update(opdLookupDetailRelationDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
