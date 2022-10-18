@@ -23,6 +23,7 @@ public class OpdLookupDetailRelationTransform {
 
   public static OpdLookupDetailRelation mapLookupDetailRelationDto(OpdLookupDetailRelationDto lookupDetailRelationDto) {
     return OpdLookupDetailRelation.builder()
+      .id(lookupDetailRelationDto.getId())
       .firstLookupDetailId(lookupDetailRelationDto.getFirstLookupDetailId())
       .firstLookupDetailName(lookupDetailRelationDto.getFirstLookupDetailName())
       .firstLookupEnumKey(lookupDetailRelationDto.getFirstLookupEnumKey())
