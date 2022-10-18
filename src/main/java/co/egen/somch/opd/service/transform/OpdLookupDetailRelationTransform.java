@@ -15,7 +15,7 @@ public class OpdLookupDetailRelationTransform {
       .secondLookupDetailName(lookupDetailRelation.getSecondLookupDetailName())
       .secondLookupEnumKey(lookupDetailRelation.getSecondLookupEnumKey())
       .secondLookupEnumValue(lookupDetailRelation.getSecondLookupEnumValue())
-      .lookupDetailType(lookupDetailRelation.getLookupDetailType())
+      .opdLookupDetailRelationTypeEnum(lookupDetailRelation.getOpdLookupDetailRelationTypeEnum())
       .createdDate(lookupDetailRelation.getCreatedDate())
       .lastModifiedDate(lookupDetailRelation.getLastModifiedDate())
       .build();
@@ -31,7 +31,7 @@ public class OpdLookupDetailRelationTransform {
       .secondLookupDetailName(lookupDetailRelationDto.getSecondLookupDetailName())
       .secondLookupEnumKey(lookupDetailRelationDto.getSecondLookupEnumKey())
       .secondLookupEnumValue(lookupDetailRelationDto.getSecondLookupEnumValue())
-      .lookupDetailType(lookupDetailRelationDto.getLookupDetailType())
+      .opdLookupDetailRelationTypeEnum(lookupDetailRelationDto.getOpdLookupDetailRelationTypeEnum())
       .build();
   }
 }
