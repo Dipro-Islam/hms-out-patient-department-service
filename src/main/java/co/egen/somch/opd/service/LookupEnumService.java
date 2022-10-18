@@ -7,6 +7,7 @@ import org.springframework.cache.annotation.CacheConfig;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -27,8 +28,7 @@ public class LookupEnumService {
         .setLookupKey(le.getValue0())
         .setLookupName(le.getValue1())
         .setParentKey(le.getValue2())
-      )
-      .collect(Collectors.toList());
+      ).sorted(Comparator.comparing(OpdLookupEnumDto::getLookupKey)).collect(Collectors.toList());
   }
 
 }

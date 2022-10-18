@@ -105,6 +105,8 @@ public class OpdLookupDetailService {
 
     List<OpdLookupDetail> resultPageList = querydsl.applySorting(pageable.getSort(), query).from(qOpdLookupDetail)
         .where(predicate)
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset())
         .fetch();
 
     //List<OpdLookupDetail> modifiedLookupDetailList = getOpdLookupDetailListStartWithSearchParam(lookupDetailSearchDto, resultPageList);
