@@ -297,15 +297,15 @@
 	<profiles>
 		<profile>
 			<id>dev</id>
-			<activation>
-				<activeByDefault>true</activeByDefault>
-			</activation>
 			<properties>
 				<spring.active.profile>dev</spring.active.profile>
 			</properties>
 		</profile>
 		<profile>
 			<id>local</id>
+			<activation>
+				<activeByDefault>true</activeByDefault>
+			</activation>
 			<properties>
 				<spring.active.profile>local</spring.active.profile>
 			</properties>
