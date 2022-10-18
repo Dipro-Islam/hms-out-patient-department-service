@@ -1,6 +1,7 @@
 package co.egen.somch.opd.controller;
 
 import co.egen.somch.common.dto.opd_service.OpdLookupDetailDto;
+import co.egen.somch.common.dto.opd_service.OpdLookupDetailRelationTypeEnumDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
@@ -26,7 +27,7 @@ public class OpdLookupDetailRelationController {
   private final OpdLookupDetailRelationService opdLookupDetailRelationService;
 
     @GetMapping("/enum")
-    public ResponseEntity<ApiResponse<List<?>>> getEnumList() {
+    public ResponseEntity<ApiResponse<List<OpdLookupDetailRelationTypeEnumDto>>> getEnumList() {
         try {
             return responseFactory.getResponse(opdLookupDetailRelationService.getEnumList());
         } catch (NotFoundException e) {

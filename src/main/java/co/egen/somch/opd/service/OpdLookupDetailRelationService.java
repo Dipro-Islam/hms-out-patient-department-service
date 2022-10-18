@@ -1,6 +1,8 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.OpdLookupDetailRelationDto;
+import co.egen.somch.common.dto.opd_service.OpdLookupDetailRelationTypeEnumDto;
+import co.egen.somch.common.dto.opd_service.OpdLookupEnumDto;
 import co.egen.somch.common.enums.opd_service.OpdLookupDetailRelationTypeEnum;
 import co.egen.somch.opd.controller.request_dto.OpdLookupDetailRelationSearchDto;
 import co.egen.somch.opd.entity.OpdLookupDetailRelation;
@@ -39,8 +41,21 @@ public class OpdLookupDetailRelationService {
   private final OpdLookupDetailRelationRepository opdLookupDetailRelationRepository;
   private final OpdLookupDetailRepository opdLookupDetailRepository;
 
-  public List<?> getEnumList() {
-    return OpdLookupDetailRelationTypeEnum.getEnumListWithAllDetail();
+  public List<OpdLookupDetailRelationTypeEnumDto> getEnumList() {
+    return OpdLookupDetailRelationTypeEnum.getEnumListWithAllDetail()
+      .stream()
+      .map(le -> OpdLookupDetailRelationTypeEnumDto
+        .builder()
+        .lookupKey(le.getValue0())
+        .lookupValue(le.getValue1())
+        .firstModule(le.getValue2())
+        .firstLookupEnum(le.getValue3())
+        .secondModule(le.getValue4())
+        .secondLookupEnum(le.getValue5())
+        .description(le.getValue6())
+        .build()
+      )
+      .collect(Collectors.toList());
   }
 
   @Transactional
