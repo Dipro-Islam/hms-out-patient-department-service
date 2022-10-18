@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.OpdLookupDetailRelationDto;
+import co.egen.somch.common.enums.opd_service.OpdLookupDetailRelationTypeEnum;
 import co.egen.somch.opd.controller.request_dto.OpdLookupDetailRelationSearchDto;
 import co.egen.somch.opd.entity.OpdLookupDetailRelation;
 import co.egen.somch.opd.entity.QOpdLookupDetailRelation;
@@ -36,6 +37,10 @@ public class OpdLookupDetailRelationService {
   private final EntityManager entityManager;
   private final OpdLookupDetailRelationRepository opdLookupDetailRelationRepository;
   private final OpdLookupDetailRepository opdLookupDetailRepository;
+
+  public List<?> getEnumList() {
+    return OpdLookupDetailRelationTypeEnum.getEnumListWithAllDetail();
+  }
 
   @Transactional
   public OpdLookupDetailRelationDto save(OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
@@ -95,4 +100,12 @@ public class OpdLookupDetailRelationService {
 
     return new PageImpl<>(resultList);
   }
+
+  public void update(OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
+  }
+
+  public void disable(String id) {
+  }
+
+
 }

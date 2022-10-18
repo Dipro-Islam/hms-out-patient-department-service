@@ -14,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Objects;
 
 @RestController
@@ -23,6 +24,19 @@ import java.util.Objects;
 public class OpdLookupDetailRelationController {
   private final ApiResponseEntityFactory responseFactory;
   private final OpdLookupDetailRelationService opdLookupDetailRelationService;
+
+    @GetMapping("/enum")
+    public ResponseEntity<ApiResponse<List<?>>> getEnumList() {
+        try {
+            return responseFactory.getResponse(opdLookupDetailRelationService.getEnumList());
+        } catch (NotFoundException e) {
+            log.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            log.error("Error in getting lookup detail relation info by id {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
 
   @PostMapping()
   public ResponseEntity<ApiResponse<OpdLookupDetailRelationDto>> save(@RequestBody OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
@@ -35,6 +49,35 @@ public class OpdLookupDetailRelationController {
       return responseFactory.notFound(e.getMessage());
     } catch (Exception e) {
       e.printStackTrace();
+      log.error("Error in Lookup detail relation {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @PutMapping()
+  public ResponseEntity<ApiResponse<OpdLookupDetailDto>> update(
+          @RequestBody OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
+    try {
+      opdLookupDetailRelationService.update(opdLookupDetailRelationDto);
+      return responseFactory.updateResponse("Lookup detail relation updated successfully");
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      log.error("Error in Lookup detail relation {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @DeleteMapping("/{id}")
+  public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
+    try {
+      opdLookupDetailRelationService.disable(id);
+      return responseFactory.deleteResponse();
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
       log.error("Error in Lookup detail relation {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
