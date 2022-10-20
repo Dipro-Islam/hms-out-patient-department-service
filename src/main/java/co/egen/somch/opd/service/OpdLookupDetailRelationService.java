@@ -15,6 +15,7 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
+import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -65,18 +66,19 @@ public class OpdLookupDetailRelationService {
   }
 
   @Transactional
-  public OpdLookupDetailRelationDto update(OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
-    OpdLookupDetailRelation opdLookupDetailRelation = mapLookupDetailRelationDto(opdLookupDetailRelationDto);
-    return mapLookupDetailRelationDto(opdLookupDetailRelationRepository.save(opdLookupDetailRelation));
+  public OpdLookupDetailRelationDto update(String id, OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
+    OpdLookupDetailRelation opdLookupDetailRelation = entityValidationService.validateOpdLookupDetailRelation(id);
+    BeanUtils.copyProperties(opdLookupDetailRelationDto, opdLookupDetailRelation);
+    opdLookupDetailRelation.setId(id);
+    opdLookupDetailRelationRepository.save(opdLookupDetailRelation);
+    return mapLookupDetailRelationDto(opdLookupDetailRelation);
   }
 
   @Transactional
   public void disable(String id) {
     OpdLookupDetailRelation lookupDetailRelation = entityValidationService.validateOpdLookupDetailRelation(id);
-    if (Objects.nonNull(lookupDetailRelation)) {
-      lookupDetailRelation.setEnabled(false);
-      opdLookupDetailRelationRepository.save(lookupDetailRelation);
-    }
+    lookupDetailRelation.setEnabled(false);
+    opdLookupDetailRelationRepository.save(lookupDetailRelation);
   }
 
   public OpdLookupDetailRelationDto getLookupDetailRelationById(String id) {

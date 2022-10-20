@@ -1,18 +1,16 @@
 package co.egen.somch.opd.controller;
 
-import co.egen.somch.common.dto.opd_service.OpdLookupDetailDto;
+import co.egen.somch.common.dto.opd_service.OpdLookupDetailRelationDto;
 import co.egen.somch.common.dto.opd_service.OpdLookupDetailRelationTypeEnumDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.OpdLookupDetailRelationSearchDto;
-import co.egen.somch.common.dto.opd_service.OpdLookupDetailRelationDto;
 import co.egen.somch.opd.service.OpdLookupDetailRelationService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -30,47 +28,42 @@ public class OpdLookupDetailRelationController {
     public ResponseEntity<ApiResponse<List<OpdLookupDetailRelationTypeEnumDto>>> getEnumList() {
         try {
             return responseFactory.getResponse(opdLookupDetailRelationService.getEnumList());
-        } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            log.error("Error in getting lookup detail relation info by id {}", e.getMessage());
+            log.error("Error in OpdLookupDetailRelationController::getEnumList {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
 
   @PostMapping()
-  public ResponseEntity<ApiResponse<OpdLookupDetailRelationDto>> save(@RequestBody OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
+  public ResponseEntity<ApiResponse<OpdLookupDetailRelationDto>> saveLookupDetailRelation(@RequestBody OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
     try {
       return responseFactory.saveResponse(
               "Lookup detail relation save success",
               opdLookupDetailRelationService.save(opdLookupDetailRelationDto));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
     } catch (Exception e) {
       e.printStackTrace();
-      log.error("Error in Lookup detail relation {}", e.getMessage());
+      log.error("Error in OpdLookupDetailRelationController::saveLookupDetailRelation {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
 
-  @PutMapping()
-  public ResponseEntity<ApiResponse<OpdLookupDetailRelationDto>> update(
+  @PutMapping("/{id}")
+  public ResponseEntity<ApiResponse<OpdLookupDetailRelationDto>> updateLookupDetailRelation( @PathVariable String id,
           @RequestBody OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
     try {
-      return responseFactory.updateResponse("Lookup detail relation updated successfully", opdLookupDetailRelationService.update(opdLookupDetailRelationDto));
+      return responseFactory.updateResponse("Lookup detail relation updated successfully",
+          opdLookupDetailRelationService.update(id, opdLookupDetailRelationDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
     } catch (Exception e) {
-      log.error("Error in Lookup detail relation {}", e.getMessage());
+      log.error("Error in OpdLookupDetailRelationController::updateLookupDetailRelation {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
 
   @DeleteMapping("/{id}")
-  public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
+  public ResponseEntity<ApiResponse<Object>> deleteLookupDetailRelation(@PathVariable("id") String id) {
     try {
       opdLookupDetailRelationService.disable(id);
       return responseFactory.deleteResponse();
@@ -78,20 +71,20 @@ public class OpdLookupDetailRelationController {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
     } catch (Exception e) {
-      log.error("Error in Lookup detail relation {}", e.getMessage());
+      log.error("Error in OpdLookupDetailRelationController::deleteLookupDetailRelation {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<ApiResponse<OpdLookupDetailRelationDto>> getById(@PathVariable("id") String id) {
+  public ResponseEntity<ApiResponse<OpdLookupDetailRelationDto>> getLookupDetailRelationById(@PathVariable("id") String id) {
     try {
       return responseFactory.getResponse(opdLookupDetailRelationService.getLookupDetailRelationById(id));
     } catch (NotFoundException e) {
       log.warn("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
     } catch (Exception e) {
-      log.error("Error in getting lookup detail relation info by id {}", e.getMessage());
+      log.error("Error in OpdLookupDetailRelationController::getLookupDetailRelationById {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
@@ -101,12 +94,10 @@ public class OpdLookupDetailRelationController {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(opdLookupDetailRelationService.searchLookupDetailRelationPage(searchDto));
-      } else {
-        return responseFactory.getResponse(opdLookupDetailRelationService.searchLookupDetailRelationList(searchDto));
       }
-
+      return responseFactory.getResponse(opdLookupDetailRelationService.searchLookupDetailRelationList(searchDto));
     } catch (Exception e) {
-      log.error("Error in getting all lookup detail relation {}", e.getMessage());
+      log.error("Error in OpdLookupDetailRelationController::searchLookupDetailRelation {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
