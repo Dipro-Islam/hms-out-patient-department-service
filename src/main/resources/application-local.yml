@@ -11,7 +11,7 @@ security:
   oauth2:
     resource:
       jwk:
-        key-set-uri: http://116.68.206.155:9012/api/v1/authentication/oauth2/jwk
+        key-set-uri: http://116.68.206.158:9012/api/v1/authentication/oauth2/jwk
 
 spring:
   cloud:
@@ -24,10 +24,10 @@ spring:
       maximum-pool-size: 100
       idle-timeout: 10000
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://116.68.206.155:5432/somch_opd_dev_liquibase
-    name: somch_opd_dev_liquibase
+    url: jdbc:postgresql://116.68.206.158:5432/somch_opd_dev
+    name: somch_opd_dev
     username: somch_dev_user
-    password: somch_dev@user
+    password: somch_dev_user
 
   jpa:
     hibernate:
