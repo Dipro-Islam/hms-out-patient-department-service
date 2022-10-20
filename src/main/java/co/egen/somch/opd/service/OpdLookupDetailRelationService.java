@@ -1,6 +1,9 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.OpdLookupDetailRelationDto;
+import co.egen.somch.common.dto.opd_service.OpdLookupDetailRelationTypeEnumDto;
+import co.egen.somch.common.dto.opd_service.OpdLookupEnumDto;
+import co.egen.somch.common.enums.opd_service.OpdLookupDetailRelationTypeEnum;
 import co.egen.somch.opd.controller.request_dto.OpdLookupDetailRelationSearchDto;
 import co.egen.somch.opd.entity.OpdLookupDetailRelation;
 import co.egen.somch.opd.entity.QOpdLookupDetailRelation;
@@ -22,6 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
@@ -37,10 +41,42 @@ public class OpdLookupDetailRelationService {
   private final OpdLookupDetailRelationRepository opdLookupDetailRelationRepository;
   private final OpdLookupDetailRepository opdLookupDetailRepository;
 
+  public List<OpdLookupDetailRelationTypeEnumDto> getEnumList() {
+    return OpdLookupDetailRelationTypeEnum.getEnumListWithAllDetail()
+      .stream()
+      .map(le -> OpdLookupDetailRelationTypeEnumDto
+        .builder()
+        .lookupKey(le.getValue0())
+        .lookupValue(le.getValue1())
+        .firstModule(le.getValue2())
+        .firstLookupEnum(le.getValue3())
+        .secondModule(le.getValue4())
+        .secondLookupEnum(le.getValue5())
+        .description(le.getValue6())
+        .build()
+      )
+      .collect(Collectors.toList());
+  }
+
   @Transactional
   public OpdLookupDetailRelationDto save(OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
     OpdLookupDetailRelation opdLookupDetailRelation = mapLookupDetailRelationDto(opdLookupDetailRelationDto);
     return mapLookupDetailRelationDto(opdLookupDetailRelationRepository.save(opdLookupDetailRelation));
+  }
+
+  @Transactional
+  public OpdLookupDetailRelationDto update(OpdLookupDetailRelationDto opdLookupDetailRelationDto) {
+    OpdLookupDetailRelation opdLookupDetailRelation = mapLookupDetailRelationDto(opdLookupDetailRelationDto);
+    return mapLookupDetailRelationDto(opdLookupDetailRelationRepository.save(opdLookupDetailRelation));
+  }
+
+  @Transactional
+  public void disable(String id) {
+    OpdLookupDetailRelation lookupDetailRelation = entityValidationService.validateOpdLookupDetailRelation(id);
+    if (Objects.nonNull(lookupDetailRelation)) {
+      lookupDetailRelation.setEnabled(false);
+      opdLookupDetailRelationRepository.save(lookupDetailRelation);
+    }
   }
 
   public OpdLookupDetailRelationDto getLookupDetailRelationById(String id) {
