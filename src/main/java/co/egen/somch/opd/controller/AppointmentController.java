@@ -1,6 +1,7 @@
 package co.egen.somch.opd.controller;
 
 import co.egen.somch.common.dto.opd_service.AppointmentDto;
+import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
@@ -21,10 +22,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
-import java.util.UUID;
+import java.util.*;
 
 @RestController
 @RequestMapping(path = "/appointment")
@@ -114,7 +112,9 @@ public class AppointmentController {
   @PostMapping("/search/currentEmployee")
   public ResponseEntity<ApiResponse<Page<AppointmentResponse>>> searchAppointmentByCurrentEmployee(@RequestBody AppointmentSearchDto searchDto) {
     try {
-      var departmentIdList = appointmentService.getAllDepartmentForLoginEmployee();
+      var departmentIdList = appointmentService.getAllDepartmentForLoginEmployee(
+        Arrays.asList(ResourceWiseAccessEnum.CAN_MAKE_APPOINTMENT_IN_OPD)
+      );
       if(departmentIdList.size() == 0){
         return responseFactory.getResponse(new PageImpl<>(Collections.EMPTY_LIST));
       }

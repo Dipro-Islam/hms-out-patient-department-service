@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
+import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
@@ -35,6 +36,7 @@ import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import javax.persistence.EntityManager;
 import java.io.InputStream;
@@ -300,8 +302,8 @@ public class AppointmentService {
     return AppointmentTransform.prepareAppointmentResponse(appointment, patientRegInfoDto);
   }
   
-  public List<String> getAllDepartmentForLoginEmployee() {
-    return registrationSupport.getAllEmployeeDepartmentByEmployeeId().stream()
+  public List<String> getAllDepartmentForLoginEmployee(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
+    return registrationSupport.getAllEmployeeDepartmentByEmployeeId(resourceWiseAccessEnumList).stream()
         .map(de -> de.getDepartmentId())
         .distinct()
         .collect(Collectors.toList());

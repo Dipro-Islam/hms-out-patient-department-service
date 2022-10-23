@@ -4,12 +4,14 @@ import co.egen.somch.common.dto.registration_service.DepartmentDto;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.dto.registration_service.RoomDto;
+import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
 import co.egen.somch.opd.proxy.registration_service.dto.*;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 
@@ -50,9 +52,9 @@ public class RegistrationSupport {
         return apiRes.getData().getContent();
     }
 
-    public List<EmployeeDepartmentProjection> getAllEmployeeDepartmentByEmployeeId() {
+    public List<EmployeeDepartmentProjection> getAllEmployeeDepartmentByEmployeeId(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
       ApiResponse<List<EmployeeDepartmentProjection>> apiRes =
-            registrationAPI.getAllEmployeeDepartmentByCurrentEmployee().getBody();
+            registrationAPI.getAllEmployeeDepartmentByCurrentEmployee(resourceWiseAccessEnumList).getBody();
         return apiRes.getData();
     }
 

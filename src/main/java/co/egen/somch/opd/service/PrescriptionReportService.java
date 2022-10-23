@@ -50,7 +50,9 @@ public class PrescriptionReportService {
                 .patientRegId(prescriptionDto.getPatientRegId())
                 .build());
         EmployeeDto employeeDto = registrationSupport.getEmployeeById(prescriptionDto.getPrescribedById());
-        List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = registrationSupport.getAllEmployeeDepartmentByEmployeeId();
+
+        //todo: need to check this method by mahadi vai
+        List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = Collections.EMPTY_LIST ;//registrationSupport.getAllEmployeeDepartmentByEmployeeId();
         var params = new HashMap<String, Object>();
 
         params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));

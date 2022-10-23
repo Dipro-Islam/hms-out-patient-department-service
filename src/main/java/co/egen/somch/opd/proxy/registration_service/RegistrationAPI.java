@@ -1,6 +1,7 @@
 package co.egen.somch.opd.proxy.registration_service;
 
 import co.egen.somch.common.dto.registration_service.*;
+import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.feign.FeignProxyConfig;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.opd.proxy.registration_service.dto.*;
@@ -31,9 +32,10 @@ public interface RegistrationAPI {
     ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchPatientRegInfo(
             @RequestBody PatientRegistrationSearch searchDto);
 
-    @GetMapping("/api/v1/registration/employee-resource-wise-access/departmentListByCurrentEmployee")
+    @PostMapping("/api/v1/registration/employee-resource-wise-access/departmentListByCurrentEmployee")
     @PreAuthorize("hasAnyRole('system-admin')")
-    ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> getAllEmployeeDepartmentByCurrentEmployee();
+    ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> getAllEmployeeDepartmentByCurrentEmployee(
+      @RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList);
 
     @GetMapping("/api/v1/registration/employee/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
