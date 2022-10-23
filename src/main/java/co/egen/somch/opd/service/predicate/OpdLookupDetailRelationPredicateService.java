@@ -58,7 +58,21 @@ public class OpdLookupDetailRelationPredicateService {
       builder.and(lookupDetailRelation.opdLookupDetailRelationTypeEnum.in(searchDto.getOpdLookupDetailRelationTypeEnumList()));
     }
 
-    builder.and(lookupDetailRelation.enabled.eq(true));
-    return builder;
+    BooleanBuilder orBuilder = new BooleanBuilder();
+    if(!StringUtils.isEmpty(searchDto.getSearchTerm())) {
+      String searchTerm = searchDto.getSearchTerm();
+      orBuilder.or(lookupDetailRelation.firstLookupDetailId.containsIgnoreCase(searchTerm));
+      orBuilder.or(lookupDetailRelation.firstLookupDetailName.containsIgnoreCase(searchTerm));
+      orBuilder.or(lookupDetailRelation.firstLookupEnumKey.containsIgnoreCase(searchTerm));
+      orBuilder.or(lookupDetailRelation.firstLookupEnumValue.containsIgnoreCase(searchTerm));
+      orBuilder.or(lookupDetailRelation.secondLookupDetailId.containsIgnoreCase(searchTerm));
+      orBuilder.or(lookupDetailRelation.secondLookupDetailName.containsIgnoreCase(searchTerm));
+      orBuilder.or(lookupDetailRelation.secondLookupDetailName.containsIgnoreCase(searchTerm));
+      orBuilder.or(lookupDetailRelation.secondLookupEnumKey.containsIgnoreCase(searchTerm));
+      orBuilder.or(lookupDetailRelation.secondLookupEnumValue.containsIgnoreCase(searchTerm));
+      orBuilder.or(lookupDetailRelation.opdLookupDetailRelationTypeEnum.stringValue().containsIgnoreCase(searchTerm));
+    }
+    builder.and(lookupDetailRelation.enabled.eq(Boolean.TRUE));
+    return builder.and(orBuilder);
   }
 }

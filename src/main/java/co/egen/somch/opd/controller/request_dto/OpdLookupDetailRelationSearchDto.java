@@ -24,6 +24,7 @@ public class OpdLookupDetailRelationSearchDto extends SearchDto {
   private String secondLookupDetailName;
   private String secondLookupEnumKey;
   private String secondLookupEnumValue;
+  private String searchTerm;
   private OpdLookupDetailRelationTypeEnum opdLookupDetailRelationTypeEnum;
   private List<OpdLookupDetailRelationTypeEnum> opdLookupDetailRelationTypeEnumList;
 }
