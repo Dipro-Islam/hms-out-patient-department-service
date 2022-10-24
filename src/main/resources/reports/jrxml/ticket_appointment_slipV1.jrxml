@@ -6,6 +6,7 @@
 	<parameter name="preparedAt" class="java.lang.String"/>
 	<parameter name="eGenerationLogo" class="java.lang.Object"/>
 	<parameter name="marsLogo" class="java.lang.Object"/>
+	<parameter name="duplicate" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -87,7 +88,7 @@
 				</textField>
 			</frame>
 			<staticText>
-				<reportElement positionType="Float" x="0" y="32" width="120" height="16" uuid="b6604e71-ea85-4277-8e2a-9d20bbb6c7f6">
+				<reportElement positionType="Float" x="0" y="32" width="100" height="16" uuid="b6604e71-ea85-4277-8e2a-9d20bbb6c7f6">
 					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -131,6 +132,17 @@
 					<font fontName="SansSerif" size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{patientRegId}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="110" y="33" width="80" height="15" uuid="bb3974c3-e219-42c1-8c49-b2b1cda1996d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{duplicate}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{duplicate}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageHeader>

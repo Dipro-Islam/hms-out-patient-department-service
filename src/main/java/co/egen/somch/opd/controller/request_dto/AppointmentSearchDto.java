@@ -1,6 +1,8 @@
 package co.egen.somch.opd.controller.request_dto;
 
 import co.egen.somch.common.dto.SearchDto;
+import co.egen.somch.common.dto.registration_service.PrintTypeEnum;
+import co.egen.somch.common.enums.LanguageEnum;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
@@ -26,6 +28,7 @@ public class AppointmentSearchDto extends SearchDto {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate endDate;
 
+  private String appointmentId;
   private String appointmentNcId;
 
   private Integer serialNo;
@@ -56,4 +59,7 @@ public class AppointmentSearchDto extends SearchDto {
   private String roomId;
   private String roomName;
   private String searchTerm;
+
+  private PrintTypeEnum printType;
+  private LanguageEnum language;
 }
