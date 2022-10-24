@@ -33,6 +33,7 @@ public class ReferredPatientSearchDto extends SearchDto {
   private String patientId;
   private String patientRegId;
   private String patientName;
+  private String toDepartmentId;
   private List<String> toDepartmentIdList;
   private String toDepartmentName;
   private String referredToId;

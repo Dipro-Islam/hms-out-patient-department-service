@@ -1,8 +1,10 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.ReferredPatientDto;
+import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.opd.controller.request_dto.ReferredPatientSearchDto;
 import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.ReferredPatientRepository;
 import co.egen.somch.opd.service.enums.ReferredPatientSortKey;
 import com.querydsl.core.types.Predicate;
@@ -35,6 +37,7 @@ public class ReferredPatientService {
 
     private final EntityManager entityManager;
     private final ReferredPatientRepository referredPatientRepository;
+    private final RegistrationSupport registrationSupport;
 
     @Transactional
     public ReferredPatientDto saveReferredPatient(ReferredPatientDto referredPatientDto) {
@@ -186,4 +189,11 @@ public class ReferredPatientService {
                 .collect(Collectors.toList());
         return resultList;
     }
+
+  public List<String> getAllDepartmentForLoginEmployee(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
+    return registrationSupport.getAllEmployeeDepartmentByEmployeeId(resourceWiseAccessEnumList).stream()
+      .map(de -> de.getDepartmentId())
+      .distinct()
+      .collect(Collectors.toList());
+  }
 }

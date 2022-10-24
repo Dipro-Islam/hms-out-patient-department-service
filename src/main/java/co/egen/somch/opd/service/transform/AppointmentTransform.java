@@ -8,6 +8,7 @@ import co.egen.somch.common.dto.opd_service.AppointmentDetailReportDto;
 import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.common.dto.opd_service.TicketDto;
 import co.egen.somch.opd.entity.Appointment;
+import co.egen.somch.opd.entity.ReferredPatient;
 import co.egen.somch.opd.entity.Ticket;
 import org.apache.commons.lang3.StringUtils;
 
@@ -46,6 +47,11 @@ public class AppointmentTransform {
                 .doctorName(appointment.getDoctorName())
                 .roomId(appointment.getRoomId())
                 .roomName(appointment.getRoomName())
+
+                .referredPatientDto(Objects.nonNull(appointment.getReferredPatient()) ?
+                  ReferredPatientTransform.mapReferredPatientDto(appointment.getReferredPatient()) : null)
+                .referredPatientId(appointment.getReferredPatientId())
+
                 .createdDate(appointment.getCreatedDate())
                 .lastModifiedDate(appointment.getLastModifiedDate())
                 .patientId(patientRegInfoDto.getId())
@@ -100,6 +106,9 @@ public class AppointmentTransform {
             .chiefComplain(appointmentDto.getChiefComplain())
             .priorityId(appointmentDto.getPriorityId())
             .priorityDetail(appointmentDto.getPriorityDetail())
+            .referredPatient( !StringUtils.isEmpty(appointmentDto.getReferredPatientId()) ?
+              new ReferredPatient(appointmentDto.getReferredPatientId()) : null)
+            .referredPatientId(appointmentDto.getReferredPatientId())
             .build();
     }
 
@@ -123,6 +132,9 @@ public class AppointmentTransform {
             .chiefComplain(appointment.getChiefComplain())
             .priorityId(appointment.getPriorityId())
             .priorityDetail(appointment.getPriorityDetail())
+            .referredPatientDto(Objects.nonNull(appointment.getReferredPatient()) ?
+              ReferredPatientTransform.mapReferredPatientDto(appointment.getReferredPatient()) : null)
+            .referredPatientId(appointment.getReferredPatientId())
             .build();
     }
 

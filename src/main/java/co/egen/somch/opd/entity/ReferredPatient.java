@@ -9,6 +9,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "opd_referred_patient")
@@ -105,4 +106,12 @@ public class ReferredPatient extends Auditable {
 
   @Column(name = "is_appointed")
   private Boolean isAppointed;
+
+  public ReferredPatient(String id) {
+    this.id = id;
+  }
+
+  @OneToMany(mappedBy = "referredPatient", fetch = FetchType.LAZY)
+  private List<Appointment> appointmentList;
+
 }

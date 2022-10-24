@@ -81,6 +81,9 @@ public class ReferredPatientPredicateService {
     if (!CollectionUtils.isEmpty(searchDto.getReferredTypeList())) {
       builder.and(referredPatient.referredType.in(searchDto.getReferredTypeList()));
     }
+    if (!StringUtils.isEmpty(searchDto.getToDepartmentId())) {
+      builder.and(referredPatient.toDepartmentId.eq(searchDto.getToDepartmentId()));
+    }
     if (!CollectionUtils.isEmpty(searchDto.getToDepartmentIdList())) {
       builder.and(referredPatient.toDepartmentId.in(searchDto.getToDepartmentIdList()));
     }

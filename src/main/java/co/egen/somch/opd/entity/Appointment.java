@@ -86,6 +86,13 @@ public class Appointment extends Auditable {
   @Column(name = "priority_details")
   private String priorityDetail;
 
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "referred_patient_id", foreignKey = @ForeignKey(name = "fk_opd_appointment_referred_patient_id"))
+  private ReferredPatient referredPatient;
+
+  @Column(name = "referred_patient_id", insertable = false, updatable = false)
+  private String referredPatientId;
+
   public Appointment(String id) {
     this.id = id;
   }
