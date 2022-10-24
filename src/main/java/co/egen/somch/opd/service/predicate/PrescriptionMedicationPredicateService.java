@@ -40,12 +40,12 @@ public class PrescriptionMedicationPredicateService {
     if (!CollectionUtils.isEmpty(searchDto.getPatientRegIdList())) {
       builder.and(medication.patientRegId.in(searchDto.getPatientRegIdList()));
     }
-    if (!StringUtils.isEmpty(searchDto.getMedicinePackTypeId())) {
+   /* if (!StringUtils.isEmpty(searchDto.getMedicinePackTypeId())) {
       builder.and(medication.medicinePackTypeId.eq(searchDto.getMedicinePackTypeId()));
     }
     if (!StringUtils.isEmpty(searchDto.getMedicinePackTypeName())) {
       builder.and(medication.medicinePackTypeName.containsIgnoreCase(searchDto.getMedicinePackTypeName()));
-    }
+    }*/
     if (!StringUtils.isEmpty(searchDto.getGenericId())) {
       builder.and(medication.genericId.eq(searchDto.getGenericId()));
     }

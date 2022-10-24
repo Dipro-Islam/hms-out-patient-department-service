@@ -1,5 +1,6 @@
 package co.egen.somch.opd.entity;
 
+import co.egen.somch.common.enums.pharmacy_service.PackType;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
@@ -32,11 +33,12 @@ public class FavoriteMedication extends Auditable {
 	@Column(name = "department_name")
 	private String departmentName;
 
-  @Column(name = "medicine_pack_type_id")
-  private String medicinePackTypeId;
+  @Column(name = "pack_type_key")
+  @Enumerated(EnumType.STRING)
+  private PackType packTypeKey;
 
-  @Column(name = "medicine_pack_type_name")
-  private String medicinePackTypeName;
+  @Column(name = "pack_type_value")
+  private String packTypeValue;
 
   @Column(name = "generic_Id")
   private String genericId;
@@ -51,7 +53,7 @@ public class FavoriteMedication extends Auditable {
   private String medicineName;
 
   @Column(name = "total_medicine_quantity")
-  private Double totalMedicineQuantity;
+  private Double totalMedicineQuantity; //21
 
   @Column(name = "route_id")
   private String routeId;

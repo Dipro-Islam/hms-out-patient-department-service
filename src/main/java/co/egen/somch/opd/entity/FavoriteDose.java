@@ -23,26 +23,29 @@ public class FavoriteDose extends Auditable {
 	@GenericGenerator(name = "uuid", strategy = "uuid2")
 	private String id;
 
-	@Column(name = "dosage_id")
-	private String dosageId;
+  @Column(name = "dosage_id")
+  private String dosageId;// 1 lookup
 
-	@Column(name = "dosage_name")
-	private String dosageName;
+  @Column(name = "dosage_name")
+  private String dosageName;  // 1+1+1 lookup
 
-	@Column(name = "dosage_quantity")
-	private String dosageQuantity;
+  @Column(name = "number_of_dosage")
+  private Integer numberOfDosage; // 3  // napa 3 piece everyday
+
+  @Column(name = "dosage_quantity")
+  private String dosageQuantity; //2ml
 
 	@Column(name = "duration")
-	private Integer duration;
+	private Integer duration;  // 7;  for how many days patient will have these dose
 
   @Column(name = "duration_unit_id")
   private String durationUnitId; //lookup
 
   @Column(name = "duration_unit_name")
-  private String durationUnitName; //lookup
+  private String durationUnitName; //lookup day month year
 
   @Column(name = "total_medicine_quantity")
-  private Double totalMedicineQuantity;
+  private Double totalMedicineQuantity; // 21
 
   @Column(name = "instruction_id")
   private String instructionId; //lookup

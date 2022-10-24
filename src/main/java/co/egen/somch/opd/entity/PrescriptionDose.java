@@ -55,13 +55,13 @@ public class PrescriptionDose extends Auditable {
   private String dosageName;  // 1+1+1 lookup
 
   @Column(name = "number_of_dosage")
-  private Integer numberOfDosage; // 3
+  private Integer numberOfDosage; // 3  // napa 3 piece everyday
 
   @Column(name = "dosage_quantity")
-  private String dosageQuantity;
+  private String dosageQuantity; //2ml
 
   @Column(name = "duration")
-  private Integer duration; // for how many days patient will have these dose
+  private Integer duration; // 7;  for how many days patient will have these dose
 
   @Column(name = "duration_unit_id")
   private String durationUnitId; //lookup day month year
