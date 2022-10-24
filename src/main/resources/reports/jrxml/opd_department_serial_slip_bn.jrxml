@@ -16,6 +16,7 @@
 	<parameter name="eGenerationLogo" class="java.lang.Object"/>
 	<parameter name="marsLogo" class="java.lang.Object"/>
 	<parameter name="preparedBy" class="java.lang.String"/>
+	<parameter name="duplicate" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -27,7 +28,7 @@
 	<field name="roomName" class="java.lang.String"/>
 	<field name="serialNo" class="java.lang.String"/>
 	<pageHeader>
-		<band height="92">
+		<band height="102">
 			<staticText>
 				<reportElement positionType="Float" x="0" y="0" width="285" height="20" uuid="d8b31862-8ee1-4771-a569-17e168e55fa0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -99,6 +100,16 @@
 					<jr:codeExpression><![CDATA[$F{patientRegId}]]></jr:codeExpression>
 				</jr:Code128>
 			</componentElement>
+			<textField>
+				<reportElement x="185" y="75" width="100" height="20" uuid="a2cefbab-620e-4710-a9dd-7295e5102025">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{duplicate}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{duplicate}]]></textFieldExpression>
+			</textField>
 		</band>
 	</pageHeader>
 	<detail>
@@ -238,7 +249,7 @@
 					<text><![CDATA[নামঃ]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement positionType="Float" x="0" y="146" width="270" height="15" forecolor="#000000" uuid="beaa14cb-7146-4301-a93b-fefa962ab869">
+					<reportElement positionType="Float" x="0" y="138" width="270" height="15" forecolor="#000000" uuid="beaa14cb-7146-4301-a93b-fefa962ab869">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -249,7 +260,7 @@
 					<textFieldExpression><![CDATA["Print Date: "+$P{preparedAt}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement positionType="Float" x="0" y="161" width="270" height="15" uuid="551a576d-dfd9-447c-a552-8486e1d3a351">
+					<reportElement positionType="Float" x="0" y="153" width="270" height="15" uuid="551a576d-dfd9-447c-a552-8486e1d3a351">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -326,7 +337,7 @@
 					<textFieldExpression><![CDATA[$F{appointmentDate}]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="38" y="-26" width="100" height="20" uuid="a9d25ec9-aa29-4584-94a9-07482fbd41b8">
+					<reportElement x="38" y="-34" width="100" height="20" uuid="a9d25ec9-aa29-4584-94a9-07482fbd41b8">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.x" value="px"/>

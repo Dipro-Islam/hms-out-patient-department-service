@@ -6,6 +6,7 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.controller.response_dto.TicketResponse;
 import co.egen.somch.common.dto.opd_service.TicketDto;
+import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.service.TicketService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -33,7 +34,7 @@ public class TicketController {
   public ResponseEntity<ApiResponse<TicketResponse>> save(@Valid @RequestBody TicketDto ticketDto) {
     try {
       return responseFactory.saveResponse("Data Saved Successfully.",
-        ticketService.saveTicket(ticketDto));
+          ticketService.saveTicket(ticketDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
@@ -45,11 +46,11 @@ public class TicketController {
 
   @PutMapping("/{id}")
   public ResponseEntity<ApiResponse<TicketResponse>> update(
-    @PathVariable("id") String id,
-    @Valid @RequestBody TicketDto ticketDto) {
+      @PathVariable("id") String id,
+      @Valid @RequestBody TicketDto ticketDto) {
     try {
       return responseFactory.updateResponse("Successfully Updated",
-        ticketService.updateTicketById(id, ticketDto));
+          ticketService.updateTicketById(id, ticketDto));
     } catch (NotFoundException e) {
       log.warn("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
@@ -88,15 +89,15 @@ public class TicketController {
     }
   }
 
-  @GetMapping("/download-registration-ticket/{id}/{ticketType}")
-  public ResponseEntity<?> getDepartmentSerialSlip(@PathVariable String id, @PathVariable String ticketType) {
+  @PostMapping("/download-registration-ticket")
+  public ResponseEntity<?> generateRegistrationTicket(@RequestBody TicketSearchDto searchDto) {
     try {
       String fileName = UUID.randomUUID().toString().concat(".pdf");
       HttpHeaders headers = new HttpHeaders();
       headers.setContentType(MediaType.APPLICATION_PDF);
       headers.setContentDispositionFormData("filename", fileName);
       return ResponseEntity.status(HttpStatus.OK).headers(headers)
-        .body(ticketService.generateRegistrationTicket(id, ticketType));
+          .body(ticketService.generateRegistrationTicket(searchDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound();

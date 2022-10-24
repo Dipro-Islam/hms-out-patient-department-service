@@ -163,15 +163,15 @@ public class AppointmentController {
     }*/
 
 
-  @GetMapping("/download-department-serial-slip/{id}")
-  public ResponseEntity<?> getDepartmentSerialSlip(@PathVariable String id) {
+  @PostMapping("/download-department-serial-slip")
+  public ResponseEntity<?> getDepartmentSerialSlip(@RequestBody AppointmentSearchDto searchDto) {
     try {
       String fileName = UUID.randomUUID().toString().concat(".pdf");
       HttpHeaders headers = new HttpHeaders();
       headers.setContentType(MediaType.APPLICATION_PDF);
       headers.setContentDispositionFormData("filename", fileName);
       return ResponseEntity.status(HttpStatus.OK).headers(headers)
-        .body(appointmentService.generateDepartmentSerialSlip(id));
+        .body(appointmentService.generateDepartmentSerialSlip(searchDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound();
@@ -199,19 +199,20 @@ public class AppointmentController {
     }
   }
 
-  @GetMapping("/download-ticket-appointment-slip/{id}")
-  public ResponseEntity<?> downloadTicketAppointmentSlip(@PathVariable String id) {
+  @PostMapping("/download-ticket-appointment-slip")
+  public ResponseEntity<?> downloadTicketAppointmentSlip(@RequestBody AppointmentSearchDto searchDto) {
     try {
       String fileName = UUID.randomUUID().toString().concat(".pdf");
       HttpHeaders headers = new HttpHeaders();
       headers.setContentType(MediaType.APPLICATION_PDF);
       headers.setContentDispositionFormData("filename", fileName);
       return ResponseEntity.status(HttpStatus.OK).headers(headers)
-        .body(appointmentService.generateTicketAppointmentSlip(id));
+        .body(appointmentService.generateTicketAppointmentSlip(searchDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound();
     } catch (Exception e) {
+      e.printStackTrace();
       log.error("Error in department serial slip {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
