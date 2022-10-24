@@ -203,8 +203,8 @@ public class PrescriptionReportService {
             for (PrescriptionMedicationRequestResponseDto obj : prescriptionDto.getPrescriptionMedicationRequestResponseDtoList()) {
                 if (obj.getPrescriptionMedicationDtoList().size() == 1 && obj.getPrescriptionDoseDtoList().size() == 1) {
                     String medication = "";
-                    if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getMedicinePackTypeName())) {
-                        medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getMedicinePackTypeName() + " ";
+                    if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getPackTypeValue())) {
+                        medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getPackTypeValue() + " ";
                     }
                     if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getMedicineName())) {
                         medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getMedicineName() + " ";
@@ -242,8 +242,8 @@ public class PrescriptionReportService {
                 } else if (obj.getPrescriptionMedicationDtoList().size() > 1 && obj.getPrescriptionDoseDtoList().size() == 1) {
                     String medication = "";
                     for (PrescriptionMedicationDto prescriptionMedicationDto : obj.getPrescriptionMedicationDtoList()) {
-                        if (Objects.nonNull(prescriptionMedicationDto.getMedicinePackTypeName())) {
-                            medication = medication + prescriptionMedicationDto.getMedicinePackTypeName() + " ";
+                        if (Objects.nonNull(prescriptionMedicationDto.getPackTypeValue())) {
+                            medication = medication + prescriptionMedicationDto.getPackTypeValue() + " ";
                         }
                         if (Objects.nonNull(prescriptionMedicationDto.getMedicineName())) {
                             medication = medication + prescriptionMedicationDto.getMedicineName() + " ";
@@ -281,8 +281,8 @@ public class PrescriptionReportService {
                     medicationDoseList.add(responseMedicationDose);
                 } else if (obj.getPrescriptionMedicationDtoList().size() == 1 && obj.getPrescriptionDoseDtoList().size() > 1) {
                     String medication = "";
-                    if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getMedicinePackTypeName())) {
-                        medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getMedicinePackTypeName() + " ";
+                    if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getPackTypeValue())) {
+                        medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getPackTypeValue() + " ";
                     }
                     if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getMedicineName())) {
                         medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getMedicineName() + " ";
