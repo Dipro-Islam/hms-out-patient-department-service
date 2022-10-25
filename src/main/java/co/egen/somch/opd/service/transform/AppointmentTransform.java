@@ -47,11 +47,9 @@ public class AppointmentTransform {
                 .doctorName(appointment.getDoctorName())
                 .roomId(appointment.getRoomId())
                 .roomName(appointment.getRoomName())
-
                 .referredPatientDto(Objects.nonNull(appointment.getReferredPatient()) ?
                   ReferredPatientTransform.mapReferredPatientDto(appointment.getReferredPatient()) : null)
                 .referredPatientId(appointment.getReferredPatientId())
-
                 .createdDate(appointment.getCreatedDate())
                 .lastModifiedDate(appointment.getLastModifiedDate())
                 .patientId(patientRegInfoDto.getId())
@@ -106,13 +104,12 @@ public class AppointmentTransform {
             .chiefComplain(appointmentDto.getChiefComplain())
             .priorityId(appointmentDto.getPriorityId())
             .priorityDetail(appointmentDto.getPriorityDetail())
-            .referredPatient( !StringUtils.isEmpty(appointmentDto.getReferredPatientId()) ?
+            .referredPatient(!StringUtils.isEmpty(appointmentDto.getReferredPatientId()) ?
               new ReferredPatient(appointmentDto.getReferredPatientId()) : null)
             .referredPatientId(appointmentDto.getReferredPatientId())
             .build();
     }
 
-  //todo: need to fix
     public static AppointmentDto prepareAppointmentDto(Appointment appointment) {
         return AppointmentDto.builder()
             .id(appointment.getId())

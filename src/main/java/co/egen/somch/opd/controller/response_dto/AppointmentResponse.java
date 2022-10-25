@@ -51,7 +51,6 @@ public class AppointmentResponse {
     private String chiefComplain;
     private String priorityId;
     private String priorityDetail;
-
     private ReferredPatientDto referredPatientDto;
     private String referredPatientId;
 
