@@ -61,6 +61,7 @@ public class AppointmentTransform {
                 .genderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())
                 .bloodGroupId(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupId())
                 .bloodGroupName(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupName())
+                .profileImageFileId(patientRegInfoDto.getPatientRegInfoBasicDto().getProfileImageFileId())
                 .patientTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumKey())
                 .patientTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumValue())
                 .registrationTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getRegistrationTypeEnumKey())

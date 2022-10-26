@@ -71,6 +71,7 @@ public class AppointmentResponse {
     private String genderName;
     private String bloodGroupId;
     private String bloodGroupName;
+    private String profileImageFileId;
 
     @Enumerated(EnumType.STRING)
     private PatientTypeEnum patientTypeEnumKey;
