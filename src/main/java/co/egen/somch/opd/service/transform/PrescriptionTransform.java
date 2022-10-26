@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
+import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Prescription;
 
@@ -29,6 +30,8 @@ public class PrescriptionTransform {
             .patientName(prescription.getPatientName())
             .dob(prescription.getDob())
             .genderName(prescription.getGenderName())
+            .patientTypeEnumKey(prescription.getPatientTypeEnumKey())
+            .patientTypeEnumValue(prescription.getPatientTypeEnumValue())
             .departmentId(prescription.getDepartmentId())
             .departmentName(prescription.getDepartmentName())
             .roomId(prescription.getRoomId())
@@ -104,6 +107,8 @@ public class PrescriptionTransform {
             .patientName(prescription.getPatientName())
             .dob(prescription.getDob())
             .genderName(prescription.getGenderName())
+            .patientTypeEnumKey(prescription.getPatientTypeEnumKey())
+            .patientTypeEnumValue(prescription.getPatientTypeEnumValue())
             .departmentId(prescription.getDepartmentId())
             .departmentName(prescription.getDepartmentName())
             .roomId(prescription.getRoomId())
@@ -179,6 +184,8 @@ public class PrescriptionTransform {
             .patientName(prescription.getPatientName())
             .dob(prescription.getDob())
             .genderName(prescription.getGenderName())
+            .patientTypeEnumKey(prescription.getPatientTypeEnumKey())
+            .patientTypeEnumValue(prescription.getPatientTypeEnumValue())
             .departmentId(prescription.getDepartmentId())
             .departmentName(prescription.getDepartmentName())
             .roomId(prescription.getRoomId())
@@ -255,6 +262,8 @@ public class PrescriptionTransform {
             .patientName(prescription.getPatientName())
             .dob(prescription.getDob())
             .genderName(prescription.getGenderName())
+            .patientTypeEnumKey(prescription.getPatientTypeEnumKey())
+            .patientTypeEnumValue(prescription.getPatientTypeEnumValue())
             .departmentId(prescription.getDepartmentId())
             .departmentName(prescription.getDepartmentName())
             .roomId(prescription.getRoomId())
@@ -327,6 +336,8 @@ public class PrescriptionTransform {
             .patientName(prescriptionDto.getPatientName())
             .dob(prescriptionDto.getDob())
             .genderName(prescriptionDto.getGenderName())
+            .patientTypeEnumKey(prescriptionDto.getPatientTypeEnumKey())
+            .patientTypeEnumValue(prescriptionDto.getPatientTypeEnumValue())
             .departmentId(prescriptionDto.getDepartmentId())
             .departmentName(prescriptionDto.getDepartmentName())
             .roomId(prescriptionDto.getRoomId())
