@@ -226,8 +226,8 @@ public class PrescriptionService {
     final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment ap = new QAppointment("ap");
     final QTicket t = new QTicket("t");
-    final QPrescription co = new QPrescription("co");
-    final QPrescription rf = new QPrescription("rf");
+    //final QPrescription co = new QPrescription("co");
+    //final QPrescription rf = new QPrescription("rf");
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Prescription.class));
 
@@ -255,8 +255,8 @@ public class PrescriptionService {
     final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment ap = new QAppointment("ap");
     final QTicket t = new QTicket("t");
-    final QPrescription co = new QPrescription("co");
-    final QPrescription rf = new QPrescription("rf");
+    //final QPrescription co = new QPrescription("co");
+    //final QPrescription rf = new QPrescription("rf");
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
 
     var prescriptionList = query.from(qPrescription)
@@ -275,24 +275,17 @@ public class PrescriptionService {
   }
 
   public PrescriptionDto getOnePrescription(PrescriptionSearchDto searchDto) {
-    if (StringUtils.isEmpty(searchDto.getPrescriptionId())
-      && StringUtils.isEmpty(searchDto.getPrescriptionNcId())) {
-      throw new NotFoundException("Invalid request data.");
-    }
-    Predicate predicate = getOnePrescriptionPredicate(searchDto);
+    //Predicate predicate = getOnePrescriptionPredicate(searchDto);
+    Predicate predicate = getPrescriptionPredicate(searchDto);
 
     final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment ap = new QAppointment("ap");
     final QTicket t = new QTicket("t");
-    final QPrescription co = new QPrescription("co");
-    final QPrescription rf = new QPrescription("rf");
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
 
     var prescription = query.from(qPrescription)
       .leftJoin(qPrescription.appointment, ap).fetchJoin()
       .leftJoin(ap.ticket, t).fetchJoin()
-//        .leftJoin(qPrescription.prescriptionContinue, co).fetchJoin()
-//        .leftJoin(qPrescription.referredPrescription, rf).fetchJoin()
       .where(predicate)
       .orderBy(qPrescription.prescriptionDate.desc())
       .fetchFirst();
