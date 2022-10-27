@@ -40,12 +40,12 @@ public class PrescriptionController {
     }
   }
 
-  @PutMapping("/{id}")
+  @PutMapping("/update")
   public ResponseEntity<ApiResponse<PrescriptionDto>> update(
-    @PathVariable("id") String id, @Valid @RequestBody PrescriptionDto prescriptionDto) {
+    @Valid @RequestBody PrescriptionDto prescriptionDto) {
     try {
       return responseFactory.updateResponse("Successfully Updated",
-        prescriptionService.updatePrescriptionById(id, prescriptionDto));
+        prescriptionService.updatePrescription(prescriptionDto));
     } catch (NotFoundException e) {
       log.warn("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());

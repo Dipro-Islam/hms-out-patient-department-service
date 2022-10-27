@@ -170,8 +170,8 @@ public class PrescriptionService {
   }
 
   @Transactional
-  public PrescriptionDto updatePrescriptionById(String id, PrescriptionDto prescriptionDto) {
-    Prescription prescription = entityValidationService.validatePrescription(id);
+  public PrescriptionDto updatePrescription(PrescriptionDto prescriptionDto) {
+    Prescription prescription = entityValidationService.validatePrescription(prescriptionDto.getId());
     mapPrescription(prescription, prescriptionDto);
     prescription.setPrescriptionStatus(PrescriptionStatus.Edit);
     prescription = prescriptionRepository.save(prescription);
