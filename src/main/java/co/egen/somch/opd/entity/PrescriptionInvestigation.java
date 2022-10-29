@@ -2,7 +2,6 @@ package co.egen.somch.opd.entity;
 
 
 import co.egen.somch.common.enums.opd_service.InvestigationType;
-import co.egen.somch.common.enums.opd_service.ReportDepartment;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;

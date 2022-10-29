@@ -30,16 +30,16 @@ import java.util.stream.Stream;
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.common.utill.PageSortUtil.getSort;
 
-
 @Service
 @AllArgsConstructor
 public class OpdLookupDetailService {
+
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
-
   private final OpdLookupDetailRepository lookupDetailRepository;
 
   public OpdLookupDetailDto save(OpdLookupDetailDto lookupDetailDto) {
+    // todo can not save lookup detail of some lookup enum (type enum), those value will be entered using db script
     OpdLookupDetail lookupDetail = OpdLookupDetailTransformService.mapLookupDetail(new OpdLookupDetail(), lookupDetailDto);
     OpdLookupDetail savedLookupDetail = lookupDetailRepository.save(lookupDetail);
     return OpdLookupDetailTransformService.mapLookupDetailDto(savedLookupDetail, new OpdLookupDetailDto());
@@ -72,28 +72,19 @@ public class OpdLookupDetailService {
       entityValidationService.validateLookupDetail(id), new OpdLookupDetailDto());
   }
 
-
   public List<OpdLookupDetailByLookupEnumResponse<OpdLookupDetailDto>>
   getAllLookupDetailListByEnumKeyListAndSearch(OpdLookupDetailSearchDto lookupDetailSearchDto) {
-
     Predicate predicate = OpdLookupDetailPredicateService.lookupDetailSearchByEnumKeyListAndSearch(lookupDetailSearchDto);
-
     final QOpdLookupDetail ld = QOpdLookupDetail.opdLookupDetail;
     final JPAQuery<OpdLookupDetail> query = new JPAQuery<>(entityManager);
-
     var lookupDetailList = query.from(ld)
       .where(predicate)
       .fetch();
-
-    //List<OpdLookupDetail> modifiedLookupDetailList = getOpdLookupDetailListStartWithSearchParam(lookupDetailSearchDto, lookupDetailList);
     List<OpdLookupDetail> modifiedLookupDetailList = !StringUtils.isEmpty(lookupDetailSearchDto.getSearchTerm()) ? getOpdLookupDetailListStartWithSearchParam(lookupDetailSearchDto, lookupDetailList) : lookupDetailList;
-
-
     return lookupDetailSearchDto.getLookupEnumKeyList()
       .stream()
       .map(key -> OpdLookupDetailTransformService.mapToLookupDetailByLookupEnumResponse(key, modifiedLookupDetailList))
       .collect(Collectors.toList());
-
   }
 
   public Page<OpdLookupDetailDto> searchLookupDetail(OpdLookupDetailSearchDto lookupDetailSearchDto) {

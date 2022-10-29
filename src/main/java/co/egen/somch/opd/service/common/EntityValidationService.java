@@ -17,7 +17,6 @@ public class EntityValidationService {
   private final DoctorRoomLogRepository doctorRoomLogRepository;
   private final FavoriteRepository favoriteSetupRepository;
   private final OpdLookupDetailDepartmentRepository opdLookupDetailDepartmentRepository;
-  private final OpdLookupDetailRelationRepository opdLookupDetailRelationRepository;
   private final PatientAllergyRepository patientAllergyRepository;
   private final PatientVitalRepository patientVitalRepository;
   private final PrescriptionRepository prescriptionRepository;
@@ -75,13 +74,6 @@ public class EntityValidationService {
     return opdLookupDetailDepartmentRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
             .format("LookupDetailDepartment not found with id: [%s]", id)));
-  }
-
-  public OpdLookupDetailRelation validateOpdLookupDetailRelation(String id) {
-    Objects.requireNonNull(id);
-    return opdLookupDetailRelationRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException(String
-            .format("LookupDetailRelation not found with id: [%s]", id)));
   }
 
   public PrescriptionAllergy validatePatientAllergy(String id) {
