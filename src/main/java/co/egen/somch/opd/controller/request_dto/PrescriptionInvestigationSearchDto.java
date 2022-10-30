@@ -1,8 +1,8 @@
 package co.egen.somch.opd.controller.request_dto;
 
 import co.egen.somch.common.dto.SearchDto;
-import co.egen.somch.common.enums.opd_service.InvestigationType;
-import co.egen.somch.common.enums.opd_service.ReportDepartment;
+import co.egen.somch.common.enums.opd_service.InvestigationStatusEnum;
+import co.egen.somch.common.enums.opd_service.InvestigationTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -28,7 +28,7 @@ public class PrescriptionInvestigationSearchDto extends SearchDto {
   private List<String> patientRegIdList;
   private String admissionId;
   @Enumerated(EnumType.STRING)
-  private InvestigationType investigationType;
+  private InvestigationStatusEnum investigationType;
   private String investigationId; //lookup
   private String investigationCode; //lookup
   private String investigationName; //lookup
@@ -38,7 +38,7 @@ public class PrescriptionInvestigationSearchDto extends SearchDto {
   private String branchId; //lookup
   private String investigationFindingNote;
   @Enumerated(EnumType.STRING)
-  private ReportDepartment reportDepartment;
+  private InvestigationTypeEnum reportDepartment;
   private String reportDeliveryStatus;//lookup
   private String reportId;//rediology or pathology report id
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
