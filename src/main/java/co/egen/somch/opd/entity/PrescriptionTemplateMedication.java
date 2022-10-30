@@ -1,7 +1,7 @@
 package co.egen.somch.opd.entity;
 
 
-import co.egen.somch.common.enums.pharmacy_service.PackType;
+import co.egen.somch.common.enums.pharmacy_service.PackTypeEnum;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
@@ -39,7 +39,7 @@ public class PrescriptionTemplateMedication extends Auditable {
 
   @Column(name = "pack_type_key")
   @Enumerated(EnumType.STRING)
-  private PackType packTypeKey;
+  private PackTypeEnum packTypeKey;
 
   @Column(name = "pack_type_value")
   private String packTypeValue;

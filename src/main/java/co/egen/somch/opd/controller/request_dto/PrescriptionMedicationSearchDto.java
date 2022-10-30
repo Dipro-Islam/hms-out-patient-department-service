@@ -1,7 +1,7 @@
 package co.egen.somch.opd.controller.request_dto;
 
 import co.egen.somch.common.dto.SearchDto;
-import co.egen.somch.common.enums.pharmacy_service.PackType;
+import co.egen.somch.common.enums.pharmacy_service.PackTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -26,7 +26,7 @@ public class PrescriptionMedicationSearchDto extends SearchDto {
   private List<String> patientRegIdList;
   private String admissionId;
   @Enumerated(EnumType.STRING)
-  private PackType packTypeKey;
+  private PackTypeEnum packTypeKey;
   private String packTypeValue;
   private String genericId;
   private String genericName;
