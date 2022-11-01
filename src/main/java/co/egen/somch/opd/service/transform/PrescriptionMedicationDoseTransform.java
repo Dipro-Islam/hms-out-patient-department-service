@@ -14,7 +14,7 @@ import static co.egen.somch.opd.service.transform.PrescriptionMedicationTransfor
 
 public class PrescriptionMedicationDoseTransform {
   public static PrescriptionMedicationDose mapPrescriptionMedicationDose(PrescriptionMedication medication, PrescriptionDose dose, MedicationType medicationType) {
-    return PrescriptionMedicationDose.builder()
+    PrescriptionMedicationDose prescriptionMedicationDose = PrescriptionMedicationDose.builder()
         .prescriptionDose(dose)
         .prescriptionMedication(medication)
         .referenceId(medication.getReferenceId())
@@ -22,6 +22,10 @@ public class PrescriptionMedicationDoseTransform {
         .prescriptionNcId(medication.getPrescriptionNcId())
         .medicationType(medicationType)
         .build();
+    if (medication.getEnabled().equals(false) || dose.getEnabled().equals(false)) {
+      prescriptionMedicationDose.setEnabled(false);
+    }
+    return prescriptionMedicationDose;
   }
 
   public static PrescriptionMedicationDoseDto mapPrescriptionMedicationDoseDto(PrescriptionMedicationDose medicationDose) {
@@ -35,6 +39,7 @@ public class PrescriptionMedicationDoseTransform {
         .prescriptionId(medicationDose.getPrescriptionId())
         .prescriptionNcId(medicationDose.getPrescriptionNcId())
         .medicationType(medicationDose.getMedicationType())
+        .enabled(medicationDose.getEnabled())
         .build();
   }
 

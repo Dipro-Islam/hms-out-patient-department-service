@@ -4,9 +4,12 @@ import co.egen.somch.common.dto.opd_service.PrescriptionDoseDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionDose;
 
+import java.util.Objects;
+
 public class PrescriptionDoseTransform {
   public static PrescriptionDose mapPrescriptionDose(Prescription prescription, PrescriptionDoseDto doseDto) {
-    return PrescriptionDose.builder()
+    PrescriptionDose prescriptionDose = PrescriptionDose.builder()
+        .id(doseDto.getId())
         .prescription(prescription)
         .prescriptionId(prescription.getId())
         .prescriptionNcId(prescription.getPrescriptionNcId())
@@ -14,8 +17,8 @@ public class PrescriptionDoseTransform {
         .prescribedByName(prescription.getPrescribedByName())
         .patientId(prescription.getPatientId())
         .patientRegId(prescription.getPatientRegId())
-        .numberOfDosage(doseDto.getNumberOfDosage())
 //        .admissionId(prescription.getAdmissionId())
+        .numberOfDosage(doseDto.getNumberOfDosage())
         .dosageId(doseDto.getDosageId())
         .dosageName(doseDto.getDosageName())
         .dosageQuantity(doseDto.getDosageQuantity())
@@ -31,6 +34,10 @@ public class PrescriptionDoseTransform {
         .referenceId(doseDto.getReferenceId())
         .continueIndicator(doseDto.getContinueIndicator())
         .build();
+    if (Objects.nonNull(doseDto.getEnabled()) && doseDto.getEnabled().equals(false)) {
+      prescriptionDose.setEnabled(false);
+    }
+    return prescriptionDose;
   }
 
   public static PrescriptionDoseDto mapPrescriptionDoseDto(PrescriptionDose dose) {
@@ -60,6 +67,7 @@ public class PrescriptionDoseTransform {
         .continueIndicator(dose.getContinueIndicator())
         .createdDate(dose.getCreatedDate())
         .lastModifiedDate(dose.getLastModifiedDate())
+        .enabled(dose.getEnabled())
         .build();
   }
 }

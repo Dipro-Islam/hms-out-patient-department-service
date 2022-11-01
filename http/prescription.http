@@ -950,3 +950,864 @@ Authorization: Bearer {{access_token}}
 {
   "prescriptionId": "c8761fdf-19b9-44cb-ad67-151d32cdf25b"
 }
+
+
+### save with medication with real data
+POST http://localhost:9009/api/v1/opd/prescription
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "appointmentDto": {
+    "id": "721a5106-2fb5-439f-9eb7-5dc17b4e1430",
+    "appointmentNcId": "S0122100000002"
+  },
+  "appointmentId": "721a5106-2fb5-439f-9eb7-5dc17b4e1430",
+  "appointmentNcId": "S0122100000002",
+  "patientId": "0fef2c20-e6c5-4899-be65-befa6337e2c9",
+  "patientRegId": "R012210000001",
+  "patientName": "Ferdous Wahid",
+  "dob": "1990-01-01",
+  "genderName": "Male",
+  "departmentId": "245d681c-c14c-4ff8-8f4f-ddf679a66c98",
+  "departmentName": "Medicine",
+  "roomId": "b5326e04-35f5-4a3b-8b09-49b522843c83",
+  "roomName": "medicine 102",
+  "prescriptionTypeKey": "OPD_GENERAL",
+  "prescriptionTypeValue": "opd general",
+  "isPoliceCase": false,
+  "prescriptionMedicationRequestResponseDtoList": [
+    {
+      "medicationType": "SINGLE_MEDICATION_SINGLE_DOSE",
+      "prescriptionMedicationDtoList": [
+        {
+          "medicineId": "1372",
+          "medicineName": "Normal protein diet",
+          "genericId": "128",
+          "genericName": "Altretamine",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "21",
+          "routeId": "4001",
+          "routeName": "Oral",
+          "medicationSequence": 1
+        }
+      ],
+      "prescriptionDoseDtoList": [
+        {
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "10mg",
+          "duration": "7",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "21",
+          "instructionId": "131",
+          "instructionName": "BEFORE MEAL",
+          "medicineNote": "Walk Regularly",
+          "doseSequence": 1,
+          "continueIndicator": false
+        }
+      ]
+    },
+    {
+      "medicationType": "SINGLE_MEDICATION_SINGLE_DOSE",
+      "prescriptionMedicationDtoList": [
+        {
+          "medicineId": "9134",
+          "medicineName": "Domperidone Paediatric",
+          "genericId": "128",
+          "genericName": "Altretamine",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "1",
+          "routeId": "4014",
+          "routeName": "Eye",
+          "medicationSequence": 2
+        }
+      ],
+      "prescriptionDoseDtoList": [
+        {
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "1",
+          "duration": "30",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "1",
+          "instructionId": "132",
+          "instructionName": "AFTER MEAL",
+          "medicineNote": "Exercise Regularly",
+          "doseSequence": 2,
+          "continueIndicator": false
+        }
+      ]
+    },
+    {
+      "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
+      "prescriptionMedicationDtoList": [
+        {
+          "medicineId": "1372",
+          "medicineName": "Normal protein diet",
+          "genericId": "128",
+          "genericName": "Altretamine",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "63",
+          "routeId": "4001",
+          "routeName": "Oral",
+          "medicationSequence": 1
+        }
+      ],
+      "prescriptionDoseDtoList": [
+        {
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "10mg",
+          "duration": "7",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "21",
+          "instructionId": "131",
+          "instructionName": "BEFORE MEAL",
+          "medicineNote": "Walk Regularly",
+          "doseSequence": 1,
+          "continueIndicator": false
+        },
+        {
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "10mg",
+          "duration": "7",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "21",
+          "instructionId": "131",
+          "instructionName": "BEFORE MEAL",
+          "medicineNote": "Walk Regularly",
+          "doseSequence": 2,
+          "continueIndicator": false
+        },
+        {
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "10mg",
+          "duration": "7",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "21",
+          "instructionId": "131",
+          "instructionName": "BEFORE MEAL",
+          "medicineNote": "Walk Regularly",
+          "doseSequence": 3,
+          "continueIndicator": false
+        }
+      ]
+    },
+    {
+      "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
+      "prescriptionMedicationDtoList": [
+        {
+          "medicineId": "1372",
+          "medicineName": "Normal protein diet",
+          "genericId": "128",
+          "genericName": "Altretamine",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "27",
+          "routeId": "4001",
+          "routeName": "Oral",
+          "medicationSequence": 2
+        }
+      ],
+      "prescriptionDoseDtoList": [
+        {
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "10mg",
+          "duration": "3",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "9",
+          "instructionId": "131",
+          "instructionName": "BEFORE MEAL",
+          "medicineNote": "Walk Regularly",
+          "doseSequence": 1,
+          "continueIndicator": false
+        },
+        {
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "10mg",
+          "duration": "3",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "9",
+          "instructionId": "131",
+          "instructionName": "BEFORE MEAL",
+          "medicineNote": "Walk Regularly",
+          "doseSequence": 2,
+          "continueIndicator": false
+        },
+        {
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "10mg",
+          "duration": "3",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "9",
+          "instructionId": "131",
+          "instructionName": "BEFORE MEAL",
+          "medicineNote": "Walk Regularly",
+          "doseSequence": 3,
+          "continueIndicator": false
+        }
+      ]
+    },
+    {
+      "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
+      "prescriptionMedicationDtoList": [
+        {
+          "medicineId": "1372",
+          "medicineName": "Normal protein diet",
+          "genericId": "128",
+          "genericName": "Altretamine",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "21",
+          "routeId": "4001",
+          "routeName": "Oral",
+          "medicationSequence": 1
+        },
+        {
+          "medicineId": "9134",
+          "medicineName": "Domperidone Paediatric",
+          "genericId": "128",
+          "genericName": "Altretamine",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "1",
+          "routeId": "4014",
+          "routeName": "Eye",
+          "medicationSequence": 2
+        },
+        {
+          "medicineId": "62",
+          "medicineName": "Cafeteria Adjustment",
+          "genericId": "134",
+          "genericName": "Vesicare",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "6",
+          "routeId": "4001",
+          "routeName": "Oral",
+          "medicationSequence": 3
+        }
+      ],
+      "prescriptionDoseDtoList": [
+        {
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "10mg",
+          "duration": "5",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "28",
+          "instructionId": "131",
+          "instructionName": "BEFORE MEAL",
+          "medicineNote": "Walk Regularly",
+          "doseSequence": 1,
+          "continueIndicator": false
+        }
+      ]
+    },
+    {
+      "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
+      "prescriptionMedicationDtoList": [
+        {
+          "medicineId": "1372",
+          "medicineName": "Normal protein diet",
+          "genericId": "128",
+          "genericName": "Altretamine",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "15",
+          "routeId": "4001",
+          "routeName": "Oral",
+          "medicationSequence": 1
+        },
+        {
+          "medicineId": "9134",
+          "medicineName": "Domperidone Paediatric",
+          "genericId": "128",
+          "genericName": "Altretamine",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "1",
+          "routeId": "4014",
+          "routeName": "Eye",
+          "medicationSequence": 2
+        },
+        {
+          "medicineId": "62",
+          "medicineName": "Cafeteria Adjustment",
+          "genericId": "134",
+          "genericName": "Vesicare",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "6",
+          "routeId": "4001",
+          "routeName": "Oral",
+          "medicationSequence": 3
+        }
+      ],
+      "prescriptionDoseDtoList": [
+        {
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "10mg",
+          "duration": "5",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "22",
+          "instructionId": "131",
+          "instructionName": "BEFORE MEAL",
+          "medicineNote": "Walk Regularly",
+          "doseSequence": 1,
+          "continueIndicator": false
+        }
+      ]
+    }
+  ]
+}
+
+
+### update medication
+PUT http://localhost:9009/api/v1/opd/prescription/update
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "id": "bb70113c-8d09-4fc0-a1d3-b44c63dd24c0",
+  "prescriptionMedicationRequestResponseDtoList": [
+    {
+      "medicationType": "SINGLE_MEDICATION_SINGLE_DOSE",
+      "prescriptionMedicationDtoList": [
+        {
+        "referenceId":"32ee06c6-4457-4ac8-97b1-470f21bd017e",
+        "id":"01eacbfa-c787-4773-986d-03857168be22",
+          "medicineId": "1372",
+          "medicineName": "Normal protein diet",
+          "genericId": "128",
+          "genericName": "Altretamine",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "21",
+          "routeId": "4001",
+          "routeName": "Oral",
+          "medicationSequence": 1
+        }
+      ],
+      "prescriptionDoseDtoList": [
+        {
+        "referenceId":"32ee06c6-4457-4ac8-97b1-470f21bd017e",
+        "id":"b7d1c28f-0888-4b95-860b-a9e77f7e63e3",
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "10mg",
+          "duration": "7",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "21",
+          "instructionId": "131",
+          "instructionName": "BEFORE MEAL",
+          "medicineNote": "Walk Regularly",
+          "doseSequence": 1,
+          "continueIndicator": false
+        }
+      ]
+    },
+    {
+      "medicationType": "SINGLE_MEDICATION_SINGLE_DOSE",
+      "prescriptionMedicationDtoList": [
+        {
+        "referenceId":"c0efc4c1-478e-48b4-ae64-abd0fa65d0e3",
+        "id":"f0a8c735-3271-4bd1-8320-e18a70189726",
+          "medicineId": "9134",
+          "medicineName": "Domperidone Paediatric",
+          "genericId": "128",
+          "genericName": "Altretamine",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "1",
+          "routeId": "4014",
+          "routeName": "Eye",
+          "medicationSequence": 2
+        }
+      ],
+      "prescriptionDoseDtoList": [
+        {
+        "referenceId":"c0efc4c1-478e-48b4-ae64-abd0fa65d0e3",
+        "id":"127b2fbc-f069-457e-83c8-f3e84bbe7037",
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "1",
+          "duration": "30",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "1",
+          "instructionId": "132",
+          "instructionName": "AFTER MEAL",
+          "medicineNote": "Exercise Regularly",
+          "doseSequence": 2,
+          "continueIndicator": false
+        }
+      ]
+    },
+    {
+          "medicationType": "SINGLE_MEDICATION_SINGLE_DOSE",
+          "prescriptionMedicationDtoList": [
+            {
+              "medicineId": "9135",
+              "medicineName": "Domperidone Paediatric 222",
+              "genericId": "128",
+              "genericName": "Altretamine",
+              "packTypeKey": "TABLET",
+              "packTypeValue": "Tablet",
+              "totalMedicineQuantity": "1",
+              "routeId": "4014",
+              "routeName": "Eye",
+              "medicationSequence": 2
+            }
+          ],
+          "prescriptionDoseDtoList": [
+            {
+              "numberOfDosage": "3",
+              "dosageId": "1",
+              "dosageName": "1+1+1",
+              "dosageQuantity": "1",
+              "duration": "30",
+              "durationUnitId": "19",
+              "durationUnitName": "Day(s)",
+              "totalMedicineQuantity": "1",
+              "instructionId": "132",
+              "instructionName": "AFTER MEAL",
+              "medicineNote": "Exercise Regularly",
+              "doseSequence": 2,
+              "continueIndicator": false
+            }
+          ]
+        },
+    {
+      "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
+      "prescriptionMedicationDtoList": [
+        {
+        "referenceId":"a9700a65-6eea-48ed-9420-e4e72049b19c",
+        "id":"577d0642-995f-4704-a5a3-2004fc91a85b",
+          "medicineId": "1372",
+          "medicineName": "Normal protein diet",
+          "genericId": "128",
+          "genericName": "Altretamine",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "63",
+          "routeId": "4001",
+          "routeName": "Oral",
+          "medicationSequence": 1
+        }
+      ],
+      "prescriptionDoseDtoList": [
+        {
+        "referenceId":"a9700a65-6eea-48ed-9420-e4e72049b19c",
+        "id":"b7d0c9af-0502-445e-8d05-2e023ea0807b",
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "10mg",
+          "duration": "7",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "21",
+          "instructionId": "131",
+          "instructionName": "BEFORE MEAL",
+          "medicineNote": "Walk Regularly",
+          "doseSequence": 1,
+          "continueIndicator": false
+        },
+        {
+        "referenceId":"a9700a65-6eea-48ed-9420-e4e72049b19c",
+        "id":"62439729-cee8-47eb-ade8-cbc5b4c49ec4",
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "10mg",
+          "duration": "7",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "21",
+          "instructionId": "131",
+          "instructionName": "BEFORE MEAL",
+          "medicineNote": "Walk Regularly",
+          "doseSequence": 2,
+          "continueIndicator": false
+        },
+        {
+        "referenceId":"a9700a65-6eea-48ed-9420-e4e72049b19c",
+        "id":"20c6a5be-ba0b-4741-9b56-b9b6c0ed5702",
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "10mg",
+          "duration": "7",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "21",
+          "instructionId": "131",
+          "instructionName": "BEFORE MEAL",
+          "medicineNote": "Walk Regularly",
+          "doseSequence": 3,
+          "continueIndicator": false
+        }
+      ]
+    },
+    {
+      "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
+      "prescriptionMedicationDtoList": [
+        {
+        "referenceId":"bfd55aa8-7137-4766-987b-af5a10ea293b",
+        "id":"cafe1f89-ad28-4363-99bc-ee7b7d1a0056",
+          "medicineId": "1372",
+          "medicineName": "Normal protein diet",
+          "genericId": "128",
+          "genericName": "Altretamine",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "27",
+          "routeId": "4001",
+          "routeName": "Oral",
+          "medicationSequence": 2
+        }
+      ],
+      "prescriptionDoseDtoList": [
+        {
+        "referenceId":"bfd55aa8-7137-4766-987b-af5a10ea293b",
+        "id":"496cdde5-4b93-4ca7-b359-638e8f71d7d7",
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "10mg",
+          "duration": "3",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "9",
+          "instructionId": "131",
+          "instructionName": "BEFORE MEAL",
+          "medicineNote": "Walk Regularly",
+          "doseSequence": 1,
+          "continueIndicator": false
+        },
+        {
+        "referenceId":"bfd55aa8-7137-4766-987b-af5a10ea293b",
+        "id":"7a132d21-9f49-4716-873d-0e3ca1f969e7",
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "10mg",
+          "duration": "3",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "9",
+          "instructionId": "131",
+          "instructionName": "BEFORE MEAL",
+          "medicineNote": "Walk Regularly",
+          "doseSequence": 2,
+          "continueIndicator": false
+        },
+        {
+        "referenceId":"bfd55aa8-7137-4766-987b-af5a10ea293b",
+        "id":"9cbad91a-c0e7-43d1-88bd-54555bc811d7",
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "10mg",
+          "duration": "3",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "9",
+          "instructionId": "131",
+          "instructionName": "BEFORE MEAL",
+          "medicineNote": "Walk Regularly",
+          "doseSequence": 3,
+          "continueIndicator": false
+        }
+      ]
+    },
+    {
+          "medicationType": "SINGLE_MEDICATION_MULTI_DOSE",
+          "prescriptionMedicationDtoList": [
+            {
+              "medicineId": "1372",
+              "medicineName": "Normal protein diet 222",
+              "genericId": "128",
+              "genericName": "Altretamine",
+              "packTypeKey": "TABLET",
+              "packTypeValue": "Tablet",
+              "totalMedicineQuantity": "63",
+              "routeId": "4001",
+              "routeName": "Oral",
+              "medicationSequence": 1
+            }
+          ],
+          "prescriptionDoseDtoList": [
+            {
+              "numberOfDosage": "3",
+              "dosageId": "1",
+              "dosageName": "1+1+1",
+              "dosageQuantity": "10mg",
+              "duration": "7",
+              "durationUnitId": "19",
+              "durationUnitName": "Day(s)",
+              "totalMedicineQuantity": "21",
+              "instructionId": "131",
+              "instructionName": "BEFORE MEAL",
+              "medicineNote": "Walk Regularly",
+              "doseSequence": 1,
+              "continueIndicator": false
+            },
+            {
+              "numberOfDosage": "3",
+              "dosageId": "1",
+              "dosageName": "1+1+1",
+              "dosageQuantity": "10mg",
+              "duration": "7",
+              "durationUnitId": "19",
+              "durationUnitName": "Day(s)",
+              "totalMedicineQuantity": "21",
+              "instructionId": "131",
+              "instructionName": "BEFORE MEAL",
+              "medicineNote": "Walk Regularly",
+              "doseSequence": 2,
+              "continueIndicator": false
+            },
+            {
+              "numberOfDosage": "3",
+              "dosageId": "1",
+              "dosageName": "1+1+1",
+              "dosageQuantity": "10mg",
+              "duration": "7",
+              "durationUnitId": "19",
+              "durationUnitName": "Day(s)",
+              "totalMedicineQuantity": "21",
+              "instructionId": "131",
+              "instructionName": "BEFORE MEAL",
+              "medicineNote": "Walk Regularly",
+              "doseSequence": 3,
+              "continueIndicator": false
+            }
+          ]
+        },
+    {
+      "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
+      "prescriptionMedicationDtoList": [
+        {
+        "referenceId":"803263ba-e8a3-4f42-a484-fdd2e3cc38c3",
+        "id":"629cbfba-a5a0-4651-b8ce-a3bdd1b2341e",
+          "medicineId": "1372",
+          "medicineName": "Normal protein diet",
+          "genericId": "128",
+          "genericName": "Altretamine",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "21",
+          "routeId": "4001",
+          "routeName": "Oral",
+          "medicationSequence": 1
+        },
+        {
+        "referenceId":"803263ba-e8a3-4f42-a484-fdd2e3cc38c3",
+        "id":"a262efc1-8d60-4b59-bffb-cb793798e0d6",
+          "medicineId": "9134",
+          "medicineName": "Domperidone Paediatric",
+          "genericId": "128",
+          "genericName": "Altretamine",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "1",
+          "routeId": "4014",
+          "routeName": "Eye",
+          "medicationSequence": 2
+        },
+        {
+        "referenceId":"803263ba-e8a3-4f42-a484-fdd2e3cc38c3",
+        "id":"148e9025-283c-4e3a-861f-391cca595a84",
+          "medicineId": "62",
+          "medicineName": "Cafeteria Adjustment",
+          "genericId": "134",
+          "genericName": "Vesicare",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "6",
+          "routeId": "4001",
+          "routeName": "Oral",
+          "medicationSequence": 3
+        }
+      ],
+      "prescriptionDoseDtoList": [
+        {
+        "referenceId":"803263ba-e8a3-4f42-a484-fdd2e3cc38c3",
+        "id":"4a966084-cace-4198-a0b1-99d1c6dec4a8",
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "10mg",
+          "duration": "5",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "28",
+          "instructionId": "131",
+          "instructionName": "BEFORE MEAL",
+          "medicineNote": "Walk Regularly",
+          "doseSequence": 1,
+          "continueIndicator": false
+        }
+      ]
+    },
+    {
+      "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
+      "prescriptionMedicationDtoList": [
+        {
+        "referenceId":"49a4e403-3cf8-452d-9645-418faa54062a",
+        "id":"20b7963b-427f-45c4-8a8d-71777b796b83",
+          "medicineId": "1372",
+          "medicineName": "Normal protein diet",
+          "genericId": "128",
+          "genericName": "Altretamine",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "15",
+          "routeId": "4001",
+          "routeName": "Oral",
+          "medicationSequence": 1
+        },
+        {
+         "referenceId":"49a4e403-3cf8-452d-9645-418faa54062a",
+        "id":"553fe328-21ca-4e81-97e0-a94d2c2900e3",
+          "medicineId": "9134",
+          "medicineName": "Domperidone Paediatric",
+          "genericId": "128",
+          "genericName": "Altretamine",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "1",
+          "routeId": "4014",
+          "routeName": "Eye",
+          "medicationSequence": 2
+        },
+        {
+         "referenceId":"49a4e403-3cf8-452d-9645-418faa54062a",
+        "id":"799061ba-e8fc-4f7a-b516-de8293503a71",
+          "medicineId": "62",
+          "medicineName": "Cafeteria Adjustment",
+          "genericId": "134",
+          "genericName": "Vesicare",
+          "packTypeKey": "TABLET",
+          "packTypeValue": "Tablet",
+          "totalMedicineQuantity": "6",
+          "routeId": "4001",
+          "routeName": "Oral",
+          "medicationSequence": 3
+        }
+      ],
+      "prescriptionDoseDtoList": [
+        {
+         "referenceId":"49a4e403-3cf8-452d-9645-418faa54062a",
+        "id":"b98a914c-7aae-4e40-93cb-913e0c4ad96d",
+          "numberOfDosage": "3",
+          "dosageId": "1",
+          "dosageName": "1+1+1",
+          "dosageQuantity": "10mg",
+          "duration": "5",
+          "durationUnitId": "19",
+          "durationUnitName": "Day(s)",
+          "totalMedicineQuantity": "22",
+          "instructionId": "131",
+          "instructionName": "BEFORE MEAL",
+          "medicineNote": "Walk Regularly",
+          "doseSequence": 1,
+          "continueIndicator": false
+        }
+      ]
+    },
+    {
+          "medicationType": "MULTI_MEDICATION_SINGLE_DOSE",
+          "prescriptionMedicationDtoList": [
+            {
+              "medicineId": "1372",
+              "medicineName": "Normal protein diet",
+              "genericId": "128",
+              "genericName": "Altretamine",
+              "packTypeKey": "TABLET",
+              "packTypeValue": "Tablet",
+              "totalMedicineQuantity": "15",
+              "routeId": "4001",
+              "routeName": "Oral",
+              "medicationSequence": 1
+            },
+            {
+              "medicineId": "9134",
+              "medicineName": "Domperidone Paediatric",
+              "genericId": "128",
+              "genericName": "Altretamine",
+              "packTypeKey": "TABLET",
+              "packTypeValue": "Tablet",
+              "totalMedicineQuantity": "1",
+              "routeId": "4014",
+              "routeName": "Eye",
+              "medicationSequence": 2
+            },
+            {
+              "medicineId": "62",
+              "medicineName": "Cafeteria Adjustment",
+              "genericId": "134",
+              "genericName": "Vesicare",
+              "packTypeKey": "TABLET",
+              "packTypeValue": "Tablet",
+              "totalMedicineQuantity": "6",
+              "routeId": "4001",
+              "routeName": "Oral",
+              "medicationSequence": 3
+            }
+          ],
+          "prescriptionDoseDtoList": [
+            {
+              "numberOfDosage": "3",
+              "dosageId": "1",
+              "dosageName": "1+1+1",
+              "dosageQuantity": "10mg",
+              "duration": "5",
+              "durationUnitId": "19",
+              "durationUnitName": "Day(s)",
+              "totalMedicineQuantity": "22",
+              "instructionId": "131",
+              "instructionName": "BEFORE MEAL",
+              "medicineNote": "Walk Regularly",
+              "doseSequence": 1,
+              "continueIndicator": false
+            }
+          ]
+        }
+  ]
+}
