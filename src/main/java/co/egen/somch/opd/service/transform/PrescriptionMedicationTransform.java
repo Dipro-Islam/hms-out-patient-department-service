@@ -7,7 +7,7 @@ import co.egen.somch.opd.entity.PrescriptionMedication;
 
 public class PrescriptionMedicationTransform {
   public static PrescriptionMedication mapPrescriptionMedication(Prescription prescription, PrescriptionMedicationDto medicationDto) {
-    return PrescriptionMedication.builder()
+    PrescriptionMedication prescriptionMedication = PrescriptionMedication.builder()
         .prescription(prescription)
         .prescriptionId(prescription.getId())
         .prescriptionNcId(prescription.getPrescriptionNcId())
@@ -36,6 +36,10 @@ public class PrescriptionMedicationTransform {
         .replaceMedicineName(medicationDto.getReplaceMedicineName())
         .replaceMedicineGivenBy(medicationDto.getReplaceMedicineGivenBy())
         .build();
+    if (medicationDto.getEnabled().equals(false)) {
+      prescriptionMedication.setEnabled(false);
+    }
+    return prescriptionMedication;
   }
 
   public static PrescriptionMedicationDto mapPrescriptionMedicationDto(PrescriptionMedication medication) {
@@ -67,6 +71,7 @@ public class PrescriptionMedicationTransform {
         .givenReplaceMedicineQuantity(medication.getGivenReplaceMedicineQuantity())
         .createdDate(medication.getCreatedDate())
         .lastModifiedDate(medication.getLastModifiedDate())
+        .enabled(medication.getEnabled())
         .build();
   }
 
