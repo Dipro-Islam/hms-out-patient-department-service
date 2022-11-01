@@ -4,6 +4,8 @@ import co.egen.somch.common.dto.opd_service.PrescriptionDoseDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionDose;
 
+import java.util.Objects;
+
 public class PrescriptionDoseTransform {
   public static PrescriptionDose mapPrescriptionDose(Prescription prescription, PrescriptionDoseDto doseDto) {
     PrescriptionDose prescriptionDose = PrescriptionDose.builder()
@@ -31,7 +33,7 @@ public class PrescriptionDoseTransform {
         .referenceId(doseDto.getReferenceId())
         .continueIndicator(doseDto.getContinueIndicator())
         .build();
-    if (doseDto.getEnabled().equals(false)) {
+    if (Objects.nonNull(doseDto.getEnabled()) && doseDto.getEnabled().equals(false)) {
       prescriptionDose.setEnabled(false);
     }
     return prescriptionDose;
