@@ -9,6 +9,7 @@ import java.util.Objects;
 public class PrescriptionDoseTransform {
   public static PrescriptionDose mapPrescriptionDose(Prescription prescription, PrescriptionDoseDto doseDto) {
     PrescriptionDose prescriptionDose = PrescriptionDose.builder()
+        .id(doseDto.getId())
         .prescription(prescription)
         .prescriptionId(prescription.getId())
         .prescriptionNcId(prescription.getPrescriptionNcId())

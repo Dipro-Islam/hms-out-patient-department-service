@@ -10,6 +10,7 @@ import java.util.Objects;
 public class PrescriptionMedicationTransform {
   public static PrescriptionMedication mapPrescriptionMedication(Prescription prescription, PrescriptionMedicationDto medicationDto) {
     PrescriptionMedication prescriptionMedication = PrescriptionMedication.builder()
+        .id(medicationDto.getId())
         .prescription(prescription)
         .prescriptionId(prescription.getId())
         .prescriptionNcId(prescription.getPrescriptionNcId())
