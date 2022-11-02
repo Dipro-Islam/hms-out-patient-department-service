@@ -44,7 +44,7 @@ public class TicketController {
     }
   }
 
-  @PutMapping("/{id}")
+  @PutMapping()
   public ResponseEntity<ApiResponse<TicketResponse>> update(
       @PathVariable("id") String id,
       @Valid @RequestBody TicketDto ticketDto) {
@@ -57,19 +57,6 @@ public class TicketController {
     } catch (Exception e) {
       e.printStackTrace();
       log.error("Error in updating ticket {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
-  }
-
-  @GetMapping("/{id}")
-  public ResponseEntity<ApiResponse<TicketResponse>> getById(@PathVariable("id") String id) {
-    try {
-      return responseFactory.getResponse(ticketService.getTicketById(id));
-    } catch (NotFoundException e) {
-      log.warn("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in getting ticket info by id {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }

@@ -41,9 +41,9 @@ public class OpdLookupDetailController {
     }
   }
 
-  @PutMapping("/{id}")
+  @PutMapping()
   public ResponseEntity<ApiResponse<OpdLookupDetailDto>> update(
-    @PathVariable("id") String id, @RequestBody OpdLookupDetailDto lookupDetailDto) {
+    @RequestParam("id") String id, @RequestBody OpdLookupDetailDto lookupDetailDto) {
     try {
       lookupDetailService.update(id, lookupDetailDto);
       return responseFactory.updateResponse("Lookup detail updated successfully");
@@ -56,8 +56,8 @@ public class OpdLookupDetailController {
     }
   }
 
-  @DeleteMapping("/{id}")
-  public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
+  @DeleteMapping()
+  public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
     try {
       lookupDetailService.disable(id);
       return responseFactory.deleteResponse();
@@ -70,18 +70,6 @@ public class OpdLookupDetailController {
     }
   }
 
-  @GetMapping("/{id}")
-  public ResponseEntity<ApiResponse<OpdLookupDetailDto>> getById(@PathVariable("id") String id) {
-    try {
-      return responseFactory.getResponse(lookupDetailService.getLookupDetailById(id));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in LookupDetail {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
-  }
 
   @PostMapping("/byEnumKeyList")
   public ResponseEntity<ApiResponse<List<OpdLookupDetailByLookupEnumResponse<OpdLookupDetailDto>>>>
