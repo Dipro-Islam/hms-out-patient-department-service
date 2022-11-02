@@ -105,8 +105,9 @@ INSERT INTO public.opd_lookup_detail (id, created_by, created_at, enabled, looku
 ('100', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'DISPOSAL', 'disposal', 'SIQ', null),
 ('101', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'DISPOSAL', 'disposal', 'SICK LEAVE', null),
 
-('102', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'INSTRUCTION', 'instruction', 'BEFORE MEAL', null),
-('103', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'INSTRUCTION', 'instruction', 'AFTER MEAL', null);
+('102', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'INSTRUCTION', 'instruction', 'Before Meal', null),
+('103', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'INSTRUCTION', 'instruction', 'After Meal', null),
+('104', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'INSTRUCTION', 'instruction', 'Before or After Meal', null);
 
 
 insert into opd_lookup_detail(id, name, enabled, lookup_enum_key,lookup_enum_value, created_by, created_at)
