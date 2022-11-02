@@ -22,7 +22,7 @@ import java.util.Collections;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/referred-patient", produces = {"application/json"})
+@RequestMapping(path = "/referred-patient")
 @RequiredArgsConstructor
 @Slf4j
 public class ReferredPatientController {
@@ -76,7 +76,6 @@ public class ReferredPatientController {
           searchDto.setToDepartmentIdList(departmentIdList);
         }
       }
-
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(referredPatientService.searchReferredPatientPage(searchDto));
       } else {

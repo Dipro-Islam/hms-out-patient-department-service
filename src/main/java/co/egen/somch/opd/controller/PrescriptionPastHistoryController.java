@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/prescription-past-history", produces = {"application/json"})
+@RequestMapping(path = "/prescription-past-history")
 @RequiredArgsConstructor
 @Slf4j
 public class PrescriptionPastHistoryController {

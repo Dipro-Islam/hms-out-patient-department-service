@@ -10,15 +10,12 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
 @RestController
-@RequestMapping(path = "/prescription-report", produces = {"application/json"})
+@RequestMapping(path = "/prescription-report")
 @RequiredArgsConstructor
 @Slf4j
 public class PrescriptionReportController {
@@ -26,9 +23,10 @@ public class PrescriptionReportController {
     private final ApiResponseEntityFactory responseFactory;
     private final PrescriptionReportService prescriptionReportService;
 
-    @GetMapping("/print-general-prescription/{id}/{prescriptionType}")
+    @GetMapping("/print-general-prescription")
     public ResponseEntity<?> printGeneralPrescription(
-      @PathVariable("id") String id, @PathVariable("prescriptionType") PrescriptionType prescriptionType) {
+      @RequestParam("id") String id,
+      @RequestParam("prescriptionType") PrescriptionType prescriptionType) {
         try {
             String fileName = UUID.randomUUID().toString().concat(".pdf");
             HttpHeaders headers = new HttpHeaders();

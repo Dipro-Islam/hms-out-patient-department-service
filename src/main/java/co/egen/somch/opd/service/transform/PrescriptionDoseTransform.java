@@ -34,8 +34,8 @@ public class PrescriptionDoseTransform {
         .referenceId(doseDto.getReferenceId())
         .continueIndicator(doseDto.getContinueIndicator())
         .build();
-    if (Objects.nonNull(doseDto.getEnabled()) && doseDto.getEnabled().equals(false)) {
-      prescriptionDose.setEnabled(false);
+    if (Objects.nonNull(doseDto.getEnabled())) {
+      prescriptionDose.setEnabled(doseDto.getEnabled());
     }
     return prescriptionDose;
   }

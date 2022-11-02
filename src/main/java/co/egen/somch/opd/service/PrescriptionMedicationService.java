@@ -285,10 +285,30 @@ public class PrescriptionMedicationService {
     List<PrescriptionMedicationDose> savedPrescriptionMedicationDoseList = prescriptionMedicationDoseRepository.getMedicationDoseListByReferenceId(referenceId);
     Map<String, PrescriptionMedicationDose> prescriptionMedicationDoseMap = savedPrescriptionMedicationDoseList.stream()
             .collect(Collectors.toMap(prescriptionMedicationDose -> prescriptionMedicationDose.getPrescriptionMedicationId(), prescriptionMedicationDose -> prescriptionMedicationDose));
-    List<PrescriptionMedicationDose> prescriptionMedicationDoseList = prescriptionMedicationList.stream()
+
+    if (prescriptionDose.getEnabled().equals(false)) {
+      List<PrescriptionMedicationDose> prescriptionMedicationDoseList = savedPrescriptionMedicationDoseList.stream()
+              .map(prescriptionMedicationDose -> {
+                prescriptionMedicationDose.setEnabled(false);
+                return prescriptionMedicationDose;
+              }).collect(Collectors.toList());
+      prescriptionMedicationDoseRepository.saveAll(prescriptionMedicationDoseList);
+    } else {
+      List<PrescriptionMedicationDose> prescriptionMedicationDoseList = prescriptionMedicationList.stream()
+              .map(prescriptionMedication -> {
+                PrescriptionMedicationDose prescriptionMedicationDose = prescriptionMedicationDoseMap.get(prescriptionMedication.getId());
+                if (prescriptionMedication.getEnabled().equals(false)) {
+                  prescriptionMedicationDose.setEnabled(false);
+                }
+                return prescriptionMedicationDose;
+              }).collect(Collectors.toList());
+      prescriptionMedicationDoseRepository.saveAll(prescriptionMedicationDoseList);
+    }
+
+    List<PrescriptionMedicationDose> newPrescriptionMedicationDoseList = prescriptionMedicationList.stream()
             .filter(prescriptionMedication -> Objects.isNull(prescriptionMedicationDoseMap.get(prescriptionMedication.getId())))
             .map(prescriptionMedication -> mapPrescriptionMedicationDose(prescriptionMedication, prescriptionDose, MULTI_MEDICATION_SINGLE_DOSE)).collect(Collectors.toList());
-    prescriptionMedicationDoseRepository.saveAll(prescriptionMedicationDoseList);
+    prescriptionMedicationDoseRepository.saveAll(newPrescriptionMedicationDoseList);
 
     return PrescriptionMedicationRequestResponseDto.builder()
             .prescriptionMedicationDtoList(savedFavoriteMedicationDtoList)
@@ -323,10 +343,30 @@ public class PrescriptionMedicationService {
     List<PrescriptionMedicationDose> savedPrescriptionMedicationDoseList = prescriptionMedicationDoseRepository.getMedicationDoseListByReferenceId(referenceId);
     Map<String, PrescriptionMedicationDose> prescriptionMedicationDoseMap = savedPrescriptionMedicationDoseList.stream()
             .collect(Collectors.toMap(prescriptionMedicationDose -> prescriptionMedicationDose.getPrescriptionDoseId(), prescriptionMedicationDose -> prescriptionMedicationDose));
-    List<PrescriptionMedicationDose> prescriptionMedicationDoseList = prescriptionDoseList.stream()
+
+    if (prescriptionMedication.getEnabled().equals(false)) {
+      List<PrescriptionMedicationDose> prescriptionMedicationDoseList = savedPrescriptionMedicationDoseList.stream()
+              .map(prescriptionMedicationDose -> {
+                prescriptionMedicationDose.setEnabled(false);
+                return prescriptionMedicationDose;
+              }).collect(Collectors.toList());
+      prescriptionMedicationDoseRepository.saveAll(prescriptionMedicationDoseList);
+    } else {
+      List<PrescriptionMedicationDose> prescriptionMedicationDoseList = prescriptionDoseList.stream()
+              .map(prescriptionDose -> {
+                PrescriptionMedicationDose prescriptionMedicationDose = prescriptionMedicationDoseMap.get(prescriptionDose.getId());
+                if (prescriptionDose.getEnabled().equals(false)) {
+                  prescriptionMedicationDose.setEnabled(false);
+                }
+                return prescriptionMedicationDose;
+              }).collect(Collectors.toList());
+      prescriptionMedicationDoseRepository.saveAll(prescriptionMedicationDoseList);
+    }
+
+    List<PrescriptionMedicationDose> newPrescriptionMedicationDoseList = prescriptionDoseList.stream()
             .filter(prescriptionDose -> Objects.isNull(prescriptionMedicationDoseMap.get(prescriptionDose.getId())))
             .map(prescriptionDose -> mapPrescriptionMedicationDose(prescriptionMedication, prescriptionDose, SINGLE_MEDICATION_MULTI_DOSE)).collect(Collectors.toList());
-    prescriptionMedicationDoseRepository.saveAll(prescriptionMedicationDoseList);
+    prescriptionMedicationDoseRepository.saveAll(newPrescriptionMedicationDoseList);
 
     return PrescriptionMedicationRequestResponseDto.builder()
             .prescriptionMedicationDtoList(prescriptionMedicationDtoList)

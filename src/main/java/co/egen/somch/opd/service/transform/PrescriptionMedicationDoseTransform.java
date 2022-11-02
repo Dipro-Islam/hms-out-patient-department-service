@@ -22,9 +22,6 @@ public class PrescriptionMedicationDoseTransform {
         .prescriptionNcId(medication.getPrescriptionNcId())
         .medicationType(medicationType)
         .build();
-    if (medication.getEnabled().equals(false) || dose.getEnabled().equals(false)) {
-      prescriptionMedicationDose.setEnabled(false);
-    }
     return prescriptionMedicationDose;
   }
 

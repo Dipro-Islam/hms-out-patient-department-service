@@ -67,9 +67,9 @@ public class FavoriteController {
     }
   }
 
-  @DeleteMapping("/{id}")
+  @DeleteMapping()
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
+  public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
     try {
       favoriteService.disableFavorite(id);
       return responseFactory.deleteResponse();

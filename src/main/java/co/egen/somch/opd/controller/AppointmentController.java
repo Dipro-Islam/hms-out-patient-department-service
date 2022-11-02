@@ -46,29 +46,10 @@ public class AppointmentController {
     }
   }
 
-/*    @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<AppointmentResponse>> update(
-            @PathVariable("id") String id,
-            @Valid @RequestBody AppointmentDto appointmentDto) {
-        try {
-            return responseFactory.updateResponse("Successfully Updated",
-            appointmentService.updateAppointmentById(id, appointmentDto));
-        } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in updating appointment {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }*/
-
-
   @PutMapping("/updateStatus")
   public ResponseEntity<ApiResponse<Object>> appointmentStatusUpdate(
     @Valid @RequestBody AppointmentStatusUpdateDto appointmentStatusUpdateDto) {
     try {
-
       appointmentService.appointmentStatusUpdate(appointmentStatusUpdateDto);
       return responseFactory.updateResponse("Successfully Updated");
     } catch (NotFoundException e) {
@@ -81,18 +62,6 @@ public class AppointmentController {
     }
   }
 
-  @GetMapping("/{id}")
-  public ResponseEntity<ApiResponse<AppointmentResponse>> getById(@PathVariable("id") String id) {
-    try {
-      return responseFactory.getResponse(appointmentService.getAppointmentById(id));
-    } catch (NotFoundException e) {
-      log.warn("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in getting appointment info by id {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
-  }
 
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<AppointmentResponse>>> searchAppointment(@RequestBody AppointmentSearchDto searchDto) {
@@ -131,9 +100,9 @@ public class AppointmentController {
     }
   }
 
-  @GetMapping("/appointmentRoomSummery/department/{departmentId}")
+  @GetMapping("/appointmentRoomSummery/department")
   public ResponseEntity<ApiResponse<List<AppointmentRoomSummeryResponse>>> appointmentRoomSummery(
-    @PathVariable String departmentId) {
+    @RequestParam String departmentId) {
     try {
       return responseFactory.getResponse(
         appointmentService.appointmentRoomSummery(departmentId)

@@ -54,8 +54,8 @@ public class FavoriteMedicationController {
     }
   }
 
-  @DeleteMapping("/{referenceId}")
-  public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("referenceId") String referenceId) {
+  @DeleteMapping()
+  public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("referenceId") String referenceId) {
     try {
       if (Objects.nonNull(referenceId)) {
         favoriteMedicationService.deleteFavoriteMedicationAndDose(referenceId);

@@ -17,7 +17,7 @@ import javax.validation.Valid;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/prescription-template", produces = {"application/json"})
+@RequestMapping(path = "/prescription-template")
 @RequiredArgsConstructor
 @Slf4j
 public class PrescriptionTemplateController {
@@ -38,8 +38,10 @@ public class PrescriptionTemplateController {
     }
   }
 
-  @PutMapping("/{id}")
-  public ResponseEntity<ApiResponse<PrescriptionTemplateDto>> update(@PathVariable("id") String id, @Valid @RequestBody PrescriptionTemplateDto prescriptionTemplateDto) {
+  @PutMapping()
+  public ResponseEntity<ApiResponse<PrescriptionTemplateDto>> update(
+    @RequestParam("id") String id,
+    @Valid @RequestBody PrescriptionTemplateDto prescriptionTemplateDto) {
     try {
       return responseFactory.updateResponse("Successfully Updated", prescriptionTemplateService.updatePrescriptionTemplateById(id, prescriptionTemplateDto));
     } catch (NotFoundException e) {
@@ -52,8 +54,8 @@ public class PrescriptionTemplateController {
     }
   }
 
-  @DeleteMapping("/{id}")
-  public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
+  @DeleteMapping()
+  public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
     try {
       prescriptionTemplateService.disablePrescriptionTemplate(id);
       return responseFactory.deleteResponse();
@@ -66,18 +68,6 @@ public class PrescriptionTemplateController {
     }
   }
 
-  @GetMapping("/{id}")
-  public ResponseEntity<ApiResponse<PrescriptionTemplateDto>> getById(@PathVariable("id") String id) {
-    try {
-      return responseFactory.getResponse(prescriptionTemplateService.getPrescriptionTemplateById(id));
-    } catch (NotFoundException e) {
-      log.warn("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in getting prescription template by id {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
-  }
 
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<PrescriptionTemplateDto>>> searchPrescriptionTemplate(
@@ -88,7 +78,6 @@ public class PrescriptionTemplateController {
       } else {
         return responseFactory.getResponse(prescriptionTemplateService.searchPrescriptionTemplateList(searchDto));
       }
-
     } catch (Exception e) {
       log.error("Error in getting all prescription template {}", e.getMessage());
       return responseFactory.errorResponse("Error");
