@@ -39,8 +39,8 @@ public class PrescriptionMedicationTransform {
         .replaceMedicineName(medicationDto.getReplaceMedicineName())
         .replaceMedicineGivenBy(medicationDto.getReplaceMedicineGivenBy())
         .build();
-    if (Objects.nonNull(medicationDto.getEnabled()) && medicationDto.getEnabled().equals(false)) {
-      prescriptionMedication.setEnabled(false);
+    if (Objects.nonNull(medicationDto.getEnabled())) {
+      prescriptionMedication.setEnabled(medicationDto.getEnabled());
     }
     return prescriptionMedication;
   }
