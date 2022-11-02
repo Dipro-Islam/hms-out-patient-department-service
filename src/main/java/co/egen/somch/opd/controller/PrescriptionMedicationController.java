@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/prescription-medication", produces = {"application/json"})
+@RequestMapping(path = "/prescription-medication")
 @RequiredArgsConstructor
 @Slf4j
 public class PrescriptionMedicationController {
@@ -41,22 +41,6 @@ public class PrescriptionMedicationController {
             return responseFactory.errorResponse("Error");
         }
     }
-
-//    @GetMapping("/quantity/{id}")
-//    @PreAuthorize("hasAnyRole('system-admin')")
-//    public ResponseEntity<ApiResponse<List<PrescriptionMedicationQuantityDto>>> qid(
-//                  @PathVariable("id") String prescriptionId) {
-//        try {
-//            return responseFactory.getResponse(prescriptionMedicationService
-//            .getPrescriptionMedicationQuantityByPrescriptionId(prescriptionId));
-//        } catch (NotFoundException e) {
-//            log.warn("{}", e.getMessage());
-//            return responseFactory.notFound(e.getMessage());
-//        } catch (Exception e) {
-//            log.error("Error in getting prescription by id {}", e.getMessage());
-//            return responseFactory.errorResponse("Error");
-//        }
-//    }
 
     @PutMapping("/replace-quantity")
     @PreAuthorize("hasAnyRole('system-admin')")

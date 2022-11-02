@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/prescription-medication-dose", produces = {"application/json"})
+@RequestMapping(path = "/prescription-medication-dose")
 @RequiredArgsConstructor
 @Slf4j
 public class PrescriptionMedicationDoseController {

@@ -26,7 +26,7 @@ public class PrescriptionController {
 
   @PostMapping()
   public ResponseEntity<ApiResponse<PrescriptionDto>> save(
-      @Valid @RequestBody PrescriptionDto prescriptionDto) {
+    @Valid @RequestBody PrescriptionDto prescriptionDto) {
     try {
       return responseFactory.saveResponse("prescription save success",
         prescriptionService.savePrescription(prescriptionDto));
@@ -56,8 +56,8 @@ public class PrescriptionController {
     }
   }
 
-  @DeleteMapping("/{id}")
-  public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
+  @DeleteMapping()
+  public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
     try {
       prescriptionService.disablePrescription(id);
       return responseFactory.deleteResponse();
@@ -66,19 +66,6 @@ public class PrescriptionController {
       return responseFactory.notFound(e.getMessage());
     } catch (Exception e) {
       log.error("Error in prescription {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
-  }
-
-  @GetMapping("/{id}")
-  public ResponseEntity<ApiResponse<PrescriptionDto>> getById(@PathVariable("id") String id) {
-    try {
-      return responseFactory.getResponse(prescriptionService.getPrescriptionById(id));
-    } catch (NotFoundException e) {
-      log.warn("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in getting prescription by id {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
@@ -92,7 +79,6 @@ public class PrescriptionController {
       } else {
         return responseFactory.getResponse(prescriptionService.searchPrescriptionList(searchDto));
       }
-
     } catch (Exception e) {
       log.error("Error in getting all prescription {}", e.getMessage());
       return responseFactory.errorResponse("Error");
@@ -121,7 +107,6 @@ public class PrescriptionController {
       } else {
         return responseFactory.getResponse(prescriptionService.searchPrescriptionEyeList(searchDto));
       }
-
     } catch (Exception e) {
       log.error("Error in getting all prescription with eye {}", e.getMessage());
       return responseFactory.errorResponse("Error");
@@ -153,7 +138,6 @@ public class PrescriptionController {
       } else {
         return responseFactory.getResponse(prescriptionService.searchPrescriptionDentalTreatmentPlanList(searchDto));
       }
-
     } catch (Exception e) {
       log.error("Error in getting all prescription with dental treatment plan {}", e.getMessage());
       return responseFactory.errorResponse("Error");
