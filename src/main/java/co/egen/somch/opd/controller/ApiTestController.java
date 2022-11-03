@@ -3,7 +3,9 @@ package co.egen.somch.opd.controller;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.opd.service.AppointmentService;
 import co.egen.somch.opd.service.TicketService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
@@ -14,15 +16,15 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping()
 @Slf4j
+@RequiredArgsConstructor
 public class ApiTestController {
 
   private final ApiResponseEntityFactory responseFactory;
   private final TicketService ticketService;
 
-  public ApiTestController(ApiResponseEntityFactory responseFactory, TicketService ticketService) {
-    this.responseFactory = responseFactory;
-    this.ticketService = ticketService;
-  }
+  private final AppointmentService appointmentService;
+
+
 
   @Value("${spring.profiles.active}")
   private String profile;
@@ -69,6 +71,24 @@ public class ApiTestController {
     } catch (Exception e) {
       log.error("Error in save ticket {}", e.getMessage());
       return responseFactory.errorResponse("Error");
+    }
+  }
+
+
+
+  //todo need to remove the endpoint. use it with caution. do not use it on production.
+  @GetMapping("/updateAllAppointmentDateToToday")
+  public ResponseEntity<ApiResponse<Object>> updateAllAppointmentDateToToday() {
+    try {
+      appointmentService.updateAllAppointmentDateToToday();
+      return responseFactory.updateResponse("Successfully Updated");
+    } catch (NotFoundException e) {
+      log.warn("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in updating appointment {}", e.getMessage());
+      return responseFactory.errorResponse("Failed to Update. Please try again.");
     }
   }
 }

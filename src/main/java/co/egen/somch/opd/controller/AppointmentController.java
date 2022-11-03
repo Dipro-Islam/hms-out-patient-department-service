@@ -117,20 +117,6 @@ public class AppointmentController {
     }
   }
 
-/*    @PostMapping("/search-appointed-patient")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> searchAppointedPatient(@Valid @RequestBody AppointmentSearchDto searchDto) {
-        try {
-            return responseFactory.getResponse(appointmentService.searchAppointedPatient(searchDto));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in save appointment {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }*/
-
 
   @PostMapping("/download-department-serial-slip")
   public ResponseEntity<?> getDepartmentSerialSlip(@RequestBody AppointmentSearchDto searchDto) {
@@ -147,24 +133,6 @@ public class AppointmentController {
     } catch (Exception e) {
       log.error("Error in department serial slip {}", e.getMessage());
       return responseFactory.errorResponse("Error");
-    }
-  }
-
-
-  //todo need to remove the endpoint. use it with caution. do not use it on production.
-  @GetMapping("/updateAllAppointmentDateToToday")
-  public ResponseEntity<ApiResponse<Object>> updateAllAppointmentDateToToday() {
-    try {
-
-      appointmentService.updateAllAppointmentDateToToday();
-      return responseFactory.updateResponse("Successfully Updated");
-    } catch (NotFoundException e) {
-      log.warn("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in updating appointment {}", e.getMessage());
-      return responseFactory.errorResponse("Failed to Update. Please try again.");
     }
   }
 

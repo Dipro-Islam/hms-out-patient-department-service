@@ -40,7 +40,6 @@ public class FavoriteController {
   }
 
   @PostMapping("/byEnumKeyList")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<List<FavoriteByLookupEnumResponse<FavoriteDto>>>> searchLookupDetailByEnumKeyList(
       @RequestBody FavoriteSearchDto searchDto) {
     try {
@@ -53,7 +52,6 @@ public class FavoriteController {
   }
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<FavoriteDto>>> searchFavorite(@RequestBody FavoriteSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
@@ -68,7 +66,6 @@ public class FavoriteController {
   }
 
   @DeleteMapping()
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
     try {
       favoriteService.disableFavorite(id);

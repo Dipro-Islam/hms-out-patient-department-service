@@ -30,7 +30,8 @@ public class ReferredPatientController {
   private final ReferredPatientService referredPatientService;
 
   @PostMapping()
-  public ResponseEntity<ApiResponse<ReferredPatientDto>> save(@Valid @RequestBody ReferredPatientDto referredPatientDto) {
+  public ResponseEntity<ApiResponse<ReferredPatientDto>> save(
+    @Valid @RequestBody ReferredPatientDto referredPatientDto) {
     try {
       return responseFactory.saveResponse("referred patient save success",
         referredPatientService.saveReferredPatient(referredPatientDto));

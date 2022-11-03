@@ -2,6 +2,8 @@ server:
   port: ${PORT:9015}
   servlet:
     context-path: /api/v1/opd
+  max-http-header-size: 2MB
+
 
 spring:
   main:
