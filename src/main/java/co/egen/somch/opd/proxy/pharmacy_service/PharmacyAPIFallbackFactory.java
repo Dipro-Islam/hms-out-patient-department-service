@@ -1,9 +1,10 @@
 package co.egen.somch.opd.proxy.pharmacy_service;
 
+import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDto;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.proxy.pharmacy_service.PharmacyAPI;
-import co.egen.somch.opd.proxy.pharmacy_service.dto.*;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.openfeign.FallbackFactory;
 import org.springframework.data.domain.Page;
@@ -26,7 +27,7 @@ public class PharmacyAPIFallbackFactory implements FallbackFactory<PharmacyAPI> 
   public PharmacyAPI create(Throwable cause) {
     return new PharmacyAPI() {
       @Override
-      public ResponseEntity<ApiResponse<MedicineDeliveryDTO>> saveMedicineDelivery(MedicineDeliveryDTO medicineDeliveryDTO) {
+      public ResponseEntity<ApiResponse<MedicineDeliveryDto>> saveMedicineDelivery(MedicineDeliveryDto medicineDeliveryDto) {
         return responseFactory.errorResponse("MedicineDeliveryDTO of pharmacy_service ERROR");
       }
 

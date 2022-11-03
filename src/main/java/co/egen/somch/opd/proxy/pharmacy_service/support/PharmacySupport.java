@@ -1,11 +1,11 @@
 package co.egen.somch.opd.proxy.pharmacy_service.support;
 
 
+import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.opd.proxy.pharmacy_service.PharmacyAPI;
 
-import co.egen.somch.opd.proxy.pharmacy_service.dto.MedicineDeliveryDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 
@@ -20,8 +20,8 @@ public class PharmacySupport {
     this.pharmacyAPI = pharmacyAPI;
   }
 
-  public MedicineDeliveryDTO saveMedicineDelivery(MedicineDeliveryDTO medicineDeliveryDTO) {
-    ApiResponse<MedicineDeliveryDTO> apiRes = pharmacyAPI.saveMedicineDelivery(medicineDeliveryDTO).getBody();
+  public MedicineDeliveryDto saveMedicineDelivery(MedicineDeliveryDto medicineDeliveryDto) {
+    ApiResponse<MedicineDeliveryDto> apiRes = pharmacyAPI.saveMedicineDelivery(medicineDeliveryDto).getBody();
 
     return Optional.of(apiRes.getData())
       .orElseThrow(

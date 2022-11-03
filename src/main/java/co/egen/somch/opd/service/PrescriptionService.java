@@ -2,19 +2,20 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.ReferredPatientDto;
+import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDetailDto;
+import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDto;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.enums.opd_service.PrescriptionStatus;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import co.egen.somch.common.enums.opd_service.ReferredType;
+import co.egen.somch.common.enums.pharmacy_service.DeliveryStatusEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionMedicationSearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.entity.*;
-import co.egen.somch.opd.proxy.pharmacy_service.dto.MedicineDeliveryDTO;
-import co.egen.somch.opd.proxy.pharmacy_service.dto.MedicineDeliveryDetailDTO;
-import co.egen.somch.opd.proxy.pharmacy_service.enums.DeliveryStatusEnum;
+
 import co.egen.somch.opd.proxy.pharmacy_service.support.PharmacySupport;
 import co.egen.somch.opd.repository.PrescriptionRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
@@ -82,7 +83,7 @@ public class PrescriptionService {
     createPrescriptionChildren(prescription, prescriptionDto);
     appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
 
-    this.callMedicineDeliverySave(prescription);  //todo: need to refactor as event with kafka
+    this.callMedicineDeliverySave(prescription);
     if(!StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId())){
       this.referredPatientSave(prescription, prescriptionDto, ReferredType.Department);  //todo: need to refactor as event with kafka
     }
@@ -138,13 +139,21 @@ public class PrescriptionService {
         return treatment.getPrescriptionMedicationDtoList()
           .stream()
           .map(prescriptionMedicationDto -> {
-            return MedicineDeliveryDetailDTO.builder()
+            return MedicineDeliveryDetailDto.builder()
               .medicationType(treatment.getMedicationType())
               .prescriptionMedicationId(prescriptionMedicationDto.getId())
+              .packTypeKey(prescriptionMedicationDto.getPackTypeEnumKey())
+              .packTypeValue(prescriptionMedicationDto.getPackTypeValue())
               .inventoryItemId(prescriptionMedicationDto.getMedicineId())
               .inventoryItemName(prescriptionMedicationDto.getMedicineName())
               .genericId(prescriptionMedicationDto.getGenericId())
               .genericName(prescriptionMedicationDto.getGenericName())
+              //.dosageId()
+              //.dosageName()
+              //.numberOfDosage()
+              //.duration()
+              //.durationUnitId()
+              //.durationUnitName()
               .totalMedicineQuantity(prescriptionMedicationDto.getTotalMedicineQuantity())
               .medicationSequence(prescriptionMedicationDto.getMedicationSequence())
               .medicationReferenceId(prescriptionMedicationDto.getReferenceId())
@@ -156,17 +165,17 @@ public class PrescriptionService {
       .collect(Collectors.toList());
 
 
-    var medicineDeliveryDTO = MedicineDeliveryDTO.builder()
+    var medicineDeliveryDto = MedicineDeliveryDto.builder()
       .prescriptionId(prescription.getId())
       .prescriptionNcId(prescription.getPrescriptionNcId())
       .patientId(prescription.getPatientId())
       .patientNcId(prescription.getPatientRegId())
       .patientName(prescription.getPatientName())
       .deliveryStatus(DeliveryStatusEnum.PENDING)
-      .medicineDeliveryDetailDTOList(medicineDeliveryDetailList)
+      .medicineDeliveryDetailDtoList(medicineDeliveryDetailList)
       .build();
 
-    pharmacySupport.saveMedicineDelivery(medicineDeliveryDTO);
+    pharmacySupport.saveMedicineDelivery(medicineDeliveryDto);
   }
 
   @Transactional
