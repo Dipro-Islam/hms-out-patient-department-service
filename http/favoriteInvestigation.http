@@ -1,5 +1,5 @@
 ### save
-POST http://localhost:9009/api/v1/opd/favorite-investigation
+POST http://localhost:9009/api/v1/opd/opdFavorite-investigation
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -18,7 +18,7 @@ Authorization: Bearer {{access_token}}
 
 
 ###
-POST http://localhost:9009/api/v1/opd/favorite-investigation/search
+POST http://localhost:9009/api/v1/opd/opdFavorite-investigation/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 

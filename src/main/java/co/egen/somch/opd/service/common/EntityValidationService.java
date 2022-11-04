@@ -15,14 +15,14 @@ public class EntityValidationService {
   private final AppointmentRepository appointmentRepository;
   private final OpdLookupDetailRepository lookupDetailRepository;
   private final DoctorRoomLogRepository doctorRoomLogRepository;
-  private final FavoriteRepository favoriteSetupRepository;
+  private final OpdFavoriteRepository favoriteSetupRepository;
   private final OpdLookupDetailDepartmentRepository opdLookupDetailDepartmentRepository;
   private final PatientAllergyRepository patientAllergyRepository;
   private final PatientVitalRepository patientVitalRepository;
   private final PrescriptionRepository prescriptionRepository;
   private final PrescriptionEyeRepository prescriptionEyeRepository;
   private final PrescriptionTemplateRepository prescriptionTemplateRepository;
-  private final FavoriteRepository favoriteRepository;
+  private final OpdFavoriteRepository opdFavoriteRepository;
   private final FavoriteInvestigationRepository favoriteInvestigationRepository;
   private final FavoriteDoseRepository favoriteDoseRepository;
   private final FavoriteMedicationRepository favoriteMedicationRepository;
@@ -62,7 +62,7 @@ public class EntityValidationService {
             .format("DoctorRoomLog not found with id: [%s]", id)));
   }
 
-  public Favorite validateFavoriteSetup(String id) {
+  public OpdFavorite validateFavoriteSetup(String id) {
     Objects.requireNonNull(id);
     return favoriteSetupRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
@@ -111,11 +111,11 @@ public class EntityValidationService {
             .format("TemplateSetup not found with id: [%s]", id)));
   }
 
-  public Favorite validateFavorite(String id) {
+  public OpdFavorite validateFavorite(String id) {
     Objects.requireNonNull(id);
-    return favoriteRepository.findById(id)
+    return opdFavoriteRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
-            .format("Favorite not found with id: [%s]", id)));
+            .format("OpdFavorite not found with id: [%s]", id)));
   }
 
   public FavoriteInvestigation validateFavoriteInvestigation(String id) {

@@ -24,12 +24,12 @@ public class PrescriptionAdvicePredicateService {
     if (!StringUtils.isEmpty(searchDto.getAdmissionId())) {
       builder.and(prescriptionAdvice.admissionId.eq(searchDto.getAdmissionId()));
     }
-    if (!StringUtils.isEmpty(searchDto.getAdviceId())) {
+   /* if (!StringUtils.isEmpty(searchDto.getAdviceId())) {
       builder.and(prescriptionAdvice.adviceId.eq(searchDto.getAdviceId()));
     }
     if (!StringUtils.isEmpty(searchDto.getAdviceName())) {
       builder.and(prescriptionAdvice.adviceName.containsIgnoreCase(searchDto.getAdviceName()));
-    }
+    }*/
     if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
       builder.and(prescriptionAdvice.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
     }

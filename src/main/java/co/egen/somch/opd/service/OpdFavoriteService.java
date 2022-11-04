@@ -1,12 +1,12 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.dto.opd_service.FavoriteDto;
+import co.egen.somch.common.dto.opd_service.OpdFavoriteDto;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.FavoriteSearchDto;
 import co.egen.somch.opd.controller.response_dto.FavoriteByLookupEnumResponse;
-import co.egen.somch.opd.entity.Favorite;
-import co.egen.somch.opd.entity.QFavorite;
-import co.egen.somch.opd.repository.FavoriteRepository;
+import co.egen.somch.opd.entity.OpdFavorite;
+import co.egen.somch.opd.entity.QOpdFavorite;
+import co.egen.somch.opd.repository.OpdFavoriteRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.FavoriteSortKey;
 import com.querydsl.core.types.Predicate;
@@ -28,67 +28,68 @@ import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.common.utill.PageSortUtil.getSort;
-import static co.egen.somch.opd.service.predicate.FavoritePredicateService.getFavoritePredicate;
-import static co.egen.somch.opd.service.transform.FavoriteTransform.*;
+import static co.egen.somch.opd.service.predicate.OpdFavoritePredicateService.getFavoritePredicate;
+import static co.egen.somch.opd.service.transform.OpdFavoriteTransform.*;
 
 @Service
 @AllArgsConstructor
-public class FavoriteService {
+public class OpdFavoriteService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
-  private final FavoriteRepository favoriteRepository;
+  private final OpdFavoriteRepository opdFavoriteRepository;
   private final CurrentEmployeeProvider currentEmployeeProvider;
 
   @Transactional
-  public FavoriteDto saveFavorite(FavoriteDto favoriteDto) {
-    Favorite favorite = mapFavorite(favoriteDto);
-    favorite.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
-    return mapFavoriteDto(favoriteRepository.save(favorite));
+  public OpdFavoriteDto saveFavorite(OpdFavoriteDto opdFavoriteDto) {
+    OpdFavorite opdFavorite = mapFavorite(opdFavoriteDto);
+    opdFavorite.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
+    return mapFavoriteDto(opdFavoriteRepository.save(opdFavorite));
   }
 
-  public List<FavoriteByLookupEnumResponse<FavoriteDto>> getFavoriteListByEnumKeyListAndSearch(FavoriteSearchDto searchDto) {
+  public List<FavoriteByLookupEnumResponse<OpdFavoriteDto>> getFavoriteListByEnumKeyListAndSearch(
+    FavoriteSearchDto searchDto) {
     Predicate predicate = getFavoritePredicate(searchDto);
-    List<Favorite> favoriteList = getFavorites(searchDto, predicate);
+    List<OpdFavorite> opdFavoriteList = getFavorites(searchDto, predicate);
     return searchDto.getFavoriteEnumTypeList()
         .stream()
-        .map(key -> mapToFavoriteByLookupEnumResponse(key, favoriteList))
+        .map(key -> mapToFavoriteByLookupEnumResponse(key, opdFavoriteList))
         .collect(Collectors.toList());
   }
 
-  public Page<FavoriteDto> searchFavoriteList(FavoriteSearchDto searchDto) {
+  public Page<OpdFavoriteDto> searchFavoriteList(FavoriteSearchDto searchDto) {
     //todo need to update
     searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
     Predicate predicate = getFavoritePredicate(searchDto);
-    List<Favorite> favoriteList = getFavorites(searchDto, predicate);
-    List<FavoriteDto> resultList = favoriteList.stream()
+    List<OpdFavorite> opdFavoriteList = getFavorites(searchDto, predicate);
+    List<OpdFavoriteDto> resultList = opdFavoriteList.stream()
         .map(favorite -> mapFavoriteDto(favorite))
         .collect(Collectors.toList());
     return new PageImpl<>(resultList);
   }
 
-  public Page<FavoriteDto> searchFavoritePage(FavoriteSearchDto searchDto) {
+  public Page<OpdFavoriteDto> searchFavoritePage(FavoriteSearchDto searchDto) {
     //todo need to update
     searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
     Predicate predicate = getFavoritePredicate(searchDto);
     Pageable pageable = getPageable(searchDto, FavoriteSortKey.sortKeyMap);
-    final QFavorite qFavorite = QFavorite.favorite;
-    final JPAQuery<Favorite> query = new JPAQuery<>(entityManager);
-    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Favorite.class));
+    final QOpdFavorite qFavorite = QOpdFavorite.opdFavorite;
+    final JPAQuery<OpdFavorite> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(OpdFavorite.class));
 
-    List<Favorite> favoriteList = querydsl.applySorting(pageable.getSort(), query).from(qFavorite)
+    List<OpdFavorite> opdFavoriteList = querydsl.applySorting(pageable.getSort(), query).from(qFavorite)
         .where(predicate)
         .fetch();
-    List<FavoriteDto> resultList = favoriteList.stream()
+    List<OpdFavoriteDto> resultList = opdFavoriteList.stream()
         .map(favorite -> mapFavoriteDto(favorite))
         .collect(Collectors.toList());
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
-  private List<Favorite> getFavorites(FavoriteSearchDto searchDto, Predicate predicate) {
+  private List<OpdFavorite> getFavorites(FavoriteSearchDto searchDto, Predicate predicate) {
     Sort sort = getSort(searchDto, FavoriteSortKey.sortKeyMap);
-    final QFavorite qFavorite = QFavorite.favorite;
-    final JPAQuery<Favorite> query = new JPAQuery<>(entityManager);
-    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Favorite.class));
+    final QOpdFavorite qFavorite = QOpdFavorite.opdFavorite;
+    final JPAQuery<OpdFavorite> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(OpdFavorite.class));
     return querydsl.applySorting(sort, query).from(qFavorite)
         .where(predicate)
         .fetch();
@@ -96,9 +97,9 @@ public class FavoriteService {
 
   @Transactional
   public void disableFavorite(String id) {
-    Favorite favorite = entityValidationService.validateFavorite(id);
-    if (Objects.nonNull(favorite)) {
-      favorite.setEnabled(false);
+    OpdFavorite opdFavorite = entityValidationService.validateFavorite(id);
+    if (Objects.nonNull(opdFavorite)) {
+      opdFavorite.setEnabled(false);
     }
   }
 }

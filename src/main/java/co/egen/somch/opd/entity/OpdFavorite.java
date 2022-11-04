@@ -16,30 +16,31 @@ import javax.persistence.*;
 @AllArgsConstructor
 @Builder
 @Accessors(chain = true)
-public class Favorite extends Auditable {
+public class OpdFavorite extends Auditable {
 	
 	@Id
 	@GeneratedValue(generator = "uuid")
 	@GenericGenerator(name = "uuid", strategy = "uuid2")
 	private String id;
-	
-	@Column(name = "favourite_item_id")
-	private String favouriteItemId; //lookup
-	
-	@Column(name = "favourite_item_name")
-	private String favouriteItemName;//lookup
 
-	@Column(name = "opd_lookup_detail_nc_id")
-	private String opdLookupDetailNcId; //lookupDetail
+	private String userInput;
+
+	private String opdLookupDetailId;
+	private String opdLookupDetailName;
+	private String opdLookupDetailNcId;
+
+	@Column(name = "favorite_type", nullable = false)
+	@Enumerated(EnumType.STRING)
+	private FavoriteType favoriteType;
 
 	@Column(name = "duration")
 	private Integer duration;
 	
 	@Column(name = "duration_unit_id")
-	private String durationUnitId; //lookup
+	private String durationUnitId;  //from lookup detail
 	
 	@Column(name = "duration_unit_name")
-	private String durationUnitName; //lookup
+	private String durationUnitName; //from lookup detail
 	
 	@Column(name = "doctor_id")
 	private String doctorId;
@@ -49,9 +50,6 @@ public class Favorite extends Auditable {
 	
 	@Column(name = "department_name")
 	private String departmentName;
-	
-	@Column(name = "favorite_type", nullable = false)
-	@Enumerated(EnumType.STRING)
-	private FavoriteType favoriteType;
+
 	
 }

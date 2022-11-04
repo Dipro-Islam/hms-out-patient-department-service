@@ -34,12 +34,12 @@ public class PrescriptionChiefComplaintPredicateService {
     if (!CollectionUtils.isEmpty(searchDto.getPatientRegIdList())) {
       builder.and(chiefComplaint.prescription.patientRegId.in(searchDto.getPatientRegIdList()));
     }
-    if (!StringUtils.isEmpty(searchDto.getChiefComplaintId())) {
+   /* if (!StringUtils.isEmpty(searchDto.getChiefComplaintId())) {
       builder.and(chiefComplaint.chiefComplaintId.eq(searchDto.getChiefComplaintId()));
     }
     if (!StringUtils.isEmpty(searchDto.getChiefComplaint())) {
       builder.and(chiefComplaint.chiefComplaint.containsIgnoreCase(searchDto.getChiefComplaint()));
-    }
+    }*/
     if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
       builder.and(chiefComplaint.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
     }

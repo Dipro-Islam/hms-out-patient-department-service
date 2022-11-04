@@ -122,8 +122,10 @@ public class PrescriptionReportService {
         params.put("prescriptionId", prescriptionDto.getPrescriptionNcId());
         params.put("visitDateTime", DateUtility.getStringFromDateTime(prescriptionDto.getPrescriptionDate(), "dd/MM/yyyy hh:mm a"));
 
-        params.put("adviceList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAdviceDtoList().stream()
-                .map(prescriptionAdviceDto -> prescriptionAdviceDto.setAdviceName(capitalizeSentenceCase(prescriptionAdviceDto.getAdviceName()))).collect(Collectors.toList())));
+        /*params.put("adviceList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAdviceDtoList().stream()
+                .map(prescriptionAdviceDto -> prescriptionAdviceDto.setAdviceName(capitalizeSentenceCase(prescriptionAdviceDto.getAdviceName())))
+          .collect(Collectors.toList())));*/
+
         List<VitalResponse> vitalResponseList = new ArrayList<>();
         Optional.ofNullable(getVitalFormattedText(prescriptionDto.getPrescriptionVitalDtoList()))
                 .ifPresent(itm -> {
@@ -135,7 +137,7 @@ public class PrescriptionReportService {
 
         params.put("allergyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAllergyDtoList()));
 
-        params.put("chiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList().stream()
+        /*params.put("chiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList().stream()
                 .map(prescriptionChiefComplaintDto -> {
                     prescriptionChiefComplaintDto.setChiefComplaint(capitalizeSentenceCase(prescriptionChiefComplaintDto.getChiefComplaint()));
                     if (Objects.nonNull(prescriptionChiefComplaintDto.getDuration())) {
@@ -144,7 +146,7 @@ public class PrescriptionReportService {
                         prescriptionChiefComplaintDto.setDurationUnitName("");
                     }
                     return prescriptionChiefComplaintDto;
-                }).collect(Collectors.toList())));
+                }).collect(Collectors.toList())));*/
 
         params.put("chronicDiseaseList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChronicDiseaseDtoList().stream()
                 .map(prescriptionChronicDiseaseDto -> {

@@ -518,7 +518,7 @@ CREATE TABLE public.opd_patient_allergies ( /* can we change table name as opd_p
 CREATE TABLE public.opd_setup_favorite (
        id uuid NOT NULL,
        opd_favorite_name varchar(50) NULL, /* what does it means */
-       department_id uuid NULL, /* why it is in favorite */
+       department_id uuid NULL, /* why it is in opdFavorite */
        doctor_id uuid NULL,
        favourite_item_id uuid NULL, /* what does it means */
        favourite_value varchar(500) NULL, /* what does it means */
@@ -531,8 +531,8 @@ CREATE TABLE public.opd_setup_favorite (
        item_quantity float8  NULL,
        strength varchar(500) NULL,
        brand_name_unique_id varchar(500) NULL,
-       lookup_id uuid NULL, /* why it is in favorite */
-       department_status int4 NULL, /* why it is in favorite */
+       lookup_id uuid NULL, /* why it is in opdFavorite */
+       department_status int4 NULL, /* why it is in opdFavorite */
        generic_barcode varchar(200) NULL,
        enabled bool NULL,
        au_entry_by uuid NOT NULL,

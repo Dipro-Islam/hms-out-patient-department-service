@@ -13,10 +13,11 @@ import java.util.List;
 @NoArgsConstructor
 @Builder
 public class FavoriteSearchDto extends SearchDto {
+
   private String doctorId;
   private String departmentId;
-  private String favouriteItemName;
-  private String opdLookupDetailNcId; //lookupDetail
+
+  private String opdLookupDetailNcId;
   @NonNull
   private List<FavoriteType> favoriteEnumTypeList;
 }

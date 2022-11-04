@@ -1,16 +1,14 @@
 package co.egen.somch.opd.service.predicate;
 
 import co.egen.somch.opd.controller.request_dto.FavoriteSearchDto;
-import co.egen.somch.opd.entity.QFavorite;
+import co.egen.somch.opd.entity.QOpdFavorite;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.util.CollectionUtils;
 
-import java.util.Objects;
-
-public class FavoritePredicateService {
-  private static final QFavorite favorite = QFavorite.favorite;
+public class OpdFavoritePredicateService {
+  private static final QOpdFavorite favorite = QOpdFavorite.opdFavorite;
 
   public static Predicate getFavoritePredicate(FavoriteSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
@@ -20,11 +18,11 @@ public class FavoritePredicateService {
     if (!StringUtils.isEmpty(searchDto.getDepartmentId())) {
       builder.and(favorite.departmentId.eq(searchDto.getDepartmentId()));
     }
-    if (!StringUtils.isEmpty(searchDto.getFavouriteItemName())) {
+    /*if (!StringUtils.isEmpty(searchDto.getFavouriteItemName())) {
       builder.and(favorite.favouriteItemName.likeIgnoreCase(
           "%" + searchDto.getFavouriteItemName().toLowerCase() + "%"
       ));
-    }
+    }*/
     if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
       builder.and(favorite.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
     }

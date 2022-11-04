@@ -1,0 +1,24 @@
+
+###
+POST http://localhost:9015/api/v1/opd/prescription-treatment/save
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page": 1,
+  "size": 1,
+  "prescriptionId":"f55a91d7-3b35-4cd5-942c-6f147946caa4"
+}
+
+
+###
+POST http://localhost:9015/api/v1/opd/prescription-treatment/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page": 1,
+  "size": 1,
+  "prescriptionId":"f55a91d7-3b35-4cd5-942c-6f147946caa4"
+}
+

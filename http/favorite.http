@@ -1,5 +1,5 @@
 ### save PAST_HISTORY
-POST http://localhost:9009/api/v1/opd/favorite
+POST http://localhost:9009/api/v1/opd/opdFavorite
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -15,7 +15,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ### save PAST_HISTORY
-POST http://localhost:9009/api/v1/opd/favorite
+POST http://localhost:9009/api/v1/opd/opdFavorite
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -27,7 +27,7 @@ Authorization: Bearer {{access_token}}
 
 
 ###
-POST http://localhost:9009/api/v1/opd/favorite/search
+POST http://localhost:9009/api/v1/opd/opdFavorite/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -36,7 +36,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ###
-POST http://localhost:9009/api/v1/opd/favorite/search
+POST http://localhost:9009/api/v1/opd/opdFavorite/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -45,7 +45,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ### without gateway
-POST http://localhost:9009/api/v1/opd/favorite/byEnumKeyList
+POST http://localhost:9009/api/v1/opd/opdFavorite/byEnumKeyList
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -55,7 +55,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ### without gateway
-POST http://localhost:9009/api/v1/opd/favorite/byEnumKeyList
+POST http://localhost:9009/api/v1/opd/opdFavorite/byEnumKeyList
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -65,7 +65,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ### without gateway
-POST http://localhost:9009/api/v1/opd/favorite/byEnumKeyList
+POST http://localhost:9009/api/v1/opd/opdFavorite/byEnumKeyList
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -75,7 +75,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ### without gateway
-POST http://localhost:9009/api/v1/opd/favorite/byEnumKeyList
+POST http://localhost:9009/api/v1/opd/opdFavorite/byEnumKeyList
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -86,7 +86,7 @@ Authorization: Bearer {{access_token}}
 
 
 ### save INVESTIGATION
-POST http://localhost:9009/api/v1/opd/favorite
+POST http://localhost:9009/api/v1/opd/opdFavorite
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -103,7 +103,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ### save DIAGNOSIS
-POST http://localhost:9009/api/v1/opd/favorite
+POST http://localhost:9009/api/v1/opd/opdFavorite
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -120,7 +120,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ### save
-POST http://localhost:9009/api/v1/opd/favorite
+POST http://localhost:9009/api/v1/opd/opdFavorite
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
