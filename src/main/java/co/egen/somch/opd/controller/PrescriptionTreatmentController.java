@@ -30,7 +30,6 @@ public class PrescriptionTreatmentController extends BadRequestHandler {
     @RequestBody List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList) {
     try {
         return responseFactory.getResponse(prescriptionTreatmentService.saveList( prescriptionTreatmentDtoList));
-
     } catch (Exception e) {
       log.error("Error in getting all prescription vital {}", e.getMessage());
       return responseFactory.errorResponse("Error");

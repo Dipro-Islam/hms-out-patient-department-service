@@ -24,7 +24,6 @@ public class OpdFavoriteTransform {
       .doctorId(opdFavorite.getDoctorId())
       .departmentId(opdFavorite.getDepartmentId())
       .departmentName(opdFavorite.getDepartmentName())
-
       .build();
   }
 
