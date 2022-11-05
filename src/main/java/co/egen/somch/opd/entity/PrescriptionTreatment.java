@@ -1,5 +1,6 @@
 package co.egen.somch.opd.entity;
 
+import co.egen.somch.common.enums.opd_service.MedicationType;
 import co.egen.somch.common.enums.pharmacy_service.PackTypeEnum;
 import lombok.*;
 import lombok.experimental.Accessors;
@@ -20,6 +21,18 @@ public class PrescriptionTreatment extends Auditable {
   @GeneratedValue(generator = "uuid")
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
+
+
+  @Column(name = "MedicationTypeKey")
+  @Enumerated(EnumType.STRING)
+  private MedicationType medicationTypeKey;    // MedicationType Key
+
+
+  @Column(name = "multi_Medication_Ref_Id")
+  private String multiMedicationRefId;    // reference id for multi medication
+
+  @Column(name = "multi_Dose_Ref_Id")
+  private String multiDoseRefId;     // reference id for multi dose
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "prescription_id")
@@ -121,12 +134,6 @@ public class PrescriptionTreatment extends Auditable {
 
   @Column(name = "continue_indicator")
   private Boolean continueIndicator;
-
-  @Column(name = "multi_Medication_Ref_Id")
-  private String multiMedicationRefId;    // reference id for multi medication
-
-  @Column(name = "multi_Dose_Ref_Id")
-  private String multiDoseRefId;     // reference id for multi dose
 
   @Column(name = "replace_medicine_id")
   private String replaceMedicineId;  //from pharmacy

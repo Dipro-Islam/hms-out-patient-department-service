@@ -16,6 +16,9 @@ public class PrescriptionTreatmentTransform {
 
     PrescriptionTreatmentDto prescriptionTreatmentDto = PrescriptionTreatmentDto.builder()
       .id(prescriptionTreatment.getId())
+      .medicationTypeKey(prescriptionTreatment.getMedicationTypeKey())
+      .multiMedicationRefId(prescriptionTreatment.getMultiMedicationRefId())
+      .multiDoseRefId(prescriptionTreatment.getMultiDoseRefId())
       .prescriptionId(prescriptionTreatment.getPrescriptionId())
       .prescriptionNcId(prescriptionTreatment.getPrescriptionNcId())
       .prescribedById(prescriptionTreatment.getPrescribedById())
@@ -50,14 +53,12 @@ public class PrescriptionTreatmentTransform {
       .medicineNote(prescriptionTreatment.getMedicineNote())
       .doseSequence(prescriptionTreatment.getDoseSequence())
       .continueIndicator(prescriptionTreatment.getContinueIndicator())
-      .multiMedicationRefId(prescriptionTreatment.getMultiMedicationRefId())
-      .multiDoseRefId(prescriptionTreatment.getMultiDoseRefId())
       .replaceMedicineId(prescriptionTreatment.getReplaceMedicineId())
       .replaceMedicineName(prescriptionTreatment.getReplaceMedicineName())
       .givenTotalMedicine(prescriptionTreatment.getGivenTotalMedicine())
       .givenTotalMedicineForReplace(prescriptionTreatment.getGivenTotalMedicineForReplace())
       .replaceMedicineGivenBy(prescriptionTreatment.getReplaceMedicineGivenBy())
-
+      .enabled(prescriptionTreatment.getEnabled())
       .build();
 
     return prescriptionTreatmentDto;
@@ -67,6 +68,10 @@ public class PrescriptionTreatmentTransform {
 
     PrescriptionTreatment prescriptionTreatment = PrescriptionTreatment.builder()
       .id(prescriptionTreatmentDto.getId())
+      .medicationTypeKey(prescriptionTreatmentDto.getMedicationTypeKey())
+      .multiMedicationRefId(prescriptionTreatmentDto.getMultiMedicationRefId())
+      .multiDoseRefId(prescriptionTreatmentDto.getMultiDoseRefId())
+
       .prescriptionId(prescriptionTreatmentDto.getPrescriptionId())
       .prescriptionNcId(prescriptionTreatmentDto.getPrescriptionNcId())
       .prescribedById(prescriptionTreatmentDto.getPrescribedById())
@@ -101,15 +106,15 @@ public class PrescriptionTreatmentTransform {
       .medicineNote(prescriptionTreatmentDto.getMedicineNote())
       .doseSequence(prescriptionTreatmentDto.getDoseSequence())
       .continueIndicator(prescriptionTreatmentDto.getContinueIndicator())
-      .multiMedicationRefId(prescriptionTreatmentDto.getMultiMedicationRefId())
-      .multiDoseRefId(prescriptionTreatmentDto.getMultiDoseRefId())
+
       .replaceMedicineId(prescriptionTreatmentDto.getReplaceMedicineId())
       .replaceMedicineName(prescriptionTreatmentDto.getReplaceMedicineName())
       .givenTotalMedicine(prescriptionTreatmentDto.getGivenTotalMedicine())
       .givenTotalMedicineForReplace(prescriptionTreatmentDto.getGivenTotalMedicineForReplace())
       .replaceMedicineGivenBy(prescriptionTreatmentDto.getReplaceMedicineGivenBy())
-
       .build();
+
+    prescriptionTreatment.setEnabled(prescriptionTreatmentDto.getEnabled());
 
     return prescriptionTreatment;
   }

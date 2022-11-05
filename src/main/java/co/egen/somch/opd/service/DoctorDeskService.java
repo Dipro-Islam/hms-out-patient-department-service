@@ -56,12 +56,10 @@ public class DoctorDeskService {
             .getBody().getData().getContent();
     }
 
-    public List<String> getRoomIdList(
-        List<EmployeeResourceWiseAccessDto> employeeResourceWiseAccessDtoList){
-        List<String> roomIdList = employeeResourceWiseAccessDtoList.stream()
-            .map(i -> i.getResourceId())
+    public List<String> getRoomIdList( List<EmployeeResourceWiseAccessDto> employeeResourceWiseAccessDtoList){
+        return employeeResourceWiseAccessDtoList.stream()
+            .map(EmployeeResourceWiseAccessDto::getResourceId)
             .collect(Collectors.toList());
-        return roomIdList;
     }
 
     public List<AppointmentDto> getAppointmentDtoListForToday(List<String> roomIdList){
@@ -105,8 +103,8 @@ public class DoctorDeskService {
 
         List<AppointmentDto> appointmentDtoListForToday = getAppointmentDtoListForToday(roomIdList);
 
-        List<DoctorDeskDepartmentResponse> doctorDeskDepartmentResponseList= departmentRoomProjectionList.stream()
-            .filter( distinctByKey(a -> a.getDepartmentId()) )
+        return departmentRoomProjectionList.stream()
+            .filter( distinctByKey(DepartmentRoomProjection::getDepartmentId) )
             //.peek(e-> e.getId())
             .map(e -> new DoctorDeskDepartmentResponse()
                 .setDepartmentId(e.getDepartmentId())
@@ -117,7 +115,6 @@ public class DoctorDeskService {
                     getDoctorDeskRoomResponseList(e.getDepartmentId(), departmentRoomProjectionList,appointmentDtoListForToday))
             )
             .collect( Collectors.toList() );
-        return doctorDeskDepartmentResponseList;
     }
 
     public List<DoctorDeskRoomResponse> getDoctorDeskRoomResponseList(
