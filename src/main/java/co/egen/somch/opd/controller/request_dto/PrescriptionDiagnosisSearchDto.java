@@ -17,12 +17,18 @@ import java.util.List;
 @NoArgsConstructor
 @Builder
 public class PrescriptionDiagnosisSearchDto extends SearchDto {
+
+  private String userInput;
+
+  private String opdLookupDetailId;
+  private String opdLookupDetailName;
+  private String opdLookupDetailNcId;
+
   private String prescriptionId;
   private String prescriptionNcId;
   private String admissionId;
-  private String diagnosisId; //lookup
-  private String diagnosis; //lookup
-  private String opdLookupDetailNcId; //lookupDetail
+
+
   private String patientId;
   private String patientRegId;
   private List<String> patientRegIdList;

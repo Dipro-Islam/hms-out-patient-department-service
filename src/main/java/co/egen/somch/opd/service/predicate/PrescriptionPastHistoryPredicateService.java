@@ -15,7 +15,22 @@ public class PrescriptionPastHistoryPredicateService {
   private static final QPrescriptionPastHistory pastHistory = QPrescriptionPastHistory.prescriptionPastHistory;
 
   public static Predicate getPrescriptionPastHistoryPredicate(PrescriptionPastHistorySearchDto searchDto) {
+
     BooleanBuilder builder = new BooleanBuilder();
+
+    if (!StringUtils.isEmpty(searchDto.getUserInput())) {
+      builder.and(pastHistory.userInput.eq(searchDto.getUserInput()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailId())) {
+      builder.and(pastHistory.opdLookupDetailId.eq(searchDto.getOpdLookupDetailId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailName())) {
+      builder.and(pastHistory.opdLookupDetailName.eq(searchDto.getOpdLookupDetailName()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
+      builder.and(pastHistory.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
+    }
+
     if (!StringUtils.isEmpty(searchDto.getPrescriptionId())) {
       builder.and(pastHistory.prescriptionId.eq(searchDto.getPrescriptionId()));
     }
@@ -34,12 +49,7 @@ public class PrescriptionPastHistoryPredicateService {
     if (!CollectionUtils.isEmpty(searchDto.getPatientRegIdList())) {
       builder.and(pastHistory.prescription.patientRegId.in(searchDto.getPatientRegIdList()));
     }
-    if (!StringUtils.isEmpty(searchDto.getPastHistoryId())) {
-      builder.and(pastHistory.pastHistoryId.eq(searchDto.getPastHistoryId()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getPastHistory())) {
-      builder.and(pastHistory.pastHistory.containsIgnoreCase(searchDto.getPastHistory()));
-    }
+
     if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
       builder.and(pastHistory.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
     }

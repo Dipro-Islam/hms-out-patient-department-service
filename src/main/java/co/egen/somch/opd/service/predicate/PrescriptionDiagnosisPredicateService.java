@@ -16,7 +16,23 @@ public class PrescriptionDiagnosisPredicateService {
   private static final QPrescriptionDiagnosis diagnosis = QPrescriptionDiagnosis.prescriptionDiagnosis;
 
   public static Predicate getPrescriptionDiagnosisPredicate(PrescriptionDiagnosisSearchDto searchDto) {
+
     BooleanBuilder builder = new BooleanBuilder();
+
+
+    if (!StringUtils.isEmpty(searchDto.getUserInput())) {
+      builder.and(diagnosis.userInput.eq(searchDto.getUserInput()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailId())) {
+      builder.and(diagnosis.opdLookupDetailId.eq(searchDto.getOpdLookupDetailId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailName())) {
+      builder.and(diagnosis.opdLookupDetailName.eq(searchDto.getOpdLookupDetailName()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
+      builder.and(diagnosis.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
+    }
+
     if (!StringUtils.isEmpty(searchDto.getPrescriptionId())) {
       builder.and(diagnosis.prescriptionId.eq(searchDto.getPrescriptionId()));
     }
@@ -26,11 +42,9 @@ public class PrescriptionDiagnosisPredicateService {
     if (!StringUtils.isEmpty(searchDto.getAdmissionId())) {
       builder.and(diagnosis.admissionId.eq(searchDto.getAdmissionId()));
     }
-    if (!StringUtils.isEmpty(searchDto.getDiagnosisId())) {
-      builder.and(diagnosis.diagnosisId.eq(searchDto.getDiagnosisId()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getDiagnosis())) {
-      builder.and(diagnosis.diagnosis.containsIgnoreCase(searchDto.getDiagnosis()));
+
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
+      builder.and(diagnosis.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
     }
     if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
       builder.and(diagnosis.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));

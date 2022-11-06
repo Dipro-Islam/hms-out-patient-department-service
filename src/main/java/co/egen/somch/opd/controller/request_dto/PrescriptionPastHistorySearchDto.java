@@ -14,15 +14,20 @@ import java.util.List;
 @NoArgsConstructor
 @Builder
 public class PrescriptionPastHistorySearchDto extends SearchDto {
+
+  private String userInput;
+
+  private String opdLookupDetailId;
+  private String opdLookupDetailName;
+  private String opdLookupDetailNcId;
+
   private String prescriptionId;
   private String prescriptionNcId;
   private String admissionId;
   private String patientId;
   private String patientRegId;
   private List<String> patientRegIdList;
-  private String pastHistoryId; //lookup
-  private String pastHistory; //lookup
-  private String opdLookupDetailNcId; //lookupDetail
+
   private Double duration;
   private String durationUnitId; //lookup
   private String durationUnitName; //lookup
