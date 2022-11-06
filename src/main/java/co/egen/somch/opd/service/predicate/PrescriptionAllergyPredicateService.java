@@ -15,10 +15,22 @@ public class PrescriptionAllergyPredicateService {
   private static final QPrescriptionAllergy prescriptionAllergy = QPrescriptionAllergy.prescriptionAllergy;
 
   public static Predicate getPrescriptionAllergyPredicate(PrescriptionAllergySearchDto searchDto) {
+
     BooleanBuilder builder = new BooleanBuilder();
     if (!StringUtils.isEmpty(searchDto.getPrescriptionId())) {
       builder.and(prescriptionAllergy.prescriptionId.eq(searchDto.getPrescriptionId()));
     }
+
+    if (!StringUtils.isEmpty(searchDto.getUserInput())) {
+      builder.and(prescriptionAllergy.userInput.eq(searchDto.getUserInput()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailId())) {
+      builder.and(prescriptionAllergy.opdLookupDetailId.eq(searchDto.getOpdLookupDetailId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailName())) {
+      builder.and(prescriptionAllergy.opdLookupDetailName.containsIgnoreCase(searchDto.getOpdLookupDetailName()));
+    }
+
     if (!StringUtils.isEmpty(searchDto.getPrescriptionNcId())) {
       builder.and(prescriptionAllergy.prescriptionNcId.eq(searchDto.getPrescriptionNcId()));
     }
@@ -46,12 +58,7 @@ public class PrescriptionAllergyPredicateService {
     if (!StringUtils.isEmpty(searchDto.getDoctorId())) {
       builder.and(prescriptionAllergy.doctorId.eq(searchDto.getDoctorId()));
     }
-    if (!StringUtils.isEmpty(searchDto.getAllergyId())) {
-      builder.and(prescriptionAllergy.allergyId.eq(searchDto.getAllergyId()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getAllergyName())) {
-      builder.and(prescriptionAllergy.allergyName.containsIgnoreCase(searchDto.getAllergyName()));
-    }
+
     if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
       builder.and(prescriptionAllergy.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
     }

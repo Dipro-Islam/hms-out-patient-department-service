@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import javax.persistence.Column;
 import java.time.LocalDate;
 
 @Getter
@@ -13,12 +14,16 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @Builder
 public class PrescriptionProcedureSearchDto extends SearchDto {
+
+  private String userInput;
+  private String opdLookupDetailId;
+  private String opdLookupDetailName;
+  private String opdLookupDetailNcId;
+
   private String prescriptionId;
   private String prescriptionNcId;
   private String admissionId;
-  private String procedureId; //lookup
-  private String procedureName; //lookup
-  private String opdLookupDetailNcId; //lookupDetail
+
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDate createdDateFrom;

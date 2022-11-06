@@ -14,7 +14,19 @@ public class PrescriptionProcedurePredicateService {
   private static final QPrescriptionProcedure procedure = QPrescriptionProcedure.prescriptionProcedure;
 
   public static Predicate getPrescriptionProcedurePredicate(PrescriptionProcedureSearchDto searchDto) {
+
     BooleanBuilder builder = new BooleanBuilder();
+
+    if (!StringUtils.isEmpty(searchDto.getUserInput())) {
+      builder.and(procedure.userInput.eq(searchDto.getUserInput()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailId())) {
+      builder.and(procedure.opdLookupDetailId.eq(searchDto.getOpdLookupDetailId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailName())) {
+      builder.and(procedure.opdLookupDetailName.containsIgnoreCase(searchDto.getOpdLookupDetailName()));
+    }
+
     if (!StringUtils.isEmpty(searchDto.getPrescriptionId())) {
       builder.and(procedure.prescriptionId.eq(searchDto.getPrescriptionId()));
     }
@@ -23,12 +35,6 @@ public class PrescriptionProcedurePredicateService {
     }
     if (!StringUtils.isEmpty(searchDto.getAdmissionId())) {
       builder.and(procedure.admissionId.eq(searchDto.getAdmissionId()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getProcedureId())) {
-      builder.and(procedure.procedureId.eq(searchDto.getProcedureId()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getProcedureName())) {
-      builder.and(procedure.procedureName.containsIgnoreCase(searchDto.getProcedureName()));
     }
     if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
       builder.and(procedure.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));

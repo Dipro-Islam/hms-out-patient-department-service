@@ -12,30 +12,34 @@ import java.util.stream.Collectors;
 public class PrescriptionChronicDiseaseTransform {
   public static List<PrescriptionChronicDisease> mapPrescriptionChronicDiseaseList(Prescription prescription, List<PrescriptionChronicDiseaseDto> prescriptionChronicDiseaseDtoList) {
     return prescriptionChronicDiseaseDtoList.stream()
-        .map(chronicDiseaseDto -> mapPrescriptionChronicDisease(prescription, chronicDiseaseDto))
-        .collect(Collectors.toList());
+      .map(chronicDiseaseDto -> mapPrescriptionChronicDisease(prescription, chronicDiseaseDto))
+      .collect(Collectors.toList());
   }
 
   public static PrescriptionChronicDisease mapPrescriptionChronicDisease(Prescription prescription, PrescriptionChronicDiseaseDto chronicDiseaseDto) {
     PrescriptionChronicDisease prescriptionChronicDisease = PrescriptionChronicDisease.builder()
-        .id(chronicDiseaseDto.getId())
-        .prescriptionId(prescription.getId())
-        .prescription(prescription)
-        .prescriptionNcId(prescription.getPrescriptionNcId())
-        .prescribedById(prescription.getPrescribedById())
-        .prescribedByName(prescription.getPrescribedByName())
-        .patientId(prescription.getPatientId())
-        .patientRegId(prescription.getPatientRegId())
-        .admissionId(chronicDiseaseDto.getAdmissionId())
-        .chronicDiseaseId(chronicDiseaseDto.getChronicDiseaseId())
-        .chronicDiseaseName(chronicDiseaseDto.getChronicDiseaseName())
-        .opdLookupDetailNcId(chronicDiseaseDto.getOpdLookupDetailNcId())
-        .chronicDiseaseSeverityId(chronicDiseaseDto.getChronicDiseaseSeverityId())
-        .chronicDiseaseSeverityName(chronicDiseaseDto.getChronicDiseaseSeverityName())
-        .duration(chronicDiseaseDto.getDuration())
-        .durationUnitId(chronicDiseaseDto.getDurationUnitId())
-        .durationUnitName(chronicDiseaseDto.getDurationUnitName())
-        .build();
+      .id(chronicDiseaseDto.getId())
+
+      .userInput(chronicDiseaseDto.getUserInput())
+      .opdLookupDetailId(chronicDiseaseDto.getOpdLookupDetailId())
+      .opdLookupDetailName(chronicDiseaseDto.getOpdLookupDetailName())
+      .opdLookupDetailNcId(chronicDiseaseDto.getOpdLookupDetailNcId())
+
+      .prescriptionId(prescription.getId())
+      .prescription(prescription)
+      .prescriptionNcId(prescription.getPrescriptionNcId())
+      .prescribedById(prescription.getPrescribedById())
+      .prescribedByName(prescription.getPrescribedByName())
+      .patientId(prescription.getPatientId())
+      .patientRegId(prescription.getPatientRegId())
+      .admissionId(chronicDiseaseDto.getAdmissionId())
+      .opdLookupDetailNcId(chronicDiseaseDto.getOpdLookupDetailNcId())
+      .chronicDiseaseSeverityId(chronicDiseaseDto.getChronicDiseaseSeverityId())
+      .chronicDiseaseSeverityName(chronicDiseaseDto.getChronicDiseaseSeverityName())
+      .duration(chronicDiseaseDto.getDuration())
+      .durationUnitId(chronicDiseaseDto.getDurationUnitId())
+      .durationUnitName(chronicDiseaseDto.getDurationUnitName())
+      .build();
     if (Objects.nonNull(chronicDiseaseDto.getEnabled()) && chronicDiseaseDto.getEnabled() == false) {
       prescriptionChronicDisease.setEnabled(false);
     }
@@ -44,31 +48,35 @@ public class PrescriptionChronicDiseaseTransform {
 
   public static List<PrescriptionChronicDiseaseDto> mapPrescriptionChronicDiseaseDtoList(List<PrescriptionChronicDisease> prescriptionChronicDiseaseList) {
     return prescriptionChronicDiseaseList.stream()
-        .map(prescriptionChronicDisease -> mapPrescriptionChronicDiseaseDto(prescriptionChronicDisease))
-        .collect(Collectors.toList());
+      .map(prescriptionChronicDisease -> mapPrescriptionChronicDiseaseDto(prescriptionChronicDisease))
+      .collect(Collectors.toList());
   }
 
   public static PrescriptionChronicDiseaseDto mapPrescriptionChronicDiseaseDto(PrescriptionChronicDisease chronicDisease) {
     return PrescriptionChronicDiseaseDto.builder()
-        .id(chronicDisease.getId())
-        .prescriptionId(chronicDisease.getPrescriptionId())
+      .id(chronicDisease.getId())
+
+      .userInput(chronicDisease.getUserInput())
+      .opdLookupDetailId(chronicDisease.getOpdLookupDetailId())
+      .opdLookupDetailName(chronicDisease.getOpdLookupDetailName())
+      .opdLookupDetailNcId(chronicDisease.getOpdLookupDetailNcId())
+
+      .prescriptionId(chronicDisease.getPrescriptionId())
 //        .prescriptionDto(prescriptionDto)
-        .prescriptionNcId(chronicDisease.getPrescriptionNcId())
-        .prescribedById(chronicDisease.getPrescribedById())
-        .prescribedByName(chronicDisease.getPrescribedByName())
-        .patientId(chronicDisease.getPatientId())
-        .patientRegId(chronicDisease.getPatientRegId())
-        .admissionId(chronicDisease.getAdmissionId())
-        .chronicDiseaseId(chronicDisease.getChronicDiseaseId())
-        .chronicDiseaseName(chronicDisease.getChronicDiseaseName())
-        .opdLookupDetailNcId(chronicDisease.getOpdLookupDetailNcId())
-        .chronicDiseaseSeverityId(chronicDisease.getChronicDiseaseSeverityId())
-        .chronicDiseaseSeverityName(chronicDisease.getChronicDiseaseSeverityName())
-        .duration(chronicDisease.getDuration())
-        .durationUnitId(chronicDisease.getDurationUnitId())
-        .durationUnitName(chronicDisease.getDurationUnitName())
-        .createdDate(chronicDisease.getCreatedDate())
-        .lastModifiedDate(chronicDisease.getLastModifiedDate())
-        .build();
+      .prescriptionNcId(chronicDisease.getPrescriptionNcId())
+      .prescribedById(chronicDisease.getPrescribedById())
+      .prescribedByName(chronicDisease.getPrescribedByName())
+      .patientId(chronicDisease.getPatientId())
+      .patientRegId(chronicDisease.getPatientRegId())
+      .admissionId(chronicDisease.getAdmissionId())
+      .opdLookupDetailNcId(chronicDisease.getOpdLookupDetailNcId())
+      .chronicDiseaseSeverityId(chronicDisease.getChronicDiseaseSeverityId())
+      .chronicDiseaseSeverityName(chronicDisease.getChronicDiseaseSeverityName())
+      .duration(chronicDisease.getDuration())
+      .durationUnitId(chronicDisease.getDurationUnitId())
+      .durationUnitName(chronicDisease.getDurationUnitName())
+      .createdDate(chronicDisease.getCreatedDate())
+      .lastModifiedDate(chronicDisease.getLastModifiedDate())
+      .build();
   }
 }

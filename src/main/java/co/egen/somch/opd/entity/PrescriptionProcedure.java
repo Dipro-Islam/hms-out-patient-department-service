@@ -22,6 +22,11 @@ public class PrescriptionProcedure extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
+  private String userInput;
+  private String opdLookupDetailId;
+  private String opdLookupDetailName;
+  private String opdLookupDetailNcId;
+
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_procedure_prescription_id"))
   private Prescription prescription;
@@ -35,12 +40,4 @@ public class PrescriptionProcedure extends Auditable {
   @Column(name = "admission_id")
   private String admissionId;
 
-  @Column(name = "procedure_id")
-  private String procedureId; //lookup
-
-  @Column(name = "procedure_name")
-  private String procedureName; //lookup
-
-  @Column(name = "opd_lookup_detail_nc_id")
-  private String opdLookupDetailNcId; //lookupDetail
 }

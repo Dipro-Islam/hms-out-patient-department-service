@@ -16,9 +16,21 @@ public class PrescriptionChronicDiseasePredicateService {
 
   public static Predicate getPrescriptionChronicDiseasePredicate(PrescriptionChronicDiseaseSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
+
+    if (!StringUtils.isEmpty(searchDto.getUserInput())) {
+      builder.and(chronicDisease.userInput.eq(searchDto.getUserInput()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailId())) {
+      builder.and(chronicDisease.opdLookupDetailId.eq(searchDto.getOpdLookupDetailId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailName())) {
+      builder.and(chronicDisease.opdLookupDetailName.containsIgnoreCase(searchDto.getOpdLookupDetailName()));
+    }
+
     if (!StringUtils.isEmpty(searchDto.getPrescriptionId())) {
       builder.and(chronicDisease.prescriptionId.eq(searchDto.getPrescriptionId()));
     }
+
     if (!StringUtils.isEmpty(searchDto.getPrescriptionNcId())) {
       builder.and(chronicDisease.prescriptionNcId.eq(searchDto.getPrescriptionNcId()));
     }
@@ -40,12 +52,7 @@ public class PrescriptionChronicDiseasePredicateService {
     if (!StringUtils.isEmpty(searchDto.getAdmissionId())) {
       builder.and(chronicDisease.admissionId.eq(searchDto.getAdmissionId()));
     }
-    if (!StringUtils.isEmpty(searchDto.getChronicDiseaseId())) {
-      builder.and(chronicDisease.chronicDiseaseId.eq(searchDto.getChronicDiseaseId()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getChronicDiseaseName())) {
-      builder.and(chronicDisease.chronicDiseaseName.containsIgnoreCase(searchDto.getChronicDiseaseName()));
-    }
+
     if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailNcId())) {
       builder.and(chronicDisease.opdLookupDetailNcId.eq(searchDto.getOpdLookupDetailNcId()));
     }

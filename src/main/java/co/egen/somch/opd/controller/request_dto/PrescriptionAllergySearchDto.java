@@ -17,6 +17,12 @@ import java.util.List;
 @NoArgsConstructor
 @Builder
 public class PrescriptionAllergySearchDto extends SearchDto {
+
+  private String userInput;
+  private String opdLookupDetailId;
+  private String opdLookupDetailName;
+  private String opdLookupDetailNcId;
+
   private String prescriptionId;
   private String prescriptionNcId;
   private String prescribedById;
@@ -32,9 +38,7 @@ public class PrescriptionAllergySearchDto extends SearchDto {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate allergyDateTo;
   private String doctorId;
-  private String allergyId;
-  private String allergyName;
-  private String opdLookupDetailNcId; //lookupDetail
+
   private String allergySeverityId;
   private String allergySeverityName;
   @Enumerated(EnumType.STRING)
