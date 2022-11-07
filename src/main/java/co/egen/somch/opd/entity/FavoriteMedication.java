@@ -35,10 +35,10 @@ public class FavoriteMedication extends Auditable {
 
   @Column(name = "pack_type_key")
   @Enumerated(EnumType.STRING)
-  private PackTypeEnum packTypeKey;
+  private PackTypeEnum packTypeEnumKey;
 
   @Column(name = "pack_type_value")
-  private String packTypeValue;
+  private String packTypeEnumValue;
 
   @Column(name = "generic_Id")
   private String genericId;

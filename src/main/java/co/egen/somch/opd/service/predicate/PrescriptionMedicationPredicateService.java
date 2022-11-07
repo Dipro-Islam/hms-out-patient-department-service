@@ -41,10 +41,10 @@ public class PrescriptionMedicationPredicateService {
       builder.and(medication.patientRegId.in(searchDto.getPatientRegIdList()));
     }
     if (Objects.nonNull(searchDto.getPackTypeKey())) {
-      builder.and(medication.packTypeKey.eq(searchDto.getPackTypeKey()));
+      builder.and(medication.packTypeEnumKey.eq(searchDto.getPackTypeKey()));
     }
     if (!StringUtils.isEmpty(searchDto.getPackTypeValue())) {
-      builder.and(medication.packTypeValue.containsIgnoreCase(searchDto.getPackTypeValue()));
+      builder.and(medication.packTypeEnumValue.containsIgnoreCase(searchDto.getPackTypeValue()));
     }
     if (!StringUtils.isEmpty(searchDto.getGenericId())) {
       builder.and(medication.genericId.eq(searchDto.getGenericId()));
