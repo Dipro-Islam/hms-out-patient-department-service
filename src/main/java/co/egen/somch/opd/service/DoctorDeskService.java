@@ -85,28 +85,41 @@ public class DoctorDeskService {
     // getDoctorList(String roomId)
     public List<DoctorDeskDepartmentResponse> getDoctorDeskStatus(List<String> departmentTypeList) {
 
+        //fetching employee's roomIdList by CAN_PRESCRIBE_IN_ROOM access
         List<EmployeeResourceWiseAccessDto> employeeResourceWiseAccessDtoList = this.getEmployeeRoomListByCurrentEmployeeId(
           ResourceWiseAccessEnum.CAN_PRESCRIBE_IN_ROOM);
         List<String> roomIdList = this.getRoomIdList(employeeResourceWiseAccessDtoList);
 
+        //fetching DepartmentRoomProjection by roomIdList and department type
         DepartmentRoomSearchDto departmentRoomSearchDto= new DepartmentRoomSearchDto();
         departmentRoomSearchDto.setRoomIdList(roomIdList);
         departmentRoomSearchDto.setDepartmentTypeList(departmentTypeList);
         List<DepartmentRoomProjection> departmentRoomProjectionList =registrationAPI
             .searchDepartmentRoomProjectionList(departmentRoomSearchDto).getBody().getData().getContent();
 
+        //fetching today's appointment
         List<AppointmentDto> appointmentDtoListForToday = getAppointmentDtoListForToday(roomIdList);
 
+
+        //
         return departmentRoomProjectionList.stream()
             .filter( distinctByKey(DepartmentRoomProjection::getDepartmentId) )
             //.peek(e-> e.getId())
-            .map(e -> new DoctorDeskDepartmentResponse()
-                .setDepartmentId(e.getDepartmentId())
-                .setDepartmentName(e.getDepartmentName())
-                .setTotalPatientInDepartment(getTotalPatientInDepartment(e.getDepartmentId(),appointmentDtoListForToday))
-                .setTotalRoomInDepartment(getTotalRoomInDepartment(e.getDepartmentId(),departmentRoomProjectionList))
+            .map(drp -> new DoctorDeskDepartmentResponse()
+                .setDepartmentId(drp.getDepartmentId())
+                .setDepartmentName(drp.getDepartmentName())
+                .setOpd(drp.getOpd())
+                .setIpd(drp.getIpd())
+                .setDental(drp.getDental())
+                .setEye(drp.getEye())
+                .setEmergency(drp.getEmergency())
+                .setRadiology(drp.getRadiology())
+                .setPathology(drp.getPathology())
+                .setLaboratory(drp.getLaboratory())
+                .setTotalPatientInDepartment(getTotalPatientInDepartment(drp.getDepartmentId(),appointmentDtoListForToday))
+                .setTotalRoomInDepartment(getTotalRoomInDepartment(drp.getDepartmentId(),departmentRoomProjectionList))
                 .setDoctorDeskRoomResponseList(
-                    getDoctorDeskRoomResponseList(e.getDepartmentId(), departmentRoomProjectionList,appointmentDtoListForToday))
+                    getDoctorDeskRoomResponseList(drp.getDepartmentId(), departmentRoomProjectionList,appointmentDtoListForToday))
             )
             .collect( Collectors.toList() );
     }

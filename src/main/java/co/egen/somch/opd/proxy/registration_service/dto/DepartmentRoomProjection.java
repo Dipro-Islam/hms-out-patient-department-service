@@ -12,10 +12,23 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 @NoArgsConstructor
 public class DepartmentRoomProjection {
+
   private String id;
 
   private String departmentId;
   private String departmentName;
+
+  private Boolean opd;
+  private Boolean ipd;
+  private Boolean dental;
+  private Boolean eye;
+  private Boolean emergency;
+
+  private Boolean radiology;
+  private Boolean pathology;
+  private Boolean laboratory;
+
+  private Boolean defaultFlag;
 
   private String roomId;
   private String roomName;
@@ -26,25 +39,22 @@ public class DepartmentRoomProjection {
 
   @QueryProjection
   public DepartmentRoomProjection(String id, String departmentId, String departmentName,
-                                  String roomId, String roomName, String description,
-                                  Integer capacity, String size, String floorName) {
+                                  Boolean opd, Boolean ipd, Boolean dental, Boolean eye, Boolean emergency,
+                                  Boolean radiology, Boolean pathology, Boolean laboratory, Boolean defaultFlag,
+                                  String roomId, String roomName, String description, Integer capacity,
+                                  String size, String floorName) {
     this.id = id;
     this.departmentId = departmentId;
     this.departmentName = departmentName;
-    this.roomId = roomId;
-    this.roomName = roomName;
-    this.description = description;
-    this.capacity = capacity;
-    this.size = size;
-    this.floorName = floorName;
-  }
-
-  @QueryProjection
-  public DepartmentRoomProjection(String departmentId, String departmentName,
-                                  String roomId, String roomName, String description,
-                                  Integer capacity, String size, String floorName) {
-    this.departmentId = departmentId;
-    this.departmentName = departmentName;
+    this.opd = opd;
+    this.ipd = ipd;
+    this.dental = dental;
+    this.eye = eye;
+    this.emergency = emergency;
+    this.radiology = radiology;
+    this.pathology = pathology;
+    this.laboratory = laboratory;
+    this.defaultFlag = defaultFlag;
     this.roomId = roomId;
     this.roomName = roomName;
     this.description = description;

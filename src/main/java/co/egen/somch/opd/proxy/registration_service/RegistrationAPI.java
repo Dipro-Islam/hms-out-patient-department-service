@@ -14,7 +14,7 @@ import java.util.List;
 
 @FeignClient(name = "registration-service", fallbackFactory = RegistrationAPIFallbackFactory.class,
         configuration = FeignProxyConfig.class)
-public interface RegistrationAPI {
+public interface  RegistrationAPI {
 
     @PostMapping(OpdMicroServiceUsingFeignApi.RegistrationAPISearchPatientRegInfo)
     ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchPatientRegInfo(

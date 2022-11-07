@@ -18,6 +18,18 @@ public class DoctorDeskDepartmentResponse {
 	
 	private String departmentId;
 	private String departmentName;
+
+	private Boolean opd;
+	private Boolean ipd;
+	private Boolean dental;
+	private Boolean eye;
+	private Boolean emergency;
+
+	private Boolean radiology;
+	private Boolean pathology;
+	private Boolean laboratory;
+
+	private Boolean defaultFlag;
 	
 	private Integer totalPatientInDepartment;
 	private Integer totalRoomInDepartment;
