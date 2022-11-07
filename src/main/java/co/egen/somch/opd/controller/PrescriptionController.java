@@ -9,7 +9,9 @@ import co.egen.somch.opd.service.PrescriptionService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,12 +19,18 @@ import javax.validation.Valid;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/prescription", produces = {"application/json"})
+@RequestMapping(path = "/prescription")
 @RequiredArgsConstructor
 @Slf4j
 public class PrescriptionController {
   private final ApiResponseEntityFactory responseFactory;
   private final PrescriptionService prescriptionService;
+
+  @ExceptionHandler
+  @ResponseStatus(HttpStatus.BAD_REQUEST) public void handle(HttpMessageNotReadableException e) {
+    //throw new UserInformException("");
+    e.printStackTrace();
+  }
 
   @PostMapping()
   public ResponseEntity<ApiResponse<PrescriptionDto>> save(

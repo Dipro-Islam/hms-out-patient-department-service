@@ -23,15 +23,6 @@ public class RegistrationSupport {
         this.registrationAPI = registrationAPI;
     }
 
-    public String getRoomName(String roomId) {
-        ApiResponse<RoomDto> obj = registrationAPI.getRoomById(roomId).getBody();
-        return obj.getData() != null ? obj.getData().getName() : null;
-    }
-
-    public String getDepartmentName(String departmentId) {
-        ApiResponse<DepartmentDto> obj = registrationAPI.getDepartmentById(departmentId).getBody();
-        return obj.getData() != null ? obj.getData().getName() : null;
-    }
 
     public PatientRegInfoDto getPatientRegInfo(PatientRegistrationSearch patientRegistrationSearch) {
         ApiResponse<Page<PatientRegInfoDto>> apiRes =

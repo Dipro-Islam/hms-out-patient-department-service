@@ -36,23 +36,14 @@ public class DoctorDeskService {
     private final CurrentEmployeeProvider currentEmployeeProvider;
     private final AppointmentService appointmentService;
 
-    public List<EmployeeRoomProjection> getEmployeeRoomProjectionList(List<String> employeeIdList){
-        EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto = new EmployeeResourceAccessSearchDto()
-            .setEmployeeIdList(employeeIdList)
-            .setResourceEnum(ResourceEnum.ROOM)
-            .setResourceWiseAccessEnum(ResourceWiseAccessEnum.CAN_PRESCRIBE_IN_ROOM);
-        return registrationAPI.getEmployeeWiseRoom(employeeResourceAccessSearchDto)
-            .getBody().getData().getContent();
-    }
-
-    public List<EmployeeResourceWiseAccessDto> getEmployeeRoomListByCurrentEmployeeId(){
+    public List<EmployeeResourceWiseAccessDto> getEmployeeRoomListByCurrentEmployeeId(ResourceWiseAccessEnum resourceWiseAccessEnum){
         String currentDoctorId = currentEmployeeProvider.getCurrentEmployee().getId();
         //get room resource list by employee id and CAN_PRESCRIBE_IN_ROOM
         EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto = new EmployeeResourceAccessSearchDto()
             .setEmployeeId(currentDoctorId)
             .setResourceEnum(ResourceEnum.ROOM)
-            .setResourceWiseAccessEnum(ResourceWiseAccessEnum.CAN_PRESCRIBE_IN_ROOM);
-        return registrationAPI.searchEmployeeResourceAccess(employeeResourceAccessSearchDto)
+            .setResourceWiseAccessEnum(resourceWiseAccessEnum);
+        return registrationAPI.searchEmployeeWiseResourceAccess(employeeResourceAccessSearchDto)
             .getBody().getData().getContent();
     }
 
@@ -92,12 +83,15 @@ public class DoctorDeskService {
     // set Total Room In Department
     // set DoctorDeskRoomResponse  by departmentId, departmentRoomProjectionList, appointmentDtoList
     // getDoctorList(String roomId)
-    public List<DoctorDeskDepartmentResponse> getDoctorDeskStatus(String departmentName) {
-        List<EmployeeResourceWiseAccessDto> employeeResourceWiseAccessDtoList = this.getEmployeeRoomListByCurrentEmployeeId();
+    public List<DoctorDeskDepartmentResponse> getDoctorDeskStatus(List<String> departmentTypeList) {
+
+        List<EmployeeResourceWiseAccessDto> employeeResourceWiseAccessDtoList = this.getEmployeeRoomListByCurrentEmployeeId(
+          ResourceWiseAccessEnum.CAN_PRESCRIBE_IN_ROOM);
         List<String> roomIdList = this.getRoomIdList(employeeResourceWiseAccessDtoList);
 
         DepartmentRoomSearchDto departmentRoomSearchDto= new DepartmentRoomSearchDto();
         departmentRoomSearchDto.setRoomIdList(roomIdList);
+        departmentRoomSearchDto.setDepartmentTypeList(departmentTypeList);
         List<DepartmentRoomProjection> departmentRoomProjectionList =registrationAPI
             .searchDepartmentRoomProjectionList(departmentRoomSearchDto).getBody().getData().getContent();
 
@@ -140,15 +134,15 @@ public class DoctorDeskService {
             .setResourceEnum(ResourceEnum.ROOM)
             .setResourceWiseAccessEnum(ResourceWiseAccessEnum.CAN_PRESCRIBE_IN_ROOM);
 
-        List<EmployeeRoomProjection> employeeRoomProjectionList =
-            registrationAPI.getEmployeeWiseRoom(employeeResourceAccessSearchDto)
+        List<EmployeeResourceWiseAccessDto> employeeResourceWiseAccessDtoListForRoom =
+            registrationAPI.searchEmployeeWiseResourceAccess(employeeResourceAccessSearchDto)
             .getBody().getData().getContent();
 
-        return employeeRoomProjectionList.stream()
+        return employeeResourceWiseAccessDtoListForRoom.stream()
             .filter( distinctByKey(a -> a.getEmployeeId()) )
             .map(e -> new EmployeeDto()
             .setId(e.getEmployeeId())
-            .setFullName(e.getFullName())
+            //.setFullName(e.getFullName())
         ).collect(Collectors.toList());
 
     }

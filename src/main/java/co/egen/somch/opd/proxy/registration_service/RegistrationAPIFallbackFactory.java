@@ -2,6 +2,7 @@ package co.egen.somch.opd.proxy.registration_service;
 
 import co.egen.somch.common.dto.registration_service.*;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.proxy.registration_service.dto.*;
@@ -25,16 +26,9 @@ public class RegistrationAPIFallbackFactory implements FallbackFactory<Registrat
 
   @Override
   public RegistrationAPI create(Throwable cause) {
-    return new RegistrationAPI() {
-      @Override
-      public ResponseEntity<ApiResponse<RoomDto>> getRoomById(String id) {
-        return responseFactory.errorResponse("room of Registration-service ERROR");
-      }
 
-      @Override
-      public ResponseEntity<ApiResponse<DepartmentDto>> getDepartmentById(String id) {
-        return responseFactory.errorResponse("department of Registration-service ERROR");
-      }
+    return new RegistrationAPI() {
+
 
       @Override
       public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchPatientRegInfo(
@@ -49,16 +43,16 @@ public class RegistrationAPIFallbackFactory implements FallbackFactory<Registrat
         return responseFactory.errorResponse("EmployeeDepartment By CurrentEmployee of Registration-service  ERROR");
       }
 
-
       @Override
       public ResponseEntity<ApiResponse<EmployeeDto>> getEmployeeById(String id) {
         return responseFactory.errorResponse("Employee of registration-service ERROR");
       }
 
       @Override
-      public ResponseEntity<ApiResponse<Page<EmployeeResourceWiseAccessDto>>> searchEmployeeResourceAccess(
+      public ResponseEntity<ApiResponse<Page<EmployeeResourceWiseAccessDto>>> searchEmployeeWiseResourceAccess(
         EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto) {
-        return responseFactory.errorResponse("searchEmployeeResourceAccess of registration-service ERROR");
+        throw new UserInformException("error in search employee resource access");
+        //return responseFactory.errorResponse("searchEmployeeResourceAccess of registration-service ERROR");
       }
 
       @Override
@@ -66,10 +60,6 @@ public class RegistrationAPIFallbackFactory implements FallbackFactory<Registrat
         return responseFactory.errorResponse("searchDepartmentRoomProjectionList of registration-service ERROR");
       }
 
-      @Override
-      public ResponseEntity<ApiResponse<Page<EmployeeRoomProjection>>> getEmployeeWiseRoom(EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto) {
-        return responseFactory.errorResponse("getEmployeeWiseRoom of registration-service ERROR");
-      }
 
       @Override
       public ResponseEntity<ApiResponse<Page<EmployeeDto>>> searchEmployee(EmployeeSearchDto searchDto) {

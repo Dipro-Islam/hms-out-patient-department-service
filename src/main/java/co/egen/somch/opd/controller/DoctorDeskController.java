@@ -10,10 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
 import java.util.List;
@@ -27,11 +24,11 @@ public class DoctorDeskController {
     private final DoctorDeskService doctorDeskService;
     private final ApiResponseEntityFactory responseFactory;
     
-    @GetMapping
+    @PostMapping
     public ResponseEntity<ApiResponse<List<DoctorDeskDepartmentResponse>>> getDoctorDeskStatus(
-        @RequestParam(defaultValue = "") String departmentName) {
+        @RequestBody List<String> departmentTypeList) {
         try {
-            return responseFactory.getResponse(doctorDeskService.getDoctorDeskStatus(departmentName));
+            return responseFactory.getResponse(doctorDeskService.getDoctorDeskStatus(departmentTypeList));
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());

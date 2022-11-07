@@ -7,8 +7,10 @@ import java.util.List;
 @Data
 public class DepartmentRoomSearchDto {
 
-  private List<String> departmentIdLIst;
+  private List<String> departmentIdList;
   private List<String> roomIdList;
+
+  private List<String> departmentTypeList;
 
   private String searchTerm;
   private Integer page;
