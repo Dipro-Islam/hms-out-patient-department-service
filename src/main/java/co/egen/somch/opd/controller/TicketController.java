@@ -47,7 +47,7 @@ public class TicketController extends BadRequestHandler {
 
   @PutMapping()
   public ResponseEntity<ApiResponse<TicketResponse>> update(
-      @PathVariable("id") String id,
+      @RequestParam String id,
       @Valid @RequestBody TicketDto ticketDto) {
     try {
       return responseFactory.updateResponse("Successfully Updated",
