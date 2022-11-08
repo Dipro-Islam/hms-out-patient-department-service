@@ -29,7 +29,7 @@ public interface  RegistrationAPI {
 
     @PostMapping(OpdMicroServiceUsingFeignApi.RegistrationAPISearchEmployeeWiseResourceAccess)
     ResponseEntity<ApiResponse<Page<EmployeeResourceWiseAccessDto>>> searchEmployeeWiseResourceAccess(
-            @RequestBody EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto);
+            @RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto);
 
     @PostMapping(OpdMicroServiceUsingFeignApi.RegistrationAPISearchDepartmentRoomProjectionList)
     ResponseEntity<ApiResponse<Page<DepartmentRoomProjection>>> searchDepartmentRoomProjectionList(

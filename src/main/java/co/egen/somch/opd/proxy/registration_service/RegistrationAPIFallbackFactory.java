@@ -50,7 +50,7 @@ public class RegistrationAPIFallbackFactory implements FallbackFactory<Registrat
 
       @Override
       public ResponseEntity<ApiResponse<Page<EmployeeResourceWiseAccessDto>>> searchEmployeeWiseResourceAccess(
-        EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto) {
+        EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto) {
         throw new UserInformException("error in search employee resource access");
         //return responseFactory.errorResponse("searchEmployeeResourceAccess of registration-service ERROR");
       }

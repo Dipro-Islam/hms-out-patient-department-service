@@ -12,8 +12,7 @@ import co.egen.somch.opd.controller.response_dto.DoctorDeskRoomResponse;
 import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
 import co.egen.somch.opd.proxy.registration_service.dto.DepartmentRoomProjection;
 import co.egen.somch.opd.proxy.registration_service.dto.DepartmentRoomSearchDto;
-import co.egen.somch.opd.proxy.registration_service.dto.EmployeeResourceAccessSearchDto;
-import co.egen.somch.opd.proxy.registration_service.dto.EmployeeRoomProjection;
+import co.egen.somch.opd.proxy.registration_service.dto.EmployeeResourceWiseAccessSearchDto;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,11 +38,11 @@ public class DoctorDeskService {
     public List<EmployeeResourceWiseAccessDto> getEmployeeRoomListByCurrentEmployeeId(ResourceWiseAccessEnum resourceWiseAccessEnum){
         String currentDoctorId = currentEmployeeProvider.getCurrentEmployee().getId();
         //get room resource list by employee id and CAN_PRESCRIBE_IN_ROOM
-        EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto = new EmployeeResourceAccessSearchDto()
+        EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto = new EmployeeResourceWiseAccessSearchDto()
             .setEmployeeId(currentDoctorId)
-            .setResourceEnum(ResourceEnum.ROOM)
-            .setResourceWiseAccessEnum(resourceWiseAccessEnum);
-        return registrationAPI.searchEmployeeWiseResourceAccess(employeeResourceAccessSearchDto)
+            .setResourceEnumKey(ResourceEnum.ROOM)
+            .setResourceWiseAccessEnumKey(resourceWiseAccessEnum);
+        return registrationAPI.searchEmployeeWiseResourceAccess(employeeResourceWiseAccessSearchDto)
             .getBody().getData().getContent();
     }
 
@@ -142,10 +141,10 @@ public class DoctorDeskService {
     }
 
     public List<EmployeeDto> getDoctorList(String roomId){
-        EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto = new EmployeeResourceAccessSearchDto()
+        EmployeeResourceWiseAccessSearchDto employeeResourceAccessSearchDto = new EmployeeResourceWiseAccessSearchDto()
             .setResourceId(roomId)
-            .setResourceEnum(ResourceEnum.ROOM)
-            .setResourceWiseAccessEnum(ResourceWiseAccessEnum.CAN_PRESCRIBE_IN_ROOM);
+            .setResourceEnumKey(ResourceEnum.ROOM)
+            .setResourceWiseAccessEnumKey(ResourceWiseAccessEnum.CAN_PRESCRIBE_IN_ROOM);
 
         List<EmployeeResourceWiseAccessDto> employeeResourceWiseAccessDtoListForRoom =
             registrationAPI.searchEmployeeWiseResourceAccess(employeeResourceAccessSearchDto)
