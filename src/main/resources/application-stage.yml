@@ -24,10 +24,10 @@ spring:
       maximum-pool-size: 100
       idle-timeout: 10000
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://192.168.10.119:5432/somch_opd_dev_liquibase
-    name: somch_opd_dev_liquibase
+    url: jdbc:postgresql://192.168.10.119:5432/somch_opd_stage
+    name: somch_opd_stage
     username: somch_dev_user
-    password: somch_dev@user
+    password: somch_dev_user
 
   jpa:
     hibernate:
