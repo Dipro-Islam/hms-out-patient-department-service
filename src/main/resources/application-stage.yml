@@ -1,22 +1,22 @@
 eureka:
   client:
     serviceUrl:
-      defaultZone: http://localhost:9011/eureka/
+      defaultZone: http://192.168.10.119:9011/eureka/
   instance:
     instanceId: opd-service
-    hostname: localhost
+    hostname: 192.168.10.119
     instance-id: ${spring.application.name}:${server.port}
 
 security:
   oauth2:
     resource:
       jwk:
-        key-set-uri: http://localhost:9012/api/v1/authentication/oauth2/jwk
+        key-set-uri: http://192.168.10.119:9012/api/v1/authentication/oauth2/jwk
 
 spring:
   cloud:
     config:
-      uri: http://localhost:9015
+      uri: http://192.168.10.119:9015
   datasource:
     hikari:
       connection-timeout: 60000
@@ -24,7 +24,7 @@ spring:
       maximum-pool-size: 100
       idle-timeout: 10000
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://116.68.206.155:5432/somch_opd_dev_liquibase
+    url: jdbc:postgresql://192.168.10.119:5432/somch_opd_dev_liquibase
     name: somch_opd_dev_liquibase
     username: somch_dev_user
     password: somch_dev@user
