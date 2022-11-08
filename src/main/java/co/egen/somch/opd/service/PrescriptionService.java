@@ -76,6 +76,7 @@ public class PrescriptionService {
   private final ReferredPatientService referredPatientService;
   private final CurrentEmployeeProvider currentEmployeeProvider;
   private final PharmacySupport pharmacySupport;
+  private final PrescriptionTreatmentService prescriptionTreatmentService;
 
   @Transactional
   public PrescriptionDto savePrescription(PrescriptionDto prescriptionDto) {
@@ -83,7 +84,7 @@ public class PrescriptionService {
     createPrescriptionChildren(prescription, prescriptionDto);
     appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
 
-    this.callMedicineDeliverySave(prescription);
+    //this.callMedicineDeliverySave(prescription);
     if(!StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId())){
       this.referredPatientSave(prescription, prescriptionDto, ReferredType.Department);  //todo: need to refactor as event with kafka
     }
@@ -559,8 +560,11 @@ public class PrescriptionService {
     prescriptionChronicDiseaseService.savePrescriptionChronicDisease(prescription, prescriptionDto.getPrescriptionChronicDiseaseDtoList());
     prescriptionInvestigationService.savePrescriptionInvestigation(prescription, prescriptionDto.getPrescriptionInvestigationDtoList());
     prescriptionProcedureService.savePrescriptionProcedure(prescription, prescriptionDto.getPrescriptionProcedureDtoList());
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionMedicationRequestResponseDtoList())) {
+    /*if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionMedicationRequestResponseDtoList())) {
       prescriptionMedicationService.savePrescriptionMedication(prescription, prescriptionDto.getPrescriptionMedicationRequestResponseDtoList());
+    }*/
+    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTreatmentDtoList())) {
+      prescriptionTreatmentService.savePrescriptionTreatment(prescription, prescriptionDto.getPrescriptionTreatmentDtoList());
     }
     if (Objects.nonNull(prescriptionDto.getPrescriptionEyeDto())) {
       prescriptionEyeService.savePrescriptionEye(prescription, prescriptionDto.getPrescriptionEyeDto());
