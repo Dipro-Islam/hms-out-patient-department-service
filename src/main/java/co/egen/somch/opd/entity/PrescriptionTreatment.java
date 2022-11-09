@@ -22,7 +22,6 @@ public class PrescriptionTreatment extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-
   @Column(name = "MedicationTypeKey")
   @Enumerated(EnumType.STRING)
   private MedicationType medicationTypeKey;    // MedicationType Key

@@ -95,25 +95,22 @@ public class PrescriptionTemplate extends Auditable {
   private String postOtNote;
 
   @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
-  private List<PrescriptionTemplateDiagnosis> prescriptionTemplateDiagnosisList;
-
-  @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
-  private List<PrescriptionTemplateAdvice> prescriptionTemplateAdviceList;
-
-  @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
   private List<PrescriptionTemplateChiefComplaint> prescriptionTemplateChiefComplaintList;
-
-  @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
-  private List<PrescriptionTemplateProcedure> prescriptionTemplateProcedureList;
 
   @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
   private List<PrescriptionTemplatePastHistory> prescriptionTemplatePastHistoryList;
 
   @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
-  private List<PrescriptionTemplateMedication> prescriptionTemplateMedicationList;
+  private List<PrescriptionTemplateDiagnosis> prescriptionTemplateDiagnosisList;
 
   @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
-  private List<PrescriptionTemplateDose> prescriptionTemplateDoseList;
+  private List<PrescriptionTemplateTreatment> prescriptionTemplateTreatmentList;
+
+  @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
+  private List<PrescriptionTemplateAdvice> prescriptionTemplateAdviceList;
+
+  @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
+  private List<PrescriptionTemplateProcedure> prescriptionTemplateProcedureList;
 
   @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
   private List<PrescriptionTemplateInvestigation> prescriptionTemplateInvestigationList;

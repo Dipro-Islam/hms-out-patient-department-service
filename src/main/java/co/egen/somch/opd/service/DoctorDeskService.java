@@ -99,8 +99,7 @@ public class DoctorDeskService {
         //fetching today's appointment
         List<AppointmentDto> appointmentDtoListForToday = getAppointmentDtoListForToday(roomIdList);
 
-
-        //
+        // mapping department with room and
         return departmentRoomProjectionList.stream()
             .filter( distinctByKey(DepartmentRoomProjection::getDepartmentId) )
             //.peek(e-> e.getId())
@@ -123,6 +122,7 @@ public class DoctorDeskService {
             .collect( Collectors.toList() );
     }
 
+    // get room info with appointment number and doctor list
     public List<DoctorDeskRoomResponse> getDoctorDeskRoomResponseList(
         String departmentId,
         List<DepartmentRoomProjection> departmentRoomProjectionList,

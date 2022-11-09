@@ -17,13 +17,18 @@ import java.util.List;
 @NoArgsConstructor
 @Builder
 public class EhrSearchDto {
+
   private String patientRegId;
+
   @Enumerated(EnumType.STRING)
   private List<DiagnosisType> diagnosisTypeList;
+
   private List<EhrSearchDetailDto> ehrSearchDetailDtoList;
+
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate fromDate;
+
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate toDate;

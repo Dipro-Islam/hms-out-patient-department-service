@@ -20,6 +20,8 @@ import java.util.List;
 @Accessors(chain = true)
 public class AppointmentSearchDto extends SearchDto {
 
+  private Boolean onlyToday;
+
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate startDate;

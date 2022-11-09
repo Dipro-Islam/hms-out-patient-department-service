@@ -230,16 +230,7 @@ public class Prescription extends Auditable {
   private String policeCaseReason; //lookup
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
-  private List<PrescriptionAdvice> prescriptionAdviceList;
-
-  @OneToOne(mappedBy = "prescription", fetch = FetchType.LAZY)
-  private PrescriptionEye prescriptionEye;
-
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionVital> prescriptionVitalList;
-
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
-  private List<PrescriptionAllergy> prescriptionAllergyList;
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionChiefComplaint> prescriptionChiefComplaintList;
@@ -251,13 +242,19 @@ public class Prescription extends Auditable {
   private List<PrescriptionDiagnosis> prescriptionDiagnosisList;
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
-  private List<PrescriptionDose> prescriptionDoseList;
+  private List<PrescriptionAllergy> prescriptionAllergyList;
+
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PrescriptionAdvice> prescriptionAdviceList;
+
+  @OneToOne(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private PrescriptionEye prescriptionEye;
+
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionInvestigation> prescriptionInvestigationList;
 
-  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
-  private List<PrescriptionMedication> prescriptionMedicationList;
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionPastHistory> prescriptionPastHistoryList;

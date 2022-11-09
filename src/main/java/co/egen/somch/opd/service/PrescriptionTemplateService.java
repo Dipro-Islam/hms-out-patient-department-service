@@ -57,7 +57,7 @@ public class PrescriptionTemplateService {
   private final PrescriptionTemplateInvestigationService prescriptionTemplateInvestigationService;
   private final PrescriptionTemplatePastHistoryService prescriptionTemplatePastHistoryService;
   private final PrescriptionTemplateProcedureService prescriptionTemplateProcedureService;
-  private final PrescriptionTemplateMedicationService prescriptionTemplateMedicationService;
+  private final PrescriptionTemplateTreatmentService prescriptionTemplateTreatmentService;
 
   private final CurrentEmployeeProvider currentEmployeeProvider;
   private final PrescriptionTemplateProcedureRepository prescriptionTemplateProcedureRepository;
@@ -94,9 +94,10 @@ public class PrescriptionTemplateService {
       disablePrescriptionTemplateProcedureList(prescriptionTemplate);
       disablePrescriptionTemplatePastHistoryList(prescriptionTemplate);
       disablePrescriptionTemplateInvestigationList(prescriptionTemplate);
-      disablePrescriptionTemplateMedicationDoseList(prescriptionTemplate);
+      disablePrescriptionTemplateTreatmentList(prescriptionTemplate);
     }
   }
+
 
   public PrescriptionTemplateDto getPrescriptionTemplateById(String id) {
     PrescriptionTemplate prescriptionTemplate = entityValidationService.validatePrescriptionTemplate(id);
@@ -170,7 +171,7 @@ public class PrescriptionTemplateService {
     prescriptionTemplateDto.setPrescriptionTemplateProcedureDtoList(prescriptionTemplateProcedureService.prescriptionTemplateProcedureDtoListByPrescriptionTemplateId(prescriptionTemplateId));
     prescriptionTemplateDto.setPrescriptionTemplatePastHistoryDtoList(prescriptionTemplatePastHistoryService.prescriptionTemplatePastHistoryDtoListByPrescriptionTemplateId(prescriptionTemplateId));
     prescriptionTemplateDto.setPrescriptionTemplateInvestigationDtoList(prescriptionTemplateInvestigationService.prescriptionTemplateInvestigationDtoListByPrescriptionTemplateId(prescriptionTemplateId));
-    prescriptionTemplateDto.setPrescriptionTemplateMedicationRequestResponseDtoList(prescriptionTemplateMedicationService.prescriptionTemplateMedicationDtoListByPrescriptionTemplateId(prescriptionTemplateId));
+    prescriptionTemplateDto.setPrescriptionTemplateTreatmentDtoList(prescriptionTemplateTreatmentService.prescriptionTemplateTreatmentDtoListByPrescriptionTemplateId(prescriptionTemplateId));
     return prescriptionTemplateDto;
   }
 
@@ -182,8 +183,8 @@ public class PrescriptionTemplateService {
     prescriptionTemplateInvestigationService.savePrescriptionTemplateInvestigation(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateInvestigationDtoList());
     prescriptionTemplateProcedureService.savePrescriptionTemplateProcedure(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateProcedureDtoList());
 
-    if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateMedicationRequestResponseDtoList())) {
-      prescriptionTemplateMedicationService.savePrescriptionTemplateMedication(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateMedicationRequestResponseDtoList());
+    if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateTreatmentDtoList())) {
+      prescriptionTemplateTreatmentService.save(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateTreatmentDtoList());
     }
   }
 
@@ -196,37 +197,24 @@ public class PrescriptionTemplateService {
     prescriptionTemplateProcedureService.updatePrescriptionTemplateProcedure(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateProcedureDtoList());
 
     //todo work on this
-    if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateMedicationRequestResponseDtoList())) {
-      prescriptionTemplateMedicationService.savePrescriptionTemplateMedication(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateMedicationRequestResponseDtoList());
+    if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateTreatmentDtoList())) {
+      prescriptionTemplateTreatmentService.save(prescriptionTemplate,
+        prescriptionTemplateDto.getPrescriptionTemplateTreatmentDtoList());
     }
   }
 
-  private void disablePrescriptionTemplateMedicationDoseList(PrescriptionTemplate prescriptionTemplate) {
-    final QPrescriptionTemplateMedication m = QPrescriptionTemplateMedication.prescriptionTemplateMedication;
-    final QPrescriptionTemplateMedicationDose md = QPrescriptionTemplateMedicationDose.prescriptionTemplateMedicationDose;
-    final QPrescriptionTemplateDose d = QPrescriptionTemplateDose.prescriptionTemplateDose;
+  private void disablePrescriptionTemplateTreatmentList(PrescriptionTemplate prescriptionTemplate) {
+    final QPrescriptionTemplateTreatment qPrescriptionTemplateTreatment= QPrescriptionTemplateTreatment.prescriptionTemplateTreatment;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
-    jpaQueryFactory.update(m)
-        .set(m.enabled, false)
-        .set(m.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
-        .set(m.lastModifiedDate, LocalDateTime.now())
-        .where(m.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
-        .execute();
-
-    jpaQueryFactory.update(md)
-        .set(md.enabled, false)
-        .set(md.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
-        .set(md.lastModifiedDate, LocalDateTime.now())
-        .where(md.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
-        .execute();
-
-    jpaQueryFactory.update(d)
-        .set(d.enabled, false)
-        .set(d.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
-        .set(d.lastModifiedDate, LocalDateTime.now())
-        .where(d.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
-        .execute();
+    jpaQueryFactory.update(qPrescriptionTemplateTreatment)
+      .set(qPrescriptionTemplateTreatment.enabled, false)
+      .set(qPrescriptionTemplateTreatment.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
+      .set(qPrescriptionTemplateTreatment.lastModifiedDate, LocalDateTime.now())
+      .where(qPrescriptionTemplateTreatment.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
+      .execute();
   }
+
+
 
   private void disablePrescriptionTemplateInvestigationList(PrescriptionTemplate prescriptionTemplate) {
     final QPrescriptionTemplateInvestigation pinv = QPrescriptionTemplateInvestigation.prescriptionTemplateInvestigation;

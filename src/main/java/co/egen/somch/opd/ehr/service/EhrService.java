@@ -1,7 +1,6 @@
 package co.egen.somch.opd.ehr.service;
 
 import co.egen.somch.common.dto.opd_service.*;
-import co.egen.somch.common.dto.opd_service.request_response.PrescriptionMedicationRequestResponseDto;
 import co.egen.somch.opd.controller.request_dto.*;
 import co.egen.somch.opd.ehr.controller.request_dto.EhrSearchDto;
 import co.egen.somch.opd.ehr.controller.response_dto.EhrResponseDto;
@@ -22,7 +21,6 @@ import java.util.stream.Stream;
 @AllArgsConstructor
 public class EhrService {
   private PrescriptionService prescriptionService;
-  private PrescriptionMedicationService prescriptionMedicationService;
   private PrescriptionChronicDiseaseService prescriptionChronicDiseaseService;
   private PrescriptionAllergyService prescriptionAllergyService;
   private PrescriptionInvestigationService prescriptionInvestigationService;
@@ -30,6 +28,7 @@ public class EhrService {
   private PrescriptionPastHistoryService prescriptionPastHistoryService;
   private PrescriptionVitalService prescriptionVitalService;
   private PrescriptionDiagnosisService prescriptionDiagnosisService;
+  private PrescriptionTreatmentService prescriptionTreatmentService;
 
   public EhrResponseDto searchPrescriptionData(EhrSearchDto searchDto) {
     EhrResponseDto ehrResponseDto = EhrResponseDto.builder().build();
@@ -47,8 +46,8 @@ public class EhrService {
       if (ehrSearchDetailDto.getRequestedDetail().equals(RequestedPrescriptionDetailEnum.CHRONIC_DISEASE)) {
         searchChronicDiseases(searchDto, ehrResponseDto, ehrSearchDetailDto);
       }
-      if (ehrSearchDetailDto.getRequestedDetail().equals(RequestedPrescriptionDetailEnum.MEDICATION)) {
-        searchMedications(searchDto, ehrResponseDto, ehrSearchDetailDto);
+      if (ehrSearchDetailDto.getRequestedDetail().equals(RequestedPrescriptionDetailEnum.TREATMENT)) {
+        searchTreatment(searchDto, ehrResponseDto, ehrSearchDetailDto);
       }
       if (ehrSearchDetailDto.getRequestedDetail().equals(RequestedPrescriptionDetailEnum.INVESTIGATION)) {
         searchInvestigations(searchDto, ehrResponseDto, ehrSearchDetailDto);
@@ -65,6 +64,8 @@ public class EhrService {
     }
     return ehrResponseDto;
   }
+
+
 
   public List<PatientTimelineResponseDto> getPatientTimeline(EhrSearchDto searchDto) {
     //todo which data shown in timeline? prescription, investigation
@@ -156,16 +157,16 @@ public class EhrService {
     ehrResponseDto.setPrescriptionInvestigationDtoList(pagedDetailResponseDto);
   }
 
-  private void searchMedications(EhrSearchDto searchDto, EhrResponseDto ehrResponseDto, EhrSearchDetailDto ehrSearchDetailDto) {
-    PrescriptionMedicationSearchDto detailSearchDto = PrescriptionMedicationSearchDto.builder()
-            .patientRegId(searchDto.getPatientRegId())
-            .createdDateFrom(searchDto.getFromDate())
-            .createdDateTo(searchDto.getToDate())
+  private void searchTreatment(EhrSearchDto ehrSearchDto, EhrResponseDto ehrResponseDto, EhrSearchDetailDto ehrSearchDetailDto) {
+    PrescriptionTreatmentSearchDto prescriptionTreatmentSearchDto = PrescriptionTreatmentSearchDto.builder()
+            .patientRegId(ehrSearchDto.getPatientRegId())
+            .createdDateFrom(ehrSearchDto.getFromDate())
+            .createdDateTo(ehrSearchDto.getToDate())
             .build();
-    detailSearchDto.setPage(ehrSearchDetailDto.getPage());
-    detailSearchDto.setSize(ehrSearchDetailDto.getSize());
-    Page<PrescriptionMedicationRequestResponseDto> pagedDetailResponseDto = prescriptionMedicationService.searchPrescriptionMedicationPage(detailSearchDto);
-    ehrResponseDto.setPrescriptionMedicationRequestResponseDtoList(pagedDetailResponseDto);
+    prescriptionTreatmentSearchDto.setPage(ehrSearchDetailDto.getPage());
+    prescriptionTreatmentSearchDto.setSize(ehrSearchDetailDto.getSize());
+    Page<PrescriptionTreatmentDto> pagedDetailResponseDto = prescriptionTreatmentService.search(prescriptionTreatmentSearchDto);
+    ehrResponseDto.setPrescriptionTreatmentDtoPage(pagedDetailResponseDto);
   }
 
   private void searchChronicDiseases(EhrSearchDto searchDto, EhrResponseDto ehrResponseDto, EhrSearchDetailDto ehrSearchDetailDto) {

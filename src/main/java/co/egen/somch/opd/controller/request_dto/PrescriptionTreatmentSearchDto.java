@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.SearchDto;
 import lombok.*;
 import lombok.experimental.Accessors;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Setter
@@ -13,6 +14,10 @@ import java.util.List;
 @Builder
 @Accessors(chain = true)
 public class PrescriptionTreatmentSearchDto extends SearchDto {
+
+  private String patientRegId;
+  private LocalDate createdDateFrom;
+  private LocalDate createdDateTo;
 
   private List<String> idList;
 

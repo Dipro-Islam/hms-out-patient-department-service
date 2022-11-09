@@ -6,8 +6,6 @@ import co.egen.somch.opd.entity.PrescriptionTreatment;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.transform.PrescriptionDoseTransform.mapPrescriptionDoseDto;
-import static co.egen.somch.opd.service.transform.PrescriptionMedicationTransform.mapPrescriptionMedicationDto;
 
 public class PrescriptionTreatmentTransform {
 

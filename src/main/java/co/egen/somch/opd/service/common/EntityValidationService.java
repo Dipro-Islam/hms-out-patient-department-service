@@ -24,8 +24,7 @@ public class EntityValidationService {
   private final PrescriptionTemplateRepository prescriptionTemplateRepository;
   private final OpdFavoriteRepository opdFavoriteRepository;
   private final FavoriteInvestigationRepository favoriteInvestigationRepository;
-  private final FavoriteDoseRepository favoriteDoseRepository;
-  private final FavoriteMedicationRepository favoriteMedicationRepository;
+  private final FavoriteTreatmentRepository favoriteTreatmentRepository;
 
   public Ticket validateTicket(String id) {
     Objects.requireNonNull(id);
@@ -125,17 +124,11 @@ public class EntityValidationService {
             .format("FavoriteInvestigation not found with id: [%s]", id)));
   }
 
-  public FavoriteDose validateFavoriteDose(String id) {
-    Objects.requireNonNull(id);
-    return favoriteDoseRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException(String
-            .format("FavoriteDose not found with id: [%s]", id)));
-  }
 
-  public FavoriteMedication validateFavoriteMedication(String id) {
+  public FavoriteTreatment validateFavoriteTreatment(String id) {
     Objects.requireNonNull(id);
-    return favoriteMedicationRepository.findById(id)
+    return favoriteTreatmentRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
-            .format("FavoriteMedication not found with id: [%s]", id)));
+            .format("FavoriteTreatment not found with id: [%s]", id)));
   }
 }

@@ -6,7 +6,7 @@ public enum RequestedPrescriptionDetailEnum {
     ALLERGY("Allergy"),
     CHIEF_COMPLAINT("ChiefComplaint"),
     CHRONIC_DISEASE("ChronicDisease"),
-    MEDICATION("Medication"),
+    TREATMENT("Treatment"),
     PAST_HISTORY("PastHistory"),
     VITAL("Vital"),
     INVESTIGATION("Investigation");

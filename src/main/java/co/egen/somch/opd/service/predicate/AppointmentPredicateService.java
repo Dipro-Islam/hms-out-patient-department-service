@@ -18,6 +18,10 @@ public class AppointmentPredicateService {
   public static Predicate getAppointmentPredicate(AppointmentSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
 
+    if (Objects.nonNull(searchDto.getOnlyToday()) && searchDto.getOnlyToday().equals(true)) {
+      builder.and(appointment.appointmentDate.between(LocalDate.now(), LocalDate.now()));
+    }
+
     if (!StringUtils.isEmpty(searchDto.getAppointmentNcId())) {
       builder.and(appointment.appointmentNcId.containsIgnoreCase(searchDto.getAppointmentNcId()));
     }
