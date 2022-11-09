@@ -77,6 +77,17 @@ public class TicketController extends BadRequestHandler {
     }
   }
 
+  @PostMapping("/patient/search")
+  public ResponseEntity<ApiResponse<Page<TicketResponse>>> searchTicketForSearch(@RequestBody TicketSearchDto searchDto) {
+    try {
+        return responseFactory.getResponse(ticketService.searchTicketPageForPatient(searchDto));
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in getting all ticket {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
   @PostMapping("/download-registration-ticket")
   public ResponseEntity<?> generateRegistrationTicket(@RequestBody TicketSearchDto searchDto) {
     try {

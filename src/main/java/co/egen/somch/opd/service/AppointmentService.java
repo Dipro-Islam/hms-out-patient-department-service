@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.dto.registration_service.PrintTypeEnum;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.security_config.CurrentPatientAccountProvider;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.controller.request_dto.AppointmentSerialSlipDto;
@@ -66,6 +67,8 @@ public class AppointmentService {
   private final RegistrationSupport registrationSupport;
   private final TicketService ticketService;
   private final EmployeeInfoService employeeInfoService;
+  private final CurrentPatientAccountProvider currentPatientAccountProvider;
+
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
   
   public AppointmentResponse saveAppointment(AppointmentDto appointmentDto) {
@@ -294,7 +297,49 @@ public class AppointmentService {
     
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
-  
+
+    public Page<AppointmentResponse> searchAppointmentForPatient(AppointmentSearchDto searchDto) {
+      var patientRegInfoDtoList = this.getPatientRegInfoListForPatient(
+        PatientRegistrationSearch.builder().patientAccountId(
+          currentPatientAccountProvider.getCurrentPatientAccount().getId()
+        ).build()
+      );
+
+      var patientIdList = patientRegInfoDtoList.stream()
+        .map(p -> p.getId())
+        .distinct()
+        .collect(Collectors.toList());
+
+      searchDto.setPatientIdList(patientIdList);
+
+      Predicate predicate = getAppointmentPredicate(searchDto);
+    Pageable pageable = getPageable(searchDto, AppointmentSortKey.sortKeyMap);
+
+    final QAppointment appointment = QAppointment.appointment;
+    final QTicket ticket = QTicket.ticket;
+    final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Appointment.class));
+    var appointmentList = querydsl.applySorting(pageable.getSort(), query)
+        .from(appointment)
+        .leftJoin(appointment.ticket, ticket)
+        .where(predicate)
+        //.orderBy(appointment.createdDate.desc())
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset())
+        .fetch();
+
+    var resultList = appointmentList.stream()
+        .map(apnt -> this.prepareAppointmentResponse(apnt, patientRegInfoDtoList))
+        .collect(Collectors.toList());
+
+    return new PageImpl<>(resultList, pageable, query.fetchCount());
+  }
+
+  public List<PatientRegInfoDto> getPatientRegInfoListForPatient(PatientRegistrationSearch patientRegistrationSearch) {
+    return registrationSupport.getPatientRegInfoListForPatient(patientRegistrationSearch);
+  }
+
+
   private AppointmentResponse prepareAppointmentResponse(Appointment appointment, List<PatientRegInfoDto> patientRegInfoDtoList) {
     var patientRegInfoDto = patientRegInfoDtoList.stream()
         .filter(prid -> Objects.equals(prid.getPatientRegInfoBasicDto().getPatientRegId(), appointment.getTicket().getPatientRegId()))

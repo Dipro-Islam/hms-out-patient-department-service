@@ -50,7 +50,7 @@ public class AppointmentPredicateService {
     if (!StringUtils.isEmpty(searchDto.getPatientId())) {
       builder.and(appointment.patientId.containsIgnoreCase(searchDto.getPatientId()));
     }
-    if (!CollectionUtils.isEmpty(searchDto.getPatientRegIdList())) {
+    if (!CollectionUtils.isEmpty(searchDto.getPatientIdList())) {
       builder.and(appointment.patientId.in(searchDto.getPatientIdList()));
     }
     if (!StringUtils.isEmpty(searchDto.getPatientRegId())) {

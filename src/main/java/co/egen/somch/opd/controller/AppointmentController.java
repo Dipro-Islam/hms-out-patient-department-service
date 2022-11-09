@@ -78,6 +78,18 @@ public class AppointmentController {
     }
   }
 
+  @PostMapping("/patient/search")
+  public ResponseEntity<ApiResponse<Page<AppointmentResponse>>> searchAppointmentForPatient(
+    @RequestBody AppointmentSearchDto searchDto) {
+    try {
+        return responseFactory.getResponse(appointmentService.searchAppointmentForPatient(searchDto));
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in getting appointments info {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
   @PostMapping("/search/currentEmployee")
   public ResponseEntity<ApiResponse<Page<AppointmentResponse>>> searchAppointmentByCurrentEmployee(@RequestBody AppointmentSearchDto searchDto) {
     try {

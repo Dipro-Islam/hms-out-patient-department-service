@@ -43,6 +43,13 @@ public class RegistrationSupport {
         return apiRes.getData().getContent();
     }
 
+    public List<PatientRegInfoDto> getPatientRegInfoListForPatient(PatientRegistrationSearch patientRegistrationSearch) {
+        ApiResponse<Page<PatientRegInfoDto>> apiRes =
+            registrationAPI.searchPatientRegInfoForPatient(patientRegistrationSearch).getBody();
+
+        return apiRes.getData().getContent();
+    }
+
     public List<EmployeeDepartmentProjection> getAllEmployeeDepartmentByEmployeeId(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
       ApiResponse<List<EmployeeDepartmentProjection>> apiRes =
             registrationAPI.getAllEmployeeDepartmentByCurrentEmployee(resourceWiseAccessEnumList).getBody();

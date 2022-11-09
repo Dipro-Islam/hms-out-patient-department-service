@@ -1,5 +1,7 @@
 package co.egen.somch.opd.proxy.registration_service.dto;
 
+import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
+import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -25,6 +27,15 @@ public class PatientRegistrationSearch {
   private String searchTerm;
   private List<String> patientRegIdList;
 
+  private String id;
+  private List<String> idList;
+  private String email;
+  private String dob;
+  private String patientAccountId;
+  private RegistrationTypeEnum registrationTypeEnumKey;
+  private PatientTypeEnum patientTypeEnumKey;
+  private List<PatientTypeEnum> patientTypeEnumKeyList;
+  private List<PatientTypeEnum> privilegePatientTypeList;
 
   private Integer page;
   private Integer size = 10;
