@@ -20,6 +20,10 @@ public interface  RegistrationAPI {
     ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchPatientRegInfo(
             @RequestBody PatientRegistrationSearch searchDto);
 
+    @PostMapping(OpdMicroServiceUsingFeignApi.RegistrationAPISearchPatientRegInfoForPatient)
+    ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchPatientRegInfoForPatient(
+            @RequestBody PatientRegistrationSearch searchDto);
+
     @PostMapping(OpdMicroServiceUsingFeignApi.RegistrationGetAllEmployeeDepartmentByCurrentEmployee)
     ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> getAllEmployeeDepartmentByCurrentEmployee(
       @RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList);

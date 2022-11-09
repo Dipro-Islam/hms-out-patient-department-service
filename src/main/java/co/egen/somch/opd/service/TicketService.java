@@ -7,6 +7,7 @@ import co.egen.somch.common.dto.registration_service.PrintTypeEnum;
 import co.egen.somch.common.enums.LanguageEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
+import co.egen.somch.common.security_config.CurrentPatientAccountProvider;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
@@ -75,6 +76,8 @@ public class TicketService {
   private final BillingSupport billingSupport;
   private final CurrentEmployeeProvider currentEmployeeProvider;
   private final EmployeeInfoService employeeInfoService;
+  private final CurrentPatientAccountProvider currentPatientAccountProvider;
+
 
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
@@ -245,6 +248,41 @@ public class TicketService {
 
   }
 
+  public Page<TicketResponse> searchTicketPageForPatient(TicketSearchDto searchDto) {
+
+    var patientRegInfoDtoList = this.getPatientRegInfoListForPatient(
+      PatientRegistrationSearch.builder().patientAccountId(
+        currentPatientAccountProvider.getCurrentPatientAccount().getId()
+      ).build()
+    );
+
+    var patientIdList = patientRegInfoDtoList.stream()
+      .map(p -> p.getId())
+      .distinct()
+      .collect(Collectors.toList());
+
+    searchDto.setPatientIdList(patientIdList);
+
+    Predicate predicate = getTicketPredicate(searchDto);
+    Pageable pageable = getPageable(searchDto, TicketSortKey.sortKeyMap);
+
+    final QTicket t = QTicket.ticket;
+    final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Ticket.class));
+    var ticketList = querydsl.applySorting(pageable.getSort(), query)
+        .from(t)
+        .where(predicate)
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset())
+        .fetch();
+
+    var resultList = ticketList.stream()
+        .map(ticket -> this.prepareTicketResponseDto(ticket, patientRegInfoDtoList))
+        .collect(Collectors.toList());
+
+    return new PageImpl<>(resultList, pageable, query.fetchCount());
+  }
+
   public Page<TicketResponse> searchTicketPage(TicketSearchDto searchDto) {
     Predicate predicate = getTicketPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, TicketSortKey.sortKeyMap);
@@ -314,6 +352,10 @@ public class TicketService {
 
   public List<PatientRegInfoDto> getPatientRegInfoList(PatientRegistrationSearch patientRegistrationSearch) {
     return registrationSupport.getPatientRegInfoList(patientRegistrationSearch);
+  }
+
+  public List<PatientRegInfoDto> getPatientRegInfoListForPatient(PatientRegistrationSearch patientRegistrationSearch) {
+    return registrationSupport.getPatientRegInfoListForPatient(patientRegistrationSearch);
   }
 
   public byte[] generateRegistrationTicket(TicketSearchDto searchDto) throws Exception {
