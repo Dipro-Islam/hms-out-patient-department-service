@@ -89,9 +89,6 @@ public class PrescriptionTreatment extends Auditable {
   @Column(name = "medication_sequence")
   private Integer medicationSequence;
 
-  @Column(name = "reference_id")
-  private String referenceId;
-
   @Column(name = "dose_id")
   private String doseId;     // uuid lookupDetailId by lookupEnum Dose
 
