@@ -24,8 +24,7 @@ public class PrescriptionTreatment extends Auditable {
 
   @Column(name = "MedicationTypeKey")
   @Enumerated(EnumType.STRING)
-  private MedicationType medicationTypeKey;    // MedicationType Key
-
+  private MedicationType medicationTypeKey;     //SINGLE_MEDICATION_SINGLE_DOSE   SINGLE_MEDICATION_MULTI_DOSE  MULTI_MEDICATION_SINGLE_DOSE
 
   @Column(name = "multi_Medication_Ref_Id")
   private String multiMedicationRefId;    // reference id for multi medication

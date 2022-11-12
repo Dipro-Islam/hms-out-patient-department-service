@@ -1,8 +1,17 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionTreatmentDto;
+import co.egen.somch.common.dto.pharmacy_service.InventoryItemDto;
+import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDetailDto;
+import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDto;
+import co.egen.somch.common.dto.pharmacy_service.StoreDto;
+import co.egen.somch.common.enums.pharmacy_service.DeliveryStatusEnum;
+import co.egen.somch.common.enums.pharmacy_service.PackTypeEnum;
 import co.egen.somch.opd.entity.PrescriptionTreatment;
 
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -36,7 +45,6 @@ public class PrescriptionTreatmentTransform {
       .detailNote(prescriptionTreatment.getDetailNote())
       .medicationSequence(prescriptionTreatment.getMedicationSequence())
 
-      .referenceId(prescriptionTreatment.getReferenceId())
       .doseId(prescriptionTreatment.getDoseId())
       .doseName(prescriptionTreatment.getDoseName())
       .numberOfDose(prescriptionTreatment.getNumberOfDose())
@@ -89,7 +97,6 @@ public class PrescriptionTreatmentTransform {
       .detailNote(prescriptionTreatmentDto.getDetailNote())
       .medicationSequence(prescriptionTreatmentDto.getMedicationSequence())
 
-      .referenceId(prescriptionTreatmentDto.getReferenceId())
       .doseId(prescriptionTreatmentDto.getDoseId())
       .doseName(prescriptionTreatmentDto.getDoseName())
       .numberOfDose(prescriptionTreatmentDto.getNumberOfDose())
@@ -124,5 +131,45 @@ public class PrescriptionTreatmentTransform {
   public static List<PrescriptionTreatment> toPrescriptionTreatmentList(List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList) {
     return prescriptionTreatmentDtoList.parallelStream().map(PrescriptionTreatmentTransform::toPrescriptionTreatment).collect(Collectors.toList());
   }
+
+  public static MedicineDeliveryDetailDto toMedicineDeliveryDetailDto(PrescriptionTreatment prescriptionTreatment){
+    return new MedicineDeliveryDetailDto()
+      .setMedicationTypeKey(prescriptionTreatment.getMedicationTypeKey())
+      .setPrescriptionId(prescriptionTreatment.getPrescriptionId())
+      .setPrescriptionNcId(prescriptionTreatment.getPrescriptionNcId())
+      .setPrescribedById(prescriptionTreatment.getPrescribedById())
+      .setPrescribedByName(prescriptionTreatment.getPrescribedByName())
+      .setPatientId(prescriptionTreatment.getPatientId())
+      .setPatientRegId(prescriptionTreatment.getPatientRegId())
+      .setAdmissionId(prescriptionTreatment.getAdmissionId())
+      .setPackTypeEnumKey(prescriptionTreatment.getPackTypeEnumKey())
+      .setPackTypeEnumValue(prescriptionTreatment.getPackTypeEnumValue())
+      .setGenericId(prescriptionTreatment.getGenericId())
+      .setGenericName(prescriptionTreatment.getGenericName())
+      .setMedicineDto(new InventoryItemDto(prescriptionTreatment.getMedicineId()))
+      .setMedicineId(prescriptionTreatment.getMedicineId())
+      .setMedicineName(prescriptionTreatment.getMedicineName())
+      .setRouteId(prescriptionTreatment.getRouteId())
+      .setRouteName(prescriptionTreatment.getRouteName())
+      .setDetailNote(prescriptionTreatment.getDetailNote())
+      .setMedicationSequence(prescriptionTreatment.getMedicationSequence())
+      .setDoseId(prescriptionTreatment.getDoseId())
+      .setDoseName(prescriptionTreatment.getDoseName())
+      .setNumberOfDose(prescriptionTreatment.getNumberOfDose())
+      .setDoseQuantity(prescriptionTreatment.getDoseQuantity())
+      .setDuration(prescriptionTreatment.getDuration())
+      .setDurationUnitId(prescriptionTreatment.getDurationUnitId())
+      .setDurationUnitName(prescriptionTreatment.getDurationUnitName())
+      .setTotalMedicine(prescriptionTreatment.getTotalMedicine())
+      .setInstructionId(prescriptionTreatment.getInstructionId())
+      .setInstructionName(prescriptionTreatment.getInstructionName())
+      .setStrength(prescriptionTreatment.getStrength())
+      .setMedicineNote(prescriptionTreatment.getMedicineNote())
+      .setDoseSequence(prescriptionTreatment.getDoseSequence())
+      .setContinueIndicator(prescriptionTreatment.getContinueIndicator())
+      ;
+  }
+
+
 
 }

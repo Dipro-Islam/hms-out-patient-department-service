@@ -2,6 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.ReferredPatientDto;
+import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDto;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.enums.opd_service.PrescriptionStatus;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
@@ -14,6 +15,7 @@ import co.egen.somch.opd.proxy.pharmacy_service.support.PharmacySupport;
 import co.egen.somch.opd.repository.PrescriptionRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionSortKey;
+import co.egen.somch.opd.service.transform.PrescriptionTransform;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -76,8 +78,8 @@ public class PrescriptionService {
     Prescription prescription = createPrescription(prescriptionDto);
     createPrescriptionChildren(prescription, prescriptionDto);
     appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
-
-    //this.callMedicineDeliverySave(prescription);
+    var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescription);
+    pharmacySupport.saveMedicineDelivery(medicineDeliveryDto);
     if(!StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId())){
       this.referredPatientSave(prescription, prescriptionDto, ReferredType.Department);  //todo: need to refactor as event with kafka
     }
@@ -120,10 +122,6 @@ public class PrescriptionService {
       .build();
 
     return referredPatientService.saveReferredPatient(referredPatientDto);
-  }
-
-  public void callMedicineDeliverySave(Prescription prescription) {
-    //pharmacySupport.saveMedicineDelivery(medicineDeliveryDto);
   }
 
   @Transactional
@@ -507,9 +505,6 @@ public class PrescriptionService {
     prescriptionChronicDiseaseService.savePrescriptionChronicDisease(prescription, prescriptionDto.getPrescriptionChronicDiseaseDtoList());
     prescriptionInvestigationService.savePrescriptionInvestigation(prescription, prescriptionDto.getPrescriptionInvestigationDtoList());
     prescriptionProcedureService.savePrescriptionProcedure(prescription, prescriptionDto.getPrescriptionProcedureDtoList());
-    /*if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionMedicationRequestResponseDtoList())) {
-      prescriptionMedicationService.savePrescriptionMedication(prescription, prescriptionDto.getPrescriptionMedicationRequestResponseDtoList());
-    }*/
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTreatmentDtoList())) {
       prescriptionTreatmentService.savePrescriptionTreatment(prescription, prescriptionDto.getPrescriptionTreatmentDtoList());
     }

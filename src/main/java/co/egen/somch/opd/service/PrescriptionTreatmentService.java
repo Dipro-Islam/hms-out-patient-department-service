@@ -38,16 +38,15 @@ public class PrescriptionTreatmentService {
         prescriptionTreatmentDto.setReplaceMedicineId(null);
         prescriptionTreatmentDto.setReplaceMedicineName(null);
         prescriptionTreatmentDto.setGivenTotalMedicineForReplace(0.0);
-        prescriptionTreatmentDto.setReferenceId(UUID.randomUUID().toString());
-        prescriptionTreatmentDto.setReferenceId(prescriptionTreatmentDto.getReferenceId());
       } else if (prescriptionTreatmentDtoList.equals(MULTI_MEDICATION_SINGLE_DOSE)) {
 
       } else if (prescriptionTreatmentDtoList.equals(SINGLE_MEDICATION_MULTI_DOSE)) {
 
       }
     }
-    var prescriptionTreatmentList =PrescriptionTreatmentTransform.toPrescriptionTreatmentList(prescriptionTreatmentDtoList);
-    var prescriptionTreatmentWithPrescriptionList = prescriptionTreatmentList.parallelStream().map(pt -> pt.setPrescription(prescription)).collect(Collectors.toList());
+    var prescriptionTreatmentList = PrescriptionTreatmentTransform.toPrescriptionTreatmentList(prescriptionTreatmentDtoList);
+    var prescriptionTreatmentWithPrescriptionList = prescriptionTreatmentList.parallelStream()
+      .map(pt -> pt.setPrescription(prescription)).collect(Collectors.toList());
     prescriptionTreatmentRepository.saveAll(prescriptionTreatmentWithPrescriptionList);
 
   }

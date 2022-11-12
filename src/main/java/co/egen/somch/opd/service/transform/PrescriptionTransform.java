@@ -1,11 +1,16 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
+import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDetailDto;
+import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDto;
 import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Prescription;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.transform.AppointmentTransform.prepareAppointmentDto;
 //import static co.egen.somch.opd.service.transform.PrescriptionDentalClinicalFindingTransform.mapPrescriptionDentalClinicalFindingDtoList;
@@ -13,6 +18,7 @@ import static co.egen.somch.opd.service.transform.PrescriptionDentalTreatmentPla
 import static co.egen.somch.opd.service.transform.PrescriptionEyeTransform.mapPrescriptionEyeDto;
 
 public class PrescriptionTransform {
+
   public static PrescriptionDto mapPrescriptionDto(Prescription prescription) {
     return PrescriptionDto.builder()
             .id(prescription.getId())
@@ -427,4 +433,31 @@ public class PrescriptionTransform {
     prescription.setIsPoliceCase(prescriptionDto.getIsPoliceCase());
     prescription.setPoliceCaseReason(prescriptionDto.getPoliceCaseReason());
   }
+
+
+
+  public static MedicineDeliveryDto toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(Prescription prescription){
+
+    var medicineDeliveryDetailDtoList= prescription.getPrescriptionTreatmentList()
+      .parallelStream().map(PrescriptionTreatmentTransform::toMedicineDeliveryDetailDto).collect(Collectors.toList());
+
+    return new MedicineDeliveryDto()
+      .setDeliveryDate(LocalDateTime.now())
+      .setPrescriptionId(prescription.getId())
+      .setPrescriptionNcId(prescription.getPrescriptionNcId())
+      .setPatientId(prescription.getPatientId())
+      .setPatientNcId(prescription.getPatientRegId())
+      .setPatientName(prescription.getPatientName())
+      .setPatientTypeEnumKey(prescription.getPatientTypeEnumKey())
+      .setPatientTypeEnumValue(prescription.getPatientTypeEnumValue())
+      .setMedicineDeliveryDetailDtoList(medicineDeliveryDetailDtoList);
+
+  }
+
+
+
+
+
+
+
 }

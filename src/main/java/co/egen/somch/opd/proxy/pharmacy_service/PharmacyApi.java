@@ -5,18 +5,18 @@ import co.egen.somch.common.feign.FeignProxyConfig;
 import co.egen.somch.common.feign.OpdMicroServiceUsingFeignApi;
 import co.egen.somch.common.model.ApiResponse;
 
+import co.egen.somch.opd.entity.Prescription;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-@FeignClient(name = "pharmacy-service", fallbackFactory = PharmacyAPIFallbackFactory.class,
+@FeignClient(name = "pharmacy-service", fallbackFactory = PharmacyApiFallback.class,
   configuration = FeignProxyConfig.class)
-public interface PharmacyAPI {
+public interface PharmacyApi {
 
   @PostMapping(OpdMicroServiceUsingFeignApi.PharmacyAPISaveMedicineDelivery)
   ResponseEntity<ApiResponse<MedicineDeliveryDto>> saveMedicineDelivery(
-    @RequestBody MedicineDeliveryDto medicineDeliveryDTO);
+    @RequestBody MedicineDeliveryDto medicineDeliveryDto);
 
 }
