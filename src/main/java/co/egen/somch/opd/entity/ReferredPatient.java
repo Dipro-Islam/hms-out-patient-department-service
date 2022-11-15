@@ -32,25 +32,16 @@ public class ReferredPatient extends Auditable {
   private LocalDateTime referredDate;
 
   @Column(name = "referred_by_id")
-  private String referredById;
+  private String referredById;    // which doctor referred this patient
 
   @Column(name = "referred_by_name")
-  private String referredByName;
+  private String referredByName;    // which doctor referred this patient
 
   @Column(name = "from_department_id")
-  private String fromDepartmentId;
+  private String fromDepartmentId;    // from which department it is referred
 
   @Column(name = "from_department_name")
-  private String fromDepartmentName;
-
-  @Column(name = "patient_id")
-  private String patientId;
-
-  @Column(name = "patient_reg_id")
-  private String patientRegId;
-
-  @Column(name = "patient_name")
-  private String patientName;
+  private String fromDepartmentName;   // from which department it is referred
 
   @Column(name = "to_department_id")
   private String toDepartmentId;
@@ -69,6 +60,15 @@ public class ReferredPatient extends Auditable {
 
   @Column(name = "referred_to_hospital_name")
   private String referredToHospitalName;
+
+  @Column(name = "patient_id")
+  private String patientId;
+
+  @Column(name = "patient_reg_id")
+  private String patientRegId;
+
+  @Column(name = "patient_name")
+  private String patientName;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_referred_patient_prescription_id"))
