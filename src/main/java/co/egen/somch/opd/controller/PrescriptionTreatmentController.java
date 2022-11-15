@@ -1,9 +1,9 @@
 package co.egen.somch.opd.controller;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionTreatmentDto;
+import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.opd.config.controller_config.BadRequestHandler;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTreatmentSearchDto;
 import co.egen.somch.opd.service.PrescriptionTreatmentService;
 import lombok.RequiredArgsConstructor;
@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
 import java.util.List;
 
 @RestController

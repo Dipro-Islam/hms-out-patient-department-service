@@ -1,5 +1,6 @@
 package co.egen.somch.opd.controller;
 
+import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
@@ -22,7 +23,7 @@ import java.util.Objects;
 @RequestMapping(path = "/prescription")
 @RequiredArgsConstructor
 @Slf4j
-public class PrescriptionController {
+public class PrescriptionController extends BadRequestHandler {
   private final ApiResponseEntityFactory responseFactory;
   private final PrescriptionService prescriptionService;
 
