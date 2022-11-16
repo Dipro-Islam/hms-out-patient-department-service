@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionTreatmentDto;
 import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDetailDto;
 import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDto;
 import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
@@ -436,10 +437,10 @@ public class PrescriptionTransform {
 
 
 
-  public static MedicineDeliveryDto toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(Prescription prescription){
+  public static MedicineDeliveryDto toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(Prescription prescription,PrescriptionDto prescriptionDto){
 
-    var medicineDeliveryDetailDtoList= prescription.getPrescriptionTreatmentList()
-      .parallelStream().map(PrescriptionTreatmentTransform::toMedicineDeliveryDetailDto).collect(Collectors.toList());
+    var medicineDeliveryDetailDtoList= prescriptionDto.getPrescriptionTreatmentDtoList()
+      .parallelStream().map((e) -> PrescriptionTreatmentTransform.toMedicineDeliveryDetailDto(prescription,e)).collect(Collectors.toList());
 
     return new MedicineDeliveryDto()
       .setDeliveryDate(LocalDateTime.now())

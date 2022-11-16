@@ -27,12 +27,6 @@ public class PrescriptionController extends BadRequestHandler {
   private final ApiResponseEntityFactory responseFactory;
   private final PrescriptionService prescriptionService;
 
-  @ExceptionHandler
-  @ResponseStatus(HttpStatus.BAD_REQUEST) public void handle(HttpMessageNotReadableException e) {
-    //throw new UserInformException("");
-    e.printStackTrace();
-  }
-
   @PostMapping()
   public ResponseEntity<ApiResponse<PrescriptionDto>> save(
     @Valid @RequestBody PrescriptionDto prescriptionDto) {

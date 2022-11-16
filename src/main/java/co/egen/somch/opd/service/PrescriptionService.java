@@ -78,8 +78,7 @@ public class PrescriptionService {
     Prescription prescription = createPrescription(prescriptionDto);
     createPrescriptionChildren(prescription, prescriptionDto);
     appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
-    var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescription);
-    pharmacySupport.saveMedicineDelivery(medicineDeliveryDto);
+
     if(!StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId())){
       this.referredPatientSave(prescription, prescriptionDto, ReferredType.Department);  //todo: need to refactor as event with kafka
     }
@@ -89,6 +88,10 @@ public class PrescriptionService {
     if(!StringUtils.isEmpty(prescriptionDto.getReferredHospitalId())){
       this.referredPatientSave(prescription, prescriptionDto, ReferredType.Hospital);  //todo: need to refactor as event with kafka
     }
+
+    var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescription,prescriptionDto);
+    pharmacySupport.saveMedicineDelivery(medicineDeliveryDto);
+
     return mapPrescriptionDto(prescription);
   }
 
