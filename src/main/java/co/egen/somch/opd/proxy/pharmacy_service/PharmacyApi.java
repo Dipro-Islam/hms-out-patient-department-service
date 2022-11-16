@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
   configuration = FeignProxyConfig.class)
 public interface PharmacyApi {
 
-  @PostMapping(OpdMicroServiceUsingFeignApi.PharmacyAPISaveMedicineDelivery)
+  @PostMapping(OpdMicroServiceUsingFeignApi.PharmacyAPISavesWithMedicineDeliveryDto)
   ResponseEntity<ApiResponse<MedicineDeliveryDto>> saveMedicineDelivery(
     @RequestBody MedicineDeliveryDto medicineDeliveryDto);
 
