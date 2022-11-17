@@ -89,4 +89,13 @@ public class PrescriptionTreatmentService {
 
     return new PageImpl<>(prescriptionTreatmentDtoList, pageable, query.fetchCount());
   }
+
+  public List<PrescriptionTreatmentDto> prescriptionTreatmentDtoByPrescriptionId(String prescriptionId) {
+
+
+
+
+
+    return null;
+  }
 }

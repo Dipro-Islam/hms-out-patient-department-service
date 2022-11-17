@@ -10,6 +10,7 @@ import co.egen.somch.common.enums.opd_service.ReferredType;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
+import co.egen.somch.opd.controller.request_dto.PrescriptionTreatmentSearchDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.proxy.pharmacy_service.support.PharmacySupport;
 import co.egen.somch.opd.repository.PrescriptionRepository;
@@ -156,8 +157,9 @@ public class PrescriptionService {
     }
   }
 
-  public PrescriptionDto getPrescriptionById(String id) {
-    //entityValidationService.validatePrescription(id);
+  public PrescriptionDto getOnePrescription(PrescriptionSearchDto searchDto) {
+    //Predicate predicate = getOnePrescriptionPredicate(searchDto);
+    Predicate predicate = getPrescriptionPredicate(searchDto);
 
     final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment ap = new QAppointment("ap");
@@ -167,14 +169,40 @@ public class PrescriptionService {
     var prescription = query.from(qPrescription)
       .leftJoin(qPrescription.appointment, ap).fetchJoin()
       .leftJoin(ap.ticket, t).fetchJoin()
-      //.leftJoin(qPrescription.prescriptionContinue, co).fetchJoin()
-      //.leftJoin(qPrescription.referredPrescription, rf).fetchJoin()
-      .where(qPrescription.enabled.eq(true)
-        .and(qPrescription.id.eq(id))
-      )
+      .where(predicate)
+      .orderBy(qPrescription.prescriptionDate.desc())
       .fetchFirst();
 
-    return prepareResponsePrescriptionDto(id, prescription);
+    return prepareResponsePrescriptionDto(prescription.getId(), prescription);
+  }
+
+  private PrescriptionDto prepareResponsePrescriptionDto(String prescriptionId, Prescription prescription) {
+    PrescriptionDto prescriptionDto = mapPrescriptionDto(prescription);
+    prescriptionDto.setPrescriptionAdviceDtoList(prescriptionAdviceService.prescriptionAdviceDtoListByPrescriptionId(prescriptionId));
+    prescriptionDto.setPrescriptionVitalDtoList(prescriptionVitalService.prescriptionVitalDtoListByPrescriptionId(prescriptionId));
+    prescriptionDto.setPrescriptionAllergyDtoList(prescriptionAllergyService.prescriptionAllergyDtoListByPrescriptionId(prescriptionId));
+    prescriptionDto.setPrescriptionChiefComplaintDtoList(prescriptionChiefComplaintService.prescriptionChiefComplaintDtoListByPrescriptionId(prescriptionId));
+    prescriptionDto.setPrescriptionChronicDiseaseDtoList(prescriptionChronicDiseaseService.prescriptionChronicDiseaseDtoListByPrescriptionId(prescriptionId));
+    prescriptionDto.setPrescriptionDiagnosisDtoList(prescriptionDiagnosisService.prescriptionDiagnosisDtoListByPrescriptionId(prescriptionId));
+    prescriptionDto.setPrescriptionInvestigationDtoList(prescriptionInvestigationService.prescriptionInvestigationDtoListByPrescriptionId(prescriptionId));
+    prescriptionDto.setPrescriptionPastHistoryDtoList(prescriptionPastHistoryService.prescriptionPastHistoryDtoListByPrescriptionId(prescriptionId));
+    prescriptionDto.setPrescriptionProcedureDtoList(prescriptionProcedureService.prescriptionProcedureDtoListByPrescriptionId(prescriptionId));
+
+    prescriptionDto.setPrescriptionTreatmentDtoList(prescriptionTreatmentService.prescriptionTreatmentDtoByPrescriptionId(prescriptionId));
+
+    var prescriptionTreatmentSearchDto =new PrescriptionTreatmentSearchDto().setPrescriptionId(prescriptionId);
+    prescriptionTreatmentSearchDto.setPage(0);
+    prescriptionTreatmentSearchDto.setSize(500);
+    prescriptionDto.setPrescriptionTreatmentDtoList(prescriptionTreatmentService.search(prescriptionTreatmentSearchDto).getContent());
+
+    if (Objects.nonNull(prescription.getPrescriptionEye())) {
+      prescriptionDto.setPrescriptionEyeDto(prescriptionEyeService.getPrescriptionEyeById(prescriptionId));
+    }
+    if (PrescriptionType.OPD_DENTAL.equals(prescription.getPrescriptionTypeKey())) {
+      prescriptionDto.setPrescriptionDentalFindingDtoList(prescriptionDentalFindingService.prescriptionDentalFindingDtoListByPrescriptionId(prescriptionId));
+      prescriptionDto.setPrescriptionDentalTreatmentPlanDtoList(prescriptionDentalTreatmentPlanService.prescriptionDentalTreatmentPlanDtoListByPrescriptionId(prescriptionId));
+    }
+    return prescriptionDto;
   }
 
   public Page<PrescriptionDto> searchPrescriptionPage(PrescriptionSearchDto searchDto) {
@@ -232,24 +260,7 @@ public class PrescriptionService {
     return new PageImpl<>(resultList);
   }
 
-  public PrescriptionDto getOnePrescription(PrescriptionSearchDto searchDto) {
-    //Predicate predicate = getOnePrescriptionPredicate(searchDto);
-    Predicate predicate = getPrescriptionPredicate(searchDto);
 
-    final QPrescription qPrescription = QPrescription.prescription;
-    final QAppointment ap = new QAppointment("ap");
-    final QTicket t = new QTicket("t");
-    final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
-
-    var prescription = query.from(qPrescription)
-      .leftJoin(qPrescription.appointment, ap).fetchJoin()
-      .leftJoin(ap.ticket, t).fetchJoin()
-      .where(predicate)
-      .orderBy(qPrescription.prescriptionDate.desc())
-      .fetchFirst();
-
-    return prepareResponsePrescriptionDto(prescription.getId(), prescription);
-  }
 
   public Page<PrescriptionDto> searchPrescriptionEyePage(PrescriptionSearchDto searchDto) {
     Predicate predicate = getPrescriptionPredicate(searchDto);
@@ -544,27 +555,6 @@ public class PrescriptionService {
     }
   }
 
-  private PrescriptionDto prepareResponsePrescriptionDto(String prescriptionId, Prescription prescription) {
-    PrescriptionDto prescriptionDto = mapPrescriptionDto(prescription);
-    prescriptionDto.setPrescriptionAdviceDtoList(prescriptionAdviceService.prescriptionAdviceDtoListByPrescriptionId(prescriptionId));
-    prescriptionDto.setPrescriptionVitalDtoList(prescriptionVitalService.prescriptionVitalDtoListByPrescriptionId(prescriptionId));
-    prescriptionDto.setPrescriptionAllergyDtoList(prescriptionAllergyService.prescriptionAllergyDtoListByPrescriptionId(prescriptionId));
-    prescriptionDto.setPrescriptionChiefComplaintDtoList(prescriptionChiefComplaintService.prescriptionChiefComplaintDtoListByPrescriptionId(prescriptionId));
-    prescriptionDto.setPrescriptionChronicDiseaseDtoList(prescriptionChronicDiseaseService.prescriptionChronicDiseaseDtoListByPrescriptionId(prescriptionId));
-    prescriptionDto.setPrescriptionDiagnosisDtoList(prescriptionDiagnosisService.prescriptionDiagnosisDtoListByPrescriptionId(prescriptionId));
-    prescriptionDto.setPrescriptionInvestigationDtoList(prescriptionInvestigationService.prescriptionInvestigationDtoListByPrescriptionId(prescriptionId));
-    prescriptionDto.setPrescriptionPastHistoryDtoList(prescriptionPastHistoryService.prescriptionPastHistoryDtoListByPrescriptionId(prescriptionId));
-    prescriptionDto.setPrescriptionProcedureDtoList(prescriptionProcedureService.prescriptionProcedureDtoListByPrescriptionId(prescriptionId));
-    //prescriptionDto.setPrescriptionMedicationRequestResponseDtoList(prescriptionMedicationService.prescriptionTreatmentDtoByPrescriptionId(prescriptionId));
-    if (Objects.nonNull(prescription.getPrescriptionEye())) {
-      prescriptionDto.setPrescriptionEyeDto(prescriptionEyeService.getPrescriptionEyeById(prescriptionId));
-    }
-    if (PrescriptionType.OPD_DENTAL.equals(prescription.getPrescriptionTypeKey())) {
-      prescriptionDto.setPrescriptionDentalFindingDtoList(prescriptionDentalFindingService.prescriptionDentalFindingDtoListByPrescriptionId(prescriptionId));
-      prescriptionDto.setPrescriptionDentalTreatmentPlanDtoList(prescriptionDentalTreatmentPlanService.prescriptionDentalTreatmentPlanDtoListByPrescriptionId(prescriptionId));
-    }
-    return prescriptionDto;
-  }
 
   private void disablePrescriptionChronicDiseaseList(Prescription prescription) {
     final QPrescriptionChronicDisease pinv = QPrescriptionChronicDisease.prescriptionChronicDisease;

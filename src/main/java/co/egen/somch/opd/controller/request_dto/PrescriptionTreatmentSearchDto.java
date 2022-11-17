@@ -18,6 +18,7 @@ public class PrescriptionTreatmentSearchDto extends SearchDto {
   private String patientRegId;
   private LocalDate createdDateFrom;
   private LocalDate createdDateTo;
+  private String  prescriptionId;
 
   private List<String> idList;
 

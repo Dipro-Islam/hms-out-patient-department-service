@@ -6,6 +6,7 @@ import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.opd_service.HeightType;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import co.egen.somch.common.utill.DateUtility;
+import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.proxy.registration_service.dto.EmployeeDepartmentProjection;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
@@ -44,7 +45,7 @@ public class PrescriptionReportService {
         else if (PrescriptionType.EMERGENCY_GENERAL.equals(prescriptionType))
             reportFile = this.getClass().getResourceAsStream("/reports/jrxml/emergency_general_prescriptionV1.jrxml");
 
-        PrescriptionDto prescriptionDto = prescriptionService.getPrescriptionById(id);
+        PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
         PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
           .patientRegId(prescriptionDto.getPatientRegId())
           .build());
