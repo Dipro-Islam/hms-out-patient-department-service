@@ -86,15 +86,15 @@ public class TicketService {
     if (patientCanBuyCheck(ticketDto)) {
       synchronized (this) {
         var patientRegInfoDto = this.getPatientRegInfoDto(
-            PatientRegistrationSearch.builder()
-                .patientRegId(ticketDto.getPatientRegId()).build()
+          PatientRegistrationSearch.builder()
+            .patientRegId(ticketDto.getPatientRegId()).build()
         );
         ticketDto
-            .setTicketNcId(this.generateTicketNcId())
-            .setTicketStatus(TicketStatus.Pending)
-            .setPatientId(patientRegInfoDto.getId())
-            .setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
-            .setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
+          .setTicketNcId(this.generateTicketNcId())
+          .setTicketStatus(TicketStatus.Pending)
+          .setPatientId(patientRegInfoDto.getId())
+          .setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
+          .setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
 
         Ticket ticket = prepareTicket(new Ticket(), ticketDto);
         ticket = ticketRepository.save(ticket);
@@ -112,34 +112,34 @@ public class TicketService {
 
   public void callTicketInvoiceSave(TicketDto ticketDto, PatientRegInfoDto patientRegInfoDto) {
     var invoiceDto = billingSupport.saveTicketInvoice(
-        new TicketInvoiceRequestDto()
-            .setTicket(ticketDto)
-            .setTicketPatient(
-                new TicketPatientDto()
-                    .setPatientId(patientRegInfoDto.getId())
-                    .setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
-                    .setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
-                    .setDob(!StringUtils.isEmpty(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()) ? LocalDate.parse(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()) : null)
-                    .setContactNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())
-                    .setPatientTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumKey())
-                    .setPatientTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumValue())
-                    .setGenderId(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderId())
-                    .setGenderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())
-                    .setBloodGroupId(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupId())
-                    .setBloodGroupName(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupName())
-            ));
+      new TicketInvoiceRequestDto()
+        .setTicket(ticketDto)
+        .setTicketPatient(
+          new TicketPatientDto()
+            .setPatientId(patientRegInfoDto.getId())
+            .setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
+            .setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
+            .setDob(!StringUtils.isEmpty(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()) ? LocalDate.parse(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()) : null)
+            .setContactNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())
+            .setPatientTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumKey())
+            .setPatientTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumValue())
+            .setGenderId(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderId())
+            .setGenderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())
+            .setBloodGroupId(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupId())
+            .setBloodGroupName(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupName())
+        ));
 
 
     final QTicket qTicket = QTicket.ticket;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(qTicket)
-        .set(qTicket.invoiceId, invoiceDto.getId())
-        .set(qTicket.invoiceNcId, invoiceDto.getInvoiceNcId())
-        .set(qTicket.invoiceDate, invoiceDto.getInvoiceDate())
-        .set(qTicket.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
-        .set(qTicket.lastModifiedDate, LocalDateTime.now())
-        .where(qTicket.id.eq(ticketDto.getId()))
-        .execute();
+      .set(qTicket.invoiceId, invoiceDto.getId())
+      .set(qTicket.invoiceNcId, invoiceDto.getInvoiceNcId())
+      .set(qTicket.invoiceDate, invoiceDto.getInvoiceDate())
+      .set(qTicket.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
+      .set(qTicket.lastModifiedDate, LocalDateTime.now())
+      .where(qTicket.id.eq(ticketDto.getId()))
+      .execute();
 
   }
 
@@ -160,26 +160,26 @@ public class TicketService {
     final QTicket ticket = QTicket.ticket;
     final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
     return query.from(ticket)
-        .where(
-            ticket.ticketDate.eq(LocalDate.now())
-                .and(ticket.patientRegId.eq(ticketDto.getPatientRegId()))
-                .and(ticket.departmentId.eq(ticketDto.getDepartmentId()))
-                .and(ticket.enabled.eq(true))
-                .and(ticket.ticketStatus.ne(TicketStatus.Invalid))
-        )
-        .fetch();
+      .where(
+        ticket.ticketDate.eq(LocalDate.now())
+          .and(ticket.patientRegId.eq(ticketDto.getPatientRegId()))
+          .and(ticket.departmentId.eq(ticketDto.getDepartmentId()))
+          .and(ticket.enabled.eq(true))
+          .and(ticket.ticketStatus.ne(TicketStatus.Invalid))
+      )
+      .fetch();
   }
 
   private List<Ticket> patientDailyTicketList(TicketDto ticketDto) {
     final QTicket ticket = QTicket.ticket;
     final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
     return query.from(ticket)
-        .where(
-            ticket.ticketDate.eq(LocalDate.now())
-                .and(ticket.patientRegId.eq(ticketDto.getPatientRegId()))
-                .and(ticket.enabled.eq(true))
-        )
-        .fetch();
+      .where(
+        ticket.ticketDate.eq(LocalDate.now())
+          .and(ticket.patientRegId.eq(ticketDto.getPatientRegId()))
+          .and(ticket.enabled.eq(true))
+      )
+      .fetch();
   }
 
   private String generateTicketNcId() {
@@ -208,18 +208,18 @@ public class TicketService {
       final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
 
       return query.from(ticket)
-          .where(
-              ticket.ticketNcId.like("%" + ticketValue + "%")
-          )
-          .orderBy(ticket.ticketNcId.desc())
-          .fetchFirst();
+        .where(
+          ticket.ticketNcId.like("%" + ticketValue + "%")
+        )
+        .orderBy(ticket.ticketNcId.desc())
+        .fetchFirst();
     }
   }
 
   public TicketResponse getTicketById(String id) {
     var ticket = entityValidationService.validateTicket(id);
     var patientRegInfoDto = this.getPatientRegInfoDto(
-        PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
+      PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
     );
     return prepareTicketResponse(ticket, patientRegInfoDto);
   }
@@ -230,7 +230,7 @@ public class TicketService {
     if (ticket.getTicketStatus() == TicketStatus.Pending) {
 
       var patientRegInfoDto = this.getPatientRegInfoDto(
-          PatientRegistrationSearch.builder().patientRegId(ticketDto.getPatientRegId()).build()
+        PatientRegistrationSearch.builder().patientRegId(ticketDto.getPatientRegId()).build()
       );
       ticket.setPreviousDepartmentId(ticket.getDepartmentId());
       ticket.setPreviousDepartmentName(ticket.getDepartmentName());
@@ -251,9 +251,11 @@ public class TicketService {
   public Page<TicketResponse> searchTicketPageForPatient(TicketSearchDto searchDto) {
 
     var patientRegInfoDtoList = this.getPatientRegInfoListForPatient(
-      PatientRegistrationSearch.builder().patientAccountId(
-        currentPatientAccountProvider.getCurrentPatientAccount().getId()
-      ).build()
+      PatientRegistrationSearch.builder().
+        patientAccountId(currentPatientAccountProvider.getCurrentPatientAccount().getId())
+        .page(0)
+        .size(500)
+        .build()
     );
 
     var patientIdList = patientRegInfoDtoList.stream()
@@ -270,15 +272,15 @@ public class TicketService {
     final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Ticket.class));
     var ticketList = querydsl.applySorting(pageable.getSort(), query)
-        .from(t)
-        .where(predicate)
-        .limit(pageable.getPageSize())
-        .offset(pageable.getOffset())
-        .fetch();
+      .from(t)
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset())
+      .fetch();
 
     var resultList = ticketList.stream()
-        .map(ticket -> this.prepareTicketResponseDto(ticket, patientRegInfoDtoList))
-        .collect(Collectors.toList());
+      .map(ticket -> this.prepareTicketResponseDto(ticket, patientRegInfoDtoList))
+      .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
@@ -291,23 +293,23 @@ public class TicketService {
     final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Ticket.class));
     var ticketList = querydsl.applySorting(pageable.getSort(), query)
-        .from(t)
-        .where(predicate)
-        .limit(pageable.getPageSize())
-        .offset(pageable.getOffset())
-        .fetch();
+      .from(t)
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset())
+      .fetch();
 
     var patientRegIdList = ticketList.stream()
-        .map(ticket -> ticket.getPatientRegId())
-        .distinct()
-        .collect(Collectors.toList());
+      .map(ticket -> ticket.getPatientRegId())
+      .distinct()
+      .collect(Collectors.toList());
 
     var patientRegInfoDtoList = this.getPatientRegInfoList(
-        PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
+      PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
     );
     var resultList = ticketList.stream()
-        .map(ticket -> this.prepareTicketResponseDto(ticket, patientRegInfoDtoList))
-        .collect(Collectors.toList());
+      .map(ticket -> this.prepareTicketResponseDto(ticket, patientRegInfoDtoList))
+      .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
@@ -320,29 +322,29 @@ public class TicketService {
     final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Ticket.class));
     var ticketList = querydsl.applySorting(sort, query)
-        .from(t)
-        .where(predicate)
-        .fetch();
+      .from(t)
+      .where(predicate)
+      .fetch();
 
     var patientRegIdList = ticketList.stream()
-        .map(ticket -> ticket.getPatientRegId())
-        .distinct()
-        .collect(Collectors.toList());
+      .map(ticket -> ticket.getPatientRegId())
+      .distinct()
+      .collect(Collectors.toList());
 
     var patientRegInfoDtoList = this.getPatientRegInfoList(
-        PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
+      PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
     );
     var resultList = ticketList.stream()
-        .map(ticket -> this.prepareTicketResponseDto(ticket, patientRegInfoDtoList))
-        .collect(Collectors.toList());
+      .map(ticket -> this.prepareTicketResponseDto(ticket, patientRegInfoDtoList))
+      .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
   }
 
   private TicketResponse prepareTicketResponseDto(Ticket ticket, List<PatientRegInfoDto> patientRegInfoDtoList) {
     var patientRegInfoDto = patientRegInfoDtoList.stream()
-        .filter(prid -> Objects.equals(prid.getPatientRegInfoBasicDto().getPatientRegId(), ticket.getPatientRegId()))
-        .findFirst().get();
+      .filter(prid -> Objects.equals(prid.getPatientRegInfoBasicDto().getPatientRegId(), ticket.getPatientRegId()))
+      .findFirst().get();
     return prepareTicketResponse(ticket, patientRegInfoDto);
   }
 
