@@ -26,8 +26,8 @@ spring:
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://192.168.10.119:5432/somch_opd_stage
     name: somch_opd_stage
-    username: somch_dev_user
-    password: somch_dev_user
+    username: somch_stage_user
+    password: somch_stage_user
 
   jpa:
     hibernate:
