@@ -16,15 +16,15 @@ public class PermissionServiceImpl implements PermissionService {
 
   public List<ApiInfoDto> getPermitAllUriList(){
     List<ApiInfoDto> permitAllApiInfoDtoList= List.of(
-      new ApiInfoDto("get","/api/v1/registration/swagger-ui/index.html"),
-      new ApiInfoDto("get","/api/v1/registration/swagger-ui/swagger-ui.css"),
-      new ApiInfoDto("get","/api/v1/registration/swagger-ui/swagger-ui-bundle.js"),
-      new ApiInfoDto("get","/api/v1/registration/swagger-ui/swagger-ui-standalone-preset.js"),
-      new ApiInfoDto("get","/api/v1/registration/swagger-ui/index.css"),
-      new ApiInfoDto("get","/api/v1/registration/swagger-ui/swagger-initializer.js"),
-      new ApiInfoDto("get","/api/v1/registration/v3/api-docs/swagger-config"),
-      new ApiInfoDto("get","/api/v1/registration/swagger-ui/favicon-32x32.png"),
-      new ApiInfoDto("get","/api/v1/registration/v3/api-docs"),
+      new ApiInfoDto("get","/api/v1/opd/swagger-ui/index.html"),
+      new ApiInfoDto("get","/api/v1/opd/swagger-ui/swagger-ui.css"),
+      new ApiInfoDto("get","/api/v1/opd/swagger-ui/swagger-ui-bundle.js"),
+      new ApiInfoDto("get","/api/v1/opd/swagger-ui/swagger-ui-standalone-preset.js"),
+      new ApiInfoDto("get","/api/v1/opd/swagger-ui/index.css"),
+      new ApiInfoDto("get","/api/v1/opd/swagger-ui/swagger-initializer.js"),
+      new ApiInfoDto("get","/api/v1/opd/v3/api-docs/swagger-config"),
+      new ApiInfoDto("get","/api/v1/opd/swagger-ui/favicon-32x32.png"),
+      new ApiInfoDto("get","/api/v1/opd/v3/api-docs"),
 
       new ApiInfoDto("post","/api/v1/opd/test2/{id}")
     );
