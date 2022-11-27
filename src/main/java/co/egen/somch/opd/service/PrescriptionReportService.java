@@ -66,9 +66,9 @@ public class PrescriptionReportService {
         params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
 
         params.put("doctorName", prescriptionDto.getPrescribedByName());
-        params.put("doctorDegree1", employeeDto.getDegree1());
-        params.put("doctorDegree2", employeeDto.getDegree2());
-        params.put("doctorDegree3", employeeDto.getDegree3());
+        params.put("doctorDegree1", null);
+        params.put("doctorDegree2", null);
+        params.put("doctorDegree3", null);
 
         params.put("clinicalId", prescriptionDto.getClinicalId());
         params.put("clinicalName", prescriptionDto.getClinicalName());
@@ -273,7 +273,7 @@ public class PrescriptionReportService {
             if (Objects.nonNull(vitalOpt.get().getPulse())) {
                 sb.append("Pulse: ").append(vitalOpt.get().getPulse());
             }
-            if (Objects.nonNull(vitalOpt.get().getPulseType().getValue())) {
+            if (Objects.nonNull(vitalOpt.get().getPulseType())) {
                 sb.append(" bpm: ").append(vitalOpt.get().getPulseType().getValue());
             }
             if (Objects.nonNull(vitalOpt.get().getBloodPressureSys())) {

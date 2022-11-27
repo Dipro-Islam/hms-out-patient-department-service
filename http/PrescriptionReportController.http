@@ -1,0 +1,5 @@
+
+### PrescriptionReportController:printGeneralPrescription
+GET http://localhost:9015/api/v1/opd/prescription-report/print-general-prescription?id=50dc688a-5a1f-43f8-8461-dddf779ed026&prescriptionType=OPD_GENERAL
+Accept: application/json
+Authorization: Bearer {{access_token}}
