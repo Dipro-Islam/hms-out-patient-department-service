@@ -3,6 +3,7 @@ package co.egen.somch.opd.service.transform;
 import co.egen.somch.common.dto.opd_service.PrescriptionEyeDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionEye;
+import org.springframework.beans.BeanUtils;
 
 import java.util.Objects;
 
@@ -224,7 +225,13 @@ public class PrescriptionEyeTransform {
                 .build();
     }
 
-    public static PrescriptionEye mapPrescriptionEye(Prescription prescription, PrescriptionEyeDto prescriptionEyeDto) {
+    public static PrescriptionEye mapPrescriptionEye(PrescriptionEyeDto prescriptionEyeDto) {
+        var prescriptionEye = new PrescriptionEye();
+        BeanUtils.copyProperties(prescriptionEyeDto, prescriptionEye);
+        return prescriptionEye;
+    }
+
+   /* public static PrescriptionEye mapPrescriptionEye(Prescription prescription, PrescriptionEyeDto prescriptionEyeDto) {
         return PrescriptionEye.builder()
                 .id(prescriptionEyeDto.getId())
                 .prescription(prescription)
@@ -435,12 +442,12 @@ public class PrescriptionEyeTransform {
                 .leftOphthalCrystallineLensName(prescriptionEyeDto.getLeftOphthalCrystallineLensName())
                 .leftOphthalCrystallineLensOther(prescriptionEyeDto.getLeftOphthalCrystallineLensOther())
                 .build();
-    }
+    }*/
 
-    public static void mapPrescriptionEye(PrescriptionEye prescriptionEye, PrescriptionEyeDto prescriptionEyeDto) {
+ /*   public static void mapPrescriptionEye(PrescriptionEye prescriptionEye, PrescriptionEyeDto prescriptionEyeDto) {
         prescriptionEye.setPrescriptionNcId(prescriptionEyeDto.getPrescriptionNcId());
         prescriptionEye.setPrescriptionId(prescriptionEyeDto.getPrescriptionId());
         prescriptionEye.setAdmissionId(prescriptionEyeDto.getAdmissionId());
 
-    }
+    }*/
 }
