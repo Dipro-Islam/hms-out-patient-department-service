@@ -38,7 +38,8 @@ public class TicketController extends BadRequestHandler {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
     } catch (Exception e) {
-      log.error("Error in save ticket {}", e.getMessage());
+      e.printStackTrace();
+      log.error("Error in TicketController::save [{}]", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
@@ -99,7 +100,8 @@ public class TicketController extends BadRequestHandler {
       log.error("{}", e.getMessage());
       return responseFactory.notFound();
     } catch (Exception e) {
-      log.error("Error in registration ticket {}", e.getMessage());
+      e.printStackTrace();
+      log.error("Error in TicketController:: generateRegistrationTicket [{}]", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }

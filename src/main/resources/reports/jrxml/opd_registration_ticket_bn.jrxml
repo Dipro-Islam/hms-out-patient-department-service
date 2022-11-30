@@ -4,7 +4,6 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<style name="barcode" hTextAlign="Center" hImageAlign="Center" vImageAlign="Middle"/>
 	<parameter name="preparedAt" class="java.lang.String"/>
-	<parameter name="preparedBy" class="java.lang.String"/>
 	<parameter name="eGenerationLogo" class="java.lang.Object"/>
 	<parameter name="marsLogo" class="java.lang.Object"/>
 	<parameter name="appointmentDate" class="java.lang.String"/>

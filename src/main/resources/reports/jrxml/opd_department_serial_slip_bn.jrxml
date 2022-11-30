@@ -15,7 +15,6 @@
 	<parameter name="preparedAt" class="java.lang.String"/>
 	<parameter name="eGenerationLogo" class="java.lang.Object"/>
 	<parameter name="marsLogo" class="java.lang.Object"/>
-	<parameter name="preparedBy" class="java.lang.String"/>
 	<parameter name="duplicate" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>

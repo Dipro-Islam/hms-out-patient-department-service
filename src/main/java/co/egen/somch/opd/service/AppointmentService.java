@@ -452,7 +452,6 @@ public class AppointmentService {
     params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
     params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
     params.put("duplicate", searchDto.getPrintType().equals(PrintTypeEnum.DUPLICATE_PRINT) ? "Duplicate": null);
-    params.put("preparedBy", employeeInfoService.getCurrentUser().getFullName());
     params.put("preparedAt", reportResourceService.getCurrentDateTime());
 
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
