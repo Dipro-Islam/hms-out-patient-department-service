@@ -28,7 +28,8 @@ public class PrescriptionEyeService {
   @Transactional
   public void savePrescriptionEye(Prescription prescription, PrescriptionEyeDto prescriptionEyeDto) {
     if (Objects.nonNull(prescription) && Objects.nonNull(prescriptionEyeDto)) {
-      PrescriptionEye prescriptionEye = mapPrescriptionEye(prescription, prescriptionEyeDto);
+      PrescriptionEye prescriptionEye = mapPrescriptionEye(prescriptionEyeDto);
+      prescriptionEye.setPrescription(prescription);
       prescriptionEyeRepository.save(prescriptionEye);
     }
   }
@@ -36,7 +37,7 @@ public class PrescriptionEyeService {
   @Transactional
   public void updatePrescriptionEye(Prescription prescription, PrescriptionEyeDto prescriptionEyeDto) {
     entityValidationService.validatePrescriptionEye(prescriptionEyeDto.getId());
-    PrescriptionEye prescriptionEye = mapPrescriptionEye(prescription, prescriptionEyeDto);
+    PrescriptionEye prescriptionEye = mapPrescriptionEye(prescriptionEyeDto);
     prescriptionEyeRepository.save(prescriptionEye);
   }
 
