@@ -277,7 +277,6 @@ public class AppointmentService {
       .from(appointment)
       .leftJoin(appointment.ticket, ticket)
       .where(predicate)
-      //.orderBy(appointment.createdDate.desc())
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();
@@ -292,7 +291,8 @@ public class AppointmentService {
     );
 
     var resultList = appointmentList.stream()
-      .map(apnt -> this.prepareAppointmentResponse(apnt, patientRegInfoDtoList))
+      .map(appointment1 -> this.prepareAppointmentResponse(appointment1, patientRegInfoDtoList))
+      .filter(Objects::nonNull)
       .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -331,7 +331,7 @@ public class AppointmentService {
       .fetch();
 
     var resultList = appointmentList.stream()
-      .map(apnt -> this.prepareAppointmentResponse(apnt, patientRegInfoDtoList))
+      .map(appointment1 -> this.prepareAppointmentResponse(appointment1, patientRegInfoDtoList))
       .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
@@ -343,11 +343,18 @@ public class AppointmentService {
 
 
   private AppointmentResponse prepareAppointmentResponse(Appointment appointment, List<PatientRegInfoDto> patientRegInfoDtoList) {
-    var patientRegInfoDto = patientRegInfoDtoList.stream()
-      .filter(prid -> Objects.equals(prid.getPatientRegInfoBasicDto().getPatientRegId(), appointment.getTicket().getPatientRegId()))
-      .findFirst()
-      .get();
-    return AppointmentTransform.prepareAppointmentResponse(appointment, patientRegInfoDto);
+    var patientRegInfoDto = patientRegInfoDtoList.parallelStream()
+      .filter(patientRegInfoDto1 ->
+        Objects.nonNull(patientRegInfoDto1)
+          && Objects.nonNull(patientRegInfoDto1.getPatientRegInfoBasicDto())
+          && Objects.nonNull(patientRegInfoDto1.getPatientRegInfoBasicDto().getPatientRegId())
+          && Objects.nonNull(appointment)
+          && Objects.nonNull(appointment.getTicket())
+          && Objects.nonNull(appointment.getTicket().getPatientRegId())
+          && Objects.equals(patientRegInfoDto1.getPatientRegInfoBasicDto().getPatientRegId(), appointment.getTicket().getPatientRegId())
+      )
+      .findFirst() ;
+    return patientRegInfoDto.map(e -> AppointmentTransform.prepareAppointmentResponse(appointment, e)).orElse(null);
   }
 
   public List<String> getAllDepartmentForLoginEmployee(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
