@@ -30,9 +30,9 @@ public class PrescriptionDentalFindingDetail extends Auditable {
   private String prescriptionDentalFindingId;
 
   @Column(name = "clinical_finding_id")
-  private String clinicalFindingId;
+  private String clinicalFindingId; //opdLookupdetailId
   @Column(name = "clinical_finding_name")
-  private String clinicalFindingName;
+  private String clinicalFindingName; //opdLookupdetailName
 
 
 }

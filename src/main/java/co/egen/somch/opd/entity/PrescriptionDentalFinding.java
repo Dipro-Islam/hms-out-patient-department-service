@@ -37,11 +37,11 @@ public class PrescriptionDentalFinding extends Auditable {
   private String admissionId;
 
   @Column(name = "teeth_id")
-  private String teethId;
+  private String teethId; //opdLookupdetailId
   @Column(name = "teeth_name")
-  private String teethName;
+  private String teethName; //opdLookupdetailName
   @Column(name = "teeth_nc_id")
-  private String teethNcId;
+  private String teethNcId; //opdLookupdetailNcId
 
   @OneToMany(mappedBy = "prescriptionDentalFinding", fetch = FetchType.LAZY)
   private List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailList;
