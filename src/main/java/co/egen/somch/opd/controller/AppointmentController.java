@@ -143,7 +143,8 @@ public class AppointmentController {
       log.error("{}", e.getMessage());
       return responseFactory.notFound();
     } catch (Exception e) {
-      log.error("Error in department serial slip {}", e.getMessage());
+      e.printStackTrace();
+      log.error("Error in AppointmentController::getDepartmentSerialSlip [{}]", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }

@@ -19,8 +19,8 @@ public class PrescriptionDentalFindingDetailTransform {
         return PrescriptionDentalFindingDetail.builder()
                 .prescriptionDentalFindingId(prescriptionDentalFinding.getId())
                 .prescriptionDentalFinding(prescriptionDentalFinding)
-                .clinicalFindingId(prescriptionDentalFindingDetailDto.getClinicalFindingId())
-                .clinicalFindingName(prescriptionDentalFindingDetailDto.getClinicalFindingName())
+                .opdLookupDetailId(prescriptionDentalFindingDetailDto.getOpdLookupDetailId())
+                .opdLookupDetailName(prescriptionDentalFindingDetailDto.getOpdLookupDetailName())
                 .build();
     }
 
@@ -32,8 +32,8 @@ public class PrescriptionDentalFindingDetailTransform {
         return PrescriptionDentalFindingDetailDto.builder()
                 .id(prescriptionDentalFindingDetail.getId())
                 .prescriptionDentalFindingId(prescriptionDentalFindingDetail.getPrescriptionDentalFindingId())
-                .clinicalFindingId(prescriptionDentalFindingDetail.getClinicalFindingId())
-                .clinicalFindingName(prescriptionDentalFindingDetail.getClinicalFindingName())
+                .opdLookupDetailId(prescriptionDentalFindingDetail.getOpdLookupDetailId())
+                .opdLookupDetailName(prescriptionDentalFindingDetail.getOpdLookupDetailName())
                 .enabled(prescriptionDentalFindingDetail.getEnabled())
                 .createdDate(prescriptionDentalFindingDetail.getCreatedDate())
                 .lastModifiedDate(prescriptionDentalFindingDetail.getLastModifiedDate())

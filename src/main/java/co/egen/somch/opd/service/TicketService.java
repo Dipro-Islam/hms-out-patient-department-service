@@ -136,11 +136,21 @@ public class TicketService {
       .set(qTicket.invoiceId, invoiceDto.getId())
       .set(qTicket.invoiceNcId, invoiceDto.getInvoiceNcId())
       .set(qTicket.invoiceDate, invoiceDto.getInvoiceDate())
-      .set(qTicket.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
+      .set(qTicket.lastModifiedBy, this.getUserId())
       .set(qTicket.lastModifiedDate, LocalDateTime.now())
       .where(qTicket.id.eq(ticketDto.getId()))
       .execute();
 
+  }
+
+  public String getUserId() {
+    String username = "";
+    if(Optional.ofNullable(currentEmployeeProvider.getCurrentEmployee()).isPresent()) {
+      username = currentEmployeeProvider.getCurrentEmployee().getId();
+    } else {
+      username = currentPatientAccountProvider.getCurrentPatientAccount().getId();
+    }
+    return username;
   }
 
   private boolean patientCanBuyCheck(TicketDto ticketDto) {
@@ -380,7 +390,6 @@ public class TicketService {
     params.put("duplicate", searchDto.getPrintType().equals(PrintTypeEnum.DUPLICATE_PRINT) ? "Duplicate": null);
     params.put("appointmentDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd/MM/yyyy"));
     params.put("preparedAt", reportResourceService.getCurrentDateTime());
-    params.put("preparedBy", employeeInfoService.getCurrentUser().getFullName());
 
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(ticketResponse)));
