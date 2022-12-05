@@ -53,7 +53,7 @@ public class PrescriptionAdviceService {
     if (!CollectionUtils.isEmpty(prescriptionAdviceList)) {
       return mapPrescriptionAdviceDtoList(prescriptionAdviceList);
     }
-    return Collections.EMPTY_LIST;
+    return List.of();
   }
 
   public Page<PrescriptionAdviceDto> searchPrescriptionAdviceList(PrescriptionAdviceSearchDto searchDto) {

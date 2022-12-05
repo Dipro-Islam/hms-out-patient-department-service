@@ -41,6 +41,32 @@ public class PrescriptionDentalTreatmentPlanTransform {
     return prescriptionDentalTreatmentPlan;
   }
 
+/*  public static PrescriptionDentalTreatmentPlan mapPrescriptionDentalTreatmentPlan(Prescription prescription, PrescriptionDentalTreatmentPlanDto prescriptionDentalTreatmentPlanDto) {
+    PrescriptionDentalTreatmentPlan prescriptionDentalTreatmentPlan = PrescriptionDentalTreatmentPlan.builder()
+            .id(prescriptionDentalTreatmentPlanDto.getId())
+            .prescriptionId(prescription.getId())
+            .prescription(prescription)
+            .prescriptionNcId(prescription.getPrescriptionNcId())
+//            .admissionId(prescription.getAdmissionId())
+            .teethId(prescriptionDentalTreatmentPlanDto.getTeethId())
+            .teethName(prescriptionDentalTreatmentPlanDto.getTeethName())
+            .teethNcId(prescriptionDentalTreatmentPlanDto.getTeethNcId())
+            .step(prescriptionDentalTreatmentPlanDto.getStep())
+            .description(prescriptionDentalTreatmentPlanDto.getDescription())
+            .plannedDate(prescriptionDentalTreatmentPlanDto.getPlannedDate())
+            .treatmentDate(prescriptionDentalTreatmentPlanDto.getTreatmentDate())
+            .build();
+    if (Objects.nonNull(prescriptionDentalTreatmentPlanDto.getEnabled()) && prescriptionDentalTreatmentPlanDto.getEnabled() == false) {
+      prescriptionDentalTreatmentPlan.setEnabled(false);
+    }
+    if (Objects.isNull(prescriptionDentalTreatmentPlanDto.getTreat()) || prescriptionDentalTreatmentPlanDto.getTreat() == false) {
+      prescriptionDentalTreatmentPlan.setTreat(false);
+    } else {
+      prescriptionDentalTreatmentPlan.setTreat(true);
+    }
+    return prescriptionDentalTreatmentPlan;
+  }*/
+
   public static List<PrescriptionDentalTreatmentPlanDto> mapPrescriptionDentalTreatmentPlanDtoList(List<PrescriptionDentalTreatmentPlan> prescriptionDentalTreatmentPlanList) {
     return prescriptionDentalTreatmentPlanList.stream().map(prescriptionDentalTreatmentPlan -> mapPrescriptionDentalTreatmentPlanDto(prescriptionDentalTreatmentPlan)).collect(Collectors.toList());
   }
