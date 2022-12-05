@@ -14,7 +14,4 @@ public class OpdServiceApplication {
 		SpringApplication.run(OpdServiceApplication.class, args);
 	}
 
-
-
-	
 }
