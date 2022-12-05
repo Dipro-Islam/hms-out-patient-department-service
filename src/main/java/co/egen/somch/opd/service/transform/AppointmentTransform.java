@@ -13,7 +13,10 @@ import co.egen.somch.opd.entity.Ticket;
 import org.apache.commons.lang3.StringUtils;
 
 import java.time.format.DateTimeFormatter;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.AgeUtil.AGE_SHORT_FORMATTER;
 import static co.egen.somch.common.utill.AgeUtil.getAge;
@@ -25,141 +28,163 @@ public class AppointmentTransform {
 
   private static final String DATE_FORMAT = "dd/MM/yyyy";
 
-    public static AppointmentResponse prepareAppointmentResponse(
-            Appointment appointment,
-            PatientRegInfoDto patientRegInfoDto) {
+  public static AppointmentResponse prepareAppointmentResponse(
+      Appointment appointment,
+      PatientRegInfoDto patientRegInfoDto) {
 
-        return AppointmentResponse.builder()
-                .id(appointment.getId())
-                .appointmentNcId(appointment.getAppointmentNcId())
-                .chiefComplain(appointment.getChiefComplain())
-                .priorityId(appointment.getPriorityId())
-                .priorityDetail(appointment.getPriorityDetail())
-                .serialNo(appointment.getSerialNo())
-                .appointmentDate(appointment.getAppointmentDate())
-                .appointmentStatus(appointment.getAppointmentStatus())
-                .ticket(TicketTransform.prepareTicketDto(appointment.getTicket(), new TicketDto()))
-                .ticketId(appointment.getTicketId())
-                .ticketNcId(appointment.getTicketNcId())
-                .departmentId(appointment.getDepartmentId())
-                .departmentName(appointment.getDepartmentName())
-                .doctorId(appointment.getDoctorId())
-                .doctorName(appointment.getDoctorName())
-                .roomId(appointment.getRoomId())
-                .roomName(appointment.getRoomName())
-                .referredPatientDto(Objects.nonNull(appointment.getReferredPatient()) ?
-                  ReferredPatientTransform.mapReferredPatientDto(appointment.getReferredPatient()) : null)
-                .referredPatientId(appointment.getReferredPatientId())
-                .createdDate(appointment.getCreatedDate())
-                .lastModifiedDate(appointment.getLastModifiedDate())
-                .patientId(patientRegInfoDto.getId())
-                .patientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
-                .patientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
-                .phoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())
-                .dob(patientRegInfoDto.getPatientRegInfoBasicDto().getDob())
-                .genderId(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderId())
-                .genderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())
-                .bloodGroupId(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupId())
-                .bloodGroupName(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupName())
-                .profileImageFileId(patientRegInfoDto.getPatientRegInfoBasicDto().getProfileImageFileId())
-                .patientTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumKey())
-                .patientTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumValue())
-                .registrationTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getRegistrationTypeEnumKey())
-                .registrationTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getRegistrationTypeEnumValue())
-                .patientRelationTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey())
-                .patientRelationTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumValue())
-                .presentAddressDivision(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressDivision())
-                .presentAddressDistrict(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressDistrict())
-                .presentAddressUpazila(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressUpazila())
-                .presentAddress(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress())
-                .presentDivisionId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDivisionId())
-                .presentDistrictId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDistrictId())
-                .presentUpazilaId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentUpazilaId())
-                .permanentDivisionId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentDivisionId())
-                .permanentDistrictId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentDistrictId())
-                .permanentUpazilaId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentUpazilaId())
-                .permanentAddressDivision(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDivision())
-                .permanentAddressDistrict(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDistrict())
-                .permanentAddressUpazila(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressUpazila())
-                .permanentAddress(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddress())
-                .build();
-    }
+    return AppointmentResponse.builder()
+        .id(appointment.getId())
+        .appointmentNcId(appointment.getAppointmentNcId())
+        .chiefComplain(appointment.getChiefComplain())
+        .priorityId(appointment.getPriorityId())
+        .priorityDetail(appointment.getPriorityDetail())
+        .serialNo(appointment.getSerialNo())
+        .appointmentDate(appointment.getAppointmentDate())
+        .appointmentStatus(appointment.getAppointmentStatus())
+        .ticket(TicketTransform.prepareTicketDto(appointment.getTicket(), new TicketDto()))
+        .ticketId(appointment.getTicketId())
+        .ticketNcId(appointment.getTicketNcId())
+        .departmentId(appointment.getDepartmentId())
+        .departmentName(appointment.getDepartmentName())
+        .doctorId(appointment.getDoctorId())
+        .doctorName(appointment.getDoctorName())
+        .roomId(appointment.getRoomId())
+        .roomName(appointment.getRoomName())
+        .referredPatientDto(Objects.nonNull(appointment.getReferredPatient()) ?
+            ReferredPatientTransform.mapReferredPatientDto(appointment.getReferredPatient()) : null)
+        .referredPatientId(appointment.getReferredPatientId())
+        .createdDate(appointment.getCreatedDate())
+        .lastModifiedDate(appointment.getLastModifiedDate())
+        .patientId(patientRegInfoDto.getId())
+        .patientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
+        .patientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
+        .phoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())
+        .dob(patientRegInfoDto.getPatientRegInfoBasicDto().getDob())
+        .genderId(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderId())
+        .genderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())
+        .bloodGroupId(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupId())
+        .bloodGroupName(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupName())
+        .profileImageFileId(patientRegInfoDto.getPatientRegInfoBasicDto().getProfileImageFileId())
+        .patientTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumKey())
+        .patientTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumValue())
+        .registrationTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getRegistrationTypeEnumKey())
+        .registrationTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getRegistrationTypeEnumValue())
+        .patientRelationTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey())
+        .patientRelationTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumValue())
+        .presentAddressDivision(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressDivision())
+        .presentAddressDistrict(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressDistrict())
+        .presentAddressUpazila(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressUpazila())
+        .presentAddress(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress())
+        .presentDivisionId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDivisionId())
+        .presentDistrictId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDistrictId())
+        .presentUpazilaId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentUpazilaId())
+        .permanentDivisionId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentDivisionId())
+        .permanentDistrictId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentDistrictId())
+        .permanentUpazilaId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentUpazilaId())
+        .permanentAddressDivision(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDivision())
+        .permanentAddressDistrict(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDistrict())
+        .permanentAddressUpazila(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressUpazila())
+        .permanentAddress(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddress())
+        .build();
+  }
 
-    public static Appointment prepareAppointment(AppointmentDto appointmentDto) {
-        return Appointment.builder()
-            .id(appointmentDto.getId())
-            .appointmentNcId(appointmentDto.getAppointmentNcId())
-            .serialNo(appointmentDto.getSerialNo())
-            .appointmentDate(appointmentDto.getAppointmentDate())
-            .appointmentStatus(appointmentDto.getAppointmentStatus())
-            .ticket(new Ticket(appointmentDto.getTicketId()))
-            .ticketId(appointmentDto.getTicketId())
-            .patientId(appointmentDto.getPatientId())
-            .patientRegId(appointmentDto.getPatientRegId())
-            .departmentId(appointmentDto.getDepartmentId())
-            .departmentName(appointmentDto.getDepartmentName())
-            .doctorId(appointmentDto.getDoctorId())
-            .doctorName(appointmentDto.getDoctorName())
-            .roomId(appointmentDto.getRoomId())
-            .roomName(appointmentDto.getRoomName())
-            .chiefComplain(appointmentDto.getChiefComplain())
-            .priorityId(appointmentDto.getPriorityId())
-            .priorityDetail(appointmentDto.getPriorityDetail())
-            .referredPatient(!StringUtils.isEmpty(appointmentDto.getReferredPatientId()) ?
-              new ReferredPatient(appointmentDto.getReferredPatientId()) : null)
-            .referredPatientId(appointmentDto.getReferredPatientId())
-            .build();
-    }
+  public static Appointment prepareAppointment(AppointmentDto appointmentDto) {
+    return Appointment.builder()
+        .id(appointmentDto.getId())
+        .appointmentNcId(appointmentDto.getAppointmentNcId())
+        .serialNo(appointmentDto.getSerialNo())
+        .appointmentDate(appointmentDto.getAppointmentDate())
+        .appointmentStatus(appointmentDto.getAppointmentStatus())
+        .ticket(new Ticket(appointmentDto.getTicketId()))
+        .ticketId(appointmentDto.getTicketId())
+        .patientId(appointmentDto.getPatientId())
+        .patientRegId(appointmentDto.getPatientRegId())
+        .departmentId(appointmentDto.getDepartmentId())
+        .departmentName(appointmentDto.getDepartmentName())
+        .doctorId(appointmentDto.getDoctorId())
+        .doctorName(appointmentDto.getDoctorName())
+        .roomId(appointmentDto.getRoomId())
+        .roomName(appointmentDto.getRoomName())
+        .chiefComplain(appointmentDto.getChiefComplain())
+        .priorityId(appointmentDto.getPriorityId())
+        .priorityDetail(appointmentDto.getPriorityDetail())
+        .referredPatient(!StringUtils.isEmpty(appointmentDto.getReferredPatientId()) ?
+            new ReferredPatient(appointmentDto.getReferredPatientId()) : null)
+        .referredPatientId(appointmentDto.getReferredPatientId())
+        .build();
+  }
 
-    public static AppointmentDto prepareAppointmentDto(Appointment appointment) {
-        return AppointmentDto.builder()
-            .id(appointment.getId())
-            .appointmentNcId(appointment.getAppointmentNcId())
-            .serialNo(appointment.getSerialNo())
-            .appointmentDate(appointment.getAppointmentDate())
-            .appointmentStatus(appointment.getAppointmentStatus())
-            .ticket(Objects.nonNull(appointment.getTicket()) ?
-                TicketTransform.prepareTicketDto(appointment.getTicket(), new TicketDto()) : null)
-            .ticketId(appointment.getTicketId())
-            .departmentId(appointment.getDepartmentId())
-            .departmentName(appointment.getDepartmentName())
-            .doctorId(appointment.getDoctorId())
-            .doctorName(appointment.getDoctorName())
-            .roomId(appointment.getRoomId())
-            .roomName(appointment.getRoomName())
-            .chiefComplain(appointment.getChiefComplain())
-            .priorityId(appointment.getPriorityId())
-            .priorityDetail(appointment.getPriorityDetail())
-            .referredPatientDto(Objects.nonNull(appointment.getReferredPatient()) ?
-              ReferredPatientTransform.mapReferredPatientDto(appointment.getReferredPatient()) : null)
-            .referredPatientId(appointment.getReferredPatientId())
-            .build();
-    }
+  public static AppointmentDto prepareAppointmentDto(Appointment appointment) {
+    return AppointmentDto.builder()
+        .id(appointment.getId())
+        .appointmentNcId(appointment.getAppointmentNcId())
+        .serialNo(appointment.getSerialNo())
+        .appointmentDate(appointment.getAppointmentDate())
+        .appointmentStatus(appointment.getAppointmentStatus())
+        .ticket(Objects.nonNull(appointment.getTicket()) ?
+            TicketTransform.prepareTicketDto(appointment.getTicket(), new TicketDto()) : null)
+        .ticketId(appointment.getTicketId())
+        .departmentId(appointment.getDepartmentId())
+        .departmentName(appointment.getDepartmentName())
+        .doctorId(appointment.getDoctorId())
+        .doctorName(appointment.getDoctorName())
+        .roomId(appointment.getRoomId())
+        .roomName(appointment.getRoomName())
+        .chiefComplain(appointment.getChiefComplain())
+        .priorityId(appointment.getPriorityId())
+        .priorityDetail(appointment.getPriorityDetail())
+        .referredPatientDto(Objects.nonNull(appointment.getReferredPatient()) ?
+            ReferredPatientTransform.mapReferredPatientDto(appointment.getReferredPatient()) : null)
+        .referredPatientId(appointment.getReferredPatientId())
+        .build();
+  }
 
-    public static AppointmentSerialSlipDto prepareAppointmentSerialSlipDto(AppointmentResponse appointmentResponse) {
-      //todo: showAgeInYMD rewrite the function
-        return AppointmentSerialSlipDto.builder()
-                .patientRegId(appointmentResponse.getPatientRegId())
-                .patientName(appointmentResponse.getPatientName())
-                .appointmentDate(DateTimeFormatter.ofPattern(DATE_FORMAT)
-                        .format(appointmentResponse.getAppointmentDate()))
-                .age(getAge(getDate(appointmentResponse.getDob()), today(), AGE_SHORT_FORMATTER))
-                .departmentName(appointmentResponse.getDepartmentName())
-                .roomName(appointmentResponse.getRoomName())
-                .serialNo(StringUtils.leftPad(""+appointmentResponse.getSerialNo(), 2, '0'))
-                .build();
-    }
+  public static AppointmentSerialSlipDto prepareAppointmentSerialSlipDto(AppointmentResponse appointmentResponse) {
+    //todo: showAgeInYMD rewrite the function
+    return AppointmentSerialSlipDto.builder()
+        .patientRegId(appointmentResponse.getPatientRegId())
+        .patientName(appointmentResponse.getPatientName())
+        .appointmentDate(DateTimeFormatter.ofPattern(DATE_FORMAT)
+            .format(appointmentResponse.getAppointmentDate()))
+        .age(getAge(getDate(appointmentResponse.getDob()), today(), AGE_SHORT_FORMATTER))
+        .departmentName(appointmentResponse.getDepartmentName())
+        .roomName(appointmentResponse.getRoomName())
+        .serialNo(StringUtils.leftPad("" + appointmentResponse.getSerialNo(), 2, '0'))
+        .build();
+  }
 
-    public static AppointmentDetailReportDto prepareAppointmentDetailReportDto(Appointment appointment) {
-        return AppointmentDetailReportDto.builder()
-                .departmentName(appointment.getDepartmentName())
-                .appointmentDate(DateUtility.getStringFromDate(appointment.getAppointmentDate(), "dd/MM/yyyy"))
-                .roomName(appointment.getRoomName())
-                .doctorName(appointment.getDoctorName())
-                .serialNo(String.valueOf(appointment.getSerialNo()))
-                .patientRegId(appointment.getTicket().getPatientRegId())
-                .build();
-    }
+  public static AppointmentDetailReportDto prepareAppointmentDetailReportDto(Appointment appointment) {
+    return AppointmentDetailReportDto.builder()
+        .departmentName(appointment.getDepartmentName())
+        .appointmentDate(DateUtility.getStringFromDate(appointment.getAppointmentDate(), "dd/MM/yyyy"))
+        .roomName(appointment.getRoomName())
+        .doctorId(appointment.getDoctorId())
+        .doctorName(appointment.getDoctorName())
+        .patientRegId(appointment.getTicket().getPatientRegId())
+        .appointmentNcId(appointment.getAppointmentNcId())
+        .serialNo(String.valueOf(appointment.getSerialNo()))
+        .appointmentStatus(appointment.getAppointmentStatus().name())
+        .build();
+  }
+
+  public static List<AppointmentDetailReportDto> appointmentDetailReportDtoList(List<Appointment> appointmentList) {
+   return appointmentList.stream()
+        .map(itm-> prepareAppointmentDetailReportDto(itm))
+        .sorted(Comparator.comparing(AppointmentDetailReportDto::getDepartmentName))
+        .collect(Collectors.toList());
+  }
+
+  public static List<String> getPatientIdListFromAppointment(List<Appointment> appointmentList) {
+    return appointmentList.stream()
+        .map(itm -> itm.getPatientRegId())
+        .collect(Collectors.toList());
+  }
+
+  public static List<String> getDoctorIdListFromAppointment(List<Appointment> appointmentList) {
+    return appointmentList.stream()
+        .filter(Objects::nonNull)
+        .map(itm-> itm.getDoctorId()).collect(Collectors.toList());
+  }
 
 
 }
