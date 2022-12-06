@@ -1,11 +1,14 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDentalTreatmentPlanDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionDentalTreatmentPlanSearchDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionDentalTreatmentPlan;
+import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.entity.QPrescriptionDentalTreatmentPlan;
 import co.egen.somch.opd.repository.PrescriptionDentalTreatmentPlanRepository;
+import co.egen.somch.opd.service.transform.PrescriptionDentalTreatmentPlanTransform;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.*;
@@ -19,6 +22,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.transform.PrescriptionDentalTreatmentPlanTransform.*;
+import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionWithDentalTreatmentPlanDto;
 
 @Service
 @AllArgsConstructor
@@ -55,23 +59,27 @@ public class PrescriptionDentalTreatmentPlanService {
     return Collections.EMPTY_LIST;
   }
 
-  public Page<PrescriptionDentalTreatmentPlanDto> getPrescriptionDentalTreatmentPlanDtoPageByPrescriptionId(PrescriptionDentalTreatmentPlanSearchDto searchDto) {
-    final QPrescriptionDentalTreatmentPlan pdtp = QPrescriptionDentalTreatmentPlan.prescriptionDentalTreatmentPlan;
+  public Page<PrescriptionDentalTreatmentPlanDto> getPrescriptionDentalTreatmentPlanDtoPageByPatientId(PrescriptionDentalTreatmentPlanSearchDto searchDto) {
+    final QPrescription qPrescription = QPrescription.prescription;
+    final QPrescriptionDentalTreatmentPlan qPrescriptionDentalTreatmentPlan = QPrescriptionDentalTreatmentPlan.prescriptionDentalTreatmentPlan;
     final JPAQuery<PrescriptionDentalTreatmentPlan> query = new JPAQuery<>(entityManager);
 
     Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(),
             Sort.by("createdDate").descending());
 
-    var prescriptionDentalTreatmentPlanList = query.from(pdtp)
-            .where(pdtp.enabled.eq(true)
-                    .and(pdtp.prescriptionId.eq(searchDto.getPrescriptionId())))
+    var prescriptionDentalTreatmentPlanList = query.from(qPrescriptionDentalTreatmentPlan)
+            .leftJoin(qPrescriptionDentalTreatmentPlan.prescription, qPrescription).fetchJoin()
+            .where(qPrescription.patientId.eq(searchDto.getPatientId()))
             .limit(pageable.getPageSize())
             .offset(pageable.getOffset())
-            .orderBy(pdtp.createdDate.desc())
+            .orderBy(qPrescriptionDentalTreatmentPlan.createdDate.desc())
             .fetch();
 
-    return new PageImpl<>(mapPrescriptionDentalTreatmentPlanDtoList(prescriptionDentalTreatmentPlanList),
-            pageable, query.fetchCount());
+    List<PrescriptionDentalTreatmentPlanDto> resultList = prescriptionDentalTreatmentPlanList.stream()
+            .map(prescriptionDentalTreatmentPlan -> toPrescriptionDentalTreatmentPlanDto(prescriptionDentalTreatmentPlan))
+            .collect(Collectors.toList());
 
+    return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 }
+
