@@ -1,14 +1,17 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDentalTreatmentPlanDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionEyeDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionDentalTreatmentPlan;
+import org.springframework.beans.BeanUtils;
 
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class PrescriptionDentalTreatmentPlanTransform {
+
   public static List<PrescriptionDentalTreatmentPlan> mapPrescriptionDentalTreatmentPlanList(Prescription prescription, List<PrescriptionDentalTreatmentPlanDto> prescriptionDentalTreatmentPlanDtoList) {
     return prescriptionDentalTreatmentPlanDtoList.stream()
             .map(prescriptionDentalTreatmentPlanDto -> mapPrescriptionDentalTreatmentPlan(prescription, prescriptionDentalTreatmentPlanDto))
@@ -88,4 +91,13 @@ public class PrescriptionDentalTreatmentPlanTransform {
             .lastModifiedDate(prescriptionDentalTreatmentPlan.getLastModifiedDate())
             .build();
   }
+
+
+
+  public static PrescriptionDentalTreatmentPlanDto  toPrescriptionDentalTreatmentPlanDto(PrescriptionDentalTreatmentPlan prescriptionDentalTreatmentPlan){
+    var prescriptionDentalTreatmentPlanDto = new PrescriptionDentalTreatmentPlanDto();
+    BeanUtils.copyProperties(prescriptionDentalTreatmentPlan,prescriptionDentalTreatmentPlanDto);
+    return prescriptionDentalTreatmentPlanDto;
+  }
+
 }
