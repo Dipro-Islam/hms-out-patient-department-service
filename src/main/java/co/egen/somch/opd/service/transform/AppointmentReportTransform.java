@@ -1,7 +1,11 @@
 package co.egen.somch.opd.service.transform;
 
+import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
+import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentSummaryReportDto;
+import co.egen.somch.opd.dto.report.TicketCollectionDetailReportDto;
 import co.egen.somch.opd.entity.Appointment;
+import co.egen.somch.opd.entity.Ticket;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -33,6 +37,26 @@ public class AppointmentReportTransform {
     dto.setTotalAppointment(appointmentList.size());
     return dto;
 
+  }
+
+  public static TicketCollectionDetailReportDto toTicketCollectionDetailReportDto(Ticket ticket) {
+
+    var dto = new TicketCollectionDetailReportDto();
+    dto.setUserId(ticket.getCreatedBy());
+    dto.setTicketDate(ticket.getTicketDate());
+    dto.setTicketFormattedDate(DateUtility.getStringFromDate(ticket.getTicketDate(),"dd/MM/yyyy"));
+    dto.setPatientRegId(ticket.getPatientRegId());
+    dto.setTicketNcId(ticket.getTicketNcId());
+    dto.setInvoiceNo(ticket.getInvoiceNcId());
+    dto.setPrice(ticket.getPrice());
+    return dto;
+
+  }
+
+
+  public static Map<String, PatientRegInfoDto> toPatientRegInfoMapList(List<PatientRegInfoDto> patientRegDtoList) {
+    return patientRegDtoList.stream()
+        .collect(Collectors.toMap(itm-> itm.getPatientRegInfoBasicDto().getPatientRegId(), itm -> itm));
   }
 
 }

@@ -5,23 +5,29 @@ import co.egen.somch.common.dto.opd_service.AppointmentSummaryReportDto;
 import co.egen.somch.common.dto.opd_service.TicketCollectionDetailReportDto;
 import co.egen.somch.common.dto.opd_service.TicketCollectionSummaryDto;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
+import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
+import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentSummaryReportDto;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
+import co.egen.somch.opd.proxy.EmployeeInfoService;
 import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
 import co.egen.somch.opd.proxy.registration_service.dto.EmployeeSearchDto;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
+import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.service.common.ReportResourceService;
 import co.egen.somch.opd.service.enums.ReportResourceEnum;
 import co.egen.somch.opd.service.predicate.AppointmentPredicateReportService;
 import co.egen.somch.opd.service.query.AppointmentQueryService;
+import co.egen.somch.opd.service.query.TicketQueryService;
 import co.egen.somch.opd.service.transform.AppointmentReportTransform;
 import co.egen.somch.opd.service.transform.AppointmentTransform;
+import co.egen.somch.opd.service.transform.TicketTransform;
 import com.querydsl.core.Tuple;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -48,6 +54,9 @@ public class AppointmentReportService {
   private final String DATE_PATTERN = "dd/MM/yyyy";
   private final ReportResourceService reportResourceService;
   private final AppointmentQueryService appointmentQueryService;
+  private final TicketQueryService ticketQueryService;
+  private final EmployeeInfoService employeeInfoService;
+  private final RegistrationSupport registrationSupport;
 
   private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
 
@@ -306,6 +315,60 @@ public class AppointmentReportService {
 //    JasperPrint jasperPrint = JasperFillManager
 //        .fillReport(JasperCompileManager.compileReport(reportFile), params,
 //            new JRBeanCollectionDataSource(departmentWiseAppointmentSummaryReportDtoList));
+//
+//    return JasperExportManager.exportReportToPdf(jasperPrint);
+
+
+    return new byte[0];
+  }
+
+  public byte[] printEmergencyTicketCollectionDetailReport(TicketSearchDto searchDto) {
+
+    List<Ticket> ticketList = ticketQueryService.getTicketList(searchDto);
+
+    List<String> employeeByIdList = TicketTransform.getEmployeeIdList(ticketList);
+    List<String> patientRegIdList = TicketTransform.getPatientRegIdList(ticketList);
+
+    Map<String, EmployeeDto> employeeDtoMap = employeeInfoService.getEmployeeDtoMap(employeeByIdList);
+
+    List<PatientRegInfoDto> patientRegDtoList = registrationSupport
+        .getPatientRegInfoList(PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build());
+
+    Map<String, PatientRegInfoDto> patientRegInfoDtoMap = AppointmentReportTransform
+        .toPatientRegInfoMapList(patientRegDtoList);
+
+
+    Map<String, List<Ticket>> createByTicketMap = TicketTransform.groupByCreatedBy(ticketList);
+
+    List<co.egen.somch.opd.dto.report.TicketCollectionDetailReportDto> ticketCollectionDetailReportDtoList = createByTicketMap.entrySet().stream()
+        .map(itm-> {
+          return itm.getValue().stream()
+              .map(detailDto-> AppointmentReportTransform.toTicketCollectionDetailReportDto(detailDto))
+              .sorted(Comparator.comparing(co.egen.somch.opd.dto.report.TicketCollectionDetailReportDto::getTicketDate))
+              .collect(Collectors.toList());
+        }).flatMap(x -> x.stream())
+        .collect(Collectors.toList());
+
+    ticketCollectionDetailReportDtoList.parallelStream().forEach(itm-> {
+      Optional.ofNullable(employeeDtoMap.get(itm.getUserId())).ifPresent(employeeDto -> {
+        itm.setUsername(employeeDto.getUsername());
+        itm.setFullName(employeeDto.getFullName());
+      });
+      Optional.ofNullable(patientRegInfoDtoMap.get(itm.getPatientRegId())).ifPresent(patientRegInfoDto -> {
+        itm.setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
+      });
+    });
+
+    //todo: need to integrate with jasper report
+//    InputStream reportFile = function.apply("/reports/jrxml/.jrxml");
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("startDate", DateUtility.getStringFromDate(searchDto.getFromDate(), DATE_PATTERN));
+    params.put("endDate", DateUtility.getStringFromDate(searchDto.getToDate(), DATE_PATTERN));
+
+    //    JasperPrint jasperPrint = JasperFillManager
+//        .fillReport(JasperCompileManager.compileReport(reportFile), params,
+//            new JRBeanCollectionDataSource(ticketCollectionDetailReportDtoList));
 //
 //    return JasperExportManager.exportReportToPdf(jasperPrint);
 

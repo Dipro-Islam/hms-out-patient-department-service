@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service.predicate;
 
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
+import co.egen.somch.opd.dto.enums.BillTypeEnum;
 import co.egen.somch.opd.entity.QTicket;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
@@ -86,4 +87,22 @@ public class TicketPredicateService {
     }
     return builder.and(orBuilder);
   }
+
+
+  public static Predicate printEmergencyTicketCollectionDetailReport(TicketSearchDto searchDto) {
+    BooleanBuilder builder = new BooleanBuilder();
+    if (Objects.nonNull(searchDto.getFromDate()) && Objects.nonNull(searchDto.getToDate())) {
+      builder.and(ticket.ticketDate.between(searchDto.getFromDate(), searchDto.getToDate()));
+    }
+    if (Objects.nonNull(searchDto.getBillType()) && searchDto.getBillType().equals(BillTypeEnum.FREE)) {
+      builder.and(ticket.price.eq(0.0D));
+    }
+    if (Objects.nonNull(searchDto.getBillType()) && searchDto.getBillType().equals(BillTypeEnum.PAID)) {
+      builder.and(ticket.price.notIn(0.0D));
+    }
+    builder.and(ticket.enabled.eq(Boolean.TRUE));
+    return builder;
+  }
+
+
 }

@@ -6,7 +6,10 @@ import co.egen.somch.common.dto.opd_service.TicketDto;
 import co.egen.somch.opd.entity.Ticket;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 
 public class TicketTransform {
@@ -153,6 +156,25 @@ public class TicketTransform {
       .setTicketStatus(ticket.getTicketStatus())
       .setTicketType(ticket.getTicketType());
 
+  }
+
+
+  public static List<String> getEmployeeIdList(List<Ticket> ticketList) {
+      return ticketList.stream().map(itm-> itm.getCreatedBy())
+          .distinct()
+          .collect(Collectors.toList());
+  }
+
+  public static Map<String, List<Ticket>> groupByCreatedBy(List<Ticket> ticketList) {
+    return ticketList.stream()
+        .filter(itm -> Objects.nonNull(itm.getCreatedBy()))
+        .collect(Collectors.groupingBy(Ticket::getCreatedBy));
+  }
+
+  public static List<String> getPatientRegIdList(List<Ticket> ticketList) {
+    return ticketList.stream().map(itm-> itm.getPatientRegId())
+        .distinct()
+        .collect(Collectors.toList());
   }
 
 }
