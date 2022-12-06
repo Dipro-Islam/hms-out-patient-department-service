@@ -30,3 +30,14 @@ Authorization: Bearer {{access_token}}
   "startDate":"2022-01-01",
   "endDate":"2023-01-01"
 }
+
+
+### AppointmentReportController::printEmergencyDepartmentPatientAppointmentSummaryReport
+POST http://localhost:9015/api/v1/opd/appointment-report/print-emergency-department-patient-appointment-summary-report
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "startDate":"2022-01-01",
+  "endDate":"2023-01-01"
+}

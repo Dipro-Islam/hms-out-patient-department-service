@@ -120,4 +120,19 @@ public class AppointmentReportController {
         }
     }
 
+    @PostMapping("/print-emergency-department-patient-appointment-summary-report")
+    public ResponseEntity<?> printEmergencyDepartmentPatientAppointmentSummaryReport(@RequestBody AppointmentSearchDto searchDto) {
+        try {
+            String fileName = UUID.randomUUID().toString().concat(".pdf");
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.setContentDispositionFormData("filename", fileName);
+            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+                .body(appointmentReportService.printEmergencyDepartmentPatientAppointmentSummaryReport(searchDto));
+        } catch (Exception e) {
+            log.error("Error in AppointmentReportController:printEmergencyDepartmentPatientAppointmentSummaryReport [{}]", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
 }
