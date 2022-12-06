@@ -16,5 +16,7 @@ public class PrescriptionDentalTreatmentPlanSearchDto extends SearchDto {
 
   private String prescriptionId;
 
+  private String patientId;
+
 
 }

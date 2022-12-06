@@ -35,7 +35,7 @@ public class PrescriptionDentalTreatmentPlanController extends BadRequestHandler
 
     if (Objects.nonNull(searchDto.getPage())) {
       return responseFactory.getResponse(prescriptionDentalTreatmentPlanService
-              .getPrescriptionDentalTreatmentPlanDtoPageByPrescriptionId(searchDto));
+              .getPrescriptionDentalTreatmentPlanDtoPageByPatientId(searchDto));
     } else {
       throw new RuntimeException("no page number");
     }
