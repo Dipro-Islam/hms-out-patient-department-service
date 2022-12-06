@@ -1,0 +1,10 @@
+###
+POST http://localhost:9015/api/v1/opd/prescription-dental-treatment-plan/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page": 0,
+  "size": 500,
+  "prescriptionId": "8aa6e0ae-f65c-46c8-9870-fc82c56e9d16"
+}
