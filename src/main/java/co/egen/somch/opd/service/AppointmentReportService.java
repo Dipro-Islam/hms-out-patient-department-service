@@ -9,6 +9,7 @@ import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
+
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentSummaryReportDto;
 import co.egen.somch.opd.entity.Appointment;

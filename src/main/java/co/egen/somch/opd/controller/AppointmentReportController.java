@@ -150,5 +150,4 @@ public class AppointmentReportController {
             return responseFactory.errorResponse("Error");
         }
     }
-
 }

@@ -6,6 +6,8 @@ import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentSummaryReportDto;
 import co.egen.somch.opd.dto.report.TicketCollectionDetailReportDto;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Ticket;
+import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentSummaryReportDto;
+import co.egen.somch.opd.entity.Appointment;
 
 import java.time.LocalDate;
 import java.util.List;
