@@ -37,6 +37,7 @@ public class AppointmentReportController {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
         } catch (Exception e) {
+            e.printStackTrace();
             log.error("Error in AppointmentReportController:generateTicketAppointmentDetailReport {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
@@ -91,6 +92,25 @@ public class AppointmentReportController {
             headers.setContentDispositionFormData("filename", fileName);
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
                     .body(appointmentReportService.generateTicketDetailReport(searchDto));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound();
+        } catch (Exception e) {
+            log.error("Error in AppointmentReportController:generateTicketAppointmentSummaryReport {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+    @PostMapping("/print-emergency-department-patient-appointment-detail-report")
+    public ResponseEntity<?> printEmergencyDepartmentPatientAppointmentDetailReport(@RequestBody AppointmentSearchDto searchDto) {
+        try {
+            String fileName = UUID.randomUUID().toString().concat(".pdf");
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.setContentDispositionFormData("filename", fileName);
+            appointmentReportService.printEmergencyDepartmentPatientAppointmentDetailReport(searchDto);
+            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+                .body(null);
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
