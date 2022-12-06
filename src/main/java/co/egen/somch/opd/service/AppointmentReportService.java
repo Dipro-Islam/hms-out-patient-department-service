@@ -8,6 +8,7 @@ import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
+import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentSummaryReportDto;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.QTicket;
@@ -19,6 +20,7 @@ import co.egen.somch.opd.service.common.ReportResourceService;
 import co.egen.somch.opd.service.enums.ReportResourceEnum;
 import co.egen.somch.opd.service.predicate.AppointmentPredicateReportService;
 import co.egen.somch.opd.service.query.AppointmentQueryService;
+import co.egen.somch.opd.service.transform.AppointmentReportTransform;
 import co.egen.somch.opd.service.transform.AppointmentTransform;
 import com.querydsl.core.Tuple;
 import com.querydsl.core.types.Predicate;
@@ -272,5 +274,42 @@ public class AppointmentReportService {
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
 
 
+  }
+
+  public byte[] printEmergencyDepartmentPatientAppointmentSummaryReport(AppointmentSearchDto searchDto) throws JRException {
+
+
+    List<Appointment> appointmentList = appointmentQueryService.getTicketAppointmentDetailList(searchDto);
+
+    Map<String, List<Appointment>> doctorAppointmentMap = AppointmentReportTransform.groupByDoctorId(appointmentList);
+
+    List<DepartmentWiseAppointmentSummaryReportDto> departmentWiseAppointmentSummaryReportDtoList = doctorAppointmentMap.entrySet().stream()
+        .map(itm-> {
+          var doctorDateWiseAppointmentMap =
+              AppointmentReportTransform.groupByAppointmentDate(itm.getValue());
+          return doctorDateWiseAppointmentMap.entrySet().stream()
+              .map(doctorDateApp-> AppointmentReportTransform
+                  .toDepartmentWiseAppointmentSummaryReportDto(doctorDateApp.getValue()))
+              .collect(Collectors.toList());
+        }).flatMap(x -> x.stream())
+        .sorted(Comparator.comparing(DepartmentWiseAppointmentSummaryReportDto::getDoctorName))
+        .collect(Collectors.toList());
+
+
+    //todo: need to integrate with jasper report
+//    InputStream reportFile = function.apply("/reports/jrxml/.jrxml");
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), DATE_PATTERN));
+    params.put("endDate", DateUtility.getStringFromDate(searchDto.getEndDate(), DATE_PATTERN));
+
+//    JasperPrint jasperPrint = JasperFillManager
+//        .fillReport(JasperCompileManager.compileReport(reportFile), params,
+//            new JRBeanCollectionDataSource(departmentWiseAppointmentSummaryReportDtoList));
+//
+//    return JasperExportManager.exportReportToPdf(jasperPrint);
+
+
+    return new byte[0];
   }
 }
