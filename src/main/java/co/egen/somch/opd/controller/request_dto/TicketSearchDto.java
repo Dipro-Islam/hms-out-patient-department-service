@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.registration_service.PrintTypeEnum;
 import co.egen.somch.common.enums.LanguageEnum;
 import co.egen.somch.common.enums.opd_service.TicketStatus;
 import co.egen.somch.common.enums.opd_service.TicketType;
+import co.egen.somch.opd.dto.enums.BillTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -55,4 +56,6 @@ public class TicketSearchDto extends SearchDto {
   private PrintTypeEnum printType;
 
   private LanguageEnum language;
+
+  private BillTypeEnum billType;
 }
