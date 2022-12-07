@@ -76,25 +76,61 @@ public class PrescriptionService {
 
   @Transactional
   public PrescriptionDto savePrescription(PrescriptionDto prescriptionDto) {
-    Prescription prescription = createPrescription(prescriptionDto);
-    createPrescriptionChildren(prescription, prescriptionDto);
+    prescriptionDto.setPrescriptionNcId(generateNcId(PRESCRIPTION_PREFIX));
+    prescriptionDto.setPrescriptionDate(LocalDateTime.now());
+    prescriptionDto.setPrescriptionStatus(PrescriptionStatus.New);
+    prescriptionDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
+    prescriptionDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
+    prescriptionDto.setAppointmentId(prescriptionDto.getAppointmentDto().getId());
+    if (prescriptionDto.getIsPoliceCase()) {
+      prescriptionDto.setPoliceCaseNcId(generateNcId(POLICE_CASE_PREFIX));
+    }
+    Prescription prescriptionFromDb = prescriptionRepository.save(mapPrescription(prescriptionDto));
+
+    savePrescriptionComposition(prescriptionFromDb, prescriptionDto);
+
     appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
 
     if(!StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId())){
-      this.referredPatientSave(prescription, prescriptionDto, ReferredType.Department);  //todo: need to refactor as event with kafka
+      this.referredPatientSave(prescriptionFromDb, prescriptionDto, ReferredType.Department);  //todo: need to refactor as event with kafka
     }
     if(!StringUtils.isEmpty(prescriptionDto.getReferredDoctorId())){
-      this.referredPatientSave(prescription, prescriptionDto, ReferredType.Doctor);  //todo: need to refactor as event with kafka
+      this.referredPatientSave(prescriptionFromDb, prescriptionDto, ReferredType.Doctor);  //todo: need to refactor as event with kafka
     }
     if(!StringUtils.isEmpty(prescriptionDto.getReferredHospitalId())){
-      this.referredPatientSave(prescription, prescriptionDto, ReferredType.Hospital);  //todo: need to refactor as event with kafka
+      this.referredPatientSave(prescriptionFromDb, prescriptionDto, ReferredType.Hospital);  //todo: need to refactor as event with kafka
     }
 
-    var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescription,prescriptionDto);
+    var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb,prescriptionDto);
     pharmacySupport.saveMedicineDelivery(medicineDeliveryDto);
 
-    return mapPrescriptionDto(prescription);
+    return mapPrescriptionDto(prescriptionFromDb);
   }
+
+  private void savePrescriptionComposition(Prescription prescription, PrescriptionDto prescriptionDto) {
+    prescriptionVitalService.savePrescriptionVital(prescription, prescriptionDto.getPrescriptionVitalDtoList());
+    prescriptionChiefComplaintService.savePrescriptionChiefComplaint(prescription, prescriptionDto.getPrescriptionChiefComplaintDtoList());
+    prescriptionPastHistoryService.savePrescriptionPastHistory(prescription, prescriptionDto.getPrescriptionPastHistoryDtoList());
+    prescriptionAdviceService.savePrescriptionAdvice(prescription, prescriptionDto.getPrescriptionAdviceDtoList());
+    prescriptionAllergyService.savePrescriptionAllergy(prescription, prescriptionDto.getPrescriptionAllergyDtoList());
+    prescriptionDiagnosisService.savePrescriptionDiagnosis(prescription, prescriptionDto.getPrescriptionDiagnosisDtoList());
+    prescriptionChronicDiseaseService.savePrescriptionChronicDisease(prescription, prescriptionDto.getPrescriptionChronicDiseaseDtoList());
+    prescriptionInvestigationService.savePrescriptionInvestigation(prescription, prescriptionDto.getPrescriptionInvestigationDtoList());
+    prescriptionProcedureService.savePrescriptionProcedure(prescription, prescriptionDto.getPrescriptionProcedureDtoList());
+    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTreatmentDtoList())) {
+      prescriptionTreatmentService.savePrescriptionTreatment(prescription, prescriptionDto.getPrescriptionTreatmentDtoList());
+    }
+    if (Objects.nonNull(prescriptionDto.getPrescriptionEyeDto())) {
+      prescriptionEyeService.savePrescriptionEye(prescription, prescriptionDto.getPrescriptionEyeDto());
+    }
+    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalFindingDtoList())) {
+      prescriptionDentalFindingService.savePrescriptionDentalFinding(prescription, prescriptionDto.getPrescriptionDentalFindingDtoList());
+    }
+    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList())) {
+      prescriptionDentalTreatmentPlanService.savePrescriptionDentalTreatmentPlan(prescription, prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList());
+    }
+  }
+
 
   public ReferredPatientDto referredPatientSave(Prescription prescription, PrescriptionDto prescriptionDto, ReferredType referredType) {
     var referredPatientDto = ReferredPatientDto.builder()
@@ -494,44 +530,8 @@ public class PrescriptionService {
     }
   }
 
-  private Prescription createPrescription(PrescriptionDto prescriptionDto) {
-    //todo need to update currentEmployeeProvider
-    prescriptionDto.setPrescriptionNcId(generateNcId(PRESCRIPTION_PREFIX));
-    prescriptionDto.setPrescriptionDate(LocalDateTime.now());
-    prescriptionDto.setPrescriptionStatus(PrescriptionStatus.New);
-    prescriptionDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
-    prescriptionDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
-    prescriptionDto.setAppointmentId(prescriptionDto.getAppointmentDto().getId());
-    if (prescriptionDto.getIsPoliceCase()) {
-      prescriptionDto.setPoliceCaseNcId(generateNcId(POLICE_CASE_PREFIX));
-    }
-    Prescription prescription = mapPrescription(prescriptionDto);
-    return prescriptionRepository.save(prescription);
-  }
 
-  private void createPrescriptionChildren(Prescription prescription, PrescriptionDto prescriptionDto) {
-    prescriptionVitalService.savePrescriptionVital(prescription, prescriptionDto.getPrescriptionVitalDtoList());
-    prescriptionChiefComplaintService.savePrescriptionChiefComplaint(prescription, prescriptionDto.getPrescriptionChiefComplaintDtoList());
-    prescriptionPastHistoryService.savePrescriptionPastHistory(prescription, prescriptionDto.getPrescriptionPastHistoryDtoList());
-    prescriptionAdviceService.savePrescriptionAdvice(prescription, prescriptionDto.getPrescriptionAdviceDtoList());
-    prescriptionAllergyService.savePrescriptionAllergy(prescription, prescriptionDto.getPrescriptionAllergyDtoList());
-    prescriptionDiagnosisService.savePrescriptionDiagnosis(prescription, prescriptionDto.getPrescriptionDiagnosisDtoList());
-    prescriptionChronicDiseaseService.savePrescriptionChronicDisease(prescription, prescriptionDto.getPrescriptionChronicDiseaseDtoList());
-    prescriptionInvestigationService.savePrescriptionInvestigation(prescription, prescriptionDto.getPrescriptionInvestigationDtoList());
-    prescriptionProcedureService.savePrescriptionProcedure(prescription, prescriptionDto.getPrescriptionProcedureDtoList());
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTreatmentDtoList())) {
-      prescriptionTreatmentService.savePrescriptionTreatment(prescription, prescriptionDto.getPrescriptionTreatmentDtoList());
-    }
-    if (Objects.nonNull(prescriptionDto.getPrescriptionEyeDto())) {
-      prescriptionEyeService.savePrescriptionEye(prescription, prescriptionDto.getPrescriptionEyeDto());
-    }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalFindingDtoList())) {
-      prescriptionDentalFindingService.savePrescriptionDentalFinding(prescription, prescriptionDto.getPrescriptionDentalFindingDtoList());
-    }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList())) {
-      prescriptionDentalTreatmentPlanService.savePrescriptionDentalTreatmentPlan(prescription, prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList());
-    }
-  }
+
 
   private void updatePrescriptionChildren(Prescription prescription, PrescriptionDto prescriptionDto) {
     prescriptionAdviceService.updatePrescriptionAdviceByPrescriptionId(prescription, prescriptionDto.getPrescriptionAdviceDtoList());
