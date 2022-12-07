@@ -42,6 +42,10 @@ public class PrescriptionDentalFinding extends Auditable {
   private String teethName; //opdLookupdetailName
   @Column(name = "teeth_nc_id")
   private String teethNcId; //opdLookupdetailNcId
+  @Column(name = "other_finding")
+  private String otherFinding;
+  @Column(name = "other_finding_flag")
+  private Boolean otherFindingFlag;
 
   @OneToMany(mappedBy = "prescriptionDentalFinding", fetch = FetchType.LAZY)
   private List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailList;

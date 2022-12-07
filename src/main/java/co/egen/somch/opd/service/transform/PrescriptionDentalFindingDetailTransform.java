@@ -4,11 +4,48 @@ import co.egen.somch.common.dto.opd_service.PrescriptionDentalFindingDetailDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDentalFindingDto;
 import co.egen.somch.opd.entity.PrescriptionDentalFinding;
 import co.egen.somch.opd.entity.PrescriptionDentalFindingDetail;
+import org.apache.commons.collections.CollectionUtils;
+import org.springframework.beans.BeanUtils;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class PrescriptionDentalFindingDetailTransform {
+
+    public static PrescriptionDentalFindingDetail toPrescriptionDentalFindingDetail(PrescriptionDentalFindingDetailDto prescriptionDentalFindingDetailDto){
+        if(Objects.isNull(prescriptionDentalFindingDetailDto)){
+            return null;
+        }
+        var prescriptionDentalFindingDetail = new PrescriptionDentalFindingDetail();
+        BeanUtils.copyProperties(prescriptionDentalFindingDetailDto,prescriptionDentalFindingDetail);
+        return prescriptionDentalFindingDetail;
+    }
+
+    public static PrescriptionDentalFindingDetailDto toPrescriptionDentalFindingDetailDto(PrescriptionDentalFindingDetail prescriptionDentalFindingDetail){
+        var prescriptionDentalFindingDetailDto = new PrescriptionDentalFindingDetailDto();
+        BeanUtils.copyProperties(prescriptionDentalFindingDetail,prescriptionDentalFindingDetailDto);
+        return prescriptionDentalFindingDetailDto;
+    }
+
+    public static List<PrescriptionDentalFindingDetail> toPrescriptionDentalFindingDetailList(List<PrescriptionDentalFindingDetailDto> prescriptionDentalFindingDetailDtoList) {
+        if(CollectionUtils.isNotEmpty(prescriptionDentalFindingDetailDtoList)) {
+            return prescriptionDentalFindingDetailDtoList.stream()
+                    .map(prescriptionDentalFindingDetailDto -> toPrescriptionDentalFindingDetail(prescriptionDentalFindingDetailDto)).collect(Collectors.toList());
+        } else{
+            return List.of();
+        }
+    }
+
+    public static List<PrescriptionDentalFindingDetailDto> toPrescriptionDentalFindingDetailDtoList(List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailList) {
+        if(CollectionUtils.isNotEmpty(prescriptionDentalFindingDetailList)) {
+            return prescriptionDentalFindingDetailList.stream()
+                    .map(prescriptionDentalFindingDetail -> toPrescriptionDentalFindingDetailDto(prescriptionDentalFindingDetail)).collect(Collectors.toList());
+        }else {
+            return List.of();
+        }
+    }
+
     public static List<PrescriptionDentalFindingDetail> mapPrescriptionDentalFindingDetailList(PrescriptionDentalFinding prescriptionDentalFinding,
                                                                                                List<PrescriptionDentalFindingDetailDto> prescriptionDentalFindingDetailDtoList) {
         return prescriptionDentalFindingDetailDtoList.stream().map(prescriptionDentalFindingDetailDto ->

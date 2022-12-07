@@ -7,14 +7,18 @@ import co.egen.somch.opd.entity.PrescriptionDentalFindingDetail;
 import co.egen.somch.opd.entity.QPrescriptionDentalFinding;
 import co.egen.somch.opd.entity.QPrescriptionDentalFindingDetail;
 import co.egen.somch.opd.repository.PrescriptionDentalFindingDetailRepository;
+import co.egen.somch.opd.service.transform.PrescriptionDentalFindingDetailTransform;
+import co.egen.somch.opd.service.transform.PrescriptionDentalFindingTransform;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import org.hibernate.annotations.QueryHints;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import javax.transaction.Transactional;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.transform.PrescriptionDentalFindingDetailTransform.mapPrescriptionDentalFindingDetailList;
@@ -22,22 +26,26 @@ import static co.egen.somch.opd.service.transform.PrescriptionDentalFindingDetai
 @Service
 @AllArgsConstructor
 public class PrescriptionDentalFindingDetailService {
+
     private final PrescriptionDentalFindingDetailRepository prescriptionDentalFindingDetailRepository;
     private final EntityManager entityManager;
 
-    public void savePrescriptionDentalFindingDetail(List<PrescriptionDentalFinding> prescriptionDentalFindingList,
-                                                    List<PrescriptionDentalFindingDto> prescriptionDentalFindingDtoList) {
-        Map<String, List<PrescriptionDentalFindingDetailDto>> tempMap = prescriptionDentalFindingDtoList.stream()
-                .collect(Collectors.toMap(prescriptionDentalFindingDto -> prescriptionDentalFindingDto.getTeethId(),
-                        prescriptionDentalFindingDto -> prescriptionDentalFindingDto.getPrescriptionDentalFindingDetailDtoList()));
-        List<List<PrescriptionDentalFindingDetail>> prescriptionDentalFindingDetailList = prescriptionDentalFindingList
-                .stream().filter(prescriptionDentalFinding -> tempMap.containsKey(prescriptionDentalFinding.getTeethId()))
-                .map(prescriptionDentalFinding -> mapPrescriptionDentalFindingDetailList(prescriptionDentalFinding,
-                        tempMap.get(prescriptionDentalFinding.getTeethId())))
-                .collect(Collectors.toList());
-        List<PrescriptionDentalFindingDetail> flattenedPrescriptionDentalFindingDetailList = prescriptionDentalFindingDetailList.stream()
-                .flatMap(dentalFindingDetailList -> dentalFindingDetailList.stream()).collect(Collectors.toList());
-        prescriptionDentalFindingDetailRepository.saveAll(flattenedPrescriptionDentalFindingDetailList);
+    @Transactional
+    public void savePrescriptionDentalFindingDetail(
+            PrescriptionDentalFinding prescriptionDentalFinding,
+            List<PrescriptionDentalFindingDetailDto> prescriptionDentalFindingDetailDtoList) {
+
+        List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailList = PrescriptionDentalFindingDetailTransform
+                .toPrescriptionDentalFindingDetailList(prescriptionDentalFindingDetailDtoList);
+
+        prescriptionDentalFindingDetailList.forEach(e->{
+            if(!Objects.isNull(e)){
+                e.setPrescriptionDentalFinding(prescriptionDentalFinding);
+                e.setPrescriptionDentalFindingId(prescriptionDentalFinding.getId());
+                e.setEnabled(true);
+                prescriptionDentalFindingDetailRepository.save(e);
+            }
+        });
     }
 
     public List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailListByPrescriptionDentalFindingId(String id) {

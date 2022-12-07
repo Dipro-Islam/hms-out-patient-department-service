@@ -6,12 +6,15 @@ import co.egen.somch.opd.entity.PrescriptionDentalFinding;
 import co.egen.somch.opd.entity.PrescriptionDentalFindingDetail;
 import co.egen.somch.opd.entity.QPrescriptionDentalFinding;
 import co.egen.somch.opd.repository.PrescriptionDentalFindingRepository;
+import co.egen.somch.opd.service.transform.PrescriptionDentalFindingDetailTransform;
+import co.egen.somch.opd.service.transform.PrescriptionDentalFindingTransform;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
+import javax.transaction.Transactional;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
@@ -27,12 +30,19 @@ public class PrescriptionDentalFindingService {
     private final PrescriptionDentalFindingDetailService prescriptionDentalFindingDetailService;
     private final EntityManager entityManager;
 
+
+    @Transactional
     public void savePrescriptionDentalFinding(Prescription prescription, List<PrescriptionDentalFindingDto> prescriptionDentalFindingDtoList) {
-        if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionDentalFindingDtoList)) {
-            List<PrescriptionDentalFinding> prescriptionDentalFindingList = prescriptionDentalFindingRepository
-                    .saveAll(mapPrescriptionDentalFindingList(prescription, prescriptionDentalFindingDtoList));
-            prescriptionDentalFindingDetailService.savePrescriptionDentalFindingDetail(prescriptionDentalFindingList, prescriptionDentalFindingDtoList);
-        }
+        prescriptionDentalFindingDtoList.forEach(e->{
+            PrescriptionDentalFinding prescriptionDentalFinding =PrescriptionDentalFindingTransform.toPrescriptionDentalFinding(e);
+            prescriptionDentalFinding.setPrescription(prescription);
+            prescriptionDentalFinding.setPrescriptionId(prescription.getId());
+            prescriptionDentalFinding.setPrescriptionNcId(prescription.getPrescriptionNcId());
+            prescriptionDentalFinding.setEnabled(true);
+            PrescriptionDentalFinding prescriptionDentalFindingFromDb =prescriptionDentalFindingRepository.save(prescriptionDentalFinding);
+            prescriptionDentalFindingDetailService.savePrescriptionDentalFindingDetail(prescriptionDentalFindingFromDb,e.getPrescriptionDentalFindingDetailDtoList());
+        });
+
     }
 
     public void updatePrescriptionDentalFinding(Prescription prescription, List<PrescriptionDentalFindingDto> prescriptionDentalFindingDtoList) {
