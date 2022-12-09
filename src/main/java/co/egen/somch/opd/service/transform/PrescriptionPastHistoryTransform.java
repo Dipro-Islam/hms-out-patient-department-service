@@ -1,8 +1,10 @@
 package co.egen.somch.opd.service.transform;
 
+import co.egen.somch.common.dto.opd_service.PrescriptionEyeDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionPastHistoryDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionPastHistory;
+import org.springframework.beans.BeanUtils;
 
 import java.util.List;
 import java.util.Objects;
@@ -45,24 +47,8 @@ public class PrescriptionPastHistoryTransform {
   }
 
   public static PrescriptionPastHistoryDto mapPrescriptionPastHistoryDto(PrescriptionPastHistory pastHistory) {
-    return PrescriptionPastHistoryDto.builder()
-      .id(pastHistory.getId())
-
-      .opdLookupDetailNcId(pastHistory.getOpdLookupDetailNcId())
-      .opdLookupDetailNcId(pastHistory.getOpdLookupDetailNcId())
-      .opdLookupDetailNcId(pastHistory.getOpdLookupDetailNcId())
-      .opdLookupDetailNcId(pastHistory.getOpdLookupDetailNcId())
-
-      .prescriptionId(pastHistory.getPrescriptionId())
-//        .prescriptionDto(prescriptionDto)
-      .prescriptionNcId(pastHistory.getPrescriptionNcId())
-      .admissionId(pastHistory.getAdmissionId())
-
-      .duration(pastHistory.getDuration())
-      .durationUnitId(pastHistory.getDurationUnitId())
-      .durationUnitName(pastHistory.getDurationUnitName())
-      .createdDate(pastHistory.getCreatedDate())
-      .lastModifiedDate(pastHistory.getLastModifiedDate())
-      .build();
+    var prescriptionPastHistoryDto = new PrescriptionPastHistoryDto();
+    BeanUtils.copyProperties(pastHistory,prescriptionPastHistoryDto);
+    return prescriptionPastHistoryDto;
   }
 }
