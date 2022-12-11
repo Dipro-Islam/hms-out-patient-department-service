@@ -24,71 +24,12 @@ public class ApiTestController {
 
   private final AppointmentService appointmentService;
 
-
-
   @Value("${spring.profiles.active}")
   private String profile;
 
-  @PostMapping("/test")
+  @PostMapping("/test-with-out-auth")
   public ResponseEntity<String> test() {
     return new ResponseEntity<>(profile, new HttpHeaders(), HttpStatus.OK);
   }
 
-  @PostMapping(path = "/test1")
-  public ResponseEntity<ApiResponse<String>> test1() {
-    try {
-      return responseFactory.getResponse("test1 success");
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in save ticket {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
-  }
-
-  @PostMapping(path = "/test1/{id}")
-  public ResponseEntity<ApiResponse<String>> test11(@PathVariable String id) {
-    try {
-      System.out.println("id:"+id);
-      return responseFactory.getResponse(id);
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in save ticket {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
-  }
-
-  @PostMapping(path = "/test1/1")
-  public ResponseEntity<ApiResponse<String>> test12() {
-    try {
-      return responseFactory.getResponse("1");
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in save ticket {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
-  }
-
-
-
-  //todo need to remove the endpoint. use it with caution. do not use it on production.
-  @GetMapping("/updateAllAppointmentDateToToday")
-  public ResponseEntity<ApiResponse<Object>> updateAllAppointmentDateToToday() {
-    try {
-      appointmentService.updateAllAppointmentDateToToday();
-      return responseFactory.updateResponse("Successfully Updated");
-    } catch (NotFoundException e) {
-      log.warn("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in updating appointment {}", e.getMessage());
-      return responseFactory.errorResponse("Failed to Update. Please try again.");
-    }
-  }
 }

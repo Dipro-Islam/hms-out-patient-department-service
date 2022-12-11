@@ -1,11 +1,12 @@
-POST http://localhost:9015/api/v1/opd/prescription/search
+POST http://116.68.206.158:9009/api/v1/registration/test-with-out-auth
 Content-Type: application/json
-Authorization: Bearer {{access_token}}
 
-{
-  "page": 0,
-  "size": 10,
-  "sortKeyOrderMap": {
-    "createdDate": "desc"
-  }
-}
+###
+POST http://localhost:9009/api/v1/registration/test-with-out-auth
+Content-Type: application/json
+
+###
+POST http://119.148.6.90:9009/api/v1/registration/test-with-out-auth
+Content-Type: application/json
+
+###
