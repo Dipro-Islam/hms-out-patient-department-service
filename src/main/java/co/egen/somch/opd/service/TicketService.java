@@ -2,6 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.billing_service.request.TicketInvoiceRequestDto;
 import co.egen.somch.common.dto.billing_service.request.TicketPatientDto;
+import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.dto.registration_service.PrintTypeEnum;
 import co.egen.somch.common.enums.LanguageEnum;
@@ -13,6 +14,7 @@ import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.controller.response_dto.TicketResponse;
 import co.egen.somch.common.dto.opd_service.TicketDto;
+import co.egen.somch.opd.dto.report.TicketCollectionSummaryReportDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.common.enums.opd_service.TicketStatus;
 import co.egen.somch.opd.proxy.EmployeeInfoService;
@@ -25,6 +27,8 @@ import co.egen.somch.opd.service.common.ReportResourceService;
 import co.egen.somch.opd.service.enums.FavoriteSortKey;
 import co.egen.somch.opd.service.enums.ReportResourceEnum;
 import co.egen.somch.opd.service.enums.TicketSortKey;
+import co.egen.somch.opd.service.query.TicketQueryService;
+import co.egen.somch.opd.service.transform.TicketTransform;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -77,7 +81,9 @@ public class TicketService {
   private final CurrentEmployeeProvider currentEmployeeProvider;
   private final EmployeeInfoService employeeInfoService;
   private final CurrentPatientAccountProvider currentPatientAccountProvider;
+  private final TicketQueryService ticketQueryService;
 
+  private String DATE_PATTERN = "dd/MM/yyyy";
 
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
@@ -411,5 +417,53 @@ public class TicketService {
     var ticket = entityValidationService.validateTicket(id);
     ticket.setTicketStatus(status);
     ticketRepository.save(ticket);
+  }
+
+
+  public byte [] generateEmergencyTicketCollectionSummaryReport(TicketSearchDto searchDto) {
+
+    List<Ticket> ticketList = ticketQueryService.getTicketList(searchDto);
+
+    Map<LocalDate, List<Ticket>> groupByTicketDateMap = TicketTransform.groupByTicketDate(ticketList);
+
+    Map<String, EmployeeDto> employeeDtoMap = employeeInfoService.getEmployeeDtoMap(
+        TicketTransform.getDistinctCreatedById(ticketList));
+
+    List<TicketCollectionSummaryReportDto> ticketCollectionSummaryReportDtoList = groupByTicketDateMap.entrySet().stream()
+        .map(itm-> {
+          Map<String, List<Ticket>> groupByUserMap = TicketTransform.groupByCreatedBy(itm.getValue());
+          return groupByUserMap.entrySet().stream()
+              .map(user-> {
+                List<Ticket> userTicketList = user.getValue();
+                Ticket ticketInfo = TicketTransform.getTicket(userTicketList);
+                return TicketCollectionSummaryReportDto.builder()
+                    .ticketDate(ticketInfo.getTicketDate())
+                    .ticketFormattedDate(DateUtility
+                        .getStringFromDate(ticketInfo.getTicketDate(), DATE_PATTERN))
+                    .totalTicketCount(TicketTransform.getTotalTicketCount(userTicketList))
+                    .totalTicketCollection(TicketTransform.getTotalTicketCollection(userTicketList))
+                    .collectedById(ticketInfo.getCreatedBy())
+                    .collectedByName(employeeDtoMap.containsKey(ticketInfo.getCreatedBy()) ?
+                        employeeDtoMap.get(ticketInfo.getCreatedBy()).getFullName() : "")
+                    .build();
+              }).collect(Collectors.toList());
+        }).flatMap(List::stream)
+        .sorted(Comparator.comparing(TicketCollectionSummaryReportDto::getTicketDate))
+        .collect(Collectors.toList());
+
+    //todo: need to integrate with jasper report by Mr. Tuhin
+    InputStream reportFile = functionInputStream.apply("/reports/jrxml/opd_appointment_ticket_detail_report2.jrxml");
+
+    Map<String, Object> params = new HashMap<>();
+    params.put("startDate", DateUtility.getStringFromDate(searchDto.getFromDate(), DATE_PATTERN));
+    params.put("endDate", DateUtility.getStringFromDate(searchDto.getToDate(), DATE_PATTERN));
+
+//    JasperPrint jasperPrint = JasperFillManager
+//        .fillReport(JasperCompileManager.compileReport(reportFile), params,
+//            new JRBeanCollectionDataSource(ticketCollectionSummaryReportDtoList));
+
+//    return JasperExportManager.exportReportToPdf(jasperPrint);
+
+    return new byte[0];
   }
 }
