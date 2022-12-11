@@ -177,4 +177,30 @@ public class TicketTransform {
         .collect(Collectors.toList());
   }
 
+  public static Map<LocalDate, List<Ticket>> groupByTicketDate(List<Ticket> ticketList) {
+    return ticketList.stream()
+        .collect(Collectors.groupingBy(Ticket::getTicketDate));
+  }
+
+  public static Ticket getTicket(List<Ticket> ticketList) {
+      return ticketList.stream()
+        .findFirst()
+        .orElseThrow();
+  }
+
+  public static Long getTotalTicketCount(List<Ticket> ticketList) {
+    return ticketList.stream()
+        .count();
+  }
+
+  public static Double getTotalTicketCollection(List<Ticket> ticketList) {
+    return ticketList.stream()
+        .mapToDouble(ticket -> ticket.getPrice()).sum();
+  }
+
+  public static List<String> getDistinctCreatedById(List<Ticket> ticketList) {
+    return ticketList.stream().map(itm-> itm.getCreatedBy())
+        .collect(Collectors.toList());
+  }
+
 }

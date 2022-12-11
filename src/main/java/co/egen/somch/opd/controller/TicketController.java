@@ -106,4 +106,20 @@ public class TicketController extends BadRequestHandler {
     }
   }
 
+  @PostMapping("/generate-emergency-ticket-collection-summary-report")
+  public ResponseEntity<?> generateEmergencyTicketCollectionSummaryReport(@RequestBody TicketSearchDto searchDto) {
+    try {
+      String fileName = UUID.randomUUID().toString().concat(".pdf");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_PDF);
+      headers.setContentDispositionFormData("filename", fileName);
+      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+          .body(ticketService.generateEmergencyTicketCollectionSummaryReport(searchDto));
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in TicketController:: generateEmergencyTicketCollectionSummaryReport [{}]", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
 }

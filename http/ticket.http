@@ -63,3 +63,9 @@ Authorization: Bearer {{access_token}}
   "toDate": null,
   "page": 0
 }
+
+
+####
+POST http://localhost:9009/api/v1/opd/ticket/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
