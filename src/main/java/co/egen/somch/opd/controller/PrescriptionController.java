@@ -6,11 +6,14 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
+import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.service.PrescriptionService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -18,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.Objects;
+import java.util.UUID;
 
 @RestController
 @RequestMapping(path = "/prescription")
@@ -143,6 +147,22 @@ public class PrescriptionController extends BadRequestHandler {
       }
     } catch (Exception e) {
       log.error("Error in getting all prescription with dental treatment plan {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @PostMapping("/generate-emergency-prescription-list-report")
+  public ResponseEntity<?> generateEmergencyPrescriptionListReport(@RequestBody PrescriptionSearchDto searchDto) {
+    try {
+      String fileName = UUID.randomUUID().toString().concat(".pdf");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_PDF);
+      headers.setContentDispositionFormData("filename", fileName);
+      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+          .body(prescriptionService.generateEmergencyPrescriptionListReport(searchDto));
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in PrescriptionController:: generateEmergencyPrescriptionListReport [{}]", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
