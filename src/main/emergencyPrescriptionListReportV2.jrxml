@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="emergencyPrescriptionListReportV2" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="90fd66e0-2f05-4413-99fb-b6a33223a4ad">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="prescriptionFormattedDate" class="java.lang.String"/>
+	<field name="emergencyType" class="java.lang.String"/>
+	<field name="medicoLegalName" class="java.lang.String"/>
+	<field name="clinicalName" class="java.lang.String"/>
+	<field name="patientRegId" class="java.lang.String"/>
+	<field name="patientName" class="java.lang.String"/>
+	<field name="age" class="java.lang.String"/>
+	<field name="prescribedByName" class="java.lang.String"/>
+	<field name="prescriptionNcId" class="java.lang.String"/>
+	<field name="policeCaseNcId" class="java.lang.String"/>
+	<field name="deathName" class="java.lang.String"/>
+	<background>
+		<band/>
+	</background>
+	<title>
+		<band height="72">
+			<staticText>
+				<reportElement x="230" y="7" width="100" height="30" uuid="1dac39bf-7b91-4cd9-8b53-6b952f05a0f1"/>
+				<text><![CDATA[Static Text]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="13"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="35">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<line>
+				<reportElement x="-20" y="25" width="595" height="1" forecolor="#666666" uuid="fd0ca57d-0592-4a8f-a66b-c7bb933b4fa3"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="40">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="19" width="555" height="1" uuid="e216f822-242f-44a7-91fc-afb2aa2767f4"/>
+			</line>
+			<textField>
+				<reportElement x="10" y="1" width="120" height="15" uuid="ee95cccd-edde-43d9-980f-43f6a16e9443">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="030ad35c-2a73-4679-a896-12111c30b262"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{patientRegId}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band/>
+	</columnFooter>
+	<pageFooter>
+		<band height="17">
+			<textField>
+				<reportElement mode="Opaque" x="0" y="4" width="515" height="13" backcolor="#E6E6E6" uuid="1a1e30f7-6ab1-4587-b118-90c8f1129942"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement mode="Opaque" x="515" y="4" width="40" height="13" backcolor="#E6E6E6" uuid="5a82bb50-f346-480d-a60c-e52dce9bb830"/>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="EEEEE dd MMMMM yyyy">
+				<reportElement x="0" y="4" width="100" height="13" uuid="3a0ccd90-9812-4b51-b67d-5cc5457285b2"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="300"/>
+	</summary>
+</jasperReport>
