@@ -5,14 +5,23 @@ import co.egen.somch.common.dto.opd_service.PrescriptionTreatmentDto;
 import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDetailDto;
 import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDto;
 import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
+import co.egen.somch.common.utill.DateUtility;
+import co.egen.somch.opd.dto.report.PrescriptionReportDto;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Prescription;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanUtils;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.common.utill.AgeUtil.AGE_SHORT_FORMATTER;
+import static co.egen.somch.common.utill.AgeUtil.getAge;
+import static co.egen.somch.common.utill.DateUtility.getDate;
+import static co.egen.somch.common.utill.DateUtility.today;
 import static co.egen.somch.opd.service.transform.AppointmentTransform.prepareAppointmentDto;
 //import static co.egen.somch.opd.service.transform.PrescriptionDentalClinicalFindingTransform.mapPrescriptionDentalClinicalFindingDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionDentalTreatmentPlanTransform.mapPrescriptionDentalTreatmentPlanDtoList;
@@ -453,6 +462,23 @@ public class PrescriptionTransform {
       .setPatientTypeEnumValue(prescription.getPatientTypeEnumValue())
       .setMedicineDeliveryDetailDtoList(medicineDeliveryDetailDtoList);
 
+  }
+
+  public static PrescriptionReportDto toPrescriptionReportDto(Prescription prescription) {
+    var reportDto = new PrescriptionReportDto();
+    BeanUtils.copyProperties(prescription, reportDto);
+    reportDto.setPrescriptionDate(prescription.getPrescriptionDate().toLocalDate());
+    reportDto.setPrescriptionFormattedDate(DateUtility
+        .getStringFromDateTime(prescription.getPrescriptionDate(), "dd/MM/yyyy"));
+    reportDto.setAge(getAge(getDate(prescription.getDob().toString()), today(), AGE_SHORT_FORMATTER));
+    reportDto.setDeathName(!StringUtils.isEmpty(prescription.getDeathName()) ? "Death": "");
+    return reportDto;
+  }
+
+  public static List<PrescriptionReportDto> toPrescriptionReportDtoList(List<Prescription> prescriptionList) {
+    return prescriptionList.stream()
+        .map(itm-> toPrescriptionReportDto(itm))
+        .collect(Collectors.toList());
   }
 
 }
