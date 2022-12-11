@@ -56,15 +56,15 @@ public class FavoriteInvestigationService {
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(FavoriteInvestigation.class));
 
     var favoriteInvestigationList = querydsl.applySorting(pageable.getSort(), query)
-        .from(qFavoriteInvestigation)
-        .where(predicate)
-        .limit(pageable.getPageSize())
-        .offset(pageable.getOffset())
-        .fetch();
+            .from(qFavoriteInvestigation)
+            .where(predicate)
+            .limit(pageable.getPageSize())
+            .offset(pageable.getOffset())
+            .fetch();
 
     List<FavoriteInvestigationDto> resultList = favoriteInvestigationList.stream()
-        .map(favoriteInvestigation -> mapFavoriteInvestigationDto(favoriteInvestigation))
-        .collect(Collectors.toList());
+            .map(favoriteInvestigation -> mapFavoriteInvestigationDto(favoriteInvestigation))
+            .collect(Collectors.toList());
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
@@ -79,12 +79,12 @@ public class FavoriteInvestigationService {
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(FavoriteInvestigation.class));
 
     List<FavoriteInvestigation> favoriteInvestigationList = querydsl.applySorting(sort, query).from(qFavoriteInvestigation)
-        .where(predicate)
-        .fetch();
+            .where(predicate)
+            .fetch();
 
     List<FavoriteInvestigationDto> resultList = favoriteInvestigationList.stream()
-        .map(favorite -> mapFavoriteInvestigationDto(favorite))
-        .collect(Collectors.toList());
+            .map(favorite -> mapFavoriteInvestigationDto(favorite))
+            .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
   }
@@ -93,6 +93,8 @@ public class FavoriteInvestigationService {
     FavoriteInvestigation favoriteInvestigation = entityValidationService.validateFavoriteInvestigation(id);
     if (Objects.nonNull(favoriteInvestigation)) {
       favoriteInvestigation.setEnabled(false);
+      this.favoriteInvestigationRepository.save(favoriteInvestigation);
     }
+
   }
 }
