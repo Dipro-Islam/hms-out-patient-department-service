@@ -25,6 +25,7 @@ import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -33,6 +34,9 @@ import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
+
+import net.sf.jasperreports.engine.*;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 
 import javax.persistence.EntityManager;
 import java.io.InputStream;
@@ -48,7 +52,7 @@ import static co.egen.somch.opd.service.predicate.PrescriptionPredicateService.g
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.*;
 
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class PrescriptionService {
   private static final String YY = "yy";
   private static final String MM = "MM";
@@ -79,6 +83,8 @@ public class PrescriptionService {
   private final PharmacySupport pharmacySupport;
   private final PrescriptionTreatmentService prescriptionTreatmentService;
   private final PrescriptionQueryService prescriptionQueryService;
+
+  private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
 
 
   @Transactional
@@ -688,7 +694,7 @@ public class PrescriptionService {
     prescriptionRepository.save(prescription);
   }
 
-  public byte[] generateEmergencyPrescriptionListReport(PrescriptionSearchDto searchDto) {
+  public byte[] generateEmergencyPrescriptionListReport(PrescriptionSearchDto searchDto) throws JRException {
 
     List<Prescription> prescriptionList = prescriptionQueryService.getPrescriptionList(searchDto);
 
@@ -706,19 +712,17 @@ public class PrescriptionService {
 
 
     //todo: need to integrate with Jasper Report by Mr. Tuhin
-    //InputStream reportFile = function.apply("/reports/jrxml/todoreport.jrxml");
+    InputStream reportFile = function.apply("/reports/jrxml/emergencyPrescriptionListReportV2.jrxml");
 
     Map<String, Object> params = new HashMap<>();
     params.put("startDate", DateUtility.getStringFromDate(searchDto.getFromDate(), DATE_PATTERN));
     params.put("endDate", DateUtility.getStringFromDate(searchDto.getToDate(), DATE_PATTERN));
 
-    //    JasperPrint jasperPrint = JasperFillManager
-//        .fillReport(JasperCompileManager.compileReport(reportFile), params,
-//            new JRBeanCollectionDataSource(prescriptionReportDtoList));
+    JasperPrint jasperPrint = JasperFillManager
+        .fillReport(JasperCompileManager.compileReport(reportFile), params,
+            new JRBeanCollectionDataSource(prescriptionReportDtoList));
 
-//    return JasperExportManager.exportReportToPdf(jasperPrint);
-
-    return new byte[0];
+    return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
 
