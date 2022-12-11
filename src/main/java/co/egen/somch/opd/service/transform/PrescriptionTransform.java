@@ -446,6 +446,7 @@ public class PrescriptionTransform {
       .setDeliveryDate(LocalDateTime.now())
       .setPrescriptionId(prescription.getId())
       .setPrescriptionNcId(prescription.getPrescriptionNcId())
+      .setPrescriptionDate(prescription.getPrescriptionDate())
       .setPatientId(prescription.getPatientId())
       .setPatientNcId(prescription.getPatientRegId())
       .setPatientName(prescription.getPatientName())
