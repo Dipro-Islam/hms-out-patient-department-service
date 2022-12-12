@@ -4,26 +4,26 @@ import co.egen.somch.opd.controller.request_dto.FavoriteTreatmentSearchDto;
 import co.egen.somch.opd.entity.QFavoriteTreatment;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
+import org.springframework.util.StringUtils;
 
 public class FavoriteTreatmentPredicateService {
 
   private static final QFavoriteTreatment qFavoriteTreatment = QFavoriteTreatment.favoriteTreatment;
 
-  public static Predicate getPredicate(FavoriteTreatmentSearchDto favoriteTreatmentSearchDto) {
+  public static Predicate getFavoriteTreatmentPredicate(FavoriteTreatmentSearchDto favoriteTreatmentSearchDto) {
     BooleanBuilder builder = new BooleanBuilder();
-    /*if (!StringUtils.isEmpty(favoriteTreatmentSearchDto.getDoctorId())) {
-      builder.and(medicationDose.favoriteMedication.doctorId.eq(favoriteTreatmentSearchDto.getDoctorId()));
+    if (!StringUtils.isEmpty(favoriteTreatmentSearchDto.getId())) {
+      builder.and(qFavoriteTreatment.doctorId.eq(favoriteTreatmentSearchDto.getId()));
     }
-    if (!StringUtils.isEmpty(favoriteTreatmentSearchDto.get())) {
-      builder.and(medicationDose.favoriteMedication.departmentId.eq(favoriteTreatmentSearchDto.getDepartmentId()));
+    if (!StringUtils.isEmpty(favoriteTreatmentSearchDto.getDoctorId())) {
+      builder.and(qFavoriteTreatment.doctorId.eq(favoriteTreatmentSearchDto.getDoctorId()));
     }
-    if (!StringUtils.isEmpty(favoriteTreatmentSearchDto.getGenericName())) {
-      builder.and(medicationDose.favoriteMedication.genericName.containsIgnoreCase(favoriteTreatmentSearchDto.getGenericName()));
+    if (!StringUtils.isEmpty(favoriteTreatmentSearchDto.getDepartmentId())) {
+      builder.and(qFavoriteTreatment.departmentId.eq(favoriteTreatmentSearchDto.getDepartmentId()));
     }
-    if (!StringUtils.isEmpty(favoriteTreatmentSearchDto.getMedicineName())) {
-      builder.and(medicationDose.favoriteMedication.medicineName.containsIgnoreCase(favoriteTreatmentSearchDto.getMedicineName()));
-    }*/
-
+    if (!StringUtils.isEmpty(favoriteTreatmentSearchDto.getDepartmentName())) {
+      builder.and(qFavoriteTreatment.departmentName.eq(favoriteTreatmentSearchDto.getDepartmentName()));
+    }
     builder.and(qFavoriteTreatment.enabled.eq(true));
     return builder;
   }

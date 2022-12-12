@@ -51,5 +51,4 @@ public class OpdFavorite extends Auditable {
 	@Column(name = "department_name")
 	private String departmentName;
 
-	
 }
