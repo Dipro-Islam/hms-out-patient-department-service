@@ -1,0 +1,37 @@
+package co.egen.somch.opd.entity;
+
+
+import lombok.*;
+import lombok.experimental.Accessors;
+import org.hibernate.annotations.GenericGenerator;
+
+import javax.persistence.*;
+
+@Entity
+@Table(name = "opd_prescription_file_upload")
+@Setter
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Accessors(chain = true)
+public class PrescriptionFileUpload extends Auditable {
+
+  @Id
+  @GeneratedValue(generator = "uuid")
+  @GenericGenerator(name = "uuid", strategy = "uuid2")
+  private String id;
+
+  @Column(name = "docName")
+  private String docName;
+
+  @Column(name = "docId")
+  private String docId;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_advice_prescription_id"))
+  private Prescription prescription;
+
+  @Column(name = "prescription_id", insertable = false, updatable = false)
+  private String prescriptionId;
+}
