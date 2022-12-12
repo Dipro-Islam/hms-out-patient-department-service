@@ -1,13 +1,13 @@
 package co.egen.somch.opd.service.predicate;
 
 import co.egen.somch.opd.controller.request_dto.FavoriteTreatmentSearchDto;
-import co.egen.somch.opd.entity.QFavoriteMedicationDose;
+import co.egen.somch.opd.entity.QFavoriteTreatment;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
-import org.apache.commons.lang3.StringUtils;
 
 public class FavoriteTreatmentPredicateService {
-  private static final QFavoriteMedicationDose medicationDose = QFavoriteMedicationDose.favoriteMedicationDose;
+
+  private static final QFavoriteTreatment qFavoriteTreatment = QFavoriteTreatment.favoriteTreatment;
 
   public static Predicate getPredicate(FavoriteTreatmentSearchDto favoriteTreatmentSearchDto) {
     BooleanBuilder builder = new BooleanBuilder();
@@ -24,7 +24,7 @@ public class FavoriteTreatmentPredicateService {
       builder.and(medicationDose.favoriteMedication.medicineName.containsIgnoreCase(favoriteTreatmentSearchDto.getMedicineName()));
     }*/
 
-    builder.and(medicationDose.favoriteMedication.enabled.eq(true));
+    builder.and(qFavoriteTreatment.enabled.eq(true));
     return builder;
   }
 }
