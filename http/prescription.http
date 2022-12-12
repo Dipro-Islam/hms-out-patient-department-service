@@ -1811,3 +1811,15 @@ Authorization: Bearer {{access_token}}
         }
   ]
 }
+
+
+### PrescriptionController::generateEmergencyPrescriptionListReport
+POST http://localhost:9015/api/v1/opd/prescription/generate-emergency-prescription-list-report
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "fromDate": "2022-11-01",
+  "toDate": "2022-12-30",
+  "departmentId": "341d2f16-f03a-4615-a035-8c56a93fba19"
+}
