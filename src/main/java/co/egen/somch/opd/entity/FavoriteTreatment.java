@@ -9,7 +9,7 @@ import org.hibernate.annotations.GenericGenerator;
 import javax.persistence.*;
 
 @Entity
-@Table(name = "opd_prescription_treatment")
+@Table(name = "opd_favorite_treatment")
 @Setter
 @Getter
 @NoArgsConstructor
@@ -25,7 +25,7 @@ public class FavoriteTreatment extends Auditable {
 
   @Column(name = "MedicationTypeKey")
   @Enumerated(EnumType.STRING)
-  private MedicationType medicationTypeKey;    // MedicationType Key
+  private MedicationType medicationTypeKey;     //SINGLE_MEDICATION_SINGLE_DOSE   SINGLE_MEDICATION_MULTI_DOSE  MULTI_MEDICATION_SINGLE_DOSE
 
   @Column(name = "multi_Medication_Ref_Id")
   private String multiMedicationRefId;    // reference id for multi medication
@@ -33,18 +33,6 @@ public class FavoriteTreatment extends Auditable {
   @Column(name = "multi_Dose_Ref_Id")
   private String multiDoseRefId;     // reference id for multi dose
 
-
-  @Column(name = "prescribed_by_id")
-  private String prescribedById;  //doctor id
-
-  @Column(name = "prescribed_by_name")
-  private String prescribedByName;  //doctor id
-
-  @Column(name = "departmentId")
-  private String departmentId;
-
-  @Column(name = "departmentName")
-  private String departmentName;
 
   @Column(name = "pack_type_enum_key")
   @Enumerated(EnumType.STRING)
@@ -76,9 +64,6 @@ public class FavoriteTreatment extends Auditable {
 
   @Column(name = "medication_sequence")
   private Integer medicationSequence;
-
-  @Column(name = "reference_id")
-  private String referenceId;
 
   @Column(name = "dose_id")
   private String doseId;     // uuid lookupDetailId by lookupEnum Dose
@@ -121,5 +106,29 @@ public class FavoriteTreatment extends Auditable {
 
   @Column(name = "continue_indicator")
   private Boolean continueIndicator;
+
+  @Column(name = "replace_medicine_id")
+  private String replaceMedicineId;  //from pharmacy
+
+  @Column(name = "replace_medicine_name")
+  private String replaceMedicineName;  //from pharmacy
+
+  @Column(name = "total_given_medicine_quantity")
+  private Double givenTotalMedicine;  //from pharmacy
+
+  @Column(name = "total_given_replace_medicine_quantity")
+  private Double givenTotalMedicineForReplace;  //from pharmacy
+
+  @Column(name = "replace_medicine_given_by")
+  private String replaceMedicineGivenBy;  //from pharmacy
+
+  @Column(name = "doctor_id")
+  private String doctorId;
+
+  @Column(name = "departmentId")
+  private String departmentId;
+
+  @Column(name = "departmentName")
+  private String departmentName;
 
 }
