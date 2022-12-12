@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="emergencyPrescriptionListReportV2" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="90fd66e0-2f05-4413-99fb-b6a33223a4ad">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="prescriptionFormattedDate" class="java.lang.String"/>
+	<field name="emergencyType" class="java.lang.String"/>
+	<field name="medicoLegalName" class="java.lang.String"/>
+	<field name="clinicalName" class="java.lang.String"/>
+	<field name="patientRegId" class="java.lang.String"/>
+	<field name="patientName" class="java.lang.String"/>
+	<field name="age" class="java.lang.String"/>
+	<field name="prescribedByName" class="java.lang.String"/>
+	<field name="prescriptionNcId" class="java.lang.String"/>
+	<field name="policeCaseNcId" class="java.lang.String"/>
+	<field name="deathName" class="java.lang.String"/>
+	<variable name="totalPrescriptionByDate" class="java.lang.Integer" resetType="Group" resetGroup="prescriptionGroup" calculation="Count">
+		<variableExpression><![CDATA[$F{prescriptionNcId}]]></variableExpression>
+	</variable>
+	<variable name="totalMedicoLegal" class="java.lang.Integer" resetType="Group" resetGroup="medicoGroup" calculation="Count">
+		<variableExpression><![CDATA[$F{prescriptionFormattedDate}+$F{medicoLegalName}]]></variableExpression>
+	</variable>
+	<group name="prescriptionGroup">
+		<groupExpression><![CDATA[$F{prescriptionFormattedDate}]]></groupExpression>
+		<groupHeader>
+			<band height="51">
+				<textField>
+					<reportElement x="10" y="10" width="190" height="30" uuid="f6b1235a-263b-4b7a-9729-9cf1728e7abd"/>
+					<textElement>
+						<font size="14"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{prescriptionFormattedDate}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="57">
+				<staticText>
+					<reportElement x="20" y="10" width="130" height="30" uuid="242e5f80-e98e-43c8-849a-3e1bca001ca0"/>
+					<text><![CDATA[Total Presction in Date:]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="360" y="6" width="100" height="30" uuid="c934fdd7-5dde-40d6-ac3d-0ab4a7552fed"/>
+					<textFieldExpression><![CDATA[$V{totalPrescriptionByDate}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="medicoGroup">
+		<groupExpression><![CDATA[$F{prescriptionFormattedDate}+$F{medicoLegalName}]]></groupExpression>
+		<groupHeader>
+			<band height="50">
+				<textField>
+					<reportElement x="152" y="10" width="100" height="30" uuid="abc99ecc-a43a-4f8e-8e91-b36a12443748"/>
+					<textFieldExpression><![CDATA[$F{medicoLegalName}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="56">
+				<textField>
+					<reportElement x="370" y="20" width="100" height="30" uuid="b2b08688-0024-48e9-aa5f-7c65c70a41dd"/>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{totalMedicoLegal}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band/>
+	</background>
+	<title>
+		<band height="72">
+			<staticText>
+				<reportElement x="230" y="7" width="100" height="30" uuid="1dac39bf-7b91-4cd9-8b53-6b952f05a0f1"/>
+				<text><![CDATA[Static Text]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="13"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="35">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<line>
+				<reportElement x="-20" y="25" width="595" height="1" forecolor="#666666" uuid="fd0ca57d-0592-4a8f-a66b-c7bb933b4fa3"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="40">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="31" width="555" height="1" uuid="e216f822-242f-44a7-91fc-afb2aa2767f4"/>
+			</line>
+			<textField>
+				<reportElement x="266" y="1" width="120" height="15" uuid="ee95cccd-edde-43d9-980f-43f6a16e9443">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="030ad35c-2a73-4679-a896-12111c30b262"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{patientRegId}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="390" y="1" width="120" height="15" uuid="6ce65f44-7c91-4e01-9a53-654fb15d22fd">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="030ad35c-2a73-4679-a896-12111c30b262"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{patientName}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="4" y="0" width="120" height="15" uuid="76113062-8fc9-4cec-8f3d-8b72ceec6c05">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="030ad35c-2a73-4679-a896-12111c30b262"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{prescriptionFormattedDate}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="132" y="1" width="120" height="15" uuid="62d03d61-acd9-41a9-a10d-4f136ccdd79b">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="030ad35c-2a73-4679-a896-12111c30b262"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{medicoLegalName}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band/>
+	</columnFooter>
+	<pageFooter>
+		<band height="17">
+			<textField>
+				<reportElement mode="Opaque" x="0" y="4" width="515" height="13" backcolor="#E6E6E6" uuid="1a1e30f7-6ab1-4587-b118-90c8f1129942"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement mode="Opaque" x="515" y="4" width="40" height="13" backcolor="#E6E6E6" uuid="5a82bb50-f346-480d-a60c-e52dce9bb830"/>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="EEEEE dd MMMMM yyyy">
+				<reportElement x="0" y="4" width="100" height="13" uuid="3a0ccd90-9812-4b51-b67d-5cc5457285b2"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="300"/>
+	</summary>
+</jasperReport>
