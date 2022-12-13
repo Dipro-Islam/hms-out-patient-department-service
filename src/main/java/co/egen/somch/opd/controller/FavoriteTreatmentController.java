@@ -16,7 +16,7 @@ import javax.validation.Valid;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/favorite-medication", produces = {"application/json"})
+@RequestMapping(path = "/favorite-treatment", produces = {"application/json"})
 @RequiredArgsConstructor
 @Slf4j
 public class FavoriteTreatmentController {
@@ -59,9 +59,9 @@ public class FavoriteTreatmentController {
     @RequestBody FavoriteTreatmentSearchDto favoriteTreatmentSearchDto) {
     try {
       if (Objects.nonNull(favoriteTreatmentSearchDto.getPage())) {
-        return responseFactory.getResponse(favoriteTreatmentService.searchPage(favoriteTreatmentSearchDto));
+        return responseFactory.getResponse(favoriteTreatmentService.searchFavoriteTreatmentPage(favoriteTreatmentSearchDto));
       } else {
-        return responseFactory.getResponse(favoriteTreatmentService.searchList(favoriteTreatmentSearchDto));
+        return responseFactory.getResponse(favoriteTreatmentService.searchFavoriteTreatmentPage(favoriteTreatmentSearchDto));
       }
     } catch (Exception e) {
       log.error("Error in getting all favorite medication {}", e.getMessage());
