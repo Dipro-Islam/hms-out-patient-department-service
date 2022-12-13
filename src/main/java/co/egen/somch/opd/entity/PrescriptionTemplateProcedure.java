@@ -29,15 +29,9 @@ public class PrescriptionTemplateProcedure extends Auditable {
   @Column(name = "prescription_template_id", insertable = false, updatable = false)
   private String prescriptionTemplateId;
 
-  @Column(name = "admission_id")
-  private String admissionId;
+  private String userInput;
+  private String opdLookupDetailId;
+  private String opdLookupDetailName;
+  private String opdLookupDetailNcId;
 
-  @Column(name = "procedure_id")
-  private String procedureId; //lookup
-
-  @Column(name = "procedure_name")
-  private String procedureName; //lookup
-
-  @Column(name = "opd_lookup_detail_nc_id")
-  private String opdLookupDetailNcId; //lookupDetail
 }

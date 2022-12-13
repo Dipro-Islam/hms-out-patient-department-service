@@ -9,6 +9,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class PrescriptionTemplateChiefComplaintTransform {
+
   public static List<PrescriptionTemplateChiefComplaint> mapPrescriptionTemplateChiefComplaintList(
     PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateChiefComplaintDto> prescriptionTemplateChiefComplaintDtoList) {
     return prescriptionTemplateChiefComplaintDtoList.stream()

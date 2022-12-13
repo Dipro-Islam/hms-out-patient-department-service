@@ -21,11 +21,13 @@ import java.util.Objects;
 @RequiredArgsConstructor
 @Slf4j
 public class PrescriptionTemplateController {
+
   private final ApiResponseEntityFactory responseFactory;
   private final PrescriptionTemplateService prescriptionTemplateService;
 
   @PostMapping()
-  public ResponseEntity<ApiResponse<PrescriptionTemplateDto>> save(@Valid @RequestBody PrescriptionTemplateDto prescriptionTemplateDto) {
+  public ResponseEntity<ApiResponse<PrescriptionTemplateDto>> save(
+    @Valid @RequestBody PrescriptionTemplateDto prescriptionTemplateDto) {
     try {
       return responseFactory.saveResponse(
           "prescription template save success", prescriptionTemplateService.savePrescriptionTemplate(prescriptionTemplateDto));
@@ -43,7 +45,8 @@ public class PrescriptionTemplateController {
     @RequestParam("id") String id,
     @Valid @RequestBody PrescriptionTemplateDto prescriptionTemplateDto) {
     try {
-      return responseFactory.updateResponse("Successfully Updated", prescriptionTemplateService.updatePrescriptionTemplateById(id, prescriptionTemplateDto));
+      return responseFactory.updateResponse("Successfully Updated",
+        prescriptionTemplateService.updatePrescriptionTemplateById(id, prescriptionTemplateDto));
     } catch (NotFoundException e) {
       log.warn("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());

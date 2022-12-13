@@ -29,7 +29,6 @@ public class PrescriptionTemplateChiefComplaint extends Auditable {
   @Column(name = "prescription_template_id", insertable = false, updatable = false)
   private String prescriptionTemplateId;
 
-
   private String userInput;
 
   private String opdLookupDetailId;
@@ -44,4 +43,5 @@ public class PrescriptionTemplateChiefComplaint extends Auditable {
 
   @Column(name = "duration_unit_name")
   private String durationUnitName; //lookup
+
 }

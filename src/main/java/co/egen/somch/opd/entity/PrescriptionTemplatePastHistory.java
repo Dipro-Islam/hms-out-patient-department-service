@@ -29,7 +29,6 @@ public class PrescriptionTemplatePastHistory extends Auditable {
   @Column(name = "prescription_template_id", insertable = false, updatable = false)
   private String prescriptionTemplateId;
 
-
   private String userInput;
 
   private String opdLookupDetailId;
