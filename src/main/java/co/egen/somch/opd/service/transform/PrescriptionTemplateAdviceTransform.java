@@ -11,34 +11,42 @@ import java.util.stream.Collectors;
 public class PrescriptionTemplateAdviceTransform {
   public static List<PrescriptionTemplateAdvice> mapPrescriptionTemplateAdviceList(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateAdviceDto> prescriptionTemplateAdviceDtoList) {
     return prescriptionTemplateAdviceDtoList.stream()
-        .map(prescriptionTemplateAdviceDto -> mapPrescriptionTemplateAdvice(prescriptionTemplate, prescriptionTemplateAdviceDto))
-        .collect(Collectors.toList());
+            .map(prescriptionTemplateAdviceDto -> mapPrescriptionTemplateAdvice(prescriptionTemplate, prescriptionTemplateAdviceDto))
+            .collect(Collectors.toList());
   }
 
-  public static PrescriptionTemplateAdvice mapPrescriptionTemplateAdvice(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateAdviceDto prescriptionTemplateAdviceDto) {
+  public static PrescriptionTemplateAdvice mapPrescriptionTemplateAdvice(
+          PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateAdviceDto prescriptionTemplateAdviceDto) {
     PrescriptionTemplateAdvice prescriptionTemplateAdvice = PrescriptionTemplateAdvice.builder()
-        .prescriptionTemplate(prescriptionTemplate)
-        .opdLookupDetailNcId(prescriptionTemplateAdviceDto.getOpdLookupDetailNcId())
-        .build();
-    if (Objects.nonNull(prescriptionTemplateAdviceDto.getEnabled()) && prescriptionTemplateAdviceDto.getEnabled() == false) {
-      prescriptionTemplateAdvice.setEnabled(false);
-    }
+            .id(prescriptionTemplateAdviceDto.getId())
+            .prescriptionTemplate(prescriptionTemplate)
+            .prescriptionTemplateId(prescriptionTemplateAdviceDto.getPrescriptionTemplateId())
+            .userInput(prescriptionTemplateAdviceDto.getUserInput())
+            .opdLookupDetailId(prescriptionTemplateAdviceDto.getOpdLookupDetailId())
+            .opdLookupDetailName(prescriptionTemplateAdviceDto.getOpdLookupDetailName())
+            .opdLookupDetailNcId(prescriptionTemplateAdviceDto.getOpdLookupDetailNcId())
+            .build();
+    prescriptionTemplateAdvice.setEnabled(prescriptionTemplateAdviceDto.getEnabled());
+
     return prescriptionTemplateAdvice;
   }
 
   public static List<PrescriptionTemplateAdviceDto> mapPrescriptionTemplateAdviceDtoList(List<PrescriptionTemplateAdvice> prescriptionTemplateAdviceList) {
     return prescriptionTemplateAdviceList.stream()
-        .map(prescriptionTemplateAdvice -> mapPrescriptionTemplateAdviceDto(prescriptionTemplateAdvice))
-        .collect(Collectors.toList());
+            .map(prescriptionTemplateAdvice -> mapPrescriptionTemplateAdviceDto(prescriptionTemplateAdvice))
+            .collect(Collectors.toList());
   }
 
-  public static PrescriptionTemplateAdviceDto mapPrescriptionTemplateAdviceDto(PrescriptionTemplateAdvice advice) {
+  public static PrescriptionTemplateAdviceDto mapPrescriptionTemplateAdviceDto(PrescriptionTemplateAdvice prescriptionTemplateAdvice) {
     return PrescriptionTemplateAdviceDto.builder()
-        .id(advice.getId())
-        .prescriptionTemplateId(advice.getPrescriptionTemplateId())
-        .opdLookupDetailNcId(advice.getOpdLookupDetailNcId())
-        .createdDate(advice.getCreatedDate())
-        .lastModifiedDate(advice.getLastModifiedDate())
-        .build();
+            .id(prescriptionTemplateAdvice.getId())
+            //.prescriptionTemplate(prescriptionTemplate)
+            .prescriptionTemplateId(prescriptionTemplateAdvice.getPrescriptionTemplateId())
+            .userInput(prescriptionTemplateAdvice.getUserInput())
+            .opdLookupDetailId(prescriptionTemplateAdvice.getOpdLookupDetailId())
+            .opdLookupDetailName(prescriptionTemplateAdvice.getOpdLookupDetailName())
+            .opdLookupDetailNcId(prescriptionTemplateAdvice.getOpdLookupDetailNcId())
+            .enabled(prescriptionTemplateAdvice.getEnabled())
+            .build();
   }
 }

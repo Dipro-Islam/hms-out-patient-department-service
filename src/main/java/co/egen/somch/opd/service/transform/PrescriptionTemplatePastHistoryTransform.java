@@ -12,40 +12,47 @@ public class PrescriptionTemplatePastHistoryTransform {
   public static List<PrescriptionTemplatePastHistory> mapPrescriptionTemplatePastHistoryList(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplatePastHistoryDto> prescriptionTemplatePastHistoryDtoList) {
 
     return prescriptionTemplatePastHistoryDtoList.stream()
-        .map(pastHistoryDto -> mapPrescriptionTemplatePastHistory(prescriptionTemplate, pastHistoryDto))
-        .collect(Collectors.toList());
+            .map(pastHistoryDto -> mapPrescriptionTemplatePastHistory(prescriptionTemplate, pastHistoryDto))
+            .collect(Collectors.toList());
   }
 
   public static PrescriptionTemplatePastHistory mapPrescriptionTemplatePastHistory(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplatePastHistoryDto pastHistoryTemplateDto) {
     PrescriptionTemplatePastHistory prescriptionTemplatePastHistory = PrescriptionTemplatePastHistory.builder()
-        .prescriptionTemplate(prescriptionTemplate)
-        .opdLookupDetailNcId(pastHistoryTemplateDto.getOpdLookupDetailNcId())
-        .duration(pastHistoryTemplateDto.getDuration())
-        .durationUnitId(pastHistoryTemplateDto.getDurationUnitId())
-        .durationUnitName(pastHistoryTemplateDto.getDurationUnitName())
-        .build();
-    if (Objects.nonNull(pastHistoryTemplateDto.getEnabled()) && pastHistoryTemplateDto.getEnabled() == false) {
-      prescriptionTemplatePastHistory.setEnabled(false);
-    }
+            .id(pastHistoryTemplateDto.getId())
+            .prescriptionTemplate(prescriptionTemplate)
+            .prescriptionTemplateId(pastHistoryTemplateDto.getPrescriptionTemplateId())
+            .userInput(pastHistoryTemplateDto.getUserInput())
+            .opdLookupDetailId(pastHistoryTemplateDto.getOpdLookupDetailId())
+            .opdLookupDetailName(pastHistoryTemplateDto.getOpdLookupDetailName())
+            .opdLookupDetailNcId(pastHistoryTemplateDto.getOpdLookupDetailNcId())
+            .duration(pastHistoryTemplateDto.getDuration())
+            .durationUnitId(pastHistoryTemplateDto.getDurationUnitId())
+            .durationUnitName(pastHistoryTemplateDto.getDurationUnitName())
+            .build();
+    prescriptionTemplatePastHistory.setEnabled(pastHistoryTemplateDto.getEnabled());
+
     return prescriptionTemplatePastHistory;
   }
 
   public static List<PrescriptionTemplatePastHistoryDto> mapPrescriptionTemplatePastHistoryDtoList(List<PrescriptionTemplatePastHistory> prescriptionTemplatePastHistoryList) {
     return prescriptionTemplatePastHistoryList.stream()
-        .map(prescriptionPastHistory -> mapPrescriptionTemplatePastHistoryDto(prescriptionPastHistory))
-        .collect(Collectors.toList());
+            .map(prescriptionPastHistory -> mapPrescriptionTemplatePastHistoryDto(prescriptionPastHistory))
+            .collect(Collectors.toList());
   }
 
   public static PrescriptionTemplatePastHistoryDto mapPrescriptionTemplatePastHistoryDto(PrescriptionTemplatePastHistory templatePastHistory) {
     return PrescriptionTemplatePastHistoryDto.builder()
-        .id(templatePastHistory.getId())
-        .prescriptionTemplateId(templatePastHistory.getPrescriptionTemplateId())
-        .opdLookupDetailNcId(templatePastHistory.getOpdLookupDetailNcId())
-        .duration(templatePastHistory.getDuration())
-        .durationUnitId(templatePastHistory.getDurationUnitId())
-        .durationUnitName(templatePastHistory.getDurationUnitName())
-        .createdDate(templatePastHistory.getCreatedDate())
-        .lastModifiedDate(templatePastHistory.getLastModifiedDate())
-        .build();
+            .id(templatePastHistory.getId())
+            //.prescriptionTemplate(prescriptionTemplate)
+            .prescriptionTemplateId(templatePastHistory.getPrescriptionTemplateId())
+            .userInput(templatePastHistory.getUserInput())
+            .opdLookupDetailId(templatePastHistory.getOpdLookupDetailId())
+            .opdLookupDetailName(templatePastHistory.getOpdLookupDetailName())
+            .opdLookupDetailNcId(templatePastHistory.getOpdLookupDetailNcId())
+            .duration(templatePastHistory.getDuration())
+            .durationUnitId(templatePastHistory.getDurationUnitId())
+            .durationUnitName(templatePastHistory.getDurationUnitName())
+            .enabled(templatePastHistory.getEnabled())
+            .build();
   }
 }

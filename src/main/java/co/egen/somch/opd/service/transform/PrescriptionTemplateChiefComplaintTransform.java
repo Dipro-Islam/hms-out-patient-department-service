@@ -11,49 +11,52 @@ import java.util.stream.Collectors;
 public class PrescriptionTemplateChiefComplaintTransform {
 
   public static List<PrescriptionTemplateChiefComplaint> mapPrescriptionTemplateChiefComplaintList(
-    PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateChiefComplaintDto> prescriptionTemplateChiefComplaintDtoList) {
+          PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateChiefComplaintDto> prescriptionTemplateChiefComplaintDtoList) {
     return prescriptionTemplateChiefComplaintDtoList.stream()
-        .map(prescriptionTemplateChiefComplaintDto -> mapPrescriptionTemplateChiefComplaint(prescriptionTemplate, prescriptionTemplateChiefComplaintDto))
-        .collect(Collectors.toList());
+            .map(prescriptionTemplateChiefComplaintDto -> mapPrescriptionTemplateChiefComplaint(prescriptionTemplate, prescriptionTemplateChiefComplaintDto))
+            .collect(Collectors.toList());
   }
 
   public static PrescriptionTemplateChiefComplaint mapPrescriptionTemplateChiefComplaint(
-    PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateChiefComplaintDto prescriptionTemplateChiefComplaintDto) {
+          PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateChiefComplaintDto prescriptionTemplateChiefComplaintDto) {
 
     PrescriptionTemplateChiefComplaint prescriptionTemplateChiefComplaint = PrescriptionTemplateChiefComplaint.builder()
-        .prescriptionTemplate(prescriptionTemplate)
-        .opdLookupDetailNcId(prescriptionTemplateChiefComplaintDto.getOpdLookupDetailNcId())
-        .duration(prescriptionTemplateChiefComplaintDto.getDuration())
-        .durationUnitId(prescriptionTemplateChiefComplaintDto.getDurationUnitId())
-        .durationUnitName(prescriptionTemplateChiefComplaintDto.getDurationUnitName())
-        .build();
-    if (Objects.nonNull(prescriptionTemplateChiefComplaintDto.getEnabled()) && prescriptionTemplateChiefComplaintDto.getEnabled() == false) {
-      prescriptionTemplateChiefComplaint.setEnabled(false);
-    }
-
+            .id(prescriptionTemplateChiefComplaintDto.getId())
+            .prescriptionTemplate(prescriptionTemplate)
+            .prescriptionTemplateId(prescriptionTemplateChiefComplaintDto.getPrescriptionTemplateId())
+            .userInput(prescriptionTemplateChiefComplaintDto.getUserInput())
+            .opdLookupDetailName(prescriptionTemplateChiefComplaintDto.getOpdLookupDetailName())
+            .opdLookupDetailNcId(prescriptionTemplateChiefComplaintDto.getOpdLookupDetailNcId())
+            .duration(prescriptionTemplateChiefComplaintDto.getDuration())
+            .durationUnitId(prescriptionTemplateChiefComplaintDto.getDurationUnitId())
+            .durationUnitName(prescriptionTemplateChiefComplaintDto.getDurationUnitName())
+            .build();
+    prescriptionTemplateChiefComplaint.setEnabled(prescriptionTemplateChiefComplaintDto.getEnabled());
 
     return prescriptionTemplateChiefComplaint;
   }
 
   public static List<PrescriptionTemplateChiefComplaintDto> mapPrescriptionTemplateChiefComplaintDtoList(
-    List<PrescriptionTemplateChiefComplaint> prescriptionTemplateChiefComplaintList) {
+          List<PrescriptionTemplateChiefComplaint> prescriptionTemplateChiefComplaintList) {
     return prescriptionTemplateChiefComplaintList.stream()
-        .map(prescriptionTemplateChiefComplaint -> mapPrescriptionTemplateChiefComplaintDto(prescriptionTemplateChiefComplaint))
-        .collect(Collectors.toList());
+            .map(prescriptionTemplateChiefComplaint -> mapPrescriptionTemplateChiefComplaintDto(prescriptionTemplateChiefComplaint))
+            .collect(Collectors.toList());
   }
 
   public static PrescriptionTemplateChiefComplaintDto mapPrescriptionTemplateChiefComplaintDto(
-    PrescriptionTemplateChiefComplaint prescriptionTemplateChiefComplaint) {
-    PrescriptionTemplateChiefComplaintDto chiefComplaintDto = PrescriptionTemplateChiefComplaintDto.builder()
-        .id(prescriptionTemplateChiefComplaint.getId())
-        .prescriptionTemplateId(prescriptionTemplateChiefComplaint.getPrescriptionTemplateId())
-        .opdLookupDetailNcId(prescriptionTemplateChiefComplaint.getOpdLookupDetailNcId())
-        .duration(prescriptionTemplateChiefComplaint.getDuration())
-        .durationUnitId(prescriptionTemplateChiefComplaint.getDurationUnitId())
-        .durationUnitName(prescriptionTemplateChiefComplaint.getDurationUnitName())
-        .createdDate(prescriptionTemplateChiefComplaint.getCreatedDate())
-        .lastModifiedDate(prescriptionTemplateChiefComplaint.getLastModifiedDate())
-        .build();
-    return chiefComplaintDto;
+          PrescriptionTemplateChiefComplaint prescriptionTemplateChiefComplaint) {
+    PrescriptionTemplateChiefComplaintDto prescriptionTemplateChiefComplaintDto = PrescriptionTemplateChiefComplaintDto.builder()
+            .id(prescriptionTemplateChiefComplaint.getId())
+           // .prescriptionTemplate(prescriptionTemplate)
+            .prescriptionTemplateId(prescriptionTemplateChiefComplaint.getPrescriptionTemplateId())
+            .userInput(prescriptionTemplateChiefComplaint.getUserInput())
+            .opdLookupDetailName(prescriptionTemplateChiefComplaint.getOpdLookupDetailName())
+            .opdLookupDetailNcId(prescriptionTemplateChiefComplaint.getOpdLookupDetailNcId())
+            .duration(prescriptionTemplateChiefComplaint.getDuration())
+            .durationUnitId(prescriptionTemplateChiefComplaint.getDurationUnitId())
+            .durationUnitName(prescriptionTemplateChiefComplaint.getDurationUnitName())
+            .enabled(prescriptionTemplateChiefComplaint.getEnabled())
+            .build();
+    return prescriptionTemplateChiefComplaintDto;
   }
 }

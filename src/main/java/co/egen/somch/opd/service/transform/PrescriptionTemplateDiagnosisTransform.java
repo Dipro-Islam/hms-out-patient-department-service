@@ -11,36 +11,44 @@ import java.util.stream.Collectors;
 public class PrescriptionTemplateDiagnosisTransform {
   public static List<PrescriptionTemplateDiagnosis> mapPrescriptionTemplateDiagnosisList(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateDiagnosisDto> prescriptionTemplateDiagnosisDtoList) {
     return prescriptionTemplateDiagnosisDtoList.stream()
-        .map(templateDiagnosisDto -> mapPrescriptionTemplateDiagnosis(prescriptionTemplate, templateDiagnosisDto))
-        .collect(Collectors.toList());
+            .map(templateDiagnosisDto -> mapPrescriptionTemplateDiagnosis(prescriptionTemplate, templateDiagnosisDto))
+            .collect(Collectors.toList());
   }
 
   public static PrescriptionTemplateDiagnosis mapPrescriptionTemplateDiagnosis(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateDiagnosisDto templateDiagnosisDto) {
     PrescriptionTemplateDiagnosis prescriptionTemplateDiagnosis = PrescriptionTemplateDiagnosis.builder()
-        .prescriptionTemplate(prescriptionTemplate)
-        .opdLookupDetailNcId(templateDiagnosisDto.getOpdLookupDetailNcId())
-        .diagnosisType(templateDiagnosisDto.getDiagnosisType())
-        .build();
-    if (Objects.nonNull(templateDiagnosisDto.getEnabled()) && templateDiagnosisDto.getEnabled() == false) {
-      prescriptionTemplateDiagnosis.setEnabled(false);
-    }
+            .id(templateDiagnosisDto.getId())
+            .prescriptionTemplate(prescriptionTemplate)
+            .prescriptionTemplateId(templateDiagnosisDto.getPrescriptionTemplateId())
+            .userInput(templateDiagnosisDto.getUserInput())
+            .opdLookupDetailId(templateDiagnosisDto.getOpdLookupDetailId())
+            .opdLookupDetailName(templateDiagnosisDto.getOpdLookupDetailName())
+            .opdLookupDetailNcId(templateDiagnosisDto.getOpdLookupDetailNcId())
+            .diagnosisType(templateDiagnosisDto.getDiagnosisType())
+            .build();
+
+    prescriptionTemplateDiagnosis.setEnabled(templateDiagnosisDto.getEnabled());
+
     return prescriptionTemplateDiagnosis;
   }
 
   public static List<PrescriptionTemplateDiagnosisDto> mapPrescriptionTemplateDiagnosisDtoList(List<PrescriptionTemplateDiagnosis> prescriptionTemplateDiagnosisList) {
     return prescriptionTemplateDiagnosisList.stream()
-        .map(templateDiagnosis -> mapPrescriptionTemplateDiagnosisDto(templateDiagnosis))
-        .collect(Collectors.toList());
+            .map(templateDiagnosis -> mapPrescriptionTemplateDiagnosisDto(templateDiagnosis))
+            .collect(Collectors.toList());
   }
 
   public static PrescriptionTemplateDiagnosisDto mapPrescriptionTemplateDiagnosisDto(PrescriptionTemplateDiagnosis templateDiagnosis) {
     return PrescriptionTemplateDiagnosisDto.builder()
-        .id(templateDiagnosis.getId())
-        .prescriptionTemplateId(templateDiagnosis.getPrescriptionTemplateId())
-        .opdLookupDetailNcId(templateDiagnosis.getOpdLookupDetailNcId())
-        .diagnosisType(templateDiagnosis.getDiagnosisType())
-        .createdDate(templateDiagnosis.getCreatedDate())
-        .lastModifiedDate(templateDiagnosis.getLastModifiedDate())
-        .build();
+            .id(templateDiagnosis.getId())
+           // .prescriptionTemplate(prescriptionTemplate)
+            .prescriptionTemplateId(templateDiagnosis.getPrescriptionTemplateId())
+            .userInput(templateDiagnosis.getUserInput())
+            .opdLookupDetailId(templateDiagnosis.getOpdLookupDetailId())
+            .opdLookupDetailName(templateDiagnosis.getOpdLookupDetailName())
+            .opdLookupDetailNcId(templateDiagnosis.getOpdLookupDetailNcId())
+            .diagnosisType(templateDiagnosis.getDiagnosisType())
+            .enabled(templateDiagnosis.getEnabled())
+            .build();
   }
 }

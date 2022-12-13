@@ -12,56 +12,57 @@ public class PrescriptionTemplateInvestigationTransform {
   public static List<PrescriptionTemplateInvestigation> mapPrescriptionTemplateInvestigationList(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateInvestigationDto> prescriptionTemplateInvestigationDtoList) {
 
     return prescriptionTemplateInvestigationDtoList.stream()
-        .map(templateInvestigationDto -> mapPrescriptionTemplateInvestigation(prescriptionTemplate, templateInvestigationDto))
-        .collect(Collectors.toList());
+            .map(templateInvestigationDto -> mapPrescriptionTemplateInvestigation(prescriptionTemplate, templateInvestigationDto))
+            .collect(Collectors.toList());
   }
 
-  public static PrescriptionTemplateInvestigation mapPrescriptionTemplateInvestigation(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateInvestigationDto investigationTemplateDto) {
+  public static PrescriptionTemplateInvestigation mapPrescriptionTemplateInvestigation(
+          PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateInvestigationDto investigationTemplateDto) {
     PrescriptionTemplateInvestigation prescriptionTemplateInvestigation = PrescriptionTemplateInvestigation.builder()
-        .prescriptionTemplate(prescriptionTemplate)
-        .prescriptionTemplateId(prescriptionTemplate.getId())
-        .investigationType(investigationTemplateDto.getInvestigationType())
-        .investigationId(investigationTemplateDto.getInvestigationId())
-        .investigationCode(investigationTemplateDto.getInvestigationCode())
-        .investigationName(investigationTemplateDto.getInvestigationName())
-        .departmentType(investigationTemplateDto.getDepartmentType())
-        .departmentId(investigationTemplateDto.getDepartmentId())
-        .departmentName(investigationTemplateDto.getDepartmentName())
-        .branchId(investigationTemplateDto.getBranchId())
-        .investigationFindingNote(investigationTemplateDto.getInvestigationFindingNote())
-        .reportDeliveryStatus(investigationTemplateDto.getReportDeliveryStatus())
-        .reportId(investigationTemplateDto.getReportId())
-        .build();
-    if (Objects.nonNull(investigationTemplateDto.getEnabled()) && investigationTemplateDto.getEnabled() == false) {
-      prescriptionTemplateInvestigation.setEnabled(false);
-    }
+            .id(investigationTemplateDto.getId())
+            .prescriptionTemplate(prescriptionTemplate)
+            .prescriptionTemplateId(investigationTemplateDto.getId())
+            .investigationType(investigationTemplateDto.getInvestigationType())
+            .investigationId(investigationTemplateDto.getInvestigationId())
+            .investigationCode(investigationTemplateDto.getInvestigationCode())
+            .investigationName(investigationTemplateDto.getInvestigationName())
+            .departmentType(investigationTemplateDto.getDepartmentType())
+            .departmentId(investigationTemplateDto.getDepartmentId())
+            .departmentName(investigationTemplateDto.getDepartmentName())
+            .branchId(investigationTemplateDto.getBranchId())
+            .investigationFindingNote(investigationTemplateDto.getInvestigationFindingNote())
+            .reportDeliveryStatus(investigationTemplateDto.getReportDeliveryStatus())
+            .reportId(investigationTemplateDto.getReportId())
+            .build();
+    prescriptionTemplateInvestigation.setEnabled(investigationTemplateDto.getEnabled());
+
     return prescriptionTemplateInvestigation;
   }
 
 
   public static List<PrescriptionTemplateInvestigationDto> mapPrescriptionTemplateInvestigationDtoList(List<PrescriptionTemplateInvestigation> prescriptionTemplateInvestigationList) {
     return prescriptionTemplateInvestigationList.stream()
-        .map(prescriptionTemplateInvestigation -> mapPrescriptionTemplateInvestigationDto(prescriptionTemplateInvestigation))
-        .collect(Collectors.toList());
+            .map(prescriptionTemplateInvestigation -> mapPrescriptionTemplateInvestigationDto(prescriptionTemplateInvestigation))
+            .collect(Collectors.toList());
   }
 
   public static PrescriptionTemplateInvestigationDto mapPrescriptionTemplateInvestigationDto(PrescriptionTemplateInvestigation prescriptionTemplateInvestigation) {
     return PrescriptionTemplateInvestigationDto.builder()
-        .id(prescriptionTemplateInvestigation.getId())
-        .prescriptionTemplateId(prescriptionTemplateInvestigation.getPrescriptionTemplateId())
-        .investigationType(prescriptionTemplateInvestigation.getInvestigationType())
-        .investigationId(prescriptionTemplateInvestigation.getInvestigationId())
-        .investigationCode(prescriptionTemplateInvestigation.getInvestigationCode())
-        .investigationName(prescriptionTemplateInvestigation.getInvestigationName())
-        .departmentType(prescriptionTemplateInvestigation.getDepartmentType())
-        .departmentId(prescriptionTemplateInvestigation.getDepartmentId())
-        .departmentName(prescriptionTemplateInvestigation.getDepartmentName())
-        .branchId(prescriptionTemplateInvestigation.getBranchId())
-        .investigationFindingNote(prescriptionTemplateInvestigation.getInvestigationFindingNote())
-        .reportDeliveryStatus(prescriptionTemplateInvestigation.getReportDeliveryStatus())
-        .reportId(prescriptionTemplateInvestigation.getReportId())
-        .createdDate(prescriptionTemplateInvestigation.getCreatedDate())
-        .lastModifiedDate(prescriptionTemplateInvestigation.getLastModifiedDate())
-        .build();
+            .id(prescriptionTemplateInvestigation.getId())
+            //.prescriptionTemplate(prescriptionTemplate)
+            .prescriptionTemplateId(prescriptionTemplateInvestigation.getId())
+            .investigationType(prescriptionTemplateInvestigation.getInvestigationType())
+            .investigationId(prescriptionTemplateInvestigation.getInvestigationId())
+            .investigationCode(prescriptionTemplateInvestigation.getInvestigationCode())
+            .investigationName(prescriptionTemplateInvestigation.getInvestigationName())
+            .departmentType(prescriptionTemplateInvestigation.getDepartmentType())
+            .departmentId(prescriptionTemplateInvestigation.getDepartmentId())
+            .departmentName(prescriptionTemplateInvestigation.getDepartmentName())
+            .branchId(prescriptionTemplateInvestigation.getBranchId())
+            .investigationFindingNote(prescriptionTemplateInvestigation.getInvestigationFindingNote())
+            .reportDeliveryStatus(prescriptionTemplateInvestigation.getReportDeliveryStatus())
+            .reportId(prescriptionTemplateInvestigation.getReportId())
+            .enabled(prescriptionTemplateInvestigation.getEnabled())
+            .build();
   }
 }
