@@ -2,6 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionTemplateDto;
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTemplateSearchDto;
 import co.egen.somch.opd.entity.*;
@@ -147,13 +148,13 @@ public class PrescriptionTemplateService {
 
   public PrescriptionTemplateDto getOnePrescriptionTemplate(PrescriptionTemplateSearchDto searchDto) {
     if (StringUtils.isEmpty(searchDto.getId())) {
-      throw new NotFoundException("Invalid request data.");
+      throw new UserInformException("no template id");
     }
     PrescriptionTemplate prescriptionTemplate = entityValidationService.validatePrescriptionTemplate(searchDto.getId());
     if (Objects.nonNull(prescriptionTemplate) && prescriptionTemplate.getEnabled()) {
       return prepareResponsePrescriptionTemplateDto(prescriptionTemplate.getId(), prescriptionTemplate);
     }
-    throw new NotFoundException("Invalid request data.");
+    throw new UserInformException("Invalid request data.");
   }
 
   private PrescriptionTemplateDto prepareResponsePrescriptionTemplateDto(String prescriptionTemplateId, PrescriptionTemplate prescriptionTemplate) {
