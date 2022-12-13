@@ -1,6 +1,5 @@
 package co.egen.somch.opd.entity;
 
-
 import co.egen.somch.common.enums.opd_service.InvestigationStatusEnum;
 import lombok.*;
 import lombok.experimental.Accessors;
@@ -23,26 +22,12 @@ public class PrescriptionTemplateInvestigation extends Auditable {
   private String id;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "prescription_template_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_template_investigation_prescription_template_id"))
+  @JoinColumn(name = "prescription_template_id")
   private PrescriptionTemplate prescriptionTemplate;
 
   @Column(name = "prescription_template_id", insertable = false, updatable = false)
   private String prescriptionTemplateId;
 
-  @Column(name = "prescribed_by_id")
-  private String prescribedById;
-
-  @Column(name = "prescribed_by_name")
-  private String prescribedByName;
-
-  @Column(name = "patient_id")
-  private String patientId;
-
-  @Column(name = "patient_reg_id")
-  private String patientRegId;
-
-  @Column(name = "admission_id")
-  private String admissionId;
 
   @Column(name = "investigation_type", nullable = false)
   @Enumerated(EnumType.STRING)

@@ -9,13 +9,15 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class PrescriptionTemplateChiefComplaintTransform {
-  public static List<PrescriptionTemplateChiefComplaint> mapPrescriptionTemplateChiefComplaintList(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateChiefComplaintDto> prescriptionTemplateChiefComplaintDtoList) {
+  public static List<PrescriptionTemplateChiefComplaint> mapPrescriptionTemplateChiefComplaintList(
+    PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateChiefComplaintDto> prescriptionTemplateChiefComplaintDtoList) {
     return prescriptionTemplateChiefComplaintDtoList.stream()
         .map(prescriptionTemplateChiefComplaintDto -> mapPrescriptionTemplateChiefComplaint(prescriptionTemplate, prescriptionTemplateChiefComplaintDto))
         .collect(Collectors.toList());
   }
 
-  public static PrescriptionTemplateChiefComplaint mapPrescriptionTemplateChiefComplaint(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateChiefComplaintDto prescriptionTemplateChiefComplaintDto) {
+  public static PrescriptionTemplateChiefComplaint mapPrescriptionTemplateChiefComplaint(
+    PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateChiefComplaintDto prescriptionTemplateChiefComplaintDto) {
     PrescriptionTemplateChiefComplaint prescriptionTemplateChiefComplaint = PrescriptionTemplateChiefComplaint.builder()
         .prescriptionTemplate(prescriptionTemplate)
         .admissionId(prescriptionTemplateChiefComplaintDto.getAdmissionId())
@@ -32,25 +34,26 @@ public class PrescriptionTemplateChiefComplaintTransform {
     return prescriptionTemplateChiefComplaint;
   }
 
-  public static List<PrescriptionTemplateChiefComplaintDto> mapPrescriptionTemplateChiefComplaintDtoList(List<PrescriptionTemplateChiefComplaint> prescriptionTemplateChiefComplaintList) {
+  public static List<PrescriptionTemplateChiefComplaintDto> mapPrescriptionTemplateChiefComplaintDtoList(
+    List<PrescriptionTemplateChiefComplaint> prescriptionTemplateChiefComplaintList) {
     return prescriptionTemplateChiefComplaintList.stream()
         .map(prescriptionTemplateChiefComplaint -> mapPrescriptionTemplateChiefComplaintDto(prescriptionTemplateChiefComplaint))
         .collect(Collectors.toList());
   }
 
-  public static PrescriptionTemplateChiefComplaintDto mapPrescriptionTemplateChiefComplaintDto(PrescriptionTemplateChiefComplaint chiefComplaint) {
+  public static PrescriptionTemplateChiefComplaintDto mapPrescriptionTemplateChiefComplaintDto(
+    PrescriptionTemplateChiefComplaint prescriptionTemplateChiefComplaint) {
     PrescriptionTemplateChiefComplaintDto chiefComplaintDto = PrescriptionTemplateChiefComplaintDto.builder()
-        .id(chiefComplaint.getId())
-        .prescriptionTemplateId(chiefComplaint.getPrescriptionTemplateId())
-        .admissionId(chiefComplaint.getAdmissionId())
-        .chiefComplaintId(chiefComplaint.getChiefComplaintId())
-        .chiefComplaint(chiefComplaint.getChiefComplaint())
-        .opdLookupDetailNcId(chiefComplaint.getOpdLookupDetailNcId())
-        .duration(chiefComplaint.getDuration())
-        .durationUnitId(chiefComplaint.getDurationUnitId())
-        .durationUnitName(chiefComplaint.getDurationUnitName())
-        .createdDate(chiefComplaint.getCreatedDate())
-        .lastModifiedDate(chiefComplaint.getLastModifiedDate())
+        .id(prescriptionTemplateChiefComplaint.getId())
+        .prescriptionTemplateId(prescriptionTemplateChiefComplaint.getPrescriptionTemplateId())
+        .prescriptionTemplateChiefComplaintId(prescriptionTemplateChiefComplaint.getChiefComplaintId())
+        .prescriptionTemplateChiefComplaint(prescriptionTemplateChiefComplaint.getChiefComplaint())
+        .opdLookupDetailNcId(prescriptionTemplateChiefComplaint.getOpdLookupDetailNcId())
+        .duration(prescriptionTemplateChiefComplaint.getDuration())
+        .durationUnitId(prescriptionTemplateChiefComplaint.getDurationUnitId())
+        .durationUnitName(prescriptionTemplateChiefComplaint.getDurationUnitName())
+        .createdDate(prescriptionTemplateChiefComplaint.getCreatedDate())
+        .lastModifiedDate(prescriptionTemplateChiefComplaint.getLastModifiedDate())
         .build();
     return chiefComplaintDto;
   }

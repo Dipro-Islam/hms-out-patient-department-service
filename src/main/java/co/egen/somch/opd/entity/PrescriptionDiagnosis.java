@@ -23,15 +23,6 @@ public class PrescriptionDiagnosis extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-//  @Column(name = "diagnosis_id")
-//  private String diagnosisId; //lookup
-//
-//  @Column(name = "diagnosis")
-//  private String diagnosis; //lookup
-//
-//  @Column(name = "opd_lookup_detail_nc_id")
-//  private String opdLookupDetailNcId; //lookupDetail
-
   private String userInput;
 
   private String opdLookupDetailId;

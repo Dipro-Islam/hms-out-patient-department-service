@@ -1,12 +1,16 @@
 package co.egen.somch.opd.entity;
 
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 import org.hibernate.annotations.Type;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
@@ -24,30 +28,43 @@ public class PrescriptionTemplate extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-  @Column(name = "template_link")
-  private String templateLink;
-
   @Column(name = "name")
   private String name;
 
-  @Column(name = "template_type_key", nullable = false)
-  @Enumerated(EnumType.STRING)
-  private PrescriptionType templateTypeKey;
+  @Column(name = "prescribed_by_id")
+  private String prescribedById;
 
-  @Column(name = "template_type_value", nullable = false)
-  private String templateTypeValue;
+  @Column(name = "prescribed_by_name")
+  private String prescribedByName;
 
-  @Column(name = "doctor_id")
-  private String doctorId;
-
-  @Column(name = "doctor_name")
-  private String doctorName;
-
-  @Column(name = "department_id", nullable = false)
+  @Column(name = "department_id")
   private String departmentId;
 
   @Column(name = "department_name")
   private String departmentName;
+
+  @Column(name = "continue_indicator")
+  private Integer continueIndicator;
+
+
+
+  @Column(name = "referred_doctor_id")
+  private String referredDoctorId;
+
+  @Column(name = "referred_doctor_name")
+  private String referredDoctorName;
+
+  @Column(name = "referred_department_id")
+  private String referredDepartmentId;
+
+  @Column(name = "referred_department_name")
+  private String referredDepartmentName;
+
+  @Column(name = "referred_hospital_name")
+  private String referredHospitalName;
+
+  @Column(name = "referred_hospital_id")
+  private String referredHospitalId;//lookup
 
   @Column(name = "disposal_id")
   private String disposalId;
@@ -64,35 +81,81 @@ public class PrescriptionTemplate extends Auditable {
   @Column(name = "disposal_duration_unit_name")
   private String disposalDurationUnitName; //lookup
 
-  @Column(name = "note", length = 5000)
+
+  @Column(name = "followup_date")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate followupDate;
+
+  @Column(name = "followup_duration")
+  private Integer followupDuration;
+
+  @Column(name = "followup_duration_unit_id")
+  private String followupDurationUnitId; //lookup
+
+  @Column(name = "followup_duration_unit_name")
+  private String followupDurationUnitName; //lookup
+
+  @Column(name = "family_history")
+  @Lob
+  @Type(type = "org.hibernate.type.TextType")
+  private String familyHistory;
+
+  @Column(name = "drug_history")
+  @Lob
+  @Type(type = "org.hibernate.type.TextType")
+  private String drugHistory;
+
+  @Column(name = "personal_history")
+  @Lob
+  @Type(type = "org.hibernate.type.TextType")
+  private String personalHistory;
+
+  @Column(name = "travel_history")
+  @Lob
+  @Type(type = "org.hibernate.type.TextType")
+  private String travelHistory;
+
+  @Column(name = "note")
+  @Lob
+  @Type(type = "org.hibernate.type.TextType")
   private String note;
 
-  @Column(name = "global_indicator")
-  private Boolean globalIndicator;
+  @Column(name = "manual_prescription_date")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime manualPrescriptionDate;
 
-  @Column(name = "doctor_room_log_id")
-  private String doctorRoomLogId;//todo: need to add relation?
+  @Column(name = "place_of_prescription")
+  private String placeOfPrescription;
 
-  @Column(name = "ipd_indicator")
-  private Boolean ipdIndicator;
+  @Column(name = "clinical_id")
+  private String clinicalId; //lookup
 
-  @Column(name = "dental_treatment")
-  private String dentalTreatment;
+  @Column(name = "clinical_name")
+  private String clinicalName; //lookup
 
-  @Column(name = "discharge_indicator")
-  private Boolean dischargeIndicator;
+  @Column(name = "medico_legal_id")
+  private String medicoLegalId; //lookup
 
-  @Column(name = "ot_note_indicator")
-  private Boolean otNoteIndicator;
+  @Column(name = "medico_legal_name")
+  private String medicoLegalName; //lookup
 
-  @Column(name = "discharge_note", length = 500)
-  private String dischargeNote;
+  @Column(name = "death_id")
+  private String deathId; //lookup
 
-  @Column(name = "pre_ot_note", length = 500)
-  private String preOtNote;
+  @Column(name = "death_name")
+  private String deathName; //lookup
 
-  @Column(name = "post_ot_note", length = 500)
-  private String postOtNote;
+  @Column(name = "is_police_case")
+  private Boolean isPoliceCase; //lookup
+
+  @Column(name = "police_case_nc_id")
+  private String policeCaseNcId;
+
+  @Column(name = "police_case_reason", length = 6000)
+  private String policeCaseReason; //lookup
+
 
   @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
   private List<PrescriptionTemplateChiefComplaint> prescriptionTemplateChiefComplaintList;
@@ -114,4 +177,6 @@ public class PrescriptionTemplate extends Auditable {
 
   @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
   private List<PrescriptionTemplateInvestigation> prescriptionTemplateInvestigationList;
+
+
 }

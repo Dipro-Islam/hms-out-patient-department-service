@@ -22,14 +22,6 @@ public class PrescriptionPastHistory extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-//  @Column(name = "past_history_id")
-//  private String pastHistoryId; //lookup
-//
-//  @Column(name = "past_history")
-//  private String pastHistory; //lookup
-//
-//  @Column(name = "opd_lookup_detail_nc_id")
-//  private String opdLookupDetailNcId; //lookupDetail
 
   private String userInput;
 

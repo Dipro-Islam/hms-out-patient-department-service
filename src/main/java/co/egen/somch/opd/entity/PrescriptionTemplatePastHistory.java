@@ -23,23 +23,18 @@ public class PrescriptionTemplatePastHistory extends Auditable {
   private String id;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "prescription_template_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_template_past_history_prescription_template_id"))
+  @JoinColumn(name = "prescription_template_id")
   private PrescriptionTemplate prescriptionTemplate;
 
   @Column(name = "prescription_template_id", insertable = false, updatable = false)
   private String prescriptionTemplateId;
 
-  @Column(name = "admission_id")
-  private String admissionId;
 
-  @Column(name = "past_history_id")
-  private String pastHistoryId; //lookup
+  private String userInput;
 
-  @Column(name = "past_history")
-  private String pastHistory; //lookup
-
-  @Column(name = "opd_lookup_detail_nc_id")
-  private String opdLookupDetailNcId; //lookupDetail
+  private String opdLookupDetailId;
+  private String opdLookupDetailName;
+  private String opdLookupDetailNcId;
 
   @Column(name = "duration")
   private Double duration;
@@ -49,4 +44,5 @@ public class PrescriptionTemplatePastHistory extends Auditable {
 
   @Column(name = "duration_unit_name")
   private String durationUnitName; //lookup
+
 }

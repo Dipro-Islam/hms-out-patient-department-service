@@ -44,26 +44,18 @@ import static co.egen.somch.opd.service.transform.PrescriptionTemplateTransform.
 @Service
 @AllArgsConstructor
 public class PrescriptionTemplateService {
+
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
   private final PrescriptionTemplateRepository prescriptionTemplateRepository;
-  private final PrescriptionTemplateDiagnosisRepository prescriptionTemplateDiagnosisRepository;
-  private final PrescriptionTemplateAdviceRepository prescriptionTemplateAdviceRepository;
-  private final PrescriptionTemplateChiefComplaintRepository prescriptionTemplateChiefComplaintRepository;
   private final PrescriptionTemplateDiagnosisService prescriptionTemplateDiagnosisService;
   private final PrescriptionTemplateAdviceService prescriptionTemplateAdviceService;
   private final PrescriptionTemplateChiefComplaintService prescriptionTemplateChiefComplaintService;
-
   private final PrescriptionTemplateInvestigationService prescriptionTemplateInvestigationService;
   private final PrescriptionTemplatePastHistoryService prescriptionTemplatePastHistoryService;
   private final PrescriptionTemplateProcedureService prescriptionTemplateProcedureService;
   private final PrescriptionTemplateTreatmentService prescriptionTemplateTreatmentService;
-
   private final CurrentEmployeeProvider currentEmployeeProvider;
-  private final PrescriptionTemplateProcedureRepository prescriptionTemplateProcedureRepository;
-  private final PrescriptionTemplatePastHistoryRepository prescriptionTemplatePastHistoryRepository;
-  private final PrescriptionTemplateInvestigationRepository prescriptionTemplateInvestigationRepository;
-
   @Transactional
   public PrescriptionTemplateDto savePrescriptionTemplate(PrescriptionTemplateDto prescriptionTemplateDto) {
     //todo update doctorId and name
@@ -98,14 +90,6 @@ public class PrescriptionTemplateService {
     }
   }
 
-
-  public PrescriptionTemplateDto getPrescriptionTemplateById(String id) {
-    PrescriptionTemplate prescriptionTemplate = entityValidationService.validatePrescriptionTemplate(id);
-    if (Objects.nonNull(prescriptionTemplate) && prescriptionTemplate.getEnabled()) {
-      return mapPrescriptionTemplateDto(prescriptionTemplate);
-    }
-    throw new NotFoundException("Invalid request data.");
-  }
 
   public Page<PrescriptionTemplateDto> searchPrescriptionTemplatePage(PrescriptionTemplateSearchDto searchDto) {
     searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());

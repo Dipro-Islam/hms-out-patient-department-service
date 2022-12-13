@@ -23,18 +23,6 @@ public class PrescriptionTemplateTreatment extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-
-  @Column(name = "MedicationTypeKey")
-  @Enumerated(EnumType.STRING)
-  private MedicationType medicationTypeKey;    // MedicationType Key
-
-
-  @Column(name = "multi_Medication_Ref_Id")
-  private String multiMedicationRefId;    // reference id for multi medication
-
-  @Column(name = "multi_Dose_Ref_Id")
-  private String multiDoseRefId;     // reference id for multi dose
-
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "prescription_template_id")
   private PrescriptionTemplate prescriptionTemplate;
@@ -42,11 +30,18 @@ public class PrescriptionTemplateTreatment extends Auditable {
   @Column(name = "prescription_template_id", insertable = false, updatable = false)
   private String prescriptionTemplateId;
 
-  @Column(name = "prescribed_by_id")
-  private String prescribedById;  //doctor id
 
-  @Column(name = "prescribed_by_name")
-  private String prescribedByName;  //doctor id
+
+  @Column(name = "MedicationTypeKey")
+  @Enumerated(EnumType.STRING)
+  private MedicationType medicationTypeKey;     //SINGLE_MEDICATION_SINGLE_DOSE   SINGLE_MEDICATION_MULTI_DOSE  MULTI_MEDICATION_SINGLE_DOSE
+
+  @Column(name = "multi_Medication_Ref_Id")
+  private String multiMedicationRefId;    // reference id for multi medication
+
+  @Column(name = "multi_Dose_Ref_Id")
+  private String multiDoseRefId;     // reference id for multi dose
+
 
   @Column(name = "pack_type_enum_key")
   @Enumerated(EnumType.STRING)
@@ -78,9 +73,6 @@ public class PrescriptionTemplateTreatment extends Auditable {
 
   @Column(name = "medication_sequence")
   private Integer medicationSequence;
-
-  @Column(name = "reference_id")
-  private String referenceId;
 
   @Column(name = "dose_id")
   private String doseId;     // uuid lookupDetailId by lookupEnum Dose
@@ -123,5 +115,6 @@ public class PrescriptionTemplateTreatment extends Auditable {
 
   @Column(name = "continue_indicator")
   private Boolean continueIndicator;
+
 
 }

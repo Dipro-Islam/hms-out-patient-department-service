@@ -101,7 +101,12 @@ public class DoctorDeskService {
         departmentRoomSearchDto.setDepartmentTypeList(departmentTypeList);
         List<DepartmentRoomProjection> departmentRoomProjectionList =registrationAPI
             .searchDepartmentRoomProjectionList(departmentRoomSearchDto).getBody().getData().getContent();
-
+        departmentRoomProjectionList.forEach(e -> {
+            System.out.println(e.getDepartmentId());
+            System.out.println(e.getDepartmentName());
+            System.out.println(e.getRoomId());
+            System.out.println(e.getRoomName());
+        });
         if(CollectionUtils.isEmpty(departmentRoomProjectionList)){
             throw new UserInformException("No Department found for employee's Room");
         }
