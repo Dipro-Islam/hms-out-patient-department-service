@@ -51,16 +51,17 @@ public class PrescriptionTemplateService {
   private final PrescriptionTemplateDiagnosisService prescriptionTemplateDiagnosisService;
   private final PrescriptionTemplateAdviceService prescriptionTemplateAdviceService;
   private final PrescriptionTemplateChiefComplaintService prescriptionTemplateChiefComplaintService;
+
   private final PrescriptionTemplateInvestigationService prescriptionTemplateInvestigationService;
   private final PrescriptionTemplatePastHistoryService prescriptionTemplatePastHistoryService;
   private final PrescriptionTemplateProcedureService prescriptionTemplateProcedureService;
   private final PrescriptionTemplateTreatmentService prescriptionTemplateTreatmentService;
+
   private final CurrentEmployeeProvider currentEmployeeProvider;
+
   @Transactional
   public PrescriptionTemplateDto savePrescriptionTemplate(PrescriptionTemplateDto prescriptionTemplateDto) {
     //todo update doctorId and name
-    prescriptionTemplateDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
-    prescriptionTemplateDto.setDoctorName(currentEmployeeProvider.getCurrentEmployee().getUsername());
     PrescriptionTemplate prescriptionTemplate = prescriptionTemplateRepository.save(mapPrescriptionTemplate(prescriptionTemplateDto));
     createPrescriptionTemplateChildren(prescriptionTemplate, prescriptionTemplateDto);
     return mapPrescriptionTemplateDto(prescriptionTemplate);
@@ -90,6 +91,14 @@ public class PrescriptionTemplateService {
     }
   }
 
+
+  public PrescriptionTemplateDto getPrescriptionTemplateById(String id) {
+    PrescriptionTemplate prescriptionTemplate = entityValidationService.validatePrescriptionTemplate(id);
+    if (Objects.nonNull(prescriptionTemplate) && prescriptionTemplate.getEnabled()) {
+      return mapPrescriptionTemplateDto(prescriptionTemplate);
+    }
+    throw new NotFoundException("Invalid request data.");
+  }
 
   public Page<PrescriptionTemplateDto> searchPrescriptionTemplatePage(PrescriptionTemplateSearchDto searchDto) {
     searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());

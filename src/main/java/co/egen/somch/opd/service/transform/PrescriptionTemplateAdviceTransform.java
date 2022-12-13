@@ -18,8 +18,6 @@ public class PrescriptionTemplateAdviceTransform {
   public static PrescriptionTemplateAdvice mapPrescriptionTemplateAdvice(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateAdviceDto prescriptionTemplateAdviceDto) {
     PrescriptionTemplateAdvice prescriptionTemplateAdvice = PrescriptionTemplateAdvice.builder()
         .prescriptionTemplate(prescriptionTemplate)
-        .adviceId(prescriptionTemplateAdviceDto.getAdviceId())
-        .adviceName(prescriptionTemplateAdviceDto.getAdviceName())
         .opdLookupDetailNcId(prescriptionTemplateAdviceDto.getOpdLookupDetailNcId())
         .build();
     if (Objects.nonNull(prescriptionTemplateAdviceDto.getEnabled()) && prescriptionTemplateAdviceDto.getEnabled() == false) {
@@ -38,9 +36,6 @@ public class PrescriptionTemplateAdviceTransform {
     return PrescriptionTemplateAdviceDto.builder()
         .id(advice.getId())
         .prescriptionTemplateId(advice.getPrescriptionTemplateId())
-        .admissionId(advice.getAdmissionId())
-        .adviceId(advice.getAdviceId())
-        .adviceName(advice.getAdviceName())
         .opdLookupDetailNcId(advice.getOpdLookupDetailNcId())
         .createdDate(advice.getCreatedDate())
         .lastModifiedDate(advice.getLastModifiedDate())

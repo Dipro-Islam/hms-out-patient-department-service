@@ -19,11 +19,9 @@ public class PrescriptionTemplateChiefComplaintTransform {
 
   public static PrescriptionTemplateChiefComplaint mapPrescriptionTemplateChiefComplaint(
     PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateChiefComplaintDto prescriptionTemplateChiefComplaintDto) {
+
     PrescriptionTemplateChiefComplaint prescriptionTemplateChiefComplaint = PrescriptionTemplateChiefComplaint.builder()
         .prescriptionTemplate(prescriptionTemplate)
-        .admissionId(prescriptionTemplateChiefComplaintDto.getAdmissionId())
-        .chiefComplaintId(prescriptionTemplateChiefComplaintDto.getChiefComplaintId())
-        .chiefComplaint(prescriptionTemplateChiefComplaintDto.getChiefComplaint())
         .opdLookupDetailNcId(prescriptionTemplateChiefComplaintDto.getOpdLookupDetailNcId())
         .duration(prescriptionTemplateChiefComplaintDto.getDuration())
         .durationUnitId(prescriptionTemplateChiefComplaintDto.getDurationUnitId())
@@ -32,6 +30,8 @@ public class PrescriptionTemplateChiefComplaintTransform {
     if (Objects.nonNull(prescriptionTemplateChiefComplaintDto.getEnabled()) && prescriptionTemplateChiefComplaintDto.getEnabled() == false) {
       prescriptionTemplateChiefComplaint.setEnabled(false);
     }
+
+
     return prescriptionTemplateChiefComplaint;
   }
 
@@ -47,8 +47,6 @@ public class PrescriptionTemplateChiefComplaintTransform {
     PrescriptionTemplateChiefComplaintDto chiefComplaintDto = PrescriptionTemplateChiefComplaintDto.builder()
         .id(prescriptionTemplateChiefComplaint.getId())
         .prescriptionTemplateId(prescriptionTemplateChiefComplaint.getPrescriptionTemplateId())
-        .prescriptionTemplateChiefComplaintId(prescriptionTemplateChiefComplaint.getChiefComplaintId())
-        .prescriptionTemplateChiefComplaint(prescriptionTemplateChiefComplaint.getChiefComplaint())
         .opdLookupDetailNcId(prescriptionTemplateChiefComplaint.getOpdLookupDetailNcId())
         .duration(prescriptionTemplateChiefComplaint.getDuration())
         .durationUnitId(prescriptionTemplateChiefComplaint.getDurationUnitId())

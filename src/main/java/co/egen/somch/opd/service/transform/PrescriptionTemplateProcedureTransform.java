@@ -19,9 +19,6 @@ public class PrescriptionTemplateProcedureTransform {
   public static PrescriptionTemplateProcedure mapPrescriptionTemplateProcedure(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateProcedureDto procedureTemplateDto) {
     PrescriptionTemplateProcedure prescriptionTemplateProcedure = PrescriptionTemplateProcedure.builder()
         .prescriptionTemplate(prescriptionTemplate)
-        .admissionId(procedureTemplateDto.getAdmissionId())
-        .procedureId(procedureTemplateDto.getProcedureId())
-        .procedureName(procedureTemplateDto.getProcedureName())
         .opdLookupDetailNcId(procedureTemplateDto.getOpdLookupDetailNcId())
         .build();
     if (Objects.nonNull(procedureTemplateDto.getEnabled()) && procedureTemplateDto.getEnabled() == false) {
@@ -40,9 +37,6 @@ public class PrescriptionTemplateProcedureTransform {
     return PrescriptionTemplateProcedureDto.builder()
         .id(procedureTemplate.getId())
         .prescriptionTemplateId(procedureTemplate.getPrescriptionTemplateId())
-        .admissionId(procedureTemplate.getAdmissionId())
-        .procedureId(procedureTemplate.getProcedureId())
-        .procedureName(procedureTemplate.getProcedureName())
         .opdLookupDetailNcId(procedureTemplate.getOpdLookupDetailNcId())
         .createdDate(procedureTemplate.getCreatedDate())
         .lastModifiedDate(procedureTemplate.getLastModifiedDate())

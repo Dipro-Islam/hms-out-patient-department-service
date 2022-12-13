@@ -18,9 +18,6 @@ public class PrescriptionTemplateDiagnosisTransform {
   public static PrescriptionTemplateDiagnosis mapPrescriptionTemplateDiagnosis(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateDiagnosisDto templateDiagnosisDto) {
     PrescriptionTemplateDiagnosis prescriptionTemplateDiagnosis = PrescriptionTemplateDiagnosis.builder()
         .prescriptionTemplate(prescriptionTemplate)
-        .admissionId(templateDiagnosisDto.getAdmissionId())
-        .diagnosisId(templateDiagnosisDto.getDiagnosisId())
-        .diagnosis(templateDiagnosisDto.getDiagnosis())
         .opdLookupDetailNcId(templateDiagnosisDto.getOpdLookupDetailNcId())
         .diagnosisType(templateDiagnosisDto.getDiagnosisType())
         .build();
@@ -40,9 +37,6 @@ public class PrescriptionTemplateDiagnosisTransform {
     return PrescriptionTemplateDiagnosisDto.builder()
         .id(templateDiagnosis.getId())
         .prescriptionTemplateId(templateDiagnosis.getPrescriptionTemplateId())
-        .admissionId(templateDiagnosis.getAdmissionId())
-        .diagnosisId(templateDiagnosis.getDiagnosisId())
-        .diagnosis(templateDiagnosis.getDiagnosis())
         .opdLookupDetailNcId(templateDiagnosis.getOpdLookupDetailNcId())
         .diagnosisType(templateDiagnosis.getDiagnosisType())
         .createdDate(templateDiagnosis.getCreatedDate())

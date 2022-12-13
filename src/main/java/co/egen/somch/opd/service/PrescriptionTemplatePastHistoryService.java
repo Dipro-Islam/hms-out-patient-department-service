@@ -1,13 +1,10 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.dto.opd_service.PrescriptionTemplateChiefComplaintDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionTemplatePastHistoryDto;
 import co.egen.somch.opd.entity.PrescriptionTemplate;
-import co.egen.somch.opd.entity.PrescriptionTemplateChiefComplaint;
 import co.egen.somch.opd.entity.PrescriptionTemplatePastHistory;
 import co.egen.somch.opd.entity.QPrescriptionTemplatePastHistory;
 import co.egen.somch.opd.repository.PrescriptionTemplatePastHistoryRepository;
-import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -18,9 +15,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
-import static co.egen.somch.opd.service.transform.PrescriptionTemplateChiefComplaintTransform.mapPrescriptionTemplateChiefComplaint;
 import static co.egen.somch.opd.service.transform.PrescriptionTemplatePastHistoryTransform.*;
 
 @Service
