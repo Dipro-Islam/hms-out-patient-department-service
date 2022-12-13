@@ -93,16 +93,14 @@ public class Appointment extends Auditable {
   @Column(name = "referred_patient_id", insertable = false, updatable = false)
   private String referredPatientId;
 
-  public Appointment(String id) {
-    this.id = id;
-  }
-
-  //todo: need to update opd service(department, doctor, room in appointment) when update in registration service
-
   @OneToMany(mappedBy = "appointment", fetch = FetchType.LAZY)
   private List<Prescription> prescriptionList;
 
   @OneToMany(mappedBy = "appointment", fetch = FetchType.LAZY)
   private List<ReferredPatient> referredPatientList;
+
+  public Appointment(String id) {
+    this.id = id;
+  }
 
 }

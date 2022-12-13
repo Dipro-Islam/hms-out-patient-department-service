@@ -27,16 +27,9 @@ public class DoctorDeskController {
     @PostMapping
     public ResponseEntity<ApiResponse<List<DoctorDeskDepartmentResponse>>> getDoctorDeskStatus(
         @RequestBody List<String> departmentTypeList) {
-        try {
+
             return responseFactory.getResponse(doctorDeskService.getDoctorDeskStatus(departmentTypeList));
-        } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in getting doctor desk status {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
+
     }
     
 }

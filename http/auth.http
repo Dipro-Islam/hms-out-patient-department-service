@@ -9,3 +9,16 @@ Content-Type: application/json
 }
 
 > {% client.global.set("access_token", response.body.access_token);  %}
+
+
+### employee login
+POST http://116.68.206.158:9009/api/v1/authentication/employee/authenticate
+#POST http://localhost:9009/api/v1/authentication/employee/authenticate
+Content-Type: application/json
+
+{
+  "username": "test67",
+  "password": "123Abc"
+}
+
+> {% client.global.set("access_token", response.body.access_token);  %}

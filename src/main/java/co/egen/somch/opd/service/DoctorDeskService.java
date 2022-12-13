@@ -5,6 +5,7 @@ import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.controller.response_dto.DoctorDeskDepartmentResponse;
@@ -16,6 +17,7 @@ import co.egen.somch.opd.proxy.registration_service.dto.EmployeeResourceWiseAcce
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -61,10 +63,8 @@ public class DoctorDeskService {
     }
 
     public Integer getTotalPatientInDepartment(String departmentId,List<AppointmentDto> appointmentDtoList){
-        return  appointmentDtoList.stream()
-            .filter( e -> Objects.equals(e.getDepartmentId(),departmentId) )
-            .collect( Collectors.toList() )
-            .size();
+        return (int) appointmentDtoList.stream()
+          .filter(e -> Objects.equals(e.getDepartmentId(), departmentId)).count();
     }
 
     public Integer getTotalRoomInDepartment(String departmentId,List<DepartmentRoomProjection> departmentRoomProjectionList){
@@ -84,20 +84,30 @@ public class DoctorDeskService {
     // getDoctorList(String roomId)
     public List<DoctorDeskDepartmentResponse> getDoctorDeskStatus(List<String> departmentTypeList) {
 
+        if(CollectionUtils.isEmpty(departmentTypeList)){
+           throw new UserInformException("Department type can not be empty");
+        }
         //fetching employee's roomIdList by CAN_PRESCRIBE_IN_ROOM access
         List<EmployeeResourceWiseAccessDto> employeeResourceWiseAccessDtoList = this.getEmployeeRoomListByCurrentEmployeeId(
           ResourceWiseAccessEnum.CAN_PRESCRIBE_IN_ROOM);
-        List<String> roomIdList = this.getRoomIdList(employeeResourceWiseAccessDtoList);
-
+        List<String> roomIdListByCurrentEmployee = this.getRoomIdList(employeeResourceWiseAccessDtoList);
         //fetching DepartmentRoomProjection by roomIdList and department type
+        if(CollectionUtils.isEmpty(roomIdListByCurrentEmployee)){
+            throw new UserInformException("No Room assigned to this employee");
+        }
+
         DepartmentRoomSearchDto departmentRoomSearchDto= new DepartmentRoomSearchDto();
-        departmentRoomSearchDto.setRoomIdList(roomIdList);
+        departmentRoomSearchDto.setRoomIdList(roomIdListByCurrentEmployee);
         departmentRoomSearchDto.setDepartmentTypeList(departmentTypeList);
         List<DepartmentRoomProjection> departmentRoomProjectionList =registrationAPI
             .searchDepartmentRoomProjectionList(departmentRoomSearchDto).getBody().getData().getContent();
 
+        if(CollectionUtils.isEmpty(departmentRoomProjectionList)){
+            throw new UserInformException("No Department found for employee's Room");
+        }
+
         //fetching today's appointment
-        List<AppointmentDto> appointmentDtoListForToday = getAppointmentDtoListForToday(roomIdList);
+        List<AppointmentDto> appointmentDtoListForToday = getAppointmentDtoListForToday(roomIdListByCurrentEmployee);
 
         // mapping department with room and
         return departmentRoomProjectionList.stream()

@@ -478,15 +478,15 @@ public class AppointmentService {
 
 
   public List<AppointmentDto> searchAppointmentDtoList(AppointmentSearchDto appointmentSearchDto) {
-
     Predicate predicate = getAppointmentPredicate(appointmentSearchDto);
-    Iterable<Appointment> appointmentIterable =  appointmentRepository.findAll(predicate);
-    List<AppointmentDto> appointmentDtoList = StreamSupport
-      .stream(appointmentIterable.spliterator(), true)
-      .collect(Collectors.toList()).stream()
+    final QAppointment qAppointment = QAppointment.appointment;
+    final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
+    var appointmentList = query.from(qAppointment)
+      .where(predicate)
+      .fetch();
+    List<AppointmentDto> appointmentDtoList = appointmentList.stream()
       .map(a -> AppointmentTransform.prepareAppointmentDto(a))
       .collect(Collectors.toList());
-
     return appointmentDtoList;
   }
 
