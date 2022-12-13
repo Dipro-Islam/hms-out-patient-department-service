@@ -16,9 +16,11 @@ import java.util.List;
 public class PrescriptionTreatmentSearchDto extends SearchDto {
 
   private String patientRegId;
+  private String patientId;
   private LocalDate createdDateFrom;
   private LocalDate createdDateTo;
   private String  prescriptionId;
+  private Boolean  continueIndicator;
 
   private List<String> idList;
 
