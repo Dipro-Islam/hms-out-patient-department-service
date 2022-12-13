@@ -4,7 +4,10 @@ import co.egen.somch.opd.controller.request_dto.PrescriptionTreatmentSearchDto;
 import co.egen.somch.opd.entity.QPrescriptionTreatment;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.util.CollectionUtils;
+
+import java.util.Objects;
 
 
 public class PrescriptionTreatmentPredicate {
@@ -17,6 +20,14 @@ public class PrescriptionTreatmentPredicate {
 
     if (!CollectionUtils.isEmpty(prescriptionTreatmentSearchDto.getIdList())) {
       builder.and(qPrescriptionTreatment.id.in(prescriptionTreatmentSearchDto.getIdList()));
+    }
+
+    if (!StringUtils.isEmpty(prescriptionTreatmentSearchDto.getPatientId())) {
+      builder.and(qPrescriptionTreatment.patientId.eq(prescriptionTreatmentSearchDto.getPatientId()));
+    }
+
+    if (Objects.nonNull(prescriptionTreatmentSearchDto.getContinueIndicator())) {
+      builder.and(qPrescriptionTreatment.continueIndicator.eq(true));
     }
 
     builder.and(qPrescriptionTreatment.enabled.eq(true));
