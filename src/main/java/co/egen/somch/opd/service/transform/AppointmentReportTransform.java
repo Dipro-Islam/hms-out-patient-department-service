@@ -34,6 +34,7 @@ public class AppointmentReportTransform {
     var dto = new DepartmentWiseAppointmentSummaryReportDto();
     dto.setAppointmentDate(appointment.getAppointmentDate());
     dto.setDepartmentName(appointment.getDepartmentName());
+    dto.setRoomNo(appointment.getRoomName());
     dto.setDoctorId(appointment.getDoctorId());
     dto.setDoctorName(appointment.getDoctorName());
     dto.setTotalAppointment(appointmentList.size());
