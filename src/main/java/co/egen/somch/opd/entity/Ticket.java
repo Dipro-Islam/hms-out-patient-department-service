@@ -47,8 +47,12 @@ public class Ticket extends Auditable {
   @Column(name = "previous_department_name")
   private String previousDepartmentName;
 
-  @Column(name = "chief_complain", length = 500)
-  private String chiefComplain;
+  private String userInputForChiefComplaint;
+  private String opdLookupDetailIdForChiefComplaint;
+  private String opdLookupDetailNameForChiefComplaint;
+  private String opdLookupDetailNcIdForChiefComplaint;
+
+
 
   @Column(name = "ticket_date")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
