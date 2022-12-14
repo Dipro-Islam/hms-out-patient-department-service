@@ -287,7 +287,7 @@ public class AppointmentReportService {
   }
 
   public byte[] printEmergencyDepartmentPatientAppointmentSummaryReport(AppointmentSearchDto searchDto) throws JRException {
-
+    InputStream reportFile = function.apply("/reports/jrxml/department_wise_appointment_summary.jrxml");
 
     List<Appointment> appointmentList = appointmentQueryService.getTicketAppointmentDetailList(searchDto);
 
@@ -305,22 +305,19 @@ public class AppointmentReportService {
         .sorted(Comparator.comparing(DepartmentWiseAppointmentSummaryReportDto::getDoctorName))
         .collect(Collectors.toList());
 
-
-    //todo: need to integrate with jasper report
-//    InputStream reportFile = function.apply("/reports/jrxml/.jrxml");
-
     Map<String, Object> params = new HashMap<>();
-    params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), DATE_PATTERN));
-    params.put("endDate", DateUtility.getStringFromDate(searchDto.getEndDate(), DATE_PATTERN));
-
-//    JasperPrint jasperPrint = JasperFillManager
-//        .fillReport(JasperCompileManager.compileReport(reportFile), params,
-//            new JRBeanCollectionDataSource(departmentWiseAppointmentSummaryReportDtoList));
-//
-//    return JasperExportManager.exportReportToPdf(jasperPrint);
+//    params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), DATE_PATTERN));
+//    params.put("endDate", DateUtility.getStringFromDate(searchDto.getEndDate(), DATE_PATTERN));
+    params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+    params.put("startDate", searchDto.getStartDate());
+    params.put("endDate", searchDto.getEndDate());
 
 
-    return new byte[0];
+    JasperPrint jasperPrint = JasperFillManager
+        .fillReport(JasperCompileManager.compileReport(reportFile), params,
+            new JRBeanCollectionDataSource(departmentWiseAppointmentSummaryReportDtoList));
+
+    return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
   public byte[] printEmergencyTicketCollectionDetailReport(TicketSearchDto searchDto) {
