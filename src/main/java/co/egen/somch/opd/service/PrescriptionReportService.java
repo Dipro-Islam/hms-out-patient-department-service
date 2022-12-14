@@ -76,7 +76,7 @@ public class PrescriptionReportService {
         params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
         params.put("deathId", prescriptionDto.getDeathId());
         params.put("deathName", prescriptionDto.getDeathName());
-        params.put("isPoliceCase", prescriptionDto.getIsPoliceCase());
+        params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
         params.put("policeCaseReason", prescriptionDto.getPoliceCaseReason());
 
         var departments = employeeDepartmentProjectionList.stream()

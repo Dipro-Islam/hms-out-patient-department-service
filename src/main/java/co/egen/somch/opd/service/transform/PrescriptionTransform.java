@@ -97,7 +97,7 @@ public class PrescriptionTransform {
             .medicoLegalName(prescription.getMedicoLegalName())
             .deathId(prescription.getDeathId())
             .deathName(prescription.getDeathName())
-            .isPoliceCase(prescription.getIsPoliceCase())
+            .policeCaseFlag(prescription.getPoliceCaseFlag())
             .policeCaseNcId(prescription.getPoliceCaseNcId())
             .policeCaseReason(prescription.getPoliceCaseReason())
 
@@ -174,7 +174,7 @@ public class PrescriptionTransform {
             .medicoLegalName(prescription.getMedicoLegalName())
             .deathId(prescription.getDeathId())
             .deathName(prescription.getDeathName())
-            .isPoliceCase(prescription.getIsPoliceCase())
+            .policeCaseFlag(prescription.getPoliceCaseFlag())
             .policeCaseNcId(prescription.getPoliceCaseNcId())
             .policeCaseReason(prescription.getPoliceCaseReason())
             .prescriptionEyeDto(mapPrescriptionEyeDto(prescription.getPrescriptionEye()))
@@ -251,7 +251,7 @@ public class PrescriptionTransform {
             .medicoLegalName(prescription.getMedicoLegalName())
             .deathId(prescription.getDeathId())
             .deathName(prescription.getDeathName())
-            .isPoliceCase(prescription.getIsPoliceCase())
+            .policeCaseFlag(prescription.getPoliceCaseFlag())
             .policeCaseNcId(prescription.getPoliceCaseNcId())
             .policeCaseReason(prescription.getPoliceCaseReason())
             //.prescriptionDentalClinicalFindingDtoList(mapPrescriptionDentalClinicalFindingDtoList(prescription.getPrescriptionDentalClinicalFindingList()))
@@ -329,7 +329,7 @@ public class PrescriptionTransform {
             .medicoLegalName(prescription.getMedicoLegalName())
             .deathId(prescription.getDeathId())
             .deathName(prescription.getDeathName())
-            .isPoliceCase(prescription.getIsPoliceCase())
+            .policeCaseFlag(prescription.getPoliceCaseFlag())
             .policeCaseNcId(prescription.getPoliceCaseNcId())
             .policeCaseReason(prescription.getPoliceCaseReason())
             .prescriptionDentalTreatmentPlanDtoList(mapPrescriptionDentalTreatmentPlanDtoList(prescription.getPrescriptionDentalTreatmentPlanList()))
@@ -398,7 +398,7 @@ public class PrescriptionTransform {
             .medicoLegalName(prescriptionDto.getMedicoLegalName())
             .deathId(prescriptionDto.getDeathId())
             .deathName(prescriptionDto.getDeathName())
-            .isPoliceCase(prescriptionDto.getIsPoliceCase())
+            .policeCaseFlag(prescriptionDto.getPoliceCaseFlag())
             .policeCaseNcId(prescriptionDto.getPoliceCaseNcId())
             .policeCaseReason(prescriptionDto.getPoliceCaseReason())
             .build();
@@ -440,7 +440,7 @@ public class PrescriptionTransform {
     prescription.setMedicoLegalName(prescriptionDto.getMedicoLegalName());
     prescription.setDeathId(prescriptionDto.getDeathId());
     prescription.setDeathName(prescriptionDto.getDeathName());
-    prescription.setIsPoliceCase(prescriptionDto.getIsPoliceCase());
+    prescription.setPoliceCaseFlag(prescriptionDto.getPoliceCaseFlag());
     prescription.setPoliceCaseReason(prescriptionDto.getPoliceCaseReason());
   }
 
