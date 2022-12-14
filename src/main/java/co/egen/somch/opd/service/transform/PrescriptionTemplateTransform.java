@@ -59,7 +59,7 @@ public class PrescriptionTemplateTransform {
             .medicoLegalName(prescriptionTemplateDto.getMedicoLegalName())
             .deathId(prescriptionTemplateDto.getDeathId())
             .deathName(prescriptionTemplateDto.getDeathName())
-            .isPoliceCase(prescriptionTemplateDto.getIsPoliceCase())
+            .policeCaseFlag(prescriptionTemplateDto.getPoliceCaseFlag())
             .policeCaseNcId(prescriptionTemplateDto.getPoliceCaseNcId())
             .policeCaseReason(prescriptionTemplateDto.getPoliceCaseReason())
             .build();
@@ -103,7 +103,7 @@ public class PrescriptionTemplateTransform {
             prescriptionTemplate.setMedicoLegalName(prescriptionTemplateDto.getMedicoLegalName());
             prescriptionTemplate.setDeathId(prescriptionTemplateDto.getDeathId());
             prescriptionTemplate.setDeathName(prescriptionTemplateDto.getDeathName());
-            prescriptionTemplate.setIsPoliceCase(prescriptionTemplateDto.getIsPoliceCase());
+            prescriptionTemplate.setPoliceCaseFlag(prescriptionTemplateDto.getPoliceCaseFlag());
             prescriptionTemplate.setPoliceCaseNcId(prescriptionTemplateDto.getPoliceCaseNcId());
             prescriptionTemplate.setPoliceCaseReason(prescriptionTemplateDto.getPoliceCaseReason());
   }

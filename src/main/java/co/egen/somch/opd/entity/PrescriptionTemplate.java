@@ -148,7 +148,7 @@ public class PrescriptionTemplate extends Auditable {
   private String deathName; //lookup
 
   @Column(name = "is_police_case")
-  private Boolean isPoliceCase; //lookup
+  private Boolean policeCaseFlag; //lookup
 
   @Column(name = "police_case_nc_id")
   private String policeCaseNcId;
