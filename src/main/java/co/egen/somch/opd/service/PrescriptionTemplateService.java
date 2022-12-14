@@ -51,6 +51,8 @@ public class PrescriptionTemplateService {
   private final PrescriptionTemplateRepository prescriptionTemplateRepository;
   private final PrescriptionTemplateDiagnosisService prescriptionTemplateDiagnosisService;
   private final PrescriptionTemplateAdviceService prescriptionTemplateAdviceService;
+  private final PrescriptionTemplateAllergyService prescriptionTemplateAllergyService;
+  private final PrescriptionTemplateChronicDiseaseService prescriptionTemplateChronicDiseaseService;
   private final PrescriptionTemplateChiefComplaintService prescriptionTemplateChiefComplaintService;
 
   private final PrescriptionTemplateInvestigationService prescriptionTemplateInvestigationService;
@@ -165,6 +167,8 @@ public class PrescriptionTemplateService {
     prescriptionTemplateDto.setPrescriptionTemplateProcedureDtoList(prescriptionTemplateProcedureService.prescriptionTemplateProcedureDtoListByPrescriptionTemplateId(prescriptionTemplateId));
     prescriptionTemplateDto.setPrescriptionTemplatePastHistoryDtoList(prescriptionTemplatePastHistoryService.prescriptionTemplatePastHistoryDtoListByPrescriptionTemplateId(prescriptionTemplateId));
     prescriptionTemplateDto.setPrescriptionTemplateInvestigationDtoList(prescriptionTemplateInvestigationService.prescriptionTemplateInvestigationDtoListByPrescriptionTemplateId(prescriptionTemplateId));
+    prescriptionTemplateDto.setPrescriptionTemplateChronicDiseaseDtoList(prescriptionTemplateChronicDiseaseService.prescriptionTemplateChronicDiseaseDtoListByPrescriptionId(prescriptionTemplateId));
+    prescriptionTemplateDto.setPrescriptionTemplateAllergyDtoList(prescriptionTemplateAllergyService.prescriptionTemplateAllergyDtoListByPrescriptionId(prescriptionTemplateId));
     prescriptionTemplateDto.setPrescriptionTemplateTreatmentDtoList(prescriptionTemplateTreatmentService.prescriptionTemplateTreatmentDtoListByPrescriptionTemplateId(prescriptionTemplateId));
     return prescriptionTemplateDto;
   }
@@ -176,6 +180,8 @@ public class PrescriptionTemplateService {
     prescriptionTemplatePastHistoryService.savePrescriptionTemplatePastHistory(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplatePastHistoryDtoList());
     prescriptionTemplateInvestigationService.savePrescriptionTemplateInvestigation(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateInvestigationDtoList());
     prescriptionTemplateProcedureService.savePrescriptionTemplateProcedure(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateProcedureDtoList());
+    prescriptionTemplateAllergyService.savePrescriptionTemplateAllergy(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateAllergyDtoList());
+    prescriptionTemplateChronicDiseaseService.savePrescriptionTemplateChronicDisease(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateChronicDiseaseDtoList());
 
     if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateTreatmentDtoList())) {
       prescriptionTemplateTreatmentService.savePrescriptionTemplateTreatment(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateTreatmentDtoList());
@@ -189,6 +195,8 @@ public class PrescriptionTemplateService {
     prescriptionTemplatePastHistoryService.updatePrescriptionTemplatePastHistory(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplatePastHistoryDtoList());
     prescriptionTemplateInvestigationService.updatePrescriptionTemplateInvestigation(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateInvestigationDtoList());
     prescriptionTemplateProcedureService.updatePrescriptionTemplateProcedure(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateProcedureDtoList());
+    prescriptionTemplateAllergyService.updatePrescriptionTemplateAllergy(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateAllergyDtoList());
+    prescriptionTemplateChronicDiseaseService.updatePrescriptionTemplateChronicDisease(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateChronicDiseaseDtoList());
 
     //todo work on this
     if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateTreatmentDtoList())) {
