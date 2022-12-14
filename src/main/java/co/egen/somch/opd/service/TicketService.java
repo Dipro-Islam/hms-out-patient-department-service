@@ -64,7 +64,7 @@ import static co.egen.somch.common.utill.DateUtility.today;
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.common.utill.PageSortUtil.getSort;
 import static co.egen.somch.opd.service.predicate.TicketPredicateService.getTicketPredicate;
-import static co.egen.somch.opd.service.transform.TicketTransform.prepareTicket;
+
 import static co.egen.somch.opd.service.transform.TicketTransform.prepareTicketResponse;
 
 @Service
@@ -102,7 +102,7 @@ public class TicketService {
           .setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
           .setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
 
-        Ticket ticket = prepareTicket(new Ticket(), ticketDto);
+        Ticket ticket = TicketTransform.toTicket(ticketDto);
         ticket = ticketRepository.save(ticket);
 
         ticketDto.setId(ticket.getId());

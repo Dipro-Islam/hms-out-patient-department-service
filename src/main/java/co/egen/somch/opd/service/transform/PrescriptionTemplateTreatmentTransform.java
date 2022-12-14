@@ -1,13 +1,23 @@
 package co.egen.somch.opd.service.transform;
 
+import co.egen.somch.common.dto.opd_service.PrescriptionTemplateProcedureDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionTemplateTreatmentDto;
 import co.egen.somch.opd.entity.PrescriptionTemplate;
+import co.egen.somch.opd.entity.PrescriptionTemplateProcedure;
 import co.egen.somch.opd.entity.PrescriptionTemplateTreatment;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class PrescriptionTemplateTreatmentTransform {
 
 
+  public static List<PrescriptionTemplateTreatment> mapPrescriptionTemplateTreatmentList(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateTreatmentDto> prescriptionTemplateTreatmentDtoList) {
 
+    return prescriptionTemplateTreatmentDtoList.stream()
+            .map(prescriptionTemplateTreatmentDto -> mapPrescriptionTemplateTreatment(prescriptionTemplate, prescriptionTemplateTreatmentDto))
+            .collect(Collectors.toList());
+  }
 
   public static PrescriptionTemplateTreatment mapPrescriptionTemplateTreatment(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateTreatmentDto prescriptionTemplateTreatmentDto) {
     PrescriptionTemplateTreatment prescriptionTemplateTreatment = PrescriptionTemplateTreatment.builder()
@@ -45,6 +55,12 @@ public class PrescriptionTemplateTreatmentTransform {
     prescriptionTemplateTreatment.setEnabled(prescriptionTemplateTreatmentDto.getEnabled());
 
     return prescriptionTemplateTreatment;
+  }
+
+  public static List<PrescriptionTemplateTreatmentDto> mapPrescriptionTemplateTreatmentDtoList(List<PrescriptionTemplateTreatment> prescriptionTemplateTreatmentList) {
+    return prescriptionTemplateTreatmentList.stream()
+            .map(prescriptionTemplateTreatment -> mapPrescriptionTemplateTreatmentDto(prescriptionTemplateTreatment))
+            .collect(Collectors.toList());
   }
 
   public static PrescriptionTemplateTreatmentDto mapPrescriptionTemplateTreatmentDto(PrescriptionTemplateTreatment prescriptionTemplateTreatment) {

@@ -178,7 +178,7 @@ public class PrescriptionTemplateService {
     prescriptionTemplateProcedureService.savePrescriptionTemplateProcedure(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateProcedureDtoList());
 
     if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateTreatmentDtoList())) {
-      prescriptionTemplateTreatmentService.save(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateTreatmentDtoList());
+      prescriptionTemplateTreatmentService.savePrescriptionTemplateTreatment(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateTreatmentDtoList());
     }
   }
 
@@ -192,7 +192,7 @@ public class PrescriptionTemplateService {
 
     //todo work on this
     if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateTreatmentDtoList())) {
-      prescriptionTemplateTreatmentService.save(prescriptionTemplate,
+      prescriptionTemplateTreatmentService.savePrescriptionTemplateTreatment(prescriptionTemplate,
         prescriptionTemplateDto.getPrescriptionTemplateTreatmentDtoList());
     }
   }

@@ -23,7 +23,7 @@ public class TicketTransform {
                 .departmentName(ticket.getDepartmentName())
                 .previousDepartmentId(ticket.getPreviousDepartmentId())
                 .previousDepartmentName(ticket.getPreviousDepartmentName())
-                .chiefComplain(ticket.getChiefComplain())
+                .chiefComplain(ticket.getOpdLookupDetailNameForChiefComplaint())
                 .ticketDate(ticket.getTicketDate())
                 .patientId(ticket.getPatientId())
                 .patientRegId(ticket.getPatientRegId())
@@ -74,7 +74,7 @@ public class TicketTransform {
                 .departmentName(ticketDto.getDepartmentName())
                 .previousDepartmentId(ticketDto.getPreviousDepartmentId())
                 .previousDepartmentName(ticketDto.getPreviousDepartmentName())
-                .chiefComplain(ticketDto.getChiefComplain())
+                .chiefComplain(ticketDto.getOpdLookupDetailNameForChiefComplaint())
                 .ticketDate(ticketDto.getTicketDate())
                 .patientId(ticketDto.getPatientId())
                 .patientRegId(ticketDto.getPatientRegId())
@@ -114,8 +114,8 @@ public class TicketTransform {
     }
 
 
-  public static Ticket prepareTicket(Ticket ticket, TicketDto ticketDto) {
-    return ticket
+  public static Ticket toTicket(TicketDto ticketDto) {
+    return new Ticket()
       .setId(ticketDto.getId())
       .setTicketNcId(ticketDto.getTicketNcId())
       .setPrice(ticketDto.getPrice())
@@ -123,7 +123,10 @@ public class TicketTransform {
       .setDepartmentName(ticketDto.getDepartmentName())
       .setPreviousDepartmentId(ticketDto.getPreviousDepartmentId())
       .setPreviousDepartmentName(ticketDto.getPreviousDepartmentName())
-      .setChiefComplain(ticketDto.getChiefComplain())
+      .setUserInputForChiefComplaint(ticketDto.getUserInputForChiefComplaint())
+      .setOpdLookupDetailIdForChiefComplaint(ticketDto.getOpdLookupDetailIdForChiefComplaint())
+      .setOpdLookupDetailNameForChiefComplaint(ticketDto.getOpdLookupDetailNameForChiefComplaint())
+      .setOpdLookupDetailNcIdForChiefComplaint(ticketDto.getOpdLookupDetailNcIdForChiefComplaint())
       .setTicketDate(ticketDto.getTicketDate() != null ? ticketDto.getTicketDate() : LocalDate.now())
       .setPatientId(ticketDto.getPatientId())
       .setPatientRegId(ticketDto.getPatientRegId())
@@ -145,7 +148,12 @@ public class TicketTransform {
       .setDepartmentName(ticket.getDepartmentName())
       .setPreviousDepartmentId(ticket.getPreviousDepartmentId())
       .setPreviousDepartmentName(ticket.getPreviousDepartmentName())
-      .setChiefComplain(ticket.getChiefComplain())
+
+      .setUserInputForChiefComplaint(ticket.getUserInputForChiefComplaint())
+      .setOpdLookupDetailIdForChiefComplaint(ticket.getOpdLookupDetailIdForChiefComplaint())
+      .setOpdLookupDetailNameForChiefComplaint(ticket.getOpdLookupDetailNameForChiefComplaint())
+      .setOpdLookupDetailNcIdForChiefComplaint(ticket.getOpdLookupDetailNcIdForChiefComplaint())
+
       .setTicketDate(ticket.getTicketDate() != null ? ticket.getTicketDate() : LocalDate.now())
       .setPatientId(ticket.getPatientId())
       .setPatientRegId(ticket.getPatientRegId())
