@@ -148,7 +148,7 @@ public class PrescriptionTemplate extends Auditable {
   private String deathName; //lookup
 
   @Column(name = "is_police_case")
-  private Boolean isPoliceCase; //lookup
+  private Boolean policeCaseFlag; //lookup
 
   @Column(name = "police_case_nc_id")
   private String policeCaseNcId;
@@ -177,6 +177,12 @@ public class PrescriptionTemplate extends Auditable {
 
   @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
   private List<PrescriptionTemplateInvestigation> prescriptionTemplateInvestigationList;
+
+  @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
+  private List<PrescriptionTemplateChronicDisease> prescriptionTemplateChronicDiseases;
+
+  @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
+  private List<PrescriptionTemplateAllergy> prescriptionTemplateAllergies;
 
 
 }

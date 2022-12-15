@@ -95,7 +95,7 @@ public class PrescriptionService {
     prescriptionDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
     prescriptionDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
     prescriptionDto.setAppointmentId(prescriptionDto.getAppointmentDto().getId());
-    if (prescriptionDto.getIsPoliceCase()) {
+    if (prescriptionDto.getPoliceCaseFlag()) {
       prescriptionDto.setPoliceCaseNcId(generateNcId(POLICE_CASE_PREFIX));
     }
     Prescription prescriptionFromDb = prescriptionRepository.save(mapPrescription(prescriptionDto));

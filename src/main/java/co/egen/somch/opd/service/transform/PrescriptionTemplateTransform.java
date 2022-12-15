@@ -7,48 +7,104 @@ public class PrescriptionTemplateTransform {
 
   public static PrescriptionTemplateDto mapPrescriptionTemplateDto(PrescriptionTemplate prescriptionTemplate) {
     return PrescriptionTemplateDto.builder()
-        .id(prescriptionTemplate.getId())
-        .name(prescriptionTemplate.getName())
-        .departmentId(prescriptionTemplate.getDepartmentId())
-        .departmentName(prescriptionTemplate.getDepartmentName())
-        .disposalId(prescriptionTemplate.getDisposalId())
-        .disposalName(prescriptionTemplate.getDisposalName())
-        .disposalDuration(prescriptionTemplate.getDisposalDuration())
-        .disposalDurationUnitId(prescriptionTemplate.getDisposalDurationUnitId())
-        .disposalDurationUnitName(prescriptionTemplate.getDisposalDurationUnitName())
-        .note(prescriptionTemplate.getNote())
-        .createdDate(prescriptionTemplate.getCreatedDate())
-        .lastModifiedDate(prescriptionTemplate.getLastModifiedDate())
-        .build();
+            .id(prescriptionTemplate.getId())
+            .name(prescriptionTemplate.getName())
+            .departmentId(prescriptionTemplate.getDepartmentId())
+            .departmentName(prescriptionTemplate.getDepartmentName())
+            .disposalId(prescriptionTemplate.getDisposalId())
+            .disposalName(prescriptionTemplate.getDisposalName())
+            .disposalDuration(prescriptionTemplate.getDisposalDuration())
+            .disposalDurationUnitId(prescriptionTemplate.getDisposalDurationUnitId())
+            .disposalDurationUnitName(prescriptionTemplate.getDisposalDurationUnitName())
+            .note(prescriptionTemplate.getNote())
+            .createdDate(prescriptionTemplate.getCreatedDate())
+            .lastModifiedDate(prescriptionTemplate.getLastModifiedDate())
+            .build();
   }
 
   public static PrescriptionTemplate mapPrescriptionTemplate(PrescriptionTemplateDto prescriptionTemplateDto) {
     return PrescriptionTemplate.builder()
-        .id(prescriptionTemplateDto.getId())
-
-        .name(prescriptionTemplateDto.getName())
-
-
-        .departmentId(prescriptionTemplateDto.getDepartmentId())
-        .departmentName(prescriptionTemplateDto.getDepartmentName())
-        .disposalId(prescriptionTemplateDto.getDisposalId())
-        .disposalName(prescriptionTemplateDto.getDisposalName())
-        .disposalDuration(prescriptionTemplateDto.getDisposalDuration())
-        .disposalDurationUnitId(prescriptionTemplateDto.getDisposalDurationUnitId())
-        .disposalDurationUnitName(prescriptionTemplateDto.getDisposalDurationUnitName())
-        .note(prescriptionTemplateDto.getNote())
-        .build();
+            .id(prescriptionTemplateDto.getId())
+            .name(prescriptionTemplateDto.getName())
+            .prescribedById(prescriptionTemplateDto.getPrescribedById())
+            .prescribedByName(prescriptionTemplateDto.getPrescribedByName())
+            .departmentId(prescriptionTemplateDto.getDepartmentId())
+            .departmentName(prescriptionTemplateDto.getDepartmentName())
+            .continueIndicator(prescriptionTemplateDto.getContinueIndicator())
+            .referredDoctorId(prescriptionTemplateDto.getReferredDoctorId())
+            .referredDoctorName(prescriptionTemplateDto.getReferredDoctorName())
+            .referredDepartmentId(prescriptionTemplateDto.getReferredDepartmentId())
+            .referredDepartmentName(prescriptionTemplateDto.getReferredDepartmentName())
+            .referredHospitalName(prescriptionTemplateDto.getReferredHospitalName())
+            .referredHospitalId(prescriptionTemplateDto.getReferredHospitalId())
+            .disposalId(prescriptionTemplateDto.getDisposalId())
+            .disposalName(prescriptionTemplateDto.getDisposalName())
+            .disposalDuration(prescriptionTemplateDto.getDisposalDuration())
+            .disposalDurationUnitId(prescriptionTemplateDto.getDisposalDurationUnitId())
+            .disposalDurationUnitName(prescriptionTemplateDto.getDisposalDurationUnitName())
+            .followupDate(prescriptionTemplateDto.getFollowupDate())
+            .followupDuration(prescriptionTemplateDto.getFollowupDuration())
+            .followupDurationUnitId(prescriptionTemplateDto.getFollowupDurationUnitId())
+            .followupDurationUnitName(prescriptionTemplateDto.getFollowupDurationUnitName())
+            .familyHistory(prescriptionTemplateDto.getFamilyHistory())
+            .drugHistory(prescriptionTemplateDto.getDrugHistory())
+            .personalHistory(prescriptionTemplateDto.getPersonalHistory())
+            .travelHistory(prescriptionTemplateDto.getTravelHistory())
+            .note(prescriptionTemplateDto.getNote())
+            .manualPrescriptionDate(prescriptionTemplateDto.getManualPrescriptionDate())
+            .placeOfPrescription(prescriptionTemplateDto.getPlaceOfPrescription())
+            .clinicalId(prescriptionTemplateDto.getClinicalId())
+            .clinicalName(prescriptionTemplateDto.getClinicalName())
+            .medicoLegalId(prescriptionTemplateDto.getMedicoLegalId())
+            .medicoLegalName(prescriptionTemplateDto.getMedicoLegalName())
+            .deathId(prescriptionTemplateDto.getDeathId())
+            .deathName(prescriptionTemplateDto.getDeathName())
+            .policeCaseFlag(prescriptionTemplateDto.getPoliceCaseFlag())
+            .policeCaseNcId(prescriptionTemplateDto.getPoliceCaseNcId())
+            .policeCaseReason(prescriptionTemplateDto.getPoliceCaseReason())
+            .build();
   }
 
   public static void mapPrescriptionTemplate(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateDto prescriptionTemplateDto) {
-    prescriptionTemplate.setName(prescriptionTemplateDto.getName());
-    prescriptionTemplate.setDepartmentId(prescriptionTemplateDto.getDepartmentId());
-    prescriptionTemplate.setDepartmentName(prescriptionTemplateDto.getDepartmentName());
-    prescriptionTemplate.setDisposalId(prescriptionTemplateDto.getDisposalId());
-    prescriptionTemplate.setDisposalName(prescriptionTemplateDto.getDisposalName());
-    prescriptionTemplate.setDisposalDuration(prescriptionTemplateDto.getDisposalDuration());
-    prescriptionTemplate.setDisposalDurationUnitId(prescriptionTemplateDto.getDisposalDurationUnitId());
-    prescriptionTemplate.setDisposalDurationUnitName(prescriptionTemplateDto.getDisposalDurationUnitName());
-    prescriptionTemplate.setNote(prescriptionTemplateDto.getNote());
+
+
+            prescriptionTemplate.setId(prescriptionTemplateDto.getId());
+            prescriptionTemplate.setName(prescriptionTemplateDto.getName());
+            prescriptionTemplate.setPrescribedById(prescriptionTemplateDto.getPrescribedById());
+            prescriptionTemplate.setPrescribedByName(prescriptionTemplateDto.getPrescribedByName());
+            prescriptionTemplate.setDepartmentId(prescriptionTemplateDto.getDepartmentId());
+            prescriptionTemplate.setDepartmentName(prescriptionTemplateDto.getDepartmentName());
+            prescriptionTemplate.setContinueIndicator(prescriptionTemplateDto.getContinueIndicator());
+            prescriptionTemplate.setReferredDoctorId(prescriptionTemplateDto.getReferredDoctorId());
+            prescriptionTemplate.setReferredDoctorName(prescriptionTemplateDto.getReferredDoctorName());
+            prescriptionTemplate.setReferredDepartmentId(prescriptionTemplateDto.getReferredDepartmentId());
+            prescriptionTemplate.setReferredDepartmentName(prescriptionTemplateDto.getReferredDepartmentName());
+            prescriptionTemplate.setReferredHospitalName(prescriptionTemplateDto.getReferredHospitalName());
+            prescriptionTemplate.setReferredHospitalId(prescriptionTemplateDto.getReferredHospitalId());
+            prescriptionTemplate.setDisposalId(prescriptionTemplateDto.getDisposalId());
+            prescriptionTemplate.setDisposalName(prescriptionTemplateDto.getDisposalName());
+            prescriptionTemplate.setDisposalDuration(prescriptionTemplateDto.getDisposalDuration());
+            prescriptionTemplate.setDisposalDurationUnitId(prescriptionTemplateDto.getDisposalDurationUnitId());
+            prescriptionTemplate.setDisposalDurationUnitName(prescriptionTemplateDto.getDisposalDurationUnitName());
+            prescriptionTemplate.setFollowupDate(prescriptionTemplateDto.getFollowupDate());
+            prescriptionTemplate.setFollowupDuration(prescriptionTemplateDto.getFollowupDuration());
+            prescriptionTemplate.setFollowupDurationUnitId(prescriptionTemplateDto.getFollowupDurationUnitId());
+            prescriptionTemplate.setFollowupDurationUnitName(prescriptionTemplateDto.getFollowupDurationUnitName());
+            prescriptionTemplate.setFamilyHistory(prescriptionTemplateDto.getFamilyHistory());
+            prescriptionTemplate.setDrugHistory(prescriptionTemplateDto.getDrugHistory());
+            prescriptionTemplate.setPersonalHistory(prescriptionTemplateDto.getPersonalHistory());
+            prescriptionTemplate.setTravelHistory(prescriptionTemplateDto.getTravelHistory());
+            prescriptionTemplate.setNote(prescriptionTemplateDto.getNote());
+            prescriptionTemplate.setManualPrescriptionDate(prescriptionTemplateDto.getManualPrescriptionDate());
+            prescriptionTemplate.setPlaceOfPrescription(prescriptionTemplateDto.getPlaceOfPrescription());
+            prescriptionTemplate.setClinicalId(prescriptionTemplateDto.getClinicalId());
+            prescriptionTemplate.setClinicalName(prescriptionTemplateDto.getClinicalName());
+            prescriptionTemplate.setMedicoLegalId(prescriptionTemplateDto.getMedicoLegalId());
+            prescriptionTemplate.setMedicoLegalName(prescriptionTemplateDto.getMedicoLegalName());
+            prescriptionTemplate.setDeathId(prescriptionTemplateDto.getDeathId());
+            prescriptionTemplate.setDeathName(prescriptionTemplateDto.getDeathName());
+            prescriptionTemplate.setPoliceCaseFlag(prescriptionTemplateDto.getPoliceCaseFlag());
+            prescriptionTemplate.setPoliceCaseNcId(prescriptionTemplateDto.getPoliceCaseNcId());
+            prescriptionTemplate.setPoliceCaseReason(prescriptionTemplateDto.getPoliceCaseReason());
   }
 }
