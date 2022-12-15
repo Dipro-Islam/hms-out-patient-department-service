@@ -237,12 +237,12 @@ public class PrescriptionService {
     prescriptionDto.setPrescriptionPastHistoryDtoList(prescriptionPastHistoryService.prescriptionPastHistoryDtoListByPrescriptionId(prescriptionId));
     prescriptionDto.setPrescriptionProcedureDtoList(prescriptionProcedureService.prescriptionProcedureDtoListByPrescriptionId(prescriptionId));
 
-    prescriptionDto.setPrescriptionTreatmentDtoList(prescriptionTreatmentService.prescriptionTreatmentDtoByPrescriptionId(prescriptionId));
+    prescriptionDto.setPrescriptionTreatmentDtoList(prescriptionTreatmentService.prescriptionTreatmentDtoListByPrescriptionId(prescriptionId));
 
-    var prescriptionTreatmentSearchDto = new PrescriptionTreatmentSearchDto().setPrescriptionId(prescriptionId);
+/*    var prescriptionTreatmentSearchDto = new PrescriptionTreatmentSearchDto().setPrescriptionId(prescriptionId);
     prescriptionTreatmentSearchDto.setPage(0);
     prescriptionTreatmentSearchDto.setSize(500);
-    prescriptionDto.setPrescriptionTreatmentDtoList(prescriptionTreatmentService.search(prescriptionTreatmentSearchDto).getContent());
+    prescriptionDto.setPrescriptionTreatmentDtoList(prescriptionTreatmentService.search(prescriptionTreatmentSearchDto).getContent());*/
 
     if (Objects.nonNull(prescription.getPrescriptionEye())) {
       prescriptionDto.setPrescriptionEyeDto(prescriptionEyeService.getPrescriptionEyeById(prescriptionId));
