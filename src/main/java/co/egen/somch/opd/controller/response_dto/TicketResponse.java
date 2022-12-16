@@ -34,7 +34,11 @@ public class TicketResponse {
   private String departmentName;
   private String previousDepartmentId;
   private String previousDepartmentName;
-  private String chiefComplain;
+
+  private String userInputForChiefComplaint;
+  private String opdLookupDetailIdForChiefComplaint;
+  private String opdLookupDetailNameForChiefComplaint;
+  private String opdLookupDetailNcIdForChiefComplaint;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")

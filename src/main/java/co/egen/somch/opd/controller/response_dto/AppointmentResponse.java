@@ -48,7 +48,11 @@ public class AppointmentResponse {
     private String roomId;
     private String roomName;
 
-    private String chiefComplain;
+    private String userInputForChiefComplaint;
+    private String opdLookupDetailIdForChiefComplaint;
+    private String opdLookupDetailNameForChiefComplaint;
+    private String opdLookupDetailNcIdForChiefComplaint;
+
     private String priorityId;
     private String priorityDetail;
     private ReferredPatientDto referredPatientDto;

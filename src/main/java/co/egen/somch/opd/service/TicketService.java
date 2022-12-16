@@ -65,7 +65,6 @@ import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.common.utill.PageSortUtil.getSort;
 import static co.egen.somch.opd.service.predicate.TicketPredicateService.getTicketPredicate;
 
-import static co.egen.somch.opd.service.transform.TicketTransform.prepareTicketResponse;
 
 @Service
 @Transactional
@@ -108,7 +107,7 @@ public class TicketService {
         ticketDto.setId(ticket.getId());
         this.callTicketInvoiceSave(ticketDto, patientRegInfoDto);
 
-        return prepareTicketResponse(ticket, patientRegInfoDto);
+        return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
       }
     } else {
       //todo: need to throw custom exception in here
@@ -237,7 +236,7 @@ public class TicketService {
     var patientRegInfoDto = this.getPatientRegInfoDto(
       PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
     );
-    return prepareTicketResponse(ticket, patientRegInfoDto);
+    return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
   }
 
   public TicketResponse updateTicketById(String id, TicketDto ticketDto) {
@@ -254,9 +253,14 @@ public class TicketService {
       ticket.setDepartmentId(ticketDto.getDepartmentId());
       ticket.setDepartmentName(ticketDto.getDepartmentName());
 
+      ticket.setUserInputForChiefComplaint(ticketDto.getUserInputForChiefComplaint());
+      ticket.setOpdLookupDetailIdForChiefComplaint(ticketDto.getOpdLookupDetailIdForChiefComplaint());
+      ticket.setOpdLookupDetailNameForChiefComplaint(ticketDto.getOpdLookupDetailNameForChiefComplaint());
+      ticket.setOpdLookupDetailNcIdForChiefComplaint(ticketDto.getOpdLookupDetailNcIdForChiefComplaint());
+
       ticket = ticketRepository.save(ticket);
 
-      return prepareTicketResponse(ticket, patientRegInfoDto);
+      return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
 
     } else {
       throw new NotFoundException("You can not update the ticket. Ticket is invalid or Already have an appointment for this ticket.");
@@ -361,7 +365,7 @@ public class TicketService {
     var patientRegInfoDto = patientRegInfoDtoList.stream()
       .filter(prid -> Objects.equals(prid.getPatientRegInfoBasicDto().getPatientRegId(), ticket.getPatientRegId()))
       .findFirst().get();
-    return prepareTicketResponse(ticket, patientRegInfoDto);
+    return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
   }
 
   public PatientRegInfoDto getPatientRegInfoDto(PatientRegistrationSearch patientRegistrationSearch) {

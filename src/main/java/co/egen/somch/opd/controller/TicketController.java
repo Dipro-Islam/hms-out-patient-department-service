@@ -22,7 +22,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 @RestController
-@RequestMapping(path = "/ticket", produces = {"application/json"})
+@RequestMapping(path = "/ticket")
 @RequiredArgsConstructor
 @Slf4j
 public class TicketController extends BadRequestHandler {

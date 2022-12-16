@@ -77,8 +77,10 @@ public class Appointment extends Auditable {
   @Column(name = "room_name")
   private String roomName;
 
-  @Column(name = "chief_complain", length = 500)
-  private String chiefComplain;
+  private String userInputForChiefComplaint;
+  private String opdLookupDetailIdForChiefComplaint;
+  private String opdLookupDetailNameForChiefComplaint;
+  private String opdLookupDetailNcIdForChiefComplaint;
 
   @Column(name = "priority_id")
   private String priorityId;
