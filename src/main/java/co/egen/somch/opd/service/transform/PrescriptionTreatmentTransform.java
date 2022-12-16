@@ -126,7 +126,9 @@ public class PrescriptionTreatmentTransform {
   }
 
   public static List<PrescriptionTreatmentDto> toPrescriptionTreatmentDtoList(List<PrescriptionTreatment> prescriptionTreatmentList) {
-    return prescriptionTreatmentList.parallelStream().map(PrescriptionTreatmentTransform::toPrescriptionTreatmentDto).collect(Collectors.toList());
+    return prescriptionTreatmentList.stream()
+            .map(prescriptionTreatment -> toPrescriptionTreatmentDto(prescriptionTreatment))
+            .collect(Collectors.toList());
   }
 
   public static List<PrescriptionTreatment> toPrescriptionTreatmentList(List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList) {
