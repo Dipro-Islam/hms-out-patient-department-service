@@ -36,15 +36,11 @@ public class PrescriptionAllergy extends Auditable {
   @Column(name = "opd_lookup_detail_nc_id")
   private String opdLookupDetailNcId;
 
-
-
-
   @Column(name = "allergy_severity_id")
   private String allergySeverityId;//lookup
 
   @Column(name = "allergy_severity_name")
   private String allergySeverityName; //lookup
-
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_allergy_prescription_id"))
@@ -78,10 +74,6 @@ public class PrescriptionAllergy extends Auditable {
 
   @Column(name = "doctor_id")
   private String doctorId;
-
-
-
-
 
   @Column(name = "allergy_type", nullable = false)
   @Enumerated(EnumType.STRING)
