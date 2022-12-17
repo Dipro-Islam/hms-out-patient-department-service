@@ -25,8 +25,8 @@ delete from opd_appointment where id <> '';
 delete from opd_ticket where id <> '';
 
 
-update opd_appointment set appointment_date = '2022-12-15' ,
-created_at = '2022-12-15 12:00:00.000000', appointment_status = 'Pending'
+update opd_appointment set appointment_date = '2022-12-17' ,
+created_at = '2022-12-17 12:00:00.000000', appointment_status = 'Pending'
 where id <> '00001';
 
 
