@@ -320,7 +320,7 @@ public class AppointmentReportService {
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
-  public byte[] printEmergencyTicketCollectionDetailReport(TicketSearchDto searchDto) {
+  public byte[] printEmergencyTicketCollectionDetailReport(TicketSearchDto searchDto) throws JRException {
 
     List<Ticket> ticketList = ticketQueryService.getTicketList(searchDto);
 
@@ -358,19 +358,20 @@ public class AppointmentReportService {
     });
 
     //todo: need to integrate with jasper report
-//    InputStream reportFile = function.apply("/reports/jrxml/.jrxml");
+    InputStream reportFile = function.apply("/reports/jrxml/ticket_collection_detail_report.jrxml");
 
     Map<String, Object> params = new HashMap<>();
-    params.put("startDate", DateUtility.getStringFromDate(searchDto.getFromDate(), DATE_PATTERN));
-    params.put("endDate", DateUtility.getStringFromDate(searchDto.getToDate(), DATE_PATTERN));
+    params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+    params.put("fromDate", searchDto.getFromDate());
+    params.put("toDate", searchDto.getToDate());
+//    params.put("startDate", DateUtility.getStringFromDate(searchDto.getFromDate(), DATE_PATTERN));
+//    params.put("endDate", DateUtility.getStringFromDate(searchDto.getToDate(), DATE_PATTERN));
 
-    //    JasperPrint jasperPrint = JasperFillManager
-//        .fillReport(JasperCompileManager.compileReport(reportFile), params,
-//            new JRBeanCollectionDataSource(ticketCollectionDetailReportDtoList));
-//
-//    return JasperExportManager.exportReportToPdf(jasperPrint);
+        JasperPrint jasperPrint = JasperFillManager
+        .fillReport(JasperCompileManager.compileReport(reportFile), params,
+            new JRBeanCollectionDataSource(ticketCollectionDetailReportDtoList));
 
+    return JasperExportManager.exportReportToPdf(jasperPrint);
 
-    return new byte[0];
   }
 }
