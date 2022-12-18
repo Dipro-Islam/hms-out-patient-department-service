@@ -63,17 +63,11 @@ public class TicketController extends BadRequestHandler {
 
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<TicketResponse>>> searchTicket(@RequestBody TicketSearchDto searchDto) {
-    try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(ticketService.searchTicketPage(searchDto));
       } else {
         return responseFactory.getResponse(ticketService.searchTicketList(searchDto));
       }
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in getting all ticket {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
   @PostMapping("/patient/search")

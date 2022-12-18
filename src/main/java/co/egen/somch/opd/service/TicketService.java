@@ -7,6 +7,7 @@ import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.dto.registration_service.PrintTypeEnum;
 import co.egen.somch.common.enums.LanguageEnum;
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.security_config.CurrentPatientAccountProvider;
 import co.egen.somch.common.utill.DateUtility;
@@ -318,12 +319,10 @@ public class TicketService {
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();
-
     var patientRegIdList = ticketList.stream()
       .map(ticket -> ticket.getPatientRegId())
       .distinct()
       .collect(Collectors.toList());
-
     var patientRegInfoDtoList = this.getPatientRegInfoList(
       PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
     );
@@ -362,10 +361,13 @@ public class TicketService {
   }
 
   private TicketResponse prepareTicketResponseDto(Ticket ticket, List<PatientRegInfoDto> patientRegInfoDtoList) {
-    var patientRegInfoDto = patientRegInfoDtoList.stream()
-      .filter(prid -> Objects.equals(prid.getPatientRegInfoBasicDto().getPatientRegId(), ticket.getPatientRegId()))
-      .findFirst().get();
-    return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
+    var patientRegInfoDtoOptional = patientRegInfoDtoList.stream()
+      .filter(patientRegInfoDtoT -> Objects.equals(patientRegInfoDtoT.getPatientRegInfoBasicDto().getPatientRegId(), ticket.getPatientRegId()))
+      .findFirst();
+    if(patientRegInfoDtoOptional.isEmpty()){
+      throw new UserInformException("Patient not found with ticket id "+ticket.getId());
+    }
+    return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDtoOptional.get());
   }
 
   public PatientRegInfoDto getPatientRegInfoDto(PatientRegistrationSearch patientRegistrationSearch) {

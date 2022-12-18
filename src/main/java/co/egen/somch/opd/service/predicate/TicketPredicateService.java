@@ -38,19 +38,19 @@ public class TicketPredicateService {
       builder.and(ticket.phoneNumber.containsIgnoreCase(searchDto.getPhoneNumber()));
     }
     if (!StringUtils.isEmpty(searchDto.getDepartmentId())) {
-      builder.and(ticket.departmentId.containsIgnoreCase(searchDto.getDepartmentId()));
+      builder.and(ticket.departmentId.eq(searchDto.getDepartmentId()));
     }
     if (!StringUtils.isEmpty(searchDto.getDepartmentName())) {
       builder.and(ticket.departmentName.containsIgnoreCase(searchDto.getDepartmentName()));
     }
     if (!StringUtils.isEmpty(searchDto.getTicketId())) {
-      builder.and(ticket.id.containsIgnoreCase(searchDto.getTicketId()));
+      builder.and(ticket.id.eq(searchDto.getTicketId()));
     }
     if (null != searchDto.getTicketIdList() && !searchDto.getTicketIdList().isEmpty()) {
       builder.and(ticket.id.in(searchDto.getTicketIdList()));
     }
     if (!StringUtils.isEmpty(searchDto.getTicketNcId())) {
-      builder.and(ticket.ticketNcId.containsIgnoreCase(searchDto.getTicketNcId()));
+      builder.and(ticket.ticketNcId.eq(searchDto.getTicketNcId()));
     }
     if (null != searchDto.getTicketNcIdList() && !searchDto.getTicketNcIdList().isEmpty()) {
       builder.and(ticket.ticketNcId.in(searchDto.getTicketNcIdList()));
