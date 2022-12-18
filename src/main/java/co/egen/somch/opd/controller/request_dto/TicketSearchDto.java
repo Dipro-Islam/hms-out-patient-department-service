@@ -58,4 +58,6 @@ public class TicketSearchDto extends SearchDto {
   private LanguageEnum language;
 
   private BillTypeEnum billType;
+
+  private String createdBy;
 }
