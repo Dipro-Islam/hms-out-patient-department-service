@@ -55,7 +55,7 @@
 					<font fontName="Kalpurush" size="10" isBold="true"/>
 					<paragraph firstLineIndent="10"/>
 				</textElement>
-				<text><![CDATA[বহির্বিভাগীয় টিকেট এবং সিরিয়াল স্লিপ]]></text>
+				<text><![CDATA[ইমার্জেন্সি টিকেট এবং সিরিয়াল স্লিপ]]></text>
 			</staticText>
 			<frame>
 				<reportElement x="195" y="18" width="76" height="70" uuid="4ff43293-e154-4a9c-8727-b74735bca669">
