@@ -83,6 +83,7 @@ public class PrescriptionService {
   private final PharmacySupport pharmacySupport;
   private final PrescriptionTreatmentService prescriptionTreatmentService;
   private final PrescriptionQueryService prescriptionQueryService;
+  private final PrescriptionFileUploadService prescriptionFileUploadService;
 
   private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
 
@@ -130,6 +131,7 @@ public class PrescriptionService {
     prescriptionChronicDiseaseService.savePrescriptionChronicDisease(prescription, prescriptionDto.getPrescriptionChronicDiseaseDtoList());
     prescriptionInvestigationService.savePrescriptionInvestigation(prescription, prescriptionDto.getPrescriptionInvestigationDtoList());
     prescriptionProcedureService.savePrescriptionProcedure(prescription, prescriptionDto.getPrescriptionProcedureDtoList());
+    prescriptionFileUploadService.saveFileUpload(prescription, prescriptionDto.getPrescriptionFileUploadDtoList());
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTreatmentDtoList())) {
       prescriptionTreatmentService.savePrescriptionTreatment(prescription, prescriptionDto.getPrescriptionTreatmentDtoList());
     }

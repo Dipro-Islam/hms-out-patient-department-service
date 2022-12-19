@@ -28,6 +28,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Slf4j
 public class PrescriptionController extends BadRequestHandler {
+
   private final ApiResponseEntityFactory responseFactory;
   private final PrescriptionService prescriptionService;
 
