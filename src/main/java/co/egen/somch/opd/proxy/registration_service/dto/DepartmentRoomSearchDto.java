@@ -13,6 +13,12 @@ public class DepartmentRoomSearchDto {
   private List<String> departmentTypeList;
 
   private String searchTerm;
+
+  private Boolean enabled;
+
+  private Boolean departmentEnabled;
+  private Boolean roomEnabled;
+
   private Integer page;
   private Integer size = 10;
 }

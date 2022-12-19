@@ -99,6 +99,9 @@ public class DoctorDeskService {
         DepartmentRoomSearchDto departmentRoomSearchDto= new DepartmentRoomSearchDto();
         departmentRoomSearchDto.setRoomIdList(roomIdListByCurrentEmployee);
         departmentRoomSearchDto.setDepartmentTypeList(departmentTypeList);
+        departmentRoomSearchDto.setEnabled(true);
+        departmentRoomSearchDto.setRoomEnabled(true);
+        departmentRoomSearchDto.setDepartmentEnabled(true);
         List<DepartmentRoomProjection> departmentRoomProjectionList =registrationAPI
             .searchDepartmentRoomProjectionList(departmentRoomSearchDto).getBody().getData().getContent();
         departmentRoomProjectionList.forEach(e -> {
