@@ -63,7 +63,7 @@ public class PrescriptionTreatmentService {
     // get all treatment from db by precription id
     // delete un matched then  all treatment from db by precription id
 
-    return PrescriptionTreatmentTransform.toPrescriptionTreatmentDtoList(prescriptionTreatmentRepository.saveAll(prescriptionTreatmentList)));
+    return PrescriptionTreatmentTransform.toPrescriptionTreatmentDtoList(prescriptionTreatmentRepository.saveAll(prescriptionTreatmentList));
   }
 
 
