@@ -493,7 +493,7 @@ public class AppointmentService {
 
   public byte[] generateTicketAppointmentSlip(AppointmentSearchDto searchDto) throws Exception {
 
-    InputStream reportFile = functionInputStream.apply("/reports/jrxml/ticket_appointment_slipV1.jrxml");
+    InputStream reportFile = functionInputStream.apply("/reports/jrxml/ticketWithAppointmentSlipV1.jrxml");
 
     AppointmentSerialSlipDto appointmentSerialSlipDto = AppointmentTransform
       .prepareAppointmentSerialSlipDto(getAppointmentById(searchDto.getAppointmentId()));
