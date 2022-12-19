@@ -5,6 +5,7 @@ import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTreatmentSearchDto;
+import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
 import co.egen.somch.opd.service.PrescriptionTreatmentService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -27,14 +28,11 @@ public class PrescriptionTreatmentController extends BadRequestHandler {
   private final PrescriptionTreatmentService prescriptionTreatmentService;
 
   @PostMapping()
-  public ResponseEntity<ApiResponse<PrescriptionTreatmentDto>> save(
+  public ResponseEntity<ApiResponse<List<PrescriptionTreatmentDto>>> save(
     @RequestBody List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList) {
-    try {
+
         return responseFactory.getResponse(prescriptionTreatmentService.saveList( prescriptionTreatmentDtoList));
-    } catch (Exception e) {
-      log.error("Error in getting all prescription vital {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
+
   }
 
   @PostMapping("/search")

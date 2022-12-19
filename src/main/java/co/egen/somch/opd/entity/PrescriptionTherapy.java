@@ -24,6 +24,7 @@ import java.util.List;
 @Builder
 @Accessors(chain = true)
 public class PrescriptionTherapy extends Auditable {
+
   @Id
   @GeneratedValue(generator = "uuid")
   @GenericGenerator(name = "uuid", strategy = "uuid2")

@@ -54,7 +54,7 @@ public class PrescriptionTreatmentService {
   }
 
 
-  public PrescriptionTreatmentDto saveList(List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList) {
+  public List<PrescriptionTreatmentDto> saveList(List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList) {
 
     var prescriptionTreatmentList =
       PrescriptionTreatmentTransform.toPrescriptionTreatmentList(prescriptionTreatmentDtoList);
@@ -63,9 +63,7 @@ public class PrescriptionTreatmentService {
     // get all treatment from db by precription id
     // delete un matched then  all treatment from db by precription id
 
-    prescriptionTreatmentRepository.saveAll(prescriptionTreatmentList);
-//PrescriptionTreatmentTransform.toPrescriptionTreatmentDtoList(prescriptionTreatmentList)
-    return null;
+    return PrescriptionTreatmentTransform.toPrescriptionTreatmentDtoList(prescriptionTreatmentRepository.saveAll(prescriptionTreatmentList)));
   }
 
 

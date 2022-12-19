@@ -59,6 +59,7 @@ public class PrescriptionTemplateService {
   private final PrescriptionTemplatePastHistoryService prescriptionTemplatePastHistoryService;
   private final PrescriptionTemplateProcedureService prescriptionTemplateProcedureService;
   private final PrescriptionTemplateTreatmentService prescriptionTemplateTreatmentService;
+  private final PrescriptionTemplateTherapyService prescriptionTemplateTherapyService;
 
   private final CurrentEmployeeProvider currentEmployeeProvider;
 
@@ -185,6 +186,9 @@ public class PrescriptionTemplateService {
 
     if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateTreatmentDtoList())) {
       prescriptionTemplateTreatmentService.savePrescriptionTemplateTreatment(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateTreatmentDtoList());
+    }
+    if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateTherapyDtoList())) {
+      prescriptionTemplateTherapyService.savePrescriptionTemplateTherapy(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateTherapyDtoList());
     }
   }
 

@@ -1,8 +1,10 @@
 package co.egen.somch.opd.service.common;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.opd.controller.request_dto.PrescriptionTherapySearchDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.*;
+import com.querydsl.core.types.Predicate;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -25,6 +27,7 @@ public class EntityValidationService {
   private final OpdFavoriteRepository opdFavoriteRepository;
   private final FavoriteInvestigationRepository favoriteInvestigationRepository;
   private final FavoriteTreatmentRepository favoriteTreatmentRepository;
+  private final FavoriteTherapyRepository favoriteTherapyRepository;
 
   public Ticket validateTicket(String id) {
     Objects.requireNonNull(id);
@@ -39,13 +42,6 @@ public class EntityValidationService {
         .orElseThrow(() -> new NotFoundException(String
             .format("Appointment not found with id: [%s]", id)));
   }
-
-/*  public OpdLookup validateLookup(String id) {
-    Objects.requireNonNull(id);
-    return lookupRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException(String
-            .format("Lookup not found with id: [%s]", id)));
-  }*/
 
   public OpdLookupDetail validateLookupDetail(String id) {
     Objects.requireNonNull(id);
@@ -128,6 +124,13 @@ public class EntityValidationService {
   public FavoriteTreatment validateFavoriteTreatment(String id) {
     Objects.requireNonNull(id);
     return favoriteTreatmentRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException(String
+            .format("FavoriteTreatment not found with id: [%s]", id)));
+  }
+
+  public FavoriteTherapy validateFavoriteTherapy(String id) {
+    Objects.requireNonNull(id);
+    return favoriteTherapyRepository.findById(id)
         .orElseThrow(() -> new NotFoundException(String
             .format("FavoriteTreatment not found with id: [%s]", id)));
   }
