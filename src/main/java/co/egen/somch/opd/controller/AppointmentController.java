@@ -168,4 +168,24 @@ public class AppointmentController {
     }
   }
 
+
+  @PostMapping("/download-emergency-department-serial-slip")
+  public ResponseEntity<?> getEmergencyDepartmentSerialSlip(@RequestBody AppointmentSearchDto searchDto) {
+    try {
+      String fileName = UUID.randomUUID().toString().concat(".pdf");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_PDF);
+      headers.setContentDispositionFormData("filename", fileName);
+      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+          .body(appointmentService.generateEmergencyDepartmentSerialSlip(searchDto));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound();
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in AppointmentController::getDepartmentSerialSlip [{}]", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
 }

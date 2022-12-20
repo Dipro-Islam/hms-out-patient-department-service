@@ -116,4 +116,24 @@ public class TicketController extends BadRequestHandler {
     }
   }
 
+
+  @PostMapping("/download-emergency-registration-ticket")
+  public ResponseEntity<?> generateEmergencyRegistrationTicket(@RequestBody TicketSearchDto searchDto) {
+    try {
+      String fileName = UUID.randomUUID().toString().concat(".pdf");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_PDF);
+      headers.setContentDispositionFormData("filename", fileName);
+      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+          .body(ticketService.generateEmergencyRegistrationTicket(searchDto));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound();
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in TicketController:: generateEmergencyRegistrationTicketWithAppointmentSlip [{}]", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
 }

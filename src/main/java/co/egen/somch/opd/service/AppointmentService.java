@@ -510,4 +510,24 @@ public class AppointmentService {
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
+
+  public byte[] generateEmergencyDepartmentSerialSlip(AppointmentSearchDto searchDto) throws Exception {
+
+    InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/emergency_department_serial_slip_bn.jrxml");
+
+    AppointmentSerialSlipDto appointmentSerialSlipDto = AppointmentTransform
+        .prepareAppointmentSerialSlipDto(getAppointmentById(searchDto.getAppointmentId()));
+
+    var params = new HashMap<String, Object>();
+
+    params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
+    params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+    params.put("duplicate", searchDto.getPrintType().equals(PrintTypeEnum.DUPLICATE_PRINT) ? "Duplicate": null);
+    params.put("preparedAt", reportResourceService.getCurrentDateTime());
+
+    JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+    JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(appointmentSerialSlipDto)));
+
+    return JasperExportManager.exportReportToPdf(jasperPrint);
+  }
 }

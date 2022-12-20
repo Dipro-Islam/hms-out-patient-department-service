@@ -410,6 +410,30 @@ public class TicketService {
   }
 
 
+  public byte[] generateEmergencyRegistrationTicket(TicketSearchDto searchDto) throws Exception {
+
+    InputStream reportFile = functionInputStream.apply("/reports/jrxml/emergency_registration_ticket_bn.jrxml");
+
+    TicketResponse ticketResponse = getTicketById(searchDto.getTicketId());
+    Map<String, Object> params = new HashMap<>();
+
+    params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+    params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
+    params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+    params.put("age", getAge(getDate(ticketResponse.getDob()), today(), AGE_SHORT_FORMATTER));
+    params.put("price", ticketResponse.getPrice().toString());
+    params.put("ticketNo", ticketResponse.getTicketNcId());
+    params.put("duplicate", searchDto.getPrintType().equals(PrintTypeEnum.DUPLICATE_PRINT) ? "Duplicate": null);
+    params.put("appointmentDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd/MM/yyyy"));
+    params.put("preparedAt", reportResourceService.getCurrentDateTime());
+
+    JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+    JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(ticketResponse)));
+
+    return JasperExportManager.exportReportToPdf(jasperPrint);
+  }
+
+
   public boolean ticketValidityCheck(Ticket ticket) {
     //todo need to rewrite the service to check ticket Validity
     //Ticket ticket = entityValidationService.validateTicket(ticketId);
