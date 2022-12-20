@@ -129,6 +129,7 @@ public class DoctorDeskService {
                 .setDental(drp.getDental())
                 .setEye(drp.getEye())
                 .setEmergency(drp.getEmergency())
+                .setTherapy(drp.getTherapy())
                 .setRadiology(drp.getRadiology())
                 .setPathology(drp.getPathology())
                 .setLaboratory(drp.getLaboratory())

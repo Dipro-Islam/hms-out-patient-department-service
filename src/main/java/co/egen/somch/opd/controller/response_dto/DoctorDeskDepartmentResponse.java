@@ -24,6 +24,7 @@ public class DoctorDeskDepartmentResponse {
 	private Boolean dental;
 	private Boolean eye;
 	private Boolean emergency;
+	private Boolean therapy;
 
 	private Boolean radiology;
 	private Boolean pathology;
