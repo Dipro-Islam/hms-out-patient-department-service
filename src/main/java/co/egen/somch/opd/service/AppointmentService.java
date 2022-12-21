@@ -12,10 +12,7 @@ import co.egen.somch.opd.controller.request_dto.AppointmentStatusUpdateDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
 import co.egen.somch.opd.controller.response_dto.AppointmentRoomSummeryResponse;
 import co.egen.somch.common.dto.opd_service.AppointmentDto;
-import co.egen.somch.opd.entity.Appointment;
-import co.egen.somch.opd.entity.QAppointment;
-import co.egen.somch.opd.entity.QTicket;
-import co.egen.somch.opd.entity.Ticket;
+import co.egen.somch.opd.entity.*;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.enums.opd_service.TicketStatus;
 import co.egen.somch.opd.proxy.EmployeeInfoService;
@@ -54,6 +51,7 @@ import java.util.stream.StreamSupport;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.AppointmentPredicateService.getAppointmentPredicate;
+import static co.egen.somch.opd.service.predicate.PrescriptionPredicateService.getPrescriptionPredicate;
 import static co.egen.somch.opd.service.transform.AppointmentTransform.prepareAppointment;
 
 @Service
@@ -290,13 +288,38 @@ public class AppointmentService {
       PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
     );
 
-    var resultList = appointmentList.stream()
+    var appointmentResponseList = appointmentList.stream()
       .map(appointment1 -> this.prepareAppointmentResponse(appointment1, patientRegInfoDtoList))
       .filter(Objects::nonNull)
       .collect(Collectors.toList());
 
-    return new PageImpl<>(resultList, pageable, query.fetchCount());
+    var appointmentIdList= appointmentList.stream().map(e-> e.getId()).collect(Collectors.toList());
+
+    final QPrescription qPrescription = QPrescription.prescription;
+    final JPAQuery<Prescription> prescriptionJPAQuery = new JPAQuery<>(entityManager);
+    var prescriptionList = prescriptionJPAQuery.from(qPrescription)
+      .where(qPrescription.appointmentId.in(appointmentIdList))
+      .fetch();
+
+    var appointmentResponseListWithPrescription =appointmentResponseList
+      .stream().map(e-> {
+        var p = this.getPrescription(prescriptionList,e);
+        if(Objects.nonNull(p)){
+          return e.setPrescriptionId(p.getId()).setPrescriptionNcId(p.getPrescriptionNcId());
+        }
+        return e;
+      }).collect(Collectors.toList());
+
+    return new PageImpl<>(appointmentResponseListWithPrescription, pageable, query.fetchCount());
   }
+
+
+  public Prescription getPrescription(List<Prescription> prescriptionList,AppointmentResponse appointmentResponse){
+    return prescriptionList.stream().filter(e-> Objects.equals(e.getId(),appointmentResponse.getPrescriptionId()))
+      .findFirst().orElse(null);
+  }
+
+
 
   public Page<AppointmentResponse> searchAppointmentForPatient(AppointmentSearchDto searchDto) {
     var patientRegInfoDtoList = this.getPatientRegInfoListForPatient(
