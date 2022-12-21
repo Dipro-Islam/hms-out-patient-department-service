@@ -7,7 +7,6 @@ import lombok.*;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Getter
@@ -15,7 +14,7 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class ReferredPatientSearchDto extends SearchDto {
+public class ReferredAppointmentInfoSearchDto extends SearchDto {
   private String id;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)

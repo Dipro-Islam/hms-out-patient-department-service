@@ -19,7 +19,7 @@ import java.util.List;
 @AllArgsConstructor
 @Builder
 @Accessors(chain = true)
-public class ReferredPatient extends Auditable {
+public class ReferredAppointmentInfo extends Auditable {
 
   @Id
   @GeneratedValue(generator = "uuid")
@@ -107,11 +107,11 @@ public class ReferredPatient extends Auditable {
   @Column(name = "is_appointed")
   private Boolean isAppointed;
 
-  public ReferredPatient(String id) {
+  public ReferredAppointmentInfo(String id) {
     this.id = id;
   }
 
-  @OneToMany(mappedBy = "referredPatient", fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "referredAppointmentInfo", fetch = FetchType.LAZY)
   private List<Appointment> appointmentList;
 
 }

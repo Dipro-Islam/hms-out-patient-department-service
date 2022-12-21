@@ -1,10 +1,10 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.common.dto.opd_service.ReferredPatientDto;
+import co.egen.somch.common.dto.opd_service.ReferredAppointmentInfoDto;
 import co.egen.somch.common.dto.opd_service.TicketDto;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Prescription;
-import co.egen.somch.opd.entity.ReferredPatient;
+import co.egen.somch.opd.entity.ReferredAppointmentInfo;
 import co.egen.somch.opd.entity.Ticket;
 
 import java.util.Objects;
@@ -14,40 +14,40 @@ import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPresc
 import static co.egen.somch.opd.service.transform.TicketTransform.prepareTicketDto;
 
 public class ReferredPatientTransform {
-    public static ReferredPatientDto mapReferredPatientDto(ReferredPatient referredPatient) {
-        return ReferredPatientDto.builder()
-                .id(referredPatient.getId())
-                .referredDate(referredPatient.getReferredDate())
-                .referredById(referredPatient.getReferredById())
-                .referredByName(referredPatient.getReferredByName())
-                .fromDepartmentId(referredPatient.getFromDepartmentId())
-                .fromDepartmentName(referredPatient.getFromDepartmentName())
-                .patientId(referredPatient.getPatientId())
-                .patientRegId(referredPatient.getPatientRegId())
-                .patientName(referredPatient.getPatientName())
-                .toDepartmentId(referredPatient.getToDepartmentId())
-                .toDepartmentName(referredPatient.getToDepartmentName())
-                .referredToId(referredPatient.getReferredToId())
-                .referredToName(referredPatient.getReferredToName())
-                .referredToHospitalId(referredPatient.getReferredToHospitalId())
-                .referredToHospitalName(referredPatient.getReferredToHospitalName())
-                .prescriptionDto(Objects.nonNull(referredPatient.getPrescription()) && Objects.nonNull(referredPatient.getPrescription().getPrescriptionNcId()) ? mapPrescriptionDto(referredPatient.getPrescription()) : null)
-                .prescriptionId(referredPatient.getPrescriptionId())
-                .prescriptionNcId(referredPatient.getPrescriptionNcId())
-                .appointmentDto(Objects.nonNull(referredPatient.getAppointment()) && Objects.nonNull(referredPatient.getAppointment().getAppointmentNcId()) ? prepareAppointmentDto(referredPatient.getAppointment()) : null)
-                .appointmentId(referredPatient.getAppointmentId())
-                .appointmentNcId(referredPatient.getAppointmentNcId())
-                .ticketDto(Objects.nonNull(referredPatient.getTicket()) && Objects.nonNull(referredPatient.getTicket().getTicketNcId()) ? prepareTicketDto(referredPatient.getTicket(), new TicketDto()) : null)
-                .ticketId(referredPatient.getTicketId())
-                .ticketNcId(referredPatient.getTicketNcId())
-                .referredType(referredPatient.getReferredType())
-                .createdDate(referredPatient.getCreatedDate())
-                .lastModifiedDate(referredPatient.getLastModifiedDate())
+    public static ReferredAppointmentInfoDto mapReferredAppointmentInfoDto(ReferredAppointmentInfo referredAppointmentInfo) {
+        return ReferredAppointmentInfoDto.builder()
+                .id(referredAppointmentInfo.getId())
+                .referredDate(referredAppointmentInfo.getReferredDate())
+                .referredById(referredAppointmentInfo.getReferredById())
+                .referredByName(referredAppointmentInfo.getReferredByName())
+                .fromDepartmentId(referredAppointmentInfo.getFromDepartmentId())
+                .fromDepartmentName(referredAppointmentInfo.getFromDepartmentName())
+                .patientId(referredAppointmentInfo.getPatientId())
+                .patientRegId(referredAppointmentInfo.getPatientRegId())
+                .patientName(referredAppointmentInfo.getPatientName())
+                .toDepartmentId(referredAppointmentInfo.getToDepartmentId())
+                .toDepartmentName(referredAppointmentInfo.getToDepartmentName())
+                .referredToId(referredAppointmentInfo.getReferredToId())
+                .referredToName(referredAppointmentInfo.getReferredToName())
+                .referredToHospitalId(referredAppointmentInfo.getReferredToHospitalId())
+                .referredToHospitalName(referredAppointmentInfo.getReferredToHospitalName())
+                .prescriptionDto(Objects.nonNull(referredAppointmentInfo.getPrescription()) && Objects.nonNull(referredAppointmentInfo.getPrescription().getPrescriptionNcId()) ? mapPrescriptionDto(referredAppointmentInfo.getPrescription()) : null)
+                .prescriptionId(referredAppointmentInfo.getPrescriptionId())
+                .prescriptionNcId(referredAppointmentInfo.getPrescriptionNcId())
+                .appointmentDto(Objects.nonNull(referredAppointmentInfo.getAppointment()) && Objects.nonNull(referredAppointmentInfo.getAppointment().getAppointmentNcId()) ? prepareAppointmentDto(referredAppointmentInfo.getAppointment()) : null)
+                .appointmentId(referredAppointmentInfo.getAppointmentId())
+                .appointmentNcId(referredAppointmentInfo.getAppointmentNcId())
+                .ticketDto(Objects.nonNull(referredAppointmentInfo.getTicket()) && Objects.nonNull(referredAppointmentInfo.getTicket().getTicketNcId()) ? prepareTicketDto(referredAppointmentInfo.getTicket(), new TicketDto()) : null)
+                .ticketId(referredAppointmentInfo.getTicketId())
+                .ticketNcId(referredAppointmentInfo.getTicketNcId())
+                .referredType(referredAppointmentInfo.getReferredType())
+                .createdDate(referredAppointmentInfo.getCreatedDate())
+                .lastModifiedDate(referredAppointmentInfo.getLastModifiedDate())
                 .build();
     }
 
-    public static ReferredPatient mapReferredPatient(ReferredPatientDto referredPatientDto) {
-        return ReferredPatient.builder()
+    public static ReferredAppointmentInfo mapReferredPatient(ReferredAppointmentInfoDto referredPatientDto) {
+        return ReferredAppointmentInfo.builder()
                 .id(referredPatientDto.getId())
                 .referredDate(referredPatientDto.getReferredDate())
                 .referredById(referredPatientDto.getReferredById())

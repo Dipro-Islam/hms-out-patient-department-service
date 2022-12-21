@@ -1,6 +1,6 @@
 package co.egen.somch.opd.controller.response_dto;
 
-import co.egen.somch.common.dto.opd_service.ReferredPatientDto;
+import co.egen.somch.common.dto.opd_service.ReferredAppointmentInfoDto;
 import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
 import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
 import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
@@ -55,8 +55,8 @@ public class AppointmentResponse {
 
     private String priorityId;
     private String priorityDetail;
-    private ReferredPatientDto referredPatientDto;
-    private String referredPatientId;
+    private ReferredAppointmentInfoDto referredAppointmentInfoDto;
+    private String referredAppointmentInfoDtoId;
 
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")

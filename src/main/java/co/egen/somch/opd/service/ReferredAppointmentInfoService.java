@@ -1,11 +1,11 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.dto.opd_service.ReferredPatientDto;
+import co.egen.somch.common.dto.opd_service.ReferredAppointmentInfoDto;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
-import co.egen.somch.opd.controller.request_dto.ReferredPatientSearchDto;
+import co.egen.somch.opd.controller.request_dto.ReferredAppointmentInfoSearchDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
-import co.egen.somch.opd.repository.ReferredPatientRepository;
+import co.egen.somch.opd.repository.ReferredAppointmentInfoRepository;
 import co.egen.somch.opd.service.enums.ReferredPatientSortKey;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
@@ -28,54 +28,54 @@ import java.util.stream.Collectors;
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.common.utill.PageSortUtil.getSort;
 import static co.egen.somch.opd.service.predicate.ReferredPatientPredicateService.getReferredPatientPredicate;
+import static co.egen.somch.opd.service.transform.ReferredPatientTransform.mapReferredAppointmentInfoDto;
 import static co.egen.somch.opd.service.transform.ReferredPatientTransform.mapReferredPatient;
-import static co.egen.somch.opd.service.transform.ReferredPatientTransform.mapReferredPatientDto;
 
 @Service
 @AllArgsConstructor
-public class ReferredPatientService {
+public class ReferredAppointmentInfoService {
 
     private final EntityManager entityManager;
-    private final ReferredPatientRepository referredPatientRepository;
+    private final ReferredAppointmentInfoRepository referredAppointmentInfoRepository;
     private final RegistrationSupport registrationSupport;
 
     @Transactional
-    public ReferredPatientDto saveReferredPatient(ReferredPatientDto referredPatientDto) {
-        final QReferredPatient rp = QReferredPatient.referredPatient;
-        final JPAQuery<ReferredPatient> query = new JPAQuery<>(entityManager);
+    public ReferredAppointmentInfoDto saveReferredAppointmentInfo(ReferredAppointmentInfoDto referredPatientDto) {
+        final QReferredAppointmentInfo rp = QReferredAppointmentInfo.referredAppointmentInfo;
+        final JPAQuery<ReferredAppointmentInfo> query = new JPAQuery<>(entityManager);
         var savedReferredPatient = query.from(rp)
                 .where(rp.prescriptionId.eq(referredPatientDto.getPrescriptionId())
                         .and(rp.referredType.eq(referredPatientDto.getReferredType())))
                 .fetchFirst();
-        ReferredPatient referredPatient = mapReferredPatient(referredPatientDto);
+        ReferredAppointmentInfo referredAppointmentInfo = mapReferredPatient(referredPatientDto);
         if (Objects.isNull(savedReferredPatient)) {
-            referredPatient.setIsAppointed(false);
-            return mapReferredPatientDto(referredPatientRepository.save(referredPatient));
+            referredAppointmentInfo.setIsAppointed(false);
+            return mapReferredAppointmentInfoDto(referredAppointmentInfoRepository.save(referredAppointmentInfo));
         } else if (!savedReferredPatient.getIsAppointed()) {
-            referredPatient.setId(savedReferredPatient.getId());
-            return mapReferredPatientDto(referredPatientRepository.save(referredPatient));
+            referredAppointmentInfo.setId(savedReferredPatient.getId());
+            return mapReferredAppointmentInfoDto(referredAppointmentInfoRepository.save(referredAppointmentInfo));
         }
-        return mapReferredPatientDto(savedReferredPatient);
+        return mapReferredAppointmentInfoDto(savedReferredPatient);
     }
 
     @Transactional
-    public ReferredPatientDto updateAppointmentStatus(ReferredPatientDto referredPatientDto) {
-        final QReferredPatient rp = QReferredPatient.referredPatient;
-        final JPAQuery<ReferredPatient> query = new JPAQuery<>(entityManager);
+    public ReferredAppointmentInfoDto updateAppointmentStatus(ReferredAppointmentInfoDto referredPatientDto) {
+        final QReferredAppointmentInfo rp = QReferredAppointmentInfo.referredAppointmentInfo;
+        final JPAQuery<ReferredAppointmentInfo> query = new JPAQuery<>(entityManager);
         var referredPatient = query.from(rp)
                 .where(rp.id.eq(referredPatientDto.getId()))
                 .fetchFirst();
         referredPatient.setIsAppointed(referredPatientDto.getIsAppointed());
-        return mapReferredPatientDto(referredPatient);
+        return mapReferredAppointmentInfoDto(referredPatient);
     }
 
-    public Page<ReferredPatientDto> searchReferredPatientPage(ReferredPatientSearchDto searchDto) {
+    public Page<ReferredAppointmentInfoDto> searchReferredAppointmentInfo(ReferredAppointmentInfoSearchDto searchDto) {
         Predicate predicate = getReferredPatientPredicate(searchDto);
         Pageable pageable = getPageable(searchDto, ReferredPatientSortKey.sortKeyMap);
 
-        final QReferredPatient rp = QReferredPatient.referredPatient;
-        final JPAQuery<ReferredPatient> query = new JPAQuery<>(entityManager);
-        Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(ReferredPatient.class));
+        final QReferredAppointmentInfo rp = QReferredAppointmentInfo.referredAppointmentInfo;
+        final JPAQuery<ReferredAppointmentInfo> query = new JPAQuery<>(entityManager);
+        Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(ReferredAppointmentInfo.class));
         var referredPatientList = querydsl.applySorting(pageable.getSort(), query).from(rp)
                 .where(predicate)
                 .limit(pageable.getPageSize())
@@ -85,27 +85,13 @@ public class ReferredPatientService {
         return new PageImpl<>(getReferredPatientDtoList(referredPatientList), pageable, query.fetchCount());
     }
 
-    public Page<ReferredPatientDto> searchReferredPatientList(ReferredPatientSearchDto searchDto) {
-        Predicate predicate = getReferredPatientPredicate(searchDto);
-        Sort sort = getSort(searchDto, ReferredPatientSortKey.sortKeyMap);
-
-        final QReferredPatient rp = QReferredPatient.referredPatient;
-        final JPAQuery<ReferredPatient> query = new JPAQuery<>(entityManager);
-        Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(ReferredPatient.class));
-        var referredPatientList = querydsl.applySorting(sort, query).from(rp)
-                .where(predicate)
-                .fetch();
-
-        return new PageImpl<>(getReferredPatientDtoList(referredPatientList));
-    }
-
-    public Page<ReferredPatientDto> searchReferredPatientWithDetailPage(ReferredPatientSearchDto searchDto) {
+    public Page<ReferredAppointmentInfoDto> searchReferredPatientWithDetailPage(ReferredAppointmentInfoSearchDto searchDto) {
         Predicate predicate = getReferredPatientPredicate(searchDto);
         Pageable pageable = getPageable(searchDto, ReferredPatientSortKey.sortKeyMap);
 
-        final QReferredPatient rp = QReferredPatient.referredPatient;
-        final JPAQuery<ReferredPatient> query = new JPAQuery<>(entityManager);
-        Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(ReferredPatient.class));
+        final QReferredAppointmentInfo rp = QReferredAppointmentInfo.referredAppointmentInfo;
+        final JPAQuery<ReferredAppointmentInfo> query = new JPAQuery<>(entityManager);
+        Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(ReferredAppointmentInfo.class));
         var referredPatientList = querydsl.applySorting(pageable.getSort(), query).from(rp)
                 .where(predicate)
                 .limit(pageable.getPageSize())
@@ -115,13 +101,13 @@ public class ReferredPatientService {
         return new PageImpl<>(getReferredPatientDtoWithDetailList(referredPatientList), pageable, query.fetchCount());
     }
 
-    public Page<ReferredPatientDto> searchReferredPatientWithDetailList(ReferredPatientSearchDto searchDto) {
+    public Page<ReferredAppointmentInfoDto> searchReferredPatientWithDetailList(ReferredAppointmentInfoSearchDto searchDto) {
         Predicate predicate = getReferredPatientPredicate(searchDto);
         Sort sort = getSort(searchDto, ReferredPatientSortKey.sortKeyMap);
 
-        final QReferredPatient rp = QReferredPatient.referredPatient;
-        final JPAQuery<ReferredPatient> query = new JPAQuery<>(entityManager);
-        Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(ReferredPatient.class));
+        final QReferredAppointmentInfo rp = QReferredAppointmentInfo.referredAppointmentInfo;
+        final JPAQuery<ReferredAppointmentInfo> query = new JPAQuery<>(entityManager);
+        Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(ReferredAppointmentInfo.class));
         var referredPatientList = querydsl.applySorting(sort, query).from(rp)
                 .where(predicate)
                 .fetch();
@@ -129,11 +115,11 @@ public class ReferredPatientService {
         return new PageImpl<>(getReferredPatientDtoWithDetailList(referredPatientList));
     }
 
-    private List<ReferredPatientDto> getReferredPatientDtoWithDetailList(List<ReferredPatient> referredPatientList) {
+    private List<ReferredAppointmentInfoDto> getReferredPatientDtoWithDetailList(List<ReferredAppointmentInfo> referredAppointmentInfoList) {
         final QPrescription p = QPrescription.prescription;
         final QAppointment a = QAppointment.appointment;
         final QTicket t = QTicket.ticket;
-        List<String> prescriptionIdList = referredPatientList.stream()
+        List<String> prescriptionIdList = referredAppointmentInfoList.stream()
                 .filter(referredPatient -> referredPatient.getPrescriptionId() != null)
                 .map(referredPatient -> referredPatient.getPrescriptionId())
                 .distinct()
@@ -147,7 +133,7 @@ public class ReferredPatientService {
         Map<String, Prescription> prescriptionMap = prescriptionList.stream()
                 .collect(Collectors.toMap(prescription -> prescription.getId(), prescription -> prescription));
 
-        List<String> appointmentIdList = referredPatientList.stream()
+        List<String> appointmentIdList = referredAppointmentInfoList.stream()
                 .filter(referredPatient -> referredPatient.getAppointmentId() != null)
                 .map(referredPatient -> referredPatient.getAppointmentId())
                 .distinct()
@@ -160,7 +146,7 @@ public class ReferredPatientService {
         Map<String, Appointment> appointmentMap = appointmentList.stream()
                 .collect(Collectors.toMap(appointment -> appointment.getId(), appointment -> appointment));
 
-        List<String> ticketIdList = referredPatientList.stream()
+        List<String> ticketIdList = referredAppointmentInfoList.stream()
                 .filter(referredPatient -> referredPatient.getTicketId() != null)
                 .map(referredPatient -> referredPatient.getTicketId())
                 .distinct()
@@ -172,7 +158,7 @@ public class ReferredPatientService {
                 .fetch();
         Map<String, Ticket> ticketMap = ticketList.stream().collect(Collectors.toMap(ticket -> ticket.getId(), ticket -> ticket));
 
-        referredPatientList.stream()
+        referredAppointmentInfoList.stream()
                 .map(referredPatient -> {
                     referredPatient.setPrescription(Objects.nonNull(referredPatient.getPrescriptionId()) ? prescriptionMap.get(referredPatient.getPrescriptionId()) : null);
                     referredPatient.setAppointment(Objects.nonNull(referredPatient.getAppointmentId()) ? appointmentMap.get(referredPatient.getAppointmentId()) : null);
@@ -180,12 +166,12 @@ public class ReferredPatientService {
                     return referredPatient;
                 }).collect(Collectors.toList());
 
-        return getReferredPatientDtoList(referredPatientList);
+        return getReferredPatientDtoList(referredAppointmentInfoList);
     }
 
-    private List<ReferredPatientDto> getReferredPatientDtoList(List<ReferredPatient> referredPatientList) {
-        List<ReferredPatientDto> resultList = referredPatientList.stream()
-                .map(referredPatient -> mapReferredPatientDto(referredPatient))
+    private List<ReferredAppointmentInfoDto> getReferredPatientDtoList(List<ReferredAppointmentInfo> referredAppointmentInfoList) {
+        List<ReferredAppointmentInfoDto> resultList = referredAppointmentInfoList.stream()
+                .map(referredPatient -> mapReferredAppointmentInfoDto(referredPatient))
                 .collect(Collectors.toList());
         return resultList;
     }

@@ -8,7 +8,7 @@ import co.egen.somch.common.dto.opd_service.AppointmentDetailReportDto;
 import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.common.dto.opd_service.TicketDto;
 import co.egen.somch.opd.entity.Appointment;
-import co.egen.somch.opd.entity.ReferredPatient;
+import co.egen.somch.opd.entity.ReferredAppointmentInfo;
 import co.egen.somch.opd.entity.Ticket;
 import org.apache.commons.lang3.StringUtils;
 
@@ -55,9 +55,9 @@ public class AppointmentTransform {
       .doctorName(appointment.getDoctorName())
       .roomId(appointment.getRoomId())
       .roomName(appointment.getRoomName())
-      .referredPatientDto(Objects.nonNull(appointment.getReferredPatient()) ?
-        ReferredPatientTransform.mapReferredPatientDto(appointment.getReferredPatient()) : null)
-      .referredPatientId(appointment.getReferredPatientId())
+      .referredAppointmentInfoDto(Objects.nonNull(appointment.getReferredAppointmentInfo()) ?
+        ReferredPatientTransform.mapReferredAppointmentInfoDto(appointment.getReferredAppointmentInfo()) : null)
+      .referredAppointmentInfoDtoId(appointment.getReferredAppointmentInfoId())
       .createdDate(appointment.getCreatedDate())
       .lastModifiedDate(appointment.getLastModifiedDate())
       .patientId(patientRegInfoDto.getId())
@@ -118,9 +118,8 @@ public class AppointmentTransform {
 
       .priorityId(appointmentDto.getPriorityId())
       .priorityDetail(appointmentDto.getPriorityDetail())
-      .referredPatient(!StringUtils.isEmpty(appointmentDto.getReferredPatientId()) ?
-        new ReferredPatient(appointmentDto.getReferredPatientId()) : null)
-      .referredPatientId(appointmentDto.getReferredPatientId())
+      .referredAppointmentInfo( null)
+      .referredAppointmentInfoId(appointmentDto.getReferredAppointmentInfoId())
       .build();
   }
 
@@ -148,9 +147,8 @@ public class AppointmentTransform {
 
       .priorityId(appointment.getPriorityId())
       .priorityDetail(appointment.getPriorityDetail())
-      .referredPatientDto(Objects.nonNull(appointment.getReferredPatient()) ?
-        ReferredPatientTransform.mapReferredPatientDto(appointment.getReferredPatient()) : null)
-      .referredPatientId(appointment.getReferredPatientId())
+      .referredAppointmentInfoDto(null)
+      .referredAppointmentInfoId(appointment.getReferredAppointmentInfoId())
       .build();
   }
 

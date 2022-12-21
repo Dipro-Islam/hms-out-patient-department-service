@@ -92,7 +92,7 @@ public class Ticket extends Auditable {
   private List<Appointment> appointmentList;
 
   @OneToMany(mappedBy = "ticket", fetch = FetchType.LAZY)
-  private List<ReferredPatient> referredPatientList;
+  private List<ReferredAppointmentInfo> referredAppointmentInfoList;
 
   public Ticket(String id) {
     this.id = id;
