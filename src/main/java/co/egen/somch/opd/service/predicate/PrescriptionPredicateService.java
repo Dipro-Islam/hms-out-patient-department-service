@@ -105,9 +105,6 @@ public class PrescriptionPredicateService {
     if (!CollectionUtils.isEmpty(searchDto.getRoomIdList())) {
       builder.and(prescription.roomId.in(searchDto.getRoomIdList()));
     }
-    if (Objects.nonNull(searchDto.getPrescriptionStatus())) {
-      builder.and(prescription.prescriptionStatus.eq(searchDto.getPrescriptionStatus()));
-    }
     if (Objects.nonNull(searchDto.getPrescriptionTypeKey())) {
       builder.and(prescription.prescriptionTypeKey.eq(searchDto.getPrescriptionTypeKey()));
     }

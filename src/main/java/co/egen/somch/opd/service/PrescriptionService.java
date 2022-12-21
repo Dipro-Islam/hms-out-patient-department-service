@@ -2,16 +2,13 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.ReferredPatientDto;
-import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDto;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
-import co.egen.somch.common.enums.opd_service.PrescriptionStatus;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import co.egen.somch.common.enums.opd_service.ReferredType;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
-import co.egen.somch.opd.controller.request_dto.PrescriptionTreatmentSearchDto;
 import co.egen.somch.opd.dto.report.PrescriptionReportDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.proxy.pharmacy_service.support.PharmacySupport;
@@ -24,8 +21,9 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import com.querydsl.jpa.impl.JPAQueryFactory;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
+import net.sf.jasperreports.engine.*;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -34,9 +32,6 @@ import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
-
-import net.sf.jasperreports.engine.*;
-import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 
 import javax.persistence.EntityManager;
 import java.io.InputStream;
@@ -92,7 +87,6 @@ public class PrescriptionService {
   public PrescriptionDto savePrescription(PrescriptionDto prescriptionDto) {
     prescriptionDto.setPrescriptionNcId(generateNcId(PRESCRIPTION_PREFIX));
     prescriptionDto.setPrescriptionDate(LocalDateTime.now());
-    prescriptionDto.setPrescriptionStatus(PrescriptionStatus.New);
     prescriptionDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
     prescriptionDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
     prescriptionDto.setAppointmentId(prescriptionDto.getAppointmentDto().getId());
@@ -183,7 +177,6 @@ public class PrescriptionService {
   public PrescriptionDto updatePrescription(PrescriptionDto prescriptionDto) {
     Prescription prescription = entityValidationService.validatePrescription(prescriptionDto.getId());
     mapPrescription(prescription, prescriptionDto);
-    prescription.setPrescriptionStatus(PrescriptionStatus.Edit);
     prescription = prescriptionRepository.save(prescription);
     updatePrescriptionChildren(prescription, prescriptionDto);
     return mapPrescriptionDto(prescription);

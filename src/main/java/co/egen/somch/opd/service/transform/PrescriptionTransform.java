@@ -85,7 +85,6 @@ public class PrescriptionTransform {
             .travelHistory(prescription.getTravelHistory())
             .note(prescription.getNote())
 
-            .prescriptionStatus(prescription.getPrescriptionStatus())
             .prescriptionTypeKey(prescription.getPrescriptionTypeKey())
             .prescriptionTypeValue(prescription.getPrescriptionTypeValue())
             .manualPrescriptionDate(prescription.getManualPrescriptionDate())
@@ -162,7 +161,6 @@ public class PrescriptionTransform {
             .travelHistory(prescription.getTravelHistory())
             .note(prescription.getNote())
 
-            .prescriptionStatus(prescription.getPrescriptionStatus())
             .prescriptionTypeKey(prescription.getPrescriptionTypeKey())
             .prescriptionTypeValue(prescription.getPrescriptionTypeValue())
             .manualPrescriptionDate(prescription.getManualPrescriptionDate())
@@ -239,7 +237,6 @@ public class PrescriptionTransform {
             .travelHistory(prescription.getTravelHistory())
             .note(prescription.getNote())
 
-            .prescriptionStatus(prescription.getPrescriptionStatus())
             .prescriptionTypeKey(prescription.getPrescriptionTypeKey())
             .prescriptionTypeValue(prescription.getPrescriptionTypeValue())
             .manualPrescriptionDate(prescription.getManualPrescriptionDate())
@@ -317,7 +314,6 @@ public class PrescriptionTransform {
             .travelHistory(prescription.getTravelHistory())
             .note(prescription.getNote())
 
-            .prescriptionStatus(prescription.getPrescriptionStatus())
             .prescriptionTypeKey(prescription.getPrescriptionTypeKey())
             .prescriptionTypeValue(prescription.getPrescriptionTypeValue())
             .manualPrescriptionDate(prescription.getManualPrescriptionDate())
@@ -386,7 +382,6 @@ public class PrescriptionTransform {
             .travelHistory(prescriptionDto.getTravelHistory())
             .note(prescriptionDto.getNote())
 
-            .prescriptionStatus(prescriptionDto.getPrescriptionStatus())
             .prescriptionTypeKey(prescriptionDto.getPrescriptionTypeKey())
             .prescriptionTypeValue(prescriptionDto.getPrescriptionTypeValue())
             .manualPrescriptionDate(prescriptionDto.getManualPrescriptionDate())
@@ -415,7 +410,6 @@ public class PrescriptionTransform {
     prescription.setReferredDepartmentName(prescriptionDto.getReferredDepartmentName());
     prescription.setReferredHospitalId(prescriptionDto.getReferredHospitalId());
     prescription.setReferredHospitalName(prescriptionDto.getReferredHospitalName());
-    prescription.setPrescriptionStatus(prescriptionDto.getPrescriptionStatus());
     prescription.setPrescriptionTypeKey(prescriptionDto.getPrescriptionTypeKey());
     prescription.setPrescriptionTypeValue(prescriptionDto.getPrescriptionTypeValue());
     prescription.setManualPrescriptionDate(prescriptionDto.getManualPrescriptionDate());
