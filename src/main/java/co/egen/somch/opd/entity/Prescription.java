@@ -1,6 +1,6 @@
 package co.egen.somch.opd.entity;
 
-import co.egen.somch.common.enums.opd_service.PrescriptionStatus;
+
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -182,10 +182,6 @@ public class Prescription extends Auditable {
   @Lob
   @Type(type = "org.hibernate.type.TextType")
   private String note;
-
-  @Column(name = "prescription_status", nullable = false)
-  @Enumerated(EnumType.STRING)
-  private PrescriptionStatus prescriptionStatus;
 
   @Column(name = "prescription_type_key", nullable = false)
   @Enumerated(EnumType.STRING)

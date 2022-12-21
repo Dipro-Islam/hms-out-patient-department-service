@@ -1,19 +1,10 @@
 package co.egen.somch.opd.entity;
 
-import co.egen.somch.common.enums.opd_service.PrescriptionStatus;
-import co.egen.somch.common.enums.opd_service.PrescriptionType;
-import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
-import org.hibernate.annotations.Type;
-import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.List;
 
 @Entity
 @Table(name = "opd_prescription_therapy")

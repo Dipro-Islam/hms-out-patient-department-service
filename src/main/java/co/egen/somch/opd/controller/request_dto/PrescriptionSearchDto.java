@@ -1,6 +1,5 @@
 package co.egen.somch.opd.controller.request_dto;
 
-import co.egen.somch.common.enums.opd_service.PrescriptionStatus;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
@@ -21,7 +20,6 @@ import co.egen.somch.common.dto.SearchDto;
 @Builder
 @Accessors(chain = true)
 public class PrescriptionSearchDto extends SearchDto {
-
 
   private String id;
 
@@ -64,8 +62,6 @@ public class PrescriptionSearchDto extends SearchDto {
   private List<String> roomIdList;
   private String roomName;
 
-  @Enumerated(EnumType.STRING)
-  private PrescriptionStatus prescriptionStatus;
   @Enumerated(EnumType.STRING)
   private PrescriptionType prescriptionTypeKey;
   private String prescriptionTypeValue;
