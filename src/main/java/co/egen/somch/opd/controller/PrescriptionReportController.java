@@ -24,9 +24,7 @@ public class PrescriptionReportController {
     private final PrescriptionReportService prescriptionReportService;
 
     @GetMapping("/print-general-prescription")
-    public ResponseEntity<?> printGeneralPrescription(
-      @RequestParam("id") String id,
-      @RequestParam("prescriptionType") PrescriptionType prescriptionType) {
+    public ResponseEntity<?> printGeneralPrescription(@RequestParam("id") String id) {
         try {
             String fileName = UUID.randomUUID().toString().concat(".pdf");
             HttpHeaders headers = new HttpHeaders();
@@ -34,7 +32,7 @@ public class PrescriptionReportController {
             headers.setContentDispositionFormData("filename", fileName);
 
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(prescriptionReportService.printPrescriptionGeneral(id, prescriptionType));
+                    .body(prescriptionReportService.printGeneralPrescription(id));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
@@ -46,9 +44,7 @@ public class PrescriptionReportController {
     }
 
     @GetMapping("/print-emergency-prescription")
-    public ResponseEntity<?> printEmergencyPrescription(
-            @RequestParam("id") String id,
-            @RequestParam("prescriptionType") PrescriptionType prescriptionType) {
+    public ResponseEntity<?> printEmergencyPrescription(@RequestParam("id") String id) {
         try {
             String fileName = UUID.randomUUID().toString().concat(".pdf");
             HttpHeaders headers = new HttpHeaders();
@@ -56,7 +52,7 @@ public class PrescriptionReportController {
             headers.setContentDispositionFormData("filename", fileName);
 
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(prescriptionReportService.printPrescriptionEmergency(id, prescriptionType));
+                    .body(prescriptionReportService.printEmergencyPrescription(id));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
@@ -67,32 +63,8 @@ public class PrescriptionReportController {
         }
     }
 
-    @GetMapping("/print-eye-general-prescription")
-    public ResponseEntity<?> printGeneralEyePrescription(
-            @RequestParam("id") String id,
-            @RequestParam("prescriptionType") PrescriptionType prescriptionType) {
-        try {
-            String fileName = UUID.randomUUID().toString().concat(".pdf");
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", fileName);
-
-            return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(prescriptionReportService.printPrescriptionGeneralEye(id, prescriptionType));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound();
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in PrescriptionReportController:printGeneralEyePrescription {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-
     @GetMapping("/print-eye-prescription")
-    public ResponseEntity<?> printEyePrescription(
-            @RequestParam("id") String id,
-            @RequestParam("prescriptionType") PrescriptionType prescriptionType) {
+    public ResponseEntity<?> printEyePrescription(@RequestParam("id") String id) {
         try {
             String fileName = UUID.randomUUID().toString().concat(".pdf");
             HttpHeaders headers = new HttpHeaders();
@@ -100,7 +72,7 @@ public class PrescriptionReportController {
             headers.setContentDispositionFormData("filename", fileName);
 
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(prescriptionReportService.printPrescriptionEye(id, prescriptionType));
+                    .body(prescriptionReportService.printEyePrescription(id));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
@@ -111,10 +83,8 @@ public class PrescriptionReportController {
         }
     }
 
-    @GetMapping("/print-dental-prescription")
-    public ResponseEntity<?> printDentalPrescription(
-            @RequestParam("id") String id,
-            @RequestParam("prescriptionType") PrescriptionType prescriptionType) {
+    @GetMapping("/print-eye-prescription/spectacles")
+    public ResponseEntity<?> printEyePrescriptionSpectacles(@RequestParam("id") String id) {
         try {
             String fileName = UUID.randomUUID().toString().concat(".pdf");
             HttpHeaders headers = new HttpHeaders();
@@ -122,7 +92,27 @@ public class PrescriptionReportController {
             headers.setContentDispositionFormData("filename", fileName);
 
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(prescriptionReportService.printPrescriptionDental(id, prescriptionType));
+                .body(prescriptionReportService.printEyePrescriptionSpectacles(id));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound();
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in PrescriptionReportController:printEyePrescriptionSpectacles {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+    @GetMapping("/print-dental-prescription")
+    public ResponseEntity<?> printDentalPrescription(@RequestParam("id") String id) {
+        try {
+            String fileName = UUID.randomUUID().toString().concat(".pdf");
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.setContentDispositionFormData("filename", fileName);
+
+            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+                    .body(prescriptionReportService.printDentalPrescription(id));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
@@ -134,9 +124,7 @@ public class PrescriptionReportController {
     }
 
     @GetMapping("/print-therapy-prescription")
-    public ResponseEntity<?> printTherapyPrescription(
-            @RequestParam("id") String id,
-            @RequestParam("prescriptionType") PrescriptionType prescriptionType) {
+    public ResponseEntity<?> printTherapyPrescription(@RequestParam("id") String id) {
         try {
             String fileName = UUID.randomUUID().toString().concat(".pdf");
             HttpHeaders headers = new HttpHeaders();
@@ -144,7 +132,7 @@ public class PrescriptionReportController {
             headers.setContentDispositionFormData("filename", fileName);
 
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(prescriptionReportService.printPrescriptionTherapy(id, prescriptionType));
+                    .body(prescriptionReportService.printTherapyPrescription(id));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
