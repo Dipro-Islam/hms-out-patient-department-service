@@ -253,7 +253,7 @@ public class PrescriptionReportService {
     }
 
     public byte[] printPrescriptionEmergency(String id, PrescriptionType prescriptionType) throws Exception {
-        if(PrescriptionType.OPD_GENERAL.equals(prescriptionType)){
+        if(PrescriptionType.EMERGENCY_GENERAL.equals(prescriptionType)){
             throw new UserInformException("prescriptionType is wrong. Type must be emergency general");
         }
         InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/emergency_general_prescriptionV1.jrxml");
@@ -466,7 +466,7 @@ public class PrescriptionReportService {
     }
 
     public byte[] printPrescriptionGeneralEye(String id, PrescriptionType prescriptionType) throws Exception {
-        if(PrescriptionType.OPD_GENERAL.equals(prescriptionType)){
+        if(PrescriptionType.OPD_EYE.equals(prescriptionType)){
             throw new UserInformException("prescriptionType is wrong. Type must be opd eye");
         }
         InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_general_eye_prescriptionV1.jrxml");
@@ -737,7 +737,7 @@ public class PrescriptionReportService {
     }
 
     public byte[] printPrescriptionDental(String id, PrescriptionType prescriptionType) throws Exception {
-        if(PrescriptionType.OPD_GENERAL.equals(prescriptionType)){
+        if(PrescriptionType.OPD_DENTAL.equals(prescriptionType)){
             throw new UserInformException("prescriptionType is wrong. Type must be opd dental");
         }
         InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_dental_prescriptionV1.jrxml");
@@ -953,7 +953,7 @@ public class PrescriptionReportService {
     }
 
     public byte[] printPrescriptionTherapy(String id, PrescriptionType prescriptionType) throws Exception {
-        if(PrescriptionType.OPD_GENERAL.equals(prescriptionType)){
+        if(PrescriptionType.THERAPY.equals(prescriptionType)){
             throw new UserInformException("prescriptionType is wrong. Type must be therapy");
         }
         InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_therapy_prescriptionV1.jrxml");

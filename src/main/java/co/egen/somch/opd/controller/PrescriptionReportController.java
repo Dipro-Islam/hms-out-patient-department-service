@@ -84,7 +84,7 @@ public class PrescriptionReportController {
             return responseFactory.notFound();
         } catch (Exception e) {
             e.printStackTrace();
-            log.error("Error in PrescriptionReportController:printEyePrescription {}", e.getMessage());
+            log.error("Error in PrescriptionReportController:printGeneralEyePrescription {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
