@@ -293,7 +293,7 @@ public class AppointmentService {
       .filter(Objects::nonNull)
       .collect(Collectors.toList());
 
-    var appointmentIdList= appointmentList.stream().map(e-> e.getId()).collect(Collectors.toList());
+    /*var appointmentIdList= appointmentList.stream().map(e-> e.getId()).collect(Collectors.toList());
 
     final QPrescription qPrescription = QPrescription.prescription;
     final JPAQuery<Prescription> prescriptionJPAQuery = new JPAQuery<>(entityManager);
@@ -308,16 +308,16 @@ public class AppointmentService {
           return e.setPrescriptionId(p.getId()).setPrescriptionNcId(p.getPrescriptionNcId());
         }
         return e;
-      }).collect(Collectors.toList());
+      }).collect(Collectors.toList());*/
 
-    return new PageImpl<>(appointmentResponseListWithPrescription, pageable, query.fetchCount());
+    return new PageImpl<>(appointmentResponseList, pageable, query.fetchCount());
   }
 
 
-  public Prescription getPrescription(List<Prescription> prescriptionList,AppointmentResponse appointmentResponse){
+  /*public Prescription getPrescription(List<Prescription> prescriptionList,AppointmentResponse appointmentResponse){
     return prescriptionList.stream().filter(e-> Objects.equals(e.getId(),appointmentResponse.getPrescriptionId()))
       .findFirst().orElse(null);
-  }
+  }*/
 
 
 
