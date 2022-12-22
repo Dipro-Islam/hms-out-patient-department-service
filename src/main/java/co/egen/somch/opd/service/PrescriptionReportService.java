@@ -39,11 +39,7 @@ public class PrescriptionReportService {
     private static final DecimalFormat df = new DecimalFormat("0.00");
 
     public byte[] printPrescriptionGeneral(String id, PrescriptionType prescriptionType) throws Exception {
-        InputStream reportFile = null;
-        if (PrescriptionType.OPD_GENERAL.equals(prescriptionType))
-            reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_general_prescriptionV1.jrxml");
-        else if (PrescriptionType.EMERGENCY_GENERAL.equals(prescriptionType))
-            reportFile = this.getClass().getResourceAsStream("/reports/jrxml/emergency_general_prescriptionV1.jrxml");
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_general_prescriptionV1.jrxml");
 
         PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
         PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
@@ -189,6 +185,906 @@ public class PrescriptionReportService {
               }
               return prescriptionPastHistoryDto;
           }).collect(Collectors.toList())));
+
+        params.put("procedureList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionProcedureDtoList()));
+
+        List<String> historyList = new ArrayList<>();
+        historyList.add("Family History - " + prescriptionDto.getFamilyHistory());
+        historyList.add("Drug History - " + prescriptionDto.getDrugHistory());
+        historyList.add("Personal History - " + prescriptionDto.getPersonalHistory());
+        historyList.add("Travel History - " + prescriptionDto.getTravelHistory());
+        params.put("historyList", new JRBeanCollectionDataSource(historyList));
+
+        List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList = new ArrayList<>();
+
+        if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTreatmentDtoList())) {
+            for (PrescriptionTreatmentDto prescriptionTreatmentDto : prescriptionDto.getPrescriptionTreatmentDtoList()) {
+                String medication = "";
+                /*if (Objects.nonNull(obj.getPrescriptionTreatmentDtoList().get(0).getPackTypeEnumValue())) {
+                    medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getPackTypeEnumValue() + " ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getMedicineName())) {
+                    medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getMedicineName() + " ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getGenericName())) {
+                    medication = medication + "(" + obj.getPrescriptionMedicationDtoList().get(0).getGenericName() + ") ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getRouteName())) {
+                    medication = medication + "[" + obj.getPrescriptionMedicationDtoList().get(0).getRouteName() + "] ";
+                }
+
+                String dose = "";
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDosageName())) {
+                    dose = dose + obj.getPrescriptionDoseDtoList().get(0).getDosageName() + " ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDuration())) {
+                    dose = dose + "[" + obj.getPrescriptionDoseDtoList().get(0).getDuration() + " ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDurationUnitName())) {
+                    dose = dose + obj.getPrescriptionDoseDtoList().get(0).getDurationUnitName() + "] ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDosageQuantity())) {
+                    dose = dose + "Qty " + obj.getPrescriptionDoseDtoList().get(0).getDosageQuantity();
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getContinueIndicator()) && obj.getPrescriptionDoseDtoList().get(0).getContinueIndicator()) {
+                    dose = dose + " Continue";
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getInstructionName())) {
+                    dose = dose + " " + obj.getPrescriptionDoseDtoList().get(0).getInstructionName();
+                }*/
+
+                prescriptionTreatmentDtoList.add(prescriptionTreatmentDto);
+
+            }
+        }
+
+
+        params.put("medicinesList", new JRBeanCollectionDataSource(prescriptionTreatmentDtoList));
+
+
+        JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
+
+        return JasperExportManager.exportReportToPdf(jasperPrint);
+    }
+
+    public byte[] printPrescriptionEmergency(String id, PrescriptionType prescriptionType) throws Exception {
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/emergency_general_prescriptionV1.jrxml");
+
+        PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
+        PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
+                .patientRegId(prescriptionDto.getPatientRegId())
+                .build());
+        EmployeeDto employeeDto = registrationSupport.getEmployeeById(prescriptionDto.getPrescribedById());
+
+        //todo: need to check this method by mahadi vai
+        List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = Collections.EMPTY_LIST ;//registrationSupport.getAllEmployeeDepartmentByEmployeeId();
+        var params = new HashMap<String, Object>();
+
+        params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+        params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
+        params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+        params.put("serviceId", prescriptionDto.getPatientRegId());
+        params.put("patientName", prescriptionDto.getPatientName());
+        params.put("coName", patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
+        params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
+
+        params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
+
+        params.put("doctorName", prescriptionDto.getPrescribedByName());
+        params.put("doctorDegree1", null);
+        params.put("doctorDegree2", null);
+        params.put("doctorDegree3", null);
+
+        params.put("clinicalId", prescriptionDto.getClinicalId());
+        params.put("clinicalName", prescriptionDto.getClinicalName());
+        params.put("medicoLegalId", prescriptionDto.getMedicoLegalId());
+        params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
+        params.put("deathId", prescriptionDto.getDeathId());
+        params.put("deathName", prescriptionDto.getDeathName());
+        params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
+        params.put("policeCaseReason", prescriptionDto.getPoliceCaseReason());
+
+        var departments = employeeDepartmentProjectionList.stream()
+                .map(itm -> itm.getDepartmentName())
+                .collect(Collectors.joining(", "));
+        params.put("doctorDepartments", departments);
+
+        String disposal = "";
+        if (Objects.nonNull(prescriptionDto.getDisposalName())) {
+            disposal = disposal + capitalizeSentenceCase(prescriptionDto.getDisposalName()) + " ";
+        }
+        if (Objects.nonNull(prescriptionDto.getDisposalDuration())) {
+            disposal = disposal + prescriptionDto.getDisposalDuration() + " ";
+        }
+        if (Objects.nonNull(prescriptionDto.getDisposalDurationUnitName())) {
+            disposal = disposal + capitalizeSentenceCase(prescriptionDto.getDisposalDurationUnitName());
+        }
+        if (disposal.equals(EMPTY)) {
+            params.put("disposal", null);
+        } else {
+            params.put("disposal", disposal);
+        }
+        params.put("referredHospital", prescriptionDto.getReferredHospitalName());
+        params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
+        params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
+        params.put("noteOrExamination", capitalizeSentenceCase(prescriptionDto.getNote()));
+
+        if (Objects.nonNull(prescriptionDto.getFollowupDate())) {
+            params.put("followupDate", getStringFromDate(prescriptionDto.getFollowupDate(), "dd/MM/yyyy"));
+        } else {
+            String followupDate = null;
+            if (Objects.nonNull(prescriptionDto.getFollowupDuration())) {
+                followupDate = prescriptionDto.getFollowupDuration() + " ";
+            }
+            if (Objects.nonNull(prescriptionDto.getFollowupDurationUnitName())) {
+                followupDate = followupDate + prescriptionDto.getFollowupDurationUnitName();
+            }
+            params.put("followupDate", followupDate);
+        }
+
+        params.put("doctorChamber", "SOMCH");
+        params.put("departmentName", prescriptionDto.getDepartmentName());
+        params.put("prescriptionId", prescriptionDto.getPrescriptionNcId());
+        params.put("visitDateTime", DateUtility.getStringFromDateTime(prescriptionDto.getPrescriptionDate(), "dd/MM/yyyy hh:mm a"));
+
+        /*params.put("adviceList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAdviceDtoList().stream()
+                .map(prescriptionAdviceDto -> prescriptionAdviceDto.setAdviceName(capitalizeSentenceCase(prescriptionAdviceDto.getAdviceName())))
+          .collect(Collectors.toList())));*/
+
+        List<VitalResponse> vitalResponseList = new ArrayList<>();
+        Optional.ofNullable(getVitalFormattedText(prescriptionDto.getPrescriptionVitalDtoList()))
+                .ifPresent(itm -> {
+                    VitalResponse vitalResponse = new VitalResponse();
+                    vitalResponse.setVital(itm.get("part1").concat(itm.get("part2")));
+                    vitalResponseList.add(vitalResponse);
+                });
+        params.put("vitalList", new JRBeanCollectionDataSource(vitalResponseList));
+
+        params.put("allergyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAllergyDtoList()));
+
+        /*params.put("chiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList().stream()
+                .map(prescriptionChiefComplaintDto -> {
+                    prescriptionChiefComplaintDto.setChiefComplaint(capitalizeSentenceCase(prescriptionChiefComplaintDto.getChiefComplaint()));
+                    if (Objects.nonNull(prescriptionChiefComplaintDto.getDuration())) {
+                        prescriptionChiefComplaintDto.setDurationUnitName(prescriptionChiefComplaintDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionChiefComplaintDto.getDurationUnitName()));
+                    } else {
+                        prescriptionChiefComplaintDto.setDurationUnitName("");
+                    }
+                    return prescriptionChiefComplaintDto;
+                }).collect(Collectors.toList())));*/
+
+        params.put("chronicDiseaseList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChronicDiseaseDtoList().stream()
+                .map(prescriptionChronicDiseaseDto -> {
+                            //prescriptionChronicDiseaseDto.setChronicDiseaseName(capitalizeSentenceCase(prescriptionChronicDiseaseDto.getChronicDiseaseName()));
+                            if (Objects.nonNull(prescriptionChronicDiseaseDto.getDuration())) {
+                                prescriptionChronicDiseaseDto.setDurationUnitName(prescriptionChronicDiseaseDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionChronicDiseaseDto.getDurationUnitName()));
+                            } else {
+                                prescriptionChronicDiseaseDto.setDurationUnitName("");
+                            }
+                            return prescriptionChronicDiseaseDto;
+                        }
+                ).collect(Collectors.toList())));
+
+        params.put("diagnosisList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionDiagnosisDtoList()));
+
+        params.put("investigationPathologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+                .filter(prescriptionInvestigationDto -> (prescriptionInvestigationDto.getInvestigationFindingNote() == null) &&
+                        (prescriptionInvestigationDto.getDepartmentType().equals("Pathology")))
+                .collect(Collectors.toList())));
+
+        params.put("investigationRadiologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+                .filter(prescriptionInvestigationDto -> (prescriptionInvestigationDto.getInvestigationFindingNote() == null) &&
+                        (prescriptionInvestigationDto.getDepartmentType().equals("Radiology")))
+                .collect(Collectors.toList())));
+
+        params.put("investigationFindingsList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+                .filter(prescriptionInvestigationDto -> prescriptionInvestigationDto.getInvestigationFindingNote() != null)
+                .map(prescriptionInvestigationDto -> {
+                    prescriptionInvestigationDto.setInvestigationFindingNote(prescriptionInvestigationDto.getInvestigationName() + " " + prescriptionInvestigationDto.getInvestigationFindingNote());
+                    return prescriptionInvestigationDto;
+                }).collect(Collectors.toList())));
+
+        params.put("pastHistoryList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionPastHistoryDtoList().stream()
+                .map(prescriptionPastHistoryDto -> {
+                    //prescriptionPastHistoryDto.setPastHistory(capitalizeSentenceCase(prescriptionPastHistoryDto.getPastHistory()));
+                    if (Objects.nonNull(prescriptionPastHistoryDto.getDuration())) {
+                        prescriptionPastHistoryDto.setDurationUnitName(prescriptionPastHistoryDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionPastHistoryDto.getDurationUnitName()));
+                    } else {
+                        prescriptionPastHistoryDto.setDurationUnitName("");
+                    }
+                    return prescriptionPastHistoryDto;
+                }).collect(Collectors.toList())));
+
+        params.put("procedureList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionProcedureDtoList()));
+
+        List<String> historyList = new ArrayList<>();
+        historyList.add("Family History - " + prescriptionDto.getFamilyHistory());
+        historyList.add("Drug History - " + prescriptionDto.getDrugHistory());
+        historyList.add("Personal History - " + prescriptionDto.getPersonalHistory());
+        historyList.add("Travel History - " + prescriptionDto.getTravelHistory());
+        params.put("historyList", new JRBeanCollectionDataSource(historyList));
+
+        List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList = new ArrayList<>();
+
+        if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTreatmentDtoList())) {
+            for (PrescriptionTreatmentDto prescriptionTreatmentDto : prescriptionDto.getPrescriptionTreatmentDtoList()) {
+                String medication = "";
+                /*if (Objects.nonNull(obj.getPrescriptionTreatmentDtoList().get(0).getPackTypeEnumValue())) {
+                    medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getPackTypeEnumValue() + " ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getMedicineName())) {
+                    medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getMedicineName() + " ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getGenericName())) {
+                    medication = medication + "(" + obj.getPrescriptionMedicationDtoList().get(0).getGenericName() + ") ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getRouteName())) {
+                    medication = medication + "[" + obj.getPrescriptionMedicationDtoList().get(0).getRouteName() + "] ";
+                }
+
+                String dose = "";
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDosageName())) {
+                    dose = dose + obj.getPrescriptionDoseDtoList().get(0).getDosageName() + " ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDuration())) {
+                    dose = dose + "[" + obj.getPrescriptionDoseDtoList().get(0).getDuration() + " ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDurationUnitName())) {
+                    dose = dose + obj.getPrescriptionDoseDtoList().get(0).getDurationUnitName() + "] ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDosageQuantity())) {
+                    dose = dose + "Qty " + obj.getPrescriptionDoseDtoList().get(0).getDosageQuantity();
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getContinueIndicator()) && obj.getPrescriptionDoseDtoList().get(0).getContinueIndicator()) {
+                    dose = dose + " Continue";
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getInstructionName())) {
+                    dose = dose + " " + obj.getPrescriptionDoseDtoList().get(0).getInstructionName();
+                }*/
+
+                prescriptionTreatmentDtoList.add(prescriptionTreatmentDto);
+
+            }
+        }
+
+
+        params.put("medicinesList", new JRBeanCollectionDataSource(prescriptionTreatmentDtoList));
+
+
+        JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
+
+        return JasperExportManager.exportReportToPdf(jasperPrint);
+    }
+
+    public byte[] printPrescriptionGeneralEye(String id, PrescriptionType prescriptionType) throws Exception {
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_general_eye_prescriptionV1.jrxml");
+
+        PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
+        PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
+                .patientRegId(prescriptionDto.getPatientRegId())
+                .build());
+        EmployeeDto employeeDto = registrationSupport.getEmployeeById(prescriptionDto.getPrescribedById());
+
+        //todo: need to check this method by mahadi vai
+        List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = Collections.EMPTY_LIST ;//registrationSupport.getAllEmployeeDepartmentByEmployeeId();
+        var params = new HashMap<String, Object>();
+
+        params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+        params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
+        params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+        params.put("serviceId", prescriptionDto.getPatientRegId());
+        params.put("patientName", prescriptionDto.getPatientName());
+        params.put("coName", patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
+        params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
+
+        params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
+
+        params.put("doctorName", prescriptionDto.getPrescribedByName());
+        params.put("doctorDegree1", null);
+        params.put("doctorDegree2", null);
+        params.put("doctorDegree3", null);
+
+        params.put("clinicalId", prescriptionDto.getClinicalId());
+        params.put("clinicalName", prescriptionDto.getClinicalName());
+        params.put("medicoLegalId", prescriptionDto.getMedicoLegalId());
+        params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
+        params.put("deathId", prescriptionDto.getDeathId());
+        params.put("deathName", prescriptionDto.getDeathName());
+        params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
+        params.put("policeCaseReason", prescriptionDto.getPoliceCaseReason());
+
+        var departments = employeeDepartmentProjectionList.stream()
+                .map(itm -> itm.getDepartmentName())
+                .collect(Collectors.joining(", "));
+        params.put("doctorDepartments", departments);
+
+        String disposal = "";
+        if (Objects.nonNull(prescriptionDto.getDisposalName())) {
+            disposal = disposal + capitalizeSentenceCase(prescriptionDto.getDisposalName()) + " ";
+        }
+        if (Objects.nonNull(prescriptionDto.getDisposalDuration())) {
+            disposal = disposal + prescriptionDto.getDisposalDuration() + " ";
+        }
+        if (Objects.nonNull(prescriptionDto.getDisposalDurationUnitName())) {
+            disposal = disposal + capitalizeSentenceCase(prescriptionDto.getDisposalDurationUnitName());
+        }
+        if (disposal.equals(EMPTY)) {
+            params.put("disposal", null);
+        } else {
+            params.put("disposal", disposal);
+        }
+        params.put("referredHospital", prescriptionDto.getReferredHospitalName());
+        params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
+        params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
+        params.put("noteOrExamination", capitalizeSentenceCase(prescriptionDto.getNote()));
+
+        if (Objects.nonNull(prescriptionDto.getFollowupDate())) {
+            params.put("followupDate", getStringFromDate(prescriptionDto.getFollowupDate(), "dd/MM/yyyy"));
+        } else {
+            String followupDate = null;
+            if (Objects.nonNull(prescriptionDto.getFollowupDuration())) {
+                followupDate = prescriptionDto.getFollowupDuration() + " ";
+            }
+            if (Objects.nonNull(prescriptionDto.getFollowupDurationUnitName())) {
+                followupDate = followupDate + prescriptionDto.getFollowupDurationUnitName();
+            }
+            params.put("followupDate", followupDate);
+        }
+
+        params.put("doctorChamber", "SOMCH");
+        params.put("departmentName", prescriptionDto.getDepartmentName());
+        params.put("prescriptionId", prescriptionDto.getPrescriptionNcId());
+        params.put("visitDateTime", DateUtility.getStringFromDateTime(prescriptionDto.getPrescriptionDate(), "dd/MM/yyyy hh:mm a"));
+
+        /*params.put("adviceList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAdviceDtoList().stream()
+                .map(prescriptionAdviceDto -> prescriptionAdviceDto.setAdviceName(capitalizeSentenceCase(prescriptionAdviceDto.getAdviceName())))
+          .collect(Collectors.toList())));*/
+
+        List<VitalResponse> vitalResponseList = new ArrayList<>();
+        Optional.ofNullable(getVitalFormattedText(prescriptionDto.getPrescriptionVitalDtoList()))
+                .ifPresent(itm -> {
+                    VitalResponse vitalResponse = new VitalResponse();
+                    vitalResponse.setVital(itm.get("part1").concat(itm.get("part2")));
+                    vitalResponseList.add(vitalResponse);
+                });
+        params.put("vitalList", new JRBeanCollectionDataSource(vitalResponseList));
+
+        params.put("allergyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAllergyDtoList()));
+
+        /*params.put("chiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList().stream()
+                .map(prescriptionChiefComplaintDto -> {
+                    prescriptionChiefComplaintDto.setChiefComplaint(capitalizeSentenceCase(prescriptionChiefComplaintDto.getChiefComplaint()));
+                    if (Objects.nonNull(prescriptionChiefComplaintDto.getDuration())) {
+                        prescriptionChiefComplaintDto.setDurationUnitName(prescriptionChiefComplaintDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionChiefComplaintDto.getDurationUnitName()));
+                    } else {
+                        prescriptionChiefComplaintDto.setDurationUnitName("");
+                    }
+                    return prescriptionChiefComplaintDto;
+                }).collect(Collectors.toList())));*/
+
+        params.put("chronicDiseaseList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChronicDiseaseDtoList().stream()
+                .map(prescriptionChronicDiseaseDto -> {
+                            //prescriptionChronicDiseaseDto.setChronicDiseaseName(capitalizeSentenceCase(prescriptionChronicDiseaseDto.getChronicDiseaseName()));
+                            if (Objects.nonNull(prescriptionChronicDiseaseDto.getDuration())) {
+                                prescriptionChronicDiseaseDto.setDurationUnitName(prescriptionChronicDiseaseDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionChronicDiseaseDto.getDurationUnitName()));
+                            } else {
+                                prescriptionChronicDiseaseDto.setDurationUnitName("");
+                            }
+                            return prescriptionChronicDiseaseDto;
+                        }
+                ).collect(Collectors.toList())));
+
+        params.put("diagnosisList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionDiagnosisDtoList()));
+
+        params.put("investigationPathologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+                .filter(prescriptionInvestigationDto -> (prescriptionInvestigationDto.getInvestigationFindingNote() == null) &&
+                        (prescriptionInvestigationDto.getDepartmentType().equals("Pathology")))
+                .collect(Collectors.toList())));
+
+        params.put("investigationRadiologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+                .filter(prescriptionInvestigationDto -> (prescriptionInvestigationDto.getInvestigationFindingNote() == null) &&
+                        (prescriptionInvestigationDto.getDepartmentType().equals("Radiology")))
+                .collect(Collectors.toList())));
+
+        params.put("investigationFindingsList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+                .filter(prescriptionInvestigationDto -> prescriptionInvestigationDto.getInvestigationFindingNote() != null)
+                .map(prescriptionInvestigationDto -> {
+                    prescriptionInvestigationDto.setInvestigationFindingNote(prescriptionInvestigationDto.getInvestigationName() + " " + prescriptionInvestigationDto.getInvestigationFindingNote());
+                    return prescriptionInvestigationDto;
+                }).collect(Collectors.toList())));
+
+        params.put("pastHistoryList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionPastHistoryDtoList().stream()
+                .map(prescriptionPastHistoryDto -> {
+                    //prescriptionPastHistoryDto.setPastHistory(capitalizeSentenceCase(prescriptionPastHistoryDto.getPastHistory()));
+                    if (Objects.nonNull(prescriptionPastHistoryDto.getDuration())) {
+                        prescriptionPastHistoryDto.setDurationUnitName(prescriptionPastHistoryDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionPastHistoryDto.getDurationUnitName()));
+                    } else {
+                        prescriptionPastHistoryDto.setDurationUnitName("");
+                    }
+                    return prescriptionPastHistoryDto;
+                }).collect(Collectors.toList())));
+
+        params.put("procedureList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionProcedureDtoList()));
+
+        List<String> historyList = new ArrayList<>();
+        historyList.add("Family History - " + prescriptionDto.getFamilyHistory());
+        historyList.add("Drug History - " + prescriptionDto.getDrugHistory());
+        historyList.add("Personal History - " + prescriptionDto.getPersonalHistory());
+        historyList.add("Travel History - " + prescriptionDto.getTravelHistory());
+        params.put("historyList", new JRBeanCollectionDataSource(historyList));
+
+        List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList = new ArrayList<>();
+
+        if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTreatmentDtoList())) {
+            for (PrescriptionTreatmentDto prescriptionTreatmentDto : prescriptionDto.getPrescriptionTreatmentDtoList()) {
+                String medication = "";
+                /*if (Objects.nonNull(obj.getPrescriptionTreatmentDtoList().get(0).getPackTypeEnumValue())) {
+                    medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getPackTypeEnumValue() + " ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getMedicineName())) {
+                    medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getMedicineName() + " ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getGenericName())) {
+                    medication = medication + "(" + obj.getPrescriptionMedicationDtoList().get(0).getGenericName() + ") ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getRouteName())) {
+                    medication = medication + "[" + obj.getPrescriptionMedicationDtoList().get(0).getRouteName() + "] ";
+                }
+
+                String dose = "";
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDosageName())) {
+                    dose = dose + obj.getPrescriptionDoseDtoList().get(0).getDosageName() + " ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDuration())) {
+                    dose = dose + "[" + obj.getPrescriptionDoseDtoList().get(0).getDuration() + " ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDurationUnitName())) {
+                    dose = dose + obj.getPrescriptionDoseDtoList().get(0).getDurationUnitName() + "] ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDosageQuantity())) {
+                    dose = dose + "Qty " + obj.getPrescriptionDoseDtoList().get(0).getDosageQuantity();
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getContinueIndicator()) && obj.getPrescriptionDoseDtoList().get(0).getContinueIndicator()) {
+                    dose = dose + " Continue";
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getInstructionName())) {
+                    dose = dose + " " + obj.getPrescriptionDoseDtoList().get(0).getInstructionName();
+                }*/
+
+                prescriptionTreatmentDtoList.add(prescriptionTreatmentDto);
+
+            }
+        }
+
+
+        params.put("medicinesList", new JRBeanCollectionDataSource(prescriptionTreatmentDtoList));
+
+
+        JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
+
+        return JasperExportManager.exportReportToPdf(jasperPrint);
+    }
+
+    public byte[] printPrescriptionEye(String id, PrescriptionType prescriptionType) throws Exception {
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_eye_prescriptionV1.jrxml");
+
+        PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
+        PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
+                .patientRegId(prescriptionDto.getPatientRegId())
+                .build());
+        EmployeeDto employeeDto = registrationSupport.getEmployeeById(prescriptionDto.getPrescribedById());
+
+        //todo: need to check this method by mahadi vai
+        List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = Collections.EMPTY_LIST ;//registrationSupport.getAllEmployeeDepartmentByEmployeeId();
+        var params = new HashMap<String, Object>();
+
+        params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+        params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
+        params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+        params.put("serviceId", prescriptionDto.getPatientRegId());
+        params.put("patientName", prescriptionDto.getPatientName());
+        params.put("coName", patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
+        params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
+
+        params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
+
+        params.put("doctorName", prescriptionDto.getPrescribedByName());
+        params.put("doctorDegree1", null);
+        params.put("doctorDegree2", null);
+        params.put("doctorDegree3", null);
+
+        params.put("clinicalId", prescriptionDto.getClinicalId());
+        params.put("clinicalName", prescriptionDto.getClinicalName());
+        params.put("medicoLegalId", prescriptionDto.getMedicoLegalId());
+        params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
+        params.put("deathId", prescriptionDto.getDeathId());
+        params.put("deathName", prescriptionDto.getDeathName());
+        params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
+        params.put("policeCaseReason", prescriptionDto.getPoliceCaseReason());
+
+        var departments = employeeDepartmentProjectionList.stream()
+                .map(itm -> itm.getDepartmentName())
+                .collect(Collectors.joining(", "));
+        params.put("doctorDepartments", departments);
+
+        params.put("doctorChamber", "SOMCH");
+        params.put("departmentName", prescriptionDto.getDepartmentName());
+        params.put("prescriptionId", prescriptionDto.getPrescriptionNcId());
+        params.put("visitDateTime", DateUtility.getStringFromDateTime(prescriptionDto.getPrescriptionDate(), "dd/MM/yyyy hh:mm a"));
+
+        params.put("prescriptionEyeDto", prescriptionDto.getPrescriptionEyeDto());
+
+        JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
+
+        return JasperExportManager.exportReportToPdf(jasperPrint);
+    }
+
+    public byte[] printPrescriptionDental(String id, PrescriptionType prescriptionType) throws Exception {
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_dental_prescriptionV1.jrxml");
+
+        PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
+        PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
+                .patientRegId(prescriptionDto.getPatientRegId())
+                .build());
+        EmployeeDto employeeDto = registrationSupport.getEmployeeById(prescriptionDto.getPrescribedById());
+
+        //todo: need to check this method by mahadi vai
+        List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = Collections.EMPTY_LIST ;//registrationSupport.getAllEmployeeDepartmentByEmployeeId();
+        var params = new HashMap<String, Object>();
+
+        params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+        params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
+        params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+        params.put("serviceId", prescriptionDto.getPatientRegId());
+        params.put("patientName", prescriptionDto.getPatientName());
+        params.put("coName", patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
+        params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
+
+        params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
+
+        params.put("doctorName", prescriptionDto.getPrescribedByName());
+        params.put("doctorDegree1", null);
+        params.put("doctorDegree2", null);
+        params.put("doctorDegree3", null);
+
+        params.put("clinicalId", prescriptionDto.getClinicalId());
+        params.put("clinicalName", prescriptionDto.getClinicalName());
+        params.put("medicoLegalId", prescriptionDto.getMedicoLegalId());
+        params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
+        params.put("deathId", prescriptionDto.getDeathId());
+        params.put("deathName", prescriptionDto.getDeathName());
+        params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
+        params.put("policeCaseReason", prescriptionDto.getPoliceCaseReason());
+
+        var departments = employeeDepartmentProjectionList.stream()
+                .map(itm -> itm.getDepartmentName())
+                .collect(Collectors.joining(", "));
+        params.put("doctorDepartments", departments);
+
+        String disposal = "";
+        if (Objects.nonNull(prescriptionDto.getDisposalName())) {
+            disposal = disposal + capitalizeSentenceCase(prescriptionDto.getDisposalName()) + " ";
+        }
+        if (Objects.nonNull(prescriptionDto.getDisposalDuration())) {
+            disposal = disposal + prescriptionDto.getDisposalDuration() + " ";
+        }
+        if (Objects.nonNull(prescriptionDto.getDisposalDurationUnitName())) {
+            disposal = disposal + capitalizeSentenceCase(prescriptionDto.getDisposalDurationUnitName());
+        }
+        if (disposal.equals(EMPTY)) {
+            params.put("disposal", null);
+        } else {
+            params.put("disposal", disposal);
+        }
+        params.put("referredHospital", prescriptionDto.getReferredHospitalName());
+        params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
+        params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
+        params.put("noteOrExamination", capitalizeSentenceCase(prescriptionDto.getNote()));
+
+        if (Objects.nonNull(prescriptionDto.getFollowupDate())) {
+            params.put("followupDate", getStringFromDate(prescriptionDto.getFollowupDate(), "dd/MM/yyyy"));
+        } else {
+            String followupDate = null;
+            if (Objects.nonNull(prescriptionDto.getFollowupDuration())) {
+                followupDate = prescriptionDto.getFollowupDuration() + " ";
+            }
+            if (Objects.nonNull(prescriptionDto.getFollowupDurationUnitName())) {
+                followupDate = followupDate + prescriptionDto.getFollowupDurationUnitName();
+            }
+            params.put("followupDate", followupDate);
+        }
+
+        params.put("doctorChamber", "SOMCH");
+        params.put("departmentName", prescriptionDto.getDepartmentName());
+        params.put("prescriptionId", prescriptionDto.getPrescriptionNcId());
+        params.put("visitDateTime", DateUtility.getStringFromDateTime(prescriptionDto.getPrescriptionDate(), "dd/MM/yyyy hh:mm a"));
+
+        params.put("dentalFindingsList", prescriptionDto.getPrescriptionDentalFindingDtoList());
+        params.put("dentalTreatmentList", prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList());
+
+        /*params.put("adviceList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAdviceDtoList().stream()
+                .map(prescriptionAdviceDto -> prescriptionAdviceDto.setAdviceName(capitalizeSentenceCase(prescriptionAdviceDto.getAdviceName())))
+          .collect(Collectors.toList())));*/
+
+        List<VitalResponse> vitalResponseList = new ArrayList<>();
+        Optional.ofNullable(getVitalFormattedText(prescriptionDto.getPrescriptionVitalDtoList()))
+                .ifPresent(itm -> {
+                    VitalResponse vitalResponse = new VitalResponse();
+                    vitalResponse.setVital(itm.get("part1").concat(itm.get("part2")));
+                    vitalResponseList.add(vitalResponse);
+                });
+        params.put("vitalList", new JRBeanCollectionDataSource(vitalResponseList));
+
+        params.put("allergyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAllergyDtoList()));
+
+        /*params.put("chiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList().stream()
+                .map(prescriptionChiefComplaintDto -> {
+                    prescriptionChiefComplaintDto.setChiefComplaint(capitalizeSentenceCase(prescriptionChiefComplaintDto.getChiefComplaint()));
+                    if (Objects.nonNull(prescriptionChiefComplaintDto.getDuration())) {
+                        prescriptionChiefComplaintDto.setDurationUnitName(prescriptionChiefComplaintDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionChiefComplaintDto.getDurationUnitName()));
+                    } else {
+                        prescriptionChiefComplaintDto.setDurationUnitName("");
+                    }
+                    return prescriptionChiefComplaintDto;
+                }).collect(Collectors.toList())));*/
+
+        params.put("chronicDiseaseList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChronicDiseaseDtoList().stream()
+                .map(prescriptionChronicDiseaseDto -> {
+                            //prescriptionChronicDiseaseDto.setChronicDiseaseName(capitalizeSentenceCase(prescriptionChronicDiseaseDto.getChronicDiseaseName()));
+                            if (Objects.nonNull(prescriptionChronicDiseaseDto.getDuration())) {
+                                prescriptionChronicDiseaseDto.setDurationUnitName(prescriptionChronicDiseaseDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionChronicDiseaseDto.getDurationUnitName()));
+                            } else {
+                                prescriptionChronicDiseaseDto.setDurationUnitName("");
+                            }
+                            return prescriptionChronicDiseaseDto;
+                        }
+                ).collect(Collectors.toList())));
+
+        params.put("diagnosisList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionDiagnosisDtoList()));
+
+        params.put("investigationPathologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+                .filter(prescriptionInvestigationDto -> (prescriptionInvestigationDto.getInvestigationFindingNote() == null) &&
+                        (prescriptionInvestigationDto.getDepartmentType().equals("Pathology")))
+                .collect(Collectors.toList())));
+
+        params.put("investigationRadiologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+                .filter(prescriptionInvestigationDto -> (prescriptionInvestigationDto.getInvestigationFindingNote() == null) &&
+                        (prescriptionInvestigationDto.getDepartmentType().equals("Radiology")))
+                .collect(Collectors.toList())));
+
+        params.put("investigationFindingsList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+                .filter(prescriptionInvestigationDto -> prescriptionInvestigationDto.getInvestigationFindingNote() != null)
+                .map(prescriptionInvestigationDto -> {
+                    prescriptionInvestigationDto.setInvestigationFindingNote(prescriptionInvestigationDto.getInvestigationName() + " " + prescriptionInvestigationDto.getInvestigationFindingNote());
+                    return prescriptionInvestigationDto;
+                }).collect(Collectors.toList())));
+
+        params.put("pastHistoryList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionPastHistoryDtoList().stream()
+                .map(prescriptionPastHistoryDto -> {
+                    //prescriptionPastHistoryDto.setPastHistory(capitalizeSentenceCase(prescriptionPastHistoryDto.getPastHistory()));
+                    if (Objects.nonNull(prescriptionPastHistoryDto.getDuration())) {
+                        prescriptionPastHistoryDto.setDurationUnitName(prescriptionPastHistoryDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionPastHistoryDto.getDurationUnitName()));
+                    } else {
+                        prescriptionPastHistoryDto.setDurationUnitName("");
+                    }
+                    return prescriptionPastHistoryDto;
+                }).collect(Collectors.toList())));
+
+        params.put("procedureList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionProcedureDtoList()));
+
+        List<String> historyList = new ArrayList<>();
+        historyList.add("Family History - " + prescriptionDto.getFamilyHistory());
+        historyList.add("Drug History - " + prescriptionDto.getDrugHistory());
+        historyList.add("Personal History - " + prescriptionDto.getPersonalHistory());
+        historyList.add("Travel History - " + prescriptionDto.getTravelHistory());
+        params.put("historyList", new JRBeanCollectionDataSource(historyList));
+
+        List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList = new ArrayList<>();
+
+        if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTreatmentDtoList())) {
+            for (PrescriptionTreatmentDto prescriptionTreatmentDto : prescriptionDto.getPrescriptionTreatmentDtoList()) {
+                String medication = "";
+                /*if (Objects.nonNull(obj.getPrescriptionTreatmentDtoList().get(0).getPackTypeEnumValue())) {
+                    medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getPackTypeEnumValue() + " ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getMedicineName())) {
+                    medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getMedicineName() + " ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getGenericName())) {
+                    medication = medication + "(" + obj.getPrescriptionMedicationDtoList().get(0).getGenericName() + ") ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getRouteName())) {
+                    medication = medication + "[" + obj.getPrescriptionMedicationDtoList().get(0).getRouteName() + "] ";
+                }
+
+                String dose = "";
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDosageName())) {
+                    dose = dose + obj.getPrescriptionDoseDtoList().get(0).getDosageName() + " ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDuration())) {
+                    dose = dose + "[" + obj.getPrescriptionDoseDtoList().get(0).getDuration() + " ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDurationUnitName())) {
+                    dose = dose + obj.getPrescriptionDoseDtoList().get(0).getDurationUnitName() + "] ";
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDosageQuantity())) {
+                    dose = dose + "Qty " + obj.getPrescriptionDoseDtoList().get(0).getDosageQuantity();
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getContinueIndicator()) && obj.getPrescriptionDoseDtoList().get(0).getContinueIndicator()) {
+                    dose = dose + " Continue";
+                }
+                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getInstructionName())) {
+                    dose = dose + " " + obj.getPrescriptionDoseDtoList().get(0).getInstructionName();
+                }*/
+
+                prescriptionTreatmentDtoList.add(prescriptionTreatmentDto);
+
+            }
+        }
+
+
+        params.put("medicinesList", new JRBeanCollectionDataSource(prescriptionTreatmentDtoList));
+
+
+        JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
+
+        return JasperExportManager.exportReportToPdf(jasperPrint);
+    }
+
+    public byte[] printPrescriptionTherapy(String id, PrescriptionType prescriptionType) throws Exception {
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_therapy_prescriptionV1.jrxml");
+
+        PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
+        PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
+                .patientRegId(prescriptionDto.getPatientRegId())
+                .build());
+        EmployeeDto employeeDto = registrationSupport.getEmployeeById(prescriptionDto.getPrescribedById());
+
+        //todo: need to check this method by mahadi vai
+        List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = Collections.EMPTY_LIST ;//registrationSupport.getAllEmployeeDepartmentByEmployeeId();
+        var params = new HashMap<String, Object>();
+
+        params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+        params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
+        params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+        params.put("serviceId", prescriptionDto.getPatientRegId());
+        params.put("patientName", prescriptionDto.getPatientName());
+        params.put("coName", patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
+        params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
+
+        params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
+
+        params.put("doctorName", prescriptionDto.getPrescribedByName());
+        params.put("doctorDegree1", null);
+        params.put("doctorDegree2", null);
+        params.put("doctorDegree3", null);
+
+        params.put("clinicalId", prescriptionDto.getClinicalId());
+        params.put("clinicalName", prescriptionDto.getClinicalName());
+        params.put("medicoLegalId", prescriptionDto.getMedicoLegalId());
+        params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
+        params.put("deathId", prescriptionDto.getDeathId());
+        params.put("deathName", prescriptionDto.getDeathName());
+        params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
+        params.put("policeCaseReason", prescriptionDto.getPoliceCaseReason());
+
+        var departments = employeeDepartmentProjectionList.stream()
+                .map(itm -> itm.getDepartmentName())
+                .collect(Collectors.joining(", "));
+        params.put("doctorDepartments", departments);
+
+        String disposal = "";
+        if (Objects.nonNull(prescriptionDto.getDisposalName())) {
+            disposal = disposal + capitalizeSentenceCase(prescriptionDto.getDisposalName()) + " ";
+        }
+        if (Objects.nonNull(prescriptionDto.getDisposalDuration())) {
+            disposal = disposal + prescriptionDto.getDisposalDuration() + " ";
+        }
+        if (Objects.nonNull(prescriptionDto.getDisposalDurationUnitName())) {
+            disposal = disposal + capitalizeSentenceCase(prescriptionDto.getDisposalDurationUnitName());
+        }
+        if (disposal.equals(EMPTY)) {
+            params.put("disposal", null);
+        } else {
+            params.put("disposal", disposal);
+        }
+        params.put("referredHospital", prescriptionDto.getReferredHospitalName());
+        params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
+        params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
+        params.put("noteOrExamination", capitalizeSentenceCase(prescriptionDto.getNote()));
+
+        if (Objects.nonNull(prescriptionDto.getFollowupDate())) {
+            params.put("followupDate", getStringFromDate(prescriptionDto.getFollowupDate(), "dd/MM/yyyy"));
+        } else {
+            String followupDate = null;
+            if (Objects.nonNull(prescriptionDto.getFollowupDuration())) {
+                followupDate = prescriptionDto.getFollowupDuration() + " ";
+            }
+            if (Objects.nonNull(prescriptionDto.getFollowupDurationUnitName())) {
+                followupDate = followupDate + prescriptionDto.getFollowupDurationUnitName();
+            }
+            params.put("followupDate", followupDate);
+        }
+
+        params.put("doctorChamber", "SOMCH");
+        params.put("departmentName", prescriptionDto.getDepartmentName());
+        params.put("prescriptionId", prescriptionDto.getPrescriptionNcId());
+        params.put("visitDateTime", DateUtility.getStringFromDateTime(prescriptionDto.getPrescriptionDate(), "dd/MM/yyyy hh:mm a"));
+
+        params.put("therapyDtoList", prescriptionDto.getPrescriptionTherapyDtoList() );
+
+        /*params.put("adviceList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAdviceDtoList().stream()
+                .map(prescriptionAdviceDto -> prescriptionAdviceDto.setAdviceName(capitalizeSentenceCase(prescriptionAdviceDto.getAdviceName())))
+          .collect(Collectors.toList())));*/
+
+        List<VitalResponse> vitalResponseList = new ArrayList<>();
+        Optional.ofNullable(getVitalFormattedText(prescriptionDto.getPrescriptionVitalDtoList()))
+                .ifPresent(itm -> {
+                    VitalResponse vitalResponse = new VitalResponse();
+                    vitalResponse.setVital(itm.get("part1").concat(itm.get("part2")));
+                    vitalResponseList.add(vitalResponse);
+                });
+        params.put("vitalList", new JRBeanCollectionDataSource(vitalResponseList));
+
+        params.put("allergyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAllergyDtoList()));
+
+        /*params.put("chiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList().stream()
+                .map(prescriptionChiefComplaintDto -> {
+                    prescriptionChiefComplaintDto.setChiefComplaint(capitalizeSentenceCase(prescriptionChiefComplaintDto.getChiefComplaint()));
+                    if (Objects.nonNull(prescriptionChiefComplaintDto.getDuration())) {
+                        prescriptionChiefComplaintDto.setDurationUnitName(prescriptionChiefComplaintDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionChiefComplaintDto.getDurationUnitName()));
+                    } else {
+                        prescriptionChiefComplaintDto.setDurationUnitName("");
+                    }
+                    return prescriptionChiefComplaintDto;
+                }).collect(Collectors.toList())));*/
+
+        params.put("chronicDiseaseList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChronicDiseaseDtoList().stream()
+                .map(prescriptionChronicDiseaseDto -> {
+                            //prescriptionChronicDiseaseDto.setChronicDiseaseName(capitalizeSentenceCase(prescriptionChronicDiseaseDto.getChronicDiseaseName()));
+                            if (Objects.nonNull(prescriptionChronicDiseaseDto.getDuration())) {
+                                prescriptionChronicDiseaseDto.setDurationUnitName(prescriptionChronicDiseaseDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionChronicDiseaseDto.getDurationUnitName()));
+                            } else {
+                                prescriptionChronicDiseaseDto.setDurationUnitName("");
+                            }
+                            return prescriptionChronicDiseaseDto;
+                        }
+                ).collect(Collectors.toList())));
+
+        params.put("diagnosisList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionDiagnosisDtoList()));
+
+        params.put("investigationPathologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+                .filter(prescriptionInvestigationDto -> (prescriptionInvestigationDto.getInvestigationFindingNote() == null) &&
+                        (prescriptionInvestigationDto.getDepartmentType().equals("Pathology")))
+                .collect(Collectors.toList())));
+
+        params.put("investigationRadiologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+                .filter(prescriptionInvestigationDto -> (prescriptionInvestigationDto.getInvestigationFindingNote() == null) &&
+                        (prescriptionInvestigationDto.getDepartmentType().equals("Radiology")))
+                .collect(Collectors.toList())));
+
+        params.put("investigationFindingsList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+                .filter(prescriptionInvestigationDto -> prescriptionInvestigationDto.getInvestigationFindingNote() != null)
+                .map(prescriptionInvestigationDto -> {
+                    prescriptionInvestigationDto.setInvestigationFindingNote(prescriptionInvestigationDto.getInvestigationName() + " " + prescriptionInvestigationDto.getInvestigationFindingNote());
+                    return prescriptionInvestigationDto;
+                }).collect(Collectors.toList())));
+
+        params.put("pastHistoryList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionPastHistoryDtoList().stream()
+                .map(prescriptionPastHistoryDto -> {
+                    //prescriptionPastHistoryDto.setPastHistory(capitalizeSentenceCase(prescriptionPastHistoryDto.getPastHistory()));
+                    if (Objects.nonNull(prescriptionPastHistoryDto.getDuration())) {
+                        prescriptionPastHistoryDto.setDurationUnitName(prescriptionPastHistoryDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionPastHistoryDto.getDurationUnitName()));
+                    } else {
+                        prescriptionPastHistoryDto.setDurationUnitName("");
+                    }
+                    return prescriptionPastHistoryDto;
+                }).collect(Collectors.toList())));
 
         params.put("procedureList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionProcedureDtoList()));
 
