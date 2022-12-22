@@ -5,6 +5,7 @@ import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.opd_service.HeightType;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.proxy.registration_service.dto.EmployeeDepartmentProjection;
@@ -39,6 +40,9 @@ public class PrescriptionReportService {
     private static final DecimalFormat df = new DecimalFormat("0.00");
 
     public byte[] printPrescriptionGeneral(String id, PrescriptionType prescriptionType) throws Exception {
+        if(PrescriptionType.OPD_GENERAL.equals(prescriptionType)){
+            throw new UserInformException("prescriptionType is wrong. Type must be opd general");
+        }
         InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_general_prescriptionV1.jrxml");
 
         PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
@@ -249,6 +253,9 @@ public class PrescriptionReportService {
     }
 
     public byte[] printPrescriptionEmergency(String id, PrescriptionType prescriptionType) throws Exception {
+        if(PrescriptionType.EMERGENCY_GENERAL.equals(prescriptionType)){
+            throw new UserInformException("prescriptionType is wrong. Type must be emergency general");
+        }
         InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/emergency_general_prescriptionV1.jrxml");
 
         PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
@@ -459,6 +466,9 @@ public class PrescriptionReportService {
     }
 
     public byte[] printPrescriptionGeneralEye(String id, PrescriptionType prescriptionType) throws Exception {
+        if(PrescriptionType.OPD_EYE.equals(prescriptionType)){
+            throw new UserInformException("prescriptionType is wrong. Type must be opd eye");
+        }
         InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_general_eye_prescriptionV1.jrxml");
 
         PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
@@ -669,6 +679,9 @@ public class PrescriptionReportService {
     }
 
     public byte[] printPrescriptionEye(String id, PrescriptionType prescriptionType) throws Exception {
+        if(PrescriptionType.OPD_GENERAL.equals(prescriptionType)){
+            throw new UserInformException("prescriptionType is wrong. Type must be opd eye");
+        }
         InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_eye_prescriptionV1.jrxml");
 
         PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
@@ -724,6 +737,9 @@ public class PrescriptionReportService {
     }
 
     public byte[] printPrescriptionDental(String id, PrescriptionType prescriptionType) throws Exception {
+        if(PrescriptionType.OPD_DENTAL.equals(prescriptionType)){
+            throw new UserInformException("prescriptionType is wrong. Type must be opd dental");
+        }
         InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_dental_prescriptionV1.jrxml");
 
         PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
@@ -937,6 +953,9 @@ public class PrescriptionReportService {
     }
 
     public byte[] printPrescriptionTherapy(String id, PrescriptionType prescriptionType) throws Exception {
+        if(PrescriptionType.THERAPY.equals(prescriptionType)){
+            throw new UserInformException("prescriptionType is wrong. Type must be therapy");
+        }
         InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_therapy_prescriptionV1.jrxml");
 
         PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
