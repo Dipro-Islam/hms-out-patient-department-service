@@ -107,9 +107,4 @@ public class AppointmentResponse {
     private String permanentAddressUpazila;
     private String permanentAddress;
 
-
-    private String prescriptionId;
-    private String prescriptionNcId;
-
-
 }

@@ -28,16 +28,7 @@ public class PrescriptionTherapyController {
   private final ApiResponseEntityFactory responseFactory;
   private final PrescriptionTherapyService prescriptionTherapyService;
 
-  @PostMapping()
-  public ResponseEntity<ApiResponse<List<PrescriptionTherapyDto>>> save(
-    @RequestBody List<PrescriptionTherapyDto> prescriptionTherapyDtoList) {
-    try {
-      return responseFactory.getResponse(prescriptionTherapyService.saveList( prescriptionTherapyDtoList));
-    } catch (Exception e) {
-      log.error("Error in getting all prescription vital {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
-  }
+
 
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<PrescriptionTherapyDto>>> searchPrescriptionTherapy(

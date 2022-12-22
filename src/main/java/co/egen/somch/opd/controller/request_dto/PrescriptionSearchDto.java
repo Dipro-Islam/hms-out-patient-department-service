@@ -65,9 +65,13 @@ public class PrescriptionSearchDto extends SearchDto {
   @Enumerated(EnumType.STRING)
   private PrescriptionType prescriptionTypeKey;
   private String prescriptionTypeValue;
+
   @Enumerated(EnumType.STRING)
   private List<PrescriptionType> prescriptionTypeKeyList;
   private List<String> prescriptionTypeValueList;
+
+
+
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
