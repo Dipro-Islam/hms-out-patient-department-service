@@ -4,9 +4,11 @@ import co.egen.somch.common.dto.opd_service.*;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.opd_service.HeightType;
+import co.egen.somch.common.enums.opd_service.OpdLookupEnum;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.utill.DateUtility;
+import co.egen.somch.opd.controller.request_dto.OpdLookupDetailSearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.proxy.registration_service.dto.EmployeeDepartmentProjection;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
@@ -17,6 +19,7 @@ import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
@@ -37,6 +40,7 @@ public class PrescriptionReportService {
     private final ReportResourceService reportResourceService;
     private final PrescriptionService prescriptionService;
     private final RegistrationSupport registrationSupport;
+    private final OpdLookupDetailService opdLookupDetailService;
     private static final DecimalFormat df = new DecimalFormat("0.00");
 
     public byte[] printGeneralPrescription(String id) throws Exception {
@@ -720,6 +724,24 @@ public class PrescriptionReportService {
 
         params.put("prescriptionEyeDto", prescriptionDto.getPrescriptionEyeDto());
 
+        params.put("rightSphDv",prescriptionDto.getPrescriptionEyeDto().getRightSphDv());
+        params.put("rightSphNv",prescriptionDto.getPrescriptionEyeDto().getRightSphNv());
+        params.put("rightCylDv",prescriptionDto.getPrescriptionEyeDto().getRightCylDv());
+        params.put("rightCylNv",prescriptionDto.getPrescriptionEyeDto().getRightCylNv());
+        params.put("rightAxisDv",prescriptionDto.getPrescriptionEyeDto().getRightAxisDv());
+        params.put("rightAxisNv",prescriptionDto.getPrescriptionEyeDto().getRightAxisNv());
+        params.put("rightVaDv",prescriptionDto.getPrescriptionEyeDto().getRightVaDv());
+        params.put("rightVaNv",prescriptionDto.getPrescriptionEyeDto().getRightVaNv());
+
+        params.put("leftSphDv",prescriptionDto.getPrescriptionEyeDto().getLeftSphDv());
+        params.put("leftSphNv",prescriptionDto.getPrescriptionEyeDto().getLeftSphNv());
+        params.put("leftCylDv",prescriptionDto.getPrescriptionEyeDto().getLeftCylDv());
+        params.put("leftCylNv",prescriptionDto.getPrescriptionEyeDto().getLeftCylNv());
+        params.put("leftAxisDv",prescriptionDto.getPrescriptionEyeDto().getLeftAxisDv());
+        params.put("leftAxisNv",prescriptionDto.getPrescriptionEyeDto().getLeftAxisNv());
+        params.put("leftVaDv",prescriptionDto.getPrescriptionEyeDto().getLeftVaDv());
+        params.put("leftVaNv",prescriptionDto.getPrescriptionEyeDto().getLeftVaNv());
+
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
 
@@ -808,6 +830,20 @@ public class PrescriptionReportService {
 
         params.put("dentalFindingsList", prescriptionDto.getPrescriptionDentalFindingDtoList());
         params.put("dentalTreatmentList", prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList());
+
+        // teeth 52
+        List<OpdLookupEnum> lookupEnumKeyList = new ArrayList<>();
+        lookupEnumKeyList.add(OpdLookupEnum.TOOTH);
+        Page<OpdLookupDetailDto> opdLookupDetailDtoPage = opdLookupDetailService.getAllLookupDetail(OpdLookupDetailSearchDto.builder()
+                .lookupEnumKeyList(lookupEnumKeyList)
+                .build());
+        List<String> teethNameList = opdLookupDetailDtoPage.stream().map(opdLookupDetailDto -> opdLookupDetailDto.getName()).collect(Collectors.toList());
+        for(String teethName: teethNameList){
+            params.put(teethName, false);
+        }
+        for(PrescriptionDentalTreatmentPlanDto dto: prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList()) {
+            params.put(dto.getTeethName(), dto.getTreat().booleanValue());
+        }
 
         /*params.put("adviceList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAdviceDtoList().stream()
                 .map(prescriptionAdviceDto -> prescriptionAdviceDto.setAdviceName(capitalizeSentenceCase(prescriptionAdviceDto.getAdviceName())))
