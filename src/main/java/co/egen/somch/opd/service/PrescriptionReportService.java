@@ -460,7 +460,7 @@ public class PrescriptionReportService {
         return JasperExportManager.exportReportToPdf(jasperPrint);
     }
 
-    public byte[] printEyePrescriptionSpectacles(String id) throws Exception {
+    public byte[] printEyePrescription(String id) throws Exception {
 
         InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/eye_prescriptionPart2V1.jrxml");
 
@@ -671,7 +671,7 @@ public class PrescriptionReportService {
         return JasperExportManager.exportReportToPdf(jasperPrint);
     }
 
-    public byte[] printEyePrescription(String id) throws Exception {
+    public byte[] printEyePrescriptionSpectacles(String id) throws Exception {
 
         InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/eye_prescriptionPart1V1.jrxml");
 
