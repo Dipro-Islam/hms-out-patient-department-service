@@ -39,10 +39,8 @@ public class PrescriptionReportService {
     private final RegistrationSupport registrationSupport;
     private static final DecimalFormat df = new DecimalFormat("0.00");
 
-    public byte[] printPrescriptionGeneral(String id, PrescriptionType prescriptionType) throws Exception {
-        if(PrescriptionType.OPD_GENERAL.equals(prescriptionType)){
-            throw new UserInformException("prescriptionType is wrong. Type must be opd general");
-        }
+    public byte[] printGeneralPrescription(String id) throws Exception {
+
         InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_general_prescriptionV1.jrxml");
 
         PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
@@ -58,13 +56,13 @@ public class PrescriptionReportService {
         params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
         params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
         params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+        params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
+
         params.put("serviceId", prescriptionDto.getPatientRegId());
         params.put("patientName", prescriptionDto.getPatientName());
         params.put("coName", patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
         params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
-
         params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
-
         params.put("doctorName", prescriptionDto.getPrescribedByName());
         params.put("doctorDegree1", null);
         params.put("doctorDegree2", null);
@@ -252,17 +250,14 @@ public class PrescriptionReportService {
         return JasperExportManager.exportReportToPdf(jasperPrint);
     }
 
-    public byte[] printPrescriptionEmergency(String id, PrescriptionType prescriptionType) throws Exception {
-        if(PrescriptionType.EMERGENCY_GENERAL.equals(prescriptionType)){
-            throw new UserInformException("prescriptionType is wrong. Type must be emergency general");
-        }
+    public byte[] printEmergencyPrescription(String id) throws Exception {
+
         InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/emergency_general_prescriptionV1.jrxml");
 
         PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
         PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
                 .patientRegId(prescriptionDto.getPatientRegId())
                 .build());
-        EmployeeDto employeeDto = registrationSupport.getEmployeeById(prescriptionDto.getPrescribedById());
 
         //todo: need to check this method by mahadi vai
         List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = Collections.EMPTY_LIST ;//registrationSupport.getAllEmployeeDepartmentByEmployeeId();
@@ -465,11 +460,9 @@ public class PrescriptionReportService {
         return JasperExportManager.exportReportToPdf(jasperPrint);
     }
 
-    public byte[] printPrescriptionGeneralEye(String id, PrescriptionType prescriptionType) throws Exception {
-        if(PrescriptionType.OPD_EYE.equals(prescriptionType)){
-            throw new UserInformException("prescriptionType is wrong. Type must be opd eye");
-        }
-        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_general_eye_prescriptionV1.jrxml");
+    public byte[] printEyePrescriptionSpectacles(String id) throws Exception {
+
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/eye_prescriptionPart2V1.jrxml");
 
         PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
         PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
@@ -678,17 +671,14 @@ public class PrescriptionReportService {
         return JasperExportManager.exportReportToPdf(jasperPrint);
     }
 
-    public byte[] printPrescriptionEye(String id, PrescriptionType prescriptionType) throws Exception {
-        if(PrescriptionType.OPD_GENERAL.equals(prescriptionType)){
-            throw new UserInformException("prescriptionType is wrong. Type must be opd eye");
-        }
-        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_eye_prescriptionV1.jrxml");
+    public byte[] printEyePrescription(String id) throws Exception {
+
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/eye_prescriptionPart1V1.jrxml");
 
         PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
         PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
                 .patientRegId(prescriptionDto.getPatientRegId())
                 .build());
-        EmployeeDto employeeDto = registrationSupport.getEmployeeById(prescriptionDto.getPrescribedById());
 
         //todo: need to check this method by mahadi vai
         List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = Collections.EMPTY_LIST ;//registrationSupport.getAllEmployeeDepartmentByEmployeeId();
@@ -736,17 +726,14 @@ public class PrescriptionReportService {
         return JasperExportManager.exportReportToPdf(jasperPrint);
     }
 
-    public byte[] printPrescriptionDental(String id, PrescriptionType prescriptionType) throws Exception {
-        if(PrescriptionType.OPD_DENTAL.equals(prescriptionType)){
-            throw new UserInformException("prescriptionType is wrong. Type must be opd dental");
-        }
-        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_dental_prescriptionV1.jrxml");
+    public byte[] printDentalPrescription(String id) throws Exception {
+
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/dental_prescriptionV1.jrxml");
 
         PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
         PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
                 .patientRegId(prescriptionDto.getPatientRegId())
                 .build());
-        EmployeeDto employeeDto = registrationSupport.getEmployeeById(prescriptionDto.getPrescribedById());
 
         //todo: need to check this method by mahadi vai
         List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = Collections.EMPTY_LIST ;//registrationSupport.getAllEmployeeDepartmentByEmployeeId();
@@ -952,17 +939,14 @@ public class PrescriptionReportService {
         return JasperExportManager.exportReportToPdf(jasperPrint);
     }
 
-    public byte[] printPrescriptionTherapy(String id, PrescriptionType prescriptionType) throws Exception {
-        if(PrescriptionType.THERAPY.equals(prescriptionType)){
-            throw new UserInformException("prescriptionType is wrong. Type must be therapy");
-        }
-        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_therapy_prescriptionV1.jrxml");
+    public byte[] printTherapyPrescription(String id) throws Exception {
+
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/therapy_prescriptionV1.jrxml");
 
         PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
         PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
                 .patientRegId(prescriptionDto.getPatientRegId())
                 .build());
-        EmployeeDto employeeDto = registrationSupport.getEmployeeById(prescriptionDto.getPrescribedById());
 
         //todo: need to check this method by mahadi vai
         List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = Collections.EMPTY_LIST ;//registrationSupport.getAllEmployeeDepartmentByEmployeeId();
