@@ -10,6 +10,7 @@ import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.controller.request_dto.OpdLookupDetailSearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
+import co.egen.somch.opd.dto.report.OphthalmologyExaminationReportDto;
 import co.egen.somch.opd.proxy.registration_service.dto.EmployeeDepartmentProjection;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
@@ -458,6 +459,7 @@ public class PrescriptionReportService {
         params.put("medicinesList", new JRBeanCollectionDataSource(prescriptionTreatmentDtoList));
 
 
+
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
 
@@ -668,6 +670,10 @@ public class PrescriptionReportService {
 
         params.put("medicinesList", new JRBeanCollectionDataSource(prescriptionTreatmentDtoList));
 
+        params.put("rightOphthalmologyDtoList", new JRBeanCollectionDataSource(getRightOphthalmologyExamination(
+                prescriptionDto.getPrescriptionEyeDto())));
+        params.put("leftOphthalmologyDtoList", new JRBeanCollectionDataSource(getLeftOphthalmologyExamination(
+                prescriptionDto.getPrescriptionEyeDto())));
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
@@ -741,6 +747,13 @@ public class PrescriptionReportService {
         params.put("leftAxisNv",prescriptionDto.getPrescriptionEyeDto().getLeftAxisNv());
         params.put("leftVaDv",prescriptionDto.getPrescriptionEyeDto().getLeftVaDv());
         params.put("leftVaNv",prescriptionDto.getPrescriptionEyeDto().getLeftVaNv());
+
+        params.put("rightAddition",prescriptionDto.getPrescriptionEyeDto().getRightAdd());
+        params.put("leftAddition",prescriptionDto.getPrescriptionEyeDto().getLeftAdd());
+        params.put("ipd",prescriptionDto.getPrescriptionEyeDto().getIPd());
+        params.put("remarks",prescriptionDto.getPrescriptionEyeDto().getSpectacleRemarks());
+        params.put("glassType",prescriptionDto.getPrescriptionEyeDto().getGlassTypeName());
+        params.put("usageType",prescriptionDto.getPrescriptionEyeDto().getUsageTypeName());
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
@@ -1250,4 +1263,354 @@ public class PrescriptionReportService {
         return null;
     }
 
+    private List getRightOphthalmologyExamination(PrescriptionEyeDto prescriptionEyeDto) {
+        List<OphthalmologyExaminationReportDto> rightOpDtoList = new ArrayList<>();
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalVisualAcuityName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Visual Acuity>" + prescriptionEyeDto.getRightOphthalVisualAcuityName()
+                            + ">" + prescriptionEyeDto.getRightOphthalVisualAcuityValueName())
+                    .build();
+            rightOpDtoList.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalLightPerceptionName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Light Perception>" + prescriptionEyeDto.getRightOphthalLightPerceptionName())
+                    .build();
+            rightOpDtoList.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalColourPerceptionName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Colour Perception>" + prescriptionEyeDto.getRightOphthalColourPerceptionName())
+                    .build();
+            rightOpDtoList.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalVisualFieldName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Visual Field>" + prescriptionEyeDto.getRightOphthalVisualFieldName())
+                    .build();
+            rightOpDtoList.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalOcularMotilityName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Ocular Motility>" + prescriptionEyeDto.getRightOphthalOcularMotilityName())
+                    .build();
+            rightOpDtoList.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalEyelidName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Eyelid>" + prescriptionEyeDto.getRightOphthalEyelidName()
+                            + ">" + prescriptionEyeDto.getRightOphthalEyelidValueName())
+                    .build();
+            if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalEyelidOther())) {
+                rightDto.setText(rightDto.getText() + " Other>" + prescriptionEyeDto.getRightOphthalEyelidOther());
+            }
+            rightOpDtoList.add(rightDto);
+        }
+//        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalEyelidOther())) {
+//            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+//                    .text("Other>" + prescriptionEyeDto.getRightOphthalEyelidOther())
+//                    .build();
+//            rightOpDtoList.add(rightDto);
+//        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalConjunctivaName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Conjunctiva>" + prescriptionEyeDto.getRightOphthalConjunctivaName())
+                    .build();
+            if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalConjunctivaOther())) {
+                rightDto.setText(rightDto.getText() + " Other>" + prescriptionEyeDto.getRightOphthalConjunctivaOther());
+            }
+            rightOpDtoList.add(rightDto);
+        }
+//        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalConjunctivaOther())) {
+//            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+//                    .text("Other>" + prescriptionEyeDto.getRightOphthalConjunctivaOther())
+//                    .build();
+//            rightOpDtoList.add(rightDto);
+//        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalCornealName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Corneal>" + prescriptionEyeDto.getRightOphthalCornealName())
+                    .build();
+            if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalCornealOther())) {
+                rightDto.setText(rightDto.getText() + " Other>" + prescriptionEyeDto.getRightOphthalCornealOther());
+            }
+            rightOpDtoList.add(rightDto);
+        }
+//        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalCornealOther())) {
+//            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+//                    .text("Other>" + prescriptionEyeDto.getRightOphthalCornealOther())
+//                    .build();
+//            rightOpDtoList.add(rightDto);
+//        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalAnteriorChamberName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Anterior Chamber>" + prescriptionEyeDto.getRightOphthalAnteriorChamberName())
+                    .build();
+            if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalAnteriorChamberOther())) {
+                rightDto.setText(rightDto.getText() + " Other>" + prescriptionEyeDto.getRightOphthalAnteriorChamberOther());
+            }
+            rightOpDtoList.add(rightDto);
+        }
+//        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalAnteriorChamberOther())) {
+//            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+//                    .text("Other>" + prescriptionEyeDto.getRightOphthalAnteriorChamberOther())
+//                    .build();
+//            rightOpDtoList.add(rightDto);
+//        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalAngleAnteriorChamberName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Angle of Anterior Chamber>" + prescriptionEyeDto.getRightOphthalAngleAnteriorChamberName())
+                    .build();
+            if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalAngleAnteriorChamberOther())) {
+                rightDto.setText(rightDto.getText() + " Other>" + prescriptionEyeDto.getRightOphthalAngleAnteriorChamberOther());
+            }
+            rightOpDtoList.add(rightDto);
+        }
+//        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalAngleAnteriorChamberOther())) {
+//            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+//                    .text("Other>" + prescriptionEyeDto.getRightOphthalAngleAnteriorChamberOther())
+//                    .build();
+//            rightOpDtoList.add(rightDto);
+//        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalIrisName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Iris>" + prescriptionEyeDto.getRightOphthalIrisName())
+                    .build();
+            if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalIrisOther())) {
+                rightDto.setText(rightDto.getText() + " Other>" + prescriptionEyeDto.getRightOphthalIrisOther());
+            }
+            rightOpDtoList.add(rightDto);
+        }
+//        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalIrisOther())) {
+//            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+//                    .text("Other>" + prescriptionEyeDto.getRightOphthalIrisOther())
+//                    .build();
+//            rightOpDtoList.add(rightDto);
+//        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalPupilName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Pupil>" + prescriptionEyeDto.getRightOphthalPupilName()
+                            + ">" + prescriptionEyeDto.getRightOphthalPupilValueName())
+                    .build();
+            if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalPupilOther())) {
+                rightDto.setText(rightDto.getText() + " Other>" + prescriptionEyeDto.getRightOphthalPupilOther());
+            }
+            rightOpDtoList.add(rightDto);
+        }
+//        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalPupilOther())) {
+//            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+//                    .text("Other>" + prescriptionEyeDto.getRightOphthalPupilOther())
+//                    .build();
+//            rightOpDtoList.add(rightDto);
+//        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalCrystallineLensName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Crystalline Lens>" + prescriptionEyeDto.getRightOphthalCrystallineLensName())
+                    .build();
+            if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalCrystallineLensOther())) {
+                rightDto.setText(rightDto.getText() + " Other>" + prescriptionEyeDto.getRightOphthalCrystallineLensOther());
+            }
+            rightOpDtoList.add(rightDto);
+        }
+//        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalCrystallineLensOther())) {
+//            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+//                    .text("Other>" + prescriptionEyeDto.getRightOphthalCrystallineLensOther())
+//                    .build();
+//            rightOpDtoList.add(rightDto);
+//        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalmoscopyName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Direct Ophthalmoscopy>" + prescriptionEyeDto.getRightOphthalmoscopyName()
+                            + ">" + prescriptionEyeDto.getRightOphthalmoscopyValue1Name()
+                            + ">" + prescriptionEyeDto.getRightOphthalmoscopyValue2Name())
+                    .build();
+            if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalmoscopyValue1Other())) {
+                rightDto.setText(rightDto.getText() + " Other>" + prescriptionEyeDto.getRightOphthalmoscopyValue1Other());
+            }
+            rightOpDtoList.add(rightDto);
+        }
+//        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalmoscopyValue1Other())) {
+//            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+//                    .text("Other>" + prescriptionEyeDto.getRightOphthalmoscopyValue1Other())
+//                    .build();
+//            rightOpDtoList.add(rightDto);
+//        }
+        return rightOpDtoList;
+    }
+
+    private List getLeftOphthalmologyExamination(PrescriptionEyeDto prescriptionEyeDto){
+        List<OphthalmologyExaminationReportDto> leftOpDtoList = new ArrayList<>();
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalVisualAcuityName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Visual Acuity>" + prescriptionEyeDto.getLeftOphthalVisualAcuityName()
+                            + ">" + prescriptionEyeDto.getLeftOphthalVisualAcuityValueName())
+                    .build();
+            leftOpDtoList.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalLightPerceptionName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Light Perception>" + prescriptionEyeDto.getLeftOphthalLightPerceptionName())
+                    .build();
+            leftOpDtoList.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalColourPerceptionName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Colour Perception>" + prescriptionEyeDto.getLeftOphthalColourPerceptionName())
+                    .build();
+            leftOpDtoList.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalVisualFieldName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Visual Field>" + prescriptionEyeDto.getLeftOphthalVisualFieldName())
+                    .build();
+            leftOpDtoList.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalOcularMotilityName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Ocular Motility>" + prescriptionEyeDto.getLeftOphthalOcularMotilityName())
+                    .build();
+            leftOpDtoList.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalEyelidName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Eyelid>" + prescriptionEyeDto.getLeftOphthalEyelidName()
+                            + ">" + prescriptionEyeDto.getLeftOphthalEyelidValueName())
+                    .build();
+            if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalEyelidOther())) {
+                rightDto.setText(rightDto.getText() + " Other>" + prescriptionEyeDto.getLeftOphthalEyelidOther());
+            }
+            leftOpDtoList.add(rightDto);
+        }
+//        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalEyelidOther())) {
+//            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+//                    .text("Other>" + prescriptionEyeDto.getLeftOphthalEyelidOther())
+//                    .build();
+//            rightOpDtoList.add(rightDto);
+//        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalConjunctivaName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Conjunctiva>" + prescriptionEyeDto.getLeftOphthalConjunctivaName())
+                    .build();
+            if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalConjunctivaOther())) {
+                rightDto.setText(rightDto.getText() + " Other>" + prescriptionEyeDto.getLeftOphthalConjunctivaOther());
+            }
+            leftOpDtoList.add(rightDto);
+        }
+//        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalConjunctivaOther())) {
+//            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+//                    .text("Other>" + prescriptionEyeDto.getLeftOphthalConjunctivaOther())
+//                    .build();
+//            rightOpDtoList.add(rightDto);
+//        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalCornealName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Corneal>" + prescriptionEyeDto.getLeftOphthalCornealName())
+                    .build();
+            if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalCornealOther())) {
+                rightDto.setText(rightDto.getText() + " Other>" + prescriptionEyeDto.getLeftOphthalCornealOther());
+            }
+            leftOpDtoList.add(rightDto);
+        }
+//        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalCornealOther())) {
+//            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+//                    .text("Other>" + prescriptionEyeDto.getLeftOphthalCornealOther())
+//                    .build();
+//            rightOpDtoList.add(rightDto);
+//        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalAnteriorChamberName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Anterior Chamber>" + prescriptionEyeDto.getLeftOphthalAnteriorChamberName())
+                    .build();
+            if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalAnteriorChamberOther())) {
+                rightDto.setText(rightDto.getText() + " Other>" + prescriptionEyeDto.getLeftOphthalAnteriorChamberOther());
+            }
+            leftOpDtoList.add(rightDto);
+        }
+//        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalAnteriorChamberOther())) {
+//            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+//                    .text("Other>" + prescriptionEyeDto.getLeftOphthalAnteriorChamberOther())
+//                    .build();
+//            rightOpDtoList.add(rightDto);
+//        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalAngleAnteriorChamberName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Angle of Anterior Chamber>" + prescriptionEyeDto.getLeftOphthalAngleAnteriorChamberName())
+                    .build();
+            if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalAngleAnteriorChamberOther())) {
+                rightDto.setText(rightDto.getText() + " Other>" + prescriptionEyeDto.getLeftOphthalAngleAnteriorChamberOther());
+            }
+            leftOpDtoList.add(rightDto);
+        }
+//        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalAngleAnteriorChamberOther())) {
+//            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+//                    .text("Other>" + prescriptionEyeDto.getLeftOphthalAngleAnteriorChamberOther())
+//                    .build();
+//            rightOpDtoList.add(rightDto);
+//        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalIrisName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Iris>" + prescriptionEyeDto.getLeftOphthalIrisName())
+                    .build();
+            if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalIrisOther())) {
+                rightDto.setText(rightDto.getText() + " Other>" + prescriptionEyeDto.getLeftOphthalIrisOther());
+            }
+            leftOpDtoList.add(rightDto);
+        }
+//        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalIrisOther())) {
+//            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+//                    .text("Other>" + prescriptionEyeDto.getLeftOphthalIrisOther())
+//                    .build();
+//            rightOpDtoList.add(rightDto);
+//        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalPupilName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Pupil>" + prescriptionEyeDto.getLeftOphthalPupilName()
+                            + ">" + prescriptionEyeDto.getLeftOphthalPupilValueName())
+                    .build();
+            if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalPupilOther())) {
+                rightDto.setText(rightDto.getText() + " Other>" + prescriptionEyeDto.getLeftOphthalPupilOther());
+            }
+            leftOpDtoList.add(rightDto);
+        }
+//        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalPupilOther())) {
+//            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+//                    .text("Other>" + prescriptionEyeDto.getLeftOphthalPupilOther())
+//                    .build();
+//            rightOpDtoList.add(rightDto);
+//        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalCrystallineLensName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Crystalline Lens>" + prescriptionEyeDto.getLeftOphthalCrystallineLensName())
+                    .build();
+            if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalCrystallineLensOther())) {
+                rightDto.setText(rightDto.getText() + " Other>" + prescriptionEyeDto.getLeftOphthalCrystallineLensOther());
+            }
+            leftOpDtoList.add(rightDto);
+        }
+//        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalCrystallineLensOther())) {
+//            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+//                    .text("Other>" + prescriptionEyeDto.getLeftOphthalCrystallineLensOther())
+//                    .build();
+//            rightOpDtoList.add(rightDto);
+//        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalmoscopyName())) {
+            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+                    .text("Direct Ophthalmoscopy>" + prescriptionEyeDto.getLeftOphthalmoscopyName()
+                            + ">" + prescriptionEyeDto.getLeftOphthalmoscopyValue1Name()
+                            + ">" + prescriptionEyeDto.getLeftOphthalmoscopyValue2Name())
+                    .build();
+            if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalmoscopyValue1Other())) {
+                rightDto.setText(rightDto.getText() + " Other>" + prescriptionEyeDto.getLeftOphthalmoscopyValue1Other());
+            }
+            leftOpDtoList.add(rightDto);
+        }
+//        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalmoscopyValue1Other())) {
+//            OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
+//                    .text("Other>" + prescriptionEyeDto.getLeftOphthalmoscopyValue1Other())
+//                    .build();
+//            rightOpDtoList.add(rightDto);
+//        }
+
+        return leftOpDtoList;
+    }
 }
