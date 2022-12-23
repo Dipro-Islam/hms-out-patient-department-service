@@ -466,7 +466,7 @@ public class PrescriptionReportService {
 
     public byte[] printEyePrescription(String id) throws Exception {
 
-        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/eye_prescriptionPart2V1.jrxml");
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/eye_prescriptionPart1V1.jrxml");
 
         PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
         PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
@@ -677,7 +677,7 @@ public class PrescriptionReportService {
 
     public byte[] printEyePrescriptionSpectacles(String id) throws Exception {
 
-        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/eye_prescriptionPart1V1.jrxml");
+        InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/eye_prescriptionPart2V1.jrxml");
 
         PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
         PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
@@ -741,6 +741,14 @@ public class PrescriptionReportService {
         params.put("leftAxisNv",prescriptionDto.getPrescriptionEyeDto().getLeftAxisNv());
         params.put("leftVaDv",prescriptionDto.getPrescriptionEyeDto().getLeftVaDv());
         params.put("leftVaNv",prescriptionDto.getPrescriptionEyeDto().getLeftVaNv());
+
+        params.put("additionalRight", prescriptionDto.getPrescriptionEyeDto().getRightAdd());
+        params.put("additionalLeft", prescriptionDto.getPrescriptionEyeDto().getLeftAdd());
+
+        params.put("remarks", prescriptionDto.getPrescriptionEyeDto().getSpectacleRemarks());
+
+        params.put("glassType", prescriptionDto.getPrescriptionEyeDto().getGlassTypeName());
+        params.put("usageType", prescriptionDto.getPrescriptionEyeDto().getUsageTypeName());
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
