@@ -51,9 +51,6 @@ import static co.egen.somch.opd.service.transform.PrescriptionTransform.*;
 @RequiredArgsConstructor
 public class PrescriptionService {
 
-  private static final String YY = "yy";
-  private static final String MM = "MM";
-
   public static final String HOSPITAL_ID = "01";
   public static final String PRESCRIPTION_PREFIX = "P";
   public static final String POLICE_CASE_PREFIX = "PC";
@@ -99,16 +96,8 @@ public class PrescriptionService {
     savePrescriptionComposition(prescriptionFromDb, prescriptionDto);
 
     appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
-
-    if (!StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId())) {
-      this.referredPatientSave(prescriptionFromDb, prescriptionDto, ReferredType.Department);  //todo: need to refactor as event with kafka
-    }
-    if (!StringUtils.isEmpty(prescriptionDto.getReferredDoctorId())) {
-      this.referredPatientSave(prescriptionFromDb, prescriptionDto, ReferredType.Doctor);  //todo: need to refactor as event with kafka
-    }
-    if (!StringUtils.isEmpty(prescriptionDto.getReferredHospitalId())) {
-      this.referredPatientSave(prescriptionFromDb, prescriptionDto, ReferredType.Hospital);  //todo: need to refactor as event with kafka
-    }
+    var referredAppointmentInfo = this.referredAppointmentInfoService.toReferredAppointmentInfo(prescriptionFromDb, prescriptionDto);
+    this.referredAppointmentInfoService.saveReferredAppointmentInfo(referredAppointmentInfo);
 
     var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb, prescriptionDto);
     pharmacySupport.saveMedicineDelivery(medicineDeliveryDto);
@@ -141,46 +130,14 @@ public class PrescriptionService {
     }
   }
 
-  public ReferredAppointmentInfoDto referredPatientSave(
-    Prescription prescription, PrescriptionDto prescriptionDto, ReferredType referredType) {
-
-    var referredPatientDto = ReferredAppointmentInfoDto.builder()
-      .referredDate(LocalDateTime.now())
-      .referredById(prescriptionDto.getPrescribedById())
-      .referredByName(prescriptionDto.getPrescribedByName())
-      .fromDepartmentId(prescriptionDto.getDepartmentId())
-      .fromDepartmentName(prescriptionDto.getDepartmentName())
-      .patientId(prescriptionDto.getPatientId())
-      .patientRegId(prescriptionDto.getPatientRegId())
-      .patientName(prescriptionDto.getPatientName())
-      .toDepartmentId(prescriptionDto.getReferredDepartmentId())
-      .toDepartmentName(prescriptionDto.getReferredDepartmentName())
-      .referredToId(prescriptionDto.getReferredDoctorId())
-      .referredToName(prescriptionDto.getReferredDoctorName())
-      .referredToHospitalId(prescriptionDto.getReferredHospitalId())
-      .referredToHospitalName(prescriptionDto.getReferredHospitalName())
-      .prescriptionDto(new PrescriptionDto(prescription.getId()))
-      .prescriptionId(prescription.getId())
-      .prescriptionNcId(prescription.getPrescriptionNcId())
-      .appointmentDto(prescriptionDto.getAppointmentDto())
-      .appointmentId(prescriptionDto.getAppointmentDto().getId())
-      .appointmentNcId(prescriptionDto.getAppointmentDto().getAppointmentNcId())
-      .ticketDto(prescriptionDto.getAppointmentDto().getTicket())
-      .ticketId(prescriptionDto.getAppointmentDto().getTicket().getId())
-      .ticketNcId(prescriptionDto.getAppointmentDto().getTicket().getTicketNcId())
-      .referredType(referredType)
-      .isAppointed(false)
-      .build();
-
-    return referredAppointmentInfoService.saveReferredAppointmentInfo(referredPatientDto);
-  }
-
   @Transactional
   public PrescriptionDto updatePrescription(PrescriptionDto prescriptionDto) {
     Prescription prescription = entityValidationService.validatePrescription(prescriptionDto.getId());
     mapPrescription(prescription, prescriptionDto);
     prescription = prescriptionRepository.save(prescription);
     updatePrescriptionComposition(prescription, prescriptionDto);
+    ReferredAppointmentInfo referredAppointmentInfo=this.referredAppointmentInfoService.toReferredAppointmentInfo(prescription, prescriptionDto);
+    this.referredAppointmentInfoService.updateReferredAppointmentInfo(referredAppointmentInfo);
     return mapPrescriptionDto(prescription);
   }
 
@@ -460,8 +417,8 @@ public class PrescriptionService {
   private String generateNcId(String prefix) {
     synchronized (this) {
       LocalDate localDate = LocalDate.now();
-      String year = localDate.format(DateTimeFormatter.ofPattern(YY));
-      String month = localDate.format(DateTimeFormatter.ofPattern(MM));
+      String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
+      String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
       String prescriptionValue = prefix + HOSPITAL_ID + year + month;
       String prescriptionDb = getLastNcId(prescriptionValue, prefix);
       String prescriptionIdAuto;

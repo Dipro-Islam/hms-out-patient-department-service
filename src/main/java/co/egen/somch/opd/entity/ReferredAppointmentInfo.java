@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "opd_referred_patient")
+@Table(name = "opd_referred_appointment_info")
 @Setter
 @Getter
 @NoArgsConstructor
@@ -50,10 +50,10 @@ public class ReferredAppointmentInfo extends Auditable {
   private String toDepartmentName;
 
   @Column(name = "referred_to_id")
-  private String referredToId;
+  private String referredToId;   // to which doctor this patient is referred
 
   @Column(name = "referred_to_name")
-  private String referredToName;
+  private String referredToName;    // to which doctor this patient is referred
 
   @Column(name = "referred_to_hospital_id")
   private String referredToHospitalId;
@@ -74,7 +74,7 @@ public class ReferredAppointmentInfo extends Auditable {
   @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_referred_patient_prescription_id"))
   private Prescription prescription;
 
-  @Column(name = "referred_prescription_id", insertable = false, updatable = false)
+  @Column(name = "prescription_id", insertable = false, updatable = false)
   private String prescriptionId;
 
   @Column(name = "prescription_nc_id")

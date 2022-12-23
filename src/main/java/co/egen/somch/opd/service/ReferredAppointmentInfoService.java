@@ -1,7 +1,11 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.ReferredAppointmentInfoDto;
+import co.egen.somch.common.enums.opd_service.ReferredType;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
+import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.controller.request_dto.ReferredAppointmentInfoSearchDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
@@ -11,6 +15,7 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -20,6 +25,7 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import javax.transaction.Transactional;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -40,23 +46,62 @@ public class ReferredAppointmentInfoService {
     private final RegistrationSupport registrationSupport;
 
     @Transactional
-    public ReferredAppointmentInfoDto saveReferredAppointmentInfo(ReferredAppointmentInfoDto referredPatientDto) {
-        final QReferredAppointmentInfo rp = QReferredAppointmentInfo.referredAppointmentInfo;
-        final JPAQuery<ReferredAppointmentInfo> query = new JPAQuery<>(entityManager);
-        var savedReferredPatient = query.from(rp)
-                .where(rp.prescriptionId.eq(referredPatientDto.getPrescriptionId())
-                        .and(rp.referredType.eq(referredPatientDto.getReferredType())))
-                .fetchFirst();
-        ReferredAppointmentInfo referredAppointmentInfo = mapReferredPatient(referredPatientDto);
-        if (Objects.isNull(savedReferredPatient)) {
-            referredAppointmentInfo.setIsAppointed(false);
-            return mapReferredAppointmentInfoDto(referredAppointmentInfoRepository.save(referredAppointmentInfo));
-        } else if (!savedReferredPatient.getIsAppointed()) {
-            referredAppointmentInfo.setId(savedReferredPatient.getId());
-            return mapReferredAppointmentInfoDto(referredAppointmentInfoRepository.save(referredAppointmentInfo));
-        }
-        return mapReferredAppointmentInfoDto(savedReferredPatient);
+    public ReferredAppointmentInfoDto saveReferredAppointmentInfo(ReferredAppointmentInfo referredAppointmentInfo) {
+        referredAppointmentInfo.setIsAppointed(false);
+        var referredAppointmentInfoFromDb=referredAppointmentInfoRepository.save(referredAppointmentInfo);
+        return mapReferredAppointmentInfoDto(referredAppointmentInfoFromDb);
     }
+
+    @Transactional
+    public ReferredAppointmentInfoDto updateReferredAppointmentInfo(ReferredAppointmentInfo referredAppointmentInfo) {
+        var referredAppointmentInfoFromDb1 = this.referredAppointmentInfoRepository.findById(referredAppointmentInfo.getId())
+          .orElseThrow(() -> new UserInformException(String.format("Ticket not found with id: [%s]", referredAppointmentInfo.getId())));
+        referredAppointmentInfo.setIsAppointed(referredAppointmentInfoFromDb1.getIsAppointed());
+        var referredAppointmentInfoFromDb2=referredAppointmentInfoRepository.save(referredAppointmentInfo);
+        return mapReferredAppointmentInfoDto(referredAppointmentInfoFromDb2);
+    }
+
+
+    public ReferredAppointmentInfo toReferredAppointmentInfo( Prescription prescription, PrescriptionDto prescriptionDto) {
+        ReferredType referredType=null;
+        if (!StringUtils.isEmpty(prescriptionDto.getReferredDoctorId())) {
+            referredType = ReferredType.Doctor;
+        }
+        else if (!StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId())) {
+            referredType = ReferredType.Department;
+        }
+        else if (!StringUtils.isEmpty(prescriptionDto.getReferredHospitalId())) {
+            referredType = ReferredType.Hospital;
+        }
+        return ReferredAppointmentInfo.builder()
+          .referredDate(LocalDateTime.now())
+          .referredById(prescriptionDto.getPrescribedById())
+          .referredByName(prescriptionDto.getPrescribedByName())
+          .fromDepartmentId(prescriptionDto.getDepartmentId())
+          .fromDepartmentName(prescriptionDto.getDepartmentName())
+          .patientId(prescriptionDto.getPatientId())
+          .patientRegId(prescriptionDto.getPatientRegId())
+          .patientName(prescriptionDto.getPatientName())
+          .toDepartmentId(prescriptionDto.getReferredDepartmentId())
+          .toDepartmentName(prescriptionDto.getReferredDepartmentName())
+          .referredToId(prescriptionDto.getReferredDoctorId())
+          .referredToName(prescriptionDto.getReferredDoctorName())
+          .referredToHospitalId(prescriptionDto.getReferredHospitalId())
+          .referredToHospitalName(prescriptionDto.getReferredHospitalName())
+          .prescription(new Prescription(prescription.getId()))
+          .prescriptionId(prescription.getId())
+          .prescriptionNcId(prescription.getPrescriptionNcId())
+          .appointment(new Appointment(prescriptionDto.getAppointmentDto().getId()))
+          .appointmentId(prescriptionDto.getAppointmentDto().getId())
+          .appointmentNcId(prescriptionDto.getAppointmentDto().getAppointmentNcId())
+          .ticket(new Ticket(prescriptionDto.getAppointmentDto().getTicket().getId()))
+          .ticketId(prescriptionDto.getAppointmentDto().getTicket().getId())
+          .ticketNcId(prescriptionDto.getAppointmentDto().getTicket().getTicketNcId())
+          .referredType(referredType)
+          .build();
+
+    }
+
 
     @Transactional
     public ReferredAppointmentInfoDto updateAppointmentStatus(ReferredAppointmentInfoDto referredPatientDto) {

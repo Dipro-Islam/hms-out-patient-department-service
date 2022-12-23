@@ -13,6 +13,7 @@ import java.util.Objects;
 @Service
 @RequiredArgsConstructor
 public class EntityValidationService {
+
   private final TicketRepository ticketRepository;
   private final AppointmentRepository appointmentRepository;
   private final OpdLookupDetailRepository lookupDetailRepository;

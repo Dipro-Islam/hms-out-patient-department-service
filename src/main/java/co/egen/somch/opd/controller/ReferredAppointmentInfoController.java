@@ -27,13 +27,6 @@ public class ReferredAppointmentInfoController {
   private final ApiResponseEntityFactory responseFactory;
   private final ReferredAppointmentInfoService referredAppointmentInfoService;
 
-  @PostMapping()
-  public ResponseEntity<ApiResponse<ReferredAppointmentInfoDto>> saveReferredAppointmentInfo(
-    @Valid @RequestBody ReferredAppointmentInfoDto referredPatientDto) {
-    return responseFactory.saveResponse("referred patient save success",
-      referredAppointmentInfoService.saveReferredAppointmentInfo(referredPatientDto));
-  }
-
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<ReferredAppointmentInfoDto>>> searchReferredAppointmentInfo(
     @RequestBody ReferredAppointmentInfoSearchDto searchDto) {
