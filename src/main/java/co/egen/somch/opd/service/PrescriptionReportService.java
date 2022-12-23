@@ -750,6 +750,8 @@ public class PrescriptionReportService {
         params.put("additionalRight", prescriptionDto.getPrescriptionEyeDto().getRightAdd());
         params.put("additionalLeft", prescriptionDto.getPrescriptionEyeDto().getLeftAdd());
 
+        params.put("ipd",prescriptionDto.getPrescriptionEyeDto().getIPd());
+
         params.put("remarks", prescriptionDto.getPrescriptionEyeDto().getSpectacleRemarks());
 
         params.put("glassType", prescriptionDto.getPrescriptionEyeDto().getGlassTypeName());
