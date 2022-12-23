@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="eye_prescriptionPart1V1" pageWidth="420" pageHeight="595" columnWidth="380" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="6e264ffb-27b9-4a3a-bb19-8eb69c795ec9">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Sample DB"/>
@@ -449,6 +449,18 @@
 		<field name="investigationName" class="java.lang.String"/>
 		<field name="investigationFindingNote" class="java.lang.String"/>
 	</subDataset>
+	<subDataset name="rightOphthalmologyDtoList" uuid="40104790-7cb5-4843-8d9a-d0768d076bb3">
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="text" class="java.lang.String"/>
+	</subDataset>
+	<subDataset name="leftOpthalmologDtoList" uuid="c24bcdd5-203b-4d3f-a14a-2e6b4f37ac9b">
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="text" class="java.lang.String"/>
+	</subDataset>
 	<parameter name="age" class="java.lang.String"/>
 	<parameter name="studentName" class="java.lang.String"/>
 	<parameter name="logo" class="java.awt.Image"/>
@@ -474,11 +486,7 @@
 	<parameter name="referredHospital" class="java.lang.String"/>
 	<parameter name="adviceList" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="followupDate" class="java.lang.String"/>
-	<parameter name="doctorName" class="java.lang.String"/>
 	<parameter name="disposal" class="java.lang.String"/>
-	<parameter name="doctorDegree1" class="java.lang.String"/>
-	<parameter name="doctorChamber" class="java.lang.String"/>
-	<parameter name="doctorDepartments" class="java.lang.String"/>
 	<parameter name="vitalPart1" class="java.lang.String"/>
 	<parameter name="vitalPart2" class="java.lang.String"/>
 	<parameter name="investigationPathologyList" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
@@ -495,6 +503,9 @@
 	<parameter name="medicoLegalName" class="java.lang.String"/>
 	<parameter name="clinicalId" class="java.lang.String"/>
 	<parameter name="printFormattedDateTime" class="java.lang.String"/>
+	<parameter name="rightOphthalmologyDtoList" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="leftOphthalmologyDtoList" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="signatory" class="java.lang.String"/>
 	<queryString language="SQL">
 		<![CDATA[select * from address]]>
 	</queryString>
@@ -833,7 +844,7 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="220">
+		<band height="250">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<frame>
 				<reportElement positionType="Float" mode="Transparent" x="202" y="67" width="179" height="35" uuid="f51c0aa3-1027-4e0b-8bbd-ffd8454c60b6">
@@ -889,7 +900,7 @@
 				</line>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" mode="Transparent" x="1" y="0" width="200" height="215" uuid="40dea321-1773-45bd-a6fc-8a743b9eb785">
+				<reportElement positionType="Float" mode="Transparent" x="1" y="0" width="200" height="239" uuid="40dea321-1773-45bd-a6fc-8a743b9eb785">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -1474,7 +1485,7 @@
 					</jr:table>
 				</componentElement>
 				<staticText>
-					<reportElement positionType="Float" x="0" y="202" width="90" height="10" isRemoveLineWhenBlank="true" uuid="fc3cda92-6767-4f93-bedb-6b2685df9ebb">
+					<reportElement positionType="Float" x="0" y="225" width="90" height="10" isRemoveLineWhenBlank="true" uuid="fc3cda92-6767-4f93-bedb-6b2685df9ebb">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<printWhenExpression><![CDATA[$P{followupDate}!=null]]></printWhenExpression>
@@ -1485,7 +1496,7 @@
 					<text><![CDATA[Next Followup : ]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement positionType="Float" x="91" y="202" width="100" height="10" isRemoveLineWhenBlank="true" uuid="b739e62e-c550-419b-b877-9c8699f2c2a6">
+					<reportElement positionType="Float" x="91" y="225" width="100" height="10" isRemoveLineWhenBlank="true" uuid="b739e62e-c550-419b-b877-9c8699f2c2a6">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<printWhenExpression><![CDATA[$P{followupDate}!=null]]></printWhenExpression>
@@ -1646,6 +1657,88 @@
 					<text><![CDATA[R]]></text>
 				</staticText>
 			</frame>
+			<componentElement>
+				<reportElement positionType="Float" x="1" y="203" width="200" height="10" isRemoveLineWhenBlank="true" uuid="8a1968bc-a077-45b4-9206-069269599faf">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 8_TH"/>
+					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 8_CH"/>
+					<property name="com.jaspersoft.studio.table.style.detail" value="Table 8_TD"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{rightOphthalmologyDtoList}!=null]]></printWhenExpression>
+				</reportElement>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
+					<datasetRun subDataset="rightOphthalmologyDtoList" uuid="15ebae6e-ae66-4cb3-a2d1-cdebd38da164">
+						<dataSourceExpression><![CDATA[$P{rightOphthalmologyDtoList}]]></dataSourceExpression>
+					</datasetRun>
+					<jr:column width="370" uuid="46f43bb1-55a3-4e97-b533-d001ad051fcb">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+						<jr:tableHeader style="Table 8_TH" height="10">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<staticText>
+								<reportElement x="0" y="0" width="370" height="10" uuid="cb73a736-46cd-4af7-b888-335cf3587141"/>
+								<textElement verticalAlignment="Middle">
+									<font size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Ophthalmology Examination Right]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:detailCell style="Table 8_TD" height="10">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<textField textAdjust="StretchHeight">
+								<reportElement x="0" y="0" width="370" height="10" uuid="d4dcc7eb-f584-4ff8-a1d5-22e48caa7d16">
+									<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+								</reportElement>
+								<textElement verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA["• "+$F{text}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+			<componentElement>
+				<reportElement positionType="Float" x="1" y="214" width="200" height="10" isRemoveLineWhenBlank="true" uuid="d2c836e4-8b0b-4ab3-a447-cae449c574fd">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 8_TH"/>
+					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 8_CH"/>
+					<property name="com.jaspersoft.studio.table.style.detail" value="Table 8_TD"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{rightOphthalmologyDtoList}!=null]]></printWhenExpression>
+				</reportElement>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
+					<datasetRun subDataset="leftOpthalmologDtoList" uuid="f33cee27-b2f7-499d-ac5c-3404c8f1ab66">
+						<dataSourceExpression><![CDATA[$P{leftOphthalmologyDtoList}]]></dataSourceExpression>
+					</datasetRun>
+					<jr:column width="370" uuid="3b8aefa6-46a3-4966-a6ab-8aaaf6363d0b">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+						<jr:tableHeader style="Table 8_TH" height="10">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<staticText>
+								<reportElement x="0" y="0" width="370" height="10" uuid="ee32efc1-96ac-4689-bc43-02bc8cadeafe"/>
+								<textElement verticalAlignment="Middle">
+									<font size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Ophthalmology Examination Left]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:detailCell style="Table 8_TD" height="10">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<textField textAdjust="StretchHeight">
+								<reportElement x="0" y="0" width="370" height="10" uuid="9d12c25f-26f5-476c-b334-4b8f06cec6cc">
+									<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+								</reportElement>
+								<textElement verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA["• "+$F{text}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
 		</band>
 	</detail>
 	<columnFooter>
@@ -1697,45 +1790,14 @@
 		<band height="58">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="230" y="0" width="150" height="10" isRemoveLineWhenBlank="true" uuid="a05b1983-68ef-4abe-8c04-88a71e8376db">
+				<reportElement positionType="Float" x="230" y="0" width="150" height="34" isRemoveLineWhenBlank="true" uuid="a05b1983-68ef-4abe-8c04-88a71e8376db">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="SansSerif" size="8" isBold="true"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle" markup="html">
+					<font fontName="SansSerif" size="8" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$P{doctorName}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="230" y="10" width="150" height="10" isRemoveLineWhenBlank="true" uuid="1c878ee6-63dc-4d1c-87f1-8029a84bb1d3">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<printWhenExpression><![CDATA[$P{doctorDegree1} !=null]]></printWhenExpression>
-				</reportElement>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="SansSerif" size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{doctorDegree1}]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="230" y="20" width="150" height="10" isRemoveLineWhenBlank="true" uuid="3d31106d-0695-4046-b17e-c875c98115c3">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="SansSerif" size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Department of "+$P{doctorDepartments}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="230" y="30" width="150" height="10" isRemoveLineWhenBlank="true" uuid="e77ff573-c53d-4b29-b14a-f0318e590ad6">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="SansSerif" size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{doctorChamber}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$P{signatory}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement mode="Opaque" x="0" y="41" width="220" height="13" backcolor="#FCFCFC" uuid="edc0acbf-510e-466f-81ba-531b64048792">

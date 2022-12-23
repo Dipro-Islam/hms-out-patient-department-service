@@ -5,8 +5,6 @@ import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.opd_service.HeightType;
 import co.egen.somch.common.enums.opd_service.OpdLookupEnum;
-import co.egen.somch.common.enums.opd_service.PrescriptionType;
-import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.controller.request_dto.OpdLookupDetailSearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
@@ -473,15 +471,15 @@ public class PrescriptionReportService {
         PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
                 .patientRegId(prescriptionDto.getPatientRegId())
                 .build());
+
         EmployeeDto employeeDto = registrationSupport.getEmployeeById(prescriptionDto.getPrescribedById());
 
-        //todo: need to check this method by mahadi vai
-        List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = Collections.EMPTY_LIST ;//registrationSupport.getAllEmployeeDepartmentByEmployeeId();
         var params = new HashMap<String, Object>();
 
         params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
         params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
         params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+        params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
         params.put("serviceId", prescriptionDto.getPatientRegId());
         params.put("patientName", prescriptionDto.getPatientName());
         params.put("coName", patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
@@ -490,9 +488,7 @@ public class PrescriptionReportService {
         params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
 
         params.put("doctorName", prescriptionDto.getPrescribedByName());
-        params.put("doctorDegree1", null);
-        params.put("doctorDegree2", null);
-        params.put("doctorDegree3", null);
+        params.put("signatory", employeeDto.getSignatory());
 
         params.put("clinicalId", prescriptionDto.getClinicalId());
         params.put("clinicalName", prescriptionDto.getClinicalName());
@@ -502,11 +498,6 @@ public class PrescriptionReportService {
         params.put("deathName", prescriptionDto.getDeathName());
         params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
         params.put("policeCaseReason", prescriptionDto.getPoliceCaseReason());
-
-        var departments = employeeDepartmentProjectionList.stream()
-                .map(itm -> itm.getDepartmentName())
-                .collect(Collectors.joining(", "));
-        params.put("doctorDepartments", departments);
 
         String disposal = "";
         if (Objects.nonNull(prescriptionDto.getDisposalName())) {
@@ -665,7 +656,6 @@ public class PrescriptionReportService {
 
             }
         }
-
 
         params.put("medicinesList", new JRBeanCollectionDataSource(prescriptionTreatmentDtoList));
 
@@ -1265,7 +1255,7 @@ public class PrescriptionReportService {
         return null;
     }
 
-    private List getRightOphthalmologyExamination(PrescriptionEyeDto prescriptionEyeDto) {
+    private List<OphthalmologyExaminationReportDto> getRightOphthalmologyExamination(PrescriptionEyeDto prescriptionEyeDto) {
         List<OphthalmologyExaminationReportDto> rightOpDtoList = new ArrayList<>();
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalVisualAcuityName())) {
             OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
@@ -1440,7 +1430,7 @@ public class PrescriptionReportService {
         return rightOpDtoList;
     }
 
-    private List getLeftOphthalmologyExamination(PrescriptionEyeDto prescriptionEyeDto){
+    private List<OphthalmologyExaminationReportDto> getLeftOphthalmologyExamination(PrescriptionEyeDto prescriptionEyeDto){
         List<OphthalmologyExaminationReportDto> leftOpDtoList = new ArrayList<>();
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalVisualAcuityName())) {
             OphthalmologyExaminationReportDto rightDto = OphthalmologyExaminationReportDto.builder()
