@@ -160,14 +160,17 @@ public class PrescriptionService {
   }
 
   public PrescriptionDto getOnePrescription(PrescriptionSearchDto searchDto) {
+    searchDto.setPrescribedById(this.currentEmployeeProvider.getCurrentEmployee().getId());
+    searchDto.setToDate(LocalDate.now());
+    searchDto.setFromDate(LocalDate.now());
     Predicate predicate = getPrescriptionPredicate(searchDto);
     final QPrescription qPrescription = QPrescription.prescription;
-    final QAppointment ap = new QAppointment("ap");
-    final QTicket t = new QTicket("t");
+    final QAppointment qAppointment = QAppointment.appointment;
+    final QTicket qTicket= QTicket.ticket;
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
     var prescription = query.from(qPrescription)
-      .leftJoin(qPrescription.appointment, ap).fetchJoin()
-      .leftJoin(ap.ticket, t).fetchJoin()
+      .leftJoin(qPrescription.appointment, qAppointment).fetchJoin()
+      .leftJoin(qAppointment.ticket, qTicket).fetchJoin()
       .where(predicate)
       .orderBy(qPrescription.prescriptionDate.desc())
       .fetchFirst();
