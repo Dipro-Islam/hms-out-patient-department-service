@@ -8,7 +8,6 @@ import co.egen.somch.common.dto.opd_service.AppointmentDetailReportDto;
 import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.common.dto.opd_service.TicketDto;
 import co.egen.somch.opd.entity.Appointment;
-import co.egen.somch.opd.entity.ReferredAppointmentInfo;
 import co.egen.somch.opd.entity.Ticket;
 import org.apache.commons.lang3.StringUtils;
 
@@ -56,7 +55,7 @@ public class AppointmentTransform {
       .roomId(appointment.getRoomId())
       .roomName(appointment.getRoomName())
       .referredAppointmentInfoDto(Objects.nonNull(appointment.getReferredAppointmentInfo()) ?
-        ReferredPatientTransform.mapReferredAppointmentInfoDto(appointment.getReferredAppointmentInfo()) : null)
+        ReferredAppointmentInfoTransform.mapReferredAppointmentInfoDto(appointment.getReferredAppointmentInfo()) : null)
       .referredAppointmentInfoDtoId(appointment.getReferredAppointmentInfoId())
       .createdDate(appointment.getCreatedDate())
       .lastModifiedDate(appointment.getLastModifiedDate())

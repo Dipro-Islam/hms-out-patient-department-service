@@ -402,8 +402,6 @@ public class PrescriptionTransform {
   public static void mapPrescription(Prescription prescription, PrescriptionDto prescriptionDto) {
     prescription.setContinueIndicator(prescriptionDto.getContinueIndicator());
     prescription.setPrescriptionContinueId(prescriptionDto.getPrescriptionContinueId());
-    prescription.setReferredPrescriptionIndicator(prescriptionDto.getReferredPrescriptionIndicator());
-    prescription.setReferredPrescriptionId(prescriptionDto.getReferredPrescriptionId());
     prescription.setReferredDoctorId(prescriptionDto.getReferredDoctorId());
     prescription.setReferredDoctorName(prescriptionDto.getReferredDoctorName());
     prescription.setReferredDepartmentId(prescriptionDto.getReferredDepartmentId());
