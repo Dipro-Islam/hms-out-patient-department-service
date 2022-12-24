@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="dental_prescriptionV1" pageWidth="420" pageHeight="595" columnWidth="380" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="6e264ffb-27b9-4a3a-bb19-8eb69c795ec9">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Sample DB"/>
@@ -354,6 +354,526 @@
 			<rightPen lineWidth="0.5" lineColor="#FFFFFF"/>
 		</box>
 	</style>
+	<style name="teethColor15">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth15}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth15}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor18">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth18}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth18}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor17">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth17}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth17}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor16">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth16}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth16}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor14">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth14}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth14}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor13">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth13}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth13}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor12">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth12}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth12}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor11">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth11}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth11}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor28">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth28}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth28}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor27">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth27}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth27}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor26">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth26}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth26}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor25">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth25}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth25}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor24">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth24}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth24}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor23">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth23}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth23}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor22">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth22}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth22}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor21">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth21}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth21}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor51">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth51}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth51}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor52">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth52}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth52}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor53">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth53}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth53}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor54">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth54}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth54}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor55">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth55}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth55}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor61">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth61}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth61}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor62">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth62}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth62}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor63">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth63}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth63}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor64">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth64}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth64}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor65">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth65}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth65}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor81">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth81}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth81}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor82">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth82}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth82}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor83">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth83}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth83}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor84">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth84}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth84}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor85">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth85}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth85}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor71">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth71}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth71}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor72">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth72}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth72}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor73">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth73}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth73}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor74">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth74}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth74}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor75">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth75}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth75}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor41">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth41}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth41}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor42">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth42}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth42}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor43">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth43}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth43}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor44">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth44}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth44}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor45">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth45}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth45}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor46">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth46}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth46}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor47">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth47}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth47}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor48">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth48}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth48}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor31">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth31}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth31}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor32">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth32}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth32}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor33">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth33}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth33}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor34">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth34}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth34}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor35">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth35}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth35}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor36">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth36}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth36}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor37">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth37}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth37}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
+	<style name="teethColor38">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$P{teeth38}]]></conditionExpression>
+			<style backcolor="#FF0E0A"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!$P{teeth38}]]></conditionExpression>
+			<style backcolor="#FFFFFF"/>
+		</conditionalStyle>
+	</style>
 	<subDataset name="Dataset1" uuid="d5d4e8ce-088b-4ea2-8ddb-02f8d5906dfe">
 		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 		<queryString>
@@ -403,7 +923,6 @@
 		<queryString>
 			<![CDATA[]]>
 		</queryString>
-		<field name="allergyName" class="java.lang.String"/>
 		<field name="allergySeverityName" class="java.lang.String"/>
 	</subDataset>
 	<subDataset name="vitalListDataset" uuid="00027905-f602-4aff-88bd-e1c2cb613201">
@@ -418,7 +937,7 @@
 		<queryString>
 			<![CDATA[]]>
 		</queryString>
-		<field name="diagnosis" class="java.lang.String"/>
+		<field name="opdLookupDetailName" class="java.lang.String"/>
 	</subDataset>
 	<subDataset name="procedureListDataset" uuid="4e427009-587f-40c8-87e3-8fbc9574cc53">
 		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
@@ -495,6 +1014,58 @@
 	<parameter name="medicoLegalName" class="java.lang.String"/>
 	<parameter name="clinicalId" class="java.lang.String"/>
 	<parameter name="printFormattedDateTime" class="java.lang.String"/>
+	<parameter name="teeth15" class="java.lang.Boolean"/>
+	<parameter name="teeth18" class="java.lang.Boolean"/>
+	<parameter name="teeth16" class="java.lang.Boolean"/>
+	<parameter name="teeth14" class="java.lang.Boolean"/>
+	<parameter name="teeth13" class="java.lang.Boolean"/>
+	<parameter name="teeth12" class="java.lang.Boolean"/>
+	<parameter name="teeth11" class="java.lang.Boolean"/>
+	<parameter name="teeth17" class="java.lang.Boolean"/>
+	<parameter name="teeth21" class="java.lang.Boolean"/>
+	<parameter name="teeth22" class="java.lang.Boolean"/>
+	<parameter name="teeth23" class="java.lang.Boolean"/>
+	<parameter name="teeth24" class="java.lang.Boolean"/>
+	<parameter name="teeth25" class="java.lang.Boolean"/>
+	<parameter name="teeth26" class="java.lang.Boolean"/>
+	<parameter name="teeth27" class="java.lang.Boolean"/>
+	<parameter name="teeth28" class="java.lang.Boolean"/>
+	<parameter name="teeth51" class="java.lang.Boolean"/>
+	<parameter name="teeth52" class="java.lang.Boolean"/>
+	<parameter name="teeth53" class="java.lang.Boolean"/>
+	<parameter name="teeth54" class="java.lang.Boolean"/>
+	<parameter name="teeth55" class="java.lang.Boolean"/>
+	<parameter name="teeth61" class="java.lang.Boolean"/>
+	<parameter name="teeth62" class="java.lang.Boolean"/>
+	<parameter name="teeth63" class="java.lang.Boolean"/>
+	<parameter name="teeth64" class="java.lang.Boolean"/>
+	<parameter name="teeth65" class="java.lang.Boolean"/>
+	<parameter name="teeth81" class="java.lang.Boolean"/>
+	<parameter name="teeth82" class="java.lang.Boolean"/>
+	<parameter name="teeth83" class="java.lang.Boolean"/>
+	<parameter name="teeth84" class="java.lang.Boolean"/>
+	<parameter name="teeth85" class="java.lang.Boolean"/>
+	<parameter name="teeth71" class="java.lang.Boolean"/>
+	<parameter name="teeth72" class="java.lang.Boolean"/>
+	<parameter name="teeth73" class="java.lang.Boolean"/>
+	<parameter name="teeth74" class="java.lang.Boolean"/>
+	<parameter name="teeth75" class="java.lang.Boolean"/>
+	<parameter name="teeth41" class="java.lang.Boolean"/>
+	<parameter name="teeth42" class="java.lang.Boolean"/>
+	<parameter name="teeth43" class="java.lang.Boolean"/>
+	<parameter name="teeth44" class="java.lang.Boolean"/>
+	<parameter name="teeth45" class="java.lang.Boolean"/>
+	<parameter name="teeth46" class="java.lang.Boolean"/>
+	<parameter name="teeth47" class="java.lang.Boolean"/>
+	<parameter name="teeth48" class="java.lang.Boolean"/>
+	<parameter name="teeth31" class="java.lang.Boolean"/>
+	<parameter name="teeth32" class="java.lang.Boolean"/>
+	<parameter name="teeth33" class="java.lang.Boolean"/>
+	<parameter name="teeth34" class="java.lang.Boolean"/>
+	<parameter name="teeth35" class="java.lang.Boolean"/>
+	<parameter name="teeth36" class="java.lang.Boolean"/>
+	<parameter name="teeth37" class="java.lang.Boolean"/>
+	<parameter name="teeth38" class="java.lang.Boolean"/>
 	<queryString language="SQL">
 		<![CDATA[select * from address]]>
 	</queryString>
@@ -833,10 +1404,10 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="220">
+		<band height="330">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<frame>
-				<reportElement positionType="Float" mode="Transparent" x="202" y="67" width="179" height="35" uuid="f51c0aa3-1027-4e0b-8bbd-ffd8454c60b6">
+				<reportElement positionType="Float" mode="Transparent" x="201" y="167" width="179" height="35" uuid="f51c0aa3-1027-4e0b-8bbd-ffd8454c60b6">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -889,86 +1460,10 @@
 				</line>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" mode="Transparent" x="1" y="0" width="200" height="215" uuid="40dea321-1773-45bd-a6fc-8a743b9eb785">
+				<reportElement positionType="Float" mode="Transparent" x="-1" y="122" width="200" height="202" uuid="40dea321-1773-45bd-a6fc-8a743b9eb785">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<componentElement>
-					<reportElement positionType="Float" x="0" y="1" width="200" height="10" isRemoveLineWhenBlank="true" uuid="8a8ce85d-ea03-4026-b9d8-292e05e7a2cd">
-						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
-						<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
-						<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
-						<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					</reportElement>
-					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
-						<datasetRun subDataset="Dataset1" uuid="83881e87-603d-42d7-b10d-02adf0802c2d">
-							<dataSourceExpression><![CDATA[$P{chiefComplaintList}]]></dataSourceExpression>
-						</datasetRun>
-						<jr:column width="260" uuid="fc41f0d1-bc7b-4672-a691-b9f40b8350f3">
-							<jr:tableHeader style="Table_TH" height="10">
-								<property name="com.jaspersoft.studio.unit.height" value="px"/>
-								<staticText>
-									<reportElement x="0" y="0" width="260" height="10" uuid="8e9b4075-553c-4003-8d6e-450ad6f01af8"/>
-									<textElement verticalAlignment="Bottom">
-										<font size="8" isBold="true"/>
-									</textElement>
-									<text><![CDATA[Chief Complaints]]></text>
-								</staticText>
-							</jr:tableHeader>
-							<jr:detailCell style="Table_TD" height="10">
-								<property name="com.jaspersoft.studio.unit.height" value="px"/>
-								<textField textAdjust="StretchHeight">
-									<reportElement x="0" y="0" width="260" height="10" uuid="8ffe0b3b-7923-4ea2-bac5-520934537572"/>
-									<textElement verticalAlignment="Middle">
-										<font size="8"/>
-									</textElement>
-									<textFieldExpression><![CDATA["• "+$F{chiefComplaint}+" "+$F{durationUnitName}]]></textFieldExpression>
-								</textField>
-							</jr:detailCell>
-						</jr:column>
-					</jr:table>
-				</componentElement>
-				<componentElement>
-					<reportElement positionType="Float" x="0" y="11" width="200" height="10" isRemoveLineWhenBlank="true" uuid="e8917f6e-61fe-4754-a913-fad15fea4f82">
-						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
-						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 2_TH"/>
-						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 2_CH"/>
-						<property name="com.jaspersoft.studio.table.style.detail" value="Table 2_TD"/>
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					</reportElement>
-					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
-						<datasetRun subDataset="pastHistories" uuid="f3606b42-eaad-49a5-a5ef-9adea5925a72">
-							<dataSourceExpression><![CDATA[$P{pastHistoryList}]]></dataSourceExpression>
-						</datasetRun>
-						<jr:column width="250" uuid="8d07e8a0-fcbd-4ef1-94df-3b97686bc3df">
-							<jr:tableHeader style="Table 2_TH" height="10">
-								<property name="com.jaspersoft.studio.unit.height" value="px"/>
-								<staticText>
-									<reportElement x="0" y="0" width="250" height="10" uuid="7a7745f6-587d-443f-8d52-8a2a24f5600a"/>
-									<textElement verticalAlignment="Bottom">
-										<font size="8" isBold="true"/>
-									</textElement>
-									<text><![CDATA[Past History]]></text>
-								</staticText>
-							</jr:tableHeader>
-							<jr:detailCell style="Table 2_TD" height="10">
-								<property name="com.jaspersoft.studio.unit.height" value="px"/>
-								<textField textAdjust="StretchHeight">
-									<reportElement x="0" y="0" width="250" height="10" uuid="aaa8a51a-a13d-4f96-a42b-5df2bea14a7c">
-										<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-									</reportElement>
-									<textElement verticalAlignment="Middle">
-										<font size="8"/>
-									</textElement>
-									<textFieldExpression><![CDATA["• "+$F{pastHistory}+" "+$F{durationUnitName}]]></textFieldExpression>
-								</textField>
-							</jr:detailCell>
-						</jr:column>
-					</jr:table>
-				</componentElement>
 				<componentElement>
 					<reportElement positionType="Float" x="0" y="21" width="200" height="10" isRemoveLineWhenBlank="true" uuid="e900d9b5-af81-48a2-84cd-7628e351f1a5">
 						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
@@ -1040,7 +1535,7 @@
 									<textElement verticalAlignment="Middle">
 										<font size="8"/>
 									</textElement>
-									<textFieldExpression><![CDATA["• "+$F{allergyName} +"("+ $F{allergySeverityName} +")"]]></textFieldExpression>
+									<textFieldExpression><![CDATA["• "+$F{allergySeverityName}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
@@ -1225,7 +1720,7 @@
 									<textElement verticalAlignment="Middle">
 										<font size="8"/>
 									</textElement>
-									<textFieldExpression><![CDATA["• "+$F{diagnosis}]]></textFieldExpression>
+									<textFieldExpression><![CDATA["• "+$F{opdLookupDetailName}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
@@ -1622,7 +2117,7 @@
 				</textField>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="203" y="31" width="177" height="35" uuid="9c12ac1d-4393-4f56-a04b-353b02c83897">
+				<reportElement positionType="Float" x="203" y="122" width="177" height="35" uuid="9c12ac1d-4393-4f56-a04b-353b02c83897">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<staticText>
@@ -1645,6 +2140,977 @@
 					</textElement>
 					<text><![CDATA[R]]></text>
 				</staticText>
+			</frame>
+			<frame>
+				<reportElement x="5" y="23" width="370" height="98" uuid="e26f4849-0240-467c-a2c2-233e747e61fb">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textField>
+					<reportElement key="" style="teethColor18" mode="Opaque" x="24" y="17" width="20" height="15" uuid="6189fa57-295e-436b-a93d-001c04729ca4">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["18"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor17" mode="Opaque" x="43" y="17" width="20" height="15" uuid="16d67aaf-0b7f-48e0-ae07-e0cb16d15bfa">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["17"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor16" mode="Opaque" x="63" y="17" width="20" height="15" uuid="bd974d3c-d98d-4cbc-83f9-9cfd648340f8">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["16"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor15" mode="Opaque" x="83" y="17" width="20" height="15" uuid="afe05006-736d-44eb-b802-6a4f2a70bd10">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["15"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor14" mode="Opaque" x="103" y="17" width="20" height="15" uuid="983e162d-b3f1-48f5-8876-85f8d1e3e92f">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["14"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor13" mode="Opaque" x="123" y="17" width="20" height="15" uuid="6fec52d4-f5fe-4c42-bc25-8db1168d7606">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["13"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor12" mode="Opaque" x="143" y="17" width="20" height="15" uuid="633328c9-48e5-4660-bd63-a1ed11a0cb85">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["12"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor11" mode="Opaque" x="163" y="17" width="20" height="15" uuid="82215bf0-c53e-4181-84d0-cbd6e669ead4">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["11"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor21" mode="Opaque" x="198" y="17" width="20" height="15" uuid="4ac213a1-94b6-4cee-b3f1-9c075633f3bd">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["21"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor22" mode="Opaque" x="218" y="17" width="20" height="15" uuid="59a21904-7fda-42d7-a4da-4e6d84a50283">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["22"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor23" mode="Opaque" x="238" y="17" width="20" height="15" uuid="8de49f9a-db03-4fa4-b8c2-79422d261ea6">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["23"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor24" mode="Opaque" x="258" y="17" width="20" height="15" uuid="4f7ac4a5-5cd3-4a6a-95c7-176a6d8b1919">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["24"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor25" mode="Opaque" x="278" y="17" width="20" height="15" uuid="0990a654-4f85-4e9b-b929-64d63dd360b7">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["25"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor26" mode="Opaque" x="298" y="17" width="20" height="15" uuid="21c43c62-dcaf-4b64-b15a-8d8d1f9aa281">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["26"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor27" mode="Opaque" x="318" y="17" width="20" height="15" uuid="735e49bf-f29a-4b83-aa66-cc89923d71e1">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["27"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor28" mode="Opaque" x="338" y="17" width="20" height="15" uuid="aaf9480f-ec1b-4dd4-a0f3-3cb2d939aa00">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["28"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor51" mode="Opaque" x="163" y="32" width="20" height="15" uuid="313cbaf5-dde1-4d37-8223-b48683d28097">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["51"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor52" mode="Opaque" x="143" y="32" width="20" height="15" uuid="ce955eb9-3c84-4dc7-bb90-f292c2581671">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["52"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor53" mode="Opaque" x="123" y="32" width="20" height="15" uuid="27053946-063c-4203-9f29-589a1edc6952">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["53"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor54" mode="Opaque" x="103" y="32" width="20" height="15" uuid="8853cbc1-6bc5-4dbe-9fb4-a954e11c27ce">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["54"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor55" mode="Opaque" x="83" y="32" width="20" height="15" uuid="283e295e-26d5-4ea9-97e4-8c286e103d2d">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["55"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor61" mode="Opaque" x="198" y="32" width="20" height="15" uuid="78489eb9-6599-4018-a77f-3aba886dad09">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["61"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor62" mode="Opaque" x="218" y="32" width="20" height="15" uuid="9d998eec-1242-41da-8fb5-2650cd776274">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["62"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor63" mode="Opaque" x="238" y="32" width="20" height="15" uuid="4d366016-12d4-40ed-8cf3-eb4c16170db3">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["63"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor64" mode="Opaque" x="258" y="32" width="20" height="15" uuid="72c0b78b-fe82-41ab-9d57-4194561c50dd">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["64"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor65" mode="Opaque" x="278" y="32" width="20" height="15" uuid="1f9e1a5b-8edd-49f3-b874-58738d334424">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["65"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor81" mode="Opaque" x="163" y="47" width="20" height="15" uuid="8385d51b-3b96-4afb-97b0-754b4a3ef184">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["81"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor82" mode="Opaque" x="143" y="47" width="20" height="15" uuid="87e73213-b4e2-4f89-aa1c-200efaaeb824">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["82"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor83" mode="Opaque" x="123" y="47" width="20" height="15" uuid="9a710618-18a6-48a6-adce-2e77b5b84c7b">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["83"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor84" mode="Opaque" x="103" y="47" width="20" height="15" uuid="5e666cb7-3585-4792-9f37-4cc09ce53fa7">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["84"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor85" mode="Opaque" x="83" y="47" width="20" height="15" uuid="fefce368-aa2b-47e9-a2b8-e05fd58fc9fe">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["85"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor71" mode="Opaque" x="198" y="47" width="20" height="15" uuid="26e9d711-e86d-4922-a04d-32ee81b7f021">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["71"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor72" mode="Opaque" x="218" y="47" width="20" height="15" uuid="734be436-aa34-499d-b251-58d4c59e15a8">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["72"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor73" mode="Opaque" x="238" y="47" width="20" height="15" uuid="6826455d-7ce8-4dd2-83f8-4e838d00434c">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["73"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor74" mode="Opaque" x="258" y="47" width="20" height="15" uuid="c9f262d7-2535-4443-961f-ffd39ce36976">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["74"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor75" mode="Opaque" x="278" y="47" width="20" height="15" uuid="58f0cb5c-27ea-4829-93df-0aa4b2503ae7">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["75"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor41" mode="Opaque" x="163" y="62" width="20" height="15" uuid="dbc428ad-0c4d-4486-9a42-793a69c10676">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["41"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor42" mode="Opaque" x="143" y="62" width="20" height="15" uuid="b9d69dcc-ec70-43e0-bf72-7759908700fe">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["42"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor43" mode="Opaque" x="123" y="62" width="20" height="15" uuid="3387ef83-4b41-42ab-9d04-e956c0be0c83">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["43"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor44" mode="Opaque" x="103" y="62" width="20" height="15" uuid="7bff0993-f659-4285-9762-0ff97e47c81a">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["44"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor45" mode="Opaque" x="83" y="62" width="20" height="15" uuid="94b86ced-d8a6-4165-86cf-cedd05646d33">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["45"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor46" mode="Opaque" x="63" y="62" width="20" height="15" uuid="c9a92e72-0f00-4195-906b-9263e16f679f">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["46"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor47" mode="Opaque" x="43" y="62" width="20" height="15" uuid="83b551ae-33bb-4dc8-a4b7-045daa2d7f2d">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["47"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor48" mode="Opaque" x="24" y="62" width="20" height="15" uuid="89beec63-f7ff-46b9-9976-487a856f7b84">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["48"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor31" mode="Opaque" x="198" y="62" width="20" height="15" uuid="f5940c30-43ff-4736-ada1-2a30ca31dd1c">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["31"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor32" mode="Opaque" x="218" y="62" width="20" height="15" uuid="1bca3039-296d-4380-a990-8546d5113c97">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["32"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor33" mode="Opaque" x="238" y="62" width="20" height="15" uuid="7628adf9-262f-4c09-a256-55acbf7e572e">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["33"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor34" mode="Opaque" x="258" y="62" width="20" height="15" uuid="73371bac-b6ae-4087-9c5e-588e78d8a69c">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["34"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor35" mode="Opaque" x="278" y="62" width="20" height="15" uuid="d90be814-ebb9-4a14-8986-ff0fdc5552bb">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["35"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor36" mode="Opaque" x="298" y="62" width="20" height="15" uuid="af034e5e-a316-465d-86c5-fe32f06d2e66">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["36"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor37" mode="Opaque" x="318" y="62" width="20" height="15" uuid="c494c4c9-2abf-4a8e-beba-39cf1e8f2c68">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["37"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement key="" style="teethColor38" mode="Opaque" x="338" y="62" width="20" height="15" uuid="c693fd88-f28d-45a2-8163-f66b241aa6e7">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["38"]]></textFieldExpression>
+				</textField>
+				<line>
+					<reportElement x="190" y="16" width="1" height="62" uuid="cf1b2878-8b5f-40ef-844f-1179e9d6a22f"/>
+				</line>
+				<line>
+					<reportElement x="2" y="0" width="42" height="1" uuid="69b6b96a-fef1-4bed-8c65-276570232567"/>
+				</line>
+				<line>
+					<reportElement x="2" y="1" width="1" height="39" uuid="e9a9bcba-f50b-4c9d-8a5c-645f5f704f58"/>
+				</line>
+				<staticText>
+					<reportElement x="5" y="3" width="56" height="10" uuid="24ba96ee-fd74-4b2e-8730-7045b88aeca3"/>
+					<textElement verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<text><![CDATA[Upper Right]]></text>
+				</staticText>
+				<line>
+					<reportElement x="327" y="0" width="42" height="1" uuid="a81854ad-848b-4eab-aa11-08c1fd4ccafb"/>
+				</line>
+				<line>
+					<reportElement x="368" y="1" width="1" height="39" uuid="9db4cb50-91fc-475b-b5f0-b6045cad341e"/>
+				</line>
+				<staticText>
+					<reportElement x="310" y="1" width="56" height="10" uuid="a737c194-6e2e-4267-9e87-8875b5eeaa98"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<text><![CDATA[Upper Left]]></text>
+				</staticText>
+				<line>
+					<reportElement x="2" y="57" width="1" height="39" uuid="ed69eb34-1666-4ea6-9c2d-9c43b1b47a71"/>
+				</line>
+				<line>
+					<reportElement x="4" y="95" width="42" height="1" uuid="b12e05a3-e5c1-466e-9182-75c2abf06659"/>
+				</line>
+				<staticText>
+					<reportElement x="5" y="82" width="56" height="10" uuid="25d29d51-2dd5-4396-98d7-30dea9c2286f"/>
+					<textElement verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<text><![CDATA[Lower Right]]></text>
+				</staticText>
+				<line>
+					<reportElement x="368" y="57" width="1" height="39" uuid="7f0d946f-c25d-44cc-933b-ad4d5446c24a"/>
+				</line>
+				<line>
+					<reportElement x="327" y="95" width="42" height="1" uuid="5c26492a-2248-45e2-97e6-403129df9139"/>
+				</line>
+				<staticText>
+					<reportElement x="309" y="82" width="56" height="10" uuid="b0179d6c-7dcd-494a-9524-eafa94a76912"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="8"/>
+					</textElement>
+					<text><![CDATA[Lower Left]]></text>
+				</staticText>
+			</frame>
+			<frame>
+				<reportElement x="0" y="0" width="380" height="20" uuid="84239af9-3c28-48fb-9bc5-5cbab7770710"/>
+				<componentElement>
+					<reportElement positionType="Float" x="0" y="1" width="200" height="10" isRemoveLineWhenBlank="true" uuid="8a8ce85d-ea03-4026-b9d8-292e05e7a2cd">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
+						<datasetRun subDataset="Dataset1" uuid="83881e87-603d-42d7-b10d-02adf0802c2d">
+							<dataSourceExpression><![CDATA[$P{chiefComplaintList}]]></dataSourceExpression>
+						</datasetRun>
+						<jr:column width="260" uuid="fc41f0d1-bc7b-4672-a691-b9f40b8350f3">
+							<jr:tableHeader style="Table_TH" height="10">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<staticText>
+									<reportElement x="0" y="0" width="260" height="10" uuid="8e9b4075-553c-4003-8d6e-450ad6f01af8"/>
+									<textElement verticalAlignment="Bottom">
+										<font size="8" isBold="true"/>
+									</textElement>
+									<text><![CDATA[Chief Complaints]]></text>
+								</staticText>
+							</jr:tableHeader>
+							<jr:detailCell style="Table_TD" height="10">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<textField textAdjust="StretchHeight">
+									<reportElement x="0" y="0" width="260" height="10" uuid="8ffe0b3b-7923-4ea2-bac5-520934537572"/>
+									<textElement verticalAlignment="Middle">
+										<font size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA["• "+$F{chiefComplaint}+" "+$F{durationUnitName}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+				<componentElement>
+					<reportElement positionType="Float" x="0" y="11" width="200" height="10" isRemoveLineWhenBlank="true" uuid="e8917f6e-61fe-4754-a913-fad15fea4f82">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 2_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 2_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table 2_TD"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
+						<datasetRun subDataset="pastHistories" uuid="f3606b42-eaad-49a5-a5ef-9adea5925a72">
+							<dataSourceExpression><![CDATA[$P{pastHistoryList}]]></dataSourceExpression>
+						</datasetRun>
+						<jr:column width="250" uuid="8d07e8a0-fcbd-4ef1-94df-3b97686bc3df">
+							<jr:tableHeader style="Table 2_TH" height="10">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<staticText>
+									<reportElement x="0" y="0" width="250" height="10" uuid="7a7745f6-587d-443f-8d52-8a2a24f5600a"/>
+									<textElement verticalAlignment="Bottom">
+										<font size="8" isBold="true"/>
+									</textElement>
+									<text><![CDATA[Past History]]></text>
+								</staticText>
+							</jr:tableHeader>
+							<jr:detailCell style="Table 2_TD" height="10">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<textField textAdjust="StretchHeight">
+									<reportElement x="0" y="0" width="250" height="10" uuid="aaa8a51a-a13d-4f96-a42b-5df2bea14a7c">
+										<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+									</reportElement>
+									<textElement verticalAlignment="Middle">
+										<font size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA["• "+$F{pastHistory}+" "+$F{durationUnitName}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:table>
+				</componentElement>
 			</frame>
 		</band>
 	</detail>
