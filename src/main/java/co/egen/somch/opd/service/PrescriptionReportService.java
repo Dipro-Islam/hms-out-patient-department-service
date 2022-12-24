@@ -9,6 +9,7 @@ import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.controller.request_dto.OpdLookupDetailSearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.dto.report.OphthalmologyExaminationReportDto;
+import co.egen.somch.opd.dto.report.PrescriptionTherapyReportDto;
 import co.egen.somch.opd.proxy.registration_service.dto.EmployeeDepartmentProjection;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
@@ -1053,8 +1054,8 @@ public class PrescriptionReportService {
         params.put("prescriptionId", prescriptionDto.getPrescriptionNcId());
         params.put("visitDateTime", DateUtility.getStringFromDateTime(prescriptionDto.getPrescriptionDate(), "dd/MM/yyyy hh:mm a"));
 
-        //todo: dto will be like rightOphthalmologyDtoList
-        params.put("therapyDtoList", prescriptionDto.getPrescriptionTherapyDtoList() );
+        params.put("therapyReportDtoList", getPrescriptionTherapyReportDtoList(prescriptionDto.getPrescriptionTherapyDtoList()));
+
 
         List<VitalResponse> vitalResponseList = new ArrayList<>();
         Optional.ofNullable(getVitalFormattedText(prescriptionDto.getPrescriptionVitalDtoList()))
@@ -1546,5 +1547,25 @@ public class PrescriptionReportService {
 //        }
 
         return leftOpDtoList;
+    }
+
+    private List getPrescriptionTherapyReportDtoList(List<PrescriptionTherapyDto> prescriptionTherapyDtoList) {
+        List<PrescriptionTherapyReportDto> therapyDtoList = new ArrayList<>();
+        for (PrescriptionTherapyDto therapyDto : prescriptionTherapyDtoList) {
+            PrescriptionTherapyReportDto reportDto = new PrescriptionTherapyReportDto();
+            reportDto.setText(therapyDto.getOpdLookupDetailName());
+            if (Objects.nonNull(therapyDto.getDurationForTherapy())) {
+                reportDto.setText(reportDto.getText() + therapyDto.getDurationForTherapy() + therapyDto.getDurationUnitNameForTherapy());
+            }
+            if (Objects.nonNull(therapyDto.getNumberOfSession())) {
+                reportDto.setText(reportDto.getText() + "(No. of Session: " + therapyDto.getNumberOfSession());
+            }
+            if (Objects.nonNull(therapyDto.getDurationForSession())) {
+                reportDto.setText(reportDto.getText() + " each session " + therapyDto.getDurationForSession() + therapyDto.getDurationUnitNameForSession() + ")");
+            } else {
+                reportDto.setText(reportDto.getText() + ")");
+            }
+        }
+        return therapyDtoList;
     }
 }
