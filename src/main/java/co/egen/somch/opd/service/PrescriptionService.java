@@ -9,7 +9,7 @@ import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTherapySearchDto;
 import co.egen.somch.opd.dto.report.PrescriptionReportDto;
-import co.egen.somch.opd.entity.Prescription;
+import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.proxy.pharmacy_service.support.PharmacySupport;
 import co.egen.somch.opd.repository.PrescriptionRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
@@ -78,7 +78,6 @@ public class PrescriptionService {
   private final PrescriptionTherapyService prescriptionTherapyService;
   private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
 
-
   @Transactional
   public PrescriptionDto savePrescription(PrescriptionDto prescriptionDto) {
     prescriptionDto.setPrescriptionNcId(generateNcId(PRESCRIPTION_PREFIX));
@@ -95,7 +94,7 @@ public class PrescriptionService {
 
     appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
 
-    this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionFromDb, prescriptionDto);
+    //this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionFromDb, prescriptionDto);
 
     var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb, prescriptionDto);
     pharmacySupport.saveMedicineDelivery(medicineDeliveryDto);

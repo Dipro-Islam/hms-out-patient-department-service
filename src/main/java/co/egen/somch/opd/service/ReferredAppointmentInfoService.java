@@ -5,10 +5,7 @@ import co.egen.somch.common.dto.opd_service.ReferredAppointmentInfoDto;
 import co.egen.somch.common.enums.opd_service.ReferredType;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.opd.controller.request_dto.ReferredAppointmentInfoSearchDto;
-import co.egen.somch.opd.entity.Appointment;
-import co.egen.somch.opd.entity.Prescription;
-import co.egen.somch.opd.entity.ReferredAppointmentInfo;
-import co.egen.somch.opd.entity.Ticket;
+import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.ReferredAppointmentInfoRepository;
 import co.egen.somch.opd.service.enums.ReferredPatientSortKey;
@@ -62,7 +59,6 @@ public class ReferredAppointmentInfoService {
             return null;
         }
         var referredAppointmentInfo = ReferredAppointmentInfo.builder()
-          .id(prescriptionDto.getReferredAppointmentInfoDto().getId())
           .referredDate(LocalDateTime.now())
           .referredById(prescriptionDto.getPrescribedById())
           .referredByName(prescriptionDto.getPrescribedByName())
@@ -80,10 +76,10 @@ public class ReferredAppointmentInfoService {
           .prescription(new Prescription(prescription.getId()))
           .prescriptionId(prescription.getId())
           .prescriptionNcId(prescription.getPrescriptionNcId())
-          .appointment(new Appointment(prescriptionDto.getAppointmentDto().getId()))
+          .appointment(new Appointment(prescription.getAppointmentId()))
           .appointmentId(prescriptionDto.getAppointmentDto().getId())
           .appointmentNcId(prescriptionDto.getAppointmentDto().getAppointmentNcId())
-          .ticket(new Ticket(prescriptionDto.getAppointmentDto().getTicket().getId()))
+          .ticket(new Ticket(prescriptionDto.getAppointmentDto().getTicketId()))
           .ticketId(prescriptionDto.getAppointmentDto().getTicket().getId())
           .ticketNcId(prescriptionDto.getAppointmentDto().getTicket().getTicketNcId())
           .referredType(referredType)
