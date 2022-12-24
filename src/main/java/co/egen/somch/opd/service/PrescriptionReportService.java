@@ -4,9 +4,7 @@ import co.egen.somch.common.dto.opd_service.*;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.opd_service.HeightType;
-import co.egen.somch.common.enums.opd_service.OpdLookupEnum;
 import co.egen.somch.common.utill.DateUtility;
-import co.egen.somch.opd.controller.request_dto.OpdLookupDetailSearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.dto.report.OphthalmologyExaminationReportDto;
 import co.egen.somch.opd.dto.report.PrescriptionTherapyReportDto;
@@ -19,7 +17,6 @@ import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
@@ -838,18 +835,78 @@ public class PrescriptionReportService {
         params.put("dentalTreatmentList", prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList());
 
         // teeth 52
-        List<OpdLookupEnum> lookupEnumKeyList = new ArrayList<>();
-        lookupEnumKeyList.add(OpdLookupEnum.TOOTH);
-        Page<OpdLookupDetailDto> opdLookupDetailDtoPage = opdLookupDetailService.getAllLookupDetail(OpdLookupDetailSearchDto.builder()
-                .lookupEnumKeyList(lookupEnumKeyList)
-                .build());
-        List<String> teethNameList = opdLookupDetailDtoPage.stream().map(opdLookupDetailDto -> opdLookupDetailDto.getName()).collect(Collectors.toList());
-        for(String teethName: teethNameList){
-            params.put(teethName, false);
-        }
-        for(PrescriptionDentalTreatmentPlanDto dto: prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList()) {
-            params.put(dto.getTeethName(), dto.getTreat().booleanValue());
-        }
+//        List<OpdLookupEnum> lookupEnumKeyList = new ArrayList<>();
+//        lookupEnumKeyList.add(OpdLookupEnum.TOOTH);
+//        Page<OpdLookupDetailDto> opdLookupDetailDtoPage = opdLookupDetailService.getAllLookupDetail(OpdLookupDetailSearchDto.builder()
+//                .lookupEnumKeyList(lookupEnumKeyList)
+//                .build());
+//        List<String> teethNameList = opdLookupDetailDtoPage.stream().map(opdLookupDetailDto -> opdLookupDetailDto.getName()).collect(Collectors.toList());
+//        for(String teethName: teethNameList){
+//            params.put(teethName, false);
+//        }
+//        for(PrescriptionDentalTreatmentPlanDto dto: prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList()) {
+//            params.put(dto.getTeethName(), dto.getTreat().booleanValue());
+//        }
+
+        params.put("teeth18", false);
+        params.put("teeth17", true);
+        params.put("teeth16", false);
+        params.put("teeth15", true);
+        params.put("teeth14", false);
+        params.put("teeth13", true);
+        params.put("teeth12", false);
+        params.put("teeth11", true);
+
+        params.put("teeth21", true);
+        params.put("teeth22", true);
+        params.put("teeth23", true);
+        params.put("teeth24", false);
+        params.put("teeth25", true);
+        params.put("teeth26", false);
+        params.put("teeth27", true);
+        params.put("teeth28", false);
+
+        params.put("teeth51", false);
+        params.put("teeth52", false);
+        params.put("teeth53", true);
+        params.put("teeth54", false);
+        params.put("teeth55", true);
+
+        params.put("teeth61", true);
+        params.put("teeth62", true);
+        params.put("teeth63", false);
+        params.put("teeth64", true);
+        params.put("teeth65", false);
+
+        params.put("teeth81", true);
+        params.put("teeth82", false);
+        params.put("teeth83", true);
+        params.put("teeth84", false);
+        params.put("teeth85", false);
+
+        params.put("teeth71", false);
+        params.put("teeth72", true);
+        params.put("teeth73", false);
+        params.put("teeth74", true);
+        params.put("teeth75", false);
+
+        params.put("teeth41", false);
+        params.put("teeth42", false);
+        params.put("teeth43", true);
+        params.put("teeth44", false);
+        params.put("teeth45", false);
+        params.put("teeth46", true);
+        params.put("teeth47", false);
+        params.put("teeth48", true);
+
+        params.put("teeth31", true);
+        params.put("teeth32", false);
+        params.put("teeth33", true);
+        params.put("teeth34", true);
+        params.put("teeth35", false);
+        params.put("teeth36", true);
+        params.put("teeth37", false);
+        params.put("teeth38", true);
 
         /*params.put("adviceList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAdviceDtoList().stream()
                 .map(prescriptionAdviceDto -> prescriptionAdviceDto.setAdviceName(capitalizeSentenceCase(prescriptionAdviceDto.getAdviceName())))
@@ -877,7 +934,7 @@ public class PrescriptionReportService {
                     return prescriptionChiefComplaintDto;
                 }).collect(Collectors.toList())));*/
 
-        params.put("chronicDiseaseList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChronicDiseaseDtoList().stream()
+        /*params.put("chronicDiseaseList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChronicDiseaseDtoList().stream()
                 .map(prescriptionChronicDiseaseDto -> {
                             //prescriptionChronicDiseaseDto.setChronicDiseaseName(capitalizeSentenceCase(prescriptionChronicDiseaseDto.getChronicDiseaseName()));
                             if (Objects.nonNull(prescriptionChronicDiseaseDto.getDuration())) {
@@ -887,7 +944,7 @@ public class PrescriptionReportService {
                             }
                             return prescriptionChronicDiseaseDto;
                         }
-                ).collect(Collectors.toList())));
+                ).collect(Collectors.toList())));*/
 
         params.put("diagnosisList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionDiagnosisDtoList()));
 
@@ -908,7 +965,7 @@ public class PrescriptionReportService {
                     return prescriptionInvestigationDto;
                 }).collect(Collectors.toList())));
 
-        params.put("pastHistoryList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionPastHistoryDtoList().stream()
+        /*params.put("pastHistoryList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionPastHistoryDtoList().stream()
                 .map(prescriptionPastHistoryDto -> {
                     //prescriptionPastHistoryDto.setPastHistory(capitalizeSentenceCase(prescriptionPastHistoryDto.getPastHistory()));
                     if (Objects.nonNull(prescriptionPastHistoryDto.getDuration())) {
@@ -917,9 +974,9 @@ public class PrescriptionReportService {
                         prescriptionPastHistoryDto.setDurationUnitName("");
                     }
                     return prescriptionPastHistoryDto;
-                }).collect(Collectors.toList())));
+                }).collect(Collectors.toList())));*/
 
-        params.put("procedureList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionProcedureDtoList()));
+//        params.put("procedureList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionProcedureDtoList()));
 
         List<String> historyList = new ArrayList<>();
         historyList.add("Family History - " + prescriptionDto.getFamilyHistory());
@@ -932,40 +989,6 @@ public class PrescriptionReportService {
 
         if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTreatmentDtoList())) {
             for (PrescriptionTreatmentDto prescriptionTreatmentDto : prescriptionDto.getPrescriptionTreatmentDtoList()) {
-                String medication = "";
-                /*if (Objects.nonNull(obj.getPrescriptionTreatmentDtoList().get(0).getPackTypeEnumValue())) {
-                    medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getPackTypeEnumValue() + " ";
-                }
-                if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getMedicineName())) {
-                    medication = medication + obj.getPrescriptionMedicationDtoList().get(0).getMedicineName() + " ";
-                }
-                if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getGenericName())) {
-                    medication = medication + "(" + obj.getPrescriptionMedicationDtoList().get(0).getGenericName() + ") ";
-                }
-                if (Objects.nonNull(obj.getPrescriptionMedicationDtoList().get(0).getRouteName())) {
-                    medication = medication + "[" + obj.getPrescriptionMedicationDtoList().get(0).getRouteName() + "] ";
-                }
-
-                String dose = "";
-                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDosageName())) {
-                    dose = dose + obj.getPrescriptionDoseDtoList().get(0).getDosageName() + " ";
-                }
-                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDuration())) {
-                    dose = dose + "[" + obj.getPrescriptionDoseDtoList().get(0).getDuration() + " ";
-                }
-                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDurationUnitName())) {
-                    dose = dose + obj.getPrescriptionDoseDtoList().get(0).getDurationUnitName() + "] ";
-                }
-                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getDosageQuantity())) {
-                    dose = dose + "Qty " + obj.getPrescriptionDoseDtoList().get(0).getDosageQuantity();
-                }
-                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getContinueIndicator()) && obj.getPrescriptionDoseDtoList().get(0).getContinueIndicator()) {
-                    dose = dose + " Continue";
-                }
-                if (Objects.nonNull(obj.getPrescriptionDoseDtoList().get(0).getInstructionName())) {
-                    dose = dose + " " + obj.getPrescriptionDoseDtoList().get(0).getInstructionName();
-                }*/
-
                 prescriptionTreatmentDtoList.add(prescriptionTreatmentDto);
 
             }
