@@ -1,11 +1,12 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.dto.opd_service.PrescriptionDentalTreatmentPlanDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionTherapyDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTherapySearchDto;
-import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.entity.Prescription;
+import co.egen.somch.opd.entity.PrescriptionTherapy;
+import co.egen.somch.opd.entity.QPrescription;
+import co.egen.somch.opd.entity.QPrescriptionTherapy;
 import co.egen.somch.opd.repository.PrescriptionTherapyRepository;
-import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.predicate.PrescriptionTherapyPredicateService;
 import co.egen.somch.opd.service.transform.PrescriptionTherapyTransform;
 import com.querydsl.core.types.Predicate;
@@ -22,18 +23,15 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.opd.service.transform.PrescriptionDentalTreatmentPlanTransform.mapPrescriptionDentalTreatmentPlan;
-
 
 @Service
 @AllArgsConstructor
 public class PrescriptionTherapyService {
+
   private final PrescriptionTherapyRepository prescriptionTherapyRepository;
   private final EntityManager entityManager;
 
-
-
-  public void updatePrescriptionTherapy(Prescription prescription, List<PrescriptionTherapyDto> prescriptionTherapyDtoList) {
+  public void saveOrUpdatePrescriptionTherapy(Prescription prescription, List<PrescriptionTherapyDto> prescriptionTherapyDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionTherapyDtoList)) {
       List<PrescriptionTherapy> prescriptionTherapyList = prescriptionTherapyDtoList.stream()
         .map(prescriptionTherapyDto -> PrescriptionTherapyTransform.toPrescriptionTherapy(prescription, prescriptionTherapyDto))

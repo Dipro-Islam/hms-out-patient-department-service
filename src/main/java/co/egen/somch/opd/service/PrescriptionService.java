@@ -1,17 +1,15 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
-import co.egen.somch.common.dto.opd_service.ReferredAppointmentInfoDto;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
-import co.egen.somch.common.enums.opd_service.ReferredType;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTherapySearchDto;
 import co.egen.somch.opd.dto.report.PrescriptionReportDto;
-import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.proxy.pharmacy_service.support.PharmacySupport;
 import co.egen.somch.opd.repository.PrescriptionRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
@@ -96,10 +94,9 @@ public class PrescriptionService {
     savePrescriptionComposition(prescriptionFromDb, prescriptionDto);
 
     appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
-    var referredAppointmentInfo = this.referredAppointmentInfoService.toReferredAppointmentInfo(prescriptionFromDb, prescriptionDto);
-    if(Objects.nonNull(referredAppointmentInfo)){
-      this.referredAppointmentInfoService.saveReferredAppointmentInfo(referredAppointmentInfo);
-    }
+
+    this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionFromDb, prescriptionDto);
+
     var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb, prescriptionDto);
     pharmacySupport.saveMedicineDelivery(medicineDeliveryDto);
 
@@ -129,6 +126,9 @@ public class PrescriptionService {
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList())) {
       prescriptionDentalTreatmentPlanService.savePrescriptionDentalTreatmentPlan(prescription, prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList());
     }
+    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTherapyDtoList())) {
+      prescriptionTherapyService.saveOrUpdatePrescriptionTherapy(prescription, prescriptionDto.getPrescriptionTherapyDtoList());
+    }
   }
 
   @Transactional
@@ -137,10 +137,7 @@ public class PrescriptionService {
     mapPrescription(prescription, prescriptionDto);
     prescription = prescriptionRepository.save(prescription);
     updatePrescriptionComposition(prescription, prescriptionDto);
-    ReferredAppointmentInfo referredAppointmentInfo=this.referredAppointmentInfoService.toReferredAppointmentInfo(prescription, prescriptionDto);
-    if(Objects.nonNull(referredAppointmentInfo)){
-      this.referredAppointmentInfoService.updateReferredAppointmentInfo(referredAppointmentInfo);
-    }
+    this.referredAppointmentInfoService.updateReferredAppointmentInfo(prescription, prescriptionDto);
     return mapPrescriptionDto(prescription);
   }
 
@@ -482,7 +479,7 @@ public class PrescriptionService {
       prescriptionDentalTreatmentPlanService.updatePrescriptionDentalTreatmentPlan(prescription, prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList());
     }
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTherapyDtoList())) {
-      prescriptionTherapyService.updatePrescriptionTherapy(prescription, prescriptionDto.getPrescriptionTherapyDtoList());
+      prescriptionTherapyService.saveOrUpdatePrescriptionTherapy(prescription, prescriptionDto.getPrescriptionTherapyDtoList());
     }
   }
 

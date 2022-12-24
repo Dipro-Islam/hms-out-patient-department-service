@@ -70,7 +70,7 @@ public class ReferredAppointmentInfo extends Auditable {
   @Column(name = "patient_name")
   private String patientName;
 
-  @ManyToOne(fetch = FetchType.LAZY)
+  @OneToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_referred_patient_prescription_id"))
   private Prescription prescription;
 
@@ -107,11 +107,10 @@ public class ReferredAppointmentInfo extends Auditable {
   @Column(name = "is_appointed")
   private Boolean isAppointed;
 
-  public ReferredAppointmentInfo(String id) {
-    this.id = id;
-  }
-
   @OneToMany(mappedBy = "referredAppointmentInfo", fetch = FetchType.LAZY)
   private List<Appointment> appointmentList;
 
+  public ReferredAppointmentInfo(String id) {
+    this.id = id;
+  }
 }

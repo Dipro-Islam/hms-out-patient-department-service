@@ -1,5 +1,7 @@
 package co.egen.somch.opd.service.transform;
 
+import co.egen.somch.common.dto.opd_service.AppointmentDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.ReferredAppointmentInfoDto;
 import co.egen.somch.common.dto.opd_service.TicketDto;
 import co.egen.somch.opd.entity.Appointment;
@@ -13,7 +15,8 @@ import static co.egen.somch.opd.service.transform.AppointmentTransform.prepareAp
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPrescriptionDto;
 import static co.egen.somch.opd.service.transform.TicketTransform.prepareTicketDto;
 
-public class ReferredPatientTransform {
+public class ReferredAppointmentInfoTransform {
+
     public static ReferredAppointmentInfoDto mapReferredAppointmentInfoDto(ReferredAppointmentInfo referredAppointmentInfo) {
         return ReferredAppointmentInfoDto.builder()
                 .id(referredAppointmentInfo.getId())
@@ -74,5 +77,36 @@ public class ReferredPatientTransform {
                 .ticketNcId(referredPatientDto.getTicketNcId())
                 .referredType(referredPatientDto.getReferredType())
                 .build();
+    }
+
+    public static ReferredAppointmentInfoDto toReferredAppointmentInfoDto(ReferredAppointmentInfo referredAppointmentInfo) {
+
+        return ReferredAppointmentInfoDto.builder()
+          .id(referredAppointmentInfo.getId())
+          .referredDate(referredAppointmentInfo.getReferredDate())
+          .referredById(referredAppointmentInfo.getReferredById())
+          .referredByName(referredAppointmentInfo.getReferredByName())
+          .fromDepartmentId(referredAppointmentInfo.getFromDepartmentId())
+          .fromDepartmentName(referredAppointmentInfo.getFromDepartmentName())
+          .patientId(referredAppointmentInfo.getPatientId())
+          .patientRegId(referredAppointmentInfo.getPatientRegId())
+          .patientName(referredAppointmentInfo.getPatientName())
+          .toDepartmentId(referredAppointmentInfo.getToDepartmentId())
+          .toDepartmentName(referredAppointmentInfo.getToDepartmentName())
+          .referredToId(referredAppointmentInfo.getReferredToId())
+          .referredToName(referredAppointmentInfo.getReferredToName())
+          .referredToHospitalId(referredAppointmentInfo.getReferredToHospitalId())
+          .referredToHospitalName(referredAppointmentInfo.getReferredToHospitalName())
+          .prescriptionDto(new PrescriptionDto(referredAppointmentInfo.getPrescriptionId()))
+          .prescriptionId(referredAppointmentInfo.getPrescriptionId())
+          .prescriptionNcId(referredAppointmentInfo.getPrescriptionNcId())
+          .appointmentDto(new AppointmentDto(referredAppointmentInfo.getAppointmentId()))
+          .appointmentId(referredAppointmentInfo.getAppointmentId())
+          .appointmentNcId(referredAppointmentInfo.getAppointmentNcId())
+          .ticketDto(new TicketDto(referredAppointmentInfo.getTicketId()))
+          .ticketId(referredAppointmentInfo.getTicketId())
+          .ticketNcId(referredAppointmentInfo.getTicketNcId())
+          .referredType(referredAppointmentInfo.getReferredType())
+          .build();
     }
 }
