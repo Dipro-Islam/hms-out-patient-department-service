@@ -136,7 +136,7 @@ public class PrescriptionService {
     mapPrescription(prescription, prescriptionDto);
     prescription = prescriptionRepository.save(prescription);
     updatePrescriptionComposition(prescription, prescriptionDto);
-    this.referredAppointmentInfoService.updateReferredAppointmentInfo(prescription, prescriptionDto);
+   // this.referredAppointmentInfoService.updateReferredAppointmentInfo(prescription, prescriptionDto);
     return mapPrescriptionDto(prescription);
   }
 
