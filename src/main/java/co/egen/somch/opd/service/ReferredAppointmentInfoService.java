@@ -63,7 +63,7 @@ public class ReferredAppointmentInfoService {
 
 
     public ReferredAppointmentInfo toReferredAppointmentInfo( Prescription prescription, PrescriptionDto prescriptionDto) {
-        ReferredType referredType=null;
+        ReferredType referredType;
         if (!StringUtils.isEmpty(prescriptionDto.getReferredDoctorId())) {
             referredType = ReferredType.Doctor;
         }
@@ -72,6 +72,8 @@ public class ReferredAppointmentInfoService {
         }
         else if (!StringUtils.isEmpty(prescriptionDto.getReferredHospitalId())) {
             referredType = ReferredType.Hospital;
+        }else{
+            return null;
         }
         return ReferredAppointmentInfo.builder()
           .referredDate(LocalDateTime.now())

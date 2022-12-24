@@ -97,8 +97,9 @@ public class PrescriptionService {
 
     appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
     var referredAppointmentInfo = this.referredAppointmentInfoService.toReferredAppointmentInfo(prescriptionFromDb, prescriptionDto);
-    this.referredAppointmentInfoService.saveReferredAppointmentInfo(referredAppointmentInfo);
-
+    if(Objects.nonNull(referredAppointmentInfo)){
+      this.referredAppointmentInfoService.saveReferredAppointmentInfo(referredAppointmentInfo);
+    }
     var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb, prescriptionDto);
     pharmacySupport.saveMedicineDelivery(medicineDeliveryDto);
 
@@ -137,7 +138,9 @@ public class PrescriptionService {
     prescription = prescriptionRepository.save(prescription);
     updatePrescriptionComposition(prescription, prescriptionDto);
     ReferredAppointmentInfo referredAppointmentInfo=this.referredAppointmentInfoService.toReferredAppointmentInfo(prescription, prescriptionDto);
-    this.referredAppointmentInfoService.updateReferredAppointmentInfo(referredAppointmentInfo);
+    if(Objects.nonNull(referredAppointmentInfo)){
+      this.referredAppointmentInfoService.updateReferredAppointmentInfo(referredAppointmentInfo);
+    }
     return mapPrescriptionDto(prescription);
   }
 
