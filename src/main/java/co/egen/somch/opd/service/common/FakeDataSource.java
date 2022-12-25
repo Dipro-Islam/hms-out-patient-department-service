@@ -1,7 +1,7 @@
 package co.egen.somch.opd.service.common;
 
-import co.egen.somch.opd.dto.prescription_report.PrescriptionDentalTreatmentPlanReportDto;
 import co.egen.somch.opd.dto.prescription_report.PrescriptionLabelReportDto;
+import co.egen.somch.opd.dto.report.PrescriptionDentalTreatmentPlanReportDto;
 
 import java.util.List;
 
