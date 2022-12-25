@@ -7,10 +7,12 @@ import co.egen.somch.common.enums.opd_service.HeightType;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.dto.report.OphthalmologyExaminationReportDto;
+import co.egen.somch.opd.dto.report.PrescriptionDentalTreatmentPlanReportDto;
 import co.egen.somch.opd.dto.report.PrescriptionTherapyReportDto;
 import co.egen.somch.opd.proxy.registration_service.dto.EmployeeDepartmentProjection;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
+import co.egen.somch.opd.service.common.FakeDataSource;
 import co.egen.somch.opd.service.common.ReportResourceService;
 import co.egen.somch.opd.service.enums.ReportResourceEnum;
 import lombok.RequiredArgsConstructor;
@@ -760,8 +762,8 @@ public class PrescriptionReportService {
                 .patientRegId(prescriptionDto.getPatientRegId())
                 .build());
 
-        //todo: need to check this method by mahadi vai
-        List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = Collections.EMPTY_LIST ;//registrationSupport.getAllEmployeeDepartmentByEmployeeId();
+        EmployeeDto employeeDto = registrationSupport.getEmployeeById(prescriptionDto.getPrescribedById());
+
         var params = new HashMap<String, Object>();
 
         params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
@@ -771,13 +773,9 @@ public class PrescriptionReportService {
         params.put("patientName", prescriptionDto.getPatientName());
         params.put("coName", patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
         params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
+        params.put("signatory", employeeDto.getSignatory());
 
         params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
-
-        params.put("doctorName", prescriptionDto.getPrescribedByName());
-        params.put("doctorDegree1", null);
-        params.put("doctorDegree2", null);
-        params.put("doctorDegree3", null);
 
         params.put("clinicalId", prescriptionDto.getClinicalId());
         params.put("clinicalName", prescriptionDto.getClinicalName());
@@ -787,11 +785,6 @@ public class PrescriptionReportService {
         params.put("deathName", prescriptionDto.getDeathName());
         params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
         params.put("policeCaseReason", prescriptionDto.getPoliceCaseReason());
-
-        var departments = employeeDepartmentProjectionList.stream()
-                .map(itm -> itm.getDepartmentName())
-                .collect(Collectors.joining(", "));
-        params.put("doctorDepartments", departments);
 
         String disposal = "";
         if (Objects.nonNull(prescriptionDto.getDisposalName())) {
@@ -994,9 +987,18 @@ public class PrescriptionReportService {
             }
         }
 
-
         params.put("medicinesList", new JRBeanCollectionDataSource(prescriptionTreatmentDtoList));
 
+
+        List<PrescriptionDentalTreatmentPlanReportDto> dentalTreatmentPlanAndExecutionList =
+            FakeDataSource.getPrescriptionDentalTreatmentPlanReportDtoList();
+
+//        if(!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList())) {
+//
+//        }
+
+        //todo: will be fixed by Mahua apu
+        params.put("dentalTreatmentPlanAndExecutionList", new JRBeanCollectionDataSource(dentalTreatmentPlanAndExecutionList));
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
