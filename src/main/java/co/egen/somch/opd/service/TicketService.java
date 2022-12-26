@@ -93,10 +93,10 @@ public class TicketService {
       synchronized (this) {
         var patientRegInfoDto = this.getPatientRegInfoDto(
           PatientRegistrationSearch.builder()
-            .patientRegId(ticketDto.getPatientRegId()).build()
+            .patientRegId(ticketDto.getPatientRegId())
+            .build()
         );
-        ticketDto
-          .setTicketNcId(this.generateTicketNcId())
+        ticketDto.setTicketNcId(this.generateTicketNcId())
           .setTicketStatus(TicketStatus.Pending)
           .setPatientId(patientRegInfoDto.getId())
           .setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
@@ -111,8 +111,7 @@ public class TicketService {
         return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
       }
     } else {
-      //todo: need to throw custom exception in here
-      throw new NotFoundException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
+      throw new UserInformException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
     }
   }
 

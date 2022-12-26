@@ -2,6 +2,7 @@ package co.egen.somch.opd.controller;
 
 import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
+import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
@@ -28,7 +29,8 @@ import java.util.*;
 @RequestMapping(path = "/appointment")
 @RequiredArgsConstructor
 @Slf4j
-public class AppointmentController {
+public class AppointmentController extends BadRequestHandler {
+
   private final ApiResponseEntityFactory responseFactory;
   private final AppointmentService appointmentService;
 
