@@ -37,12 +37,10 @@ import static org.apache.logging.log4j.util.Strings.EMPTY;
 @Service
 @RequiredArgsConstructor
 public class PrescriptionReportService {
-
   private final ReportResourceService reportResourceService;
   private final PrescriptionService prescriptionService;
   private final RegistrationSupport registrationSupport;
   private static final DecimalFormat df = new DecimalFormat("0.00");
-
   private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
 
   public byte[] printGeneralPrescription(String id) throws Exception {
@@ -536,8 +534,6 @@ public class PrescriptionReportService {
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
-
-
 
   private void putChiefComplaintListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
     params.put("chiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList().stream()
