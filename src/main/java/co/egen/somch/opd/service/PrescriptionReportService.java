@@ -81,7 +81,7 @@ public class PrescriptionReportService {
     params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
     params.put("deathName", prescriptionDto.getDeathName());
     params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
-    params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason())?prescriptionDto.getPoliceCaseReason() : null);
+    params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason()) ? prescriptionDto.getPoliceCaseReason() : null);
 
     //todo: has to be mapped by Mahua Apu
     params.put("chiefComplaintList", new JRBeanCollectionDataSource(putChiefComplaintListValue(prescriptionDto)));
@@ -145,7 +145,7 @@ public class PrescriptionReportService {
     params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
     params.put("deathName", prescriptionDto.getDeathName());
     params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
-    params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason())?prescriptionDto.getPoliceCaseReason() : null);
+    params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason()) ? prescriptionDto.getPoliceCaseReason() : null);
 
     //todo: has to be mapped by Mahua Apu
     params.put("chiefComplaintList", new JRBeanCollectionDataSource(putChiefComplaintListValue(prescriptionDto)));
@@ -210,7 +210,7 @@ public class PrescriptionReportService {
     params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
     params.put("deathName", prescriptionDto.getDeathName());
     params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
-    params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason())?prescriptionDto.getPoliceCaseReason() : null);
+    params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason()) ? prescriptionDto.getPoliceCaseReason() : null);
     params.put("followupDate", LocalDate.now().toString());
 
     //todo: has to be mapped by Mahua Apu
@@ -275,7 +275,7 @@ public class PrescriptionReportService {
     params.put("deathId", prescriptionDto.getDeathId());
     params.put("deathName", prescriptionDto.getDeathName());
     params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
-    params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason())?prescriptionDto.getPoliceCaseReason() : null);
+    params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason()) ? prescriptionDto.getPoliceCaseReason() : null);
 
     var departments = employeeDepartmentProjectionList.stream()
         .map(itm -> itm.getDepartmentName())
@@ -354,7 +354,7 @@ public class PrescriptionReportService {
     params.put("deathId", prescriptionDto.getDeathId());
     params.put("deathName", prescriptionDto.getDeathName());
     params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
-    params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason())?prescriptionDto.getPoliceCaseReason() : null);
+    params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason()) ? prescriptionDto.getPoliceCaseReason() : null);
 
     params.put("referredHospital", prescriptionDto.getReferredHospitalName());
     params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
@@ -507,7 +507,7 @@ public class PrescriptionReportService {
     params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
     params.put("deathName", prescriptionDto.getDeathName());
     params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
-    params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason())?prescriptionDto.getPoliceCaseReason() : null);
+    params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason()) ? prescriptionDto.getPoliceCaseReason() : null);
 
     //todo: has to be mapped by Mahua Apu
     params.put("chiefComplaintList", new JRBeanCollectionDataSource(putChiefComplaintListValue(prescriptionDto)));
@@ -535,7 +535,7 @@ public class PrescriptionReportService {
   }
 
   private List<PrescriptionLabelReportDto> putChiefComplaintListValue(PrescriptionDto prescriptionDto) {
-   return prescriptionDto.getPrescriptionChiefComplaintDtoList().stream()
+    return prescriptionDto.getPrescriptionChiefComplaintDtoList().stream()
         .map(prescriptionChiefComplaintDto -> {
           PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
           if (Objects.nonNull(prescriptionChiefComplaintDto.getUserInput())) {
@@ -545,7 +545,7 @@ public class PrescriptionReportService {
           }
 
           if (Objects.nonNull(prescriptionChiefComplaintDto.getDuration())) {
-            prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText() + prescriptionChiefComplaintDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionChiefComplaintDto.getDurationUnitName()));
+            prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText() + " " + prescriptionChiefComplaintDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionChiefComplaintDto.getDurationUnitName()));
           }
           return prescriptionLabelReportDto;
         }).collect(Collectors.toList());
@@ -601,13 +601,13 @@ public class PrescriptionReportService {
   private List<PrescriptionLabelReportDto> putVitalListValue(PrescriptionDto prescriptionDto) {
     return prescriptionDto.getPrescriptionVitalDtoList().stream()
         .map(prescriptionVitalDto -> {
-              Map<String, String> map = getVitalFormattedText(prescriptionVitalDto);
-              if (StringUtils.isNotEmpty(map.get("part1")) || StringUtils.isNotEmpty(map.get("part2"))) {
-                PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
-                prescriptionLabelReportDto.setText(map.get("part1").concat(map.get("part2")));
-                return prescriptionLabelReportDto;
-              } else return null;
-            }).collect(Collectors.toList());
+          Map<String, String> map = getVitalFormattedText(prescriptionVitalDto);
+          if (StringUtils.isNotEmpty(map.get("part1")) || StringUtils.isNotEmpty(map.get("part2"))) {
+            PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
+            prescriptionLabelReportDto.setText(map.get("part1").concat(map.get("part2")));
+            return prescriptionLabelReportDto;
+          } else return null;
+        }).collect(Collectors.toList());
   }
 
   private List<PrescriptionLabelReportDto> putInvestigationPathologyListValue(PrescriptionDto prescriptionDto) {
@@ -616,8 +616,6 @@ public class PrescriptionReportService {
             (Objects.nonNull(prescriptionInvestigationDto.getDepartmentType()) && prescriptionInvestigationDto.getDepartmentType().equals("Pathology")))
         .map(prescriptionInvestigationDto -> {
           PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
-          System.out.println("InvestigationName: " + prescriptionInvestigationDto.getInvestigationName());
-          System.out.println("DepartmentName: " + prescriptionInvestigationDto.getDepartmentName());
           prescriptionLabelReportDto.setText(prescriptionInvestigationDto.getInvestigationName() + "(" + prescriptionInvestigationDto.getDepartmentName() + ")");
           return prescriptionLabelReportDto;
         })
@@ -709,7 +707,7 @@ public class PrescriptionReportService {
 
   private static String putFollowupValue(PrescriptionDto prescriptionDto) {
     if (Objects.nonNull(prescriptionDto.getFollowupDate())) {
-     return getStringFromDate(prescriptionDto.getFollowupDate(), "dd/MM/yyyy");
+      return getStringFromDate(prescriptionDto.getFollowupDate(), "dd/MM/yyyy");
     } else {
       String followupDate = null;
       if (Objects.nonNull(prescriptionDto.getFollowupDuration())) {
@@ -1187,7 +1185,7 @@ public class PrescriptionReportService {
 //                    .build();
 //            rightOpDtoList.add(rightDto);
 //        }
-  return leftOpDtoList;
+    return leftOpDtoList;
   }
 
   private List<PrescriptionLabelReportDto> putPrescriptionTherapyListValue(PrescriptionDto prescriptionDto) {
@@ -1215,8 +1213,8 @@ public class PrescriptionReportService {
         .map(prescriptionDentalFindingDto -> {
           PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
           prescriptionLabelReportDto.setText(prescriptionDentalFindingDto.getTeethName()
-              + prescriptionDentalFindingDto.getOtherFinding() +
-              prescriptionDentalFindingDto.getOtherFindingFlag());
+              + " " + prescriptionDentalFindingDto.getOtherFinding()
+              + " " + prescriptionDentalFindingDto.getOtherFindingFlag());
           return prescriptionLabelReportDto;
         }).collect(Collectors.toList());
   }
