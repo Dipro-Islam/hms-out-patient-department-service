@@ -537,48 +537,7 @@ public class PrescriptionReportService {
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
-  private static void putMedicineListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
-    params.put("medicinesList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionTreatmentDtoList().stream().map(
-        prescriptionTreatmentDto -> {
-          PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
-          String medication = "";
-          if (Objects.nonNull(prescriptionTreatmentDto.getPackTypeEnumValue())) {
-            medication = medication + prescriptionTreatmentDto.getPackTypeEnumValue() + " ";
-          }
-          if (Objects.nonNull(prescriptionTreatmentDto.getMedicineName())) {
-            medication = medication + prescriptionTreatmentDto.getMedicineName() + " ";
-          }
-          if (Objects.nonNull(prescriptionTreatmentDto.getGenericName())) {
-            medication = medication + "(" + prescriptionTreatmentDto.getGenericName() + ") ";
-          }
-          if (Objects.nonNull(prescriptionTreatmentDto.getRouteName())) {
-            medication = medication + "[" + prescriptionTreatmentDto.getRouteName() + "] ";
-          }
-          prescriptionLabelReportDto.setLabel(medication);
 
-          String dose = "";
-          if (Objects.nonNull(prescriptionTreatmentDto.getDoseName())) {
-            dose = dose + prescriptionTreatmentDto.getDoseName() + " ";
-          }
-          if (Objects.nonNull(prescriptionTreatmentDto.getDuration())) {
-            dose = dose + "[" + prescriptionTreatmentDto.getDuration() + " ";
-          }
-          if (Objects.nonNull(prescriptionTreatmentDto.getDurationUnitName())) {
-            dose = dose + prescriptionTreatmentDto.getDurationUnitName() + "] ";
-          }
-          if (Objects.nonNull(prescriptionTreatmentDto.getDoseQuantity())) {
-            dose = dose + "Qty " + prescriptionTreatmentDto.getDoseQuantity();
-          }
-          if (Objects.nonNull(prescriptionTreatmentDto.getContinueIndicator()) && prescriptionTreatmentDto.getContinueIndicator()) {
-            dose = dose + " Continue";
-          }
-          if (Objects.nonNull(prescriptionTreatmentDto.getInstructionName())) {
-            dose = dose + " " + prescriptionTreatmentDto.getInstructionName();
-          }
-          prescriptionLabelReportDto.setText(dose);
-          return prescriptionLabelReportDto;
-        }).collect(Collectors.toList())));
-  }
 
   private void putChiefComplaintListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
     params.put("chiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList().stream()
@@ -785,6 +744,49 @@ public class PrescriptionReportService {
     } else {
       params.put("disposal", disposal);
     }
+  }
+
+  private static void putMedicineListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
+    params.put("medicinesList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionTreatmentDtoList().stream().map(
+        prescriptionTreatmentDto -> {
+          PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
+          String medication = "";
+          if (Objects.nonNull(prescriptionTreatmentDto.getPackTypeEnumValue())) {
+            medication = medication + prescriptionTreatmentDto.getPackTypeEnumValue() + " ";
+          }
+          if (Objects.nonNull(prescriptionTreatmentDto.getMedicineName())) {
+            medication = medication + prescriptionTreatmentDto.getMedicineName() + " ";
+          }
+          if (Objects.nonNull(prescriptionTreatmentDto.getGenericName())) {
+            medication = medication + "(" + prescriptionTreatmentDto.getGenericName() + ") ";
+          }
+          if (Objects.nonNull(prescriptionTreatmentDto.getRouteName())) {
+            medication = medication + "[" + prescriptionTreatmentDto.getRouteName() + "] ";
+          }
+          prescriptionLabelReportDto.setLabel(medication);
+
+          String dose = "";
+          if (Objects.nonNull(prescriptionTreatmentDto.getDoseName())) {
+            dose = dose + prescriptionTreatmentDto.getDoseName() + " ";
+          }
+          if (Objects.nonNull(prescriptionTreatmentDto.getDuration())) {
+            dose = dose + "[" + prescriptionTreatmentDto.getDuration() + " ";
+          }
+          if (Objects.nonNull(prescriptionTreatmentDto.getDurationUnitName())) {
+            dose = dose + prescriptionTreatmentDto.getDurationUnitName() + "] ";
+          }
+          if (Objects.nonNull(prescriptionTreatmentDto.getDoseQuantity())) {
+            dose = dose + "Qty " + prescriptionTreatmentDto.getDoseQuantity();
+          }
+          if (Objects.nonNull(prescriptionTreatmentDto.getContinueIndicator()) && prescriptionTreatmentDto.getContinueIndicator()) {
+            dose = dose + " Continue";
+          }
+          if (Objects.nonNull(prescriptionTreatmentDto.getInstructionName())) {
+            dose = dose + " " + prescriptionTreatmentDto.getInstructionName();
+          }
+          prescriptionLabelReportDto.setText(dose);
+          return prescriptionLabelReportDto;
+        }).collect(Collectors.toList())));
   }
 
   private static void putDentalTreatmentPlanAndExecutionListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
