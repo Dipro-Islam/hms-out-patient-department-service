@@ -1601,16 +1601,17 @@
 						<property name="com.jaspersoft.studio.table.style.detail" value="Table 4_TD"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.components.autoresize.proportional" value="true"/>
 					</reportElement>
 					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
 						<datasetRun subDataset="medicines" uuid="130bf873-9ca6-4806-8c4c-d64efedf4543">
 							<dataSourceExpression><![CDATA[$P{medicinesList}]]></dataSourceExpression>
 						</datasetRun>
-						<jr:column width="20" uuid="315d0102-8368-4de0-b26c-7454bb506992">
+						<jr:column width="14" uuid="315d0102-8368-4de0-b26c-7454bb506992">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
 							<jr:detailCell style="Table 4_TD" height="10">
 								<textField>
-									<reportElement x="0" y="0" width="20" height="10" uuid="326ffb79-756c-45aa-b4a1-5f8d6ac751ab"/>
+									<reportElement x="0" y="0" width="14" height="10" uuid="326ffb79-756c-45aa-b4a1-5f8d6ac751ab"/>
 									<textElement textAlignment="Right">
 										<font size="8" isBold="true"/>
 									</textElement>
@@ -1618,16 +1619,16 @@
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="260" uuid="ee66d55b-b283-4f53-8f7d-90800bc6f61e">
+						<jr:column width="175" uuid="ee66d55b-b283-4f53-8f7d-90800bc6f61e">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
 							<jr:detailCell style="Table 4_TD" height="10">
 								<property name="com.jaspersoft.studio.unit.height" value="px"/>
 								<textField textAdjust="StretchHeight">
-									<reportElement x="0" y="0" width="260" height="10" uuid="ff479f37-1e1e-422c-8f70-39fa73f337c8"/>
-									<textElement verticalAlignment="Middle">
+									<reportElement x="0" y="0" width="175" height="10" uuid="ff479f37-1e1e-422c-8f70-39fa73f337c8"/>
+									<textElement verticalAlignment="Middle" markup="html">
 										<font size="8"/>
 									</textElement>
-									<textFieldExpression><![CDATA[$F{label}+ "[" +$F{text}+"]"]]></textFieldExpression>
+									<textFieldExpression><![CDATA[$F{label}+ "<br>" +$F{text}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>

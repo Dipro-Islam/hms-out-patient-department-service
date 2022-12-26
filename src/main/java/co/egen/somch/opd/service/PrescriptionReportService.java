@@ -19,6 +19,7 @@ import co.egen.somch.opd.service.enums.ReportResourceEnum;
 import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
@@ -249,8 +250,8 @@ public class PrescriptionReportService {
         .patientRegId(prescriptionDto.getPatientRegId())
         .build());
 
-    //todo: need to check this method by mahadi vai
-    List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = Collections.EMPTY_LIST;//registrationSupport.getAllEmployeeDepartmentByEmployeeId();
+    EmployeeDto employeeDto = registrationSupport.getEmployeeById(prescriptionDto.getPrescribedById());
+
     var params = new HashMap<String, Object>();
 
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
@@ -260,33 +261,11 @@ public class PrescriptionReportService {
     params.put("patientName", prescriptionDto.getPatientName());
     params.put("coName", patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
     params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
-
     params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
-
-    params.put("doctorName", prescriptionDto.getPrescribedByName());
-    params.put("doctorDegree1", null);
-    params.put("doctorDegree2", null);
-    params.put("doctorDegree3", null);
-
-    params.put("clinicalId", prescriptionDto.getClinicalId());
-    params.put("clinicalName", prescriptionDto.getClinicalName());
-    params.put("medicoLegalId", prescriptionDto.getMedicoLegalId());
-    params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
-    params.put("deathId", prescriptionDto.getDeathId());
-    params.put("deathName", prescriptionDto.getDeathName());
-    params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
-    params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason()) ? prescriptionDto.getPoliceCaseReason() : null);
-
-    var departments = employeeDepartmentProjectionList.stream()
-        .map(itm -> itm.getDepartmentName())
-        .collect(Collectors.joining(", "));
-    params.put("doctorDepartments", departments);
-
-    params.put("doctorChamber", "SOMCH");
+    params.put("signatory", employeeDto.getSignatory());
     params.put("departmentName", prescriptionDto.getDepartmentName());
     params.put("prescriptionId", prescriptionDto.getPrescriptionNcId());
     params.put("visitDateTime", DateUtility.getStringFromDateTime(prescriptionDto.getPrescriptionDate(), "dd/MM/yyyy hh:mm a"));
-
     params.put("prescriptionEyeDto", prescriptionDto.getPrescriptionEyeDto());
 
     params.put("rightSphDv", prescriptionDto.getPrescriptionEyeDto().getRightSphDv());
@@ -607,7 +586,7 @@ public class PrescriptionReportService {
             prescriptionLabelReportDto.setText(map.get("part1").concat(map.get("part2")));
             return prescriptionLabelReportDto;
           } else return null;
-        }).collect(Collectors.toList());
+        }).filter(Objects::nonNull).collect(Collectors.toList());
   }
 
   private List<PrescriptionLabelReportDto> putInvestigationPathologyListValue(PrescriptionDto prescriptionDto) {
@@ -1189,6 +1168,11 @@ public class PrescriptionReportService {
   }
 
   private List<PrescriptionLabelReportDto> putPrescriptionTherapyListValue(PrescriptionDto prescriptionDto) {
+
+    if(CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTherapyDtoList())) {
+      return List.of();
+    };
+
     return prescriptionDto.getPrescriptionTherapyDtoList().stream()
         .map(prescriptionTherapyDto -> {
           PrescriptionLabelReportDto reportDto = new PrescriptionLabelReportDto();
