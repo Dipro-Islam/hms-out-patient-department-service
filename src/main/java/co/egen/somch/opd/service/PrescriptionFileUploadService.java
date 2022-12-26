@@ -41,6 +41,9 @@ public class PrescriptionFileUploadService {
       .id(prescription.getId())
       .docId(prescriptionFileUploadDto.getDocId())
       .docName(prescriptionFileUploadDto.getDocName())
+      .prescription(new Prescription(prescription.getId()))
+      .prescriptionId(prescription.getId())
+      .prescriptionNcId(prescription.getPrescriptionNcId())
       .build();
     prescriptionFileUpload.setEnabled(prescriptionFileUploadDto.getEnabled());
     return prescriptionFileUpload;
