@@ -40,10 +40,7 @@
 		</box>
 	</style>
 	<parameter name="age" class="java.lang.String"/>
-	<parameter name="studentName" class="java.lang.String"/>
 	<parameter name="logo" class="java.awt.Image"/>
-	<parameter name="startDate" class="java.lang.String"/>
-	<parameter name="endDate" class="java.lang.String"/>
 	<parameter name="somchLogo" class="java.awt.Image"/>
 	<parameter name="departmentName" class="java.lang.String"/>
 	<parameter name="serviceId" class="java.lang.String"/>
@@ -52,15 +49,8 @@
 	<parameter name="prescriptionId" class="java.lang.String"/>
 	<parameter name="visitDateTime" class="java.lang.String"/>
 	<parameter name="gender" class="java.lang.String"/>
-	<parameter name="followupDate" class="java.lang.String"/>
 	<parameter name="doctorName" class="java.lang.String"/>
 	<parameter name="disposal" class="java.lang.String"/>
-	<parameter name="doctorDegree1" class="java.lang.String"/>
-	<parameter name="doctorChamber" class="java.lang.String"/>
-	<parameter name="doctorDepartments" class="java.lang.String"/>
-	<parameter name="deathId" class="java.lang.String"/>
-	<parameter name="policeCaseReason" class="java.lang.String"/>
-	<parameter name="isPoliceCase" class="java.lang.String"/>
 	<parameter name="printFormattedDateTime" class="java.lang.String"/>
 	<parameter name="rightSphDv" class="java.lang.String"/>
 	<parameter name="rightSphNv" class="java.lang.String"/>
@@ -83,6 +73,7 @@
 	<parameter name="remarks" class="java.lang.String"/>
 	<parameter name="glassType" class="java.lang.String"/>
 	<parameter name="usageType" class="java.lang.String"/>
+	<parameter name="signatory" class="java.lang.String"/>
 	<queryString language="SQL">
 		<![CDATA[select * from address]]>
 	</queryString>
@@ -718,6 +709,9 @@
 					<reportElement x="218" y="10" width="80" height="20" uuid="2facc335-6bf7-41bc-ae80-a9b5fe8d7e19">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
 					<text><![CDATA[L/E]]></text>
 				</staticText>
 				<staticText>
@@ -886,49 +880,8 @@
 	<lastPageFooter>
 		<band height="58">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="230" y="0" width="150" height="10" isRemoveLineWhenBlank="true" uuid="a05b1983-68ef-4abe-8c04-88a71e8376db">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="SansSerif" size="8" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{doctorName}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="230" y="10" width="150" height="10" isRemoveLineWhenBlank="true" uuid="1c878ee6-63dc-4d1c-87f1-8029a84bb1d3">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<printWhenExpression><![CDATA[$P{doctorDegree1} !=null]]></printWhenExpression>
-				</reportElement>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="SansSerif" size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{doctorDegree1}]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="230" y="20" width="150" height="10" isRemoveLineWhenBlank="true" uuid="3d31106d-0695-4046-b17e-c875c98115c3">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="SansSerif" size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Department of "+$P{doctorDepartments}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="230" y="30" width="150" height="10" isRemoveLineWhenBlank="true" uuid="e77ff573-c53d-4b29-b14a-f0318e590ad6">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="SansSerif" size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{doctorChamber}]]></textFieldExpression>
-			</textField>
 			<textField>
-				<reportElement mode="Opaque" x="0" y="41" width="220" height="13" backcolor="#FCFCFC" uuid="edc0acbf-510e-466f-81ba-531b64048792">
+				<reportElement mode="Opaque" x="0" y="44" width="220" height="13" backcolor="#FCFCFC" uuid="edc0acbf-510e-466f-81ba-531b64048792">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
@@ -937,21 +890,21 @@
 				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement mode="Opaque" x="220" y="41" width="40" height="13" backcolor="#FCFCFC" uuid="5aa936a3-482b-4a2e-a07d-831ab4cf0583"/>
+				<reportElement mode="Opaque" x="220" y="44" width="40" height="13" backcolor="#FCFCFC" uuid="5aa936a3-482b-4a2e-a07d-831ab4cf0583"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMM d, yyyy">
-				<reportElement x="0" y="41" width="140" height="13" uuid="dcaab613-d532-4008-8fcd-bbeb03b83a4d"/>
+				<reportElement x="0" y="44" width="140" height="13" uuid="dcaab613-d532-4008-8fcd-bbeb03b83a4d"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Printing Date & Time: "+$P{printFormattedDateTime}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="260" y="41" width="120" height="13" uuid="f3490042-8db7-47fc-ab4c-2026ba97cd82">
+				<reportElement x="260" y="44" width="120" height="13" uuid="f3490042-8db7-47fc-ab4c-2026ba97cd82">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -967,6 +920,13 @@
 				</textElement>
 				<text><![CDATA[Eye Prescription Part 2]]></text>
 			</staticText>
+			<textField>
+				<reportElement x="220" y="1" width="159" height="40" uuid="a7afc983-fc23-49c5-a966-e293f83035d9"/>
+				<textElement markup="html">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{signatory}]]></textFieldExpression>
+			</textField>
 		</band>
 	</lastPageFooter>
 </jasperReport>
