@@ -74,7 +74,7 @@ public class PrescriptionReportService {
     params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
     params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
 
-    params.put("disposal", "disposal");
+    putDisposalValue(prescriptionDto, params);
     params.put("referredHospital", prescriptionDto.getReferredHospitalName());
     params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
     params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
@@ -84,8 +84,8 @@ public class PrescriptionReportService {
     params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
     params.put("deathName", prescriptionDto.getDeathName());
     params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
-    params.put("policeCaseReason", prescriptionDto.getPoliceCaseReason());
-    params.put("followupDate", LocalDate.now().toString());
+    params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason())?prescriptionDto.getPoliceCaseReason() : null);
+    putFollowupValue(prescriptionDto, params);
 
     //todo: has to be mapped by Mahua Apu
     putChiefComplaintListValue(prescriptionDto, params);
@@ -139,7 +139,7 @@ public class PrescriptionReportService {
     params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
     params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
 
-    params.put("disposal", "disposal");
+    putDisposalValue(prescriptionDto, params);
     params.put("referredHospital", prescriptionDto.getReferredHospitalName());
     params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
     params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
@@ -149,8 +149,8 @@ public class PrescriptionReportService {
     params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
     params.put("deathName", prescriptionDto.getDeathName());
     params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
-    params.put("policeCaseReason", prescriptionDto.getPoliceCaseReason());
-    params.put("followupDate", LocalDate.now().toString());
+    params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason())?prescriptionDto.getPoliceCaseReason() : null);
+    putFollowupValue(prescriptionDto, params);
 
     //todo: has to be mapped by Mahua Apu
     putChiefComplaintListValue(prescriptionDto, params);
@@ -205,7 +205,7 @@ public class PrescriptionReportService {
     params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
     params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
 
-    params.put("disposal", "disposal");
+    putDisposalValue(prescriptionDto, params);
     params.put("referredHospital", prescriptionDto.getReferredHospitalName());
     params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
     params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
@@ -215,7 +215,7 @@ public class PrescriptionReportService {
     params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
     params.put("deathName", prescriptionDto.getDeathName());
     params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
-    params.put("policeCaseReason", prescriptionDto.getPoliceCaseReason());
+    params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason())?prescriptionDto.getPoliceCaseReason() : null);
     params.put("followupDate", LocalDate.now().toString());
 
     //todo: has to be mapped by Mahua Apu
@@ -278,7 +278,7 @@ public class PrescriptionReportService {
     params.put("deathId", prescriptionDto.getDeathId());
     params.put("deathName", prescriptionDto.getDeathName());
     params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
-    params.put("policeCaseReason", prescriptionDto.getPoliceCaseReason());
+    params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason())?prescriptionDto.getPoliceCaseReason() : null);
 
     var departments = employeeDepartmentProjectionList.stream()
         .map(itm -> itm.getDepartmentName())
@@ -357,7 +357,7 @@ public class PrescriptionReportService {
     params.put("deathId", prescriptionDto.getDeathId());
     params.put("deathName", prescriptionDto.getDeathName());
     params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
-    params.put("policeCaseReason", prescriptionDto.getPoliceCaseReason());
+    params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason())?prescriptionDto.getPoliceCaseReason() : null);
 
     params.put("referredHospital", prescriptionDto.getReferredHospitalName());
     params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
@@ -500,7 +500,7 @@ public class PrescriptionReportService {
     params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
     params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
 
-    params.put("disposal", "disposal");
+    putDisposalValue(prescriptionDto, params);
     params.put("referredHospital", prescriptionDto.getReferredHospitalName());
     params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
     params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
@@ -510,8 +510,8 @@ public class PrescriptionReportService {
     params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
     params.put("deathName", prescriptionDto.getDeathName());
     params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
-    params.put("policeCaseReason", prescriptionDto.getPoliceCaseReason());
-    params.put("followupDate", LocalDate.now().toString());
+    params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason())?prescriptionDto.getPoliceCaseReason() : null);
+    putFollowupValue(prescriptionDto, params);
 
     //todo: has to be mapped by Mahua Apu
     putChiefComplaintListValue(prescriptionDto, params);
@@ -607,7 +607,7 @@ public class PrescriptionReportService {
             prescriptionLabelReportDto.setText(capitalizeSentenceCase(prescriptionPastHistoryDto.getOpdLookupDetailName()));
           }
           if (Objects.nonNull(prescriptionPastHistoryDto.getDuration())) {
-            prescriptionLabelReportDto.setText(prescriptionPastHistoryDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionPastHistoryDto.getDurationUnitName()));
+            prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText() + " " + prescriptionPastHistoryDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionPastHistoryDto.getDurationUnitName()));
           }
           return prescriptionLabelReportDto;
         }).collect(Collectors.toList())));
@@ -623,7 +623,7 @@ public class PrescriptionReportService {
                 prescriptionLabelReportDto.setText(capitalizeSentenceCase(prescriptionChronicDiseaseDto.getOpdLookupDetailName()));
               }
               if (Objects.nonNull(prescriptionChronicDiseaseDto.getDuration())) {
-                prescriptionLabelReportDto.setText(prescriptionChronicDiseaseDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionChronicDiseaseDto.getDurationUnitName()));
+                prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText() + " " + prescriptionChronicDiseaseDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionChronicDiseaseDto.getDurationUnitName()));
               }
               return prescriptionLabelReportDto;
             }
@@ -639,6 +639,7 @@ public class PrescriptionReportService {
           } else {
             prescriptionLabelReportDto.setText(capitalizeSentenceCase(prescriptionAllergyDto.getOpdLookupDetailName()));
           }
+          prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText() + " " + prescriptionAllergyDto.getAllergySeverityName());
           return prescriptionLabelReportDto;
         }).collect(Collectors.toList())));
   }
@@ -760,9 +761,9 @@ public class PrescriptionReportService {
       String followupDate = null;
       if (Objects.nonNull(prescriptionDto.getFollowupDuration())) {
         followupDate = prescriptionDto.getFollowupDuration() + " ";
-      }
-      if (Objects.nonNull(prescriptionDto.getFollowupDurationUnitName())) {
-        followupDate = followupDate + prescriptionDto.getFollowupDurationUnitName();
+        if (Objects.nonNull(prescriptionDto.getFollowupDurationUnitName())) {
+          followupDate = followupDate + prescriptionDto.getFollowupDurationUnitName();
+        }
       }
       params.put("followupDate", followupDate);
     }
@@ -772,12 +773,12 @@ public class PrescriptionReportService {
     String disposal = "";
     if (Objects.nonNull(prescriptionDto.getDisposalName())) {
       disposal = disposal + capitalizeSentenceCase(prescriptionDto.getDisposalName()) + " ";
-    }
-    if (Objects.nonNull(prescriptionDto.getDisposalDuration())) {
-      disposal = disposal + prescriptionDto.getDisposalDuration() + " ";
-    }
-    if (Objects.nonNull(prescriptionDto.getDisposalDurationUnitName())) {
-      disposal = disposal + capitalizeSentenceCase(prescriptionDto.getDisposalDurationUnitName());
+      if (Objects.nonNull(prescriptionDto.getDisposalDuration())) {
+        disposal = disposal + prescriptionDto.getDisposalDuration() + " ";
+      }
+      if (Objects.nonNull(prescriptionDto.getDisposalDurationUnitName())) {
+        disposal = disposal + capitalizeSentenceCase(prescriptionDto.getDisposalDurationUnitName());
+      }
     }
     if (disposal.equals(EMPTY)) {
       params.put("disposal", null);
