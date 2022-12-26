@@ -2,20 +2,22 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionFileUploadDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionProcedureDto;
-import co.egen.somch.opd.entity.Prescription;
-import co.egen.somch.opd.entity.PrescriptionFileUpload;
-import co.egen.somch.opd.entity.PrescriptionProcedure;
+import co.egen.somch.common.dto.opd_service.PrescriptionTreatmentDto;
+import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.PrescriptionFileUploadRepository;
+import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.transform.PrescriptionProcedureTransform.mapPrescriptionProcedureList;
+import static co.egen.somch.opd.service.transform.PrescriptionTreatmentTransform.toPrescriptionTreatmentDtoList;
 
 @Service
 @AllArgsConstructor
@@ -42,6 +44,40 @@ public class PrescriptionFileUploadService {
       .build();
     prescriptionFileUpload.setEnabled(prescriptionFileUploadDto.getEnabled());
     return prescriptionFileUpload;
+  }
+
+  public List<PrescriptionFileUploadDto> prescriptionFileUploadDtoListByPrescriptionId(String prescriptionId) {
+
+    List<PrescriptionFileUpload> prescriptionFileUploadList = getPrescriptionFileUploadList(prescriptionId);
+
+    if (!CollectionUtils.isEmpty(prescriptionFileUploadList)) {
+      return prescriptionFileUploadList.stream().map(e-> toPrescriptionFileUploadDto(e))
+        .collect(Collectors.toList());
+    }
+    return Collections.EMPTY_LIST;
+  }
+
+  public static PrescriptionFileUploadDto toPrescriptionFileUploadDto(PrescriptionFileUpload prescriptionFileUpload) {
+
+    PrescriptionFileUploadDto prescriptionFileUploadDto = PrescriptionFileUploadDto.builder()
+      .id(prescriptionFileUpload.getId())
+      .docId(prescriptionFileUpload.getDocId())
+      .docName(prescriptionFileUpload.getDocName())
+      .prescriptionId(prescriptionFileUpload.getDocName())
+      .prescriptionNcId(prescriptionFileUpload.getDocName())
+      .build();
+    prescriptionFileUploadDto.setEnabled(prescriptionFileUpload.getEnabled());
+    return prescriptionFileUploadDto;
+  }
+
+
+  private List<PrescriptionFileUpload> getPrescriptionFileUploadList(String prescriptionId) {
+    final QPrescriptionFileUpload qPrescriptionFileUpload = QPrescriptionFileUpload.prescriptionFileUpload;
+    final JPAQuery<PrescriptionFileUpload> query = new JPAQuery<>(entityManager);
+    return query.from(qPrescriptionFileUpload)
+      .where(qPrescriptionFileUpload.enabled.eq(true)
+        .and(qPrescriptionFileUpload.prescriptionId.eq(prescriptionId)))
+      .fetch();
   }
 
 }

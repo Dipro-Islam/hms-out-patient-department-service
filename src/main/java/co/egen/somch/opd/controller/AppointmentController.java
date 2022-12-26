@@ -190,8 +190,6 @@ public class AppointmentController extends BadRequestHandler {
     }
   }
 
-
-  //todo: need to configure uri in security
   @PostMapping("/download-ticket-appointment-slip-privileged")
   public ResponseEntity<?> downloadTicketAppointmentSlipForPrivileged(@RequestBody AppointmentSearchDto searchDto) {
     try {

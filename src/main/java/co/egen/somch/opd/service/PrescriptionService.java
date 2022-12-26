@@ -113,6 +113,9 @@ public class PrescriptionService {
     prescriptionInvestigationService.savePrescriptionInvestigation(prescription, prescriptionDto.getPrescriptionInvestigationDtoList());
     prescriptionProcedureService.savePrescriptionProcedure(prescription, prescriptionDto.getPrescriptionProcedureDtoList());
     prescriptionFileUploadService.saveFileUpload(prescription, prescriptionDto.getPrescriptionFileUploadDtoList());
+    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionFileUploadDtoList())) {
+      prescriptionFileUploadService.saveFileUpload(prescription, prescriptionDto.getPrescriptionFileUploadDtoList());
+    }
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTreatmentDtoList())) {
       prescriptionTreatmentService.savePrescriptionTreatment(prescription, prescriptionDto.getPrescriptionTreatmentDtoList());
     }
@@ -190,6 +193,7 @@ public class PrescriptionService {
     prescriptionDto.setPrescriptionProcedureDtoList(prescriptionProcedureService.prescriptionProcedureDtoListByPrescriptionId(prescriptionId));
 
     prescriptionDto.setPrescriptionTreatmentDtoList(prescriptionTreatmentService.prescriptionTreatmentDtoListByPrescriptionId(prescriptionId));
+    prescriptionDto.setPrescriptionFileUploadDtoList(prescriptionFileUploadService.prescriptionFileUploadDtoListByPrescriptionId(prescriptionId));
 
 /*    var prescriptionTreatmentSearchDto = new PrescriptionTreatmentSearchDto().setPrescriptionId(prescriptionId);
     prescriptionTreatmentSearchDto.setPage(0);
