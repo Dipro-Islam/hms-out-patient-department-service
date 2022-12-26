@@ -72,7 +72,6 @@ public class PrescriptionReportService {
     params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
     params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
 
-    putDisposalValue(prescriptionDto, params);
     params.put("referredHospital", prescriptionDto.getReferredHospitalName());
     params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
     params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
@@ -83,24 +82,24 @@ public class PrescriptionReportService {
     params.put("deathName", prescriptionDto.getDeathName());
     params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
     params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason())?prescriptionDto.getPoliceCaseReason() : null);
-    putFollowupValue(prescriptionDto, params);
 
     //todo: has to be mapped by Mahua Apu
-    putChiefComplaintListValue(prescriptionDto, params);
-    putPastHistoryListValue(prescriptionDto, params);
-    putChronicDiseaseListValue(prescriptionDto, params);
-    putAllergyListValue(prescriptionDto, params);
-    putVitalListValue(prescriptionDto, params);
-    putInvestigationPathologyListValue(prescriptionDto, params);
-    putInvestigationRadiologyListValue(prescriptionDto, params);
-    putInvestigationFindingsListValue(prescriptionDto, params);
-    putDiagnosisListValue(prescriptionDto, params);
-    putProcedureListValue(prescriptionDto, params);
-    putAdviceListValue(prescriptionDto, params);
-    putDisposalValue(prescriptionDto, params);
-    putFollowupValue(prescriptionDto, params);
-    putHistoryListValue(prescriptionDto, params);
-    putMedicineListValue(prescriptionDto, params);
+    params.put("chiefComplaintList", new JRBeanCollectionDataSource(putChiefComplaintListValue(prescriptionDto)));
+    params.put("pastHistoryList", new JRBeanCollectionDataSource(putPastHistoryListValue(prescriptionDto)));
+    params.put("chronicDiseaseList", new JRBeanCollectionDataSource(putChronicDiseaseListValue(prescriptionDto)));
+    params.put("allergyList", new JRBeanCollectionDataSource(putAllergyListValue(prescriptionDto)));
+    params.put("vitalList", new JRBeanCollectionDataSource(putVitalListValue(prescriptionDto)));
+    params.put("investigationPathologyList", new JRBeanCollectionDataSource(putInvestigationPathologyListValue(prescriptionDto)));
+    params.put("investigationRadiologyList", new JRBeanCollectionDataSource(putInvestigationRadiologyListValue(prescriptionDto)));
+    params.put("investigationFindingsList", new JRBeanCollectionDataSource(putInvestigationFindingsListValue(prescriptionDto)));
+    params.put("diagnosisList", new JRBeanCollectionDataSource(putDiagnosisListValue(prescriptionDto)));
+    params.put("procedureList", new JRBeanCollectionDataSource(putProcedureListValue(prescriptionDto)));
+    params.put("adviceList", new JRBeanCollectionDataSource(putAdviceListValue(prescriptionDto)));
+    String disposal = putDisposalValue(prescriptionDto);
+    params.put("disposal", StringUtils.isNotEmpty(disposal) ? disposal : null);
+    params.put("followupDate", putFollowupValue(prescriptionDto));
+    params.put("historyList", new JRBeanCollectionDataSource(putHistoryListValue(prescriptionDto)));
+    params.put("medicinesList", new JRBeanCollectionDataSource(putMedicineListValue(prescriptionDto)));
 
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
@@ -137,7 +136,6 @@ public class PrescriptionReportService {
     params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
     params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
 
-    putDisposalValue(prescriptionDto, params);
     params.put("referredHospital", prescriptionDto.getReferredHospitalName());
     params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
     params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
@@ -148,24 +146,24 @@ public class PrescriptionReportService {
     params.put("deathName", prescriptionDto.getDeathName());
     params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
     params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason())?prescriptionDto.getPoliceCaseReason() : null);
-    putFollowupValue(prescriptionDto, params);
 
     //todo: has to be mapped by Mahua Apu
-    putChiefComplaintListValue(prescriptionDto, params);
-    putPastHistoryListValue(prescriptionDto, params);
-    putChronicDiseaseListValue(prescriptionDto, params);
-    putAllergyListValue(prescriptionDto, params);
-    putVitalListValue(prescriptionDto, params);
-    putInvestigationPathologyListValue(prescriptionDto, params);
-    putInvestigationRadiologyListValue(prescriptionDto, params);
-    putInvestigationFindingsListValue(prescriptionDto, params);
-    putDiagnosisListValue(prescriptionDto, params);
-    putProcedureListValue(prescriptionDto, params);
-    putAdviceListValue(prescriptionDto, params);
-    putDisposalValue(prescriptionDto, params);
-    putFollowupValue(prescriptionDto, params);
-    putHistoryListValue(prescriptionDto, params);
-    putMedicineListValue(prescriptionDto, params);
+    params.put("chiefComplaintList", new JRBeanCollectionDataSource(putChiefComplaintListValue(prescriptionDto)));
+    params.put("pastHistoryList", new JRBeanCollectionDataSource(putPastHistoryListValue(prescriptionDto)));
+    params.put("chronicDiseaseList", new JRBeanCollectionDataSource(putChronicDiseaseListValue(prescriptionDto)));
+    params.put("allergyList", new JRBeanCollectionDataSource(putAllergyListValue(prescriptionDto)));
+    params.put("vitalList", new JRBeanCollectionDataSource(putVitalListValue(prescriptionDto)));
+    params.put("investigationPathologyList", new JRBeanCollectionDataSource(putInvestigationPathologyListValue(prescriptionDto)));
+    params.put("investigationRadiologyList", new JRBeanCollectionDataSource(putInvestigationRadiologyListValue(prescriptionDto)));
+    params.put("investigationFindingsList", new JRBeanCollectionDataSource(putInvestigationFindingsListValue(prescriptionDto)));
+    params.put("diagnosisList", new JRBeanCollectionDataSource(putDiagnosisListValue(prescriptionDto)));
+    params.put("procedureList", new JRBeanCollectionDataSource(putProcedureListValue(prescriptionDto)));
+    params.put("adviceList", new JRBeanCollectionDataSource(putAdviceListValue(prescriptionDto)));
+    String disposal = putDisposalValue(prescriptionDto);
+    params.put("disposal", StringUtils.isNotEmpty(disposal) ? disposal : null);
+    params.put("followupDate", putFollowupValue(prescriptionDto));
+    params.put("historyList", new JRBeanCollectionDataSource(putHistoryListValue(prescriptionDto)));
+    params.put("medicinesList", new JRBeanCollectionDataSource(putMedicineListValue(prescriptionDto)));
 
 
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
@@ -203,7 +201,6 @@ public class PrescriptionReportService {
     params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
     params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
 
-    putDisposalValue(prescriptionDto, params);
     params.put("referredHospital", prescriptionDto.getReferredHospitalName());
     params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
     params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
@@ -217,23 +214,25 @@ public class PrescriptionReportService {
     params.put("followupDate", LocalDate.now().toString());
 
     //todo: has to be mapped by Mahua Apu
-    putChiefComplaintListValue(prescriptionDto, params);
-    putPastHistoryListValue(prescriptionDto, params);
-    putChronicDiseaseListValue(prescriptionDto, params);
-    putAllergyListValue(prescriptionDto, params);
-    putVitalListValue(prescriptionDto, params);
-    putInvestigationPathologyListValue(prescriptionDto, params);
-    putInvestigationRadiologyListValue(prescriptionDto, params);
-    putInvestigationFindingsListValue(prescriptionDto, params);
-    putDiagnosisListValue(prescriptionDto, params);
-    putProcedureListValue(prescriptionDto, params);
-    putAdviceListValue(prescriptionDto, params);
-    putDisposalValue(prescriptionDto, params);
-    putFollowupValue(prescriptionDto, params);
-    putHistoryListValue(prescriptionDto, params);
-    putMedicineListValue(prescriptionDto, params);
-    putRightOphthalmologyExaminationValue(prescriptionDto.getPrescriptionEyeDto(), params);
-    putLeftOphthalmologyExaminationValue(prescriptionDto.getPrescriptionEyeDto(), params);
+    params.put("chiefComplaintList", new JRBeanCollectionDataSource(putChiefComplaintListValue(prescriptionDto)));
+    params.put("pastHistoryList", new JRBeanCollectionDataSource(putPastHistoryListValue(prescriptionDto)));
+    params.put("chronicDiseaseList", new JRBeanCollectionDataSource(putChronicDiseaseListValue(prescriptionDto)));
+    params.put("allergyList", new JRBeanCollectionDataSource(putAllergyListValue(prescriptionDto)));
+    params.put("vitalList", new JRBeanCollectionDataSource(putVitalListValue(prescriptionDto)));
+    params.put("investigationPathologyList", new JRBeanCollectionDataSource(putInvestigationPathologyListValue(prescriptionDto)));
+    params.put("investigationRadiologyList", new JRBeanCollectionDataSource(putInvestigationRadiologyListValue(prescriptionDto)));
+    params.put("investigationFindingsList", new JRBeanCollectionDataSource(putInvestigationFindingsListValue(prescriptionDto)));
+    params.put("diagnosisList", new JRBeanCollectionDataSource(putDiagnosisListValue(prescriptionDto)));
+    params.put("procedureList", new JRBeanCollectionDataSource(putProcedureListValue(prescriptionDto)));
+    params.put("adviceList", new JRBeanCollectionDataSource(putAdviceListValue(prescriptionDto)));
+    String disposal = putDisposalValue(prescriptionDto);
+    params.put("disposal", StringUtils.isNotEmpty(disposal) ? disposal : null);
+    params.put("followupDate", putFollowupValue(prescriptionDto));
+    params.put("historyList", new JRBeanCollectionDataSource(putHistoryListValue(prescriptionDto)));
+    params.put("medicinesList", new JRBeanCollectionDataSource(putMedicineListValue(prescriptionDto)));
+
+    params.put("rightOphthalmologyDtoList", new JRBeanCollectionDataSource(putRightOphthalmologyExaminationValue(prescriptionDto.getPrescriptionEyeDto())));
+    params.put("leftOphthalmologyDtoList", new JRBeanCollectionDataSource(putLeftOphthalmologyExaminationValue(prescriptionDto.getPrescriptionEyeDto())));
 
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
@@ -443,25 +442,26 @@ public class PrescriptionReportService {
     putTeethNameValue(prescriptionDto, params);
 
 
-    putChiefComplaintListValue(prescriptionDto, params);
-    putPastHistoryListValue(prescriptionDto, params);
-    putChronicDiseaseListValue(prescriptionDto, params);
-    putAllergyListValue(prescriptionDto, params);
-    putVitalListValue(prescriptionDto, params);
-    putInvestigationPathologyListValue(prescriptionDto, params);
-    putInvestigationRadiologyListValue(prescriptionDto, params);
-    putInvestigationFindingsListValue(prescriptionDto, params);
-    putDiagnosisListValue(prescriptionDto, params);
-    putProcedureListValue(prescriptionDto, params);
-    putAdviceListValue(prescriptionDto, params);
-    putDisposalValue(prescriptionDto, params);
-    putFollowupValue(prescriptionDto, params);
-    putHistoryListValue(prescriptionDto, params);
-    putMedicineListValue(prescriptionDto, params);
-    putDentalFindingsListValue(prescriptionDto, params);
+    params.put("chiefComplaintList", new JRBeanCollectionDataSource(putChiefComplaintListValue(prescriptionDto)));
+    params.put("pastHistoryList", new JRBeanCollectionDataSource(putPastHistoryListValue(prescriptionDto)));
+    params.put("chronicDiseaseList", new JRBeanCollectionDataSource(putChronicDiseaseListValue(prescriptionDto)));
+    params.put("allergyList", new JRBeanCollectionDataSource(putAllergyListValue(prescriptionDto)));
+    params.put("vitalList", new JRBeanCollectionDataSource(putVitalListValue(prescriptionDto)));
+    params.put("investigationPathologyList", new JRBeanCollectionDataSource(putInvestigationPathologyListValue(prescriptionDto)));
+    params.put("investigationRadiologyList", new JRBeanCollectionDataSource(putInvestigationRadiologyListValue(prescriptionDto)));
+    params.put("investigationFindingsList", new JRBeanCollectionDataSource(putInvestigationFindingsListValue(prescriptionDto)));
+    params.put("diagnosisList", new JRBeanCollectionDataSource(putDiagnosisListValue(prescriptionDto)));
+    params.put("procedureList", new JRBeanCollectionDataSource(putProcedureListValue(prescriptionDto)));
+    params.put("adviceList", new JRBeanCollectionDataSource(putAdviceListValue(prescriptionDto)));
+    String disposal = putDisposalValue(prescriptionDto);
+    params.put("disposal", StringUtils.isNotEmpty(disposal) ? disposal : null);
+    params.put("followupDate", putFollowupValue(prescriptionDto));
+    params.put("historyList", new JRBeanCollectionDataSource(putHistoryListValue(prescriptionDto)));
+    params.put("medicinesList", new JRBeanCollectionDataSource(putMedicineListValue(prescriptionDto)));
+    params.put("dentalFindingsList", new JRBeanCollectionDataSource(putDentalFindingsListValue(prescriptionDto)));
 
     //todo: will be fixed by Mahua apu
-    putDentalTreatmentPlanAndExecutionListValue(prescriptionDto, params);
+    params.put("dentalTreatmentPlanAndExecutionList", new JRBeanCollectionDataSource(putDentalTreatmentPlanAndExecutionListValue(prescriptionDto)));
 
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
@@ -498,7 +498,6 @@ public class PrescriptionReportService {
     params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
     params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
 
-    putDisposalValue(prescriptionDto, params);
     params.put("referredHospital", prescriptionDto.getReferredHospitalName());
     params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
     params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
@@ -509,25 +508,25 @@ public class PrescriptionReportService {
     params.put("deathName", prescriptionDto.getDeathName());
     params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
     params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason())?prescriptionDto.getPoliceCaseReason() : null);
-    putFollowupValue(prescriptionDto, params);
 
     //todo: has to be mapped by Mahua Apu
-    putChiefComplaintListValue(prescriptionDto, params);
-    putPastHistoryListValue(prescriptionDto, params);
-    putChronicDiseaseListValue(prescriptionDto, params);
-    putAllergyListValue(prescriptionDto, params);
-    putVitalListValue(prescriptionDto, params);
-    putInvestigationPathologyListValue(prescriptionDto, params);
-    putInvestigationRadiologyListValue(prescriptionDto, params);
-    putInvestigationFindingsListValue(prescriptionDto, params);
-    putDiagnosisListValue(prescriptionDto, params);
-    putProcedureListValue(prescriptionDto, params);
-    putAdviceListValue(prescriptionDto, params);
-    putDisposalValue(prescriptionDto, params);
-    putFollowupValue(prescriptionDto, params);
-    putHistoryListValue(prescriptionDto, params);
-    putMedicineListValue(prescriptionDto, params);
-    putPrescriptionTherapyListValue(prescriptionDto, params);
+    params.put("chiefComplaintList", new JRBeanCollectionDataSource(putChiefComplaintListValue(prescriptionDto)));
+    params.put("pastHistoryList", new JRBeanCollectionDataSource(putPastHistoryListValue(prescriptionDto)));
+    params.put("chronicDiseaseList", new JRBeanCollectionDataSource(putChronicDiseaseListValue(prescriptionDto)));
+    params.put("allergyList", new JRBeanCollectionDataSource(putAllergyListValue(prescriptionDto)));
+    params.put("vitalList", new JRBeanCollectionDataSource(putVitalListValue(prescriptionDto)));
+    params.put("investigationPathologyList", new JRBeanCollectionDataSource(putInvestigationPathologyListValue(prescriptionDto)));
+    params.put("investigationRadiologyList", new JRBeanCollectionDataSource(putInvestigationRadiologyListValue(prescriptionDto)));
+    params.put("investigationFindingsList", new JRBeanCollectionDataSource(putInvestigationFindingsListValue(prescriptionDto)));
+    params.put("diagnosisList", new JRBeanCollectionDataSource(putDiagnosisListValue(prescriptionDto)));
+    params.put("procedureList", new JRBeanCollectionDataSource(putProcedureListValue(prescriptionDto)));
+    params.put("adviceList", new JRBeanCollectionDataSource(putAdviceListValue(prescriptionDto)));
+    String disposal = putDisposalValue(prescriptionDto);
+    params.put("disposal", StringUtils.isNotEmpty(disposal) ? disposal : null);
+    params.put("followupDate", putFollowupValue(prescriptionDto));
+    params.put("historyList", new JRBeanCollectionDataSource(putHistoryListValue(prescriptionDto)));
+    params.put("medicinesList", new JRBeanCollectionDataSource(putMedicineListValue(prescriptionDto)));
+    params.put("therapyReportDtoList", new JRBeanCollectionDataSource(putPrescriptionTherapyListValue(prescriptionDto)));
 
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
@@ -535,8 +534,8 @@ public class PrescriptionReportService {
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
-  private void putChiefComplaintListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
-    params.put("chiefComplaintList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChiefComplaintDtoList().stream()
+  private List<PrescriptionLabelReportDto> putChiefComplaintListValue(PrescriptionDto prescriptionDto) {
+   return prescriptionDto.getPrescriptionChiefComplaintDtoList().stream()
         .map(prescriptionChiefComplaintDto -> {
           PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
           if (Objects.nonNull(prescriptionChiefComplaintDto.getUserInput())) {
@@ -549,11 +548,11 @@ public class PrescriptionReportService {
             prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText() + prescriptionChiefComplaintDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionChiefComplaintDto.getDurationUnitName()));
           }
           return prescriptionLabelReportDto;
-        }).collect(Collectors.toList())));
+        }).collect(Collectors.toList());
   }
 
-  private void putPastHistoryListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
-    params.put("pastHistoryList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionPastHistoryDtoList().stream()
+  private List<PrescriptionLabelReportDto> putPastHistoryListValue(PrescriptionDto prescriptionDto) {
+    return prescriptionDto.getPrescriptionPastHistoryDtoList().stream()
         .map(prescriptionPastHistoryDto -> {
           PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
           if (Objects.nonNull(prescriptionPastHistoryDto.getUserInput())) {
@@ -565,11 +564,11 @@ public class PrescriptionReportService {
             prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText() + " " + prescriptionPastHistoryDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionPastHistoryDto.getDurationUnitName()));
           }
           return prescriptionLabelReportDto;
-        }).collect(Collectors.toList())));
+        }).collect(Collectors.toList());
   }
 
-  private void putChronicDiseaseListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
-    params.put("chronicDiseaseList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionChronicDiseaseDtoList().stream()
+  private List<PrescriptionLabelReportDto> putChronicDiseaseListValue(PrescriptionDto prescriptionDto) {
+    return prescriptionDto.getPrescriptionChronicDiseaseDtoList().stream()
         .map(prescriptionChronicDiseaseDto -> {
               PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
               if (Objects.nonNull(prescriptionChronicDiseaseDto.getUserInput())) {
@@ -582,11 +581,11 @@ public class PrescriptionReportService {
               }
               return prescriptionLabelReportDto;
             }
-        ).collect(Collectors.toList())));
+        ).collect(Collectors.toList());
   }
 
-  private void putAllergyListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
-    params.put("allergyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAllergyDtoList().stream()
+  private List<PrescriptionLabelReportDto> putAllergyListValue(PrescriptionDto prescriptionDto) {
+    return prescriptionDto.getPrescriptionAllergyDtoList().stream()
         .map(prescriptionAllergyDto -> {
           PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
           if (Objects.nonNull(prescriptionAllergyDto.getUserInput())) {
@@ -596,11 +595,11 @@ public class PrescriptionReportService {
           }
           prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText() + " " + prescriptionAllergyDto.getAllergySeverityName());
           return prescriptionLabelReportDto;
-        }).collect(Collectors.toList())));
+        }).collect(Collectors.toList());
   }
 
-  private void putVitalListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
-    params.put("vitalList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionVitalDtoList().stream()
+  private List<PrescriptionLabelReportDto> putVitalListValue(PrescriptionDto prescriptionDto) {
+    return prescriptionDto.getPrescriptionVitalDtoList().stream()
         .map(prescriptionVitalDto -> {
               Map<String, String> map = getVitalFormattedText(prescriptionVitalDto);
               if (StringUtils.isNotEmpty(map.get("part1")) || StringUtils.isNotEmpty(map.get("part2"))) {
@@ -608,11 +607,11 @@ public class PrescriptionReportService {
                 prescriptionLabelReportDto.setText(map.get("part1").concat(map.get("part2")));
                 return prescriptionLabelReportDto;
               } else return null;
-            }).collect(Collectors.toList())));
+            }).collect(Collectors.toList());
   }
 
-  private static void putInvestigationPathologyListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
-    params.put("investigationPathologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+  private List<PrescriptionLabelReportDto> putInvestigationPathologyListValue(PrescriptionDto prescriptionDto) {
+    return prescriptionDto.getPrescriptionInvestigationDtoList().stream()
         .filter(prescriptionInvestigationDto -> (prescriptionInvestigationDto.getInvestigationFindingNote() == null) &&
             (Objects.nonNull(prescriptionInvestigationDto.getDepartmentType()) && prescriptionInvestigationDto.getDepartmentType().equals("Pathology")))
         .map(prescriptionInvestigationDto -> {
@@ -622,32 +621,32 @@ public class PrescriptionReportService {
           prescriptionLabelReportDto.setText(prescriptionInvestigationDto.getInvestigationName() + "(" + prescriptionInvestigationDto.getDepartmentName() + ")");
           return prescriptionLabelReportDto;
         })
-        .collect(Collectors.toList())));
+        .collect(Collectors.toList());
   }
 
-  private static void putInvestigationRadiologyListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
-    params.put("investigationRadiologyList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+  private List<PrescriptionLabelReportDto> putInvestigationRadiologyListValue(PrescriptionDto prescriptionDto) {
+    return prescriptionDto.getPrescriptionInvestigationDtoList().stream()
         .filter(prescriptionInvestigationDto -> (prescriptionInvestigationDto.getInvestigationFindingNote() == null) &&
             (Objects.nonNull(prescriptionInvestigationDto.getDepartmentType()) && prescriptionInvestigationDto.getDepartmentType().equals("Radiology")))
         .map(prescriptionInvestigationDto -> {
           PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
           prescriptionLabelReportDto.setText(prescriptionInvestigationDto.getInvestigationName() + "(" + prescriptionInvestigationDto.getDepartmentName() + ")");
           return prescriptionLabelReportDto;
-        }).collect(Collectors.toList())));
+        }).collect(Collectors.toList());
   }
 
-  private static void putInvestigationFindingsListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
-    params.put("investigationFindingsList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+  private List<PrescriptionLabelReportDto> putInvestigationFindingsListValue(PrescriptionDto prescriptionDto) {
+    return prescriptionDto.getPrescriptionInvestigationDtoList().stream()
         .filter(prescriptionInvestigationDto -> prescriptionInvestigationDto.getInvestigationFindingNote() != null)
         .map(prescriptionInvestigationDto -> {
           PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
           prescriptionLabelReportDto.setText(prescriptionInvestigationDto.getInvestigationName() + " " + prescriptionInvestigationDto.getInvestigationFindingNote());
           return prescriptionLabelReportDto;
-        }).collect(Collectors.toList())));
+        }).collect(Collectors.toList());
   }
 
-  private static void putDiagnosisListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
-    params.put("diagnosisList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionDiagnosisDtoList().stream()
+  private static List<PrescriptionLabelReportDto> putDiagnosisListValue(PrescriptionDto prescriptionDto) {
+    return prescriptionDto.getPrescriptionDiagnosisDtoList().stream()
         .map(prescriptionDiagnosisDto -> {
           PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
           if (Objects.nonNull(prescriptionDiagnosisDto.getUserInput())) {
@@ -657,10 +656,37 @@ public class PrescriptionReportService {
           }
           return prescriptionLabelReportDto;
         })
-        .collect(Collectors.toList())));
+        .collect(Collectors.toList());
   }
 
-  private static void putHistoryListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
+  private static List<PrescriptionLabelReportDto> putProcedureListValue(PrescriptionDto prescriptionDto) {
+    return prescriptionDto.getPrescriptionProcedureDtoList().stream()
+        .map(prescriptionProcedureDto -> {
+          PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
+          if (Objects.nonNull(prescriptionProcedureDto.getUserInput())) {
+            prescriptionLabelReportDto.setText(prescriptionProcedureDto.getUserInput());
+          } else {
+            prescriptionLabelReportDto.setText(prescriptionProcedureDto.getOpdLookupDetailName());
+          }
+          return prescriptionLabelReportDto;
+        })
+        .collect(Collectors.toList());
+  }
+
+  private List<PrescriptionLabelReportDto> putAdviceListValue(PrescriptionDto prescriptionDto) {
+    return prescriptionDto.getPrescriptionAdviceDtoList().stream()
+        .map(prescriptionAdviceDto -> {
+          PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
+          if (Objects.nonNull(prescriptionAdviceDto.getUserInput())) {
+            prescriptionLabelReportDto.setText(capitalizeSentenceCase(prescriptionAdviceDto.getUserInput()));
+          } else {
+            prescriptionLabelReportDto.setText(capitalizeSentenceCase(prescriptionAdviceDto.getOpdLookupDetailName()));
+          }
+          return prescriptionLabelReportDto;
+        }).collect(Collectors.toList());
+  }
+
+  private static List<PrescriptionLabelReportDto> putHistoryListValue(PrescriptionDto prescriptionDto) {
     List<PrescriptionLabelReportDto> historyList = new ArrayList<>();
 
     PrescriptionLabelReportDto familyHistoryDto = new PrescriptionLabelReportDto();
@@ -678,40 +704,12 @@ public class PrescriptionReportService {
     PrescriptionLabelReportDto travelHistoryDto = new PrescriptionLabelReportDto();
     travelHistoryDto.setText("Travel History - " + prescriptionDto.getTravelHistory());
     historyList.add(travelHistoryDto);
-
-    params.put("historyList", new JRBeanCollectionDataSource(historyList));
+    return historyList;
   }
 
-  private static void putProcedureListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
-    params.put("procedureList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionProcedureDtoList().stream()
-        .map(prescriptionProcedureDto -> {
-          PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
-          if (Objects.nonNull(prescriptionProcedureDto.getUserInput())) {
-            prescriptionLabelReportDto.setText(prescriptionProcedureDto.getUserInput());
-          } else {
-            prescriptionLabelReportDto.setText(prescriptionProcedureDto.getOpdLookupDetailName());
-          }
-          return prescriptionLabelReportDto;
-        })
-        .collect(Collectors.toList())));
-  }
-
-  private void putAdviceListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
-    params.put("adviceList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionAdviceDtoList().stream()
-        .map(prescriptionAdviceDto -> {
-          PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
-          if (Objects.nonNull(prescriptionAdviceDto.getUserInput())) {
-            prescriptionLabelReportDto.setText(capitalizeSentenceCase(prescriptionAdviceDto.getUserInput()));
-          } else {
-            prescriptionLabelReportDto.setText(capitalizeSentenceCase(prescriptionAdviceDto.getOpdLookupDetailName()));
-          }
-          return prescriptionLabelReportDto;
-        }).collect(Collectors.toList())));
-  }
-
-  private static void putFollowupValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
+  private static String putFollowupValue(PrescriptionDto prescriptionDto) {
     if (Objects.nonNull(prescriptionDto.getFollowupDate())) {
-      params.put("followupDate", getStringFromDate(prescriptionDto.getFollowupDate(), "dd/MM/yyyy"));
+     return getStringFromDate(prescriptionDto.getFollowupDate(), "dd/MM/yyyy");
     } else {
       String followupDate = null;
       if (Objects.nonNull(prescriptionDto.getFollowupDuration())) {
@@ -720,11 +718,11 @@ public class PrescriptionReportService {
           followupDate = followupDate + prescriptionDto.getFollowupDurationUnitName();
         }
       }
-      params.put("followupDate", followupDate);
+      return followupDate;
     }
   }
 
-  private void putDisposalValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
+  private String putDisposalValue(PrescriptionDto prescriptionDto) {
     String disposal = "";
     if (Objects.nonNull(prescriptionDto.getDisposalName())) {
       disposal = disposal + capitalizeSentenceCase(prescriptionDto.getDisposalName()) + " ";
@@ -735,15 +733,11 @@ public class PrescriptionReportService {
         disposal = disposal + capitalizeSentenceCase(prescriptionDto.getDisposalDurationUnitName());
       }
     }
-    if (disposal.equals(EMPTY)) {
-      params.put("disposal", null);
-    } else {
-      params.put("disposal", disposal);
-    }
+    return disposal;
   }
 
-  private static void putMedicineListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
-    params.put("medicinesList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionTreatmentDtoList().stream().map(
+  private List<PrescriptionLabelReportDto> putMedicineListValue(PrescriptionDto prescriptionDto) {
+    return prescriptionDto.getPrescriptionTreatmentDtoList().stream().map(
         prescriptionTreatmentDto -> {
           PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
           String medication = "";
@@ -782,11 +776,11 @@ public class PrescriptionReportService {
           }
           prescriptionLabelReportDto.setText(dose);
           return prescriptionLabelReportDto;
-        }).collect(Collectors.toList())));
+        }).collect(Collectors.toList());
   }
 
-  private static void putDentalTreatmentPlanAndExecutionListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
-    params.put("dentalTreatmentPlanAndExecutionList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList().stream().map(
+  private List<PrescriptionDentalTreatmentPlanReportDto> putDentalTreatmentPlanAndExecutionListValue(PrescriptionDto prescriptionDto) {
+    return prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList().stream().map(
         prescriptionDentalTreatmentPlanDto -> {
           PrescriptionDentalTreatmentPlanReportDto prescriptionDentalTreatmentPlanReportDto = new PrescriptionDentalTreatmentPlanReportDto();
           prescriptionDentalTreatmentPlanReportDto.setTeethName(prescriptionDentalTreatmentPlanDto.getTeethName());
@@ -795,7 +789,7 @@ public class PrescriptionReportService {
           prescriptionDentalTreatmentPlanReportDto.setPlannedDate(getStringFromDate(prescriptionDentalTreatmentPlanDto.getPlannedDate(), "dd/MM/yyyy"));
           prescriptionDentalTreatmentPlanReportDto.setTreatmentDate(getStringFromDateTime(prescriptionDentalTreatmentPlanDto.getTreatmentDate(), "dd/MM/yyyy"));
           return prescriptionDentalTreatmentPlanReportDto;
-        }).collect(Collectors.toList())));
+        }).collect(Collectors.toList());
   }
 
   private Map<String, String> getVitalFormattedText(PrescriptionVitalDto vitalOpt) {
@@ -846,7 +840,7 @@ public class PrescriptionReportService {
     return null;
   }
 
-  private void putRightOphthalmologyExaminationValue(PrescriptionEyeDto prescriptionEyeDto, HashMap<String, Object> params) {
+  private List<PrescriptionLabelReportDto> putRightOphthalmologyExaminationValue(PrescriptionEyeDto prescriptionEyeDto) {
     List<PrescriptionLabelReportDto> rightOpDtoList = new ArrayList<>();
     if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalVisualAcuityName())) {
       PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
@@ -1018,11 +1012,10 @@ public class PrescriptionReportService {
 //                    .build();
 //            rightOpDtoList.add(rightDto);
 //        }
-
-    params.put("rightOphthalmologyDtoList", new JRBeanCollectionDataSource(rightOpDtoList));
+    return rightOpDtoList;
   }
 
-  private void putLeftOphthalmologyExaminationValue(PrescriptionEyeDto prescriptionEyeDto, HashMap<String, Object> params) {
+  private List<PrescriptionLabelReportDto> putLeftOphthalmologyExaminationValue(PrescriptionEyeDto prescriptionEyeDto) {
     List<PrescriptionLabelReportDto> leftOpDtoList = new ArrayList<>();
     if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalVisualAcuityName())) {
       PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
@@ -1194,12 +1187,11 @@ public class PrescriptionReportService {
 //                    .build();
 //            rightOpDtoList.add(rightDto);
 //        }
-
-    params.put("leftOphthalmologyDtoList", new JRBeanCollectionDataSource(leftOpDtoList));
+  return leftOpDtoList;
   }
 
-  private void putPrescriptionTherapyListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
-    params.put("therapyReportDtoList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionTherapyDtoList().stream()
+  private List<PrescriptionLabelReportDto> putPrescriptionTherapyListValue(PrescriptionDto prescriptionDto) {
+    return prescriptionDto.getPrescriptionTherapyDtoList().stream()
         .map(prescriptionTherapyDto -> {
           PrescriptionLabelReportDto reportDto = new PrescriptionLabelReportDto();
           reportDto.setText(prescriptionTherapyDto.getOpdLookupDetailName());
@@ -1215,21 +1207,21 @@ public class PrescriptionReportService {
             reportDto.setText(reportDto.getText() + ")");
           }
           return reportDto;
-        }).collect(Collectors.toList())));
+        }).collect(Collectors.toList());
   }
 
-  private static void putDentalFindingsListValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
-    params.put("dentalFindingsList", new JRBeanCollectionDataSource(prescriptionDto.getPrescriptionDentalFindingDtoList().stream()
+  private List<PrescriptionLabelReportDto> putDentalFindingsListValue(PrescriptionDto prescriptionDto) {
+    return prescriptionDto.getPrescriptionDentalFindingDtoList().stream()
         .map(prescriptionDentalFindingDto -> {
           PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
           prescriptionLabelReportDto.setText(prescriptionDentalFindingDto.getTeethName()
               + prescriptionDentalFindingDto.getOtherFinding() +
               prescriptionDentalFindingDto.getOtherFindingFlag());
           return prescriptionLabelReportDto;
-        }).collect(Collectors.toList())));
+        }).collect(Collectors.toList());
   }
 
-  private static void putTeethNameValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
+  private void putTeethNameValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
     for (PrescriptionDentalTreatmentPlanDto dto : prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList()) {
       String name = dto.getTeethName().replaceAll("[\\-\\s+]", "");
       params.put(name, dto.getTreat().booleanValue());
