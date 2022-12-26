@@ -190,4 +190,25 @@ public class AppointmentController extends BadRequestHandler {
     }
   }
 
+
+  //todo: need to configure uri in security
+  @PostMapping("/download-ticket-appointment-slip-privileged")
+  public ResponseEntity<?> downloadTicketAppointmentSlipForPrivileged(@RequestBody AppointmentSearchDto searchDto) {
+    try {
+      String fileName = UUID.randomUUID().toString().concat(".pdf");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_PDF);
+      headers.setContentDispositionFormData("filename", fileName);
+      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+          .body(appointmentService.downloadTicketAppointmentSlipForPrivileged(searchDto));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound();
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in AppointmentController::downloadTicketAppointmentSlipForPrivileged [{}]", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
 }

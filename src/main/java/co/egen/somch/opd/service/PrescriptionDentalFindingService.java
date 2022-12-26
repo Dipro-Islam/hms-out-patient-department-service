@@ -47,10 +47,10 @@ public class PrescriptionDentalFindingService {
 
     public void updatePrescriptionDentalFinding(Prescription prescription, List<PrescriptionDentalFindingDto> prescriptionDentalFindingDtoList) {
         if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionDentalFindingDtoList)) {
-            List<PrescriptionDentalFinding> requestedPrescriptionAdviceList = prescriptionDentalFindingDtoList.stream()
+            List<PrescriptionDentalFinding> prescriptionDentalFindingList = prescriptionDentalFindingDtoList.stream()
                     .map(prescriptionDentalFindingDto -> mapPrescriptionDentalFinding(prescription, prescriptionDentalFindingDto))
                     .collect(Collectors.toList());
-            prescriptionDentalFindingRepository.saveAll(requestedPrescriptionAdviceList);
+            prescriptionDentalFindingRepository.saveAll(prescriptionDentalFindingList);
         }
     }
 
