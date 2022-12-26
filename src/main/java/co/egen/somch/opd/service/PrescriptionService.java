@@ -112,7 +112,7 @@ public class PrescriptionService {
     prescriptionChronicDiseaseService.savePrescriptionChronicDisease(prescription, prescriptionDto.getPrescriptionChronicDiseaseDtoList());
     prescriptionInvestigationService.savePrescriptionInvestigation(prescription, prescriptionDto.getPrescriptionInvestigationDtoList());
     prescriptionProcedureService.savePrescriptionProcedure(prescription, prescriptionDto.getPrescriptionProcedureDtoList());
-    prescriptionFileUploadService.saveFileUpload(prescription, prescriptionDto.getPrescriptionFileUploadDtoList());
+
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionFileUploadDtoList())) {
       prescriptionFileUploadService.saveFileUpload(prescription, prescriptionDto.getPrescriptionFileUploadDtoList());
     }
