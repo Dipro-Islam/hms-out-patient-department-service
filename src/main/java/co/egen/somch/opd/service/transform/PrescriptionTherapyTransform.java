@@ -2,7 +2,9 @@ package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionTherapyDto;
 import co.egen.somch.opd.entity.Prescription;
+import co.egen.somch.opd.entity.PrescriptionDentalFindingDetail;
 import co.egen.somch.opd.entity.PrescriptionTherapy;
+import org.springframework.beans.BeanUtils;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -12,24 +14,19 @@ public class PrescriptionTherapyTransform {
 
   public static PrescriptionTherapyDto toPrescriptionTherapyDto( PrescriptionTherapy prescriptionTherapy) {
 
-    PrescriptionTherapyDto prescriptionTherapyDto = PrescriptionTherapyDto.builder()
-      .id(prescriptionTherapy.getId())
-      .prescriptionId(prescriptionTherapy.getPrescriptionId())
-      .prescriptionNcId(prescriptionTherapy.getPrescriptionNcId())
-      .enabled(prescriptionTherapy.getEnabled())
-      .build();
-
+    var prescriptionTherapyDto = new PrescriptionTherapyDto();
+    BeanUtils.copyProperties(prescriptionTherapy,prescriptionTherapyDto);
+    prescriptionTherapyDto.setEnabled(prescriptionTherapy.getEnabled());
     return prescriptionTherapyDto;
   }
 
   public static PrescriptionTherapy toPrescriptionTherapy(Prescription prescription, PrescriptionTherapyDto prescriptionTherapyDto) {
 
-    PrescriptionTherapy prescriptionTherapy = PrescriptionTherapy.builder()
-      .id(prescriptionTherapyDto.getId())
-      .prescription(prescription)
-      .prescriptionId(prescription.getId())
-      .prescriptionNcId(prescription.getPrescriptionNcId())
-      .build();
+    var prescriptionTherapy = new PrescriptionTherapy();
+    BeanUtils.copyProperties(prescriptionTherapyDto,prescriptionTherapy);
+    prescriptionTherapy.setId(prescriptionTherapyDto.getId());
+    prescriptionTherapy.setPrescription(new Prescription(prescription.getId()));
+    prescriptionTherapy.setPrescriptionNcId(prescription.getPrescriptionNcId());
     prescriptionTherapy.setEnabled(prescriptionTherapyDto.getEnabled());
 
     return prescriptionTherapy;
