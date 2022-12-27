@@ -9,10 +9,9 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface OpdLookupDetailRepository extends JpaRepository<OpdLookupDetail, String>, QuerydslPredicateExecutor<OpdLookupDetail> {
+public interface OpdLookupDetailRepository extends JpaRepository<OpdLookupDetail, String>,
+  QuerydslPredicateExecutor<OpdLookupDetail> {
 
-  List<OpdLookupDetail> findByEnabledTrue();
 
-  List<OpdLookupDetail> findByLookupEnumKeyIn(List<OpdLookupEnum> lookupDetailEnumKey);
 
 }
