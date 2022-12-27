@@ -1,11 +1,9 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionTherapyDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionTreatmentDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTherapySearchDto;
-import co.egen.somch.opd.entity.Prescription;
-import co.egen.somch.opd.entity.PrescriptionTherapy;
-import co.egen.somch.opd.entity.QPrescription;
-import co.egen.somch.opd.entity.QPrescriptionTherapy;
+import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.PrescriptionTherapyRepository;
 import co.egen.somch.opd.service.predicate.PrescriptionTherapyPredicateService;
 import co.egen.somch.opd.service.transform.PrescriptionTherapyTransform;
@@ -19,9 +17,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
+
+import static co.egen.somch.opd.service.transform.PrescriptionTreatmentTransform.toPrescriptionTreatmentDtoList;
 
 
 @Service
@@ -64,7 +65,7 @@ public class PrescriptionTherapyService {
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
-  public Page<PrescriptionTherapyDto> searchPrescriptionTherapyList(PrescriptionTherapySearchDto searchDto) {
+  public List<PrescriptionTherapyDto> searchPrescriptionTherapyList(PrescriptionTherapySearchDto searchDto) {
     Predicate predicate = PrescriptionTherapyPredicateService.getPredicate(searchDto);
 
     final QPrescriptionTherapy pad = QPrescriptionTherapy.prescriptionTherapy;
@@ -75,12 +76,15 @@ public class PrescriptionTherapyService {
       .where(predicate)
       .fetch();
 
-    List<PrescriptionTherapyDto> resultList = prescriptionTherapyList.stream()
+    if(!CollectionUtils.isEmpty(prescriptionTherapyList)){
+      return Collections.EMPTY_LIST;
+    }
+    return prescriptionTherapyList.stream()
       .map(prescriptionTherapy -> PrescriptionTherapyTransform.toPrescriptionTherapyDto(prescriptionTherapy))
       .collect(Collectors.toList());
-
-    return new PageImpl<>(resultList);
   }
+
+
 
   /*public List<PrescriptionTherapyDto> prescriptionTherapyDtoListByPrescriptionId(String prescriptionId) {
     final QPrescriptionTherapy ppro = QPrescriptionTherapy.prescriptionTherapy;

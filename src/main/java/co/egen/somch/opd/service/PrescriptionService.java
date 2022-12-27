@@ -204,13 +204,15 @@ public class PrescriptionService {
       prescriptionDto.setPrescriptionEyeDto(prescriptionEyeService.getPrescriptionEyeById(prescriptionId));
     }
     if (PrescriptionType.OPD_DENTAL.equals(prescription.getPrescriptionTypeKey())) {
-      prescriptionDto.setPrescriptionDentalFindingDtoList(prescriptionDentalFindingService.prescriptionDentalFindingDtoListByPrescriptionId(prescriptionId));
+      prescriptionDto.setPrescriptionDentalFindingDtoList(
+        prescriptionDentalFindingService.prescriptionDentalFindingDtoListByPrescriptionId(prescriptionId));
 
-      prescriptionDto.setPrescriptionDentalTreatmentPlanDtoList(prescriptionDentalTreatmentPlanService.prescriptionDentalTreatmentPlanDtoListByPrescriptionId(prescriptionId));
+      prescriptionDto.setPrescriptionDentalTreatmentPlanDtoList(
+        prescriptionDentalTreatmentPlanService.prescriptionDentalTreatmentPlanDtoListByPrescriptionId(prescriptionId));
     }
     if (PrescriptionType.THERAPY.equals(prescription.getPrescriptionTypeKey())) {
       prescriptionDto.setPrescriptionTherapyDtoList(prescriptionTherapyService.searchPrescriptionTherapyList(
-        new PrescriptionTherapySearchDto().setPrescriptionId(prescriptionId)).getContent());
+        new PrescriptionTherapySearchDto().setPrescriptionId(prescriptionId)));
     }
     return prescriptionDto;
   }
