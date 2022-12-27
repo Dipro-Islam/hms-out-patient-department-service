@@ -35,12 +35,12 @@ public class OpdLookupDetail extends Auditable {
   @Column(name = "opd_lookup_detail_nc_id")
   private String opdLookupDetailNcId;
 
-  @Column(name = "lookup_enum_key")
+  @Column(name = "opd_lookup_enum_key")
   @Enumerated(EnumType.STRING)
-  private OpdLookupEnum lookupEnumKey;
+  private OpdLookupEnum opdLookupEnumKey;
 
-  @Column(name = "lookup_enum_value")
-  private String lookupEnumValue;
+  @Column(name = "opd_lookup_enum_value")
+  private String opdLookupEnumValue;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "parent_id", foreignKey = @ForeignKey(name = "fk_opd_lookup_detail_parent_id"))

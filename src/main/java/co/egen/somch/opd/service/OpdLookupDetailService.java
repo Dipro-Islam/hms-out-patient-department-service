@@ -50,15 +50,15 @@ public class OpdLookupDetailService {
     if (lookupDetailDto.getParentId() != null) {
       ld = lookupDetailRepository.findById(lookupDetailDto.getParentId()).get();
     }
-    OpdLookupDetail lookupDetail = entityValidationService.validateLookupDetail(id);
-    lookupDetail .setName(lookupDetailDto.getName());
-    lookupDetail .setDescription(lookupDetailDto.getDescription());
-    lookupDetail .setParentOpdLookupDetail(ld);
-    lookupDetail.setSerialNo(lookupDetailDto.getSerialNo());
-    lookupDetail.setLookupEnumKey(lookupDetailDto.getLookupEnumKey());
-    lookupDetail.setLookupEnumValue(lookupDetailDto.getLookupEnumKey().getValue());
+    OpdLookupDetail opdLookupDetail = entityValidationService.validateLookupDetail(id);
+    opdLookupDetail.setName(lookupDetailDto.getName());
+    opdLookupDetail.setDescription(lookupDetailDto.getDescription());
+    opdLookupDetail.setParentOpdLookupDetail(ld);
+    opdLookupDetail.setSerialNo(lookupDetailDto.getSerialNo());
+    opdLookupDetail.setOpdLookupEnumKey(lookupDetailDto.getOpdLookupEnumKey());
+    opdLookupDetail.setOpdLookupEnumValue(lookupDetailDto.getOpdLookupEnumKey().getValue());
     return OpdLookupDetailTransformService.mapLookupDetailDto(
-      lookupDetailRepository.save(lookupDetail), new OpdLookupDetailDto());
+      lookupDetailRepository.save(opdLookupDetail), new OpdLookupDetailDto());
   }
 
   public void disable(String id) {

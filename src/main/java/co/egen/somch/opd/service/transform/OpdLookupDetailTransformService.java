@@ -24,8 +24,8 @@ public class OpdLookupDetailTransformService {
         .setParentId(lookupDetail.getParentId())
         .setSerialNo(lookupDetail.getSerialNo())
         .setOpdLookupDetailNcId(lookupDetail.getOpdLookupDetailNcId())
-        .setLookupEnumKey(lookupDetail.getLookupEnumKey())
-        .setLookupEnumValue(lookupDetail.getLookupEnumValue())
+        .setOpdLookupEnumKey(lookupDetail.getOpdLookupEnumKey())
+        .setOpdLookupEnumValue(lookupDetail.getOpdLookupEnumValue())
         .setEnabled(lookupDetail.getEnabled());
   }
 
@@ -41,8 +41,8 @@ public class OpdLookupDetailTransformService {
         .setParentId(lookupDetailDto.getParentId())
         .setSerialNo(lookupDetailDto.getSerialNo())
         .setOpdLookupDetailNcId(lookupDetailDto.getOpdLookupDetailNcId())
-        .setLookupEnumKey(lookupDetailDto.getLookupEnumKey())
-        .setLookupEnumValue(lookupDetailDto.getLookupEnumValue());
+        .setOpdLookupEnumKey(lookupDetailDto.getOpdLookupEnumKey())
+        .setOpdLookupEnumValue(lookupDetailDto.getOpdLookupEnumValue());
   }
 
   public static OpdLookupDetailByLookupEnumResponse<OpdLookupDetailDto> mapToLookupDetailByLookupEnumResponse(
@@ -53,7 +53,7 @@ public class OpdLookupDetailTransformService {
     lookupDetailByLookupEnumResponse.setKey(key);
     lookupDetailByLookupEnumResponse.setList(
         lookupDetailList.stream()
-            .filter(l -> l.getLookupEnumKey().equals(key))
+            .filter(l -> l.getOpdLookupEnumKey().equals(key))
             .map(l -> mapLookupDetailDto(l, new OpdLookupDetailDto()))
             //.sorted(Comparator.comparing(OpdLookupDetailDto::getSerialNo))
             .collect(Collectors.toList()));
