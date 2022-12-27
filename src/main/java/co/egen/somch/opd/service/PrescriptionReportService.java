@@ -257,6 +257,7 @@ public class PrescriptionReportService {
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
     params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
     params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+    params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
     params.put("serviceId", prescriptionDto.getPatientRegId());
     params.put("patientName", prescriptionDto.getPatientName());
     params.put("coName", patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
@@ -318,6 +319,8 @@ public class PrescriptionReportService {
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
     params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
     params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+    params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
+
     params.put("serviceId", prescriptionDto.getPatientRegId());
     params.put("patientName", prescriptionDto.getPatientName());
     params.put("coName", patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
@@ -325,7 +328,6 @@ public class PrescriptionReportService {
     params.put("signatory", employeeDto.getSignatory());
 
     params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
-
     params.put("clinicalId", prescriptionDto.getClinicalId());
     params.put("clinicalName", prescriptionDto.getClinicalName());
     params.put("medicoLegalId", prescriptionDto.getMedicoLegalId());
@@ -436,8 +438,7 @@ public class PrescriptionReportService {
     params.put("historyList", new JRBeanCollectionDataSource(putHistoryListValue(prescriptionDto)));
     params.put("medicinesList", new JRBeanCollectionDataSource(putMedicineListValue(prescriptionDto)));
     params.put("dentalFindingsList", new JRBeanCollectionDataSource(putDentalFindingsListValue(prescriptionDto)));
-
-    //todo: will be fixed by Mahua apu
+    
     params.put("dentalTreatmentPlanAndExecutionList", new JRBeanCollectionDataSource(putDentalTreatmentPlanAndExecutionListValue(prescriptionDto)));
 
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);

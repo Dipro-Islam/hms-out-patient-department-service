@@ -52,6 +52,9 @@ public class PrescriptionEyeService {
             .and(pe.prescriptionId.eq(prescriptionId)))
         .fetchFirst();
 
+    if(Objects.isNull(prescriptionEye)) {
+      return new PrescriptionEyeDto();
+    }
     return mapPrescriptionEyeDto(prescriptionEye);
   }
 }
