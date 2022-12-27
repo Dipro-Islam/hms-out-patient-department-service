@@ -33,7 +33,6 @@ public class FavoriteTreatment extends Auditable {
   @Column(name = "multi_Dose_Ref_Id")
   private String multiDoseRefId;     // reference id for multi dose
 
-
   @Column(name = "pack_type_enum_key")
   @Enumerated(EnumType.STRING)
   private PackTypeEnum packTypeEnumKey;

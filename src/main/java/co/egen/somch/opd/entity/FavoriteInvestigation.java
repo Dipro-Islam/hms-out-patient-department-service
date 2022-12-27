@@ -16,6 +16,7 @@ import javax.persistence.*;
 @Builder
 @Accessors(chain = true)
 public class FavoriteInvestigation extends Auditable {
+
   @Id
   @GeneratedValue(generator = "uuid")
   @GenericGenerator(name = "uuid", strategy = "uuid2")

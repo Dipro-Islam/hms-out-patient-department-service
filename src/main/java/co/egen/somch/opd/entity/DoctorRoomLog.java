@@ -24,10 +24,6 @@ public class DoctorRoomLog extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-  //todo this user_id will be employee id
-/*  @Column(name = "user_id")
-  private String userId;*/
-
   @Column(name = "employee_id")
   private String employeeId;
 

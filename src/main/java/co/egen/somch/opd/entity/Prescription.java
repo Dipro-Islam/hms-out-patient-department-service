@@ -101,16 +101,6 @@ public class Prescription extends Auditable {
   @Column(name = "prescription_continue_id", insertable = false, updatable = false)
   private String prescriptionContinueId;
 
-//  @Column(name = "referred_prescription_indicator")
-//  private Integer referredPrescriptionIndicator;
-//
-//  @ManyToOne(fetch = FetchType.LAZY)
-//  @JoinColumn(name = "referred_prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_referred_prescription_id"))
-//  private Prescription referredPrescription;
-//
-//  @Column(name = "referred_prescription_id", insertable = false, updatable = false)
-//  private String referredPrescriptionId;
-
   @Column(name = "referred_doctor_id")
   private String referredDoctorId;
 

@@ -77,9 +77,13 @@ public class Appointment extends Auditable {
   @Column(name = "room_name")
   private String roomName;
 
+  @Column(name = "user_input_for_chief_complaint")
   private String userInputForChiefComplaint;
+  @Column(name = "opd_lookup_detail_id_for_chief_complaint")
   private String opdLookupDetailIdForChiefComplaint;
+  @Column(name = "opd_lookup_detail_name_for_chief_complaint")
   private String opdLookupDetailNameForChiefComplaint;
+  @Column(name = "opd_lookup_detail_nc_id_for_chief_complaint")
   private String opdLookupDetailNcIdForChiefComplaint;
 
   @Column(name = "priority_id")
@@ -89,7 +93,8 @@ public class Appointment extends Auditable {
   private String priorityDetail;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "referred_appointment_info_id", foreignKey = @ForeignKey(name = "fk_opd_appointment_referred_patient_id"))
+  @JoinColumn(name = "referred_appointment_info_id",
+    foreignKey = @ForeignKey(name = "fk_opd_appointment_referred_patient_id"))
   private ReferredAppointmentInfo referredAppointmentInfo;
 
   @Column(name = "referred_appointment_info_id", insertable = false, updatable = false)

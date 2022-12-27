@@ -21,6 +21,7 @@ import static co.egen.somch.opd.service.transform.PrescriptionEyeTransform.mapPr
 @Service
 @AllArgsConstructor
 public class PrescriptionEyeService {
+
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
   private final PrescriptionEyeRepository prescriptionEyeRepository;
@@ -53,7 +54,7 @@ public class PrescriptionEyeService {
         .fetchFirst();
 
     if(Objects.isNull(prescriptionEye)) {
-      return new PrescriptionEyeDto();
+      return null;
     }
     return mapPrescriptionEyeDto(prescriptionEye);
   }

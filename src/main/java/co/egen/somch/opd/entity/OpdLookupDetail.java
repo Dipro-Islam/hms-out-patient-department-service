@@ -52,10 +52,8 @@ public class OpdLookupDetail extends Auditable {
   @Column(name = "default_indicator")
   private Boolean defaultIndicator;
 
-//  @OneToMany(mappedBy = "opdLookupDetail", fetch = FetchType.LAZY)
-//  private List<OpdLookupDetailDepartment> opdLookupDetailDepartmentList;
-
   public OpdLookupDetail(String id) {
     this.id = id;
   }
+
 }

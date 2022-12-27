@@ -22,10 +22,13 @@ public class PrescriptionAdvice extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
+  @Column(name = "user_input")
   private String userInput;
-
+  @Column(name = "opd_lookup_detail_id")
   private String opdLookupDetailId;
+  @Column(name = "opd_lookup_detail_name")
   private String opdLookupDetailName;
+  @Column(name = "user_input")
   private String opdLookupDetailNcId;
 
   @ManyToOne(fetch = FetchType.LAZY)
