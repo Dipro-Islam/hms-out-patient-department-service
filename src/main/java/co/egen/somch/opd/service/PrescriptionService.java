@@ -3,6 +3,7 @@ package co.egen.somch.opd.service;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
@@ -176,6 +177,11 @@ public class PrescriptionService {
       .where(predicate)
       .orderBy(qPrescription.prescriptionDate.desc())
       .fetchFirst();
+
+    if(Objects.isNull(prescription)){
+      throw new UserInformException("No prescription found");
+    }
+
     return prepareResponsePrescriptionDto(prescription.getId(), prescription);
   }
 
