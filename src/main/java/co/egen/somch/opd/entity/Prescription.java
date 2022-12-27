@@ -76,7 +76,7 @@ public class Prescription extends Auditable {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate dob;
 
-  @Column(name = "gender")
+  @Column(name = "gender_name")
   private String genderName;
 
   @Column(name = "department_id")
@@ -209,7 +209,7 @@ public class Prescription extends Auditable {
   @Column(name = "death_name")
   private String deathName; //lookup
 
-  @Column(name = "is_police_case")
+  @Column(name = "police_case_flag")
   private Boolean policeCaseFlag; //lookup
 
   @Column(name = "police_case_nc_id")

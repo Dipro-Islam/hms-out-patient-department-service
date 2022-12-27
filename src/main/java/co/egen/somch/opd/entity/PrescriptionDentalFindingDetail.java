@@ -34,10 +34,13 @@ public class PrescriptionDentalFindingDetail extends Auditable {
   @Column(name = "clinical_finding_name")
   private String clinicalFindingName; //opdLookupdetailName*/
 
+  @Column(name = "user_input")
   private String userInput;
-  private String opdLookupDetailId; //clinicalFindingId
-  private String opdLookupDetailName; //clinicalFindingName
+  @Column(name = "opd_lookup_detail_id")
+  private String opdLookupDetailId;
+  @Column(name = "opd_lookup_detail_name")//clinicalFindingId
+  private String opdLookupDetailName;
+  @Column(name = "opd_lookup_detail_nc_id")//clinicalFindingName
   private String opdLookupDetailNcId;
-
 
 }

@@ -32,13 +32,13 @@ public class FavoriteTherapy extends Auditable {
   @Column(name = "opd_lookup_detail_nc_id")
   private String opdLookupDetailNcId;
 
-  @Column(name = "duration")
+  @Column(name = "duration_for_therapy")
   private Double durationForTherapy;
 
-  @Column(name = "duration_unit_id")
+  @Column(name = "duration_unit_id_for_therapy")
   private String durationUnitIdForTherapy;  //lookup
 
-  @Column(name = "duration_unit_name")
+  @Column(name = "duration_unit_name_for_therapy")
   private String durationUnitNameForTherapy;  //lookup
 
 
@@ -51,16 +51,17 @@ public class FavoriteTherapy extends Auditable {
   @Column(name = "duration_unit_name_for_session")
   private String durationUnitNameForSession; //lookup
 
+  @Column(name = "number_of_session")
   private Integer numberOfSession;
 
 
   @Column(name = "doctor_id")
   private String doctorId;
 
-  @Column(name = "departmentId")
+  @Column(name = "department_id")
   private String departmentId;
 
-  @Column(name = "departmentName")
+  @Column(name = "department_name")
   private String departmentName;
 
 }

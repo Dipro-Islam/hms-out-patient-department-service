@@ -28,7 +28,7 @@ public class PrescriptionAdvice extends Auditable {
   private String opdLookupDetailId;
   @Column(name = "opd_lookup_detail_name")
   private String opdLookupDetailName;
-  @Column(name = "user_input")
+  @Column(name = "opd_lookup_detail_nc_id")
   private String opdLookupDetailNcId;
 
   @ManyToOne(fetch = FetchType.LAZY)

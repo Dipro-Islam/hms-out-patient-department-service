@@ -22,7 +22,7 @@ public class PrescriptionTreatment extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-  @Column(name = "MedicationTypeKey")
+  @Column(name = "medication_type_key")
   @Enumerated(EnumType.STRING)
   private MedicationType medicationTypeKey;     //SINGLE_MEDICATION_SINGLE_DOSE   SINGLE_MEDICATION_MULTI_DOSE  MULTI_MEDICATION_SINGLE_DOSE
 
@@ -136,10 +136,10 @@ public class PrescriptionTreatment extends Auditable {
   @Column(name = "replace_medicine_name")
   private String replaceMedicineName;  //from pharmacy
 
-  @Column(name = "total_given_medicine_quantity")
+  @Column(name = "given_total_medicine")
   private Double givenTotalMedicine;  //from pharmacy
 
-  @Column(name = "total_given_replace_medicine_quantity")
+  @Column(name = "given_total_medicine_for_replace")
   private Double givenTotalMedicineForReplace;  //from pharmacy
 
   @Column(name = "replace_medicine_given_by")
