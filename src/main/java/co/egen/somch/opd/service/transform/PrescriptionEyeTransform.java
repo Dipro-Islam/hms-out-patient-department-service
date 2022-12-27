@@ -12,6 +12,9 @@ import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPresc
 public class PrescriptionEyeTransform {
 
     public static PrescriptionEyeDto mapPrescriptionEyeDto(PrescriptionEye prescriptionEye) {
+        if(Objects.isNull(prescriptionEye)){
+            return null;
+        }
         var prescriptionEyeDto = new PrescriptionEyeDto();
         BeanUtils.copyProperties(prescriptionEye,prescriptionEyeDto);
         return prescriptionEyeDto;
@@ -232,6 +235,9 @@ public class PrescriptionEyeTransform {
     }*/
 
     public static PrescriptionEye mapPrescriptionEye(PrescriptionEyeDto prescriptionEyeDto) {
+        if(Objects.isNull(prescriptionEyeDto)){
+            return null;
+        }
         var prescriptionEye = new PrescriptionEye();
         BeanUtils.copyProperties(prescriptionEyeDto, prescriptionEye);
         return prescriptionEye;
