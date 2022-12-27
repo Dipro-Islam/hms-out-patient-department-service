@@ -359,67 +359,65 @@ public class PrescriptionReportService {
 //            params.put(dto.getTeethName(), dto.getTreat().booleanValue());
 //        }
 
-    params.put("teeth18", false);
-    params.put("teeth17", true);
-    params.put("teeth16", false);
-    params.put("teeth15", true);
-    params.put("teeth14", false);
-    params.put("teeth13", true);
-    params.put("teeth12", false);
-    params.put("teeth11", true);
+    params.put("teeth18", isTeethTreated(prescriptionDto, "Teeth - 18"));
+    params.put("teeth17", isTeethTreated(prescriptionDto, "Teeth - 17"));
+    params.put("teeth16", isTeethTreated(prescriptionDto, "Teeth - 16"));
+    params.put("teeth15", isTeethTreated(prescriptionDto, "Teeth - 15"));
+    params.put("teeth14", isTeethTreated(prescriptionDto, "Teeth - 14"));
+    params.put("teeth13", isTeethTreated(prescriptionDto, "Teeth - 13"));
+    params.put("teeth12", isTeethTreated(prescriptionDto, "Teeth - 12"));
+    params.put("teeth11", isTeethTreated(prescriptionDto, "Teeth - 11"));
 
-    params.put("teeth21", true);
-    params.put("teeth22", true);
-    params.put("teeth23", true);
-    params.put("teeth24", false);
-    params.put("teeth25", true);
-    params.put("teeth26", false);
-    params.put("teeth27", true);
-    params.put("teeth28", false);
+    params.put("teeth21", isTeethTreated(prescriptionDto, "Teeth - 21"));
+    params.put("teeth22", isTeethTreated(prescriptionDto, "Teeth - 22"));
+    params.put("teeth23", isTeethTreated(prescriptionDto, "Teeth - 23"));
+    params.put("teeth24", isTeethTreated(prescriptionDto, "Teeth - 24"));
+    params.put("teeth25", isTeethTreated(prescriptionDto, "Teeth - 25"));
+    params.put("teeth26", isTeethTreated(prescriptionDto, "Teeth - 26"));
+    params.put("teeth27", isTeethTreated(prescriptionDto, "Teeth - 27"));
+    params.put("teeth28", isTeethTreated(prescriptionDto, "Teeth - 28"));
 
-    params.put("teeth51", false);
-    params.put("teeth52", false);
-    params.put("teeth53", true);
-    params.put("teeth54", false);
-    params.put("teeth55", true);
+    params.put("teeth51", isTeethTreated(prescriptionDto, "Teeth - 51"));
+    params.put("teeth52", isTeethTreated(prescriptionDto, "Teeth - 52"));
+    params.put("teeth53", isTeethTreated(prescriptionDto, "Teeth - 53"));
+    params.put("teeth54", isTeethTreated(prescriptionDto, "Teeth - 54"));
+    params.put("teeth55", isTeethTreated(prescriptionDto, "Teeth - 55"));
 
-    params.put("teeth61", true);
-    params.put("teeth62", true);
-    params.put("teeth63", false);
-    params.put("teeth64", true);
-    params.put("teeth65", false);
+    params.put("teeth61", isTeethTreated(prescriptionDto, "Teeth - 61"));
+    params.put("teeth62", isTeethTreated(prescriptionDto, "Teeth - 62"));
+    params.put("teeth63", isTeethTreated(prescriptionDto, "Teeth - 63"));
+    params.put("teeth64", isTeethTreated(prescriptionDto, "Teeth - 64"));
+    params.put("teeth65", isTeethTreated(prescriptionDto, "Teeth - 65"));
 
-    params.put("teeth81", true);
-    params.put("teeth82", false);
-    params.put("teeth83", true);
-    params.put("teeth84", false);
-    params.put("teeth85", false);
+    params.put("teeth81", isTeethTreated(prescriptionDto, "Teeth - 81"));
+    params.put("teeth82", isTeethTreated(prescriptionDto, "Teeth - 82"));
+    params.put("teeth83", isTeethTreated(prescriptionDto, "Teeth - 83"));
+    params.put("teeth84", isTeethTreated(prescriptionDto, "Teeth - 84"));
+    params.put("teeth85", isTeethTreated(prescriptionDto, "Teeth - 85"));
 
-    params.put("teeth71", false);
-    params.put("teeth72", true);
-    params.put("teeth73", false);
-    params.put("teeth74", true);
-    params.put("teeth75", false);
+    params.put("teeth71", isTeethTreated(prescriptionDto, "Teeth - 71"));
+    params.put("teeth72", isTeethTreated(prescriptionDto, "Teeth - 72"));
+    params.put("teeth73", isTeethTreated(prescriptionDto, "Teeth - 73"));
+    params.put("teeth74", isTeethTreated(prescriptionDto, "Teeth - 74"));
+    params.put("teeth75", isTeethTreated(prescriptionDto, "Teeth - 75"));
 
-    params.put("teeth41", false);
-    params.put("teeth42", false);
-    params.put("teeth43", true);
-    params.put("teeth44", false);
-    params.put("teeth45", false);
-    params.put("teeth46", true);
-    params.put("teeth47", false);
-    params.put("teeth48", true);
+    params.put("teeth41", isTeethTreated(prescriptionDto, "Teeth - 41"));
+    params.put("teeth42", isTeethTreated(prescriptionDto, "Teeth - 42"));
+    params.put("teeth43", isTeethTreated(prescriptionDto, "Teeth - 43"));
+    params.put("teeth44", isTeethTreated(prescriptionDto, "Teeth - 44"));
+    params.put("teeth45", isTeethTreated(prescriptionDto, "Teeth - 45"));
+    params.put("teeth46", isTeethTreated(prescriptionDto, "Teeth - 46"));
+    params.put("teeth47", isTeethTreated(prescriptionDto, "Teeth - 47"));
+    params.put("teeth48", isTeethTreated(prescriptionDto, "Teeth - 48"));
 
-    params.put("teeth31", true);
-    params.put("teeth32", false);
-    params.put("teeth33", true);
-    params.put("teeth34", true);
-    params.put("teeth35", false);
-    params.put("teeth36", true);
-    params.put("teeth37", false);
-    params.put("teeth38", true);
-    putTeethNameValue(prescriptionDto, params);
-
+    params.put("teeth31", isTeethTreated(prescriptionDto, "Teeth - 31"));
+    params.put("teeth32", isTeethTreated(prescriptionDto, "Teeth - 32"));
+    params.put("teeth33", isTeethTreated(prescriptionDto, "Teeth - 33"));
+    params.put("teeth34", isTeethTreated(prescriptionDto, "Teeth - 34"));
+    params.put("teeth35", isTeethTreated(prescriptionDto, "Teeth - 35"));
+    params.put("teeth36", isTeethTreated(prescriptionDto, "Teeth - 36"));
+    params.put("teeth37", isTeethTreated(prescriptionDto, "Teeth - 37"));
+    params.put("teeth38", isTeethTreated(prescriptionDto, "Teeth - 38"));
 
     params.put("chiefComplaintList", new JRBeanCollectionDataSource(putChiefComplaintListValue(prescriptionDto)));
     params.put("pastHistoryList", new JRBeanCollectionDataSource(putPastHistoryListValue(prescriptionDto)));
@@ -1203,10 +1201,8 @@ public class PrescriptionReportService {
         }).collect(Collectors.toList());
   }
 
-  private void putTeethNameValue(PrescriptionDto prescriptionDto, HashMap<String, Object> params) {
-    for (PrescriptionDentalTreatmentPlanDto dto : prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList()) {
-      String name = dto.getTeethName().replaceAll("[\\-\\s+]", "");
-      params.put(name, dto.getTreat().booleanValue());
-    }
+  private boolean isTeethTreated(PrescriptionDto prescriptionDto, String teethName) {
+    return prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList().stream()
+            .filter(dto -> dto.getTeethName().equals(teethName)).findFirst().isPresent();
   }
 }
