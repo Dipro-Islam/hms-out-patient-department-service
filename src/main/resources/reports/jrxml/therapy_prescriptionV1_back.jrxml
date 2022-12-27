@@ -1109,7 +1109,7 @@
 									<textElement verticalAlignment="Bottom">
 										<font size="8" isBold="true"/>
 									</textElement>
-									<text><![CDATA[Investigation]]></text>
+									<text><![CDATA[Investigation Pathology]]></text>
 								</staticText>
 							</jr:tableHeader>
 							<jr:detailCell style="Table 5_TD" height="10">

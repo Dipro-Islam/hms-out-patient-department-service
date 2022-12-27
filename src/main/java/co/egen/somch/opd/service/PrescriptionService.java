@@ -164,8 +164,7 @@ public class PrescriptionService {
 
   public PrescriptionDto getOnePrescription(PrescriptionSearchDto searchDto) {
     searchDto.setPrescribedById(this.currentEmployeeProvider.getCurrentEmployee().getId());
-    searchDto.setToDate(LocalDate.now());
-    searchDto.setFromDate(LocalDate.now());
+
     Predicate predicate = getPrescriptionPredicate(searchDto);
     final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment qAppointment = QAppointment.appointment;
