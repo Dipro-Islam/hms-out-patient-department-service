@@ -49,8 +49,8 @@ public class OpdLookupDetail extends Auditable {
   @Column(name = "parent_id", insertable = false, updatable = false)
   private String parentId;
 
-  @Column(name = "default_indicator")
-  private Boolean defaultIndicator;
+  @Column(name = "default_flag")
+  private Boolean defaultFlag;
 
   public OpdLookupDetail(String id) {
     this.id = id;

@@ -25,6 +25,7 @@ spring:
       idle-timeout: 10000
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://119.148.6.90:5432/somch_opd_qa
+    # jdbc:postgresql://119.148.6.90:5432/somch_opd_qa?user=somch_qa_user&password=somch_qa_user
     name: somch_opd_qa
     username: somch_qa_user
     password: somch_qa_user
