@@ -71,7 +71,7 @@ public class ReferredAppointmentInfo extends Auditable {
   private String patientName;
 
   @OneToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_referred_patient_prescription_id"))
+  @JoinColumn(name = "prescription_id")
   private Prescription prescription;
 
   @Column(name = "prescription_id", insertable = false, updatable = false)

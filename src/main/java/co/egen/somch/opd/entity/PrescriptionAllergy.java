@@ -25,6 +25,7 @@ public class PrescriptionAllergy extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
+  @Column(name = "user_input")
   private String userInput;
 
   @Column(name = "opd_lookup_detail_id")
@@ -67,7 +68,7 @@ public class PrescriptionAllergy extends Auditable {
   @Column(name = "admission_id")
   private String admissionId;
 
-  @Column(name = "date_of_allergy")
+  @Column(name = "allergy_date")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate allergyDate;

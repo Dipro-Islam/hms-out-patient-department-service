@@ -22,10 +22,10 @@ public class PrescriptionFileUpload extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-  @Column(name = "docName")
+  @Column(name = "doc_name")
   private String docName;
 
-  @Column(name = "docId")
+  @Column(name = "doc_id")
   private String docId;
 
   @ManyToOne(fetch = FetchType.LAZY)

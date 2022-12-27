@@ -31,19 +31,23 @@ public class PrescriptionTherapy extends Auditable {
   @Column(name = "prescription_nc_id")
   private String prescriptionNcId;
 
+  @Column(name = "user_input")
   private String userInput;
+  @Column(name = "opd_lookup_detail_id")
   private String opdLookupDetailId;
+  @Column(name = "opd_lookup_detail_name")
   private String opdLookupDetailName;
+  @Column(name = "opd_lookup_detail_nc_id")
   private String opdLookupDetailNcId;
 
 
-  @Column(name = "duration")
+  @Column(name = "duration_for_therapy")
   private Double durationForTherapy;
 
-  @Column(name = "duration_unit_id")
+  @Column(name = "duration_unit_id_for_therapy")
   private String durationUnitIdForTherapy;  //lookup
 
-  @Column(name = "duration_unit_name")
+  @Column(name = "duration_unit_name_for_therapy")
   private String durationUnitNameForTherapy;  //lookup
 
 
@@ -56,6 +60,7 @@ public class PrescriptionTherapy extends Auditable {
   @Column(name = "duration_unit_name_for_session")
   private String durationUnitNameForSession; //lookup
 
+  @Column(name = "number_of_session")
   private Integer numberOfSession;
 
 

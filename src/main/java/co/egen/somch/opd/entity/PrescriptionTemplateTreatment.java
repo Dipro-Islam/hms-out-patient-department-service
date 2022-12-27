@@ -30,9 +30,7 @@ public class PrescriptionTemplateTreatment extends Auditable {
   @Column(name = "prescription_template_id", insertable = false, updatable = false)
   private String prescriptionTemplateId;
 
-
-
-  @Column(name = "MedicationTypeKey")
+  @Column(name = "medication_type_key")
   @Enumerated(EnumType.STRING)
   private MedicationType medicationTypeKey;     //SINGLE_MEDICATION_SINGLE_DOSE   SINGLE_MEDICATION_MULTI_DOSE  MULTI_MEDICATION_SINGLE_DOSE
 
