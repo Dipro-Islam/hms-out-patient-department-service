@@ -1,4 +1,4 @@
-INSERT INTO public.opd_lookup_detail (id, created_by, created_at, enabled, lookup_enum_key, lookup_enum_value, name, serial_no) VALUES
+INSERT INTO public.opd_lookup_detail (id, created_by, created_at, enabled, opd_lookup_enum_key, opd_lookup_enum_value, name, serial_no) VALUES
 ('1', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'CHIEF_COMPLAINT', 'chief complaint', 'Fever for 7 days', null),
 ('2', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'CHIEF_COMPLAINT', 'chief complaint', 'Depression', null),
 ('3', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'CHIEF_COMPLAINT', 'chief complaint', 'acute abdomen', null),
@@ -16,8 +16,9 @@ INSERT INTO public.opd_lookup_detail (id, created_by, created_at, enabled, looku
 ('15', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'CHIEF_COMPLAINT', 'chief complaint', 'abdominal pain', null),
 ('16', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'CHIEF_COMPLAINT', 'chief complaint', 'abreke', null),
 ('17', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'CHIEF_COMPLAINT', 'chief complaint', 'HEADACHE for 3 DAYS', null),
-('18', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'CHIEF_COMPLAINT', 'chief complaint', 'fever', null),
+('18', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'CHIEF_COMPLAINT', 'chief complaint', 'fever', null);
 
+INSERT INTO public.opd_lookup_detail (id, created_by, created_at, enabled, opd_lookup_enum_key, opd_lookup_enum_value, name, serial_no) VALUES
 ('19', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'DURATION', 'duration', 'Day(s)', null),
 ('20', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'DURATION', 'duration', 'Week(s)', null),
 ('21', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'DURATION', 'duration', 'Month(s)', null),
@@ -26,8 +27,9 @@ INSERT INTO public.opd_lookup_detail (id, created_by, created_at, enabled, looku
 ('23', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'ALLERGY_SEVERITY', 'allergy severity', 'No detectable allergen specific IgE.', null),
 ('24', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'ALLERGY_SEVERITY', 'allergy severity', 'Very low level of allergen specific IgE.', null),
 ('25', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'ALLERGY_SEVERITY', 'allergy severity', 'Moderate level of allergen specific IgE.', null),
-('26', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'ALLERGY_SEVERITY', 'allergy severity', 'High level of allergen specific IgE.', null),
+('26', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'ALLERGY_SEVERITY', 'allergy severity', 'High level of allergen specific IgE.', null);
 
+INSERT INTO public.opd_lookup_detail (id, created_by, created_at, enabled, opd_lookup_enum_key, opd_lookup_enum_value, name, serial_no) VALUES
 ('27', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'CLINICAL_HISTORY', 'clinical history', 'sinusitis', null),
 ('28', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'CLINICAL_HISTORY', 'clinical history', 'headche', null),
 ('29', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'CLINICAL_HISTORY', 'clinical history', 'cavity', null),
@@ -83,8 +85,9 @@ INSERT INTO public.opd_lookup_detail (id, created_by, created_at, enabled, looku
 ('79', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'CLINICAL_HISTORY', 'clinical history', 'Tonsillectomy', null),
 ('80', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'CLINICAL_HISTORY', 'clinical history', 'Extraction of nail- 2 wks back', null),
 ('81', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'CLINICAL_HISTORY', 'clinical history', 'Hypertension', null),
-('82', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'CLINICAL_HISTORY', 'clinical history', 'PLID', null),
+('82', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'CLINICAL_HISTORY', 'clinical history', 'PLID', null);
 
+INSERT INTO public.opd_lookup_detail (id, created_by, created_at, enabled, opd_lookup_enum_key, opd_lookup_enum_value, name, serial_no) VALUES
 ('83', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'DISPOSAL', 'disposal', 'DO NOT LIFT HEAVY ITEMS', null),
 ('84', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'DISPOSAL', 'disposal', 'NIGHT DUTY EXCUSE', null),
 ('85', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'DISPOSAL', 'disposal', 'ADMISSION', null),
@@ -105,13 +108,13 @@ INSERT INTO public.opd_lookup_detail (id, created_by, created_at, enabled, looku
 ('100', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'DISPOSAL', 'disposal', 'SIQ', null),
 ('101', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'DISPOSAL', 'disposal', 'SICK LEAVE', null),
 
+INSERT INTO public.opd_lookup_detail (id, created_by, created_at, enabled, opd_lookup_enum_key, opd_lookup_enum_value, name, serial_no) VALUES
 ('102', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'INSTRUCTION', 'instruction', 'Before Meal', null),
 ('103', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'INSTRUCTION', 'instruction', 'After Meal', null),
 ('104', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'INSTRUCTION', 'instruction', 'Before or After Meal', null);
 
 
-insert into opd_lookup_detail(id, name, enabled, lookup_enum_key,lookup_enum_value, created_by, created_at)
-values
+insert into opd_lookup_detail(id, name, enabled, opd_lookup_enum_key,opd_lookup_enum_value, created_by, created_at) values
 ('145','HEPES ZOSTER',true, 'PROVISIONAL_DIAGNOSIS','Provisional Diagnosis','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
 ('146','ACNE VULGARIS',true, 'PROVISIONAL_DIAGNOSIS','Provisional Diagnosis','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
 ('147','CLD',true, 'PROVISIONAL_DIAGNOSIS','Provisional Diagnosis','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
@@ -236,8 +239,7 @@ values
 ('266','COPD',true, 'PROVISIONAL_DIAGNOSIS','Provisional Diagnosis','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845');
 
 
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at)
-values
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) values
 ('267','SCALE', 'DISEASE','Disease',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
 ('268','BULLOUS IMPETIGO', 'DISEASE','Disease',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
 ('269','CHICKENPOX', 'DISEASE','Disease',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
@@ -349,8 +351,7 @@ values
 ('375','Gastritis', 'DISEASE','Disease',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
 ('376','ECZEMA', 'DISEASE','Disease',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845');
 
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at)
-values
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) values
     ('377','HTN', 'CHRONIC_DISEASE','Chronic Disease',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
     ('378','CVD (HAEMORRHAGIC)', 'CHRONIC_DISEASE','Chronic Disease',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
     ('379','COPD', 'CHRONIC_DISEASE','Chronic Disease',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
@@ -479,8 +480,7 @@ values
 
 
 
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at)
-values
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) values
     ('502','Cow''s Milk', 'NON_MEDICINE_ALLERGY','Non Medicine Allergy',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
     ('503','meat', 'NON_MEDICINE_ALLERGY','Non Medicine Allergy',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
     ('504','Rheumatoid arthritis', 'NON_MEDICINE_ALLERGY','Non Medicine Allergy',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
@@ -506,7 +506,7 @@ values
     ('524','Shrimp Fish', 'NON_MEDICINE_ALLERGY','Non Medicine Allergy',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845');
 
 
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at)
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at)
 values
     ('526','Drink more Water', 'ADVICE','Advice',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
     ('527','PLEASE APPLY AT NIGHT', 'ADVICE','Advice',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
@@ -544,7 +544,7 @@ values
     ('559','TAKE MEDICINE TIMELY', 'ADVICE','Advice',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845');
 
 
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at)
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at)
 values
     ('561','Hemimandibulectomy/maxillectomy with neck dissection', 'PROCEDURE','Procedure',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
     ('562','Right hepatectomy', 'PROCEDURE','Procedure',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
@@ -554,7 +554,7 @@ values
     ('566','Splinting of the luxated teeth', 'PROCEDURE','Procedure',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845');
 
 
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at)
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at)
 values
     ('569','P/V', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
     ('570','NASAL', 'ROUTE','Route',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-06-15 16:25:13.496845'),
@@ -575,564 +575,561 @@ values
 
 
 
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at)
-values
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) values
     ('585','First Aid', 'CLINICAL','Clinical',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-07-17 16:25:13.496845'),
     ('586','Admission', 'CLINICAL','Clinical',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-07-17 16:25:13.496845'),
     ('587','Referred to OPD', 'CLINICAL','Clinical',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-07-17 16:25:13.496845'),
     ('588','IPD Referral', 'CLINICAL','Clinical',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-07-17 16:25:13.496845');
 
 
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at)
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at)
 values
     ('589','Road Accident', 'MEDICO_LEGAL','Medico legal',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-07-17 16:25:13.496845'),
     ('590','Sexual Harassment', 'MEDICO_LEGAL','Medico legal',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-07-17 16:25:13.496845'),
     ('591','Physical Assault', 'MEDICO_LEGAL','Medico legal',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-07-17 16:25:13.496845');
 
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at)
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at)
 values
     ('592','Brought Death', 'DEATH','Death',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-07-17 16:25:13.496845'),
     ('593','Death', 'DEATH','Death',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-07-17 16:25:13.496845');
 
 
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at)
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at)
 values
-    ('600','1+1+1', 'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('601','1+1+0', 'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('602','1+0+1', 'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('603','0+1+1', 'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('604','1+0+0', 'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('605','0+1+0', 'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('606','0+0+1', 'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-
-    ('607','2.5ml + 2.5ml + 2.5ml', 'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('608','2.5ml + 2.5ml + 0',     'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('609','2.5ml + 0 + 2.5ml',     'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('610','0 + 2.5ml + 2.5ml',     'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('611','2.5ml + 0 + 0',         'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('612','0 + 2.5ml + 0',         'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('613','0 + 0 + 2.5ml',         'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-
-    ('614','5ml + 5ml + 5ml', 'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('615','5ml + 5ml + 0',   'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('616','5ml + 0 + 5ml',   'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('617','0 + 5ml + 5ml',   'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('618','5ml + 0 + 0',     'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('619','0 + 5ml + 0',     'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('620','0 + 0 + 5ml',     'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-
-    ('621','1 spn + 1 spn + 1 spn', 'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('622','1 spn + 1 spn + 0',     'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('623','1 spn + 0 + 1 spn',     'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('624','0 + 1 spn + 1 spn',     'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('625','1 spn + 0 + 0',         'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('626','0 + 1 spn + 0',         'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('627','0 + 0 + 1 spn',         'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-
-    ('628','2 spn + 2 spn + 2 spn', 'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('629','2 spn + 2 spn + 0',     'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('630','2 spn + 0 + 2 spn',     'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('631','0 + 2 spn + 2 spn',     'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('632','2 spn + 0 + 0',         'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('633','0 + 2 spn + 0',         'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845'),
-    ('634','0 + 0 + 2 spn',         'DOSE','Dose',true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-08-11 16:25:13.496845');
-
-
-
-insert into opd_lookup_detail(id, name,opd_lookup_detail_nc_id, enabled, lookup_enum_key,lookup_enum_value, created_by, created_at) VALUES
-('635','All Teeth', 'All',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('636','Others', 'Other',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('637','Teeth - 18', '18',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('638','Teeth - 17', '17',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('639','Teeth - 16', '16',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('640','Teeth - 15', '15',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('641','Teeth - 14', '14',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('642','Teeth - 13', '13',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('643','Teeth - 12', '12',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('644','Teeth - 11', '11',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('645','Teeth - 21', '21',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('646','Teeth - 22', '22',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('647','Teeth - 23', '23',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('648','Teeth - 24', '24',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('649','Teeth - 25', '25',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('650','Teeth - 26', '26',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('651','Teeth - 27', '27',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('652','Teeth - 28', '28',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('653','Teeth - 55', '55',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('654','Teeth - 54', '54',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('655','Teeth - 53', '53',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('656','Teeth - 52', '52',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('657','Teeth - 51', '51',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('658','Teeth - 61', '61',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('659','Teeth - 62', '62',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('660','Teeth - 63', '63',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('661','Teeth - 64', '64',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('662','Teeth - 65', '65',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('663','Teeth - 85', '85',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('664','Teeth - 84', '84',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('665','Teeth - 83', '83',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('666','Teeth - 82', '82',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('667','Teeth - 81', '81',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('668','Teeth - 71', '71',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('669','Teeth - 72', '72',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('670','Teeth - 73', '73',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('671','Teeth - 74', '74',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('672','Teeth - 75', '75',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('673','Teeth - 41', '41',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('674','Teeth - 42', '42',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('675','Teeth - 43', '43',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('676','Teeth - 44', '44',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('677','Teeth - 45', '45',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('678','Teeth - 46', '46',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('679','Teeth - 47', '47',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('680','Teeth - 48', '48',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('681','Teeth - 31', '31',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('682','Teeth - 32', '32',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('683','Teeth - 33', '33',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('684','Teeth - 34', '34',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('685','Teeth - 35', '35',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('686','Teeth - 36', '36',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('687','Teeth - 37', '37',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845'),
-('688','Teeth - 38', '38',true, 'TOOTH','Tooth','d88373cf-383f-46cc-8d08-5471b7f8a062','2022-09-27 16:25:13.496845');
-
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('690','Unifocal','GLASS_TYPE','Glass type', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('691','Plastic','GLASS_TYPE','Glass type', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('692','Metal','GLASS_TYPE','Glass type', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('693','Constant use','USAGE_TYPE','Usage type', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('694','For reading/hear work only','USAGE_TYPE','Usage type', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('695','6/6 uniaided','VA_UA','Va ua', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('696','6/9 uniaided','VA_UA','Va ua', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('697','6/12 uniaided','VA_UA','Va ua', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('698','6/18 uniaided','VA_UA','Va ua', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('699','6/24 uniaided','VA_UA','Va ua', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('700','6/60 uniaided','VA_UA','Va ua', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('701','Hm','VA_UA','Va ua', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('702','Fc','VA_UA','Va ua', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('703','others','VA_UA','Va ua', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('704','Retinal hge','RETINA','Retina', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('705','Pigmentation','RETINA','Retina', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('706','Exudates','RETINA','Retina', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('707','Tear','RETINA','Retina', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('708','Detachment','RETINA','Retina', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('709','Attenuated Bv','RETINA','Retina', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('710','Dilated bv','RETINA','Retina', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('711','Obstructed bv','RETINA','Retina', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('712','Macular oedema','RETINA','Retina', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('713','Macular hge','RETINA','Retina', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('714','Macular hole','RETINA','Retina', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('715','Macular cyst','RETINA','Retina', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('716','Macular exudates','RETINA','Retina', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('717','Scarring','RETINA','Retina', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('718','Others','RETINA','Retina', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('719','6/6 with ph','VA_PH','Va ph', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('720','6/9 with ph','VA_PH','Va ph', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('721','6/12 with ph','VA_PH','Va ph', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('722','6/18 with ph','VA_PH','Va ph', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('723','6/24 with ph','VA_PH','Va ph', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('724','6/36 with ph','VA_PH','Va ph', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('725','6/60 with ph','VA_PH','Va ph', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('726','Niph','VA_PH','Va ph', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('727','Clear','VITREOUS','Vitreous', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('728','IOL','VITREOUS','Vitreous', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('729','others','VITREOUS','Vitreous', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('730','6/6 with glass','VA_GLASS','Va glass', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('731','6/9 with glass','VA_GLASS','Va glass', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('732','6/12 with glass','VA_GLASS','Va glass', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('733','6/18 with glass','VA_GLASS','Va glass', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('734','6/24 with glass','VA_GLASS','Va glass', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('735','6/36 with glass','VA_GLASS','Va glass', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('736','6/60 with glass','VA_GLASS','Va glass', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('737','Present','OCULAR_MOTILITY','Ocular motility', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('738','Absent','OCULAR_MOTILITY','Ocular motility', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('739','Nad','EYELID','Eyelid', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('740','Injury','EYELID','Eyelid', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('741','Dropping','EYELID','Eyelid', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('742','Inversion','EYELID','Eyelid', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('743','Evertion','EYELID','Eyelid', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('744','Swelling','EYELID','Eyelid', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('745','Redness','EYELID','Eyelid', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('746','IOP','IOP','Iop', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('747','NAD','EYELASH','Eyelash', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('748','Matted together','EYELASH','Eyelash', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('749','Miss directed','EYELASH','Eyelash', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('750','Loss of lash','EYELASH','Eyelash', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('751','Injury','SCLERA','Sclera', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('752','Rupture','SCLERA','Sclera', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('753','Congested','SCLERA','Sclera', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('754','Staphyloma','SCLERA','Sclera', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('755','Opacity','CORNEA','Cornea', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('756','Abrasion','CORNEA','Cornea', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('757','FB','CORNEA','Cornea', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('758','Ulcer','CORNEA','Cornea', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('759','Fs strain +ve','CORNEA','Cornea', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('760','Satellite Lession','CORNEA','Cornea', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('761','Spk','CORNEA','Cornea', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('762','Reduced Sensation','CORNEA','Cornea', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('763','Neovascularization','CORNEA','Cornea', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('764','Kp','CORNEA','Cornea', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('765','Pigments','CORNEA','Cornea', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('766','Distrophy','CORNEA','Cornea', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('767','Bulging','CORNEA','Cornea', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('768','Ectasia','CORNEA','Cornea', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('769','Injury','CHOROID','Choroid', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('770','Rupture','CHOROID','Choroid', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('771','Choroiditis','CHOROID','Choroid', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('772','Growth','CHOROID','Choroid', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('773','Coloboma','CHOROID','Choroid', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('774','Congested','CONJUNCTIVA_FORNICE','Conjunctiva fornice', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('775','Chemosis','CONJUNCTIVA_FORNICE','Conjunctiva fornice', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('776','Sunconjunctival hge','CONJUNCTIVA_FORNICE','Conjunctiva fornice', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('777','Fibrovascular Growth','CONJUNCTIVA_FORNICE','Conjunctiva fornice', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('778','FB','CONJUNCTIVA_FORNICE','Conjunctiva fornice', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('779','Increased C:D','OPTIC_NERVE','Optic nerve', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('780','Large Disc','OPTIC_NERVE','Optic nerve', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('781','Disc Pallor','OPTIC_NERVE','Optic nerve', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('782','Temporal Pallor','OPTIC_NERVE','Optic nerve', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('783','Disc Edema','OPTIC_NERVE','Optic nerve', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('784','Disc hge','OPTIC_NERVE','Optic nerve', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('785','Disc Hyperaemic','OPTIC_NERVE','Optic nerve', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('786','Myelinated Nerve fiber','OPTIC_NERVE','Optic nerve', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('787','Shallow','AC','Ac', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('788','Deep ','AC','Ac', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('789','Hypopyon','AC','Ac', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('790','Hyphema','AC','Ac', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('791','Cell','AC','Ac', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('792','Flare','AC','Ac', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('793','Vitreous','AC','Ac', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('794','0.3','CD','Cd', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('795','0.4','CD','Cd', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('796','0.5','CD','Cd', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('797','0.6','CD','Cd', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('798','0.7','CD','Cd', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('799','0.8','CD','Cd', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('800','0.9','CD','Cd', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('801','Irregular','PUPIL','Pupil', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('802','D shaped','PUPIL','Pupil', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('803','Rapd','PUPIL','Pupil', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('804','Polycoria','PUPIL','Pupil', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('805','Synechiae','PUPIL','Pupil', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('806','Mid Dilated','PUPIL','Pupil', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('807','Non Reacting to light','PUPIL','Pupil', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('808','Rrr','PUPIL','Pupil', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('809','Within normal limit','ANTERIOR_SEGMENT','Anterior segment', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('810','Injury','IRIS','Iris', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('811','Hypopigmented','IRIS','Iris', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('812','Hyperpigmented','IRIS','Iris', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('813','Dialysis','IRIS','Iris', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('814','Atrophy','IRIS','Iris', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('815','Aniridia','IRIS','Iris', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('816','Coloboma','IRIS','Iris', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('817','Iridodonesis','IRIS','Iris', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('818','Nodule','IRIS','Iris', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('819','Cyst','IRIS','Iris', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('820','Within normal limit','POSTERIOR_SEGMENT','Posterior segment', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('821','Clear','LENS','Lens', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('822','Opacity','LENS','Lens', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('823','Aciol','LENS','Lens', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('824','Pciol','LENS','Lens', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('825','Pco','LENS','Lens', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('826','N.5 Uniaided','N5','N5', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('827','N.5 with Glass','N5','N5', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('828','N.6 Uniaided','N5','N5', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('829','N.6 with Glass','N5','N5', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('830','N.8 Uniaided','N5','N5', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('831','N.8 with Glass','N5','N5', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('832','N.10 Uniaided','N5','N5', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('833','N.10 with Glass','N5','N5', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('834','N.12 Uniaided','N5','N5', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('835','N.12 with Glass','N5','N5', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('836','N.14 Uniaided','N5','N5', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('837','N.14 with Glass','N5','N5', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('838','N.18 Uniaided','N5','N5', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('839','N.18 with Glass','N5','N5', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('840','N.24 Uniaided','N5','N5', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('841','N.24 with Glass','N5','N5', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('842','Unaided','VISUAL_ACQUITY','Visual acquity', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('843','Pinhole','VISUAL_ACQUITY','Visual acquity', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('844','BCVA','VISUAL_ACQUITY','Visual acquity', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('845','6/6','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('846','6/9','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('847','6/12','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('848','6/18','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('849','6/24','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('850','6/36','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('851','6/60','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('852','3/60','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('853','CF02''','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('854','CF01''','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('855','HM','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('856','Present','LIGHT_PERCEPTION','Light perception', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('857','No perception of light','LIGHT_PERCEPTION','Light perception', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('858','Normal','COLOUR_PERCEPTION','Colour perception', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('859','Achromatopsia','COLOUR_PERCEPTION','Colour perception', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('860','Dischromatopsia','COLOUR_PERCEPTION','Colour perception', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('861','No Restriction','VISUAL_FIELD','Visual field', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('862','Restricted','VISUAL_FIELD','Visual field', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('863','Central','VISUAL_FIELD_VALUE','Visual field value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('864','Peripheral','VISUAL_FIELD_VALUE','Visual field value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('865','Upper half','VISUAL_FIELD_VALUE','Visual field value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('866','Lower half','VISUAL_FIELD_VALUE','Visual field value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('867','Supero-nasal quadrant','VISUAL_FIELD_VALUE','Visual field value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('868','Supero-temporal quadrant','VISUAL_FIELD_VALUE','Visual field value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('869','Infero-nasal quadrant','VISUAL_FIELD_VALUE','Visual field value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('870','Infero-temporal quadrant','VISUAL_FIELD_VALUE','Visual field value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('871','Full in all gazes','OPHTHAL_OCULAR_MOTILITY','Ophthal ocular motility', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('872','Restricted','OPHTHAL_OCULAR_MOTILITY','Ophthal ocular motility', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('873','Adduction','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('874','Abduction','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('875','Supraduction','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('876','Infraduction','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('877','Infraduction','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('878','Intorsion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('879','Extortion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('880','Dextroversion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('881','Levoversion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('882','Supraversion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('883','Infraversion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('884','Dextrocycloversion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('885','Levocycloversion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('886','Convergence','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('887','Divergence','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('888','Lid margin','OPHTHAL_EYELID','Ophthal eyelid', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('889','Punctum','OPHTHAL_EYELID','Ophthal eyelid', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('890','Lacrimal Sac','OPHTHAL_EYELID','Ophthal eyelid', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('891','Normal','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('892','Ectropion','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('893','Abnormal','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('894','Painfull Swollen','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('895','Entropion','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('896','Painless Swollen','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('897','Lid growth','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('898','Lid Inflammation','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('900','Lagophthalmos','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('901','Others','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('902','Normal ','CONJUNCTIVA','Conjunctiva', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('903','Forniceal Congection ','CONJUNCTIVA','Conjunctiva', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('904','Ciliary Congestion ','CONJUNCTIVA','Conjunctiva', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('905','Growth ','CONJUNCTIVA','Conjunctiva', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('906','Others','CONJUNCTIVA','Conjunctiva', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('907','Transparent','CORNEAL','Corneal', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('908','Opaque','CORNEAL','Corneal', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('909','Haze','CORNEAL','Corneal', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('910','Corneal Ulcer','CORNEAL','Corneal', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('911','Fluorescent Dye test: Positive','CORNEAL','Corneal', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('912','Fluorescent Dye test: Negative','CORNEAL','Corneal', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('913','Others','CORNEAL','Corneal', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('914','Normal','ANTERIOR_CHAMBER','Anterior chamber', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('915','Shallow','ANTERIOR_CHAMBER','Anterior chamber', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('916','Hyphema','ANTERIOR_CHAMBER','Anterior chamber', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('917','Hypopion','ANTERIOR_CHAMBER','Anterior chamber', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('918','Irregular','ANTERIOR_CHAMBER','Anterior chamber', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('919','Others','ANTERIOR_CHAMBER','Anterior chamber', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('920','Open','ANGLE_ANTERIOR_CHAMBER','Angle anterior chamber', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('921','Shallow','ANGLE_ANTERIOR_CHAMBER','Angle anterior chamber', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('922','Others','ANGLE_ANTERIOR_CHAMBER','Angle anterior chamber', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('923','Normal','OPHTHAL_IRIS','Ophthal iris', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('924','Synechia','OPHTHAL_IRIS','Ophthal iris', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('925','Others','OPHTHAL_IRIS','Ophthal iris', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('926','Size','OPHTHAL_PUPIL','Ophthal pupil', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('927','Shape','OPHTHAL_PUPIL','Ophthal pupil', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('928','Reacts to Light','OPHTHAL_PUPIL','Ophthal pupil', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('929','RAPD','OPHTHAL_PUPIL','Ophthal pupil', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('930','Reaction to Mydriatics','OPHTHAL_PUPIL','Ophthal pupil', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('931','Others','OPHTHAL_PUPIL','Ophthal pupil', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('932','Normal','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('933','Round','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('934','Yes','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('935','Present','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('936','Reacts','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('937','Large','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('938','Irregular','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('939','No','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('940','Absent','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('941','Poorly','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('942','Small','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('943','Fully','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('944','Transparent','CRYSTALLINE_LENS','Crystalline lens', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('945','Opaque','CRYSTALLINE_LENS','Crystalline lens', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('946','Others','CRYSTALLINE_LENS','Crystalline lens', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('947','Vitreous','OPHTHALMOSCOPY','Ophthalmoscopy', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('948','Retina','OPHTHALMOSCOPY','Ophthalmoscopy', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('949','Transparent','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('950','Opaque','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('951','Hemorrhage','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('952','Others','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('953','Optic Disc','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('954','Blood Vessel','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('955','Retinal Periphery','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('956','Macula','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('957','Color','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('958','Contour','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('959','Cupping','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('960','Normal','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('961','Tortuosity and Dilated','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('962','Narrowing of Vessel','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('963','A-V Crossing Changed','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('964','Attached','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('965','Detached','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('966','Degenerated Break','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('968','Hole','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('969','Hemorrhage','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('970','Normal','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('971','Macular Edema','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('972','Foveal Reflex Present','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('973','Foveal Reflex Dull','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('974','Foveal Reflex Absent','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-insert into opd_lookup_detail(id, name, lookup_enum_key,lookup_enum_value,enabled, created_by, created_at) VALUES
-('975','Normal Pale Pink','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('976','ISNT rule Intact','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('977','ISNT rule broken','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('978','Normal','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('979','Abnormal','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('980','Flame Shapped','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('981','Dot','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('982','Blot','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('983','Deep Retinal','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845'),
-('984','Pre-retinal','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'d88373cf-383f-46cc-8d08-5471b7f8a062','2022-10-02 16:25:13.496845');
-
-
-
-
-INSERT INTO public.opd_lookup_detail (id, created_by, created_at, enabled, lookup_enum_key, lookup_enum_value, name) VALUES
+    ('600','1+1+1', 'DOSE','Dose',true,'0',NOW()),
+    ('601','1+1+0', 'DOSE','Dose',true,'0',NOW()),
+    ('602','1+0+1', 'DOSE','Dose',true,'0',NOW()),
+    ('603','0+1+1', 'DOSE','Dose',true,'0',NOW()),
+    ('604','1+0+0', 'DOSE','Dose',true,'0',NOW()),
+    ('605','0+1+0', 'DOSE','Dose',true,'0',NOW()),
+    ('606','0+0+1', 'DOSE','Dose',true,'0',NOW()),
+
+    ('607','2.5ml + 2.5ml + 2.5ml', 'DOSE','Dose',true,'0',NOW()),
+    ('608','2.5ml + 2.5ml + 0',     'DOSE','Dose',true,'0',NOW()),
+    ('609','2.5ml + 0 + 2.5ml',     'DOSE','Dose',true,'0',NOW()),
+    ('610','0 + 2.5ml + 2.5ml',     'DOSE','Dose',true,'0',NOW()),
+    ('611','2.5ml + 0 + 0',         'DOSE','Dose',true,'0',NOW()),
+    ('612','0 + 2.5ml + 0',         'DOSE','Dose',true,'0',NOW()),
+    ('613','0 + 0 + 2.5ml',         'DOSE','Dose',true,'0',NOW()),
+
+    ('614','5ml + 5ml + 5ml', 'DOSE','Dose',true,'0',NOW()),
+    ('615','5ml + 5ml + 0',   'DOSE','Dose',true,'0',NOW()),
+    ('616','5ml + 0 + 5ml',   'DOSE','Dose',true,'0',NOW()),
+    ('617','0 + 5ml + 5ml',   'DOSE','Dose',true,'0',NOW()),
+    ('618','5ml + 0 + 0',     'DOSE','Dose',true,'0',NOW()),
+    ('619','0 + 5ml + 0',     'DOSE','Dose',true,'0',NOW()),
+    ('620','0 + 0 + 5ml',     'DOSE','Dose',true,'0',NOW()),
+
+    ('621','1 spn + 1 spn + 1 spn', 'DOSE','Dose',true,'0',NOW()),
+    ('622','1 spn + 1 spn + 0',     'DOSE','Dose',true,'0',NOW()),
+    ('623','1 spn + 0 + 1 spn',     'DOSE','Dose',true,'0',NOW()),
+    ('624','0 + 1 spn + 1 spn',     'DOSE','Dose',true,'0',NOW()),
+    ('625','1 spn + 0 + 0',         'DOSE','Dose',true,'0',NOW()),
+    ('626','0 + 1 spn + 0',         'DOSE','Dose',true,'0',NOW()),
+    ('627','0 + 0 + 1 spn',         'DOSE','Dose',true,'0',NOW()),
+
+    ('628','2 spn + 2 spn + 2 spn', 'DOSE','Dose',true,'0',NOW()),
+    ('629','2 spn + 2 spn + 0',     'DOSE','Dose',true,'0',NOW()),
+    ('630','2 spn + 0 + 2 spn',     'DOSE','Dose',true,'0',NOW()),
+    ('631','0 + 2 spn + 2 spn',     'DOSE','Dose',true,'0',NOW()),
+    ('632','2 spn + 0 + 0',         'DOSE','Dose',true,'0',NOW()),
+    ('633','0 + 2 spn + 0',         'DOSE','Dose',true,'0',NOW()),
+    ('634','0 + 0 + 2 spn',         'DOSE','Dose',true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name,opd_lookup_detail_nc_id, enabled, opd_lookup_enum_key,opd_lookup_enum_value, created_by, created_at) VALUES
+('635','All Teeth', 'All',true, 'TOOTH','Tooth','0',NOW()),
+('636','Others', 'Other',true, 'TOOTH','Tooth','0',NOW()),
+('637','Teeth - 18', '18',true, 'TOOTH','Tooth','0',NOW()),
+('638','Teeth - 17', '17',true, 'TOOTH','Tooth','0',NOW()),
+('639','Teeth - 16', '16',true, 'TOOTH','Tooth','0',NOW()),
+('640','Teeth - 15', '15',true, 'TOOTH','Tooth','0',NOW()),
+('641','Teeth - 14', '14',true, 'TOOTH','Tooth','0',NOW()),
+('642','Teeth - 13', '13',true, 'TOOTH','Tooth','0',NOW()),
+('643','Teeth - 12', '12',true, 'TOOTH','Tooth','0',NOW()),
+('644','Teeth - 11', '11',true, 'TOOTH','Tooth','0',NOW()),
+('645','Teeth - 21', '21',true, 'TOOTH','Tooth','0',NOW()),
+('646','Teeth - 22', '22',true, 'TOOTH','Tooth','0',NOW()),
+('647','Teeth - 23', '23',true, 'TOOTH','Tooth','0',NOW()),
+('648','Teeth - 24', '24',true, 'TOOTH','Tooth','0',NOW()),
+('649','Teeth - 25', '25',true, 'TOOTH','Tooth','0',NOW()),
+('650','Teeth - 26', '26',true, 'TOOTH','Tooth','0',NOW()),
+('651','Teeth - 27', '27',true, 'TOOTH','Tooth','0',NOW()),
+('652','Teeth - 28', '28',true, 'TOOTH','Tooth','0',NOW()),
+('653','Teeth - 55', '55',true, 'TOOTH','Tooth','0',NOW()),
+('654','Teeth - 54', '54',true, 'TOOTH','Tooth','0',NOW()),
+('655','Teeth - 53', '53',true, 'TOOTH','Tooth','0',NOW()),
+('656','Teeth - 52', '52',true, 'TOOTH','Tooth','0',NOW()),
+('657','Teeth - 51', '51',true, 'TOOTH','Tooth','0',NOW()),
+('658','Teeth - 61', '61',true, 'TOOTH','Tooth','0',NOW()),
+('659','Teeth - 62', '62',true, 'TOOTH','Tooth','0',NOW()),
+('660','Teeth - 63', '63',true, 'TOOTH','Tooth','0',NOW()),
+('661','Teeth - 64', '64',true, 'TOOTH','Tooth','0',NOW()),
+('662','Teeth - 65', '65',true, 'TOOTH','Tooth','0',NOW()),
+('663','Teeth - 85', '85',true, 'TOOTH','Tooth','0',NOW()),
+('664','Teeth - 84', '84',true, 'TOOTH','Tooth','0',NOW()),
+('665','Teeth - 83', '83',true, 'TOOTH','Tooth','0',NOW()),
+('666','Teeth - 82', '82',true, 'TOOTH','Tooth','0',NOW()),
+('667','Teeth - 81', '81',true, 'TOOTH','Tooth','0',NOW()),
+('668','Teeth - 71', '71',true, 'TOOTH','Tooth','0',NOW()),
+('669','Teeth - 72', '72',true, 'TOOTH','Tooth','0',NOW()),
+('670','Teeth - 73', '73',true, 'TOOTH','Tooth','0',NOW()),
+('671','Teeth - 74', '74',true, 'TOOTH','Tooth','0',NOW()),
+('672','Teeth - 75', '75',true, 'TOOTH','Tooth','0',NOW()),
+('673','Teeth - 41', '41',true, 'TOOTH','Tooth','0',NOW()),
+('674','Teeth - 42', '42',true, 'TOOTH','Tooth','0',NOW()),
+('675','Teeth - 43', '43',true, 'TOOTH','Tooth','0',NOW()),
+('676','Teeth - 44', '44',true, 'TOOTH','Tooth','0',NOW()),
+('677','Teeth - 45', '45',true, 'TOOTH','Tooth','0',NOW()),
+('678','Teeth - 46', '46',true, 'TOOTH','Tooth','0',NOW()),
+('679','Teeth - 47', '47',true, 'TOOTH','Tooth','0',NOW()),
+('680','Teeth - 48', '48',true, 'TOOTH','Tooth','0',NOW()),
+('681','Teeth - 31', '31',true, 'TOOTH','Tooth','0',NOW()),
+('682','Teeth - 32', '32',true, 'TOOTH','Tooth','0',NOW()),
+('683','Teeth - 33', '33',true, 'TOOTH','Tooth','0',NOW()),
+('684','Teeth - 34', '34',true, 'TOOTH','Tooth','0',NOW()),
+('685','Teeth - 35', '35',true, 'TOOTH','Tooth','0',NOW()),
+('686','Teeth - 36', '36',true, 'TOOTH','Tooth','0',NOW()),
+('687','Teeth - 37', '37',true, 'TOOTH','Tooth','0',NOW()),
+('688','Teeth - 38', '38',true, 'TOOTH','Tooth','0',NOW());
+
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('690','Unifocal','GLASS_TYPE','Glass type', true,'0',NOW()),
+('691','Plastic','GLASS_TYPE','Glass type', true,'0',NOW()),
+('692','Metal','GLASS_TYPE','Glass type', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('693','Constant use','USAGE_TYPE','Usage type', true,'0',NOW()),
+('694','For reading/hear work only','USAGE_TYPE','Usage type', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('695','6/6 uniaided','VA_UA','Va ua', true,'0',NOW()),
+('696','6/9 uniaided','VA_UA','Va ua', true,'0',NOW()),
+('697','6/12 uniaided','VA_UA','Va ua', true,'0',NOW()),
+('698','6/18 uniaided','VA_UA','Va ua', true,'0',NOW()),
+('699','6/24 uniaided','VA_UA','Va ua', true,'0',NOW()),
+('700','6/60 uniaided','VA_UA','Va ua', true,'0',NOW()),
+('701','Hm','VA_UA','Va ua', true,'0',NOW()),
+('702','Fc','VA_UA','Va ua', true,'0',NOW()),
+('703','others','VA_UA','Va ua', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('704','Retinal hge','RETINA','Retina', true,'0',NOW()),
+('705','Pigmentation','RETINA','Retina', true,'0',NOW()),
+('706','Exudates','RETINA','Retina', true,'0',NOW()),
+('707','Tear','RETINA','Retina', true,'0',NOW()),
+('708','Detachment','RETINA','Retina', true,'0',NOW()),
+('709','Attenuated Bv','RETINA','Retina', true,'0',NOW()),
+('710','Dilated bv','RETINA','Retina', true,'0',NOW()),
+('711','Obstructed bv','RETINA','Retina', true,'0',NOW()),
+('712','Macular oedema','RETINA','Retina', true,'0',NOW()),
+('713','Macular hge','RETINA','Retina', true,'0',NOW()),
+('714','Macular hole','RETINA','Retina', true,'0',NOW()),
+('715','Macular cyst','RETINA','Retina', true,'0',NOW()),
+('716','Macular exudates','RETINA','Retina', true,'0',NOW()),
+('717','Scarring','RETINA','Retina', true,'0',NOW()),
+('718','Others','RETINA','Retina', true,'0',NOW());
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('719','6/6 with ph','VA_PH','Va ph', true,'0',NOW()),
+('720','6/9 with ph','VA_PH','Va ph', true,'0',NOW()),
+('721','6/12 with ph','VA_PH','Va ph', true,'0',NOW()),
+('722','6/18 with ph','VA_PH','Va ph', true,'0',NOW()),
+('723','6/24 with ph','VA_PH','Va ph', true,'0',NOW()),
+('724','6/36 with ph','VA_PH','Va ph', true,'0',NOW()),
+('725','6/60 with ph','VA_PH','Va ph', true,'0',NOW()),
+('726','Niph','VA_PH','Va ph', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('727','Clear','VITREOUS','Vitreous', true,'0',NOW()),
+('728','IOL','VITREOUS','Vitreous', true,'0',NOW()),
+('729','others','VITREOUS','Vitreous', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('730','6/6 with glass','VA_GLASS','Va glass', true,'0',NOW()),
+('731','6/9 with glass','VA_GLASS','Va glass', true,'0',NOW()),
+('732','6/12 with glass','VA_GLASS','Va glass', true,'0',NOW()),
+('733','6/18 with glass','VA_GLASS','Va glass', true,'0',NOW()),
+('734','6/24 with glass','VA_GLASS','Va glass', true,'0',NOW()),
+('735','6/36 with glass','VA_GLASS','Va glass', true,'0',NOW()),
+('736','6/60 with glass','VA_GLASS','Va glass', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('737','Present','OCULAR_MOTILITY','Ocular motility', true,'0',NOW()),
+('738','Absent','OCULAR_MOTILITY','Ocular motility', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('739','Nad','EYELID','Eyelid', true,'0',NOW()),
+('740','Injury','EYELID','Eyelid', true,'0',NOW()),
+('741','Dropping','EYELID','Eyelid', true,'0',NOW()),
+('742','Inversion','EYELID','Eyelid', true,'0',NOW()),
+('743','Evertion','EYELID','Eyelid', true,'0',NOW()),
+('744','Swelling','EYELID','Eyelid', true,'0',NOW()),
+('745','Redness','EYELID','Eyelid', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('746','IOP','IOP','Iop', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('747','NAD','EYELASH','Eyelash', true,'0',NOW()),
+('748','Matted together','EYELASH','Eyelash', true,'0',NOW()),
+('749','Miss directed','EYELASH','Eyelash', true,'0',NOW()),
+('750','Loss of lash','EYELASH','Eyelash', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('751','Injury','SCLERA','Sclera', true,'0',NOW()),
+('752','Rupture','SCLERA','Sclera', true,'0',NOW()),
+('753','Congested','SCLERA','Sclera', true,'0',NOW()),
+('754','Staphyloma','SCLERA','Sclera', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('755','Opacity','CORNEA','Cornea', true,'0',NOW()),
+('756','Abrasion','CORNEA','Cornea', true,'0',NOW()),
+('757','FB','CORNEA','Cornea', true,'0',NOW()),
+('758','Ulcer','CORNEA','Cornea', true,'0',NOW()),
+('759','Fs strain +ve','CORNEA','Cornea', true,'0',NOW()),
+('760','Satellite Lession','CORNEA','Cornea', true,'0',NOW()),
+('761','Spk','CORNEA','Cornea', true,'0',NOW()),
+('762','Reduced Sensation','CORNEA','Cornea', true,'0',NOW()),
+('763','Neovascularization','CORNEA','Cornea', true,'0',NOW()),
+('764','Kp','CORNEA','Cornea', true,'0',NOW()),
+('765','Pigments','CORNEA','Cornea', true,'0',NOW()),
+('766','Distrophy','CORNEA','Cornea', true,'0',NOW()),
+('767','Bulging','CORNEA','Cornea', true,'0',NOW()),
+('768','Ectasia','CORNEA','Cornea', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('769','Injury','CHOROID','Choroid', true,'0',NOW()),
+('770','Rupture','CHOROID','Choroid', true,'0',NOW()),
+('771','Choroiditis','CHOROID','Choroid', true,'0',NOW()),
+('772','Growth','CHOROID','Choroid', true,'0',NOW()),
+('773','Coloboma','CHOROID','Choroid', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('774','Congested','CONJUNCTIVA_FORNICE','Conjunctiva fornice', true,'0',NOW()),
+('775','Chemosis','CONJUNCTIVA_FORNICE','Conjunctiva fornice', true,'0',NOW()),
+('776','Sunconjunctival hge','CONJUNCTIVA_FORNICE','Conjunctiva fornice', true,'0',NOW()),
+('777','Fibrovascular Growth','CONJUNCTIVA_FORNICE','Conjunctiva fornice', true,'0',NOW()),
+('778','FB','CONJUNCTIVA_FORNICE','Conjunctiva fornice', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('779','Increased C:D','OPTIC_NERVE','Optic nerve', true,'0',NOW()),
+('780','Large Disc','OPTIC_NERVE','Optic nerve', true,'0',NOW()),
+('781','Disc Pallor','OPTIC_NERVE','Optic nerve', true,'0',NOW()),
+('782','Temporal Pallor','OPTIC_NERVE','Optic nerve', true,'0',NOW()),
+('783','Disc Edema','OPTIC_NERVE','Optic nerve', true,'0',NOW()),
+('784','Disc hge','OPTIC_NERVE','Optic nerve', true,'0',NOW()),
+('785','Disc Hyperaemic','OPTIC_NERVE','Optic nerve', true,'0',NOW()),
+('786','Myelinated Nerve fiber','OPTIC_NERVE','Optic nerve', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('787','Shallow','AC','Ac', true,'0',NOW()),
+('788','Deep ','AC','Ac', true,'0',NOW()),
+('789','Hypopyon','AC','Ac', true,'0',NOW()),
+('790','Hyphema','AC','Ac', true,'0',NOW()),
+('791','Cell','AC','Ac', true,'0',NOW()),
+('792','Flare','AC','Ac', true,'0',NOW()),
+('793','Vitreous','AC','Ac', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('794','0.3','CD','Cd', true,'0',NOW()),
+('795','0.4','CD','Cd', true,'0',NOW()),
+('796','0.5','CD','Cd', true,'0',NOW()),
+('797','0.6','CD','Cd', true,'0',NOW()),
+('798','0.7','CD','Cd', true,'0',NOW()),
+('799','0.8','CD','Cd', true,'0',NOW()),
+('800','0.9','CD','Cd', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('801','Irregular','PUPIL','Pupil', true,'0',NOW()),
+('802','D shaped','PUPIL','Pupil', true,'0',NOW()),
+('803','Rapd','PUPIL','Pupil', true,'0',NOW()),
+('804','Polycoria','PUPIL','Pupil', true,'0',NOW()),
+('805','Synechiae','PUPIL','Pupil', true,'0',NOW()),
+('806','Mid Dilated','PUPIL','Pupil', true,'0',NOW()),
+('807','Non Reacting to light','PUPIL','Pupil', true,'0',NOW()),
+('808','Rrr','PUPIL','Pupil', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('809','Within normal limit','ANTERIOR_SEGMENT','Anterior segment', true,'0',NOW());
+
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('810','Injury','IRIS','Iris', true,'0',NOW()),
+('811','Hypopigmented','IRIS','Iris', true,'0',NOW()),
+('812','Hyperpigmented','IRIS','Iris', true,'0',NOW()),
+('813','Dialysis','IRIS','Iris', true,'0',NOW()),
+('814','Atrophy','IRIS','Iris', true,'0',NOW()),
+('815','Aniridia','IRIS','Iris', true,'0',NOW()),
+('816','Coloboma','IRIS','Iris', true,'0',NOW()),
+('817','Iridodonesis','IRIS','Iris', true,'0',NOW()),
+('818','Nodule','IRIS','Iris', true,'0',NOW()),
+('819','Cyst','IRIS','Iris', true,'0',NOW());
+
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('820','Within normal limit','POSTERIOR_SEGMENT','Posterior segment', true,'0',NOW());
+
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('821','Clear','LENS','Lens', true,'0',NOW()),
+('822','Opacity','LENS','Lens', true,'0',NOW()),
+('823','Aciol','LENS','Lens', true,'0',NOW()),
+('824','Pciol','LENS','Lens', true,'0',NOW()),
+('825','Pco','LENS','Lens', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('826','N.5 Uniaided','N5','N5', true,'0',NOW()),
+('827','N.5 with Glass','N5','N5', true,'0',NOW()),
+('828','N.6 Uniaided','N5','N5', true,'0',NOW()),
+('829','N.6 with Glass','N5','N5', true,'0',NOW()),
+('830','N.8 Uniaided','N5','N5', true,'0',NOW()),
+('831','N.8 with Glass','N5','N5', true,'0',NOW()),
+('832','N.10 Uniaided','N5','N5', true,'0',NOW()),
+('833','N.10 with Glass','N5','N5', true,'0',NOW()),
+('834','N.12 Uniaided','N5','N5', true,'0',NOW()),
+('835','N.12 with Glass','N5','N5', true,'0',NOW()),
+('836','N.14 Uniaided','N5','N5', true,'0',NOW()),
+('837','N.14 with Glass','N5','N5', true,'0',NOW()),
+('838','N.18 Uniaided','N5','N5', true,'0',NOW()),
+('839','N.18 with Glass','N5','N5', true,'0',NOW()),
+('840','N.24 Uniaided','N5','N5', true,'0',NOW()),
+('841','N.24 with Glass','N5','N5', true,'0',NOW());
+
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('842','Unaided','VISUAL_ACQUITY','Visual acquity', true,'0',NOW()),
+('843','Pinhole','VISUAL_ACQUITY','Visual acquity', true,'0',NOW()),
+('844','BCVA','VISUAL_ACQUITY','Visual acquity', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('845','6/6','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'0',NOW()),
+('846','6/9','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'0',NOW()),
+('847','6/12','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'0',NOW()),
+('848','6/18','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'0',NOW()),
+('849','6/24','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'0',NOW()),
+('850','6/36','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'0',NOW()),
+('851','6/60','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'0',NOW()),
+('852','3/60','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'0',NOW()),
+('853','CF02''','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'0',NOW()),
+('854','CF01''','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'0',NOW()),
+('855','HM','VISUAL_ACQUITY_VALUE','Visual acquity value', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('856','Present','LIGHT_PERCEPTION','Light perception', true,'0',NOW()),
+('857','No perception of light','LIGHT_PERCEPTION','Light perception', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('858','Normal','COLOUR_PERCEPTION','Colour perception', true,'0',NOW()),
+('859','Achromatopsia','COLOUR_PERCEPTION','Colour perception', true,'0',NOW()),
+('860','Dischromatopsia','COLOUR_PERCEPTION','Colour perception', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('861','No Restriction','VISUAL_FIELD','Visual field', true,'0',NOW()),
+('862','Restricted','VISUAL_FIELD','Visual field', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('863','Central','VISUAL_FIELD_VALUE','Visual field value', true,'0',NOW()),
+('864','Peripheral','VISUAL_FIELD_VALUE','Visual field value', true,'0',NOW()),
+('865','Upper half','VISUAL_FIELD_VALUE','Visual field value', true,'0',NOW()),
+('866','Lower half','VISUAL_FIELD_VALUE','Visual field value', true,'0',NOW()),
+('867','Supero-nasal quadrant','VISUAL_FIELD_VALUE','Visual field value', true,'0',NOW()),
+('868','Supero-temporal quadrant','VISUAL_FIELD_VALUE','Visual field value', true,'0',NOW()),
+('869','Infero-nasal quadrant','VISUAL_FIELD_VALUE','Visual field value', true,'0',NOW()),
+('870','Infero-temporal quadrant','VISUAL_FIELD_VALUE','Visual field value', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('871','Full in all gazes','OPHTHAL_OCULAR_MOTILITY','Ophthal ocular motility', true,'0',NOW()),
+('872','Restricted','OPHTHAL_OCULAR_MOTILITY','Ophthal ocular motility', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('873','Adduction','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'0',NOW()),
+('874','Abduction','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'0',NOW()),
+('875','Supraduction','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'0',NOW()),
+('876','Infraduction','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'0',NOW()),
+('877','Infraduction','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'0',NOW()),
+('878','Intorsion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'0',NOW()),
+('879','Extortion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'0',NOW()),
+('880','Dextroversion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'0',NOW()),
+('881','Levoversion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'0',NOW()),
+('882','Supraversion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'0',NOW()),
+('883','Infraversion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'0',NOW()),
+('884','Dextrocycloversion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'0',NOW()),
+('885','Levocycloversion','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'0',NOW()),
+('886','Convergence','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'0',NOW()),
+('887','Divergence','OPHTHAL_OCULAR_MOTILITY_VALUE','Ophthal Ocular motility value', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('888','Lid margin','OPHTHAL_EYELID','Ophthal eyelid', true,'0',NOW()),
+('889','Punctum','OPHTHAL_EYELID','Ophthal eyelid', true,'0',NOW()),
+('890','Lacrimal Sac','OPHTHAL_EYELID','Ophthal eyelid', true,'0',NOW());
+
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('891','Normal','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'0',NOW()),
+('892','Ectropion','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'0',NOW()),
+('893','Abnormal','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'0',NOW()),
+('894','Painfull Swollen','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'0',NOW()),
+('895','Entropion','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'0',NOW()),
+('896','Painless Swollen','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'0',NOW()),
+('897','Lid growth','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'0',NOW()),
+('898','Lid Inflammation','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'0',NOW()),
+('900','Lagophthalmos','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'0',NOW()),
+('901','Others','OPHTHAL_EYELID_VALUE','Ophthal eyelid value', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('902','Normal ','CONJUNCTIVA','Conjunctiva', true,'0',NOW()),
+('903','Forniceal Congection ','CONJUNCTIVA','Conjunctiva', true,'0',NOW()),
+('904','Ciliary Congestion ','CONJUNCTIVA','Conjunctiva', true,'0',NOW()),
+('905','Growth ','CONJUNCTIVA','Conjunctiva', true,'0',NOW()),
+('906','Others','CONJUNCTIVA','Conjunctiva', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('907','Transparent','CORNEAL','Corneal', true,'0',NOW()),
+('908','Opaque','CORNEAL','Corneal', true,'0',NOW()),
+('909','Haze','CORNEAL','Corneal', true,'0',NOW()),
+('910','Corneal Ulcer','CORNEAL','Corneal', true,'0',NOW()),
+('911','Fluorescent Dye test: Positive','CORNEAL','Corneal', true,'0',NOW()),
+('912','Fluorescent Dye test: Negative','CORNEAL','Corneal', true,'0',NOW()),
+('913','Others','CORNEAL','Corneal', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('914','Normal','ANTERIOR_CHAMBER','Anterior chamber', true,'0',NOW()),
+('915','Shallow','ANTERIOR_CHAMBER','Anterior chamber', true,'0',NOW()),
+('916','Hyphema','ANTERIOR_CHAMBER','Anterior chamber', true,'0',NOW()),
+('917','Hypopion','ANTERIOR_CHAMBER','Anterior chamber', true,'0',NOW()),
+('918','Irregular','ANTERIOR_CHAMBER','Anterior chamber', true,'0',NOW()),
+('919','Others','ANTERIOR_CHAMBER','Anterior chamber', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('920','Open','ANGLE_ANTERIOR_CHAMBER','Angle anterior chamber', true,'0',NOW()),
+('921','Shallow','ANGLE_ANTERIOR_CHAMBER','Angle anterior chamber', true,'0',NOW()),
+('922','Others','ANGLE_ANTERIOR_CHAMBER','Angle anterior chamber', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('923','Normal','OPHTHAL_IRIS','Ophthal iris', true,'0',NOW()),
+('924','Synechia','OPHTHAL_IRIS','Ophthal iris', true,'0',NOW()),
+('925','Others','OPHTHAL_IRIS','Ophthal iris', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('926','Size','OPHTHAL_PUPIL','Ophthal pupil', true,'0',NOW()),
+('927','Shape','OPHTHAL_PUPIL','Ophthal pupil', true,'0',NOW()),
+('928','Reacts to Light','OPHTHAL_PUPIL','Ophthal pupil', true,'0',NOW()),
+('929','RAPD','OPHTHAL_PUPIL','Ophthal pupil', true,'0',NOW()),
+('930','Reaction to Mydriatics','OPHTHAL_PUPIL','Ophthal pupil', true,'0',NOW()),
+('931','Others','OPHTHAL_PUPIL','Ophthal pupil', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('932','Normal','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'0',NOW()),
+('933','Round','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'0',NOW()),
+('934','Yes','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'0',NOW()),
+('935','Present','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'0',NOW()),
+('936','Reacts','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'0',NOW()),
+('937','Large','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'0',NOW()),
+('938','Irregular','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'0',NOW()),
+('939','No','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'0',NOW()),
+('940','Absent','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'0',NOW()),
+('941','Poorly','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'0',NOW()),
+('942','Small','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'0',NOW()),
+('943','Fully','OPHTHAL_PUPIL_VALUE','Ophthal Pupil value', true,'0',NOW());
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('944','Transparent','CRYSTALLINE_LENS','Crystalline lens', true,'0',NOW()),
+('945','Opaque','CRYSTALLINE_LENS','Crystalline lens', true,'0',NOW()),
+('946','Others','CRYSTALLINE_LENS','Crystalline lens', true,'0',NOW());
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('947','Vitreous','OPHTHALMOSCOPY','Ophthalmoscopy', true,'0',NOW()),
+('948','Retina','OPHTHALMOSCOPY','Ophthalmoscopy', true,'0',NOW());
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('949','Transparent','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'0',NOW()),
+('950','Opaque','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'0',NOW()),
+('951','Hemorrhage','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'0',NOW()),
+('952','Others','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'0',NOW()),
+('953','Optic Disc','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'0',NOW()),
+('954','Blood Vessel','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'0',NOW()),
+('955','Retinal Periphery','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'0',NOW()),
+('956','Macula','OPHTHALMOSCOPY_VALUE1','Ophthalmoscopy value 1', true,'0',NOW());
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('957','Color','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'0',NOW()),
+('958','Contour','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'0',NOW()),
+('959','Cupping','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'0',NOW()),
+('960','Normal','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'0',NOW()),
+('961','Tortuosity and Dilated','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'0',NOW()),
+('962','Narrowing of Vessel','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'0',NOW()),
+('963','A-V Crossing Changed','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'0',NOW()),
+('964','Attached','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'0',NOW()),
+('965','Detached','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'0',NOW()),
+('966','Degenerated Break','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'0',NOW()),
+('968','Hole','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'0',NOW()),
+('969','Hemorrhage','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'0',NOW()),
+('970','Normal','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'0',NOW()),
+('971','Macular Edema','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'0',NOW()),
+('972','Foveal Reflex Present','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'0',NOW()),
+('973','Foveal Reflex Dull','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'0',NOW()),
+('974','Foveal Reflex Absent','OPHTHALMOSCOPY_VALUE2','Ophthalmoscopy value 2', true,'0',NOW());
+
+
+insert into opd_lookup_detail(id, name, opd_lookup_enum_key,opd_lookup_enum_value,enabled, created_by, created_at) VALUES
+('975','Normal Pale Pink','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'0',NOW()),
+('976','ISNT rule Intact','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'0',NOW()),
+('977','ISNT rule broken','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'0',NOW()),
+('978','Normal','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'0',NOW()),
+('979','Abnormal','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'0',NOW()),
+('980','Flame Shapped','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'0',NOW()),
+('981','Dot','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'0',NOW()),
+('982','Blot','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'0',NOW()),
+('983','Deep Retinal','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'0',NOW()),
+('984','Pre-retinal','OPHTHALMOSCOPY_VALUE3','Ophthalmoscopy value 3', true,'0',NOW());
+
+
+
+
+INSERT INTO public.opd_lookup_detail (id, created_by, created_at, enabled, opd_lookup_enum_key, opd_lookup_enum_value, name) VALUES
 ('985', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'REFERRED_HOSPITAL', 'Referred Hospital', 'Dhaka Medical College'),
 ('986', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'REFERRED_HOSPITAL', 'Referred Hospital', 'BSMMU'),
 ('987', 'd88373cf-383f-46cc-8d08-5471b7f8a062', '2022-06-03 16:25:13.496845', true, 'REFERRED_HOSPITAL', 'Referred Hospital', 'OMCH, Sylhet'),
