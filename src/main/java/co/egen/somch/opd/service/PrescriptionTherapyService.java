@@ -76,7 +76,7 @@ public class PrescriptionTherapyService {
       .where(predicate)
       .fetch();
 
-    if(!CollectionUtils.isEmpty(prescriptionTherapyList)){
+    if(CollectionUtils.isEmpty(prescriptionTherapyList)){
       return Collections.EMPTY_LIST;
     }
     return prescriptionTherapyList.stream()

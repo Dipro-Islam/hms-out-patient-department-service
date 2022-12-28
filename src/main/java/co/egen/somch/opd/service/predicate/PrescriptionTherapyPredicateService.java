@@ -18,7 +18,9 @@ public class PrescriptionTherapyPredicateService {
     if (!Objects.isNull(prescriptionTherapySearchDto.getId())) {
       builder.and(qPrescriptionTherapy.id.in(prescriptionTherapySearchDto.getId()));
     }
-
+    if (!Objects.isNull(prescriptionTherapySearchDto.getPrescriptionId())) {
+      builder.and(qPrescriptionTherapy.prescriptionId.eq(prescriptionTherapySearchDto.getPrescriptionId()));
+    }
     builder.and(qPrescriptionTherapy.enabled.eq(true));
     return builder;
   }
