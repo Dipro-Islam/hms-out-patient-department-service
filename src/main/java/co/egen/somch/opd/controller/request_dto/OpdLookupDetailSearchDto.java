@@ -12,8 +12,11 @@ import co.egen.somch.common.dto.SearchDto;
 @NoArgsConstructor
 @Builder
 public class OpdLookupDetailSearchDto extends SearchDto {
+
   private String name;
   private String searchTerm;
   private List<OpdLookupEnum> lookupEnumKeyList;
   private String opdLookupDetailNcId;
+  private Boolean enabled;
+
 }

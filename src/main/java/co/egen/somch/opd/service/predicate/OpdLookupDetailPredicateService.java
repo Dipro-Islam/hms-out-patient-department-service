@@ -10,15 +10,16 @@ import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.Arrays;
+import java.util.Objects;
 
 public class OpdLookupDetailPredicateService {
 
   private static final QOpdLookupDetail qLookupDetail = QOpdLookupDetail.opdLookupDetail;
 
-  public static Predicate lookupDetailSearch(OpdLookupDetailSearchDto lookupDetailSearchDto) {
-    String searchTerm = lookupDetailSearchDto.getSearchTerm();
+  public static Predicate lookupDetailSearch(OpdLookupDetailSearchDto opdLookupDetailSearchDto) {
+    String searchTerm = opdLookupDetailSearchDto.getSearchTerm();
     BooleanBuilder builder = new BooleanBuilder();
-    if (!StringUtils.isEmpty(lookupDetailSearchDto.getSearchTerm())) {
+    if (!StringUtils.isEmpty(opdLookupDetailSearchDto.getSearchTerm())) {
       builder.or(qLookupDetail.name.containsIgnoreCase(searchTerm));
       builder.or(qLookupDetail.opdLookupEnumValue.containsIgnoreCase(searchTerm));
 
@@ -27,10 +28,14 @@ public class OpdLookupDetailPredicateService {
         builder.or(qLookupDetail.opdLookupEnumKey.eq(OpdLookupEnum.valueOf(searchTerm)));
       }
     }
-    if (!StringUtils.isEmpty(lookupDetailSearchDto.getOpdLookupDetailNcId())) {
-      builder.and(qLookupDetail.opdLookupDetailNcId.eq(lookupDetailSearchDto.getOpdLookupDetailNcId()));
+    if (!StringUtils.isEmpty(opdLookupDetailSearchDto.getOpdLookupDetailNcId())) {
+      builder.and(qLookupDetail.opdLookupDetailNcId.eq(opdLookupDetailSearchDto.getOpdLookupDetailNcId()));
     }
-    builder.and(qLookupDetail.enabled.eq(true));
+
+    if (Objects.nonNull(opdLookupDetailSearchDto.getEnabled())) {
+      builder.and(qLookupDetail.enabled.eq(opdLookupDetailSearchDto.getEnabled()));
+    }
+
     return builder;
   }
 
