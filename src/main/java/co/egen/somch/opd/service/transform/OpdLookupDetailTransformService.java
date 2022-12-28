@@ -30,7 +30,7 @@ public class OpdLookupDetailTransformService {
   }
 
   public static OpdLookupDetail mapLookupDetail(OpdLookupDetail opdLookupDetail, OpdLookupDetailDto opdLookupDetailDto) {
-    return opdLookupDetail
+    var opdLookupDetail1 = opdLookupDetail
         .setId(opdLookupDetailDto.getId())
         .setName(opdLookupDetailDto.getName())
         .setDescription(opdLookupDetailDto.getDescription())
@@ -43,6 +43,8 @@ public class OpdLookupDetailTransformService {
         .setOpdLookupDetailNcId(opdLookupDetailDto.getOpdLookupDetailNcId())
         .setOpdLookupEnumKey(opdLookupDetailDto.getOpdLookupEnumKey())
         .setOpdLookupEnumValue(opdLookupDetailDto.getOpdLookupEnumValue());
+    opdLookupDetail1.setEnabled(opdLookupDetailDto.getEnabled());
+    return opdLookupDetail1;
   }
 
   public static OpdLookupDetailByLookupEnumResponse<OpdLookupDetailDto> mapToLookupDetailByLookupEnumResponse(
