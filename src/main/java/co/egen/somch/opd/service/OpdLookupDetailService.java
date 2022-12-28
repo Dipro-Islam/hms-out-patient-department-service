@@ -38,9 +38,9 @@ public class OpdLookupDetailService {
   private final EntityManager entityManager;
   private final OpdLookupDetailRepository lookupDetailRepository;
 
-  public OpdLookupDetailDto save(OpdLookupDetailDto lookupDetailDto) {
+  public OpdLookupDetailDto save(OpdLookupDetailDto opdLookupDetailDto) {
     // todo can not save lookup detail of some lookup enum (type enum), those value will be entered using db script
-    OpdLookupDetail lookupDetail = OpdLookupDetailTransformService.mapLookupDetail(new OpdLookupDetail(), lookupDetailDto);
+    OpdLookupDetail lookupDetail = OpdLookupDetailTransformService.mapLookupDetail(new OpdLookupDetail(), opdLookupDetailDto);
     OpdLookupDetail savedLookupDetail = lookupDetailRepository.save(lookupDetail);
     return OpdLookupDetailTransformService.mapLookupDetailDto(savedLookupDetail, new OpdLookupDetailDto());
   }

@@ -23,14 +23,14 @@ import java.util.Objects;
 @AllArgsConstructor
 public class OpdLookupDetailController {
   private final ApiResponseEntityFactory responseFactory;
-  private final OpdLookupDetailService lookupDetailService;
+  private final OpdLookupDetailService opdLookupDetailService;
 
   @PostMapping()
-  public ResponseEntity<ApiResponse<OpdLookupDetailDto>> save(@RequestBody OpdLookupDetailDto lookupDetailDto) {
+  public ResponseEntity<ApiResponse<OpdLookupDetailDto>> save(@RequestBody OpdLookupDetailDto opdLookupDetailDto) {
     try {
       return responseFactory.saveResponse(
         "Lookup detail save success",
-        lookupDetailService.save(lookupDetailDto));
+        opdLookupDetailService.save(opdLookupDetailDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
@@ -45,7 +45,7 @@ public class OpdLookupDetailController {
   public ResponseEntity<ApiResponse<OpdLookupDetailDto>> update(
     @RequestParam("id") String id, @RequestBody OpdLookupDetailDto lookupDetailDto) {
     try {
-      lookupDetailService.update(id, lookupDetailDto);
+      opdLookupDetailService.update(id, lookupDetailDto);
       return responseFactory.updateResponse("Lookup detail updated successfully");
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
@@ -59,7 +59,7 @@ public class OpdLookupDetailController {
   @DeleteMapping()
   public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
     try {
-      lookupDetailService.disable(id);
+      opdLookupDetailService.disable(id);
       return responseFactory.deleteResponse();
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
@@ -76,7 +76,7 @@ public class OpdLookupDetailController {
   searchLookupDetailByEnumKeyList(
     @RequestBody OpdLookupDetailSearchDto lookupDetailSearchDto) {
     try {
-      return responseFactory.getResponse(lookupDetailService.getAllLookupDetailListByEnumKeyListAndSearch(lookupDetailSearchDto));
+      return responseFactory.getResponse(opdLookupDetailService.getAllLookupDetailListByEnumKeyListAndSearch(lookupDetailSearchDto));
     } catch (Exception e) {
       e.printStackTrace();
       log.error("Error in searchDepartment {}", e.getMessage());
@@ -89,9 +89,9 @@ public class OpdLookupDetailController {
     @RequestBody OpdLookupDetailSearchDto lookupDetailSearchDto) {
     try {
       if(Objects.nonNull(lookupDetailSearchDto.getPage())) {
-        return responseFactory.getResponse(lookupDetailService.searchLookupDetail(lookupDetailSearchDto));
+        return responseFactory.getResponse(opdLookupDetailService.searchLookupDetail(lookupDetailSearchDto));
       } else {
-        return responseFactory.getResponse(lookupDetailService.getAllLookupDetail(lookupDetailSearchDto));
+        return responseFactory.getResponse(opdLookupDetailService.getAllLookupDetail(lookupDetailSearchDto));
       }
     } catch (Exception e) {
       e.printStackTrace();

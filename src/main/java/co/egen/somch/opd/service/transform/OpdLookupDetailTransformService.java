@@ -29,20 +29,20 @@ public class OpdLookupDetailTransformService {
         .setEnabled(lookupDetail.getEnabled());
   }
 
-  public static OpdLookupDetail mapLookupDetail(OpdLookupDetail lookupDetail, OpdLookupDetailDto lookupDetailDto) {
-    return lookupDetail
-        .setId(lookupDetailDto.getId())
-        .setName(lookupDetailDto.getName())
-        .setDescription(lookupDetailDto.getDescription())
+  public static OpdLookupDetail mapLookupDetail(OpdLookupDetail opdLookupDetail, OpdLookupDetailDto opdLookupDetailDto) {
+    return opdLookupDetail
+        .setId(opdLookupDetailDto.getId())
+        .setName(opdLookupDetailDto.getName())
+        .setDescription(opdLookupDetailDto.getDescription())
         .setParentOpdLookupDetail(
-            Objects.nonNull(lookupDetailDto.getParentOpdLookupDetailDto()) ?
-                OpdLookupDetailTransformService.mapLookupDetail(new OpdLookupDetail(), lookupDetailDto.getParentOpdLookupDetailDto()) : null
+            Objects.nonNull(opdLookupDetailDto.getParentOpdLookupDetailDto()) ?
+                OpdLookupDetailTransformService.mapLookupDetail(new OpdLookupDetail(), opdLookupDetailDto.getParentOpdLookupDetailDto()) : null
         )
-        .setParentId(lookupDetailDto.getParentId())
-        .setSerialNo(lookupDetailDto.getSerialNo())
-        .setOpdLookupDetailNcId(lookupDetailDto.getOpdLookupDetailNcId())
-        .setOpdLookupEnumKey(lookupDetailDto.getOpdLookupEnumKey())
-        .setOpdLookupEnumValue(lookupDetailDto.getOpdLookupEnumValue());
+        .setParentId(opdLookupDetailDto.getParentId())
+        .setSerialNo(opdLookupDetailDto.getSerialNo())
+        .setOpdLookupDetailNcId(opdLookupDetailDto.getOpdLookupDetailNcId())
+        .setOpdLookupEnumKey(opdLookupDetailDto.getOpdLookupEnumKey())
+        .setOpdLookupEnumValue(opdLookupDetailDto.getOpdLookupEnumValue());
   }
 
   public static OpdLookupDetailByLookupEnumResponse<OpdLookupDetailDto> mapToLookupDetailByLookupEnumResponse(
