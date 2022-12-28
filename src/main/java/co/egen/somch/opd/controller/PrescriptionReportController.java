@@ -2,7 +2,7 @@ package co.egen.somch.opd.controller;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.opd.service.PrescriptionReportService;
+import co.egen.somch.opd.service.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
@@ -23,7 +23,12 @@ import java.util.UUID;
 public class PrescriptionReportController {
 
     private final ApiResponseEntityFactory responseFactory;
-    private final PrescriptionReportService prescriptionReportService;
+    private final PrescriptionGeneralReportService prescriptionGeneralReportService;
+    private final PrescriptionEmergencyReportService prescriptionEmergencyReportService;
+    private final PrescriptionEyeReportService prescriptionEyeReportService;
+    private final PrescriptionEyeSpectacleReportService prescriptionEyeSpectacleReportService;
+    private final PrescriptionDentalReportService prescriptionDentalReportService;
+    private final PrescriptionTherapyReportService prescriptionTherapyReportService;
 
     @GetMapping("/print-general-prescription")
     public ResponseEntity<?> printGeneralPrescription(@RequestParam("id") String id) {
@@ -34,7 +39,7 @@ public class PrescriptionReportController {
             headers.setContentDispositionFormData("filename", fileName);
 
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(prescriptionReportService.printGeneralPrescription(id));
+                    .body(prescriptionGeneralReportService.printGeneralPrescription(id));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
@@ -54,7 +59,7 @@ public class PrescriptionReportController {
             headers.setContentDispositionFormData("filename", fileName);
 
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(prescriptionReportService.printEmergencyPrescription(id));
+                    .body(prescriptionEmergencyReportService.printEmergencyPrescription(id));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
@@ -74,7 +79,7 @@ public class PrescriptionReportController {
             headers.setContentDispositionFormData("filename", fileName);
 
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(prescriptionReportService.printEyePrescription(id));
+                    .body(prescriptionEyeReportService.printEyePrescription(id));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
@@ -94,7 +99,7 @@ public class PrescriptionReportController {
             headers.setContentDispositionFormData("filename", fileName);
 
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                .body(prescriptionReportService.printEyePrescriptionSpectacles(id));
+                .body(prescriptionEyeSpectacleReportService.printEyePrescriptionSpectacles(id));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
@@ -114,7 +119,7 @@ public class PrescriptionReportController {
             headers.setContentDispositionFormData("filename", fileName);
 
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(prescriptionReportService.printDentalPrescription(id));
+                    .body(prescriptionDentalReportService.printDentalPrescription(id));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
@@ -134,7 +139,7 @@ public class PrescriptionReportController {
             headers.setContentDispositionFormData("filename", fileName);
 
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(prescriptionReportService.printTherapyPrescription(id));
+                    .body(prescriptionTherapyReportService.printTherapyPrescription(id));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
