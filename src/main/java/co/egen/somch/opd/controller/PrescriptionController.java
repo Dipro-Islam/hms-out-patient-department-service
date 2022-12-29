@@ -152,6 +152,7 @@ public class PrescriptionController extends BadRequestHandler {
     }
   }
 
+  //todo move to prescription report controller
   @PostMapping("/generate-emergency-prescription-list-report")
   public ResponseEntity<?> generateEmergencyPrescriptionListReport(@RequestBody PrescriptionSearchDto searchDto) {
     try {
