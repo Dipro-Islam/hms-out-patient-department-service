@@ -686,10 +686,13 @@ public class PrescriptionReportUtil {
         return leftOpDtoList;
     }
 
-    public static boolean isTeethTreated(PrescriptionDto prescriptionDto, String teethNcId) {
-        return prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList().stream()
-                .filter(dto -> dto.getTeethNcId().equals(teethNcId)).findFirst().isPresent();
-    }
+  public static boolean isTeethTreated(PrescriptionDto prescriptionDto, String teethNcId) {
+    Objects.requireNonNull(teethNcId);
+    if (Objects.isNull(prescriptionDto.getPrescriptionDentalFindingDtoList()))
+      return false;
+    return prescriptionDto.getPrescriptionDentalFindingDtoList().stream()
+        .filter(dto -> dto.getTeethNcId().trim().equals(teethNcId.trim())).findFirst().isPresent();
+  }
 
     public static List<PrescriptionLabelReportDto> putDentalFindingsListValue(PrescriptionDto prescriptionDto) {
         return prescriptionDto.getPrescriptionDentalFindingDtoList().stream()
