@@ -6,7 +6,6 @@ import co.egen.somch.common.enums.opd_service.InvestigationTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import org.springframework.format.annotation.DateTimeFormat;
-
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import java.time.LocalDate;
@@ -18,6 +17,7 @@ import java.util.List;
 @NoArgsConstructor
 @Builder
 public class PrescriptionInvestigationSearchDto extends SearchDto {
+
   private String prescriptionId;
   private String prescriptionNcId;
   private String prescriptionTypeValue;
@@ -27,18 +27,19 @@ public class PrescriptionInvestigationSearchDto extends SearchDto {
   private String patientRegId;
   private List<String> patientRegIdList;
   private String admissionId;
-  @Enumerated(EnumType.STRING)
-  private InvestigationStatusEnum investigationType;
+
   private String investigationId; //lookup
   private String investigationCode; //lookup
   private String investigationName; //lookup
+
+  private String investigationFindingNote;
+
   private String departmentType; //lookup
   private String departmentId; //lookup
   private String departmentName; //lookup
+
   private String branchId; //lookup
-  private String investigationFindingNote;
-  @Enumerated(EnumType.STRING)
-  private InvestigationTypeEnum reportDepartment;
+
   private String reportDeliveryStatus;//lookup
   private String reportId;//rediology or pathology report id
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
@@ -53,4 +54,5 @@ public class PrescriptionInvestigationSearchDto extends SearchDto {
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDate lastModifiedDateTo;
+
 }

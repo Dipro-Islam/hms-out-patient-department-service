@@ -11,33 +11,34 @@ import java.util.stream.Collectors;
 public class PrescriptionInvestigationTransform {
   public static List<PrescriptionInvestigation> mapPrescriptionInvestigationList(Prescription prescription, List<PrescriptionInvestigationDto> prescriptionInvestigationDtoList) {
     return prescriptionInvestigationDtoList.stream()
-        .map(investigationDto -> mapPrescriptionInvestigation(prescription, investigationDto))
-        .collect(Collectors.toList());
+      .map(investigationDto -> mapPrescriptionInvestigation(prescription, investigationDto))
+      .collect(Collectors.toList());
   }
 
   public static PrescriptionInvestigation mapPrescriptionInvestigation(Prescription prescription, PrescriptionInvestigationDto investigationDto) {
     PrescriptionInvestigation prescriptionInvestigation = PrescriptionInvestigation.builder()
-        .id(investigationDto.getId())
-        .prescription(prescription)
-        .prescriptionId(prescription.getId())
-        .prescriptionNcId(prescription.getPrescriptionNcId())
-        .prescribedById(prescription.getPrescribedById())
-        .prescribedByName(prescription.getPrescribedByName())
-        .patientId(prescription.getPatientId())
-        .patientRegId(prescription.getPatientRegId())
-        .admissionId(investigationDto.getAdmissionId())
-        .investigationType(investigationDto.getInvestigationType())
-        .investigationId(investigationDto.getInvestigationId())
-        .investigationCode(investigationDto.getInvestigationCode())
-        .investigationName(investigationDto.getInvestigationName())
-        .departmentType(investigationDto.getDepartmentType())
-        .departmentId(investigationDto.getDepartmentId())
-        .departmentName(investigationDto.getDepartmentName())
-        .branchId(investigationDto.getBranchId())
-        .investigationFindingNote(investigationDto.getInvestigationFindingNote())
-        .reportDeliveryStatus(investigationDto.getReportDeliveryStatus())
-        .reportId(investigationDto.getReportId())
-        .build();
+      .id(investigationDto.getId())
+      .prescription(prescription)
+      .prescriptionId(prescription.getId())
+      .prescriptionNcId(prescription.getPrescriptionNcId())
+      .prescribedById(prescription.getPrescribedById())
+      .prescribedByName(prescription.getPrescribedByName())
+      .patientId(prescription.getPatientId())
+      .patientRegId(prescription.getPatientRegId())
+      .admissionId(investigationDto.getAdmissionId())
+      .InvestigationStatusEnumKey(investigationDto.getInvestigationStatusEnumKey())
+      .investigationTypeEnumKey(investigationDto.getInvestigationTypeEnumKey())
+      .investigationId(investigationDto.getInvestigationId())
+      .investigationCode(investigationDto.getInvestigationCode())
+      .investigationName(investigationDto.getInvestigationName())
+      .departmentType(investigationDto.getDepartmentType())
+      .departmentId(investigationDto.getDepartmentId())
+      .departmentName(investigationDto.getDepartmentName())
+      .branchId(investigationDto.getBranchId())
+      .investigationFindingNote(investigationDto.getInvestigationFindingNote())
+      .reportDeliveryStatus(investigationDto.getReportDeliveryStatus())
+      .reportId(investigationDto.getReportId())
+      .build();
     if (Objects.nonNull(investigationDto.getEnabled()) && investigationDto.getEnabled() == false) {
       prescriptionInvestigation.setEnabled(false);
     }
@@ -47,33 +48,34 @@ public class PrescriptionInvestigationTransform {
 
   public static List<PrescriptionInvestigationDto> mapPrescriptionInvestigationDtoList(List<PrescriptionInvestigation> prescriptionInvestigationList) {
     return prescriptionInvestigationList.stream()
-        .map(prescriptionInvestigation -> mapPrescriptionInvestigationDto(prescriptionInvestigation))
-        .collect(Collectors.toList());
+      .map(prescriptionInvestigation -> mapPrescriptionInvestigationDto(prescriptionInvestigation))
+      .collect(Collectors.toList());
   }
 
   public static PrescriptionInvestigationDto mapPrescriptionInvestigationDto(PrescriptionInvestigation investigation) {
     return PrescriptionInvestigationDto.builder()
-        .id(investigation.getId())
-        .prescriptionId(investigation.getPrescriptionId())
-        .prescriptionNcId(investigation.getPrescriptionNcId())
-        .prescribedById(investigation.getPrescribedById())
-        .prescribedByName(investigation.getPrescribedByName())
-        .patientId(investigation.getPatientId())
-        .patientRegId(investigation.getPatientRegId())
-        .admissionId(investigation.getAdmissionId())
-        .investigationType(investigation.getInvestigationType())
-        .investigationId(investigation.getInvestigationId())
-        .investigationCode(investigation.getInvestigationCode())
-        .investigationName(investigation.getInvestigationName())
-        .departmentType(investigation.getDepartmentType())
-        .departmentId(investigation.getDepartmentId())
-        .departmentName(investigation.getDepartmentName())
-        .branchId(investigation.getBranchId())
-        .investigationFindingNote(investigation.getInvestigationFindingNote())
-        .reportDeliveryStatus(investigation.getReportDeliveryStatus())
-        .reportId(investigation.getReportId())
-        .createdDate(investigation.getCreatedDate())
-        .lastModifiedDate(investigation.getLastModifiedDate())
-        .build();
+      .id(investigation.getId())
+      .prescriptionId(investigation.getPrescriptionId())
+      .prescriptionNcId(investigation.getPrescriptionNcId())
+      .prescribedById(investigation.getPrescribedById())
+      .prescribedByName(investigation.getPrescribedByName())
+      .patientId(investigation.getPatientId())
+      .patientRegId(investigation.getPatientRegId())
+      .admissionId(investigation.getAdmissionId())
+      .investigationStatusEnumKey(investigation.getInvestigationStatusEnumKey())
+      .investigationTypeEnumKey(investigation.getInvestigationTypeEnumKey())
+      .investigationId(investigation.getInvestigationId())
+      .investigationCode(investigation.getInvestigationCode())
+      .investigationName(investigation.getInvestigationName())
+      .departmentType(investigation.getDepartmentType())
+      .departmentId(investigation.getDepartmentId())
+      .departmentName(investigation.getDepartmentName())
+      .branchId(investigation.getBranchId())
+      .investigationFindingNote(investigation.getInvestigationFindingNote())
+      .reportDeliveryStatus(investigation.getReportDeliveryStatus())
+      .reportId(investigation.getReportId())
+      .createdDate(investigation.getCreatedDate())
+      .lastModifiedDate(investigation.getLastModifiedDate())
+      .build();
   }
 }

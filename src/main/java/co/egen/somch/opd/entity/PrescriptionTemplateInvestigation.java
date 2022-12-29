@@ -1,6 +1,7 @@
 package co.egen.somch.opd.entity;
 
 import co.egen.somch.common.enums.opd_service.InvestigationStatusEnum;
+import co.egen.somch.common.enums.opd_service.InvestigationTypeEnum;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
@@ -28,11 +29,6 @@ public class PrescriptionTemplateInvestigation extends Auditable {
   @Column(name = "prescription_template_id", insertable = false, updatable = false)
   private String prescriptionTemplateId;
 
-
-  @Column(name = "investigation_type", nullable = false)
-  @Enumerated(EnumType.STRING)
-  private InvestigationStatusEnum investigationType;
-
   @Column(name = "investigation_id")
   private String investigationId; //lis, ris
 
@@ -41,6 +37,15 @@ public class PrescriptionTemplateInvestigation extends Auditable {
 
   @Column(name = "investigation_name")
   private String investigationName; //lis, ris
+
+  @Column(name = "investigation_status_enum_key", nullable = false)  // todo investigation_type  to investigation_status_enum_key
+  @Enumerated(EnumType.STRING)
+  private InvestigationStatusEnum investigationStatusEnumKey;
+
+  @Column(name = "investigation_type_enum_key", nullable = false)
+  @Enumerated(EnumType.STRING)
+  private InvestigationTypeEnum investigationTypeEnumKey;     //RADIOLOGY, LABORATORY, PATHOLOGY, BLOOD_BANK
+
 
   @Column(name = "department_type")
   private String departmentType; //lis, ris

@@ -16,8 +16,7 @@ public enum PrescriptionInvestigationSortKey {
   INVESTIGATION_FINDING_ID("investigationFindingId", "investigationFindingId"),
   INVESTIGATION_FINDING_NAME("investigationFindingName", "investigationFindingName"),
   INVESTIGATION_FINDING_NOTE("investigationFindingNote", "investigationFindingNote"),
-  INVESTIGATION_TYPE("investigationType", "investigationType"),
-  REPORT_DEPARTMENT("reportDepartment", "reportDepartment"),
+
   REPORT_DELIVERY_STATUS("reportDeliveryStatus", "reportDeliveryStatus"),
   REPORT_ID("reportId", "reportId"),
   CREATED_DATE("createdDate", "createdDate"),

@@ -43,9 +43,7 @@ public class PrescriptionInvestigationPredicateService {
     if (!StringUtils.isEmpty(searchDto.getAdmissionId())) {
       builder.and(investigation.admissionId.eq(searchDto.getAdmissionId()));
     }
-    if (Objects.nonNull(searchDto.getInvestigationType())) {
-      builder.and(investigation.investigationType.eq(searchDto.getInvestigationType()));
-    }
+
     if (!StringUtils.isEmpty(searchDto.getInvestigationId())) {
       builder.and(investigation.investigationId.eq(searchDto.getInvestigationId()));
     }
