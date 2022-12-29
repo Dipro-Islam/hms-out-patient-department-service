@@ -165,6 +165,8 @@ public class PrescriptionService {
   }
 
   public PrescriptionDto getOnePrescription(PrescriptionSearchDto searchDto) {
+
+    //todo: cannot see other prescription
     searchDto.setPrescribedById(this.currentEmployeeProvider.getCurrentEmployee().getId());
 
     Predicate predicate = getPrescriptionPredicate(searchDto);
@@ -178,6 +180,7 @@ public class PrescriptionService {
       .where(predicate)
       .orderBy(qPrescription.prescriptionDate.desc())
       .fetchFirst();
+
 
     if(Objects.isNull(prescription)){
       throw new UserInformException("No prescription found");
