@@ -1,13 +1,10 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionVitalDto;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
-import co.egen.somch.common.enums.opd_service.HeightType;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
-import co.egen.somch.opd.dto.prescription_report.PrescriptionLabelReportDto;
 import co.egen.somch.opd.dto.report.PrescriptionReportDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
@@ -15,7 +12,6 @@ import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.service.common.ReportResourceService;
 import co.egen.somch.opd.service.enums.ReportResourceEnum;
 import co.egen.somch.opd.service.query.PrescriptionQueryService;
-import co.egen.somch.opd.service.transform.PrescriptionTransform;
 import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
@@ -25,13 +21,17 @@ import org.springframework.stereotype.Service;
 import java.io.InputStream;
 import java.text.DecimalFormat;
 import java.time.LocalDate;
-import java.util.*;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.AgeUtil.AGE_SHORT_FORMATTER;
 import static co.egen.somch.common.utill.AgeUtil.getAge;
-import static co.egen.somch.common.utill.DateUtility.*;
+import static co.egen.somch.common.utill.DateUtility.getDate;
+import static co.egen.somch.common.utill.DateUtility.today;
 import static co.egen.somch.opd.service.PrescriptionReportUtil.*;
 
 @Service
@@ -48,8 +48,7 @@ public class PrescriptionEmergencyReportService {
       public byte[] generateEmergencyPrescriptionListReport(PrescriptionSearchDto searchDto) throws JRException {
 
             List<Prescription> prescriptionList = prescriptionQueryService.getPrescriptionList(searchDto);
-            Map<LocalDate, List<PrescriptionReportDto>> groupByPrescriptionDateMap = PrescriptionTransform
-              .toPrescriptionReportDtoList(prescriptionList).stream()
+            Map<LocalDate, List<PrescriptionReportDto>> groupByPrescriptionDateMap = toPrescriptionReportDtoList(prescriptionList).stream()
               .collect(Collectors.groupingBy(PrescriptionReportDto::getPrescriptionDate));
 
             List<PrescriptionReportDto> prescriptionReportDtoList = groupByPrescriptionDateMap.entrySet().stream()
