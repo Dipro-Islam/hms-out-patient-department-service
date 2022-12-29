@@ -40,7 +40,9 @@ public class PrescriptionReportUtil {
                     }
 
                     if (Objects.nonNull(prescriptionChiefComplaintDto.getDuration())) {
-                        prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText() + " " + prescriptionChiefComplaintDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionChiefComplaintDto.getDurationUnitName()));
+                        prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText()
+                                + " " + prescriptionChiefComplaintDto.getDuration().intValue()
+                                + " " + capitalizeSentenceCase(prescriptionChiefComplaintDto.getDurationUnitName()));
                     }
                     return prescriptionLabelReportDto;
                 }).collect(Collectors.toList());
@@ -56,7 +58,9 @@ public class PrescriptionReportUtil {
                         prescriptionLabelReportDto.setText(capitalizeSentenceCase(prescriptionPastHistoryDto.getOpdLookupDetailName()));
                     }
                     if (Objects.nonNull(prescriptionPastHistoryDto.getDuration())) {
-                        prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText() + " " + prescriptionPastHistoryDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionPastHistoryDto.getDurationUnitName()));
+                        prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText()
+                                + " " + prescriptionPastHistoryDto.getDuration().intValue()
+                                + " " + capitalizeSentenceCase(prescriptionPastHistoryDto.getDurationUnitName()));
                     }
                     return prescriptionLabelReportDto;
                 }).collect(Collectors.toList());
@@ -72,7 +76,9 @@ public class PrescriptionReportUtil {
                                 prescriptionLabelReportDto.setText(capitalizeSentenceCase(prescriptionChronicDiseaseDto.getOpdLookupDetailName()));
                             }
                             if (Objects.nonNull(prescriptionChronicDiseaseDto.getDuration())) {
-                                prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText() + " " + prescriptionChronicDiseaseDto.getDuration().intValue() + " " + capitalizeSentenceCase(prescriptionChronicDiseaseDto.getDurationUnitName()));
+                                prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText()
+                                        + " " + prescriptionChronicDiseaseDto.getDuration().intValue()
+                                        + " " + capitalizeSentenceCase(prescriptionChronicDiseaseDto.getDurationUnitName()));
                             }
                             return prescriptionLabelReportDto;
                         }
@@ -107,7 +113,7 @@ public class PrescriptionReportUtil {
 
     public static List<PrescriptionLabelReportDto> putInvestigationPathologyListValue(PrescriptionDto prescriptionDto) {
         return prescriptionDto.getPrescriptionInvestigationDtoList().stream()
-                .filter(prescriptionInvestigationDto -> (prescriptionInvestigationDto.getInvestigationFindingNote() == null) &&
+                .filter(prescriptionInvestigationDto -> (StringUtils.isNotEmpty(prescriptionInvestigationDto.getInvestigationFindingNote())) &&
                         (Objects.nonNull(prescriptionInvestigationDto.getDepartmentType()) && prescriptionInvestigationDto.getDepartmentType().equals("Pathology")))
                 .map(prescriptionInvestigationDto -> {
                     PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
@@ -119,7 +125,7 @@ public class PrescriptionReportUtil {
 
     public static List<PrescriptionLabelReportDto> putInvestigationRadiologyListValue(PrescriptionDto prescriptionDto) {
         return prescriptionDto.getPrescriptionInvestigationDtoList().stream()
-                .filter(prescriptionInvestigationDto -> (prescriptionInvestigationDto.getInvestigationFindingNote() == null) &&
+                .filter(prescriptionInvestigationDto -> (StringUtils.isNotEmpty(prescriptionInvestigationDto.getInvestigationFindingNote())) &&
                         (Objects.nonNull(prescriptionInvestigationDto.getDepartmentType()) && prescriptionInvestigationDto.getDepartmentType().equals("Radiology")))
                 .map(prescriptionInvestigationDto -> {
                     PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
@@ -134,7 +140,8 @@ public class PrescriptionReportUtil {
                         && StringUtils.isNotEmpty(prescriptionInvestigationDto.getInvestigationName()))
                 .map(prescriptionInvestigationDto -> {
                     PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
-                    prescriptionLabelReportDto.setText(prescriptionInvestigationDto.getInvestigationName() + " " + prescriptionInvestigationDto.getInvestigationFindingNote());
+                    prescriptionLabelReportDto.setText(prescriptionInvestigationDto.getInvestigationName()
+                            + " " + prescriptionInvestigationDto.getInvestigationFindingNote());
                     return prescriptionLabelReportDto;
                 }).collect(Collectors.toList());
     }
@@ -717,13 +724,15 @@ public class PrescriptionReportUtil {
                     PrescriptionLabelReportDto reportDto = new PrescriptionLabelReportDto();
                     reportDto.setText(prescriptionTherapyDto.getOpdLookupDetailName());
                     if (Objects.nonNull(prescriptionTherapyDto.getDurationForTherapy())) {
-                        reportDto.setText(reportDto.getText() + prescriptionTherapyDto.getDurationForTherapy() + prescriptionTherapyDto.getDurationUnitNameForTherapy());
+                        reportDto.setText(reportDto.getText() + prescriptionTherapyDto.getDurationForTherapy()
+                                + prescriptionTherapyDto.getDurationUnitNameForTherapy());
                     }
                     if (Objects.nonNull(prescriptionTherapyDto.getNumberOfSession())) {
                         reportDto.setText(reportDto.getText() + "(No. of Session: " + prescriptionTherapyDto.getNumberOfSession());
                     }
                     if (Objects.nonNull(prescriptionTherapyDto.getDurationForSession())) {
-                        reportDto.setText(reportDto.getText() + " each session " + prescriptionTherapyDto.getDurationForSession() + prescriptionTherapyDto.getDurationUnitNameForSession() + ")");
+                        reportDto.setText(reportDto.getText() + " each session " + prescriptionTherapyDto.getDurationForSession()
+                                + prescriptionTherapyDto.getDurationUnitNameForSession() + ")");
                     } else {
                         reportDto.setText(reportDto.getText() + ")");
                     }
