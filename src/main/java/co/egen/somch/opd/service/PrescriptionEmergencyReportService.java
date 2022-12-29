@@ -8,10 +8,14 @@ import co.egen.somch.common.enums.opd_service.HeightType;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.dto.prescription_report.PrescriptionLabelReportDto;
+import co.egen.somch.opd.dto.report.PrescriptionReportDto;
+import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.service.common.ReportResourceService;
 import co.egen.somch.opd.service.enums.ReportResourceEnum;
+import co.egen.somch.opd.service.query.PrescriptionQueryService;
+import co.egen.somch.opd.service.transform.PrescriptionTransform;
 import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
@@ -20,6 +24,7 @@ import org.springframework.stereotype.Service;
 
 import java.io.InputStream;
 import java.text.DecimalFormat;
+import java.time.LocalDate;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -32,73 +37,103 @@ import static co.egen.somch.opd.service.PrescriptionReportUtil.*;
 @Service
 @RequiredArgsConstructor
 public class PrescriptionEmergencyReportService {
-    private final ReportResourceService reportResourceService;
-    private final PrescriptionService prescriptionService;
-    private final RegistrationSupport registrationSupport;
-    private static final DecimalFormat df = new DecimalFormat("0.00");
-    private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
 
-    public byte[] printEmergencyPrescription(String id) throws Exception {
+      private final ReportResourceService reportResourceService;
+      private final PrescriptionService prescriptionService;
+      private final RegistrationSupport registrationSupport;
+      private final PrescriptionQueryService prescriptionQueryService;
+      private static final DecimalFormat df = new DecimalFormat("0.00");
+      private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
 
-        InputStream reportFile = function.apply("/reports/jrxml/emergency_prescriptionV1.jrxml");
+      public byte[] generateEmergencyPrescriptionListReport(PrescriptionSearchDto searchDto) throws JRException {
 
-        PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
-        PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
-                .patientRegId(prescriptionDto.getPatientRegId())
-                .build());
+            List<Prescription> prescriptionList = prescriptionQueryService.getPrescriptionList(searchDto);
+            Map<LocalDate, List<PrescriptionReportDto>> groupByPrescriptionDateMap = PrescriptionTransform
+              .toPrescriptionReportDtoList(prescriptionList).stream()
+              .collect(Collectors.groupingBy(PrescriptionReportDto::getPrescriptionDate));
 
-        EmployeeDto employeeDto = registrationSupport.getEmployeeById(prescriptionDto.getPrescribedById());
+            List<PrescriptionReportDto> prescriptionReportDtoList = groupByPrescriptionDateMap.entrySet().stream()
+              .map(itm -> itm.getValue().stream()
+                .collect(Collectors.toList()))
+              .flatMap(x -> x.stream())
+              .sorted(Comparator.comparing(PrescriptionReportDto::getPrescriptionDate)
+                .thenComparing(PrescriptionReportDto::getMedicoLegalName))
+              .collect(Collectors.toList());
 
-        var params = new HashMap<String, Object>();
+            InputStream reportFile = function.apply("/reports/jrxml/emergencyPrescriptionListReportV2.jrxml");
+            Map<String, Object> params = new HashMap<>();
+            params.put("startDate", DateUtility.getStringFromDate(searchDto.getFromDate(), "dd/MM/yyyy"));
+            params.put("endDate", DateUtility.getStringFromDate(searchDto.getToDate(), "dd/MM/yyyy"));
 
-        params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
-        params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
-        params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
-        params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
-        params.put("signatory", employeeDto.getSignatory());
+            JasperPrint jasperPrint = JasperFillManager
+              .fillReport(JasperCompileManager.compileReport(reportFile), params,
+                new JRBeanCollectionDataSource(prescriptionReportDtoList));
 
-        params.put("patientRegId", prescriptionDto.getPatientRegId());
-        params.put("patientName", prescriptionDto.getPatientName());
-        params.put("coName", patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
-        params.put("departmentName", prescriptionDto.getDepartmentName());
-
-        params.put("prescriptionId", prescriptionDto.getPrescriptionNcId());
-        params.put("visitDateTime", DateUtility.getStringFromDateTime(prescriptionDto.getPrescriptionDate(), "dd/MM/yyyy hh:mm a"));
-        params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
-        params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
-
-        params.put("referredHospital", prescriptionDto.getReferredHospitalName());
-        params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
-        params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
-        params.put("noteOrExamination", capitalizeSentenceCase(prescriptionDto.getNote()));
-
-        params.put("clinicalName", prescriptionDto.getClinicalName());
-        params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
-        params.put("deathName", prescriptionDto.getDeathName());
-        params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
-        params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason()) ? prescriptionDto.getPoliceCaseReason() : null);
-
-        params.put("chiefComplaintList", new JRBeanCollectionDataSource(putChiefComplaintListValue(prescriptionDto)));
-        params.put("pastHistoryList", new JRBeanCollectionDataSource(putPastHistoryListValue(prescriptionDto)));
-        params.put("chronicDiseaseList", new JRBeanCollectionDataSource(putChronicDiseaseListValue(prescriptionDto)));
-        params.put("allergyList", new JRBeanCollectionDataSource(putAllergyListValue(prescriptionDto)));
-        params.put("vitalList", new JRBeanCollectionDataSource(putVitalListValue(prescriptionDto)));
-        params.put("investigationPathologyList", new JRBeanCollectionDataSource(putInvestigationPathologyListValue(prescriptionDto)));
-        params.put("investigationRadiologyList", new JRBeanCollectionDataSource(putInvestigationRadiologyListValue(prescriptionDto)));
-        params.put("investigationFindingsList", new JRBeanCollectionDataSource(putInvestigationFindingsListValue(prescriptionDto)));
-        params.put("diagnosisList", new JRBeanCollectionDataSource(putDiagnosisListValue(prescriptionDto)));
-        params.put("procedureList", new JRBeanCollectionDataSource(putProcedureListValue(prescriptionDto)));
-        params.put("adviceList", new JRBeanCollectionDataSource(putAdviceListValue(prescriptionDto)));
-        String disposal = putDisposalValue(prescriptionDto);
-        params.put("disposal", StringUtils.isNotEmpty(disposal) ? disposal : null);
-        params.put("followupDate", putFollowupValue(prescriptionDto));
-        params.put("historyList", new JRBeanCollectionDataSource(putHistoryListValue(prescriptionDto)));
-        params.put("medicinesList", new JRBeanCollectionDataSource(putMedicineListValue(prescriptionDto)));
+            return JasperExportManager.exportReportToPdf(jasperPrint);
+      }
 
 
-        JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
+      public byte[] printEmergencyPrescription(String id) throws Exception {
 
-        return JasperExportManager.exportReportToPdf(jasperPrint);
-    }
+            InputStream reportFile = function.apply("/reports/jrxml/emergency_prescriptionV1.jrxml");
+
+            PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
+            PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
+              .patientRegId(prescriptionDto.getPatientRegId())
+              .build());
+
+            EmployeeDto employeeDto = registrationSupport.getEmployeeById(prescriptionDto.getPrescribedById());
+
+            var params = new HashMap<String, Object>();
+
+            params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+            params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
+            params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+            params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
+            params.put("signatory", employeeDto.getSignatory());
+
+            params.put("patientRegId", prescriptionDto.getPatientRegId());
+            params.put("patientName", prescriptionDto.getPatientName());
+            params.put("coName", patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
+            params.put("departmentName", prescriptionDto.getDepartmentName());
+
+            params.put("prescriptionId", prescriptionDto.getPrescriptionNcId());
+            params.put("visitDateTime", DateUtility.getStringFromDateTime(prescriptionDto.getPrescriptionDate(), "dd/MM/yyyy hh:mm a"));
+            params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
+            params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
+
+            params.put("referredHospital", prescriptionDto.getReferredHospitalName());
+            params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
+            params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
+            params.put("noteOrExamination", capitalizeSentenceCase(prescriptionDto.getNote()));
+
+            params.put("clinicalName", prescriptionDto.getClinicalName());
+            params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
+            params.put("deathName", prescriptionDto.getDeathName());
+            params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
+            params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason()) ? prescriptionDto.getPoliceCaseReason() : null);
+
+            params.put("chiefComplaintList", new JRBeanCollectionDataSource(putChiefComplaintListValue(prescriptionDto)));
+            params.put("pastHistoryList", new JRBeanCollectionDataSource(putPastHistoryListValue(prescriptionDto)));
+            params.put("chronicDiseaseList", new JRBeanCollectionDataSource(putChronicDiseaseListValue(prescriptionDto)));
+            params.put("allergyList", new JRBeanCollectionDataSource(putAllergyListValue(prescriptionDto)));
+            params.put("vitalList", new JRBeanCollectionDataSource(putVitalListValue(prescriptionDto)));
+            params.put("investigationPathologyList", new JRBeanCollectionDataSource(putInvestigationPathologyListValue(prescriptionDto)));
+            params.put("investigationRadiologyList", new JRBeanCollectionDataSource(putInvestigationRadiologyListValue(prescriptionDto)));
+            params.put("investigationFindingsList", new JRBeanCollectionDataSource(putInvestigationFindingsListValue(prescriptionDto)));
+            params.put("diagnosisList", new JRBeanCollectionDataSource(putDiagnosisListValue(prescriptionDto)));
+            params.put("procedureList", new JRBeanCollectionDataSource(putProcedureListValue(prescriptionDto)));
+            params.put("adviceList", new JRBeanCollectionDataSource(putAdviceListValue(prescriptionDto)));
+            String disposal = putDisposalValue(prescriptionDto);
+            params.put("disposal", StringUtils.isNotEmpty(disposal) ? disposal : null);
+            params.put("followupDate", putFollowupValue(prescriptionDto));
+            params.put("historyList", new JRBeanCollectionDataSource(putHistoryListValue(prescriptionDto)));
+            params.put("medicinesList", new JRBeanCollectionDataSource(putMedicineListValue(prescriptionDto)));
+
+
+            JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
+
+            return JasperExportManager.exportReportToPdf(jasperPrint);
+      }
 }

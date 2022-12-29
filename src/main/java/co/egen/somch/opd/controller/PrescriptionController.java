@@ -152,20 +152,4 @@ public class PrescriptionController extends BadRequestHandler {
     }
   }
 
-  //todo move to prescription report controller
-  @PostMapping("/generate-emergency-prescription-list-report")
-  public ResponseEntity<?> generateEmergencyPrescriptionListReport(@RequestBody PrescriptionSearchDto searchDto) {
-    try {
-      String fileName = UUID.randomUUID().toString().concat(".pdf");
-      HttpHeaders headers = new HttpHeaders();
-      headers.setContentType(MediaType.APPLICATION_PDF);
-      headers.setContentDispositionFormData("filename", fileName);
-      return ResponseEntity.status(HttpStatus.OK).headers(headers)
-          .body(prescriptionService.generateEmergencyPrescriptionListReport(searchDto));
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in PrescriptionController:: generateEmergencyPrescriptionListReport [{}]", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
-  }
 }

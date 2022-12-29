@@ -2,6 +2,7 @@ package co.egen.somch.opd.controller;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.service.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -9,10 +10,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
@@ -146,6 +144,22 @@ public class PrescriptionReportController {
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in PrescriptionReportController:printTherapyPrescription {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+    @PostMapping("/generate-emergency-prescription-list-report")
+    public ResponseEntity<?> generateEmergencyPrescriptionListReport(@RequestBody PrescriptionSearchDto searchDto) {
+        try {
+            String fileName = UUID.randomUUID().toString().concat(".pdf");
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.setContentDispositionFormData("filename", fileName);
+            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+              .body(this.prescriptionEmergencyReportService.generateEmergencyPrescriptionListReport(searchDto));
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in PrescriptionController:: generateEmergencyPrescriptionListReport [{}]", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }

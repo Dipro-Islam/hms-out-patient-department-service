@@ -5,25 +5,20 @@ import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
-import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTherapySearchDto;
-import co.egen.somch.opd.dto.report.PrescriptionReportDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.proxy.pharmacy_service.support.PharmacySupport;
 import co.egen.somch.opd.repository.PrescriptionRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionSortKey;
-import co.egen.somch.opd.service.query.PrescriptionQueryService;
 import co.egen.somch.opd.service.transform.PrescriptionTransform;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.RequiredArgsConstructor;
-import net.sf.jasperreports.engine.*;
-import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -38,7 +33,8 @@ import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.*;
+import java.util.List;
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -74,7 +70,6 @@ public class PrescriptionService {
   private final CurrentEmployeeProvider currentEmployeeProvider;
   private final PharmacySupport pharmacySupport;
   private final PrescriptionTreatmentService prescriptionTreatmentService;
-  private final PrescriptionQueryService prescriptionQueryService;
   private final PrescriptionFileUploadService prescriptionFileUploadService;
   private final PrescriptionTherapyService prescriptionTherapyService;
   private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
@@ -628,33 +623,5 @@ public class PrescriptionService {
     prescription.setEnabled(false);
     prescriptionRepository.save(prescription);
   }
-
-  public byte[] generateEmergencyPrescriptionListReport(PrescriptionSearchDto searchDto) throws JRException {
-
-    List<Prescription> prescriptionList = prescriptionQueryService.getPrescriptionList(searchDto);
-    Map<LocalDate, List<PrescriptionReportDto>> groupByPrescriptionDateMap = PrescriptionTransform
-      .toPrescriptionReportDtoList(prescriptionList).stream()
-      .collect(Collectors.groupingBy(PrescriptionReportDto::getPrescriptionDate));
-
-    List<PrescriptionReportDto> prescriptionReportDtoList = groupByPrescriptionDateMap.entrySet().stream()
-      .map(itm -> itm.getValue().stream()
-        .collect(Collectors.toList()))
-      .flatMap(x -> x.stream())
-      .sorted(Comparator.comparing(PrescriptionReportDto::getPrescriptionDate)
-        .thenComparing(PrescriptionReportDto::getMedicoLegalName))
-      .collect(Collectors.toList());
-
-    InputStream reportFile = function.apply("/reports/jrxml/emergencyPrescriptionListReportV2.jrxml");
-    Map<String, Object> params = new HashMap<>();
-    params.put("startDate", DateUtility.getStringFromDate(searchDto.getFromDate(), "dd/MM/yyyy"));
-    params.put("endDate", DateUtility.getStringFromDate(searchDto.getToDate(), "dd/MM/yyyy"));
-
-    JasperPrint jasperPrint = JasperFillManager
-      .fillReport(JasperCompileManager.compileReport(reportFile), params,
-        new JRBeanCollectionDataSource(prescriptionReportDtoList));
-
-    return JasperExportManager.exportReportToPdf(jasperPrint);
-  }
-
 
 }
