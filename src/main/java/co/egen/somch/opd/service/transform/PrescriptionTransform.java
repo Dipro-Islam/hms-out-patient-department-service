@@ -436,13 +436,9 @@ public class PrescriptionTransform {
     prescription.setPoliceCaseReason(prescriptionDto.getPoliceCaseReason());
   }
 
-
-
   public static MedicineDeliveryDto toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(Prescription prescription,PrescriptionDto prescriptionDto){
-
     var medicineDeliveryDetailDtoList= prescriptionDto.getPrescriptionTreatmentDtoList()
       .parallelStream().map((e) -> PrescriptionTreatmentTransform.toMedicineDeliveryDetailDto(prescription,e)).collect(Collectors.toList());
-
     return new MedicineDeliveryDto()
       .setDeliveryDate(LocalDateTime.now())
       .setPrescriptionId(prescription.getId())
@@ -456,22 +452,4 @@ public class PrescriptionTransform {
       .setMedicineDeliveryDetailDtoList(medicineDeliveryDetailDtoList);
 
   }
-
-  public static PrescriptionReportDto toPrescriptionReportDto(Prescription prescription) {
-    var reportDto = new PrescriptionReportDto();
-    BeanUtils.copyProperties(prescription, reportDto);
-    reportDto.setPrescriptionDate(prescription.getPrescriptionDate().toLocalDate());
-    reportDto.setPrescriptionFormattedDate(DateUtility
-        .getStringFromDateTime(prescription.getPrescriptionDate(), "dd/MM/yyyy"));
-    reportDto.setAge(getAge(getDate(prescription.getDob().toString()), today(), AGE_SHORT_FORMATTER));
-    reportDto.setDeathName(!StringUtils.isEmpty(prescription.getDeathName()) ? "Death": "");
-    return reportDto;
-  }
-
-  public static List<PrescriptionReportDto> toPrescriptionReportDtoList(List<Prescription> prescriptionList) {
-    return prescriptionList.stream()
-        .map(itm-> toPrescriptionReportDto(itm))
-        .collect(Collectors.toList());
-  }
-
 }
