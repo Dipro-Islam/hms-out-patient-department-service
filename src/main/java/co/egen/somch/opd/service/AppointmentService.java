@@ -230,10 +230,10 @@ public class AppointmentService {
         return new AppointmentResponse();//appointmentTransform.prepareAppointmentResponse(ref.updatedAppointment);
     }*/
 
-  public void updateAppointmentStatus(String id, AppointmentStatus status) {
-    Appointment appointment = entityValidationService.validateAppointment(id);
+  public Appointment updateAppointmentStatus(String appointmentId, AppointmentStatus status) {
+    Appointment appointment = entityValidationService.validateAppointment(appointmentId);
     appointment.setAppointmentStatus(status);
-    appointmentRepository.save(appointment);
+    return appointmentRepository.save(appointment);
   }
 
 

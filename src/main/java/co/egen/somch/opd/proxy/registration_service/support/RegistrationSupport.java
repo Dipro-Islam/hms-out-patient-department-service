@@ -5,18 +5,23 @@ import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.dto.registration_service.RoomDto;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
+import co.egen.somch.common.exception.ForbiddenException;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
 import co.egen.somch.opd.proxy.registration_service.dto.*;
+import feign.FeignException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 
+@Slf4j
 @Component
 public class RegistrationSupport {
+
     private final RegistrationAPI registrationAPI;
 
     public RegistrationSupport(RegistrationAPI registrationAPI) {
@@ -26,33 +31,37 @@ public class RegistrationSupport {
 
     public PatientRegInfoDto getPatientRegInfo(PatientRegistrationSearch patientRegistrationSearch) {
         ApiResponse<Page<PatientRegInfoDto>> apiRes =
-            registrationAPI.searchPatientRegInfo(patientRegistrationSearch).getBody();
+          registrationAPI.searchPatientRegInfo(patientRegistrationSearch).getBody();
 
         PatientRegInfoDto patientRegInfoDto = apiRes.getData().getContent()
-                .stream().findFirst()
-                .orElseThrow(()-> new NotFoundException(String
-                        .format("Patient not found with id [%s]", patientRegistrationSearch.getPatientRegId())));
+          .stream().findFirst()
+          .orElseThrow(()-> new NotFoundException(String
+            .format("Patient not found with id [%s]", patientRegistrationSearch.getPatientRegId())));
 
-      return patientRegInfoDto;
+        return patientRegInfoDto;
     }
 
     public List<PatientRegInfoDto> getPatientRegInfoList(PatientRegistrationSearch patientRegistrationSearch) {
-        ApiResponse<Page<PatientRegInfoDto>> apiRes =
-            registrationAPI.searchPatientRegInfo(patientRegistrationSearch).getBody();
-
+        ApiResponse<Page<PatientRegInfoDto>> apiRes;
+        try{
+             apiRes = registrationAPI.searchPatientRegInfo(patientRegistrationSearch).getBody();
+        }catch(FeignException.FeignClientException.Forbidden fe){
+            log.error(fe.getMessage());
+            throw new ForbiddenException("Do not have access to patient reg info");
+        }
         return apiRes.getData().getContent();
     }
 
     public List<PatientRegInfoDto> getPatientRegInfoListForPatient(PatientRegistrationSearch patientRegistrationSearch) {
         ApiResponse<Page<PatientRegInfoDto>> apiRes =
-            registrationAPI.searchPatientRegInfoForPatient(patientRegistrationSearch).getBody();
+          registrationAPI.searchPatientRegInfoForPatient(patientRegistrationSearch).getBody();
 
         return apiRes.getData().getContent();
     }
 
     public List<EmployeeDepartmentProjection> getAllEmployeeDepartmentByEmployeeId(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
-      ApiResponse<List<EmployeeDepartmentProjection>> apiRes =
-            registrationAPI.getAllEmployeeDepartmentByCurrentEmployee(resourceWiseAccessEnumList).getBody();
+        ApiResponse<List<EmployeeDepartmentProjection>> apiRes =
+          registrationAPI.getAllEmployeeDepartmentByCurrentEmployee(resourceWiseAccessEnumList).getBody();
         return apiRes.getData();
     }
 

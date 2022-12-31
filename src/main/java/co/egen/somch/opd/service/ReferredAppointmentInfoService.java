@@ -21,9 +21,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
-import javax.transaction.Transactional;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
@@ -44,43 +46,40 @@ public class ReferredAppointmentInfoService {
     private final RegistrationSupport registrationSupport;
 
     @Transactional
-    public ReferredAppointmentInfoDto saveReferredAppointmentInfo(Prescription prescription, PrescriptionDto prescriptionDto) {
+    public ReferredAppointmentInfoDto saveReferredAppointmentInfo(Prescription prescription,PrescriptionDto prescriptionDto) {
 
         ReferredType referredType;
-        if (!StringUtils.isEmpty(prescriptionDto.getReferredDoctorId())) {
+        if (!StringUtils.isEmpty(prescription.getReferredDoctorId())) {
             referredType = ReferredType.Doctor;
         }
-        else if (!StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId())) {
+        else if (!StringUtils.isEmpty(prescription.getReferredDepartmentId())) {
             referredType = ReferredType.Department;
         }
-        else if (!StringUtils.isEmpty(prescriptionDto.getReferredHospitalId())) {
+        else if (!StringUtils.isEmpty(prescription.getReferredHospitalId())) {
             referredType = ReferredType.Hospital;
         }else{
             return null;
         }
         var referredAppointmentInfo = ReferredAppointmentInfo.builder()
           .referredDate(LocalDateTime.now())
-          .referredById(prescriptionDto.getPrescribedById())
-          .referredByName(prescriptionDto.getPrescribedByName())
-          .fromDepartmentId(prescriptionDto.getDepartmentId())
-          .fromDepartmentName(prescriptionDto.getDepartmentName())
-          .patientId(prescriptionDto.getPatientId())
-          .patientRegId(prescriptionDto.getPatientRegId())
-          .patientName(prescriptionDto.getPatientName())
-          .toDepartmentId(prescriptionDto.getReferredDepartmentId())
-          .toDepartmentName(prescriptionDto.getReferredDepartmentName())
-          .referredToId(prescriptionDto.getReferredDoctorId())
-          .referredToName(prescriptionDto.getReferredDoctorName())
-          .referredToHospitalId(prescriptionDto.getReferredHospitalId())
-          .referredToHospitalName(prescriptionDto.getReferredHospitalName())
+          .referredById(prescription.getPrescribedById())
+          .referredByName(prescription.getPrescribedByName())
+          .fromDepartmentId(prescription.getDepartmentId())
+          .fromDepartmentName(prescription.getDepartmentName())
+          .patientId(prescription.getPatientId())
+          .patientRegId(prescription.getPatientRegId())
+          .patientName(prescription.getPatientName())
+          .toDepartmentId(prescription.getReferredDepartmentId())
+          .toDepartmentName(prescription.getReferredDepartmentName())
+          .referredToId(prescription.getReferredDoctorId())
+          .referredToName(prescription.getReferredDoctorName())
+          .referredToHospitalId(prescription.getReferredHospitalId())
+          .referredToHospitalName(prescription.getReferredHospitalName())
           .prescription(new Prescription(prescription.getId()))
-          .prescriptionId(prescription.getId())
           .prescriptionNcId(prescription.getPrescriptionNcId())
-          .appointment(new Appointment(prescription.getAppointmentId()))
-          .appointmentId(prescriptionDto.getAppointmentDto().getId())
+          .appointment(new Appointment(prescriptionDto.getAppointmentDto().getId()))
           .appointmentNcId(prescriptionDto.getAppointmentDto().getAppointmentNcId())
           .ticket(new Ticket(prescriptionDto.getAppointmentDto().getTicketId()))
-          .ticketId(prescriptionDto.getAppointmentDto().getTicket().getId())
           .ticketNcId(prescriptionDto.getAppointmentDto().getTicket().getTicketNcId())
           .referredType(referredType)
           .build();

@@ -74,6 +74,10 @@ public class ReferredAppointmentInfo extends Auditable {
   @JoinColumn(name = "prescription_id")
   private Prescription prescription;
 
+//  @ManyToOne(fetch = FetchType.LAZY)
+//  @JoinColumn(name = "prescription_id")
+//  private Prescription prescription;
+
   @Column(name = "prescription_id", insertable = false, updatable = false)
   private String prescriptionId;
 
@@ -81,7 +85,7 @@ public class ReferredAppointmentInfo extends Auditable {
   private String prescriptionNcId;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "appointment_id", foreignKey = @ForeignKey(name = "fk_opd_referred_patient_appointment_id"))
+  @JoinColumn(name = "appointment_id")
   private Appointment appointment;
 
   @Column(name = "appointment_id", insertable = false, updatable = false)
@@ -91,7 +95,7 @@ public class ReferredAppointmentInfo extends Auditable {
   private String appointmentNcId;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "ticket_id", foreignKey = @ForeignKey(name = "fk_opd_referred_patient_ticket_id"))
+  @JoinColumn(name = "ticket_id")
   private Ticket ticket;
 
   @Column(name = "ticket_id", insertable = false, updatable = false)

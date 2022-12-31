@@ -50,6 +50,12 @@ spring:
     serialization:
       FAIL_ON_EMPTY_BEANS: false
 
+  zipkin:
+    base-url: http://116.68.206.158:9071/
+  sleuth:
+    sampler:
+      probability: 1.0
+
 logging:
   level:
     org:

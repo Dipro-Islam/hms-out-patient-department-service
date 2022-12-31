@@ -16,9 +16,10 @@ delete from opd_prescription_advice where id <> '';
 delete from opd_prescription_dental_finding_detail where id <> '';
 delete from opd_prescription_dental_finding where id <> '';
 delete from opd_prescription_dental_treatment_plan where id <> '';
+delete from opd_prescription_therapy where id <> '';
 
-update opd_appointment set referred_patient_id= null where id <> '';
-delete from opd_referred_appointment_info where id <> '';
+-- update opd_appointment set referred_patient_id= null where id <> '';
+-- delete from opd_referred_appointment_info where id <> '';
 delete from opd_prescription where id <> '';
 
 delete from opd_appointment where id <> '';

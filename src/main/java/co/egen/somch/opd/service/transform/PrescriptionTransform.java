@@ -441,6 +441,8 @@ public class PrescriptionTransform {
       .parallelStream().map((e) -> PrescriptionTreatmentTransform.toMedicineDeliveryDetailDto(prescription,e)).collect(Collectors.toList());
     return new MedicineDeliveryDto()
       .setDeliveryDate(LocalDateTime.now())
+      .setPrescribedById(prescription.getPrescribedById())
+      .setPrescribedByName(prescription.getPrescribedByName())
       .setPrescriptionId(prescription.getId())
       .setPrescriptionNcId(prescription.getPrescriptionNcId())
       .setPrescriptionDate(prescription.getPrescriptionDate())

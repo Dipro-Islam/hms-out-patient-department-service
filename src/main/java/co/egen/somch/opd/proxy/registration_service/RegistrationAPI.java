@@ -1,6 +1,8 @@
 package co.egen.somch.opd.proxy.registration_service;
 
-import co.egen.somch.common.dto.registration_service.*;
+import co.egen.somch.common.dto.registration_service.EmployeeDto;
+import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
+import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.feign.FeignProxyConfig;
 import co.egen.somch.common.feign.OpdMicroServiceUsingFeignApi;
@@ -9,11 +11,14 @@ import co.egen.somch.opd.proxy.registration_service.dto.*;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
+
 import java.util.List;
 
-@FeignClient(name = "registration-service", fallbackFactory = RegistrationAPIFallbackFactory.class,
-        configuration = FeignProxyConfig.class)
+@FeignClient(name = "registration-service",  configuration = FeignProxyConfig.class)
 public interface  RegistrationAPI {
 
     @PostMapping(OpdMicroServiceUsingFeignApi.RegistrationAPISearchPatientRegInfo)

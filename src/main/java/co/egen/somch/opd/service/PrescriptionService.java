@@ -88,14 +88,12 @@ public class PrescriptionService {
 
     savePrescriptionComposition(prescriptionFromDb, prescriptionDto);
 
-    appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
+    this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionFromDb,prescriptionDto);
 
-    //this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionFromDb, prescriptionDto);
-    //if(true)     throw new RuntimeException("");
     var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb, prescriptionDto);
     pharmacySupport.saveMedicineDelivery(medicineDeliveryDto);
 
-
+    var appointment=appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
     return mapPrescriptionDto(prescriptionFromDb);
   }
 
