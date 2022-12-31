@@ -47,9 +47,16 @@ spring:
     multipart:
       max-file-size: 500MB
       max-request-size: 500MB
+
   jackson:
     serialization:
       FAIL_ON_EMPTY_BEANS: false
+
+  zipkin:
+    base-url: http://119.148.6.90:9071/
+  sleuth:
+    sampler:
+      probability: 1.0
 
 logging:
   level:
@@ -60,6 +67,8 @@ logging:
           descriptor:
             sql:
               BasicBinder: TRACE
+
+
 
 management:
   endpoints:
