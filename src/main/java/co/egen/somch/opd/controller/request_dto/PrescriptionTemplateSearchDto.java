@@ -20,8 +20,8 @@ public class PrescriptionTemplateSearchDto extends SearchDto {
   @Enumerated(EnumType.STRING)
   private PrescriptionType templateTypeKey;
   private String templateTypeValue;
-  private String doctorId;
-  private String doctorName;
+  private String prescribedById;
+  private String prescribedByName;
   private String departmentId;
   private String departmentName;
   private String doctorRoomLogId;

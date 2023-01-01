@@ -24,6 +24,12 @@ public class FavoriteInvestigation extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
+  @Column(name = "prescribed_by_id")
+  private String prescribedById;
+
+  @Column(name = "prescribed_by_name")
+  private String prescribedByName;
+
   @Column(name = "investigation_id")
   private String investigationId; //lis, ris
 
@@ -52,9 +58,6 @@ public class FavoriteInvestigation extends Auditable {
 
   @Column(name = "investigation_branch_id")
   private String investigationBranchId; //lis, ris
-
-  @Column(name = "doctor_id")
-  private String doctorId;
 
   @Column(name = "department_id")
   private String departmentId;

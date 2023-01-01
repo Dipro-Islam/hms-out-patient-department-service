@@ -40,6 +40,8 @@ public class FavoriteTreatmentService {
 
   public FavoriteTreatmentDto save(FavoriteTreatmentDto favoriteTreatmentDto) {
     FavoriteTreatment favoriteTreatment = toFavoriteTreatment(favoriteTreatmentDto);
+    favoriteTreatment.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
+    favoriteTreatment.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
     return toFavoriteTreatmentDto(favoriteTreatmentRepository.save(favoriteTreatment));
   }
 

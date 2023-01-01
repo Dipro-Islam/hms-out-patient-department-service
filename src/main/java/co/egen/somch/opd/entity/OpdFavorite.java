@@ -23,6 +23,12 @@ public class OpdFavorite extends Auditable {
 	@GenericGenerator(name = "uuid", strategy = "uuid2")
 	private String id;
 
+	@Column(name = "prescribed_by_id")
+	private String prescribedById;
+
+	@Column(name = "prescribed_by_name")
+	private String prescribedByName;
+
 	@Column(name = "user_input")
 	private String userInput;
 	@Column(name = "opd_lookup_detail_id")
@@ -44,9 +50,6 @@ public class OpdFavorite extends Auditable {
 	
 	@Column(name = "duration_unit_name")
 	private String durationUnitName; //from lookup detail
-	
-	@Column(name = "doctor_id")
-	private String doctorId;
 	
 	@Column(name = "department_id")
 	private String departmentId;

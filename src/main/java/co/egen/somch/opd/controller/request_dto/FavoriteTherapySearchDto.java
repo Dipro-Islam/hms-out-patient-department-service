@@ -36,7 +36,8 @@ public class FavoriteTherapySearchDto extends SearchDto {
 
     private Integer numberOfSession;
 
-    private String doctorId;
+    private String prescribedById;
+    private String prescribedByName;
 
     private String departmentId;
 
