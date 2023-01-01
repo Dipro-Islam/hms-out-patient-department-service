@@ -113,7 +113,7 @@ public class PrescriptionReportUtil {
 
     public static List<PrescriptionLabelReportDto> putInvestigationPathologyListValue(PrescriptionDto prescriptionDto) {
         return prescriptionDto.getPrescriptionInvestigationDtoList().stream()
-                .filter(prescriptionInvestigationDto -> (StringUtils.isNotEmpty(prescriptionInvestigationDto.getInvestigationFindingNote())) &&
+                .filter(prescriptionInvestigationDto -> (StringUtils.isNotEmpty(prescriptionInvestigationDto.getInvestigationName())) &&
                         (Objects.nonNull(prescriptionInvestigationDto.getDepartmentType()) && prescriptionInvestigationDto.getDepartmentType().equals("Pathology")))
                 .map(prescriptionInvestigationDto -> {
                     PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
@@ -125,7 +125,7 @@ public class PrescriptionReportUtil {
 
     public static List<PrescriptionLabelReportDto> putInvestigationRadiologyListValue(PrescriptionDto prescriptionDto) {
         return prescriptionDto.getPrescriptionInvestigationDtoList().stream()
-                .filter(prescriptionInvestigationDto -> (StringUtils.isNotEmpty(prescriptionInvestigationDto.getInvestigationFindingNote())) &&
+                .filter(prescriptionInvestigationDto -> (StringUtils.isNotEmpty(prescriptionInvestigationDto.getInvestigationName())) &&
                         (Objects.nonNull(prescriptionInvestigationDto.getDepartmentType()) && prescriptionInvestigationDto.getDepartmentType().equals("Radiology")))
                 .map(prescriptionInvestigationDto -> {
                     PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
