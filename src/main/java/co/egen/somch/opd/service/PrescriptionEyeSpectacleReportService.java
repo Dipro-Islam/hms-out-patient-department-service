@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 import java.io.InputStream;
 import java.text.DecimalFormat;
 import java.util.HashMap;
+import java.util.Objects;
 import java.util.function.Function;
 
 import static co.egen.somch.common.utill.AgeUtil.AGE_SHORT_FORMATTER;
@@ -60,33 +61,33 @@ public class PrescriptionEyeSpectacleReportService {
         params.put("visitDateTime", DateUtility.getStringFromDateTime(prescriptionDto.getPrescriptionDate(), "dd/MM/yyyy hh:mm a"));
         params.put("prescriptionEyeDto", prescriptionDto.getPrescriptionEyeDto());
 
-        params.put("rightSphDv", prescriptionDto.getPrescriptionEyeDto().getRightSphDv());
-        params.put("rightSphNv", prescriptionDto.getPrescriptionEyeDto().getRightSphNv());
-        params.put("rightCylDv", prescriptionDto.getPrescriptionEyeDto().getRightCylDv());
-        params.put("rightCylNv", prescriptionDto.getPrescriptionEyeDto().getRightCylNv());
-        params.put("rightAxisDv", prescriptionDto.getPrescriptionEyeDto().getRightAxisDv());
-        params.put("rightAxisNv", prescriptionDto.getPrescriptionEyeDto().getRightAxisNv());
-        params.put("rightVaDv", prescriptionDto.getPrescriptionEyeDto().getRightVaDv());
-        params.put("rightVaNv", prescriptionDto.getPrescriptionEyeDto().getRightVaNv());
+        params.put("rightSphDv", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getRightSphDv() : null);
+        params.put("rightSphNv", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getRightSphNv() : null);
+        params.put("rightCylDv", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getRightCylDv() : null);
+        params.put("rightCylNv", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getRightCylNv() : null);
+        params.put("rightAxisDv", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getRightAxisDv() : null);
+        params.put("rightAxisNv", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getRightAxisNv() : null);
+        params.put("rightVaDv", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getRightVaDv() : null);
+        params.put("rightVaNv", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getRightVaNv() : null);
 
-        params.put("leftSphDv", prescriptionDto.getPrescriptionEyeDto().getLeftSphDv());
-        params.put("leftSphNv", prescriptionDto.getPrescriptionEyeDto().getLeftSphNv());
-        params.put("leftCylDv", prescriptionDto.getPrescriptionEyeDto().getLeftCylDv());
-        params.put("leftCylNv", prescriptionDto.getPrescriptionEyeDto().getLeftCylNv());
-        params.put("leftAxisDv", prescriptionDto.getPrescriptionEyeDto().getLeftAxisDv());
-        params.put("leftAxisNv", prescriptionDto.getPrescriptionEyeDto().getLeftAxisNv());
-        params.put("leftVaDv", prescriptionDto.getPrescriptionEyeDto().getLeftVaDv());
-        params.put("leftVaNv", prescriptionDto.getPrescriptionEyeDto().getLeftVaNv());
+        params.put("leftSphDv", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getLeftSphDv() : null);
+        params.put("leftSphNv", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getLeftSphNv() : null);
+        params.put("leftCylDv", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getLeftCylDv() : null);
+        params.put("leftCylNv", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getLeftCylNv() : null);
+        params.put("leftAxisDv", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getLeftAxisDv() : null);
+        params.put("leftAxisNv", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getLeftAxisNv() : null);
+        params.put("leftVaDv", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getLeftVaDv() : null);
+        params.put("leftVaNv", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getLeftVaNv() : null);
 
-        params.put("additionalRight", prescriptionDto.getPrescriptionEyeDto().getRightAdd());
-        params.put("additionalLeft", prescriptionDto.getPrescriptionEyeDto().getLeftAdd());
+        params.put("additionalRight", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getRightAdd() : null);
+        params.put("additionalLeft", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getLeftAdd() : null);
 
-        params.put("ipd", prescriptionDto.getPrescriptionEyeDto().getIPd());
+        params.put("ipd", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getIPd() : null);
 
-        params.put("remarks", prescriptionDto.getPrescriptionEyeDto().getSpectacleRemarks());
+        params.put("remarks", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getSpectacleRemarks() : null);
 
-        params.put("glassType", prescriptionDto.getPrescriptionEyeDto().getGlassTypeName());
-        params.put("usageType", prescriptionDto.getPrescriptionEyeDto().getUsageTypeName());
+        params.put("glassType", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getGlassTypeName() : null);
+        params.put("usageType", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getUsageTypeName() : null);
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
