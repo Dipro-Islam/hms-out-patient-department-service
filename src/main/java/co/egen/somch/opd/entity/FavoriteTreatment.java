@@ -23,6 +23,12 @@ public class FavoriteTreatment extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
+  @Column(name = "prescribed_by_id")
+  private String prescribedById;
+
+  @Column(name = "prescribed_by_name")
+  private String prescribedByName;
+
   @Column(name = "medication_type_key")
   @Enumerated(EnumType.STRING)
   private MedicationType medicationTypeKey;     //SINGLE_MEDICATION_SINGLE_DOSE   SINGLE_MEDICATION_MULTI_DOSE  MULTI_MEDICATION_SINGLE_DOSE
@@ -120,9 +126,6 @@ public class FavoriteTreatment extends Auditable {
 
   @Column(name = "replace_medicine_given_by")
   private String replaceMedicineGivenBy;  //from pharmacy
-
-  @Column(name = "doctor_id")
-  private String doctorId;
 
   @Column(name = "department_id")
   private String departmentId;

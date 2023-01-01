@@ -41,13 +41,14 @@ public class FavoriteInvestigationService {
 
   public FavoriteInvestigationDto saveFavoriteInvestigation(FavoriteInvestigationDto favoriteInvestigationDto) {
     FavoriteInvestigation favoriteInvestigation = mapFavoriteInvestigation(favoriteInvestigationDto);
-    favoriteInvestigation.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
+    favoriteInvestigation.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
+    favoriteInvestigation.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
     return mapFavoriteInvestigationDto(favoriteInvestigationRepository.save(favoriteInvestigation));
   }
 
   public Page<FavoriteInvestigationDto> searchFavoriteInvestigationPage(FavoriteInvestigationSearchDto searchDto) {
-    //todo need to update
-    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
+    searchDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
+    searchDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
     Predicate predicate = getFavoriteInvestigationPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, FavoriteInvestigationSortKey.sortKeyMap);
 
@@ -70,7 +71,8 @@ public class FavoriteInvestigationService {
 
   public Page<FavoriteInvestigationDto> searchFavoriteInvestigationList(FavoriteInvestigationSearchDto searchDto) {
     //todo need to update
-    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
+    searchDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
+    searchDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
     Predicate predicate = getFavoriteInvestigationPredicate(searchDto);
     Sort sort = getSort(searchDto, FavoriteSortKey.sortKeyMap);
 

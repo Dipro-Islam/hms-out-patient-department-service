@@ -65,7 +65,8 @@ public class PrescriptionTemplateService {
 
   @Transactional
   public PrescriptionTemplateDto savePrescriptionTemplate(PrescriptionTemplateDto prescriptionTemplateDto) {
-    //todo update doctorId and name
+    prescriptionTemplateDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
+    prescriptionTemplateDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
     PrescriptionTemplate prescriptionTemplate = prescriptionTemplateRepository.save(mapPrescriptionTemplate(prescriptionTemplateDto));
     createPrescriptionTemplateChildren(prescriptionTemplate, prescriptionTemplateDto);
     return mapPrescriptionTemplateDto(prescriptionTemplate);
@@ -105,7 +106,8 @@ public class PrescriptionTemplateService {
   }
 
   public Page<PrescriptionTemplateDto> searchPrescriptionTemplatePage(PrescriptionTemplateSearchDto searchDto) {
-    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
+    searchDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
+    searchDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
     Predicate predicate = getPrescriptionTemplatePredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PrescriptionTemplateSortKey.sortKeyMap);
 
@@ -129,7 +131,8 @@ public class PrescriptionTemplateService {
   }
 
   public Page<PrescriptionTemplateDto> searchPrescriptionTemplateList(PrescriptionTemplateSearchDto searchDto) {
-    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
+    searchDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
+    searchDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
     Predicate predicate = getPrescriptionTemplatePredicate(searchDto);
     Sort sort = getSort(searchDto, PrescriptionTemplateSortKey.sortKeyMap);
 

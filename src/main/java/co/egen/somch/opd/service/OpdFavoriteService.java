@@ -42,7 +42,8 @@ public class OpdFavoriteService {
   @Transactional
   public OpdFavoriteDto saveFavorite(OpdFavoriteDto opdFavoriteDto) {
     OpdFavorite opdFavorite = mapFavorite(opdFavoriteDto);
-    opdFavorite.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
+    opdFavorite.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
+    opdFavorite.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
     return mapFavoriteDto(opdFavoriteRepository.save(opdFavorite));
   }
 
@@ -57,8 +58,8 @@ public class OpdFavoriteService {
   }
 
   public Page<OpdFavoriteDto> searchFavoriteList(FavoriteSearchDto searchDto) {
-    //todo need to update
-    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
+    searchDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
+    searchDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
     Predicate predicate = getFavoritePredicate(searchDto);
     List<OpdFavorite> opdFavoriteList = getFavorites(searchDto, predicate);
     List<OpdFavoriteDto> resultList = opdFavoriteList.stream()
@@ -68,8 +69,8 @@ public class OpdFavoriteService {
   }
 
   public Page<OpdFavoriteDto> searchFavoritePage(FavoriteSearchDto searchDto) {
-    //todo need to update
-    searchDto.setDoctorId(currentEmployeeProvider.getCurrentEmployee().getId());
+    searchDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
+    searchDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
     Predicate predicate = getFavoritePredicate(searchDto);
     Pageable pageable = getPageable(searchDto, FavoriteSortKey.sortKeyMap);
     final QOpdFavorite qFavorite = QOpdFavorite.opdFavorite;

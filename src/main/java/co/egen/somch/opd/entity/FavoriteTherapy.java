@@ -22,6 +22,11 @@ public class FavoriteTherapy extends Auditable {
   @GeneratedValue(generator = "uuid")
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
+  @Column(name = "prescribed_by_id")
+  private String prescribedById;
+
+  @Column(name = "prescribed_by_name")
+  private String prescribedByName;
 
   @Column(name = "user_input")
   private String userInput;
@@ -54,9 +59,6 @@ public class FavoriteTherapy extends Auditable {
   @Column(name = "number_of_session")
   private Integer numberOfSession;
 
-
-  @Column(name = "doctor_id")
-  private String doctorId;
 
   @Column(name = "department_id")
   private String departmentId;

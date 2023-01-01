@@ -35,8 +35,11 @@ public class FavoriteInvestigationPredicateService {
     if (!StringUtils.isEmpty(searchDto.getInvestigationBranchId())) {
       builder.and(favorite.investigationBranchId.eq(searchDto.getInvestigationBranchId()));
     }
-    if (!StringUtils.isEmpty(searchDto.getDoctorId())) {
-      builder.and(favorite.doctorId.eq(searchDto.getDoctorId()));
+    if (!StringUtils.isEmpty(searchDto.getPrescribedById())) {
+      builder.and(favorite.prescribedById.eq(searchDto.getPrescribedById()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getPrescribedByName())) {
+      builder.and(favorite.prescribedByName.eq(searchDto.getPrescribedByName()));
     }
     if (!StringUtils.isEmpty(searchDto.getDepartmentId())) {
       builder.and(favorite.departmentId.eq(searchDto.getDepartmentId()));

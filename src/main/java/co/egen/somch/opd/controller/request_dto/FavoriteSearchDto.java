@@ -14,7 +14,8 @@ import java.util.List;
 @Builder
 public class FavoriteSearchDto extends SearchDto {
 
-  private String doctorId;
+  private String prescribedById;
+  private String prescribedByName;
   private String departmentId;
 
   private String opdLookupDetailNcId;

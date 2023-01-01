@@ -12,11 +12,11 @@ public class FavoriteTherapyPredicateService {
 
   public static Predicate getFavoriteTherapyPredicate(FavoriteTherapySearchDto favoriteTherapySearchDto) {
     BooleanBuilder builder = new BooleanBuilder();
-    if (!StringUtils.isEmpty(favoriteTherapySearchDto.getId())) {
-      builder.and(qFavoriteTherapy.doctorId.eq(favoriteTherapySearchDto.getId()));
+    if (!StringUtils.isEmpty(favoriteTherapySearchDto.getPrescribedById())) {
+      builder.and(qFavoriteTherapy.prescribedById.eq(favoriteTherapySearchDto.getPrescribedById()));
     }
-    if (!StringUtils.isEmpty(favoriteTherapySearchDto.getDoctorId())) {
-      builder.and(qFavoriteTherapy.doctorId.eq(favoriteTherapySearchDto.getDoctorId()));
+    if (!StringUtils.isEmpty(favoriteTherapySearchDto.getPrescribedByName())) {
+      builder.and(qFavoriteTherapy.prescribedByName.eq(favoriteTherapySearchDto.getPrescribedByName()));
     }
     if (!StringUtils.isEmpty(favoriteTherapySearchDto.getDepartmentId())) {
       builder.and(qFavoriteTherapy.departmentId.eq(favoriteTherapySearchDto.getDepartmentId()));

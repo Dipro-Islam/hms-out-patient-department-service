@@ -13,7 +13,8 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 public class FavoriteTreatmentSearchDto extends SearchDto {
     private String id;
-    private String doctorId;
+    private String prescribedById;
+    private String prescribedByName;
     private String departmentId;
     private String departmentName;
 }
