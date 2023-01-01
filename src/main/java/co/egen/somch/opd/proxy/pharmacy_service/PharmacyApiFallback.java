@@ -21,12 +21,13 @@ public class PharmacyApiFallback implements FallbackFactory<PharmacyApi> {
 
   @Override
   public PharmacyApi create(Throwable cause) {
-    return new PharmacyApi() {
+    /*return new PharmacyApi() {
       @Override
       public ResponseEntity<ApiResponse<MedicineDeliveryDto>> saveMedicineDelivery(MedicineDeliveryDto medicineDeliveryDto) {
         return responseFactory.errorResponse("MedicineDeliveryDTO of pharmacy_service ERROR");
       }
 
-    };
+    };*/
+    return null;
   }
 }

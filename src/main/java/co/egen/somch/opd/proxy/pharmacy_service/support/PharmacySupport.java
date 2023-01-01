@@ -19,10 +19,14 @@ public class PharmacySupport {
 
 
   public MedicineDeliveryDto saveMedicineDelivery(MedicineDeliveryDto medicineDeliveryDto) {
-
     ApiResponse<MedicineDeliveryDto> medicineDeliveryDtoApiResponse = pharmacyApi.saveMedicineDelivery(medicineDeliveryDto).getBody();
-
     return Optional.of(medicineDeliveryDtoApiResponse.getData()).orElseThrow(() -> new RuntimeException("MedicineDelivery save failed."));
+  }
+
+  //todo implement
+  public MedicineDeliveryDto updateMedicineDelivery(MedicineDeliveryDto medicineDeliveryDto) {
+    ApiResponse<MedicineDeliveryDto> medicineDeliveryDtoApiResponse = pharmacyApi.updateMedicineDelivery(medicineDeliveryDto).getBody();
+    return Optional.of(medicineDeliveryDtoApiResponse.getData()).orElseThrow(() -> new RuntimeException("MedicineDelivery update failed."));
   }
 
 }

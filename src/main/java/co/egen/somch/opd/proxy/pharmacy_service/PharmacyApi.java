@@ -11,12 +11,15 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-@FeignClient(name = "pharmacy-service", fallbackFactory = PharmacyApiFallback.class,
-  configuration = FeignProxyConfig.class)
+@FeignClient(name = "pharmacy-service", configuration = FeignProxyConfig.class)
 public interface PharmacyApi {
 
   @PostMapping(OpdMicroServiceUsingFeignApi.PharmacyAPISavesWithMedicineDeliveryDto)
   ResponseEntity<ApiResponse<MedicineDeliveryDto>> saveMedicineDelivery(
+    @RequestBody MedicineDeliveryDto medicineDeliveryDto);
+
+  @PostMapping(OpdMicroServiceUsingFeignApi.PharmacyAPIUpdateWithMedicineDeliveryDto)
+  ResponseEntity<ApiResponse<MedicineDeliveryDto>> updateMedicineDelivery(
     @RequestBody MedicineDeliveryDto medicineDeliveryDto);
 
 }

@@ -130,12 +130,43 @@ public class PrescriptionService {
 
   @Transactional
   public PrescriptionDto updatePrescription(PrescriptionDto prescriptionDto) {
-    Prescription prescription = entityValidationService.validatePrescription(prescriptionDto.getId());
-    mapPrescription(prescription, prescriptionDto);
-    prescription = prescriptionRepository.save(prescription);
-    updatePrescriptionComposition(prescription, prescriptionDto);
-   // this.referredAppointmentInfoService.updateReferredAppointmentInfo(prescription, prescriptionDto);
-    return mapPrescriptionDto(prescription);
+    Prescription prescriptionFromDb1 = entityValidationService.validatePrescription(prescriptionDto.getId());
+    mapPrescription(prescriptionFromDb1, prescriptionDto);
+    var prescriptionFromDb2 = prescriptionRepository.save(prescriptionFromDb1);
+    updatePrescriptionComposition(prescriptionFromDb2, prescriptionDto);
+    this.referredAppointmentInfoService.updateReferredAppointmentInfo(prescriptionFromDb2, prescriptionDto);
+
+    var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb2, prescriptionDto);
+    pharmacySupport.updateMedicineDelivery(medicineDeliveryDto);
+
+    var appointment=appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
+
+    return mapPrescriptionDto(prescriptionFromDb2);
+  }
+
+  private void updatePrescriptionComposition(Prescription prescription, PrescriptionDto prescriptionDto) {
+    prescriptionAdviceService.updatePrescriptionAdviceByPrescriptionId(prescription, prescriptionDto.getPrescriptionAdviceDtoList());
+    prescriptionVitalService.updatePrescriptionVitalByPrescriptionId(prescription, prescriptionDto.getPrescriptionVitalDtoList());
+    prescriptionChiefComplaintService.updatePrescriptionChiefComplaintByPrescriptionId(prescription, prescriptionDto.getPrescriptionChiefComplaintDtoList());
+    prescriptionPastHistoryService.updatePrescriptionPastHistoryByPrescriptionId(prescription, prescriptionDto.getPrescriptionPastHistoryDtoList());
+    prescriptionAllergyService.updatePrescriptionAllergyByPrescriptionId(prescription, prescriptionDto.getPrescriptionAllergyDtoList());
+    prescriptionDiagnosisService.updatePrescriptionDiagnosisByPrescriptionId(prescription, prescriptionDto.getPrescriptionDiagnosisDtoList());
+    prescriptionChronicDiseaseService.updatePrescriptionChronicDiseaseByPrescriptionId(prescription, prescriptionDto.getPrescriptionChronicDiseaseDtoList());
+    prescriptionInvestigationService.updatePrescriptionInvestigationByPrescriptionId(prescription, prescriptionDto.getPrescriptionInvestigationDtoList());
+    prescriptionProcedureService.updatePrescriptionProcedureByPrescriptionId(prescription, prescriptionDto.getPrescriptionProcedureDtoList());
+
+    if (Objects.nonNull(prescriptionDto.getPrescriptionEyeDto())) {
+      prescriptionEyeService.updatePrescriptionEye(prescription, prescriptionDto.getPrescriptionEyeDto());
+    }
+    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalFindingDtoList())) {
+      prescriptionDentalFindingService.updatePrescriptionDentalFinding(prescription, prescriptionDto.getPrescriptionDentalFindingDtoList());
+    }
+    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList())) {
+      prescriptionDentalTreatmentPlanService.updatePrescriptionDentalTreatmentPlan(prescription, prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList());
+    }
+    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTherapyDtoList())) {
+      prescriptionTherapyService.saveOrUpdatePrescriptionTherapy(prescription, prescriptionDto.getPrescriptionTherapyDtoList());
+    }
   }
 
   @Transactional
@@ -160,7 +191,10 @@ public class PrescriptionService {
   public PrescriptionDto getOnePrescription(PrescriptionSearchDto searchDto) {
 
     //todo: cannot see other prescription
-    searchDto.setPrescribedById(this.currentEmployeeProvider.getCurrentEmployee().getId());
+    //if prescription id is present then no need to get by current employee id
+    if(Objects.isNull(searchDto.getPrescriptionId()) && Objects.nonNull(this.currentEmployeeProvider.getCurrentEmployee())){
+      searchDto.setPrescribedById(this.currentEmployeeProvider.getCurrentEmployee().getId());
+    }
 
     Predicate predicate = getPrescriptionPredicate(searchDto);
     final QPrescription qPrescription = QPrescription.prescription;
@@ -464,32 +498,6 @@ public class PrescriptionService {
         }
       }
       return StringUtils.EMPTY;
-    }
-  }
-
-
-  private void updatePrescriptionComposition(Prescription prescription, PrescriptionDto prescriptionDto) {
-    prescriptionAdviceService.updatePrescriptionAdviceByPrescriptionId(prescription, prescriptionDto.getPrescriptionAdviceDtoList());
-    prescriptionVitalService.updatePrescriptionVitalByPrescriptionId(prescription, prescriptionDto.getPrescriptionVitalDtoList());
-    prescriptionChiefComplaintService.updatePrescriptionChiefComplaintByPrescriptionId(prescription, prescriptionDto.getPrescriptionChiefComplaintDtoList());
-    prescriptionPastHistoryService.updatePrescriptionPastHistoryByPrescriptionId(prescription, prescriptionDto.getPrescriptionPastHistoryDtoList());
-    prescriptionAllergyService.updatePrescriptionAllergyByPrescriptionId(prescription, prescriptionDto.getPrescriptionAllergyDtoList());
-    prescriptionDiagnosisService.updatePrescriptionDiagnosisByPrescriptionId(prescription, prescriptionDto.getPrescriptionDiagnosisDtoList());
-    prescriptionChronicDiseaseService.updatePrescriptionChronicDiseaseByPrescriptionId(prescription, prescriptionDto.getPrescriptionChronicDiseaseDtoList());
-    prescriptionInvestigationService.updatePrescriptionInvestigationByPrescriptionId(prescription, prescriptionDto.getPrescriptionInvestigationDtoList());
-    prescriptionProcedureService.updatePrescriptionProcedureByPrescriptionId(prescription, prescriptionDto.getPrescriptionProcedureDtoList());
-
-    if (Objects.nonNull(prescriptionDto.getPrescriptionEyeDto())) {
-      prescriptionEyeService.updatePrescriptionEye(prescription, prescriptionDto.getPrescriptionEyeDto());
-    }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalFindingDtoList())) {
-      prescriptionDentalFindingService.updatePrescriptionDentalFinding(prescription, prescriptionDto.getPrescriptionDentalFindingDtoList());
-    }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList())) {
-      prescriptionDentalTreatmentPlanService.updatePrescriptionDentalTreatmentPlan(prescription, prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList());
-    }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTherapyDtoList())) {
-      prescriptionTherapyService.saveOrUpdatePrescriptionTherapy(prescription, prescriptionDto.getPrescriptionTherapyDtoList());
     }
   }
 

@@ -2,6 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.ReferredAppointmentInfoDto;
+import co.egen.somch.common.dto.registration_service.DepartmentDto;
 import co.egen.somch.common.enums.opd_service.ReferredType;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.opd.controller.request_dto.ReferredAppointmentInfoSearchDto;
@@ -49,10 +50,13 @@ public class ReferredAppointmentInfoService {
     public ReferredAppointmentInfoDto saveReferredAppointmentInfo(Prescription prescription,PrescriptionDto prescriptionDto) {
 
         ReferredType referredType;
-        if (!StringUtils.isEmpty(prescription.getReferredDoctorId())) {
+        /*if (!StringUtils.isEmpty(prescription.getReferredDoctorId())) {
             referredType = ReferredType.Doctor;
-        }
-        else if (!StringUtils.isEmpty(prescription.getReferredDepartmentId())) {
+            var departmentList= getDepartmentByDoctorId(prescription.getReferredDoctorId())
+            prescription.setReferredDepartmentId()
+            prescription.setReferredDepartmentName()
+        }*/
+        if (!StringUtils.isEmpty(prescription.getReferredDepartmentId())) {
             referredType = ReferredType.Department;
         }
         else if (!StringUtils.isEmpty(prescription.getReferredHospitalId())) {
@@ -88,28 +92,56 @@ public class ReferredAppointmentInfoService {
         return mapReferredAppointmentInfoDto(referredAppointmentInfoFromDb);
     }
 
+   /* @Transactional
+    public List<DepartmentDto> getDepartmentByDoctorId(String referredDoctorId) {
+        return List.of(new DepartmentDto());
+    }*/
+
     @Transactional
     public ReferredAppointmentInfoDto updateReferredAppointmentInfo(Prescription prescription, PrescriptionDto prescriptionDto) {
 
         final QReferredAppointmentInfo qReferredAppointmentInfo = QReferredAppointmentInfo.referredAppointmentInfo;
         final JPAQuery<ReferredAppointmentInfo> query = new JPAQuery<>(entityManager);
-        var referredAppointmentInfo = query.from(qReferredAppointmentInfo)
+        var referredAppointmentInfoDb = query.from(qReferredAppointmentInfo)
           .where(qReferredAppointmentInfo.prescriptionId.eq(prescription.getId()))
           .fetchOne();
 
-        return ReferredAppointmentInfoTransform.toReferredAppointmentInfoDto(referredAppointmentInfo);
-
-        /*if(Objects.nonNull(referredAppointmentInfo)){
-            referredAppointmentInfo.setIsAppointed(referredAppointmentInfoFromDb1.getIsAppointed());
-            var referredAppointmentInfoFromDb2=referredAppointmentInfoRepository.save(referredAppointmentInfo);
-            return mapReferredAppointmentInfoDto(referredAppointmentInfoFromDb2);
+        ReferredType referredType;
+        if (!StringUtils.isEmpty(prescription.getReferredDepartmentId())) {
+            referredType = ReferredType.Department;
+        }
+        else if (!StringUtils.isEmpty(prescription.getReferredHospitalId())) {
+            referredType = ReferredType.Hospital;
         }else{
-
-        }*/
-
-        /*var referredAppointmentInfoFromDb1 = this.referredAppointmentInfoRepository.findById(referredAppointmentInfo.getId())
-          .orElseThrow(() -> new UserInformException(String.format("Ticket not found with id: [%s]", referredAppointmentInfo.getId())));*/
-
+            return null;
+        }
+        var referredAppointmentInfo = ReferredAppointmentInfo.builder()
+          .id(referredAppointmentInfoDb.getId())
+          .referredDate(LocalDateTime.now())
+          .referredById(prescription.getPrescribedById())
+          .referredByName(prescription.getPrescribedByName())
+          .fromDepartmentId(prescription.getDepartmentId())
+          .fromDepartmentName(prescription.getDepartmentName())
+          .patientId(prescription.getPatientId())
+          .patientRegId(prescription.getPatientRegId())
+          .patientName(prescription.getPatientName())
+          .toDepartmentId(prescription.getReferredDepartmentId())
+          .toDepartmentName(prescription.getReferredDepartmentName())
+          .referredToId(prescription.getReferredDoctorId())
+          .referredToName(prescription.getReferredDoctorName())
+          .referredToHospitalId(prescription.getReferredHospitalId())
+          .referredToHospitalName(prescription.getReferredHospitalName())
+          .prescription(new Prescription(prescription.getId()))
+          .prescriptionNcId(prescription.getPrescriptionNcId())
+          .appointment(new Appointment(prescriptionDto.getAppointmentDto().getId()))
+          .appointmentNcId(prescriptionDto.getAppointmentDto().getAppointmentNcId())
+          .ticket(new Ticket(prescriptionDto.getAppointmentDto().getTicketId()))
+          .ticketNcId(prescriptionDto.getAppointmentDto().getTicket().getTicketNcId())
+          .referredType(referredType)
+          .build();
+        referredAppointmentInfo.setIsAppointed(false);
+        var referredAppointmentInfoFromDb=referredAppointmentInfoRepository.save(referredAppointmentInfo);
+        return mapReferredAppointmentInfoDto(referredAppointmentInfoFromDb);
 
     }
 
