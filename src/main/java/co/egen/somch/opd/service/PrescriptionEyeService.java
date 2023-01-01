@@ -1,20 +1,21 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionEyeDto;
-import co.egen.somch.opd.entity.Prescription;
-import co.egen.somch.opd.entity.PrescriptionEye;
-import co.egen.somch.opd.entity.QPrescription;
-import co.egen.somch.opd.entity.QPrescriptionEye;
+import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.PrescriptionEyeRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
+import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
+import static co.egen.somch.opd.service.transform.PrescriptionDentalFindingTransform.mapPrescriptionDentalFinding;
 import static co.egen.somch.opd.service.transform.PrescriptionEyeTransform.mapPrescriptionEye;
 import static co.egen.somch.opd.service.transform.PrescriptionEyeTransform.mapPrescriptionEyeDto;
 
@@ -37,9 +38,11 @@ public class PrescriptionEyeService {
 
   @Transactional
   public void updatePrescriptionEye(Prescription prescription, PrescriptionEyeDto prescriptionEyeDto) {
-    entityValidationService.validatePrescriptionEye(prescriptionEyeDto.getId());
-    PrescriptionEye prescriptionEye = mapPrescriptionEye(prescriptionEyeDto);
-    prescriptionEyeRepository.save(prescriptionEye);
+    if (Objects.nonNull(prescription) && (Objects.nonNull(prescriptionEyeDto))) {
+      PrescriptionEye prescriptionEye = mapPrescriptionEye(prescriptionEyeDto);
+      prescriptionEye.setPrescription(prescription);
+      prescriptionEyeRepository.save(prescriptionEye);
+    }
   }
 
   public PrescriptionEyeDto getPrescriptionEyeById(String prescriptionId) {
@@ -48,10 +51,10 @@ public class PrescriptionEyeService {
     final JPAQuery<PrescriptionEye> query = new JPAQuery<>(entityManager);
 
     var prescriptionEye = query.from(pe)
-        .leftJoin(pe.prescription, p)
-        .where(pe.enabled.eq(true)
-            .and(pe.prescriptionId.eq(prescriptionId)))
-        .fetchFirst();
+            .leftJoin(pe.prescription, p)
+            .where(pe.enabled.eq(true)
+                    .and(pe.prescriptionId.eq(prescriptionId)))
+            .fetchFirst();
 
     if(Objects.isNull(prescriptionEye)) {
       return null;
