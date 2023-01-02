@@ -1830,8 +1830,9 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
+  "hasTreatmentFlag": true,
   "page": 0,
-  "size": 100,
+  "size": 10,
   "sortKeyOrderMap": {
     "createdDate": "desc"
   }

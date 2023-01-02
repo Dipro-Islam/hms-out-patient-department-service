@@ -632,6 +632,7 @@ public class PrescriptionService {
   }
 
   public Page<PrescriptionDto> searchPrescriptionTreatmentPage(PrescriptionWithTreatmentSearchDto prescriptionWithTreatmentSearchDto) {
+
     Predicate predicate = PrescriptionPredicateService.getPrescriptionWithTreatmentPredicate(prescriptionWithTreatmentSearchDto);
     Pageable pageable = getPageable(prescriptionWithTreatmentSearchDto, PrescriptionSortKey.sortKeyMap);
 
