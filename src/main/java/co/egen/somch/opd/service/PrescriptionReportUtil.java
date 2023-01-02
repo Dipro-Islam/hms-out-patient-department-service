@@ -333,7 +333,12 @@ public class PrescriptionReportUtil {
     }
 
     public static List<PrescriptionLabelReportDto> putRightOphthalmologyExaminationValue(PrescriptionEyeDto prescriptionEyeDto) {
-        List<PrescriptionLabelReportDto> rightOpDtoList = new ArrayList<>();
+
+      if(Objects.isNull(prescriptionEyeDto)) {
+        return new ArrayList<>();
+      }
+
+      List<PrescriptionLabelReportDto> rightOpDtoList = new ArrayList<>();
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalVisualAcuityName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
                     .text(checkValueIsNull("Visual Acuity", prescriptionEyeDto.getRightOphthalVisualAcuityName())
@@ -512,6 +517,9 @@ public class PrescriptionReportUtil {
     }
 
     public static List<PrescriptionLabelReportDto> putLeftOphthalmologyExaminationValue(PrescriptionEyeDto prescriptionEyeDto) {
+      if(Objects.isNull(prescriptionEyeDto)) {
+        return new ArrayList<>();
+      }
         List<PrescriptionLabelReportDto> leftOpDtoList = new ArrayList<>();
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalVisualAcuityName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
