@@ -2,10 +2,12 @@ package co.egen.somch.opd.controller;
 
 import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
+import co.egen.somch.opd.controller.request_dto.PrescriptionWithTreatmentSearchDto;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.service.PrescriptionService;
 import lombok.RequiredArgsConstructor;
@@ -34,10 +36,10 @@ public class PrescriptionController extends BadRequestHandler {
 
   @PostMapping()
   public ResponseEntity<ApiResponse<PrescriptionDto>> save(
-    @Valid @RequestBody PrescriptionDto prescriptionDto) {
+          @Valid @RequestBody PrescriptionDto prescriptionDto) {
     try {
       return responseFactory.saveResponse("prescription save success",
-        prescriptionService.savePrescription(prescriptionDto));
+              prescriptionService.savePrescription(prescriptionDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
@@ -50,10 +52,10 @@ public class PrescriptionController extends BadRequestHandler {
 
   @PutMapping("/update")
   public ResponseEntity<ApiResponse<PrescriptionDto>> update(
-    @Valid @RequestBody PrescriptionDto prescriptionDto) {
+          @Valid @RequestBody PrescriptionDto prescriptionDto) {
     try {
       return responseFactory.updateResponse("Successfully Updated",
-        prescriptionService.updatePrescription(prescriptionDto));
+              prescriptionService.updatePrescription(prescriptionDto));
     } catch (NotFoundException e) {
       log.warn("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
@@ -80,7 +82,7 @@ public class PrescriptionController extends BadRequestHandler {
 
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescription(
-    @RequestBody PrescriptionSearchDto searchDto) {
+          @RequestBody PrescriptionSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(prescriptionService.searchPrescriptionPage(searchDto));
@@ -95,12 +97,12 @@ public class PrescriptionController extends BadRequestHandler {
 
   @PostMapping("/findOne")
   public ResponseEntity<ApiResponse<PrescriptionDto>> getOnePrescription(@RequestBody PrescriptionSearchDto searchDto) {
-      return responseFactory.getResponse(prescriptionService.getOnePrescription(searchDto));
+    return responseFactory.getResponse(prescriptionService.getOnePrescription(searchDto));
   }
 
   @PostMapping("/search-with-eye")
   public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionEye(
-    @RequestBody PrescriptionSearchDto searchDto) {
+          @RequestBody PrescriptionSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(prescriptionService.searchPrescriptionEyePage(searchDto));
@@ -115,7 +117,7 @@ public class PrescriptionController extends BadRequestHandler {
 
   @PostMapping("/search-with-dental-clinical-finding")
   public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionDentalClinicalFinding(
-    @RequestBody PrescriptionSearchDto searchDto) {
+          @RequestBody PrescriptionSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(prescriptionService.searchPrescriptionDentalClinicalFindingPage(searchDto));
@@ -131,7 +133,7 @@ public class PrescriptionController extends BadRequestHandler {
 
   @PostMapping("/search-with-dental-treatment-plan")
   public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionDentalTreatmentPlan(
-    @RequestBody PrescriptionSearchDto searchDto) {
+          @RequestBody PrescriptionSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(prescriptionService.searchPrescriptionDentalTreatmentPlanPage(searchDto));
@@ -142,6 +144,16 @@ public class PrescriptionController extends BadRequestHandler {
       log.error("Error in getting all prescription with dental treatment plan {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
+  }
+
+  @PostMapping("/search-with-prescription-treatment")
+  public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> prescriptionWithTreatment(
+          @RequestBody PrescriptionWithTreatmentSearchDto prescriptionWithTreatmentSearchDto) {
+
+    if (Objects.nonNull(prescriptionWithTreatmentSearchDto.getPage())) {
+      return responseFactory.getResponse(prescriptionService.searchPrescriptionTreatmentPage(prescriptionWithTreatmentSearchDto));
+    }
+    throw new UserInformException("no page number");
   }
 
 }

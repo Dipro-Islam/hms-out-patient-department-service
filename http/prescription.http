@@ -1823,3 +1823,16 @@ Authorization: Bearer {{access_token}}
   "toDate": "2022-12-30",
   "departmentId": "341d2f16-f03a-4615-a035-8c56a93fba19"
 }
+
+### search-with-prescription-treatment
+POST http://localhost:9015/api/v1/opd/prescription/search-with-prescription-treatment
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page": 0,
+  "size": 100,
+  "sortKeyOrderMap": {
+    "createdDate": "desc"
+  }
+}

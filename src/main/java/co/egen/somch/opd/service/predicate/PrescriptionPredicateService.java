@@ -1,8 +1,10 @@
 package co.egen.somch.opd.service.predicate;
 
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
+import co.egen.somch.opd.controller.request_dto.PrescriptionWithTreatmentSearchDto;
 import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.QPrescription;
+import co.egen.somch.opd.entity.QPrescriptionTreatment;
 import co.egen.somch.opd.entity.QTicket;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
@@ -17,6 +19,7 @@ public class PrescriptionPredicateService {
 
   private static final QPrescription prescription = QPrescription.prescription;
   private static final QAppointment appointment = QAppointment.appointment;
+  private static final QPrescriptionTreatment qPrescriptionTreatment = QPrescriptionTreatment.prescriptionTreatment;
 
   public static Predicate getPrescriptionPredicate(PrescriptionSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
@@ -126,6 +129,30 @@ public class PrescriptionPredicateService {
       builder.and(prescription.createdDate.between(startOfDay, endOfDay));
     }
 
+    builder.and(prescription.enabled.eq(true));
+    return builder;
+  }
+
+  public static Predicate getPrescriptionWithTreatmentPredicate(PrescriptionWithTreatmentSearchDto prescriptionWithTreatmentSearchDto) {
+    BooleanBuilder builder = new BooleanBuilder();
+    if (!StringUtils.isEmpty(prescriptionWithTreatmentSearchDto.getId())) {
+      builder.and(prescription.id.eq(prescriptionWithTreatmentSearchDto.getId()));
+    }
+    if (!StringUtils.isEmpty(prescriptionWithTreatmentSearchDto.getPatientId())) {
+      builder.and(prescription.patientId.eq(prescriptionWithTreatmentSearchDto.getPatientId()));
+    }
+    if (!StringUtils.isEmpty(prescriptionWithTreatmentSearchDto.getPatientRegId())) {
+      builder.and(prescription.patientRegId.containsIgnoreCase(prescriptionWithTreatmentSearchDto.getPatientRegId()));
+    }
+    if (!CollectionUtils.isEmpty(prescriptionWithTreatmentSearchDto.getPatientRegIdList())) {
+      builder.and(prescription.patientRegId.in(prescriptionWithTreatmentSearchDto.getPatientRegIdList()));
+    }
+    if (!CollectionUtils.isEmpty(prescriptionWithTreatmentSearchDto.getPatientRegIdList())) {
+      builder.and(prescription.patientRegId.in(prescriptionWithTreatmentSearchDto.getPatientRegIdList()));
+    }
+    if (Objects.nonNull(prescriptionWithTreatmentSearchDto.getHasTreatmentFlag())) {
+      builder.and(qPrescriptionTreatment.id.isNotEmpty());
+    }
     builder.and(prescription.enabled.eq(true));
     return builder;
   }

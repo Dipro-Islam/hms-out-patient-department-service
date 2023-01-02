@@ -1,31 +1,21 @@
 package co.egen.somch.opd.service.transform;
 
+import co.egen.somch.common.dto.opd_service.PrescriptionAllergyDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionTreatmentDto;
-import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDetailDto;
 import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDto;
-import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
-import co.egen.somch.common.utill.DateUtility;
-import co.egen.somch.opd.dto.report.PrescriptionReportDto;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Prescription;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.common.utill.AgeUtil.AGE_SHORT_FORMATTER;
-import static co.egen.somch.common.utill.AgeUtil.getAge;
-import static co.egen.somch.common.utill.DateUtility.getDate;
-import static co.egen.somch.common.utill.DateUtility.today;
 import static co.egen.somch.opd.service.transform.AppointmentTransform.prepareAppointmentDto;
-//import static co.egen.somch.opd.service.transform.PrescriptionDentalClinicalFindingTransform.mapPrescriptionDentalClinicalFindingDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionDentalTreatmentPlanTransform.mapPrescriptionDentalTreatmentPlanDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionEyeTransform.mapPrescriptionEyeDto;
+import static co.egen.somch.opd.service.transform.PrescriptionTreatmentTransform.toPrescriptionTreatmentDtoList;
+import static co.egen.somch.opd.service.transform.PrescriptionTreatmentTransform.toPrescriptionTreatmentList;
 
 public class PrescriptionTransform {
 
@@ -455,5 +445,19 @@ public class PrescriptionTransform {
       .setPatientTypeEnumValue(prescription.getPatientTypeEnumValue())
       .setMedicineDeliveryDetailDtoList(medicineDeliveryDetailDtoList);
 
+  }
+
+  public static PrescriptionDto mapPrescriptionWithTreatmentDto(Prescription prescription) {
+    var prescriptionDto = new PrescriptionDto();
+    BeanUtils.copyProperties(prescription,prescriptionDto);
+    prescriptionDto.setPrescriptionTreatmentDtoList((toPrescriptionTreatmentDtoList(prescription.getPrescriptionTreatmentList())));
+    return prescriptionDto;
+  }
+
+  public static Prescription mapPrescriptionWithTreatment(PrescriptionDto prescriptionDto) {
+    var prescription = new Prescription();
+    BeanUtils.copyProperties(prescriptionDto,prescription);
+    prescription.setPrescriptionTreatmentList((toPrescriptionTreatmentList(prescriptionDto.getPrescriptionTreatmentDtoList())));
+    return prescription;
   }
 }
