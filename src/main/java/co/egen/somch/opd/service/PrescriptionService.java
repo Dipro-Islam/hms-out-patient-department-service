@@ -191,8 +191,8 @@ public class PrescriptionService {
   public PrescriptionDto getOnePrescription(PrescriptionSearchDto searchDto) {
 
     //todo: cannot see other prescription
-    //if prescription id is present then no need to get by current employee id
-    if(Objects.isNull(searchDto.getPrescriptionId()) && Objects.nonNull(this.currentEmployeeProvider.getCurrentEmployee())){
+    //if prescription id is present then no need to apply current employee id in predicate
+    if(Objects.isNull(searchDto.getId()) && Objects.nonNull(this.currentEmployeeProvider.getCurrentEmployee())){
       searchDto.setPrescribedById(this.currentEmployeeProvider.getCurrentEmployee().getId());
     }
 
@@ -207,7 +207,6 @@ public class PrescriptionService {
       .where(predicate)
       .orderBy(qPrescription.prescriptionDate.desc())
       .fetchFirst();
-
 
     if(Objects.isNull(prescription)){
       throw new UserInformException("No prescription found");

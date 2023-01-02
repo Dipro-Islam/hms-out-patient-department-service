@@ -26,7 +26,6 @@ public class PharmacyApiFallback implements FallbackFactory<PharmacyApi> {
       public ResponseEntity<ApiResponse<MedicineDeliveryDto>> saveMedicineDelivery(MedicineDeliveryDto medicineDeliveryDto) {
         return responseFactory.errorResponse("MedicineDeliveryDTO of pharmacy_service ERROR");
       }
-
     };*/
     return null;
   }

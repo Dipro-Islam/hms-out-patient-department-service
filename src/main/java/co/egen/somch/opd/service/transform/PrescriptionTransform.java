@@ -437,8 +437,10 @@ public class PrescriptionTransform {
   }
 
   public static MedicineDeliveryDto toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(Prescription prescription,PrescriptionDto prescriptionDto){
+
     var medicineDeliveryDetailDtoList= prescriptionDto.getPrescriptionTreatmentDtoList()
       .parallelStream().map((e) -> PrescriptionTreatmentTransform.toMedicineDeliveryDetailDto(prescription,e)).collect(Collectors.toList());
+
     return new MedicineDeliveryDto()
       .setDeliveryDate(LocalDateTime.now())
       .setPrescribedById(prescription.getPrescribedById())

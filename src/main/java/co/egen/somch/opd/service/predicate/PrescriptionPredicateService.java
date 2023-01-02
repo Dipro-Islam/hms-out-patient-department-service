@@ -14,9 +14,9 @@ import java.time.LocalTime;
 import java.util.Objects;
 
 public class PrescriptionPredicateService {
+
   private static final QPrescription prescription = QPrescription.prescription;
   private static final QAppointment appointment = QAppointment.appointment;
-  private static final QTicket ticket = QTicket.ticket;
 
   public static Predicate getPrescriptionPredicate(PrescriptionSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
@@ -36,12 +36,7 @@ public class PrescriptionPredicateService {
       LocalDateTime endOfDay = LocalDateTime.of(searchDto.getFromDate(), LocalTime.MAX);
       builder.and(prescription.prescriptionDate.between(startOfDay, endOfDay));
     }
-    if (!StringUtils.isEmpty(searchDto.getPrescriptionId())) {
-      builder.and(prescription.id.eq(searchDto.getPrescriptionId()));
-    }
-    if (!CollectionUtils.isEmpty(searchDto.getPrescriptionIdList())) {
-      builder.and(prescription.id.in(searchDto.getPrescriptionIdList()));
-    }
+
     if (!StringUtils.isEmpty(searchDto.getPrescriptionNcId())) {
       builder.and(prescription.prescriptionNcId.containsIgnoreCase(searchDto.getPrescriptionNcId()));
     }
@@ -135,25 +130,4 @@ public class PrescriptionPredicateService {
     return builder;
   }
 
-  public static Predicate getOnePrescriptionPredicate(PrescriptionSearchDto searchDto) {
-    BooleanBuilder builder = new BooleanBuilder();
-
-    if (!StringUtils.isEmpty(searchDto.getPrescriptionId())) {
-      builder.and(prescription.id.eq(searchDto.getPrescriptionId()));
-    }
-
-    if (!StringUtils.isEmpty(searchDto.getPrescriptionNcId())) {
-      builder.and(prescription.prescriptionNcId.containsIgnoreCase(searchDto.getPrescriptionNcId()));
-    }
-
-    if (!StringUtils.isEmpty(searchDto.getAppointmentId())) {
-      builder.and(prescription.appointmentId.eq(searchDto.getAppointmentId()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getAppointmentNcId())) {
-      builder.and(prescription.appointmentNcId.containsIgnoreCase(searchDto.getAppointmentNcId()));
-    }
-
-    builder.and(prescription.enabled.eq(true));
-    return builder;
-  }
 }

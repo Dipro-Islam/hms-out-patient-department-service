@@ -31,9 +31,6 @@ public class PrescriptionSearchDto extends SearchDto {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate toDate;
 
-  private String prescriptionId;
-  private List<String> prescriptionIdList;
-
   private String prescriptionNcId;
   private List<String> prescriptionNcIdList;
   private String prescriptionNcIdSearchTerm;
