@@ -8,11 +8,13 @@ import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTherapySearchDto;
+import co.egen.somch.opd.controller.request_dto.PrescriptionWithTreatmentSearchDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.proxy.pharmacy_service.support.PharmacySupport;
 import co.egen.somch.opd.repository.PrescriptionRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionSortKey;
+import co.egen.somch.opd.service.predicate.PrescriptionPredicateService;
 import co.egen.somch.opd.service.transform.PrescriptionTransform;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
@@ -627,6 +629,30 @@ public class PrescriptionService {
   private void disablePrescription(Prescription prescription) {
     prescription.setEnabled(false);
     prescriptionRepository.save(prescription);
+  }
+
+  public Page<PrescriptionDto> searchPrescriptionTreatmentPage(PrescriptionWithTreatmentSearchDto prescriptionWithTreatmentSearchDto) {
+    Predicate predicate = PrescriptionPredicateService.getPrescriptionWithTreatmentPredicate(prescriptionWithTreatmentSearchDto);
+    Pageable pageable = getPageable(prescriptionWithTreatmentSearchDto, PrescriptionSortKey.sortKeyMap);
+
+    final QPrescription qPrescription = QPrescription.prescription;
+    final QAppointment qAppointment = QAppointment.appointment;
+    final QTicket qTicket = QTicket.ticket;
+    final QPrescriptionTreatment qPrescriptionTreatment = QPrescriptionTreatment.prescriptionTreatment;
+    final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
+    var prescriptionList = query.from(qPrescription)
+            .leftJoin(qPrescription.appointment, qAppointment).fetchJoin()
+            .leftJoin(qAppointment.ticket, qTicket).fetchJoin()
+            .leftJoin(qPrescription.prescriptionTreatmentList, qPrescriptionTreatment).fetchJoin()
+            .where(predicate)
+            .limit(pageable.getPageSize())
+            .offset(pageable.getOffset())
+            .fetch();
+    List<PrescriptionDto> resultList = prescriptionList.stream()
+            .map(prescription -> mapPrescriptionWithTreatmentDto(prescription))
+            .collect(Collectors.toList());
+
+    return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
 }
