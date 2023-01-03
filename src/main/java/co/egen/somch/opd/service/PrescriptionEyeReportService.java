@@ -41,6 +41,7 @@ public class PrescriptionEyeReportService {
         InputStream reportFile = this.function.apply("/reports/jrxml/eye_prescriptionPart1V1.jrxml");
 
         PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
+
         PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
                 .patientRegId(prescriptionDto.getPatientRegId())
                 .build());
