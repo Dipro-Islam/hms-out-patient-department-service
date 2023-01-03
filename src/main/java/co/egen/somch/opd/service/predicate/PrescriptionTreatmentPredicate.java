@@ -25,6 +25,9 @@ public class PrescriptionTreatmentPredicate {
     if (!StringUtils.isEmpty(prescriptionTreatmentSearchDto.getPatientId())) {
       builder.and(qPrescriptionTreatment.patientId.eq(prescriptionTreatmentSearchDto.getPatientId()));
     }
+    if (!StringUtils.isEmpty(prescriptionTreatmentSearchDto.getPatientRegId())) {
+      builder.and(qPrescriptionTreatment.patientRegId.eq(prescriptionTreatmentSearchDto.getPatientRegId()));
+    }
 
     if (Objects.nonNull(prescriptionTreatmentSearchDto.getContinueIndicator())) {
       builder.and(qPrescriptionTreatment.continueIndicator.eq(true));
