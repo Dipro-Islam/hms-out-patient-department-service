@@ -76,15 +76,14 @@ Authorization: Bearer {{access_token}}
 }
 
 ###
-POST http://localhost:9015/api/v1/opd/ehr/search
+POST http://localhost:9009/api/v1/opd/ehr/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "patientRegId": "R012209000001",
+  "patientRegId": "R012212000012",
   "ehrSearchDetailDtoList": [
     {
-      "requestedDetail": "MEDICATION",
       "page": 0,
       "size": 10
     }
