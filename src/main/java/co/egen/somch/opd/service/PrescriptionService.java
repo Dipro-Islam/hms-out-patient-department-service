@@ -138,7 +138,7 @@ public class PrescriptionService {
     updatePrescriptionComposition(prescriptionFromDb2, prescriptionDto);
     this.referredAppointmentInfoService.updateReferredAppointmentInfo(prescriptionFromDb2, prescriptionDto);
 
-    var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb2, prescriptionDto);
+    //var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb2, prescriptionDto);
     //pharmacySupport.updateMedicineDelivery(medicineDeliveryDto);
 
     var appointment=appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
