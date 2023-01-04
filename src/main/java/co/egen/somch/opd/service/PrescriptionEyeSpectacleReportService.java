@@ -50,7 +50,7 @@ public class PrescriptionEyeSpectacleReportService {
         params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
         params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
         params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
-        params.put("serviceId", prescriptionDto.getPatientRegId());
+        params.put("patientRegId", prescriptionDto.getPatientRegId());
         params.put("patientName", prescriptionDto.getPatientName());
         params.put("coName", patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
         params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
