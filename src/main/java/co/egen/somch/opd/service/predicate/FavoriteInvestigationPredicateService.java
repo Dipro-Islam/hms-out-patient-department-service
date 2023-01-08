@@ -23,15 +23,7 @@ public class FavoriteInvestigationPredicateService {
     if (!StringUtils.isEmpty(searchDto.getInvestigationName())) {
       builder.and(favorite.investigationName.likeIgnoreCase("%" + searchDto.getInvestigationName().toLowerCase() + "%"));
     }
-    if (!StringUtils.isEmpty(searchDto.getInvestigationDepartmentType())) {
-      builder.and(favorite.investigationDepartmentType.eq(searchDto.getInvestigationDepartmentType()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getInvestigationDepartmentId())) {
-      builder.and(favorite.investigationDepartmentId.eq(searchDto.getInvestigationDepartmentId()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getInvestigationDepartmentName())) {
-      builder.and(favorite.investigationDepartmentName.likeIgnoreCase("%" + searchDto.getInvestigationDepartmentName().toLowerCase() + "%"));
-    }
+
     if (!StringUtils.isEmpty(searchDto.getInvestigationBranchId())) {
       builder.and(favorite.investigationBranchId.eq(searchDto.getInvestigationBranchId()));
     }

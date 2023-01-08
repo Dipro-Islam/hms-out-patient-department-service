@@ -53,9 +53,6 @@ public class PrescriptionInvestigationPredicateService {
     if (!StringUtils.isEmpty(searchDto.getInvestigationName())) {
       builder.and(investigation.investigationName.containsIgnoreCase(searchDto.getInvestigationName()));
     }
-    if (Objects.nonNull(searchDto.getDepartmentType())) {
-      builder.and(investigation.departmentType.eq(searchDto.getDepartmentType()));
-    }
     if (Objects.nonNull(searchDto.getDepartmentId())) {
       builder.and(investigation.departmentId.eq(searchDto.getDepartmentId()));
     }

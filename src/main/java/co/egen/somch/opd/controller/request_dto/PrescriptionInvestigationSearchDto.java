@@ -34,7 +34,7 @@ public class PrescriptionInvestigationSearchDto extends SearchDto {
 
   private String investigationFindingNote;
 
-  private String departmentType; //lookup
+
   private String departmentId; //lookup
   private String departmentName; //lookup
 

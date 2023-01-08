@@ -47,15 +47,6 @@ public class FavoriteInvestigation extends Auditable {
   @Enumerated(EnumType.STRING)
   private InvestigationTypeEnum investigationTypeEnumKey;   //RADIOLOGY, LABORATORY, PATHOLOGY, BLOOD_BANK
 
-  @Column(name = "investigation_department_type")
-  private String investigationDepartmentType; //lis, ris
-
-  @Column(name = "investigation_department_id")
-  private String investigationDepartmentId; //lis, ris
-
-  @Column(name = "investigation_department_name")
-  private String investigationDepartmentName; //lis, ris
-
   @Column(name = "investigation_branch_id")
   private String investigationBranchId; //lis, ris
 
