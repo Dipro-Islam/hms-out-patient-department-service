@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionEyeDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionVitalDto;
 import co.egen.somch.common.enums.opd_service.HeightType;
+import co.egen.somch.common.enums.opd_service.InvestigationTypeEnum;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.dto.prescription_report.PrescriptionDentalTreatmentPlanReportDto;
 import co.egen.somch.opd.dto.prescription_report.PrescriptionLabelReportDto;
@@ -114,7 +115,8 @@ public class PrescriptionReportUtil {
     public static List<PrescriptionLabelReportDto> putInvestigationPathologyListValue(PrescriptionDto prescriptionDto) {
         return prescriptionDto.getPrescriptionInvestigationDtoList().stream()
                 .filter(prescriptionInvestigationDto -> (StringUtils.isNotEmpty(prescriptionInvestigationDto.getInvestigationName())) &&
-                        (Objects.nonNull(prescriptionInvestigationDto.getDepartmentType()) && prescriptionInvestigationDto.getDepartmentType().equals("Pathology")))
+                        (Objects.nonNull(prescriptionInvestigationDto.getInvestigationTypeEnumKey())
+                                && prescriptionInvestigationDto.getInvestigationTypeEnumKey().equals(InvestigationTypeEnum.PATHOLOGY)))
                 .map(prescriptionInvestigationDto -> {
                     PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
                     prescriptionLabelReportDto.setText(prescriptionInvestigationDto.getInvestigationName() + "(" + prescriptionInvestigationDto.getDepartmentName() + ")");
@@ -126,7 +128,8 @@ public class PrescriptionReportUtil {
     public static List<PrescriptionLabelReportDto> putInvestigationRadiologyListValue(PrescriptionDto prescriptionDto) {
         return prescriptionDto.getPrescriptionInvestigationDtoList().stream()
                 .filter(prescriptionInvestigationDto -> (StringUtils.isNotEmpty(prescriptionInvestigationDto.getInvestigationName())) &&
-                        (Objects.nonNull(prescriptionInvestigationDto.getDepartmentType()) && prescriptionInvestigationDto.getDepartmentType().equals("Radiology")))
+                        (Objects.nonNull(prescriptionInvestigationDto.getInvestigationTypeEnumKey())
+                                && prescriptionInvestigationDto.getInvestigationTypeEnumKey().equals(InvestigationTypeEnum.RADIOLOGY)))
                 .map(prescriptionInvestigationDto -> {
                     PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
                     prescriptionLabelReportDto.setText(prescriptionInvestigationDto.getInvestigationName() + "(" + prescriptionInvestigationDto.getDepartmentName() + ")");
