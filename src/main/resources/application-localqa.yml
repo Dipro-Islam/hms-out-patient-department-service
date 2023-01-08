@@ -1,0 +1,95 @@
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:9011/eureka/
+  instance:
+    hostname: localhost
+    instance-id: ${spring.application.name}:${server.port}
+    prefer-ip-address: false
+
+security:
+  oauth2:
+    resource:
+      jwk:
+        key-set-uri: http://119.148.6.90:9009/api/v1/authentication/oauth2/jwk
+
+spring:
+  cloud:
+    config:
+      uri: http://localhost:9015
+  datasource:
+    hikari:
+      connection-timeout: 60000
+      minimum-idle: 15
+      maximum-pool-size: 100
+      idle-timeout: 10000
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://119.148.6.90:5432/somch_opd_qa
+    # jdbc:postgresql://119.148.6.90:5432/somch_opd_qa?user=somch_qa_user&password=somch_qa_user
+    name: somch_opd_qa
+    username: somch_qa_user
+    password: somch_qa_user
+  jpa:
+    hibernate:
+      naming:
+        implicit-strategy: org.hibernate.boot.model.naming.ImplicitNamingStrategyLegacyJpaImpl
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+    open-in-view: false
+
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
+
+  jackson:
+    serialization:
+      FAIL_ON_EMPTY_BEANS: false
+
+  zipkin:
+    base-url: http://119.148.6.90:9071/
+  sleuth:
+    sampler:
+      probability: 1.0
+
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: DEBUG
+        type:
+          descriptor:
+            sql:
+              BasicBinder: TRACE
+
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+    metrics:
+      enabled: true
+
+hystrix:
+  shareSecurityContext: true
+
+feign:
+  hystrix:
+    enabled: true
+  client:
+    config:
+      default:
+        connectTimeout: 15000
+        readTimeout: 15000
+        loggerLevel: basic

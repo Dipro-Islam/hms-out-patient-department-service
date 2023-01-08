@@ -341,6 +341,12 @@
 			</properties>
 		</profile>
 		<profile>
+			<id>localqa</id>
+			<properties>
+				<spring.active.profile>localqa</spring.active.profile>
+			</properties>
+		</profile>
+		<profile>
 			<id>qa</id>
 			<properties>
 				<spring.active.profile>qa</spring.active.profile>
