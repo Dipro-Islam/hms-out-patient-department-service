@@ -46,10 +46,6 @@ public class PrescriptionTemplateInvestigation extends Auditable {
   @Enumerated(EnumType.STRING)
   private InvestigationTypeEnum investigationTypeEnumKey;     //RADIOLOGY, LABORATORY, PATHOLOGY, BLOOD_BANK
 
-
-  @Column(name = "department_type")
-  private String departmentType; //lis, ris
-
   @Column(name = "department_id")
   private String departmentId; //lis, ris
 
