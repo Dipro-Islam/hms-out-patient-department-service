@@ -97,6 +97,8 @@ public class PrescriptionEyeReportService {
 
         params.put("rightOphthalmologyDtoList", new JRBeanCollectionDataSource(putRightOphthalmologyExaminationValue(prescriptionDto.getPrescriptionEyeDto())));
         params.put("leftOphthalmologyDtoList", new JRBeanCollectionDataSource(putLeftOphthalmologyExaminationValue(prescriptionDto.getPrescriptionEyeDto())));
+        //todo: need to map by Mahua Apu
+        params.put("ocularExaminationList", new JRBeanCollectionDataSource(putLeftOphthalmologyExaminationValue(prescriptionDto.getPrescriptionEyeDto())));
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());

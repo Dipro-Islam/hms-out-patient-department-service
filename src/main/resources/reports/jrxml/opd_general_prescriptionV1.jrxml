@@ -1483,13 +1483,6 @@
 				</textElement>
 				<text><![CDATA[Powered By: eGeneration & MARS]]></text>
 			</staticText>
-			<staticText>
-				<reportElement x="12" y="5" width="128" height="30" uuid="dedc0812-5717-430f-abf2-fb17f04b0d9c"/>
-				<textElement verticalAlignment="Middle">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[General Prescription]]></text>
-			</staticText>
 			<textField>
 				<reportElement x="220" y="0" width="160" height="70" uuid="601f3914-4f7a-4c65-af28-6e616ab9edad">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
