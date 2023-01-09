@@ -116,7 +116,7 @@ public class PrescriptionReportUtil {
         return prescriptionDto.getPrescriptionInvestigationDtoList().stream()
                 .filter(prescriptionInvestigationDto -> (StringUtils.isNotEmpty(prescriptionInvestigationDto.getInvestigationName())) &&
                         (Objects.nonNull(prescriptionInvestigationDto.getInvestigationTypeEnumKey())
-                                && prescriptionInvestigationDto.getInvestigationTypeEnumKey().equals(InvestigationTypeEnum.PATHOLOGY)))
+                                && !prescriptionInvestigationDto.getInvestigationTypeEnumKey().equals(InvestigationTypeEnum.RADIOLOGY)))
                 .map(prescriptionInvestigationDto -> {
                     PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
                     prescriptionLabelReportDto.setText(prescriptionInvestigationDto.getInvestigationName() + "(" + prescriptionInvestigationDto.getDepartmentName() + ")");
