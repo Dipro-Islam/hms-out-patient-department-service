@@ -863,13 +863,6 @@
 	<lastPageFooter>
 		<band height="80">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<staticText>
-				<reportElement x="12" y="16" width="156" height="30" uuid="dedc0812-5717-430f-abf2-fb17f04b0d9c"/>
-				<textElement verticalAlignment="Middle">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[Eye Prescription Part 2]]></text>
-			</staticText>
 			<textField>
 				<reportElement x="220" y="0" width="160" height="70" uuid="a7afc983-fc23-49c5-a966-e293f83035d9">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>

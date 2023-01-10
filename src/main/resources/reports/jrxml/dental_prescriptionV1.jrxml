@@ -3151,13 +3151,6 @@
 	<lastPageFooter>
 		<band height="80">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<staticText>
-				<reportElement x="28" y="19" width="128" height="30" uuid="dedc0812-5717-430f-abf2-fb17f04b0d9c"/>
-				<textElement verticalAlignment="Middle">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[Dental Prescription]]></text>
-			</staticText>
 			<textField>
 				<reportElement x="220" y="0" width="160" height="70" uuid="cc7d9c4f-d431-4ee9-9032-28fcbc0626a0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
