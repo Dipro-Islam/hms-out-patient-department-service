@@ -19,6 +19,7 @@ import java.io.InputStream;
 import java.text.DecimalFormat;
 import java.time.LocalDate;
 import java.util.HashMap;
+import java.util.Objects;
 import java.util.function.Function;
 
 import static co.egen.somch.common.utill.AgeUtil.AGE_SHORT_FORMATTER;
@@ -97,8 +98,13 @@ public class PrescriptionEyeReportService {
 
         params.put("rightOphthalmologyDtoList", new JRBeanCollectionDataSource(putRightOphthalmologyExaminationValue(prescriptionDto.getPrescriptionEyeDto())));
         params.put("leftOphthalmologyDtoList", new JRBeanCollectionDataSource(putLeftOphthalmologyExaminationValue(prescriptionDto.getPrescriptionEyeDto())));
-        //todo: need to map by Mahua Apu
-        params.put("ocularExaminationList", new JRBeanCollectionDataSource(putLeftOphthalmologyExaminationValue(prescriptionDto.getPrescriptionEyeDto())));
+
+        params.put("rightOcularExaminationList", new JRBeanCollectionDataSource(putRightOcularExaminationList(prescriptionDto.getPrescriptionEyeDto())));
+        params.put("leftOcularExaminationList", new JRBeanCollectionDataSource(putLeftOcularExaminationList(prescriptionDto.getPrescriptionEyeDto())));
+
+        params.put("ocularSpectacleUseHistory", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getOcularSpectacleUseHistory() : null);
+        params.put("ocularEyeExam", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getOcularEyeExam() : null);
+        params.put("ocularRemarks", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getOcularRemarks() : null);
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
