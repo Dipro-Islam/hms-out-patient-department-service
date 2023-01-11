@@ -144,7 +144,7 @@ public class PrescriptionReportUtil {
                 .map(prescriptionInvestigationDto -> {
                     PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
                     prescriptionLabelReportDto.setText(prescriptionInvestigationDto.getInvestigationName()
-                            + " " + prescriptionInvestigationDto.getInvestigationFindingNote());
+                            + " -> " + prescriptionInvestigationDto.getInvestigationFindingNote());
                     return prescriptionLabelReportDto;
                 }).collect(Collectors.toList());
     }
