@@ -18,6 +18,7 @@ http://localhost:9015/api/v1/opd/swagger-ui/index.html
 
 #### General Prescription => reports/jrxml/opd_general_prescriptionV1.jrxml
 #### Emergency Prescription => reports/jrxml/emergency_prescriptionV1.jrxml
-#### Eye Prescription => reports/jrxml/eye_prescriptionPart1V1.jrxml
+#### Eye Prescription Part 1 => reports/jrxml/eye_prescriptionPart1V1.jrxml
+#### Eye Prescription Part 2 => reports/jrxml/eye_prescriptionPart2V1.jrxml
 #### Dental Prescription => reports/jrxml/dental_prescriptionV1.jrxml
 #### Therapy Prescription => reports/jrxml/therapy_prescriptionV1.jrxml
