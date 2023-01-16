@@ -28,6 +28,9 @@ public class PrescriptionInvestigationPredicateService {
     if (!StringUtils.isEmpty(searchDto.getPrescribedById())) {
       builder.and(investigation.prescribedById.eq(searchDto.getPrescribedById()));
     }
+    if (Objects.nonNull(searchDto.getInvestigationStatusEnumKey())) {
+      builder.and(investigation.investigationStatusEnumKey.eq(searchDto.getInvestigationStatusEnumKey()));
+    }
     if (!StringUtils.isEmpty(searchDto.getPrescribedByName())) {
       builder.and(investigation.prescribedByName.containsIgnoreCase(searchDto.getPrescribedByName()));
     }
@@ -82,6 +85,11 @@ public class PrescriptionInvestigationPredicateService {
       LocalDateTime startOfDay = LocalDateTime.of(searchDto.getCreatedDateFrom(), LocalTime.MIN);
       LocalDateTime endOfDay = LocalDateTime.of(searchDto.getCreatedDateFrom(), LocalTime.MAX);
       builder.and(investigation.createdDate.between(startOfDay, endOfDay));
+    }
+
+    if (Objects.nonNull(searchDto.getCreatedDateTo()) && Objects.isNull(searchDto.getCreatedDateFrom())) {
+      LocalDateTime startOfDay = LocalDateTime.of(searchDto.getCreatedDateTo(), LocalTime.MIN);
+      builder.and(investigation.createdDate.lt(startOfDay));
     }
 
     if (Objects.nonNull(searchDto.getLastModifiedDateFrom()) && Objects.nonNull(searchDto.getLastModifiedDateTo())) {

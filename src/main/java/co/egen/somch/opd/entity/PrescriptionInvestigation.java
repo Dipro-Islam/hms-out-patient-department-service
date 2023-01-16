@@ -63,7 +63,7 @@ public class PrescriptionInvestigation extends Auditable {
 
   @Column(name = "investigation_status_enum_key", nullable = false)
   @Enumerated(EnumType.STRING)
-  private InvestigationStatusEnum InvestigationStatusEnumKey;  //CURRENT_INVESTIGATION, PREVIOUS_INVESTIGATION;
+  private InvestigationStatusEnum investigationStatusEnumKey;  //CURRENT_INVESTIGATION, PREVIOUS_INVESTIGATION;
 
   @Column(name = "investigation_type_enum_key", nullable = false)
   @Enumerated(EnumType.STRING)
