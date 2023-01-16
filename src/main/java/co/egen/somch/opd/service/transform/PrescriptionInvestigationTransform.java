@@ -26,7 +26,7 @@ public class PrescriptionInvestigationTransform {
       .patientId(prescription.getPatientId())
       .patientRegId(prescription.getPatientRegId())
       .admissionId(investigationDto.getAdmissionId())
-      .InvestigationStatusEnumKey(investigationDto.getInvestigationStatusEnumKey())
+      .investigationStatusEnumKey(investigationDto.getInvestigationStatusEnumKey())
       .investigationTypeEnumKey(investigationDto.getInvestigationTypeEnumKey())
       .investigationId(investigationDto.getInvestigationId())
       .investigationCode(investigationDto.getInvestigationCode())
