@@ -79,8 +79,10 @@ public class PrescriptionEyeSpectacleReportService {
         params.put("leftVaDv", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getLeftVaDv() : null);
         params.put("leftVaNv", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getLeftVaNv() : null);
 
-        params.put("additionalRight", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getRightAdd() : null);
-        params.put("additionalLeft", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getLeftAdd() : null);
+        params.put("additionalRight", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ?
+            Objects.requireNonNullElse(prescriptionDto.getPrescriptionEyeDto().getRightAdd(), "") : null);
+        params.put("additionalLeft", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ?
+            Objects.requireNonNullElse(prescriptionDto.getPrescriptionEyeDto().getLeftAdd(), "") : null);
 
         params.put("ipd", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getIpdForSpectacles() : null);
 

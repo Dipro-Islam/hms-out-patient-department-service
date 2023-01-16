@@ -694,42 +694,24 @@
 					</textElement>
 					<text><![CDATA[L/E]]></text>
 				</staticText>
-				<staticText>
-					<reportElement x="0" y="100" width="80" height="10" uuid="3c7a2d6a-7962-451e-92bf-e4ce35a59b13">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					</reportElement>
-					<textElement textAlignment="Right" verticalAlignment="Middle">
-						<font size="8" isBold="true"/>
-					</textElement>
-					<text><![CDATA[Additional Right :]]></text>
-				</staticText>
-				<staticText>
-					<reportElement x="200" y="101" width="70" height="10" uuid="c402b9d0-6cd5-4fa4-96d9-057dd9ecc909">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					</reportElement>
-					<textElement textAlignment="Right" verticalAlignment="Middle">
-						<font size="8" isBold="true"/>
-					</textElement>
-					<text><![CDATA[Additional Left :]]></text>
-				</staticText>
 				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-					<reportElement x="80" y="100" width="120" height="10" uuid="5c28da8b-963d-4492-af72-d348a253f1f5">
+					<reportElement x="1" y="100" width="160" height="10" uuid="5c28da8b-963d-4492-af72-d348a253f1f5">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
-					<textElement verticalAlignment="Middle">
+					<textElement verticalAlignment="Middle" markup="html">
 						<font size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$P{additionalRight}]]></textFieldExpression>
+					<textFieldExpression><![CDATA["<b>Additional Right : </b>"+$P{additionalRight}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement x="270" y="101" width="108" height="10" uuid="98c9a708-98e4-4973-9427-bc91e3160880">
+					<reportElement x="218" y="101" width="160" height="10" uuid="98c9a708-98e4-4973-9427-bc91e3160880">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
-					<textElement verticalAlignment="Middle">
+					<textElement verticalAlignment="Middle" markup="html">
 						<font size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$P{additionalLeft}]]></textFieldExpression>
+					<textFieldExpression><![CDATA["<b>Additional Left : </b>"+$P{additionalLeft}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement x="2" y="131" width="28" height="10" uuid="3acfc73c-b455-4d66-8f48-55422cbb2e13">
