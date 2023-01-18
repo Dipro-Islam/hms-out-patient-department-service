@@ -106,7 +106,7 @@ public class TicketService {
         ticket = ticketRepository.save(ticket);
 
         ticketDto.setId(ticket.getId());
-        this.callTicketInvoiceSave(ticketDto, patientRegInfoDto);
+        this.callBillingInvoiceSaveForTicket(ticketDto, patientRegInfoDto);
 
         return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
       }
@@ -115,7 +115,7 @@ public class TicketService {
     }
   }
 
-  public void callTicketInvoiceSave(TicketDto ticketDto, PatientRegInfoDto patientRegInfoDto) {
+  public void callBillingInvoiceSaveForTicket(TicketDto ticketDto, PatientRegInfoDto patientRegInfoDto) {
     var invoiceDto = billingSupport.saveTicketInvoice(
       new TicketInvoiceRequestDto()
         .setTicket(ticketDto)
@@ -124,7 +124,8 @@ public class TicketService {
             .setPatientId(patientRegInfoDto.getId())
             .setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
             .setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
-            .setDob(!StringUtils.isEmpty(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()) ? LocalDate.parse(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()) : null)
+            .setDob(!StringUtils.isEmpty(patientRegInfoDto.getPatientRegInfoBasicDto().getDob())
+              ? LocalDate.parse(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()) : null)
             .setContactNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())
             .setPatientTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumKey())
             .setPatientTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumValue())

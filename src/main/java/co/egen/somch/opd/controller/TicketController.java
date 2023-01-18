@@ -31,17 +31,8 @@ public class TicketController extends BadRequestHandler {
 
   @PostMapping()
   public ResponseEntity<ApiResponse<TicketResponse>> save(@Valid @RequestBody TicketDto ticketDto) {
-    try {
       return responseFactory.saveResponse("Data Saved Successfully.",
           ticketService.saveTicket(ticketDto));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in TicketController::save [{}]", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
   @PutMapping()

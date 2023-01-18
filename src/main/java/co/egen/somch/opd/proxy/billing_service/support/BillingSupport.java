@@ -19,11 +19,7 @@ public class BillingSupport {
 
   public InvoiceDto saveTicketInvoice(TicketInvoiceRequestDto ticketInvoiceRequest) {
     ApiResponse<InvoiceDto> apiRes = billingAPI.saveTicketInvoice(ticketInvoiceRequest).getBody();
-
-    return Optional.of(apiRes.getData())
-      .orElseThrow(
-        () -> new RuntimeException("ticket Bill save failed in billing service.")
-      );
+    return Optional.of(apiRes.getData()).orElseThrow( () -> new RuntimeException("ticket Bill save failed in billing service.") );
   }
 
 }
