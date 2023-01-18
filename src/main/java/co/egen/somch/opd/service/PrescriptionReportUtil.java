@@ -191,23 +191,30 @@ public class PrescriptionReportUtil {
     }
 
     public static List<PrescriptionLabelReportDto> putHistoryListValue(PrescriptionDto prescriptionDto) {
-        List<PrescriptionLabelReportDto> historyList = new ArrayList<>();
 
-        PrescriptionLabelReportDto familyHistoryDto = new PrescriptionLabelReportDto();
-        familyHistoryDto.setText("Family History - " + prescriptionDto.getFamilyHistory());
-        historyList.add(familyHistoryDto);
+      List<PrescriptionLabelReportDto> historyList = new ArrayList<>();
 
-        PrescriptionLabelReportDto drugHistoryDto = new PrescriptionLabelReportDto();
-        drugHistoryDto.setText("Drug History - " + prescriptionDto.getDrugHistory());
-        historyList.add(drugHistoryDto);
+        if(StringUtils.isNotEmpty(prescriptionDto.getFamilyHistory())) {
+          PrescriptionLabelReportDto familyHistoryDto = new PrescriptionLabelReportDto();
+          familyHistoryDto.setText("Family History - " + prescriptionDto.getFamilyHistory());
+          historyList.add(familyHistoryDto);
+        }
+        if(StringUtils.isNotEmpty(prescriptionDto.getDrugHistory())) {
+          PrescriptionLabelReportDto drugHistoryDto = new PrescriptionLabelReportDto();
+          drugHistoryDto.setText("Drug History - " + prescriptionDto.getDrugHistory());
+          historyList.add(drugHistoryDto);
+        }
+        if(StringUtils.isNotEmpty(prescriptionDto.getPersonalHistory())) {
+          PrescriptionLabelReportDto personalHistoryDto = new PrescriptionLabelReportDto();
+          personalHistoryDto.setText("Personal History - " + prescriptionDto.getPersonalHistory());
+          historyList.add(personalHistoryDto);
+        }
+        if(StringUtils.isNotEmpty(prescriptionDto.getTravelHistory())) {
+          PrescriptionLabelReportDto travelHistoryDto = new PrescriptionLabelReportDto();
+          travelHistoryDto.setText("Travel History - " + prescriptionDto.getTravelHistory());
+          historyList.add(travelHistoryDto);
+        }
 
-        PrescriptionLabelReportDto personalHistoryDto = new PrescriptionLabelReportDto();
-        personalHistoryDto.setText("Personal History - " + prescriptionDto.getPersonalHistory());
-        historyList.add(personalHistoryDto);
-
-        PrescriptionLabelReportDto travelHistoryDto = new PrescriptionLabelReportDto();
-        travelHistoryDto.setText("Travel History - " + prescriptionDto.getTravelHistory());
-        historyList.add(travelHistoryDto);
         return historyList;
     }
 
