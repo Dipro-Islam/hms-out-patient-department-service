@@ -21,6 +21,8 @@ public class PrescriptionChiefComplaintTransform {
           Prescription prescription, PrescriptionChiefComplaintDto prescriptionChiefComplaintDto) {
     PrescriptionChiefComplaint prescriptionChiefComplaint = PrescriptionChiefComplaint.builder()
             .id(prescriptionChiefComplaintDto.getId())
+            .patientId(prescription.getPatientId())
+            .patientRegId(prescription.getPatientRegId())
             .userInput(prescriptionChiefComplaintDto.getUserInput())
             .opdLookupDetailId(prescriptionChiefComplaintDto.getOpdLookupDetailId())
             .opdLookupDetailName(prescriptionChiefComplaintDto.getOpdLookupDetailName())
@@ -39,17 +41,19 @@ public class PrescriptionChiefComplaintTransform {
     return prescriptionChiefComplaint;
   }
 
-  public static List<PrescriptionChiefComplaintDto> mapPrescriptionChiefComplaintDtoList(
+  public static List<PrescriptionChiefComplaintDto> mapPrescriptionChiefComplaintDtoList(Prescription prescription,
           List<PrescriptionChiefComplaint> prescriptionChiefComplaintList) {
     return prescriptionChiefComplaintList.stream()
-            .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(prescriptionChiefComplaint))
+            .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(prescription,prescriptionChiefComplaint))
             .collect(Collectors.toList());
   }
 
-  public static PrescriptionChiefComplaintDto mapPrescriptionChiefComplaintDto(
+  public static PrescriptionChiefComplaintDto mapPrescriptionChiefComplaintDto(Prescription prescription,
           PrescriptionChiefComplaint prescriptionChiefComplaint) {
     PrescriptionChiefComplaintDto chiefComplaintDto = PrescriptionChiefComplaintDto.builder()
             .id(prescriptionChiefComplaint.getId())
+            .patientId(prescription.getPatientId())
+            .patientRegId(prescription.getPatientRegId())
             .userInput(prescriptionChiefComplaint.getUserInput())
             .opdLookupDetailId(prescriptionChiefComplaint.getOpdLookupDetailId())
             .opdLookupDetailName(prescriptionChiefComplaint.getOpdLookupDetailName())
