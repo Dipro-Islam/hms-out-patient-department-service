@@ -49,7 +49,7 @@ public class PrescriptionChiefComplaintService {
         .fetch();
 
     if (!CollectionUtils.isEmpty(prescriptionChiefComplaintList)) {
-      return mapPrescriptionChiefComplaintDtoList(prescriptionChiefComplaintList);
+      return mapPrescriptionChiefComplaintDtoList(new Prescription(),prescriptionChiefComplaintList);
     }
     return Collections.EMPTY_LIST;
   }
@@ -66,7 +66,7 @@ public class PrescriptionChiefComplaintService {
         .fetch();
 
     List<PrescriptionChiefComplaintDto> resultList = prescriptionChiefComplaintList.stream()
-        .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(prescriptionChiefComplaint))
+        .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(new Prescription(),prescriptionChiefComplaint))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
@@ -88,7 +88,7 @@ public class PrescriptionChiefComplaintService {
         .fetch();
 
     List<PrescriptionChiefComplaintDto> resultList = prescriptionChiefComplaintList.stream()
-        .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(prescriptionChiefComplaint))
+        .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(new Prescription(),prescriptionChiefComplaint))
         .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
