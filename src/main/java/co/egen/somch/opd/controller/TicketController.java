@@ -39,17 +39,8 @@ public class TicketController extends BadRequestHandler {
   public ResponseEntity<ApiResponse<TicketResponse>> update(
       @RequestParam String id,
       @Valid @RequestBody TicketDto ticketDto) {
-    try {
       return responseFactory.updateResponse("Successfully Updated",
           ticketService.updateTicketById(id, ticketDto));
-    } catch (NotFoundException e) {
-      log.warn("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in updating ticket {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
   @PostMapping("/search")

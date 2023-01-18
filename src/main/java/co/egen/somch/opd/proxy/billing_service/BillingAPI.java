@@ -12,11 +12,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 @FeignClient(name = "billing-service",
-  fallbackFactory = BillingAPIFallbackFactory.class,
   configuration = FeignProxyConfig.class)
 public interface BillingAPI {
 
   @PostMapping(OpdMicroServiceUsingFeignApi.PharmacyAPISaveTicketInvoice)
-  ResponseEntity<ApiResponse<InvoiceDto>> saveTicketInvoice(@RequestBody TicketInvoiceRequestDto ticketInvoiceRequest);
+  ResponseEntity<ApiResponse<InvoiceDto>> saveTicketInvoice(@RequestBody InvoiceDto invoiceDto);
 
 }

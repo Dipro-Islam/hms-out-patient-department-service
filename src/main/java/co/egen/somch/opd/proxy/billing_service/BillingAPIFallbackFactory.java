@@ -23,9 +23,10 @@ public class BillingAPIFallbackFactory implements FallbackFactory<BillingAPI> {
   @Override
   public BillingAPI create(Throwable cause) {
     return new BillingAPI() {
+
       @Override
-      public ResponseEntity<ApiResponse<InvoiceDto>> saveTicketInvoice(TicketInvoiceRequestDto ticketInvoiceRequest) {
-        return responseFactory.errorResponse("saveTicketInvoice TicketInvoiceRequestDto of billing_service ERROR");
+      public ResponseEntity<ApiResponse<InvoiceDto>> saveTicketInvoice(InvoiceDto invoiceDto) {
+        return null;
       }
     };
   }
