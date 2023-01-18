@@ -2,14 +2,14 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.billing_service.InvoiceDetailDto;
 import co.egen.somch.common.dto.billing_service.InvoiceDto;
-import co.egen.somch.common.dto.billing_service.request.TicketInvoiceRequestDto;
-import co.egen.somch.common.dto.billing_service.request.TicketPatientDto;
+import co.egen.somch.common.dto.opd_service.TicketDto;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.dto.registration_service.PrintTypeEnum;
 import co.egen.somch.common.enums.LanguageEnum;
 import co.egen.somch.common.enums.billing_service.InvoiceCreationSource;
 import co.egen.somch.common.enums.billing_service.InvoiceReferenceType;
+import co.egen.somch.common.enums.opd_service.TicketStatus;
 import co.egen.somch.common.enums.opd_service.TicketType;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.exception.UserInformException;
@@ -19,10 +19,9 @@ import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.controller.response_dto.TicketResponse;
-import co.egen.somch.common.dto.opd_service.TicketDto;
 import co.egen.somch.opd.dto.report.TicketCollectionSummaryReportDto;
-import co.egen.somch.opd.entity.*;
-import co.egen.somch.common.enums.opd_service.TicketStatus;
+import co.egen.somch.opd.entity.QTicket;
+import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.proxy.EmployeeInfoService;
 import co.egen.somch.opd.proxy.billing_service.support.BillingSupport;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
@@ -39,12 +38,10 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import com.querydsl.jpa.impl.JPAQueryFactory;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -63,7 +60,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-import java.util.stream.StreamSupport;
 
 import static co.egen.somch.common.utill.AgeUtil.AGE_SHORT_FORMATTER;
 import static co.egen.somch.common.utill.AgeUtil.getAge;
@@ -89,13 +85,10 @@ public class TicketService {
   private final EmployeeInfoService employeeInfoService;
   private final CurrentPatientAccountProvider currentPatientAccountProvider;
   private final TicketQueryService ticketQueryService;
-
   private String DATE_PATTERN = "dd/MM/yyyy";
-
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
   public TicketResponse saveTicket(TicketDto ticketDto) {
-
     if (patientCanBuyCheck(ticketDto)) {
       synchronized (this) {
         var patientRegInfoDto = this.getPatientRegInfoDto(
@@ -127,14 +120,13 @@ public class TicketService {
     var invoiceDto = new InvoiceDto();
     BigDecimal ticketPrice;
     InvoiceCreationSource invoiceCreationSource;
-    if(ticket.getTicketType().equals(TicketType.OPD_GENERAL)){
+    if (ticket.getTicketType().equals(TicketType.OPD_GENERAL)) {
       ticketPrice = BigDecimal.valueOf(10);
       invoiceCreationSource = InvoiceCreationSource.TICKET_OPD_GENERAL;
-    }
-    else if(ticket.getTicketType().equals(TicketType.OPD_FREE)){
+    } else if (ticket.getTicketType().equals(TicketType.OPD_FREE)) {
       ticketPrice = BigDecimal.valueOf(0);
       invoiceCreationSource = InvoiceCreationSource.TICKET_OPD_PRIVILEGE;
-    }else{
+    } else {
       throw new RuntimeException("unknown invoice source");
     }
     invoiceDto.setInvoiceCreationSource(invoiceCreationSource);
@@ -192,7 +184,6 @@ public class TicketService {
     /*if (CollectionUtils.isEmpty(this.patientDailyTicketList(ticketDto))) {
       return true;
     }*/
-
     //one ticket per department daily
     if (CollectionUtils.isEmpty(this.patientDepartmentWiseDailyTicketList(ticketDto))) {
       return true;
@@ -228,7 +219,6 @@ public class TicketService {
 
   private String generateTicketNcId() {
     //todo: need to implement with distributed lock
-
     synchronized (this) {
       LocalDate localDate = LocalDate.now();
       String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
@@ -243,18 +233,14 @@ public class TicketService {
       }
       return ticketIdAuto;
     }
-
   }
 
   private Ticket getFirstTicketByTicketNcId(String ticketValue) {
     synchronized (this) {
       final QTicket ticket = QTicket.ticket;
       final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
-
       return query.from(ticket)
-        .where(
-          ticket.ticketNcId.like("%" + ticketValue + "%")
-        )
+        .where(  ticket.ticketNcId.like("%" + ticketValue + "%")  )
         .orderBy(ticket.ticketNcId.desc())
         .fetchFirst();
     }
@@ -270,35 +256,26 @@ public class TicketService {
 
   public TicketResponse updateTicketById(String id, TicketDto ticketDto) {
     var ticket = entityValidationService.validateTicket(id);
-
     if (ticket.getTicketStatus() == TicketStatus.Pending) {
-
       var patientRegInfoDto = this.getPatientRegInfoDto(
         PatientRegistrationSearch.builder().patientRegId(ticketDto.getPatientRegId()).build()
       );
       ticket.setPreviousDepartmentId(ticket.getDepartmentId());
       ticket.setPreviousDepartmentName(ticket.getDepartmentName());
-
       ticket.setDepartmentId(ticketDto.getDepartmentId());
       ticket.setDepartmentName(ticketDto.getDepartmentName());
-
       ticket.setUserInputForChiefComplaint(ticketDto.getUserInputForChiefComplaint());
       ticket.setOpdLookupDetailIdForChiefComplaint(ticketDto.getOpdLookupDetailIdForChiefComplaint());
       ticket.setOpdLookupDetailNameForChiefComplaint(ticketDto.getOpdLookupDetailNameForChiefComplaint());
       ticket.setOpdLookupDetailNcIdForChiefComplaint(ticketDto.getOpdLookupDetailNcIdForChiefComplaint());
-
       ticket = ticketRepository.save(ticket);
-
       return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
-
     } else {
       throw new NotFoundException("You can not update the ticket. Ticket is invalid or Already have an appointment for this ticket.");
     }
-
   }
 
   public Page<TicketResponse> searchTicketPageForPatient(TicketSearchDto searchDto) {
-
     var patientRegInfoDtoList = this.getPatientRegInfoListForPatient(
       PatientRegistrationSearch.builder().
         patientAccountId(currentPatientAccountProvider.getCurrentPatientAccount().getId())
@@ -306,17 +283,13 @@ public class TicketService {
         .size(500)
         .build()
     );
-
     var patientIdList = patientRegInfoDtoList.stream()
       .map(p -> p.getId())
       .distinct()
       .collect(Collectors.toList());
-
     searchDto.setPatientIdList(patientIdList);
-
     Predicate predicate = getTicketPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, TicketSortKey.sortKeyMap);
-
     final QTicket t = QTicket.ticket;
     final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Ticket.class));
@@ -326,18 +299,15 @@ public class TicketService {
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();
-
     var resultList = ticketList.stream()
       .map(ticket -> this.prepareTicketResponseDto(ticket, patientRegInfoDtoList))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
   public Page<TicketResponse> searchTicketPage(TicketSearchDto searchDto) {
     Predicate predicate = getTicketPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, TicketSortKey.sortKeyMap);
-
     final QTicket t = QTicket.ticket;
     final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Ticket.class));
@@ -357,14 +327,12 @@ public class TicketService {
     var resultList = ticketList.stream()
       .map(ticket -> this.prepareTicketResponseDto(ticket, patientRegInfoDtoList))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
   public Page<TicketResponse> searchTicketList(TicketSearchDto searchDto) {
     Predicate predicate = getTicketPredicate(searchDto);
     Sort sort = getSort(searchDto, FavoriteSortKey.sortKeyMap);
-
     final QTicket t = QTicket.ticket;
     final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Ticket.class));
@@ -372,12 +340,10 @@ public class TicketService {
       .from(t)
       .where(predicate)
       .fetch();
-
     var patientRegIdList = ticketList.stream()
       .map(ticket -> ticket.getPatientRegId())
       .distinct()
       .collect(Collectors.toList());
-
     var patientRegInfoDtoList = this.getPatientRegInfoList(
       PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
     );
@@ -411,16 +377,12 @@ public class TicketService {
   }
 
   public byte[] generateRegistrationTicket(TicketSearchDto searchDto) throws Exception {
-
     InputStream reportFile = functionInputStream.apply("/reports/jrxml/opd_registration_ticket_bn.jrxml");
-
     if (searchDto.getLanguage().equals(LanguageEnum.EN)) {
       reportFile = this.getClass().getResourceAsStream("/reports/jrxml/opd_registration_ticket_en.jrxml");
     }
-
     TicketResponse ticketResponse = getTicketById(searchDto.getTicketId());
     Map<String, Object> params = new HashMap<>();
-
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
     params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
     params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
@@ -430,21 +392,16 @@ public class TicketService {
     params.put("duplicate", searchDto.getPrintType().equals(PrintTypeEnum.DUPLICATE_PRINT) ? "Duplicate" : null);
     params.put("appointmentDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd/MM/yyyy"));
     params.put("preparedAt", reportResourceService.getCurrentDateTime());
-
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(ticketResponse)));
-
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
 
   public byte[] generateEmergencyRegistrationTicket(TicketSearchDto searchDto) throws Exception {
-
     InputStream reportFile = functionInputStream.apply("/reports/jrxml/emergency_registration_ticket_bn.jrxml");
-
     TicketResponse ticketResponse = getTicketById(searchDto.getTicketId());
     Map<String, Object> params = new HashMap<>();
-
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
     params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
     params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
@@ -454,10 +411,8 @@ public class TicketService {
     params.put("duplicate", searchDto.getPrintType().equals(PrintTypeEnum.DUPLICATE_PRINT) ? "Duplicate" : null);
     params.put("appointmentDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd/MM/yyyy"));
     params.put("preparedAt", reportResourceService.getCurrentDateTime());
-
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(ticketResponse)));
-
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
@@ -477,16 +432,11 @@ public class TicketService {
     ticketRepository.save(ticket);
   }
 
-
   public byte[] generateEmergencyTicketCollectionSummaryReport(TicketSearchDto searchDto) throws JRException {
-
     List<Ticket> ticketList = ticketQueryService.getTicketList(searchDto);
-
     Map<LocalDate, List<Ticket>> groupByTicketDateMap = TicketTransform.groupByTicketDate(ticketList);
-
     Map<String, EmployeeDto> employeeDtoMap = employeeInfoService.getEmployeeDtoMap(
       TicketTransform.getDistinctCreatedById(ticketList));
-
     List<TicketCollectionSummaryReportDto> ticketCollectionSummaryReportDtoList = groupByTicketDateMap.entrySet().stream()
       .map(itm -> {
         Map<String, List<Ticket>> groupByUserMap = TicketTransform.groupByCreatedBy(itm.getValue());
@@ -508,10 +458,8 @@ public class TicketService {
       }).flatMap(List::stream)
       .sorted(Comparator.comparing(TicketCollectionSummaryReportDto::getTicketDate))
       .collect(Collectors.toList());
-
     //todo: need to integrate with jasper report by Mr. Tuhin
     InputStream reportFile = functionInputStream.apply("/reports/jrxml/ticket_collection_summary_report.jrxml");
-
     Map<String, Object> params = new HashMap<>();
 //    params.put("startDate", DateUtility.getStringFromDate(searchDto.getFromDate(), DATE_PATTERN));
 //    params.put("endDate", DateUtility.getStringFromDate(searchDto.getToDate(), DATE_PATTERN));
@@ -519,11 +467,9 @@ public class TicketService {
     params.put("fromDate", searchDto.getFromDate());
     params.put("toDate", searchDto.getToDate());
     params.put("preparedBy", "Shaiful Islam");
-
     JasperPrint jasperPrint = JasperFillManager
       .fillReport(JasperCompileManager.compileReport(reportFile), params,
         new JRBeanCollectionDataSource(ticketCollectionSummaryReportDtoList));
-
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 }

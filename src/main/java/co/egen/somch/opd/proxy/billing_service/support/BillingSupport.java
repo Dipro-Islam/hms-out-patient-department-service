@@ -2,7 +2,6 @@ package co.egen.somch.opd.proxy.billing_service.support;
 
 
 import co.egen.somch.common.dto.billing_service.InvoiceDto;
-import co.egen.somch.common.dto.billing_service.request.TicketInvoiceRequestDto;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.opd.proxy.billing_service.BillingAPI;
 import org.springframework.stereotype.Component;
