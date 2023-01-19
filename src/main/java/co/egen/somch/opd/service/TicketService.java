@@ -133,6 +133,7 @@ public class TicketService {
     invoiceDto.setTotalBill(ticketPrice);
     invoiceDto.setTotalGivenDiscount(BigDecimal.ZERO);
     invoiceDto.setNetCollection(ticketPrice);
+    invoiceDto.setLatestNetCollection(ticketPrice);
     invoiceDto.setPatientId(patientRegInfoDto.getId());
     invoiceDto.setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId());
     invoiceDto.setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
@@ -147,12 +148,16 @@ public class TicketService {
     invoiceDto.setBloodGroupName(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupName());
     invoiceDto.setInvoiceDetailDtoList(
       List.of(new InvoiceDetailDto()
+        .setCollection(ticketPrice)
+        .setLatestCollection(ticketPrice)
+        .setItemQuantity(1)
         .setApprovedIndicator(true)
         .setInvoiceReferenceTypeKey(InvoiceReferenceType.TICKET)
         .setReferenceId(ticket.getId())
         .setReferenceNcId(ticket.getTicketNcId())
         .setDepartmentId(ticket.getDepartmentId())
         .setDepartmentName(ticket.getDepartmentName())
+        .setSelectedIndicator(true)
       )
     );
 
