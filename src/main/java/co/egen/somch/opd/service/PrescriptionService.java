@@ -218,6 +218,26 @@ public class PrescriptionService {
     return prepareResponsePrescriptionDto(prescription.getId(), prescription);
   }
 
+  public PrescriptionDto getOnePrescriptionByPatient(PrescriptionSearchDto searchDto) {
+    //todo check if patient have access to this prescription
+    final QPrescription qPrescription = QPrescription.prescription;
+    final QAppointment qAppointment = QAppointment.appointment;
+    final QTicket qTicket= QTicket.ticket;
+    final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
+    var prescription = query.from(qPrescription)
+      .leftJoin(qPrescription.appointment, qAppointment).fetchJoin()
+      .leftJoin(qAppointment.ticket, qTicket).fetchJoin()
+      .where(qPrescription.id.in(searchDto.getId()).and(qPrescription.enabled))
+      .orderBy(qPrescription.prescriptionDate.desc())
+      .fetchFirst();
+
+    if(Objects.isNull(prescription)){
+      throw new UserInformException("No prescription found");
+    }
+
+    return prepareResponsePrescriptionDto(prescription.getId(), prescription);
+  }
+
   private PrescriptionDto prepareResponsePrescriptionDto(String prescriptionId, Prescription prescription) {
     PrescriptionDto prescriptionDto = mapPrescriptionDto(prescription);
     prescriptionDto.setPrescriptionAdviceDtoList(prescriptionAdviceService.prescriptionAdviceDtoListByPrescriptionId(prescriptionId));

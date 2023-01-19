@@ -47,6 +47,7 @@ public class PrescriptionSearchDto extends SearchDto {
   private String prescribedByName;
 
   private String patientId;
+  private List<String> patientIdList;
   private String patientRegId;
   private List<String> patientRegIdList;
   private String patientName;
