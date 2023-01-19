@@ -73,7 +73,7 @@ public class PrescriptionTreatmentService {
     public Page<PrescriptionTreatmentDto> search(PrescriptionTreatmentSearchDto prescriptionTreatmentSearchDto) {
 
         //todo use this in search
-        currentEmployeeProvider.getCurrentEmployee().getId();
+        //currentEmployeeProvider.getCurrentEmployee().getId();
 
         final QPrescriptionTreatment qPrescriptionTreatment = QPrescriptionTreatment.prescriptionTreatment;
         final JPAQuery<PrescriptionTreatment> query = new JPAQuery<>(entityManager);

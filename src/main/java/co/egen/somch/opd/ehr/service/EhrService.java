@@ -1,11 +1,16 @@
 package co.egen.somch.opd.ehr.service;
 
 import co.egen.somch.common.dto.opd_service.*;
+import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
+import co.egen.somch.common.exception.UserInformException;
+import co.egen.somch.common.security_config.CurrentPatientAccountProvider;
 import co.egen.somch.opd.controller.request_dto.*;
 import co.egen.somch.opd.ehr.controller.request_dto.EhrSearchDto;
 import co.egen.somch.opd.ehr.controller.response_dto.EhrResponseDto;
 import co.egen.somch.opd.ehr.controller.response_dto.PatientTimelineResponseDto;
 import co.egen.somch.opd.enums.RequestedPrescriptionDetailEnum;
+import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
+import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.service.*;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -14,6 +19,7 @@ import org.springframework.util.CollectionUtils;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -29,10 +35,39 @@ public class EhrService {
   private PrescriptionVitalService prescriptionVitalService;
   private PrescriptionDiagnosisService prescriptionDiagnosisService;
   private PrescriptionTreatmentService prescriptionTreatmentService;
+  private final CurrentPatientAccountProvider currentPatientAccountProvider;
+  private final RegistrationSupport registrationSupport;
+
+  public Boolean hasAccess(String patientRegId) {
+    if(Objects.isNull(currentPatientAccountProvider.getCurrentPatientAccount())){
+      return false;
+    }
+    var currentPatientAccountId= currentPatientAccountProvider.getCurrentPatientAccount().getId();
+    List<PatientRegInfoDto> patientRegInfoDtoList = getPatientRegInfoList(new PatientRegistrationSearch().setPatientRegId(patientRegId));
+    if(!patientRegInfoDtoList.isEmpty()){
+      List<PatientRegInfoDto> matchedPatientRegInfoDtoList = patientRegInfoDtoList.stream()
+              .filter(patientRegInfoDto-> Objects.nonNull(patientRegInfoDto.getPatientAccountId()) &&
+                      patientRegInfoDto.getPatientAccountId().equals(currentPatientAccountId)).collect(Collectors.toList());
+      return matchedPatientRegInfoDtoList.size() > 0;
+    }
+    return false;
+  }
+
+  public List<PatientRegInfoDto> getPatientRegInfoList(PatientRegistrationSearch patientRegistrationSearch) {
+    return registrationSupport.getPatientRegInfoList(patientRegistrationSearch);
+  }
+
+  public EhrResponseDto searchPrescriptionDataByPatient(EhrSearchDto searchDto) {
+    if(hasAccess(searchDto.getPatientRegId())){
+      return this.searchPrescriptionData(searchDto);
+    }
+    throw new UserInformException("user do not have access to this patient reg id");
+  }
 
   public EhrResponseDto searchPrescriptionData(EhrSearchDto searchDto) {
     EhrResponseDto ehrResponseDto = EhrResponseDto.builder().build();
     List<EhrSearchDetailDto> ehrSearchDetailDtoList = searchDto.getEhrSearchDetailDtoList();
+
     for (EhrSearchDetailDto ehrSearchDetailDto : ehrSearchDetailDtoList) {
       if (ehrSearchDetailDto.getRequestedDetail().equals(RequestedPrescriptionDetailEnum.PRESCRIPTION)) {
         searchPrescriptions(searchDto, ehrResponseDto, ehrSearchDetailDto);
