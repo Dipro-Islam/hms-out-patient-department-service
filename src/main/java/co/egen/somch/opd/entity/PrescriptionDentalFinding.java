@@ -31,6 +31,12 @@ public class PrescriptionDentalFinding extends Auditable {
   @Column(name = "prescription_id", insertable = false, updatable = false)
   private String prescriptionId;
 
+  @Column(name = "patient_id")
+  private String patientId;
+
+  @Column(name = "patient_reg_id")
+  private String patientRegId;
+
   @Column(name = "prescription_nc_id")
   private String prescriptionNcId;
 

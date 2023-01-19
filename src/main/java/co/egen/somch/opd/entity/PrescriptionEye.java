@@ -34,6 +34,12 @@ public class PrescriptionEye extends Auditable {
   @Column(name = "admission_id")
   private String admissionId;
 
+  @Column(name = "patient_id")
+  private String patientId;
+
+  @Column(name = "patient_reg_id")
+  private String patientRegId;
+
 
   //Spectacles
   @Column(name = "right_sph_dv", length = 100)

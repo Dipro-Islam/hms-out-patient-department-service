@@ -44,4 +44,10 @@ public class PrescriptionProcedure extends Auditable {
   @Column(name = "admission_id")
   private String admissionId;
 
+  @Column(name = "patient_id")
+  private String patientId;
+
+  @Column(name = "patient_reg_id")
+  private String patientRegId;
+
 }

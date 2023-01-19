@@ -45,6 +45,12 @@ public class PrescriptionDiagnosis extends Auditable {
   @Column(name = "admission_id")
   private String admissionId;
 
+  @Column(name = "patient_id")
+  private String patientId;
+
+  @Column(name = "patient_reg_id")
+  private String patientRegId;
+
 
   @Column(name = "diagnosis_type", nullable = false)
   @Enumerated(EnumType.STRING)
