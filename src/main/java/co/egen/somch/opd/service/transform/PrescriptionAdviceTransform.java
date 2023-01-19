@@ -10,25 +10,27 @@ import java.util.stream.Collectors;
 
 public class PrescriptionAdviceTransform {
   public static List<PrescriptionAdvice> mapPrescriptionAdviceList(
-    Prescription prescription, List<PrescriptionAdviceDto> prescriptionAdviceDtoList) {
+          Prescription prescription, List<PrescriptionAdviceDto> prescriptionAdviceDtoList) {
 
     return prescriptionAdviceDtoList.stream()
-      .map(prescriptionAdviceDto -> mapPrescriptionAdvice(prescription, prescriptionAdviceDto))
-      .collect(Collectors.toList());
+            .map(prescriptionAdviceDto -> mapPrescriptionAdvice(prescription, prescriptionAdviceDto))
+            .collect(Collectors.toList());
   }
 
   public static PrescriptionAdvice mapPrescriptionAdvice(Prescription prescription, PrescriptionAdviceDto prescriptionAdviceDto) {
     PrescriptionAdvice prescriptionAdvice = PrescriptionAdvice.builder()
-      .id(prescriptionAdviceDto.getId())
-      .userInput(prescriptionAdviceDto.getUserInput())
-      .opdLookupDetailId(prescriptionAdviceDto.getOpdLookupDetailId())
-      .opdLookupDetailName(prescriptionAdviceDto.getOpdLookupDetailName())
-      .opdLookupDetailNcId(prescriptionAdviceDto.getOpdLookupDetailNcId())
-      .prescriptionId(prescription.getId())
-      .prescription(prescription)
-      .prescriptionNcId(prescription.getPrescriptionNcId())
-      .opdLookupDetailNcId(prescriptionAdviceDto.getOpdLookupDetailNcId())
-      .build();
+            .id(prescriptionAdviceDto.getId())
+            .userInput(prescriptionAdviceDto.getUserInput())
+            .opdLookupDetailId(prescriptionAdviceDto.getOpdLookupDetailId())
+            .opdLookupDetailName(prescriptionAdviceDto.getOpdLookupDetailName())
+            .opdLookupDetailNcId(prescriptionAdviceDto.getOpdLookupDetailNcId())
+            .prescriptionId(prescription.getId())
+            .prescription(prescription)
+            .patientId(prescription.getPatientId())
+            .patientRegId(prescription.getPatientRegId())
+            .prescriptionNcId(prescription.getPrescriptionNcId())
+            .opdLookupDetailNcId(prescriptionAdviceDto.getOpdLookupDetailNcId())
+            .build();
     if (Objects.nonNull(prescriptionAdviceDto.getEnabled()) && prescriptionAdviceDto.getEnabled() == false) {
       prescriptionAdvice.setEnabled(false);
     }
@@ -37,23 +39,25 @@ public class PrescriptionAdviceTransform {
 
   public static List<PrescriptionAdviceDto> mapPrescriptionAdviceDtoList(List<PrescriptionAdvice> prescriptionAdviceList) {
     return prescriptionAdviceList.stream()
-      .map(prescriptionAdvice -> mapPrescriptionAdviceDto(prescriptionAdvice))
-      .collect(Collectors.toList());
+            .map(prescriptionAdvice -> mapPrescriptionAdviceDto(prescriptionAdvice))
+            .collect(Collectors.toList());
   }
 
   public static PrescriptionAdviceDto mapPrescriptionAdviceDto(PrescriptionAdvice prescriptionAdvice) {
     return PrescriptionAdviceDto.builder()
-      .id(prescriptionAdvice.getId())
-      .prescriptionId(prescriptionAdvice.getPrescriptionId())
-      .prescriptionNcId(prescriptionAdvice.getPrescriptionNcId())
-      .admissionId(prescriptionAdvice.getAdmissionId())
-      .userInput(prescriptionAdvice.getUserInput())
-      .opdLookupDetailId(prescriptionAdvice.getOpdLookupDetailId())
-      .opdLookupDetailName(prescriptionAdvice.getOpdLookupDetailName())
-      .opdLookupDetailNcId(prescriptionAdvice.getOpdLookupDetailNcId())
-      .opdLookupDetailNcId(prescriptionAdvice.getOpdLookupDetailNcId())
-      .createdDate(prescriptionAdvice.getCreatedDate())
-      .lastModifiedDate(prescriptionAdvice.getLastModifiedDate())
-      .build();
+            .id(prescriptionAdvice.getId())
+            .prescriptionId(prescriptionAdvice.getPrescriptionId())
+            .prescriptionNcId(prescriptionAdvice.getPrescriptionNcId())
+            .admissionId(prescriptionAdvice.getAdmissionId())
+            .patientId(prescriptionAdvice.getPatientId())
+            .patientRegId(prescriptionAdvice.getPatientRegId())
+            .userInput(prescriptionAdvice.getUserInput())
+            .opdLookupDetailId(prescriptionAdvice.getOpdLookupDetailId())
+            .opdLookupDetailName(prescriptionAdvice.getOpdLookupDetailName())
+            .opdLookupDetailNcId(prescriptionAdvice.getOpdLookupDetailNcId())
+            .opdLookupDetailNcId(prescriptionAdvice.getOpdLookupDetailNcId())
+            .createdDate(prescriptionAdvice.getCreatedDate())
+            .lastModifiedDate(prescriptionAdvice.getLastModifiedDate())
+            .build();
   }
 }

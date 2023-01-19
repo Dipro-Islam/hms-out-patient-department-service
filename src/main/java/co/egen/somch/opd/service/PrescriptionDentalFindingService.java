@@ -38,6 +38,8 @@ public class PrescriptionDentalFindingService {
             prescriptionDentalFinding.setPrescription(prescription);
             prescriptionDentalFinding.setPrescriptionId(prescription.getId());
             prescriptionDentalFinding.setPrescriptionNcId(prescription.getPrescriptionNcId());
+            prescriptionDentalFinding.setPatientId(prescription.getPatientId());
+            prescriptionDentalFinding.setPatientRegId(prescription.getPatientRegId());
             prescriptionDentalFinding.setEnabled(true);
             PrescriptionDentalFinding prescriptionDentalFindingFromDb =prescriptionDentalFindingRepository.save(prescriptionDentalFinding);
             prescriptionDentalFindingDetailService.savePrescriptionDentalFindingDetail(prescriptionDentalFindingFromDb,e.getPrescriptionDentalFindingDetailDtoList());

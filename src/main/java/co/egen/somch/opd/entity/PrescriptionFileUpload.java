@@ -37,4 +37,10 @@ public class PrescriptionFileUpload extends Auditable {
 
   @Column(name = "prescription_nc_id")
   private String prescriptionNcId;
+
+  @Column(name = "patient_id")
+  private String patientId;
+
+  @Column(name = "patient_reg_id")
+  private String patientRegId;
 }

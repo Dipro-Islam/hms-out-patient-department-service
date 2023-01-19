@@ -14,26 +14,27 @@ public class PrescriptionPastHistoryTransform {
   public static List<PrescriptionPastHistory> mapPrescriptionPastHistoryList(Prescription prescription, List<PrescriptionPastHistoryDto> prescriptionPastHistoryDtoList) {
 
     return prescriptionPastHistoryDtoList.stream()
-      .map(pastHistoryDto -> mapPrescriptionPastHistory(prescription, pastHistoryDto))
-      .collect(Collectors.toList());
+            .map(pastHistoryDto -> mapPrescriptionPastHistory(prescription, pastHistoryDto))
+            .collect(Collectors.toList());
   }
 
   public static PrescriptionPastHistory mapPrescriptionPastHistory(Prescription prescription, PrescriptionPastHistoryDto prescriptionPastHistoryDto) {
     PrescriptionPastHistory prescriptionPastHistory = PrescriptionPastHistory.builder()
-      .id(prescriptionPastHistoryDto.getId())
-      .userInput(prescriptionPastHistoryDto.getUserInput())
-      .opdLookupDetailId(prescriptionPastHistoryDto.getOpdLookupDetailId())
-      .opdLookupDetailName(prescriptionPastHistoryDto.getOpdLookupDetailName())
-      .opdLookupDetailNcId(prescriptionPastHistoryDto.getOpdLookupDetailNcId())
-      .prescriptionId(prescription.getId())
-      .prescription(prescription)
-      .prescriptionNcId(prescription.getPrescriptionNcId())
-      .admissionId(prescriptionPastHistoryDto.getAdmissionId())
-
-      .duration(prescriptionPastHistoryDto.getDuration())
-      .durationUnitId(prescriptionPastHistoryDto.getDurationUnitId())
-      .durationUnitName(prescriptionPastHistoryDto.getDurationUnitName())
-      .build();
+            .id(prescriptionPastHistoryDto.getId())
+            .userInput(prescriptionPastHistoryDto.getUserInput())
+            .opdLookupDetailId(prescriptionPastHistoryDto.getOpdLookupDetailId())
+            .opdLookupDetailName(prescriptionPastHistoryDto.getOpdLookupDetailName())
+            .opdLookupDetailNcId(prescriptionPastHistoryDto.getOpdLookupDetailNcId())
+            .prescriptionId(prescription.getId())
+            .prescription(prescription)
+            .prescriptionNcId(prescription.getPrescriptionNcId())
+            .admissionId(prescriptionPastHistoryDto.getAdmissionId())
+            .patientId(prescription.getPatientId())
+            .patientRegId(prescription.getPatientRegId())
+            .duration(prescriptionPastHistoryDto.getDuration())
+            .durationUnitId(prescriptionPastHistoryDto.getDurationUnitId())
+            .durationUnitName(prescriptionPastHistoryDto.getDurationUnitName())
+            .build();
     if (Objects.nonNull(prescriptionPastHistoryDto.getEnabled()) && prescriptionPastHistoryDto.getEnabled() == false) {
       prescriptionPastHistory.setEnabled(false);
     }
@@ -42,8 +43,8 @@ public class PrescriptionPastHistoryTransform {
 
   public static List<PrescriptionPastHistoryDto> mapPrescriptionPastHistoryDtoList(List<PrescriptionPastHistory> prescriptionPastHistoryList) {
     return prescriptionPastHistoryList.stream()
-      .map(prescriptionPastHistory -> mapPrescriptionPastHistoryDto(prescriptionPastHistory))
-      .collect(Collectors.toList());
+            .map(prescriptionPastHistory -> mapPrescriptionPastHistoryDto(prescriptionPastHistory))
+            .collect(Collectors.toList());
   }
 
   public static PrescriptionPastHistoryDto mapPrescriptionPastHistoryDto(PrescriptionPastHistory pastHistory) {
