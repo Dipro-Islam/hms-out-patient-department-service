@@ -32,6 +32,8 @@ public class PrescriptionEyeService {
     if (Objects.nonNull(prescription) && Objects.nonNull(prescriptionEyeDto)) {
       PrescriptionEye prescriptionEye = mapPrescriptionEye(prescriptionEyeDto);
       prescriptionEye.setPrescription(prescription);
+      prescriptionEye.setPatientId(prescription.getPatientId());
+      prescriptionEye.setPatientRegId(prescription.getPatientRegId());
       prescriptionEyeRepository.save(prescriptionEye);
     }
   }
