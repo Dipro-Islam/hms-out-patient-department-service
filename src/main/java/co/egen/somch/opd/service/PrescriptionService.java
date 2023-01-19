@@ -16,6 +16,7 @@ import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionSortKey;
 import co.egen.somch.opd.service.predicate.PrescriptionPredicateService;
 import co.egen.somch.opd.service.transform.PrescriptionTransform;
+import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -34,6 +35,7 @@ import javax.persistence.EntityManager;
 import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Objects;
@@ -224,10 +226,20 @@ public class PrescriptionService {
     final QAppointment qAppointment = QAppointment.appointment;
     final QTicket qTicket= QTicket.ticket;
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
+
+    BooleanBuilder bb = new BooleanBuilder();
+    if (!StringUtils.isEmpty(searchDto.getId())) {
+      bb.and(qPrescription.id.eq(searchDto.getId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getAppointmentId())) {
+      bb.and(qPrescription.appointmentId.eq(searchDto.getAppointmentId()));
+    }
+    bb.and(qPrescription.enabled.eq(true));
+
     var prescription = query.from(qPrescription)
       .leftJoin(qPrescription.appointment, qAppointment).fetchJoin()
       .leftJoin(qAppointment.ticket, qTicket).fetchJoin()
-      .where(qPrescription.id.in(searchDto.getId()).and(qPrescription.enabled))
+      .where(bb)
       .orderBy(qPrescription.prescriptionDate.desc())
       .fetchFirst();
 
