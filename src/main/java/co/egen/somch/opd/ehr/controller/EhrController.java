@@ -26,10 +26,20 @@ public class EhrController {
   private final EhrService ehrService;
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<EhrResponseDto>> searchPrescriptionData(@RequestBody EhrSearchDto searchDto) {
     try {
       return responseFactory.getResponse(ehrService.searchPrescriptionData(searchDto));
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in getting ehr info {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @PostMapping("/search/by-patient")
+  public ResponseEntity<ApiResponse<EhrResponseDto>> searchPrescriptionDataByPatient(@RequestBody EhrSearchDto searchDto) {
+    try {
+      return responseFactory.getResponse(ehrService.searchPrescriptionDataByPatient(searchDto));
     } catch (Exception e) {
       e.printStackTrace();
       log.error("Error in getting ehr info {}", e.getMessage());
