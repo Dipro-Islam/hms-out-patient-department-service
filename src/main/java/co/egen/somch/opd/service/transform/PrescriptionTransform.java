@@ -454,10 +454,10 @@ public class PrescriptionTransform {
     return prescriptionDto;
   }
 
-  public static Prescription mapPrescriptionWithTreatment(PrescriptionDto prescriptionDto) {
+/*  public static Prescription mapPrescriptionWithTreatment(PrescriptionDto prescriptionDto) {
     var prescription = new Prescription();
     BeanUtils.copyProperties(prescriptionDto,prescription);
     prescription.setPrescriptionTreatmentList((toPrescriptionTreatmentList(prescriptionDto.getPrescriptionTreatmentDtoList())));
     return prescription;
-  }
+  }*/
 }

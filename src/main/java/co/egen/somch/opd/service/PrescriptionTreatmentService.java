@@ -46,18 +46,13 @@ public class PrescriptionTreatmentService {
 
             }
         }
-        //todo : where to set PatientRegId
-        var prescriptionTreatmentList = PrescriptionTreatmentTransform.toPrescriptionTreatmentList(prescriptionTreatmentDtoList);
-        var prescriptionTreatmentWithPrescriptionList = prescriptionTreatmentList.parallelStream()
-                .map(pt -> pt
-                        .setPrescription(prescription)
-                        .setPatientRegId(prescription.getPatientRegId()))
-                .collect(Collectors.toList());
-        prescriptionTreatmentRepository.saveAll(prescriptionTreatmentWithPrescriptionList);
+        var prescriptionTreatmentList = PrescriptionTreatmentTransform
+                .toPrescriptionTreatmentList(prescription,prescriptionTreatmentDtoList);
+        prescriptionTreatmentRepository.saveAll(prescriptionTreatmentList);
     }
 
 
-    public List<PrescriptionTreatmentDto> saveList(List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList) {
+    /*public List<PrescriptionTreatmentDto> saveList(List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList) {
 
         var prescriptionTreatmentList =
                 PrescriptionTreatmentTransform.toPrescriptionTreatmentList(prescriptionTreatmentDtoList);
@@ -67,7 +62,7 @@ public class PrescriptionTreatmentService {
         // delete un matched then  all treatment from db by precription id
 
         return PrescriptionTreatmentTransform.toPrescriptionTreatmentDtoList(prescriptionTreatmentRepository.saveAll(prescriptionTreatmentList));
-    }
+    }*/
 
 
     public Page<PrescriptionTreatmentDto> search(PrescriptionTreatmentSearchDto prescriptionTreatmentSearchDto) {
