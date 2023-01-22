@@ -149,6 +149,7 @@ public class TicketService {
     invoiceDto.setInvoiceDetailDtoList(
       List.of(new InvoiceDetailDto()
         .setRate(ticketPrice)
+        .setGivenDiscount(BigDecimal.ZERO)
         .setCollection(ticketPrice)
         .setLatestCollection(ticketPrice)
         .setItemQuantity(1)
