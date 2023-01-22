@@ -71,7 +71,7 @@ public class PrescriptionTreatmentTransform {
     return prescriptionTreatmentDto;
   }
 
-  public static PrescriptionTreatment toPrescriptionTreatment(PrescriptionTreatmentDto prescriptionTreatmentDto) {
+  public static PrescriptionTreatment toPrescriptionTreatment(Prescription prescription,PrescriptionTreatmentDto prescriptionTreatmentDto) {
 
     PrescriptionTreatment prescriptionTreatment = PrescriptionTreatment.builder()
       .id(prescriptionTreatmentDto.getId())
@@ -79,12 +79,13 @@ public class PrescriptionTreatmentTransform {
       .multiMedicationRefId(prescriptionTreatmentDto.getMultiMedicationRefId())
       .multiDoseRefId(prescriptionTreatmentDto.getMultiDoseRefId())
 
-      .prescriptionId(prescriptionTreatmentDto.getPrescriptionId())
-      .prescriptionNcId(prescriptionTreatmentDto.getPrescriptionNcId())
-      .prescribedById(prescriptionTreatmentDto.getPrescribedById())
-      .prescribedByName(prescriptionTreatmentDto.getPrescribedByName())
-      .patientId(prescriptionTreatmentDto.getPatientId())
-      .patientRegId(prescriptionTreatmentDto.getPatientRegId())
+      .prescription(new Prescription().setId(prescription.getId()))
+      //.prescriptionId(prescription.getId())
+      .prescriptionNcId(prescription.getPrescriptionNcId())
+      .prescribedById(prescription.getPrescribedById())
+      .prescribedByName(prescription.getPrescribedByName())
+      .patientId(prescription.getPatientId())
+      .patientRegId(prescription.getPatientRegId())
       .admissionId(prescriptionTreatmentDto.getAdmissionId())
       .packTypeEnumKey(prescriptionTreatmentDto.getPackTypeEnumKey())
       .packTypeEnumValue(prescriptionTreatmentDto.getPackTypeEnumValue())
@@ -131,8 +132,8 @@ public class PrescriptionTreatmentTransform {
             .collect(Collectors.toList());
   }
 
-  public static List<PrescriptionTreatment> toPrescriptionTreatmentList(List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList) {
-    return prescriptionTreatmentDtoList.parallelStream().map(PrescriptionTreatmentTransform::toPrescriptionTreatment).collect(Collectors.toList());
+  public static List<PrescriptionTreatment> toPrescriptionTreatmentList(Prescription prescription,List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList) {
+    return prescriptionTreatmentDtoList.parallelStream().map(e-> toPrescriptionTreatment(prescription,e)).collect(Collectors.toList());
   }
 
   public static MedicineDeliveryDetailDto toMedicineDeliveryDetailDto(Prescription prescription,PrescriptionTreatmentDto prescriptionTreatmentDto){

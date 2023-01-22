@@ -27,13 +27,13 @@ public class PrescriptionTreatmentController extends BadRequestHandler {
   private final ApiResponseEntityFactory responseFactory;
   private final PrescriptionTreatmentService prescriptionTreatmentService;
 
-  @PostMapping()
+  /*@PostMapping()
   public ResponseEntity<ApiResponse<List<PrescriptionTreatmentDto>>> save(
     @RequestBody List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList) {
 
         return responseFactory.getResponse(prescriptionTreatmentService.saveList( prescriptionTreatmentDtoList));
 
-  }
+  }*/
 
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<PrescriptionTreatmentDto>>> search(
