@@ -148,6 +148,7 @@ public class TicketService {
     invoiceDto.setBloodGroupName(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupName());
     invoiceDto.setInvoiceDetailDtoList(
       List.of(new InvoiceDetailDto()
+        .setRate(ticketPrice)
         .setCollection(ticketPrice)
         .setLatestCollection(ticketPrice)
         .setItemQuantity(1)
