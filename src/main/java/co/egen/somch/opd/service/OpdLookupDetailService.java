@@ -130,6 +130,7 @@ public class OpdLookupDetailService {
     return new PageImpl<>(lookupDetailDtoList);
   }
 
+  //todo remove
   private List<OpdLookupDetail> getOpdLookupDetailListStartWithSearchParam(OpdLookupDetailSearchDto lookupDetailSearchDto, List<OpdLookupDetail> lookupDetailList) {
     var startsWithStream = lookupDetailList.stream().filter(lookupDetail -> lookupDetail.getName().startsWith(lookupDetailSearchDto.getSearchTerm()));
     var notStartsWithStream = lookupDetailList.stream().filter(lookupDetail -> !lookupDetail.getName().startsWith(lookupDetailSearchDto.getSearchTerm()));

@@ -94,6 +94,7 @@ public class PrescriptionService {
 
     this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionFromDb,prescriptionDto);
 
+    // todo if prescriptionTreatment is empty then ...
     var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb, prescriptionDto);
     pharmacySupport.saveMedicineDelivery(medicineDeliveryDto);
 
@@ -138,13 +139,12 @@ public class PrescriptionService {
     mapPrescription(prescriptionFromDb1, prescriptionDto);
     var prescriptionFromDb2 = prescriptionRepository.save(prescriptionFromDb1);
     updatePrescriptionComposition(prescriptionFromDb2, prescriptionDto);
-    //todo if already referred then can not update prescription
     this.referredAppointmentInfoService.updateReferredAppointmentInfo(prescriptionFromDb2, prescriptionDto);
+
+    var appointment= appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
 
     var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb2, prescriptionDto);
     pharmacySupport.updateMedicineDelivery(medicineDeliveryDto);
-
-    var appointment=appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
 
     return mapPrescriptionDto(prescriptionFromDb2);
   }
