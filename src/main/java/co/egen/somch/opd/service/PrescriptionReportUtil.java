@@ -1,5 +1,6 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.opd_service.PrescriptionDentalFindingDetailDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionEyeDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionVitalDto;
@@ -608,9 +609,11 @@ public class PrescriptionReportUtil {
         return prescriptionDto.getPrescriptionDentalFindingDtoList().stream()
                 .map(prescriptionDentalFindingDto -> {
                     PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
-                    prescriptionLabelReportDto.setText(prescriptionDentalFindingDto.getTeethName()
-                            + " " + prescriptionDentalFindingDto.getOtherFinding()
-                            + " " + prescriptionDentalFindingDto.getOtherFindingFlag());
+                    prescriptionLabelReportDto.setText(prescriptionDentalFindingDto.getTeethName() + ": ");
+                    for (PrescriptionDentalFindingDetailDto prescriptionDentalFindingDetailDto : prescriptionDentalFindingDto.getPrescriptionDentalFindingDetailDtoList()) {
+                        prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText() + prescriptionDentalFindingDetailDto.getOpdLookupDetailName() + ", ");
+                    }
+                    prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText().substring(0, prescriptionLabelReportDto.getText().length() - 2));
                     return prescriptionLabelReportDto;
                 }).collect(Collectors.toList());
     }
