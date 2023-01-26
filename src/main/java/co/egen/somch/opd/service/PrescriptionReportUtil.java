@@ -277,8 +277,8 @@ public class PrescriptionReportUtil {
                     if (Objects.nonNull(prescriptionTreatmentDto.getDurationUnitName())) {
                         dose = dose + prescriptionTreatmentDto.getDurationUnitName() + "] ";
                     }
-                    if (Objects.nonNull(prescriptionTreatmentDto.getDoseQuantity())) {
-                        dose = dose + "Qty " + prescriptionTreatmentDto.getDoseQuantity();
+                    if (Objects.nonNull(prescriptionTreatmentDto.getTotalMedicine())) {
+                        dose = dose + "Qty " + prescriptionTreatmentDto.getTotalMedicine().intValue();
                     }
                     if (Objects.nonNull(prescriptionTreatmentDto.getContinueIndicator()) && prescriptionTreatmentDto.getContinueIndicator()) {
                         dose = dose + " Continue";
