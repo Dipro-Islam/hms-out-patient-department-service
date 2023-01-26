@@ -35,35 +35,19 @@ public class PrescriptionTreatmentService {
 
     public void savePrescriptionTreatment(Prescription prescription, List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList) {
         for (PrescriptionTreatmentDto prescriptionTreatmentDto : prescriptionTreatmentDtoList) {
-            if (prescriptionTreatmentDto.getMedicationTypeKey().equals(SINGLE_MEDICATION_SINGLE_DOSE)) {
-                prescriptionTreatmentDto.setGivenTotalMedicine(0.0);
-                prescriptionTreatmentDto.setReplaceMedicineId(null);
-                prescriptionTreatmentDto.setReplaceMedicineName(null);
-                prescriptionTreatmentDto.setGivenTotalMedicineForReplace(0.0);
+            prescriptionTreatmentDto.setGivenTotalMedicine(0.0);
+            prescriptionTreatmentDto.setReplaceMedicineId(null);
+            prescriptionTreatmentDto.setReplaceMedicineName(null);
+            prescriptionTreatmentDto.setGivenTotalMedicineForReplace(0.0);
+            /*if (prescriptionTreatmentDto.getMedicationTypeKey().equals(SINGLE_MEDICATION_SINGLE_DOSE)) {
             } else if (prescriptionTreatmentDtoList.equals(MULTI_MEDICATION_SINGLE_DOSE)) {
-
             } else if (prescriptionTreatmentDtoList.equals(SINGLE_MEDICATION_MULTI_DOSE)) {
-
-            }
+            }*/
         }
         var prescriptionTreatmentList = PrescriptionTreatmentTransform
                 .toPrescriptionTreatmentList(prescription,prescriptionTreatmentDtoList);
         prescriptionTreatmentRepository.saveAll(prescriptionTreatmentList);
     }
-
-
-    /*public List<PrescriptionTreatmentDto> saveList(List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList) {
-
-        var prescriptionTreatmentList =
-                PrescriptionTreatmentTransform.toPrescriptionTreatmentList(prescriptionTreatmentDtoList);
-
-        //List<String> idList = ObjectUtil.getIdList(prescriptionTreatmentList);
-        // get all treatment from db by precription id
-        // delete un matched then  all treatment from db by precription id
-
-        return PrescriptionTreatmentTransform.toPrescriptionTreatmentDtoList(prescriptionTreatmentRepository.saveAll(prescriptionTreatmentList));
-    }*/
-
 
     public Page<PrescriptionTreatmentDto> search(PrescriptionTreatmentSearchDto prescriptionTreatmentSearchDto) {
 
