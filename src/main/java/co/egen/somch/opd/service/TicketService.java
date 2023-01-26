@@ -123,10 +123,20 @@ public class TicketService {
     if (ticket.getTicketType().equals(TicketType.OPD_GENERAL)) {
       ticketPrice = BigDecimal.valueOf(10);
       invoiceCreationSource = InvoiceCreationSource.TICKET_OPD_GENERAL;
-    } else if (ticket.getTicketType().equals(TicketType.OPD_FREE)) {
+    }
+    else if (ticket.getTicketType().equals(TicketType.OPD_FREE)) {
       ticketPrice = BigDecimal.valueOf(0);
       invoiceCreationSource = InvoiceCreationSource.TICKET_OPD_PRIVILEGE;
-    } else {
+    }
+    else if (ticket.getTicketType().equals(TicketType.EMERGENCY_GENERAL)) {
+      ticketPrice = BigDecimal.valueOf(0);
+      invoiceCreationSource = InvoiceCreationSource.TICKET_EMERGENCY_GENERAL;
+    }
+    else if (ticket.getTicketType().equals(TicketType.EMERGENCY_FREE)) {
+      ticketPrice = BigDecimal.valueOf(0);
+      invoiceCreationSource = InvoiceCreationSource.TICKET_EMERGENCY_PRIVILEGE;
+    }
+    else {
       throw new RuntimeException("unknown invoice source");
     }
     invoiceDto.setInvoiceCreationSource(invoiceCreationSource);
