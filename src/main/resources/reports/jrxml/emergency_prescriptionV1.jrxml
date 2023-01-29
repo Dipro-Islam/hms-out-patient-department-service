@@ -1187,6 +1187,48 @@
 					</jr:table>
 				</componentElement>
 				<componentElement>
+					<reportElement positionType="Float" x="0" y="191" width="180" height="10" isRemoveLineWhenBlank="true" uuid="28b98192-972f-440d-b937-6201ac24178b">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 8_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 8_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table 8_TD"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.components.autoresize.proportional" value="true"/>
+						<printWhenExpression><![CDATA[$P{historyList}!=null]]></printWhenExpression>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
+						<datasetRun subDataset="Dataset1" uuid="e9bfcfda-fb84-420e-8297-f27d812f5e8f">
+							<dataSourceExpression><![CDATA[$P{historyList}]]></dataSourceExpression>
+						</datasetRun>
+						<jr:column width="180" uuid="462fd984-2863-4fcc-ae74-b08372306a01">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+							<jr:tableHeader style="Table 8_TH" height="10">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<staticText>
+									<reportElement x="0" y="0" width="180" height="10" uuid="8fccf2ec-384d-4161-877d-adecf51e5155"/>
+									<textElement verticalAlignment="Middle">
+										<font size="8" isBold="true"/>
+									</textElement>
+									<text><![CDATA[History]]></text>
+								</staticText>
+							</jr:tableHeader>
+							<jr:detailCell style="Table 8_TD" height="10">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<textField textAdjust="StretchHeight">
+									<reportElement x="0" y="0" width="180" height="10" uuid="a18c7689-3cab-4447-8d02-f65d1418b108">
+										<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+									</reportElement>
+									<textElement verticalAlignment="Middle">
+										<font size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA["• "+$F{text}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+				<componentElement>
 					<reportElement positionType="Float" x="0" y="201" width="180" height="10" isRemoveLineWhenBlank="true" uuid="0e9a331f-86ac-4381-93a3-93bbc458e07e">
 						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 8_TH"/>
@@ -1403,48 +1445,6 @@
 					</reportElement>
 				</line>
 			</frame>
-			<componentElement>
-				<reportElement positionType="Float" x="1" y="191" width="180" height="10" isRemoveLineWhenBlank="true" uuid="28b98192-972f-440d-b937-6201ac24178b">
-					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
-					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 8_TH"/>
-					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 8_CH"/>
-					<property name="com.jaspersoft.studio.table.style.detail" value="Table 8_TD"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.components.autoresize.proportional" value="true"/>
-					<printWhenExpression><![CDATA[$P{historyList}!=null]]></printWhenExpression>
-				</reportElement>
-				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
-					<datasetRun subDataset="Dataset1" uuid="e9bfcfda-fb84-420e-8297-f27d812f5e8f">
-						<dataSourceExpression><![CDATA[$P{historyList}]]></dataSourceExpression>
-					</datasetRun>
-					<jr:column width="180" uuid="462fd984-2863-4fcc-ae74-b08372306a01">
-						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
-						<jr:tableHeader style="Table 8_TH" height="10">
-							<property name="com.jaspersoft.studio.unit.height" value="px"/>
-							<staticText>
-								<reportElement x="0" y="0" width="180" height="10" uuid="8fccf2ec-384d-4161-877d-adecf51e5155"/>
-								<textElement verticalAlignment="Middle">
-									<font size="8" isBold="true"/>
-								</textElement>
-								<text><![CDATA[History]]></text>
-							</staticText>
-						</jr:tableHeader>
-						<jr:detailCell style="Table 8_TD" height="10">
-							<property name="com.jaspersoft.studio.unit.height" value="px"/>
-							<textField textAdjust="StretchHeight">
-								<reportElement x="0" y="0" width="180" height="10" uuid="a18c7689-3cab-4447-8d02-f65d1418b108">
-									<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-								</reportElement>
-								<textElement verticalAlignment="Middle">
-									<font size="8"/>
-								</textElement>
-								<textFieldExpression><![CDATA["• "+$F{text}]]></textFieldExpression>
-							</textField>
-						</jr:detailCell>
-					</jr:column>
-				</jr:table>
-			</componentElement>
 		</band>
 	</detail>
 	<columnFooter>

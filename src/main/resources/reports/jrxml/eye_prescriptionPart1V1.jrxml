@@ -473,6 +473,7 @@
 	<parameter name="leftOcularExaminationList" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="rightOcularExaminationList" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="historyList" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="ocularExaminationRemarksList" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<queryString language="SQL">
 		<![CDATA[select * from address]]>
 	</queryString>
@@ -788,10 +789,10 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="262">
+		<band height="270">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<frame>
-				<reportElement positionType="Float" mode="Transparent" x="1" y="0" width="180" height="262" uuid="40dea321-1773-45bd-a6fc-8a743b9eb785">
+				<reportElement positionType="Float" mode="Transparent" x="1" y="0" width="180" height="270" uuid="40dea321-1773-45bd-a6fc-8a743b9eb785">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -1232,7 +1233,7 @@
 					</jr:table>
 				</componentElement>
 				<componentElement>
-					<reportElement positionType="Float" x="0" y="232" width="180" height="10" isRemoveLineWhenBlank="true" uuid="52b0b8c0-119e-4fb1-a303-f6af9def1158">
+					<reportElement positionType="Float" x="0" y="241" width="180" height="10" isRemoveLineWhenBlank="true" uuid="52b0b8c0-119e-4fb1-a303-f6af9def1158">
 						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 8_TH"/>
 						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 8_CH"/>
@@ -1274,7 +1275,7 @@
 					</jr:table>
 				</componentElement>
 				<componentElement>
-					<reportElement positionType="Float" x="0" y="242" width="180" height="10" isRemoveLineWhenBlank="true" uuid="4c8f8e43-1f98-4395-bf12-f1373fcfcf63">
+					<reportElement positionType="Float" x="0" y="251" width="180" height="10" isRemoveLineWhenBlank="true" uuid="4c8f8e43-1f98-4395-bf12-f1373fcfcf63">
 						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 8_TH"/>
 						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 8_CH"/>
@@ -1415,7 +1416,7 @@
 					<textFieldExpression><![CDATA["<b>Police Case Reason:</b> "+$P{policeCaseReason}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement positionType="Float" x="0" y="252" width="180" height="10" isRemoveLineWhenBlank="true" uuid="9236842b-aea7-49d4-abdc-dc110b7bc2e5">
+					<reportElement positionType="Float" x="0" y="261" width="180" height="10" isRemoveLineWhenBlank="true" uuid="9236842b-aea7-49d4-abdc-dc110b7bc2e5">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<printWhenExpression><![CDATA[$P{followupDate}!=null]]></printWhenExpression>
@@ -1540,6 +1541,48 @@
 								<property name="com.jaspersoft.studio.unit.height" value="px"/>
 								<textField textAdjust="StretchHeight">
 									<reportElement x="0" y="0" width="180" height="10" uuid="7df6b2bf-c618-4784-803f-ff35e55af5f4">
+										<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+									</reportElement>
+									<textElement verticalAlignment="Middle">
+										<font size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA["• "+$F{text}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+				<componentElement>
+					<reportElement positionType="Float" x="0" y="231" width="180" height="10" isRemoveLineWhenBlank="true" uuid="6361b3be-bd5a-481d-b3cd-30ffc5359f99">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 8_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 8_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table 8_TD"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.components.autoresize.proportional" value="true"/>
+						<printWhenExpression><![CDATA[$P{ocularExaminationRemarksList}!=null]]></printWhenExpression>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
+						<datasetRun subDataset="Dataset1" uuid="aaf53dc3-ba8d-4e2e-aef4-eef9dc8289cc">
+							<dataSourceExpression><![CDATA[$P{ocularExaminationRemarksList}]]></dataSourceExpression>
+						</datasetRun>
+						<jr:column width="180" uuid="761957ee-0d8c-4582-bd30-244d413b919a">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+							<jr:tableHeader style="Table 8_TH" height="10">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<staticText>
+									<reportElement x="0" y="0" width="180" height="10" uuid="6d3e3e88-9100-43d0-9596-4f55527336b8"/>
+									<textElement verticalAlignment="Middle">
+										<font size="8" isBold="true"/>
+									</textElement>
+									<text><![CDATA[Remarks]]></text>
+								</staticText>
+							</jr:tableHeader>
+							<jr:detailCell style="Table 8_TD" height="10">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<textField textAdjust="StretchHeight">
+									<reportElement x="0" y="0" width="180" height="10" uuid="b88f1c46-d4c1-4896-91e3-02fa64d44cdf">
 										<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 									</reportElement>
 									<textElement verticalAlignment="Middle">

@@ -1250,7 +1250,7 @@
 									<textElement verticalAlignment="Middle">
 										<font size="8" isBold="true"/>
 									</textElement>
-									<text><![CDATA[Therap]]></text>
+									<text><![CDATA[Therapy]]></text>
 								</staticText>
 							</jr:tableHeader>
 							<jr:detailCell style="Table 8_TD" height="10">
@@ -1260,7 +1260,7 @@
 										<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 									</reportElement>
 									<textElement verticalAlignment="Middle">
-										<font size="8"/>
+										<font fontName="Kalpurush" size="8"/>
 									</textElement>
 									<textFieldExpression><![CDATA["• "+$F{text}]]></textFieldExpression>
 								</textField>

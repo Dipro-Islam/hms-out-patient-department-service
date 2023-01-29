@@ -169,6 +169,7 @@ public class PrescriptionDentalReportService {
         params.put("historyList", new JRBeanCollectionDataSource(putHistoryListValue(prescriptionDto)));
         params.put("medicinesList", new JRBeanCollectionDataSource(putMedicineListValue(prescriptionDto)));
         params.put("dentalFindingsList", new JRBeanCollectionDataSource(putDentalFindingsListValue(prescriptionDto)));
+        params.put("otherDentalFindingsList", new JRBeanCollectionDataSource(putOtherDentalFindingsListValue(prescriptionDto)));
 
         params.put("dentalTreatmentPlanAndExecutionList", new JRBeanCollectionDataSource(putDentalTreatmentPlanAndExecutionListValue(prescriptionDto)));
 
