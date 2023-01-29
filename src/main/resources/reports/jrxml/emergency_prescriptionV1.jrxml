@@ -1368,8 +1368,8 @@
 							<jr:detailCell style="Table 4_TD" height="10">
 								<textField>
 									<reportElement x="0" y="0" width="16" height="10" uuid="326ffb79-756c-45aa-b4a1-5f8d6ac751ab"/>
-									<textElement textAlignment="Right" verticalAlignment="Top">
-										<font size="8" isBold="true"/>
+									<textElement textAlignment="Right" verticalAlignment="Bottom">
+										<font size="7" isBold="true"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$V{serialNo}+". "]]></textFieldExpression>
 								</textField>
@@ -1381,8 +1381,8 @@
 								<property name="com.jaspersoft.studio.unit.height" value="px"/>
 								<textField textAdjust="StretchHeight">
 									<reportElement x="0" y="0" width="177" height="10" uuid="ff479f37-1e1e-422c-8f70-39fa73f337c8"/>
-									<textElement verticalAlignment="Bottom" markup="html">
-										<font size="8"/>
+									<textElement verticalAlignment="Top" markup="html">
+										<font fontName="Kalpurush" size="8"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$F{label}+ "<br><small>" +$F{text}+"</small>"]]></textFieldExpression>
 								</textField>
