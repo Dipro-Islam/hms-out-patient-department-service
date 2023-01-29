@@ -101,6 +101,7 @@ public class PrescriptionEyeReportService {
 
         params.put("rightOcularExaminationList", new JRBeanCollectionDataSource(putRightOcularExaminationList(prescriptionDto.getPrescriptionEyeDto())));
         params.put("leftOcularExaminationList", new JRBeanCollectionDataSource(putLeftOcularExaminationList(prescriptionDto.getPrescriptionEyeDto())));
+        params.put("ocularExaminationRemarksList", new JRBeanCollectionDataSource(getOcularExaminationRemarksList(prescriptionDto.getPrescriptionEyeDto())));
 
         params.put("ocularSpectacleUseHistory", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getOcularSpectacleUseHistory() : null);
         params.put("ocularEyeExam", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getOcularEyeExam() : null);

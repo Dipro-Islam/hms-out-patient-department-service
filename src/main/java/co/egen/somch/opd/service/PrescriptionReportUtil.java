@@ -375,7 +375,8 @@ public class PrescriptionReportUtil {
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalVisualFieldName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("Visual Field", prescriptionEyeDto.getRightOphthalVisualFieldName()))
+                    .text(checkValueIsNull("Visual Field", prescriptionEyeDto.getRightOphthalVisualFieldName())
+                        + checkValueIsNull("", prescriptionEyeDto.getRightOphthalVisualFieldValueName()) )
                     .build();
             rightOpDtoList.add(rightDto);
         }
@@ -467,7 +468,8 @@ public class PrescriptionReportUtil {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
                     .text(checkValueIsNull("Direct Ophthalmoscopy", prescriptionEyeDto.getRightOphthalmoscopyName())
                             + checkValueIsNull("", prescriptionEyeDto.getRightOphthalmoscopyValue1Name())
-                            + checkValueIsNull("", prescriptionEyeDto.getRightOphthalmoscopyValue2Name()))
+                            + checkValueIsNull("", prescriptionEyeDto.getRightOphthalmoscopyValue2Name())
+                            + checkValueIsNull("", prescriptionEyeDto.getRightOphthalmoscopyValue3Name()))
                     .build();
             if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalmoscopyValue1Other())) {
                 rightDto.setText(rightDto.getText() + checkValueIsNull(" Other", prescriptionEyeDto.getRightOphthalmoscopyValue1Other()));
@@ -503,7 +505,8 @@ public class PrescriptionReportUtil {
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalVisualFieldName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("Visual Field", prescriptionEyeDto.getLeftOphthalVisualFieldName()))
+                    .text(checkValueIsNull("Visual Field", prescriptionEyeDto.getLeftOphthalVisualFieldName())
+                        + checkValueIsNull("", prescriptionEyeDto.getLeftOphthalVisualFieldValueName()))
                     .build();
             leftOpDtoList.add(rightDto);
         }
@@ -591,7 +594,8 @@ public class PrescriptionReportUtil {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
                     .text(checkValueIsNull("Direct Ophthalmoscopy", prescriptionEyeDto.getLeftOphthalmoscopyName())
                             + checkValueIsNull("", prescriptionEyeDto.getLeftOphthalmoscopyValue1Name())
-                            + checkValueIsNull("", prescriptionEyeDto.getLeftOphthalmoscopyValue2Name()))
+                            + checkValueIsNull("", prescriptionEyeDto.getLeftOphthalmoscopyValue2Name())
+                            + checkValueIsNull("", prescriptionEyeDto.getLeftOphthalmoscopyValue3Name()))
                     .build();
             if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalmoscopyValue1Other())) {
                 rightDto.setText(rightDto.getText() + checkValueIsNull(" Other", prescriptionEyeDto.getLeftOphthalmoscopyValue1Other()));
@@ -606,11 +610,13 @@ public class PrescriptionReportUtil {
     if (Objects.isNull(prescriptionDto.getPrescriptionDentalFindingDtoList()))
       return false;
     return prescriptionDto.getPrescriptionDentalFindingDtoList().stream()
+        .filter(dto-> StringUtils.isNotEmpty(dto.getTeethNcId()))
         .filter(dto -> dto.getTeethNcId().trim().equals(teethNcId.trim())).findFirst().isPresent();
   }
 
     public static List<PrescriptionLabelReportDto> putDentalFindingsListValue(PrescriptionDto prescriptionDto) {
         return prescriptionDto.getPrescriptionDentalFindingDtoList().stream()
+            .filter(itm-> StringUtils.isNotEmpty(itm.getTeethNcId()))
                 .map(prescriptionDentalFindingDto -> {
                     PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
                     prescriptionLabelReportDto.setText(prescriptionDentalFindingDto.getTeethName() + ": ");
@@ -621,6 +627,16 @@ public class PrescriptionReportUtil {
                     return prescriptionLabelReportDto;
                 }).collect(Collectors.toList());
     }
+
+  public static List<PrescriptionLabelReportDto> putOtherDentalFindingsListValue(PrescriptionDto prescriptionDto) {
+    return prescriptionDto.getPrescriptionDentalFindingDtoList().stream()
+        .filter(itm-> Objects.nonNull(itm.getOtherFindingFlag()) && itm.getOtherFindingFlag())
+        .map(prescriptionDentalFindingDto -> {
+          PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
+          prescriptionLabelReportDto.setText(prescriptionDentalFindingDto.getOtherFinding());
+          return prescriptionLabelReportDto;
+        }).collect(Collectors.toList());
+  }
 
     public static List<PrescriptionDentalTreatmentPlanReportDto> putDentalTreatmentPlanAndExecutionListValue(PrescriptionDto prescriptionDto) {
         return prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList().stream().map(
@@ -686,78 +702,133 @@ public class PrescriptionReportUtil {
         List<PrescriptionLabelReportDto> rightOpDtoList = new ArrayList<>();
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularVaUaName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("VA (UA)", prescriptionEyeDto.getRightOcularVaUaName())
-                            + checkValueIsNull("Retina", prescriptionEyeDto.getRightOcularRetinaName()))
+                    .text(checkValueIsNull("VA (UA)", prescriptionEyeDto.getRightOcularVaUaName()))
                     .build();
             rightOpDtoList.add(rightDto);
+        }
+        if(StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularRetinaName())) {
+          PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+              .text(checkValueIsNull("Retina", prescriptionEyeDto.getRightOcularRetinaName()))
+              .build();
+          rightOpDtoList.add(rightDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularVaPhName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("VA (PH)", prescriptionEyeDto.getRightOcularVaPhName())
-                            + checkValueIsNull("Vitreous", prescriptionEyeDto.getRightOcularVitreousName()))
+                    .text(checkValueIsNull("VA (PH)", prescriptionEyeDto.getRightOcularVaPhName()))
                     .build();
             rightOpDtoList.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularVitreousName())) {
+          PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+              .text(checkValueIsNull("Vitreous", prescriptionEyeDto.getRightOcularVitreousName()))
+              .build();
+          rightOpDtoList.add(rightDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularVaGlassName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("VA (Glass)", prescriptionEyeDto.getRightOcularVaGlassName())
-                            + checkValueIsNull("Ocular Motility", prescriptionEyeDto.getRightOcularMotilityName()))
+                    .text(checkValueIsNull("VA (Glass)", prescriptionEyeDto.getRightOcularVaGlassName()))
                     .build();
             rightOpDtoList.add(rightDto);
         }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularMotilityName())) {
+          PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+              .text(checkValueIsNull("Ocular Motility", prescriptionEyeDto.getRightOcularMotilityName()))
+              .build();
+          rightOpDtoList.add(rightDto);
+        }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularEyelidName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("Eye Lid", prescriptionEyeDto.getRightOcularEyelidName())
-                            + checkValueIsNull("IOP", prescriptionEyeDto.getRightOcularIopName()))
+                    .text(checkValueIsNull("Eye Lid", prescriptionEyeDto.getRightOcularEyelidName()))
+                    .build();
+            rightOpDtoList.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularIopName())) {
+            PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("IOP", prescriptionEyeDto.getRightOcularIopName()))
                     .build();
             rightOpDtoList.add(rightDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularEyelashName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("EyeLash", prescriptionEyeDto.getRightOcularEyelashName())
-                            + checkValueIsNull("Sclera", prescriptionEyeDto.getRightOcularScleraName()))
+                    .text(checkValueIsNull("EyeLash", prescriptionEyeDto.getRightOcularEyelashName()))
+                    .build();
+            rightOpDtoList.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularScleraName())) {
+            PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("Sclera", prescriptionEyeDto.getRightOcularScleraName()))
                     .build();
             rightOpDtoList.add(rightDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularCorneaName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("Cornea", prescriptionEyeDto.getRightOcularCorneaName())
-                            + checkValueIsNull("Choroid", prescriptionEyeDto.getRightOcularChoroidName()))
+                    .text(checkValueIsNull("Cornea", prescriptionEyeDto.getRightOcularCorneaName()))
+                    .build();
+            rightOpDtoList.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularChoroidName())) {
+            PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("Choroid", prescriptionEyeDto.getRightOcularChoroidName()))
                     .build();
             rightOpDtoList.add(rightDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularConjuctivaFornicesName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("Conjuctiva Fornices", prescriptionEyeDto.getRightOcularConjuctivaFornicesName())
-                            + checkValueIsNull("Optic Nerve", prescriptionEyeDto.getRightOcularOpticNerveName()))
+                    .text(checkValueIsNull("Conjuctiva Fornices", prescriptionEyeDto.getRightOcularConjuctivaFornicesName()))
+                    .build();
+            rightOpDtoList.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularOpticNerveName())) {
+            PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("Optic Nerve", prescriptionEyeDto.getRightOcularOpticNerveName()))
                     .build();
             rightOpDtoList.add(rightDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularAcName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("A/C", prescriptionEyeDto.getRightOcularAcName())
-                            + checkValueIsNull("C:D", prescriptionEyeDto.getRightOcularCdName()))
+                    .text(checkValueIsNull("A/C", prescriptionEyeDto.getRightOcularAcName()))
+                    .build();
+            rightOpDtoList.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularCdName())) {
+            PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("C:D", prescriptionEyeDto.getRightOcularCdName()))
                     .build();
             rightOpDtoList.add(rightDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularPupilName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("Pupil", prescriptionEyeDto.getRightOcularPupilName())
-                            + checkValueIsNull("Anterior Segment", prescriptionEyeDto.getRightOcularAnteriorSegmentName()))
+                    .text(checkValueIsNull("Pupil", prescriptionEyeDto.getRightOcularPupilName()))
+                    .build();
+            rightOpDtoList.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularAnteriorSegmentName())) {
+            PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("Anterior Segment", prescriptionEyeDto.getRightOcularAnteriorSegmentName()))
                     .build();
             rightOpDtoList.add(rightDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularIrisName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("Iris", prescriptionEyeDto.getRightOcularIrisName())
-                            + checkValueIsNull("Posterior Segment", prescriptionEyeDto.getRightOcularPosteriorSegmentName()))
+                    .text(checkValueIsNull("Iris", prescriptionEyeDto.getRightOcularIrisName()))
+                    .build();
+            rightOpDtoList.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularPosteriorSegmentName())) {
+            PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("Posterior Segment", prescriptionEyeDto.getRightOcularPosteriorSegmentName()))
                     .build();
             rightOpDtoList.add(rightDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularLensName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("Lens", prescriptionEyeDto.getRightOcularLensName())
-                            + checkValueIsNull("N5", prescriptionEyeDto.getRightOcularN5Name()))
+                    .text(checkValueIsNull("Lens", prescriptionEyeDto.getRightOcularLensName()))
+                    .build();
+            rightOpDtoList.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularN5Name())) {
+            PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("N5", prescriptionEyeDto.getRightOcularN5Name()))
                     .build();
             rightOpDtoList.add(rightDto);
         }
@@ -771,81 +842,158 @@ public class PrescriptionReportUtil {
         List<PrescriptionLabelReportDto> leftOpDtoList = new ArrayList<>();
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularVaUaName())) {
             PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("VA (UA)", prescriptionEyeDto.getLeftOcularVaUaName())
-                            + checkValueIsNull("Retina", prescriptionEyeDto.getLeftOcularRetinaName()))
+                    .text(checkValueIsNull("VA (UA)", prescriptionEyeDto.getLeftOcularVaUaName()))
+                    .build();
+            leftOpDtoList.add(leftDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularRetinaName())) {
+            PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("Retina", prescriptionEyeDto.getLeftOcularRetinaName()))
                     .build();
             leftOpDtoList.add(leftDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularVaPhName())) {
             PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("VA (PH)", prescriptionEyeDto.getLeftOcularVaPhName())
-                            + checkValueIsNull("Vitreous", prescriptionEyeDto.getLeftOcularVitreousName()))
+                    .text(checkValueIsNull("VA (PH)", prescriptionEyeDto.getLeftOcularVaPhName()))
+                    .build();
+            leftOpDtoList.add(leftDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularVitreousName())) {
+            PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("Vitreous", prescriptionEyeDto.getLeftOcularVitreousName()))
                     .build();
             leftOpDtoList.add(leftDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularVaGlassName())) {
             PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("VA (Glass)", prescriptionEyeDto.getLeftOcularVaGlassName())
-                            + checkValueIsNull("Ocular Motility", prescriptionEyeDto.getLeftOcularMotilityName()))
+                    .text(checkValueIsNull("VA (Glass)", prescriptionEyeDto.getLeftOcularVaGlassName()))
+                    .build();
+            leftOpDtoList.add(leftDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularMotilityName())) {
+            PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("Ocular Motility", prescriptionEyeDto.getLeftOcularMotilityName()))
                     .build();
             leftOpDtoList.add(leftDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularEyelidName())) {
             PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("Eye Lid", prescriptionEyeDto.getLeftOcularEyelidName())
-                            + checkValueIsNull("IOP", prescriptionEyeDto.getLeftOcularIopName()))
+                    .text(checkValueIsNull("Eye Lid", prescriptionEyeDto.getLeftOcularEyelidName()))
+                    .build();
+            leftOpDtoList.add(leftDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularIopName())) {
+            PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("IOP", prescriptionEyeDto.getLeftOcularIopName()))
                     .build();
             leftOpDtoList.add(leftDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularEyelashName())) {
             PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("EyeLash", prescriptionEyeDto.getLeftOcularEyelashName())
-                            + checkValueIsNull("Sclera", prescriptionEyeDto.getLeftOcularScleraName()))
+                    .text(checkValueIsNull("EyeLash", prescriptionEyeDto.getLeftOcularEyelashName()))
+                    .build();
+            leftOpDtoList.add(leftDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularScleraName())) {
+            PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("Sclera", prescriptionEyeDto.getLeftOcularScleraName()))
                     .build();
             leftOpDtoList.add(leftDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularCorneaName())) {
             PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("Cornea", prescriptionEyeDto.getLeftOcularCorneaName())
-                            + checkValueIsNull("Choroid", prescriptionEyeDto.getLeftOcularChoroidName()))
+                    .text(checkValueIsNull("Cornea", prescriptionEyeDto.getLeftOcularCorneaName()))
+                    .build();
+            leftOpDtoList.add(leftDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularChoroidName())) {
+            PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("Choroid", prescriptionEyeDto.getLeftOcularChoroidName()))
                     .build();
             leftOpDtoList.add(leftDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularConjuctivaFornicesName())) {
             PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("Conjuctiva Fornices", prescriptionEyeDto.getLeftOcularConjuctivaFornicesName())
-                            + checkValueIsNull("Optic Nerve", prescriptionEyeDto.getLeftOcularOpticNerveName()))
+                    .text(checkValueIsNull("Conjuctiva Fornices", prescriptionEyeDto.getLeftOcularConjuctivaFornicesName()))
+                    .build();
+            leftOpDtoList.add(leftDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularOpticNerveName())) {
+            PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("Optic Nerve", prescriptionEyeDto.getLeftOcularOpticNerveName()))
                     .build();
             leftOpDtoList.add(leftDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularAcName())) {
             PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("A/C", prescriptionEyeDto.getLeftOcularAcName())
-                            + checkValueIsNull("C:D", prescriptionEyeDto.getLeftOcularCdName()))
+                    .text(checkValueIsNull("A/C", prescriptionEyeDto.getLeftOcularAcName()))
+                    .build();
+            leftOpDtoList.add(leftDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularCdName())) {
+            PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("C:D", prescriptionEyeDto.getLeftOcularCdName()))
                     .build();
             leftOpDtoList.add(leftDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularPupilName())) {
             PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("Pupil", prescriptionEyeDto.getLeftOcularPupilName())
-                            + checkValueIsNull("Anterior Segment", prescriptionEyeDto.getLeftOcularAnteriorSegmentName()))
+                    .text(checkValueIsNull("Pupil", prescriptionEyeDto.getLeftOcularPupilName()))
+                    .build();
+            leftOpDtoList.add(leftDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularAnteriorSegmentName())) {
+            PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("Anterior Segment", prescriptionEyeDto.getLeftOcularAnteriorSegmentName()))
                     .build();
             leftOpDtoList.add(leftDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularIrisName())) {
             PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("Iris", prescriptionEyeDto.getLeftOcularIrisName())
-                            + checkValueIsNull("Posterior Segment", prescriptionEyeDto.getLeftOcularPosteriorSegmentName()))
+                    .text(checkValueIsNull("Iris", prescriptionEyeDto.getLeftOcularIrisName()))
                     .build();
             leftOpDtoList.add(leftDto);
         }
-        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularLensName())) {
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularPosteriorSegmentName())) {
             PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
-                    .text(checkValueIsNull("Lens", prescriptionEyeDto.getLeftOcularLensName())
-                            + checkValueIsNull("N5", prescriptionEyeDto.getLeftOcularN5Name()))
+                    .text(checkValueIsNull("Posterior Segment", prescriptionEyeDto.getLeftOcularPosteriorSegmentName()))
+                    .build();
+            leftOpDtoList.add(leftDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOcularN5Name())) {
+            PrescriptionLabelReportDto leftDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("N5", prescriptionEyeDto.getLeftOcularN5Name()))
                     .build();
             leftOpDtoList.add(leftDto);
         }
         return leftOpDtoList;
     }
+
+  public static List<PrescriptionLabelReportDto> getOcularExaminationRemarksList(PrescriptionEyeDto prescriptionEyeDto) {
+    if (Objects.isNull(prescriptionEyeDto)) {
+      return new ArrayList<>();
+    }
+    List<PrescriptionLabelReportDto> remarks = new ArrayList<>();
+
+    if (StringUtils.isNotEmpty(prescriptionEyeDto.getOcularSpectacleUseHistory())) {
+      PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+          .text(checkValueIsNull("History Of Spectacle Use", prescriptionEyeDto.getOcularSpectacleUseHistory()))
+          .build();
+      remarks.add(rightDto);
+    }
+    if (StringUtils.isNotEmpty(prescriptionEyeDto.getOcularEyeExam())) {
+      PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+          .text(checkValueIsNull("Eye Examination", prescriptionEyeDto.getOcularEyeExam()))
+          .build();
+      remarks.add(rightDto);
+    }
+    if (StringUtils.isNotEmpty(prescriptionEyeDto.getOcularRemarks())) {
+      PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+          .text(checkValueIsNull("Remarks", prescriptionEyeDto.getOcularRemarks()))
+          .build();
+      remarks.add(rightDto);
+    }
+
+    return remarks;
+  }
 }
