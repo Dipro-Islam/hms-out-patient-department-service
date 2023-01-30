@@ -37,33 +37,15 @@ public class PrescriptionController extends BadRequestHandler {
   @PostMapping()
   public ResponseEntity<ApiResponse<PrescriptionDto>> save(
           @Valid @RequestBody PrescriptionDto prescriptionDto) {
-    try {
       return responseFactory.saveResponse("prescription save success",
               prescriptionService.savePrescription(prescriptionDto));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in save prescription {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
   @PutMapping("/update")
   public ResponseEntity<ApiResponse<PrescriptionDto>> update(
           @Valid @RequestBody PrescriptionDto prescriptionDto) {
-    try {
       return responseFactory.updateResponse("Successfully Updated",
               prescriptionService.updatePrescription(prescriptionDto));
-    } catch (NotFoundException e) {
-      log.warn("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in updating prescription {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
   @DeleteMapping()
