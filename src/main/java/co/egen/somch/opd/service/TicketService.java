@@ -501,15 +501,15 @@ public class TicketService {
       }).flatMap(List::stream)
       .sorted(Comparator.comparing(TicketCollectionSummaryReportDto::getTicketDate))
       .collect(Collectors.toList());
-    //todo: need to integrate with jasper report by Mr. Tuhin
+
     InputStream reportFile = functionInputStream.apply("/reports/jrxml/ticket_collection_summary_report.jrxml");
     Map<String, Object> params = new HashMap<>();
-//    params.put("startDate", DateUtility.getStringFromDate(searchDto.getFromDate(), DATE_PATTERN));
-//    params.put("endDate", DateUtility.getStringFromDate(searchDto.getToDate(), DATE_PATTERN));
+
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
     params.put("fromDate", searchDto.getFromDate());
     params.put("toDate", searchDto.getToDate());
-    params.put("preparedBy", "Shaiful Islam");
+    params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
+
     JasperPrint jasperPrint = JasperFillManager
       .fillReport(JasperCompileManager.compileReport(reportFile), params,
         new JRBeanCollectionDataSource(ticketCollectionSummaryReportDtoList));

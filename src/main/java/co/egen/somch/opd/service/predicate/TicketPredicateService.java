@@ -100,6 +100,9 @@ public class TicketPredicateService {
     if (Objects.nonNull(searchDto.getBillType()) && searchDto.getBillType().equals(BillTypeEnum.PAID)) {
       builder.and(ticket.price.notIn(0.0D));
     }
+    if(StringUtils.isNotEmpty(searchDto.getCreatedBy())) {
+      builder.and(ticket.createdBy.eq(searchDto.getCreatedBy()));
+    }
     builder.and(ticket.enabled.eq(Boolean.TRUE));
     return builder;
   }
