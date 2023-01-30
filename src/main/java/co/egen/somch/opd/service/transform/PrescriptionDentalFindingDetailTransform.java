@@ -52,13 +52,18 @@ public class PrescriptionDentalFindingDetailTransform {
                 mapPrescriptionDentalFindingDetail(prescriptionDentalFinding, prescriptionDentalFindingDetailDto)).collect(Collectors.toList());
     }
 
-    public static PrescriptionDentalFindingDetail mapPrescriptionDentalFindingDetail(PrescriptionDentalFinding prescriptionDentalFinding, PrescriptionDentalFindingDetailDto prescriptionDentalFindingDetailDto) {
-        return PrescriptionDentalFindingDetail.builder()
+    public static PrescriptionDentalFindingDetail mapPrescriptionDentalFindingDetail(
+            PrescriptionDentalFinding prescriptionDentalFinding, PrescriptionDentalFindingDetailDto prescriptionDentalFindingDetailDto) {
+        var t=  PrescriptionDentalFindingDetail.builder()
+                .id(prescriptionDentalFindingDetailDto.getId())
                 .prescriptionDentalFindingId(prescriptionDentalFinding.getId())
                 .prescriptionDentalFinding(prescriptionDentalFinding)
                 .opdLookupDetailId(prescriptionDentalFindingDetailDto.getOpdLookupDetailId())
                 .opdLookupDetailName(prescriptionDentalFindingDetailDto.getOpdLookupDetailName())
+                .userInput(prescriptionDentalFindingDetailDto.getUserInput())
                 .build();
+        t.setEnabled(prescriptionDentalFindingDetailDto.getEnabled());
+        return t;
     }
 
     public static List<PrescriptionDentalFindingDetailDto> mapPrescriptionDentalFindingDetailDtoList(List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailList) {
@@ -74,6 +79,7 @@ public class PrescriptionDentalFindingDetailTransform {
                 .enabled(prescriptionDentalFindingDetail.getEnabled())
                 .createdDate(prescriptionDentalFindingDetail.getCreatedDate())
                 .lastModifiedDate(prescriptionDentalFindingDetail.getLastModifiedDate())
+                .enabled(prescriptionDentalFindingDetail.getEnabled())
                 .build();
     }
 }
