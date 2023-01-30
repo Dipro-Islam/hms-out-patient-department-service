@@ -73,9 +73,7 @@ public class PrescriptionTreatmentService {
     }
 
     public List<PrescriptionTreatmentDto> prescriptionTreatmentDtoListByPrescriptionId(String prescriptionId) {
-
         List<PrescriptionTreatment> prescriptionTreatmentList = getPrescriptionTreatmentList(prescriptionId);
-
         if (!CollectionUtils.isEmpty(prescriptionTreatmentList)) {
             return toPrescriptionTreatmentDtoList(prescriptionTreatmentList);
         }
