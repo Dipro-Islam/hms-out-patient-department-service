@@ -357,15 +357,15 @@ public class AppointmentReportService {
       });
     });
 
-    //todo: need to integrate with jasper report
+
     InputStream reportFile = function.apply("/reports/jrxml/ticket_collection_detail_report.jrxml");
 
     Map<String, Object> params = new HashMap<>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
     params.put("fromDate", searchDto.getFromDate());
     params.put("toDate", searchDto.getToDate());
-//    params.put("startDate", DateUtility.getStringFromDate(searchDto.getFromDate(), DATE_PATTERN));
-//    params.put("endDate", DateUtility.getStringFromDate(searchDto.getToDate(), DATE_PATTERN));
+    params.put("billType", Objects.nonNull(searchDto.getBillType()) ? searchDto.getBillType().getValue(): "All");
+    params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
 
         JasperPrint jasperPrint = JasperFillManager
         .fillReport(JasperCompileManager.compileReport(reportFile), params,
