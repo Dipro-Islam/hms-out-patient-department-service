@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <fontFamilies>
+    <fontFamily name="Nikosh">
+        <normal><![CDATA[reports/fonts/nikosh/Nikosh.ttf]]></normal>
+        <bold><![CDATA[reports/fonts/nikosh/Nikosh.ttf]]></bold>
+        <italic><![CDATA[reports/fonts/nikosh/Nikosh.ttf]]></italic>
+        <bolditalic><![CDATA[reports/fonts/nikosh/Nikosh.ttf]]></bolditalic>
+        <pdfEmbedded><![CDATA[true]]></pdfEmbedded>
+        <pdfEncoding><![CDATA[Identity-H]]></pdfEncoding>
+        <exportFonts/>
+    </fontFamily>
     <fontFamily name="Kalpurush">
         <normal><![CDATA[reports/fonts/kalpurush/kalpurush.ttf]]></normal>
         <bold><![CDATA[reports/fonts/kalpurush/kalpurush.ttf]]></bold>
