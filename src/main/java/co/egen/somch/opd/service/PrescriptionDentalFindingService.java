@@ -46,22 +46,36 @@ public class PrescriptionDentalFindingService {
         });
 
     }
-
-    public void updatePrescriptionDentalFinding(Prescription prescription, List<PrescriptionDentalFindingDto> prescriptionDentalFindingDtoList) {
+/*    public void updatePrescriptionDentalFinding(Prescription prescription, List<PrescriptionDentalFindingDto> prescriptionDentalFindingDtoList) {
         if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionDentalFindingDtoList)) {
             List<PrescriptionDentalFinding> prescriptionDentalFindingList = prescriptionDentalFindingDtoList.stream()
                     .map(prescriptionDentalFindingDto -> mapPrescriptionDentalFinding(prescription, prescriptionDentalFindingDto))
                     .collect(Collectors.toList());
             prescriptionDentalFindingRepository.saveAll(prescriptionDentalFindingList);
         }
+    }*/
+    public void updatePrescriptionDentalFinding(Prescription prescription, List<PrescriptionDentalFindingDto> prescriptionDentalFindingDtoList) {
+        if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionDentalFindingDtoList)) {
+            prescriptionDentalFindingDtoList.forEach(e->{
+                PrescriptionDentalFinding prescriptionDentalFinding =PrescriptionDentalFindingTransform.toPrescriptionDentalFinding(e);
+                prescriptionDentalFinding.setPrescription(prescription);
+                prescriptionDentalFinding.setPrescriptionId(prescription.getId());
+                prescriptionDentalFinding.setPrescriptionNcId(prescription.getPrescriptionNcId());
+                prescriptionDentalFinding.setPatientId(prescription.getPatientId());
+                prescriptionDentalFinding.setPatientRegId(prescription.getPatientRegId());
+                PrescriptionDentalFinding prescriptionDentalFindingFromDb = prescriptionDentalFindingRepository.save(prescriptionDentalFinding);
+                prescriptionDentalFindingDetailService.updatePrescriptionDentalFindingDetail(
+                        prescriptionDentalFindingFromDb,e.getPrescriptionDentalFindingDetailDtoList());
+            });
+        }
     }
 
     public List<PrescriptionDentalFindingDto> prescriptionDentalFindingDtoListByPrescriptionId(String prescriptionId) {
-        final QPrescriptionDentalFinding pdcf = QPrescriptionDentalFinding.prescriptionDentalFinding;
+        final QPrescriptionDentalFinding qPrescriptionDentalFinding = QPrescriptionDentalFinding.prescriptionDentalFinding;
         final JPAQuery<PrescriptionDentalFinding> query = new JPAQuery<>(entityManager);
-        var prescriptionDentalFindingList = query.from(pdcf)
-                .where(pdcf.enabled.eq(true)
-                        .and(pdcf.prescriptionId.eq(prescriptionId)))
+        var prescriptionDentalFindingList = query.from(qPrescriptionDentalFinding)
+                .where(qPrescriptionDentalFinding.enabled.eq(true)
+                        .and(qPrescriptionDentalFinding.prescriptionId.eq(prescriptionId)))
                 .fetch();
 
         if (!CollectionUtils.isEmpty(prescriptionDentalFindingList)) {

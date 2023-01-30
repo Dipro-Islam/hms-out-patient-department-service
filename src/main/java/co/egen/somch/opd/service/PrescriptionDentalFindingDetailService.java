@@ -2,10 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDentalFindingDetailDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDentalFindingDto;
-import co.egen.somch.opd.entity.PrescriptionDentalFinding;
-import co.egen.somch.opd.entity.PrescriptionDentalFindingDetail;
-import co.egen.somch.opd.entity.QPrescriptionDentalFinding;
-import co.egen.somch.opd.entity.QPrescriptionDentalFindingDetail;
+import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.PrescriptionDentalFindingDetailRepository;
 import co.egen.somch.opd.service.transform.PrescriptionDentalFindingDetailTransform;
 import co.egen.somch.opd.service.transform.PrescriptionDentalFindingTransform;
@@ -13,6 +10,7 @@ import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import org.hibernate.annotations.QueryHints;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
 import javax.transaction.Transactional;
@@ -21,7 +19,9 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.opd.service.transform.PrescriptionDentalFindingDetailTransform.mapPrescriptionDentalFindingDetail;
 import static co.egen.somch.opd.service.transform.PrescriptionDentalFindingDetailTransform.mapPrescriptionDentalFindingDetailList;
+import static co.egen.somch.opd.service.transform.PrescriptionDentalFindingTransform.mapPrescriptionDentalFinding;
 
 @Service
 @AllArgsConstructor
@@ -46,6 +46,16 @@ public class PrescriptionDentalFindingDetailService {
                 prescriptionDentalFindingDetailRepository.save(e);
             }
         });
+    }
+
+    public void updatePrescriptionDentalFindingDetail(PrescriptionDentalFinding prescriptionDentalFindingFromDb,
+                                                        List<PrescriptionDentalFindingDetailDto> prescriptionDentalFindingDetailDtoList) {
+        if (Objects.nonNull(prescriptionDentalFindingFromDb) && !CollectionUtils.isEmpty(prescriptionDentalFindingDetailDtoList)) {
+            List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailList = prescriptionDentalFindingDetailDtoList.parallelStream()
+                    .map(e -> mapPrescriptionDentalFindingDetail(prescriptionDentalFindingFromDb, e))
+                    .collect(Collectors.toList());
+            prescriptionDentalFindingDetailRepository.saveAll(prescriptionDentalFindingDetailList);
+        }
     }
 
     public List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailListByPrescriptionDentalFindingId(String id) {

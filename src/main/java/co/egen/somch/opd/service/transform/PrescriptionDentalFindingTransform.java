@@ -59,9 +59,8 @@ public class PrescriptionDentalFindingTransform {
                 .teethName(prescriptionDentalFindingDto.getTeethName())
                 .teethNcId(prescriptionDentalFindingDto.getTeethNcId())
                 .build();
-        if (Objects.nonNull(prescriptionDentalFindingDto.getEnabled()) && prescriptionDentalFindingDto.getEnabled() == false) {
-            prescriptionDentalFinding.setEnabled(false);
-        }
+            prescriptionDentalFinding.setEnabled(prescriptionDentalFindingDto.getEnabled());
+
         return prescriptionDentalFinding;
     }
 
@@ -84,6 +83,7 @@ public class PrescriptionDentalFindingTransform {
                 .teethNcId(prescriptionDentalFinding.getTeethNcId())
                 .createdDate(prescriptionDentalFinding.getCreatedDate())
                 .lastModifiedDate(prescriptionDentalFinding.getLastModifiedDate())
+                .enabled(prescriptionDentalFinding.getEnabled())
                 .build();
     }
 }
