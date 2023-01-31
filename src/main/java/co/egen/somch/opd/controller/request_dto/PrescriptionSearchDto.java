@@ -22,6 +22,7 @@ import co.egen.somch.common.dto.SearchDto;
 public class PrescriptionSearchDto extends SearchDto {
 
   private String id;
+  private List<String> idList;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
