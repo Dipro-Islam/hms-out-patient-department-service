@@ -109,13 +109,13 @@ public class AppointmentReportController {
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_PDF);
             headers.setContentDispositionFormData("filename", fileName);
-            appointmentReportService.printEmergencyDepartmentPatientAppointmentDetailReport(searchDto);
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                .body(null);
+                .body(appointmentReportService.printEmergencyDepartmentPatientAppointmentDetailReport(searchDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
         } catch (Exception e) {
+            e.printStackTrace();
             log.error("Error in AppointmentReportController:generateTicketAppointmentSummaryReport {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
