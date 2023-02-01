@@ -16,6 +16,7 @@ public class OpdLookupDetailSearchDto extends SearchDto {
   private String name;
   private String searchTerm;
   private List<OpdLookupEnum> lookupEnumKeyList;
+  private OpdLookupEnum opdLookupEnumKey;
   private String opdLookupDetailNcId;
   private Boolean enabled;
 
