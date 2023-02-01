@@ -1,6 +1,8 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.OpdLookupDetailDto;
+import co.egen.somch.common.exception.UserInformException;
+import co.egen.somch.common.utill.ObjectUtil;
 import co.egen.somch.opd.controller.request_dto.OpdLookupDetailSearchDto;
 import co.egen.somch.opd.controller.response_dto.OpdLookupDetailByLookupEnumResponse;
 import co.egen.somch.opd.entity.OpdLookupDetail;
@@ -21,6 +23,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
+import org.springframework.util.ObjectUtils;
 
 import javax.persistence.EntityManager;
 import java.util.List;
@@ -40,9 +43,19 @@ public class OpdLookupDetailService {
 
   public OpdLookupDetailDto save(OpdLookupDetailDto opdLookupDetailDto) {
     // todo can not save lookup detail of some lookup enum (type enum), those value will be entered using db script
-    OpdLookupDetail lookupDetail = OpdLookupDetailTransformService.mapLookupDetail(new OpdLookupDetail(), opdLookupDetailDto);
-    OpdLookupDetail savedLookupDetail = lookupDetailRepository.save(lookupDetail);
-    return OpdLookupDetailTransformService.mapLookupDetailDto(savedLookupDetail, new OpdLookupDetailDto());
+    final QOpdLookupDetail qOpdLookupDetail = QOpdLookupDetail.opdLookupDetail;
+    final JPAQuery<OpdLookupDetail> query = new JPAQuery<>(entityManager);
+    OpdLookupDetail existingOpdLookupDetail = query.from(qOpdLookupDetail)
+            .where(qOpdLookupDetail.name.equalsIgnoreCase(opdLookupDetailDto.getName()))
+            .fetchFirst();
+
+    if(ObjectUtils.isEmpty(existingOpdLookupDetail)) {
+      OpdLookupDetail lookupDetail = OpdLookupDetailTransformService.mapLookupDetail(new OpdLookupDetail(), opdLookupDetailDto);
+      OpdLookupDetail savedLookupDetail = lookupDetailRepository.save(lookupDetail);
+      return OpdLookupDetailTransformService.mapLookupDetailDto(savedLookupDetail, new OpdLookupDetailDto());
+    }else {
+      throw new UserInformException(String.format("OpdLookup name already exist"));
+    }
   }
 
   public OpdLookupDetailDto update(String id, OpdLookupDetailDto lookupDetailDto) {
