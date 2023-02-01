@@ -2,6 +2,7 @@ package co.egen.somch.opd.service.predicate;
 
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.entity.QAppointment;
+import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.entity.QTicket;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
@@ -10,25 +11,26 @@ import java.util.Objects;
 
 public class AppointmentPredicateReportService {
 
-    private static final QAppointment appointment = QAppointment.appointment;
-    private static final QTicket ticket = QTicket.ticket;
+    private static final QAppointment qAppointment = QAppointment.appointment;
+    private static final QPrescription qPrescription = QPrescription.prescription;
+    private static final QTicket qTicket = QTicket.ticket;
 
     public static Predicate getAppointmentPredicate(AppointmentSearchDto searchDto) {
 
         BooleanBuilder builder = new BooleanBuilder();
         if (Objects.nonNull(searchDto.getStartDate()) && Objects.nonNull(searchDto.getEndDate())) {
-            builder.and(appointment.appointmentDate.between(searchDto.getStartDate(), searchDto.getEndDate()));
+            builder.and(qAppointment.appointmentDate.between(searchDto.getStartDate(), searchDto.getEndDate()));
         }
         if (Objects.nonNull(searchDto.getDepartmentId())) {
-            builder.and(appointment.departmentId.eq(searchDto.getDepartmentId()));
+            builder.and(qAppointment.departmentId.eq(searchDto.getDepartmentId()));
         }
         if (Objects.nonNull(searchDto.getRoomId())) {
-            builder.and(appointment.roomId.eq(searchDto.getRoomId()));
+            builder.and(qAppointment.roomId.eq(searchDto.getRoomId()));
         }
         if (Objects.nonNull(searchDto.getDoctorId())) {
-            builder.and(appointment.doctorId.eq(searchDto.getDoctorId()));
+            builder.and(qAppointment.doctorId.eq(searchDto.getDoctorId()));
         }
-        builder.and(appointment.enabled.eq(Boolean.TRUE));
+        builder.and(qAppointment.enabled.eq(Boolean.TRUE));
         return builder;
     }
 
@@ -36,9 +38,49 @@ public class AppointmentPredicateReportService {
     public static Predicate getTicketPredicate(AppointmentSearchDto searchDto) {
         BooleanBuilder builder = new BooleanBuilder();
         if (Objects.nonNull(searchDto.getStartDate()) && Objects.nonNull(searchDto.getEndDate())) {
-            builder.and(ticket.ticketDate.between(searchDto.getStartDate(), searchDto.getEndDate()));
+            builder.and(qTicket.ticketDate.between(searchDto.getStartDate(), searchDto.getEndDate()));
         }
-        builder.and(ticket.enabled.eq(Boolean.TRUE));
+        builder.and(qTicket.enabled.eq(Boolean.TRUE));
+        return builder;
+    }
+
+    public static Predicate emergencyDepartmentPatientAppointmentDetailReportPredicate(AppointmentSearchDto searchDto) {
+
+        BooleanBuilder builder = new BooleanBuilder();
+
+        if (Objects.nonNull(searchDto.getStartDate()) && Objects.nonNull(searchDto.getEndDate())) {
+            builder.and(qAppointment.appointmentDate.between(searchDto.getStartDate(), searchDto.getEndDate()));
+        }
+        if (Objects.nonNull(searchDto.getDepartmentId())) {
+            builder.and(qAppointment.departmentId.eq(searchDto.getDepartmentId()));
+        }
+        if (Objects.nonNull(searchDto.getRoomId())) {
+            builder.and(qAppointment.roomId.eq(searchDto.getRoomId()));
+        }
+        if (Objects.nonNull(searchDto.getDoctorId())) {
+            builder.and(qPrescription.createdBy.eq(searchDto.getDoctorId()));
+        }
+        builder.and(qAppointment.enabled.eq(Boolean.TRUE));
+        return builder;
+    }
+
+    public static Predicate emergencyDepartmentPatientAppointmentSummaryReportPredicate(AppointmentSearchDto searchDto) {
+
+        BooleanBuilder builder = new BooleanBuilder();
+
+        if (Objects.nonNull(searchDto.getStartDate()) && Objects.nonNull(searchDto.getEndDate())) {
+            builder.and(qAppointment.appointmentDate.between(searchDto.getStartDate(), searchDto.getEndDate()));
+        }
+        if (Objects.nonNull(searchDto.getDepartmentId())) {
+            builder.and(qAppointment.departmentId.eq(searchDto.getDepartmentId()));
+        }
+        if (Objects.nonNull(searchDto.getRoomId())) {
+            builder.and(qAppointment.roomId.eq(searchDto.getRoomId()));
+        }
+        if (Objects.nonNull(searchDto.getDoctorId())) {
+            builder.and(qPrescription.createdBy.eq(searchDto.getDoctorId()));
+        }
+        builder.and(qAppointment.enabled.eq(Boolean.TRUE));
         return builder;
     }
 
