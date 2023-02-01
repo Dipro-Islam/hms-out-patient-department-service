@@ -21,15 +21,19 @@ public class OpdLookupDetailPredicateService {
     BooleanBuilder builder = new BooleanBuilder();
     if (!StringUtils.isEmpty(opdLookupDetailSearchDto.getSearchTerm())) {
       builder.or(qLookupDetail.name.containsIgnoreCase(searchTerm));
-      builder.or(qLookupDetail.opdLookupEnumValue.containsIgnoreCase(searchTerm));
+/*      builder.or(qLookupDetail.opdLookupEnumValue.containsIgnoreCase(searchTerm));
 
       boolean isValue = Arrays.stream(OpdLookupEnum.values()).anyMatch(t -> t.name().equals(searchTerm));
       if (isValue) {
         builder.or(qLookupDetail.opdLookupEnumKey.eq(OpdLookupEnum.valueOf(searchTerm)));
-      }
+      }*/
     }
     if (!StringUtils.isEmpty(opdLookupDetailSearchDto.getOpdLookupDetailNcId())) {
       builder.and(qLookupDetail.opdLookupDetailNcId.eq(opdLookupDetailSearchDto.getOpdLookupDetailNcId()));
+    }
+
+    if (Objects.nonNull(opdLookupDetailSearchDto.getOpdLookupEnumKey())) {
+      builder.and(qLookupDetail.opdLookupEnumKey.eq(opdLookupDetailSearchDto.getOpdLookupEnumKey()));
     }
 
     if (Objects.nonNull(opdLookupDetailSearchDto.getEnabled())) {
