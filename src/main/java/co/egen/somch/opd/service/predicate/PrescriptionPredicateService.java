@@ -99,8 +99,23 @@ public class PrescriptionPredicateService {
     if (!CollectionUtils.isEmpty(searchDto.getRoomIdList())) {
       builder.and(prescription.roomId.in(searchDto.getRoomIdList()));
     }
+    if (StringUtils.isNotEmpty(searchDto.getMedicoLegalId())) {
+      builder.and(prescription.medicoLegalId.eq(searchDto.getMedicoLegalId()));
+    }
+    if (!CollectionUtils.isEmpty(searchDto.getMedicoLegalIdList())) {
+      builder.and(prescription.medicoLegalId.in(searchDto.getMedicoLegalIdList()));
+    }
+    if (StringUtils.isNotEmpty(searchDto.getClinicalId())) {
+      builder.and(prescription.clinicalId.eq(searchDto.getClinicalId()));
+    }
+    if (!CollectionUtils.isEmpty(searchDto.getClinicalIdList())) {
+      builder.and(prescription.clinicalId.in(searchDto.getClinicalIdList()));
+    }
     if (Objects.nonNull(searchDto.getPrescriptionTypeKey())) {
       builder.and(prescription.prescriptionTypeKey.eq(searchDto.getPrescriptionTypeKey()));
+    }
+    if (Objects.nonNull(searchDto.getPoliceCaseFlag())) {
+      builder.and(prescription.policeCaseFlag.eq(searchDto.getPoliceCaseFlag()));
     }
     if (!StringUtils.isEmpty(searchDto.getPrescriptionTypeValue())) {
       builder.and(prescription.prescriptionTypeValue.likeIgnoreCase("%" + searchDto.getPrescriptionTypeValue().toLowerCase() + "%"));
@@ -123,6 +138,9 @@ public class PrescriptionPredicateService {
       LocalDateTime startOfDay = LocalDateTime.of(searchDto.getCreateDateFrom(), LocalTime.MIN);
       LocalDateTime endOfDay = LocalDateTime.of(searchDto.getCreateDateFrom(), LocalTime.MAX);
       builder.and(prescription.createdDate.between(startOfDay, endOfDay));
+    }
+    if(StringUtils.isNotEmpty(searchDto.getCreatedBy())) {
+      builder.and(prescription.createdBy.eq(searchDto.getCreatedBy()));
     }
 
     builder.and(prescription.enabled.eq(true));
