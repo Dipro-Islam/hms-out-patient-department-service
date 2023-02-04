@@ -13,11 +13,12 @@ public class PrescriptionReportDto {
 
   private LocalDate prescriptionDate;
   private String prescriptionFormattedDate;
-  private String emergencyType;
+  private String emergencyPatientType;
   private String medicoLegalId; //lookup
   private String medicoLegalName; //lookup
   private String clinicalId; //lookup
   private String clinicalName; //lookup
+  private String medicoLegalOrClinicalName;
   private String patientRegId;
   private String patientName;
   private String age;

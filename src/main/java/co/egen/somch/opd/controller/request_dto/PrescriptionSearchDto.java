@@ -61,6 +61,14 @@ public class PrescriptionSearchDto extends SearchDto {
   private List<String> roomIdList;
   private String roomName;
 
+  private String emergencyPatientType;
+
+  private String  medicoLegalId;
+  private List<String> medicoLegalIdList;
+
+  private String clinicalId;
+  private List<String> clinicalIdList;
+
   @Enumerated(EnumType.STRING)
   private PrescriptionType prescriptionTypeKey;
   private String prescriptionTypeValue;
@@ -69,8 +77,7 @@ public class PrescriptionSearchDto extends SearchDto {
   private List<PrescriptionType> prescriptionTypeKeyList;
   private List<String> prescriptionTypeValueList;
 
-
-
+  private Boolean policeCaseFlag;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
@@ -79,6 +86,8 @@ public class PrescriptionSearchDto extends SearchDto {
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate createDateTo;
+
+  private String createdBy;
 
   private Boolean enabled;
 }

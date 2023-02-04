@@ -27,6 +27,7 @@ public class PrescriptionQueryService {
 
     return new JPAQuery<Prescription>(entityManager).from(qPrescription)
         .where(predicate)
+        .orderBy(qPrescription.prescriptionDate.asc())
         .fetch();
   }
 
