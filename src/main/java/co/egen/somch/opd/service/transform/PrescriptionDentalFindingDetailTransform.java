@@ -80,6 +80,7 @@ public class PrescriptionDentalFindingDetailTransform {
                 .createdDate(prescriptionDentalFindingDetail.getCreatedDate())
                 .lastModifiedDate(prescriptionDentalFindingDetail.getLastModifiedDate())
                 .enabled(prescriptionDentalFindingDetail.getEnabled())
+                .userInput(prescriptionDentalFindingDetail.getUserInput())
                 .build();
     }
 }
