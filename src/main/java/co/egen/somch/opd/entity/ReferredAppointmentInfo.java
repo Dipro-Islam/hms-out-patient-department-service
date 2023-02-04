@@ -5,6 +5,8 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
+import org.hibernate.annotations.LazyToOne;
+import org.hibernate.annotations.LazyToOneOption;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
@@ -72,11 +74,8 @@ public class ReferredAppointmentInfo extends Auditable {
 
   @OneToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "prescription_id")
+  @LazyToOne(value = LazyToOneOption.PROXY)
   private Prescription prescription;
-
-//  @ManyToOne(fetch = FetchType.LAZY)
-//  @JoinColumn(name = "prescription_id")
-//  private Prescription prescription;
 
   @Column(name = "prescription_id", insertable = false, updatable = false)
   private String prescriptionId;

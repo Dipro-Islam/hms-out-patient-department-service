@@ -92,13 +92,13 @@ public class PrescriptionService {
 
     savePrescriptionComposition(prescriptionFromDb, prescriptionDto);
 
-    this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionFromDb,prescriptionDto);
+    this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionFromDb, prescriptionDto);
 
     // todo if prescriptionTreatment is empty then ...
     var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb, prescriptionDto);
     pharmacySupport.saveMedicineDelivery(medicineDeliveryDto);
 
-    var appointment=appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
+    var appointment = appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
     return mapPrescriptionDto(prescriptionFromDb);
   }
 
@@ -141,7 +141,7 @@ public class PrescriptionService {
     updatePrescriptionComposition(prescriptionFromDb2, prescriptionDto);
     this.referredAppointmentInfoService.updateReferredAppointmentInfo(prescriptionFromDb2, prescriptionDto);
 
-    var appointment= appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
+    var appointment = appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
 
     var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb2, prescriptionDto);
     pharmacySupport.updateMedicineDelivery(medicineDeliveryDto);
@@ -199,14 +199,14 @@ public class PrescriptionService {
 
     //todo: cannot see other prescription
     //if prescription id is present then no need to apply current employee id in predicate
-    if(Objects.isNull(searchDto.getId()) && Objects.nonNull(this.currentEmployeeProvider.getCurrentEmployee())){
+    if (Objects.isNull(searchDto.getId()) && Objects.nonNull(this.currentEmployeeProvider.getCurrentEmployee())) {
       searchDto.setPrescribedById(this.currentEmployeeProvider.getCurrentEmployee().getId());
     }
 
     Predicate predicate = getPrescriptionPredicate(searchDto);
     final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment qAppointment = QAppointment.appointment;
-    final QTicket qTicket= QTicket.ticket;
+    final QTicket qTicket = QTicket.ticket;
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
     var prescription = query.from(qPrescription)
       .leftJoin(qPrescription.appointment, qAppointment).fetchJoin()
@@ -215,7 +215,7 @@ public class PrescriptionService {
       .orderBy(qPrescription.prescriptionDate.desc())
       .fetchFirst();
 
-    if(Objects.isNull(prescription)){
+    if (Objects.isNull(prescription)) {
       throw new UserInformException("No prescription found");
     }
 
@@ -226,7 +226,7 @@ public class PrescriptionService {
     //todo check if patient have access to this prescription
     final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment qAppointment = QAppointment.appointment;
-    final QTicket qTicket= QTicket.ticket;
+    final QTicket qTicket = QTicket.ticket;
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
 
     BooleanBuilder bb = new BooleanBuilder();
@@ -245,7 +245,7 @@ public class PrescriptionService {
       .orderBy(qPrescription.prescriptionDate.desc())
       .fetchFirst();
 
-    if(Objects.isNull(prescription)){
+    if (Objects.isNull(prescription)) {
       throw new UserInformException("No prescription found");
     }
 
@@ -292,13 +292,11 @@ public class PrescriptionService {
   public Page<PrescriptionDto> searchPrescriptionPage(PrescriptionSearchDto searchDto) {
     Predicate predicate = getPrescriptionPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PrescriptionSortKey.sortKeyMap);
-
     final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment ap = new QAppointment("ap");
     final QTicket t = new QTicket("t");
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Prescription.class));
-
     var prescriptionList = querydsl.applySorting(pageable.getSort(), query)
       .from(qPrescription)
       .leftJoin(qPrescription.appointment, ap).fetchJoin()
@@ -307,48 +305,40 @@ public class PrescriptionService {
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();
-
     List<PrescriptionDto> resultList = prescriptionList.stream()
       .map(prescription -> mapPrescriptionDto(prescription))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
+  //todo why eager fetching
   public Page<PrescriptionDto> searchPrescriptionList(PrescriptionSearchDto searchDto) {
     Predicate predicate = getPrescriptionPredicate(searchDto);
-
     final QPrescription qPrescription = QPrescription.prescription;
-    final QAppointment ap = new QAppointment("ap");
-    final QTicket t = new QTicket("t");
-
+    final QAppointment qAppointment = QAppointment.appointment;
+    final QTicket qTicket = QTicket.ticket;
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
 
     var prescriptionList = query.from(qPrescription)
-      .leftJoin(qPrescription.appointment, ap).fetchJoin()
-      .leftJoin(ap.ticket, t).fetchJoin()
+      .leftJoin(qPrescription.appointment, qAppointment).fetchJoin()
+      .leftJoin(qAppointment.ticket, qTicket).fetchJoin()
       .where(predicate)
       .fetch();
-
     List<PrescriptionDto> resultList = prescriptionList.stream()
       .map(prescription -> mapPrescriptionDto(prescription))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList);
   }
 
   public Page<PrescriptionDto> searchPrescriptionEyePage(PrescriptionSearchDto searchDto) {
     Predicate predicate = getPrescriptionPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PrescriptionSortKey.sortKeyMap);
-
     final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment ap = new QAppointment("ap");
     final QTicket t = new QTicket("t");
-
     final QPrescriptionEye pe = new QPrescriptionEye("pe");
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Prescription.class));
-
     var prescriptionList = querydsl.applySorting(pageable.getSort(), query)
       .from(qPrescription)
       .leftJoin(qPrescription.appointment, ap).fetchJoin()
@@ -359,11 +349,9 @@ public class PrescriptionService {
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();
-
     List<PrescriptionDto> resultList = prescriptionList.stream()
       .map(prescription -> mapPrescriptionWithEyeDto(prescription))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
@@ -677,16 +665,16 @@ public class PrescriptionService {
     final QPrescriptionTreatment qPrescriptionTreatment = QPrescriptionTreatment.prescriptionTreatment;
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
     var prescriptionList = query.from(qPrescription)
-            .leftJoin(qPrescription.appointment, qAppointment).fetchJoin()
-            .leftJoin(qAppointment.ticket, qTicket).fetchJoin()
-            .leftJoin(qPrescription.prescriptionTreatmentList, qPrescriptionTreatment).fetchJoin()
-            .where(predicate)
-            .limit(pageable.getPageSize())
-            .offset(pageable.getOffset())
-            .fetch();
+      .leftJoin(qPrescription.appointment, qAppointment).fetchJoin()
+      .leftJoin(qAppointment.ticket, qTicket).fetchJoin()
+      .leftJoin(qPrescription.prescriptionTreatmentList, qPrescriptionTreatment).fetchJoin()
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset())
+      .fetch();
     List<PrescriptionDto> resultList = prescriptionList.stream()
-            .map(prescription -> mapPrescriptionWithTreatmentDto(prescription))
-            .collect(Collectors.toList());
+      .map(prescription -> mapPrescriptionWithTreatmentDto(prescription))
+      .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }

@@ -3,6 +3,8 @@ package co.egen.somch.opd.entity;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
+import org.hibernate.annotations.LazyToOne;
+import org.hibernate.annotations.LazyToOneOption;
 
 import javax.persistence.*;
 
@@ -23,6 +25,7 @@ public class PrescriptionEye extends Auditable {
 
   @OneToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "prescription_id", foreignKey = @ForeignKey(name = "fk_opd_prescription_eye_prescription_id"))
+  @LazyToOne(LazyToOneOption.PROXY)
   private Prescription prescription;
 
   @Column(name = "prescription_id", insertable = false, updatable = false)

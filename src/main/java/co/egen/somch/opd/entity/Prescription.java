@@ -7,6 +7,8 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
+import org.hibernate.annotations.LazyToOne;
+import org.hibernate.annotations.LazyToOneOption;
 import org.hibernate.annotations.Type;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -120,10 +122,8 @@ public class Prescription extends Auditable {
   private String referredHospitalId;//lookup
 
   @OneToOne(mappedBy = "prescription", fetch = FetchType.LAZY)
+  @LazyToOne(LazyToOneOption.PROXY)
   private ReferredAppointmentInfo referredAppointmentInfo;
-
-//  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
-//  private List<ReferredAppointmentInfo> referredAppointmentInfoList;
 
   @Column(name = "disposal_id")
   private String disposalId;
@@ -240,6 +240,7 @@ public class Prescription extends Auditable {
   private List<PrescriptionAdvice> prescriptionAdviceList;
 
   @OneToOne(mappedBy = "prescription", fetch = FetchType.LAZY)
+  @LazyToOne(LazyToOneOption.PROXY)
   private PrescriptionEye prescriptionEye;
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)

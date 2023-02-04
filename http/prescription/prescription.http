@@ -112,3 +112,20 @@ Authorization: Bearer {{access_token}}
 }
 
 
+### search
+POST http://localhost:9015/api/v1/opd/prescription/search
+Accept: application/json
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "loadingMode": false,
+  "updateMode": false,
+  "size": 10,
+  "prescriptionNcIdSearchTerm": "P0123010000251",
+  "prescriptionTypeKey": "OPD_DENTAL"
+}
+
+###
+
+

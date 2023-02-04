@@ -7,10 +7,7 @@ import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.common.enums.opd_service.TicketStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -20,7 +17,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
-@Data
+@Getter
+@Setter
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
