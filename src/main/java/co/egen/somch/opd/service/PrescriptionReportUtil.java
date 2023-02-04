@@ -679,6 +679,12 @@ public class PrescriptionReportUtil {
     public static PrescriptionReportDto toPrescriptionReportDto(Prescription prescription) {
         var reportDto = new PrescriptionReportDto();
         BeanUtils.copyProperties(prescription, reportDto);
+        reportDto.setEmergencyPatientType(StringUtils
+            .isNotEmpty(prescription.getMedicoLegalId()) ? "Medico Legal": StringUtils
+            .isNotEmpty(prescription.getClinicalId()) ? "Clinical": "");
+        reportDto.setMedicoLegalOrClinicalName(StringUtils
+            .isNotEmpty(prescription.getMedicoLegalId()) ? prescription.getMedicoLegalName(): StringUtils
+            .isNotEmpty(prescription.getClinicalId()) ? prescription.getClinicalName(): "");
         reportDto.setPrescriptionDate(prescription.getPrescriptionDate().toLocalDate());
         reportDto.setPrescriptionFormattedDate(DateUtility
                 .getStringFromDateTime(prescription.getPrescriptionDate(), "dd/MM/yyyy"));

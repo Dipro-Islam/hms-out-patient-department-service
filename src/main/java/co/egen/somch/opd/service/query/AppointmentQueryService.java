@@ -1,9 +1,7 @@
 package co.egen.somch.opd.service.query;
 
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
-import co.egen.somch.opd.entity.Appointment;
-import co.egen.somch.opd.entity.QAppointment;
-import co.egen.somch.opd.entity.QTicket;
+import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.service.predicate.AppointmentPredicateReportService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -28,6 +26,50 @@ public class AppointmentQueryService {
 
     return query.from(appointment)
         .leftJoin(appointment.ticket, ticket).fetchJoin()
+        .where(predicate)
+        .fetch();
+  }
+
+
+  public List<Prescription> emergencyDepartmentPatientAppointmentDetailReport(AppointmentSearchDto searchDto) {
+
+    Predicate predicate = AppointmentPredicateReportService
+        .emergencyDepartmentPatientAppointmentDetailReportPredicate(searchDto);
+
+    final QPrescription qPrescription = QPrescription.prescription;
+    final QAppointment qAppointment = QAppointment.appointment;
+
+    return new JPAQuery<Prescription>(entityManager).from(qPrescription)
+        .leftJoin(qPrescription.appointment, qAppointment).fetchJoin()
+        .orderBy(qPrescription.appointment.appointmentDate.asc())
+        .where(predicate)
+        .fetch();
+  }
+
+//  public List<Appointment> emergencyDepartmentPatientAppointmentDetailReport(AppointmentSearchDto searchDto) {
+//
+//    Predicate predicate = AppointmentPredicateReportService
+//        .emergencyDepartmentPatientAppointmentDetailReportPredicate(searchDto);
+//
+//    final QAppointment qAppointment = QAppointment.appointment;
+//
+//    return new JPAQuery<Appointment>(entityManager).from(qAppointment)
+//        .orderBy(qAppointment.appointmentDate.asc())
+//        .where(predicate)
+//        .fetch();
+//  }
+
+  public List<Prescription> emergencyDepartmentPatientAppointmentSummaryReport(AppointmentSearchDto searchDto) {
+
+    Predicate predicate = AppointmentPredicateReportService
+        .emergencyDepartmentPatientAppointmentSummaryReportPredicate(searchDto);
+
+    final QPrescription qPrescription = QPrescription.prescription;
+    final QAppointment qAppointment = QAppointment.appointment;
+
+    return new JPAQuery<Prescription>(entityManager).from(qPrescription)
+        .leftJoin(qPrescription.appointment, qAppointment).fetchJoin()
+        .orderBy(qPrescription.appointment.appointmentDate.asc())
         .where(predicate)
         .fetch();
   }

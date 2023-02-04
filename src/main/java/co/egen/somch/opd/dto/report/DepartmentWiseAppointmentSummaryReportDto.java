@@ -15,7 +15,7 @@ public class DepartmentWiseAppointmentSummaryReportDto {
   private String doctorId;
   private String doctorName;
   private LocalDate appointmentDate;
-  private LocalDate appointmentFormattedDate;
+  private String appointmentFormattedDate;
   private String roomNo;
   private Integer totalAppointment;
   private Integer totalPrescription;

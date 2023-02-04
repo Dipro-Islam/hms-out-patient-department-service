@@ -15,6 +15,7 @@ import co.egen.somch.opd.service.query.PrescriptionQueryService;
 import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
@@ -48,25 +49,22 @@ public class PrescriptionEmergencyReportService {
       public byte[] generateEmergencyPrescriptionListReport(PrescriptionSearchDto searchDto) throws JRException {
 
             List<Prescription> prescriptionList = prescriptionQueryService.getPrescriptionList(searchDto);
-            Map<LocalDate, List<PrescriptionReportDto>> groupByPrescriptionDateMap = toPrescriptionReportDtoList(prescriptionList).stream()
-              .collect(Collectors.groupingBy(PrescriptionReportDto::getPrescriptionDate));
 
-            List<PrescriptionReportDto> prescriptionReportDtoList = groupByPrescriptionDateMap.entrySet().stream()
-              .map(itm -> itm.getValue().stream()
-                .collect(Collectors.toList()))
-              .flatMap(x -> x.stream())
-              .sorted(Comparator.comparing(PrescriptionReportDto::getPrescriptionDate)
-                .thenComparing(PrescriptionReportDto::getMedicoLegalName))
-              .collect(Collectors.toList());
+            List<PrescriptionReportDto> prescriptionReportDtoList = toPrescriptionReportDtoList(prescriptionList).stream()
+                .sorted(Comparator.comparing(PrescriptionReportDto::getEmergencyPatientType))
+                .collect(Collectors.toList());
 
             InputStream reportFile = function.apply("/reports/jrxml/emergencyPrescriptionListReportV2.jrxml");
             Map<String, Object> params = new HashMap<>();
+            params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+            params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
             params.put("startDate", DateUtility.getStringFromDate(searchDto.getFromDate(), "dd/MM/yyyy"));
-            params.put("endDate", DateUtility.getStringFromDate(searchDto.getToDate(), "dd/MM/yyyy"));
+            params.put("endDate", DateUtility.getStringFromDate(searchDto.getFromDate(), "dd/MM/yyyy"));
 
             JasperPrint jasperPrint = JasperFillManager
               .fillReport(JasperCompileManager.compileReport(reportFile), params,
-                new JRBeanCollectionDataSource(prescriptionReportDtoList));
+                  CollectionUtils.isNotEmpty(prescriptionReportDtoList) ?
+                      new JRBeanCollectionDataSource(prescriptionReportDtoList) : new JREmptyDataSource());
 
             return JasperExportManager.exportReportToPdf(jasperPrint);
       }
