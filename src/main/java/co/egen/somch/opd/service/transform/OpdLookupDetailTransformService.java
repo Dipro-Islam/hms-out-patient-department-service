@@ -11,32 +11,32 @@ import java.util.stream.Collectors;
 
 public class OpdLookupDetailTransformService {
 
-  public static OpdLookupDetailDto mapLookupDetailDto(OpdLookupDetail lookupDetail, OpdLookupDetailDto lookupDetailDto) {
-    return lookupDetailDto
-        .setId(lookupDetail.getId())
-        .setName(lookupDetail.getName())
-        .setDescription(lookupDetail.getDescription())
-
+  public static OpdLookupDetailDto toOpdLookupDetailDto(OpdLookupDetail opdLookupDetail) {
+    return new OpdLookupDetailDto()
+        .setId(opdLookupDetail.getId())
+        .setName(opdLookupDetail.getName())
+        .setDescription(opdLookupDetail.getDescription())
         .setParentOpdLookupDetailDto(
-            Objects.nonNull(lookupDetail.getParentOpdLookupDetail()) ?
-                OpdLookupDetailTransformService.mapLookupDetailDto(lookupDetail.getParentOpdLookupDetail(), new OpdLookupDetailDto()) : null
+            Objects.nonNull(opdLookupDetail.getParentOpdLookupDetail()) ?
+                OpdLookupDetailTransformService.toOpdLookupDetailDto(opdLookupDetail.getParentOpdLookupDetail()) : null
         )
-        .setParentId(lookupDetail.getParentId())
-        .setSerialNo(lookupDetail.getSerialNo())
-        .setOpdLookupDetailNcId(lookupDetail.getOpdLookupDetailNcId())
-        .setOpdLookupEnumKey(lookupDetail.getOpdLookupEnumKey())
-        .setOpdLookupEnumValue(lookupDetail.getOpdLookupEnumValue())
-        .setEnabled(lookupDetail.getEnabled());
+        .setParentId(opdLookupDetail.getParentId())
+        .setSerialNo(opdLookupDetail.getSerialNo())
+        .setOpdLookupDetailNcId(opdLookupDetail.getOpdLookupDetailNcId())
+        .setOpdLookupEnumKey(opdLookupDetail.getOpdLookupEnumKey())
+        .setOpdLookupEnumValue(opdLookupDetail.getOpdLookupEnumValue())
+        .setEnabled(opdLookupDetail.getEnabled());
   }
 
-  public static OpdLookupDetail mapLookupDetail(OpdLookupDetail opdLookupDetail, OpdLookupDetailDto opdLookupDetailDto) {
-    var opdLookupDetail1 = opdLookupDetail
+  public static OpdLookupDetail toOpdLookupDetail(OpdLookupDetailDto opdLookupDetailDto) {
+
+    var opdLookupDetail1 = new OpdLookupDetail()
         .setId(opdLookupDetailDto.getId())
         .setName(opdLookupDetailDto.getName())
         .setDescription(opdLookupDetailDto.getDescription())
         .setParentOpdLookupDetail(
             Objects.nonNull(opdLookupDetailDto.getParentOpdLookupDetailDto()) ?
-                OpdLookupDetailTransformService.mapLookupDetail(new OpdLookupDetail(), opdLookupDetailDto.getParentOpdLookupDetailDto()) : null
+                OpdLookupDetailTransformService.toOpdLookupDetail( opdLookupDetailDto.getParentOpdLookupDetailDto()) : null
         )
         .setParentId(opdLookupDetailDto.getParentId())
         .setSerialNo(opdLookupDetailDto.getSerialNo())
@@ -55,8 +55,8 @@ public class OpdLookupDetailTransformService {
     lookupDetailByLookupEnumResponse.setKey(key);
     lookupDetailByLookupEnumResponse.setList(
         lookupDetailList.stream()
-            .filter(l -> l.getOpdLookupEnumKey().equals(key))
-            .map(l -> mapLookupDetailDto(l, new OpdLookupDetailDto()))
+            .filter(e -> e.getOpdLookupEnumKey().equals(key))
+            .map(e -> toOpdLookupDetailDto(e))
             //.sorted(Comparator.comparing(OpdLookupDetailDto::getSerialNo))
             .collect(Collectors.toList()));
 
