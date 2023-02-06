@@ -27,18 +27,10 @@ public class OpdLookupDetailController {
 
   @PostMapping()
   public ResponseEntity<ApiResponse<OpdLookupDetailDto>> save(@RequestBody OpdLookupDetailDto opdLookupDetailDto) {
-    try {
       return responseFactory.saveResponse(
         "Lookup detail save success",
         opdLookupDetailService.save(opdLookupDetailDto));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in department {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
+
   }
 
   @PutMapping()
