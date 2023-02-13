@@ -51,17 +51,8 @@ public class AppointmentController extends BadRequestHandler {
   @PutMapping("/updateStatus")
   public ResponseEntity<ApiResponse<Object>> appointmentStatusUpdate(
     @Valid @RequestBody AppointmentStatusUpdateDto appointmentStatusUpdateDto) {
-    try {
       appointmentService.appointmentStatusUpdate(appointmentStatusUpdateDto);
       return responseFactory.updateResponse("Successfully Updated");
-    } catch (NotFoundException e) {
-      log.warn("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in updating appointment {}", e.getMessage());
-      return responseFactory.errorResponse("Failed to Update. Please try again.");
-    }
   }
 
 

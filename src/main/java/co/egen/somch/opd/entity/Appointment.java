@@ -9,6 +9,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
@@ -42,6 +43,15 @@ public class Appointment extends Auditable {
   @Column(name = "appointment_status")
   @Enumerated(EnumType.STRING)
   private AppointmentStatus appointmentStatus;
+
+  @Column(name = "prescribing_at")
+  private LocalDateTime prescribingAt;
+
+  @Column(name = "prescribing_by_id")
+  private String prescribingById;
+
+  @Column(name = "prescribing_by_name")
+  private String prescribingByName;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "ticket_id", foreignKey = @ForeignKey(name = "fk_opd_appointment_ticket_id"))
