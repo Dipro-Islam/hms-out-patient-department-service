@@ -2,8 +2,11 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.dto.registration_service.PrintTypeEnum;
+import co.egen.somch.common.enums.registration_service.AppointmentStatusEnum;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.security_config.CurrentPatientAccountProvider;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
@@ -40,7 +43,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import javax.persistence.EntityManager;
 import java.io.InputStream;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -66,6 +71,7 @@ public class AppointmentService {
   private final TicketService ticketService;
   private final EmployeeInfoService employeeInfoService;
   private final CurrentPatientAccountProvider currentPatientAccountProvider;
+  private final CurrentEmployeeProvider currentEmployeeProvider;
 
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
@@ -205,7 +211,16 @@ public class AppointmentService {
 
   public void appointmentStatusUpdate(AppointmentStatusUpdateDto appointmentStatusUpdateDto) {
     Appointment appointment = entityValidationService.validateAppointment(appointmentStatusUpdateDto.getId());
+    if (!Objects.equals(appointment.getPrescribingById(), currentEmployeeProvider.getCurrentEmployee().getId())
+      && appointment.getAppointmentStatus().equals(AppointmentStatus.Prescribing)
+      && ChronoUnit.SECONDS.between(appointment.getPrescribingAt(), LocalDateTime.now()) < 1*60) {
+      throw new UserInformException(appointment.getPrescribingByName()
+        + " is prescribing now, so wait 5 minutes");
+    }
     appointment.setAppointmentStatus(appointmentStatusUpdateDto.getAppointmentStatus());
+    appointment.setPrescribingAt(LocalDateTime.now());
+    appointment.setPrescribingById(currentEmployeeProvider.getCurrentEmployee().getId());
+    appointment.setPrescribingByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
     appointmentRepository.save(appointment);
   }
 
@@ -320,7 +335,6 @@ public class AppointmentService {
   }*/
 
 
-
   public Page<AppointmentResponse> searchAppointmentForPatient(AppointmentSearchDto searchDto) {
     var patientRegInfoDtoList = this.getPatientRegInfoListForPatient(
       PatientRegistrationSearch.builder()
@@ -376,7 +390,7 @@ public class AppointmentService {
           && Objects.nonNull(appointment.getTicket().getPatientRegId())
           && Objects.equals(patientRegInfoDto1.getPatientRegInfoBasicDto().getPatientRegId(), appointment.getTicket().getPatientRegId())
       )
-      .findFirst() ;
+      .findFirst();
     return patientRegInfoDto.map(e -> AppointmentTransform.prepareAppointmentResponse(appointment, e)).orElse(null);
   }
 
@@ -474,7 +488,7 @@ public class AppointmentService {
 
     params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
     params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
-    params.put("duplicate", searchDto.getPrintType().equals(PrintTypeEnum.DUPLICATE_PRINT) ? "Duplicate": null);
+    params.put("duplicate", searchDto.getPrintType().equals(PrintTypeEnum.DUPLICATE_PRINT) ? "Duplicate" : null);
     params.put("preparedAt", reportResourceService.getCurrentDateTime());
 
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
@@ -497,7 +511,6 @@ public class AppointmentService {
       appointmentRepository.save(appointment);
     });
   }
-
 
 
   public List<AppointmentDto> searchAppointmentDtoList(AppointmentSearchDto appointmentSearchDto) {
@@ -526,7 +539,7 @@ public class AppointmentService {
     params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
     params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
     params.put("preparedAt", reportResourceService.getCurrentDateTime());
-    params.put("duplicate", searchDto.getPrintType().equals(PrintTypeEnum.DUPLICATE_PRINT) ? "Duplicate": null);
+    params.put("duplicate", searchDto.getPrintType().equals(PrintTypeEnum.DUPLICATE_PRINT) ? "Duplicate" : null);
 
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(appointmentSerialSlipDto)));
@@ -539,13 +552,13 @@ public class AppointmentService {
     InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/emergency_department_serial_slip_bn.jrxml");
 
     AppointmentSerialSlipDto appointmentSerialSlipDto = AppointmentTransform
-        .prepareAppointmentSerialSlipDto(getAppointmentById(searchDto.getAppointmentId()));
+      .prepareAppointmentSerialSlipDto(getAppointmentById(searchDto.getAppointmentId()));
 
     var params = new HashMap<String, Object>();
 
     params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
     params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
-    params.put("duplicate", searchDto.getPrintType().equals(PrintTypeEnum.DUPLICATE_PRINT) ? "Duplicate": null);
+    params.put("duplicate", searchDto.getPrintType().equals(PrintTypeEnum.DUPLICATE_PRINT) ? "Duplicate" : null);
     params.put("preparedAt", reportResourceService.getCurrentDateTime());
 
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
@@ -559,14 +572,14 @@ public class AppointmentService {
     InputStream reportFile = functionInputStream.apply("/reports/jrxml/ticketWithAppointmentSlipFreeV1.jrxml");
 
     AppointmentSerialSlipDto appointmentSerialSlipDto = AppointmentTransform
-        .prepareAppointmentSerialSlipDto(getAppointmentById(searchDto.getAppointmentId()));
+      .prepareAppointmentSerialSlipDto(getAppointmentById(searchDto.getAppointmentId()));
 
     var params = new HashMap<String, Object>();
 
     params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
     params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
     params.put("preparedAt", reportResourceService.getCurrentDateTime());
-    params.put("duplicate", searchDto.getPrintType().equals(PrintTypeEnum.DUPLICATE_PRINT) ? "Duplicate": null);
+    params.put("duplicate", searchDto.getPrintType().equals(PrintTypeEnum.DUPLICATE_PRINT) ? "Duplicate" : null);
 
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(appointmentSerialSlipDto)));
