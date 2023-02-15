@@ -74,6 +74,7 @@ public class PrescriptionInvestigationTransform {
       .reportId(investigation.getReportId())
       .createdDate(investigation.getCreatedDate())
       .lastModifiedDate(investigation.getLastModifiedDate())
+      .enabled(investigation.getEnabled())
       .build();
   }
 }

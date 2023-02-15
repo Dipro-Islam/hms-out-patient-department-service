@@ -11,28 +11,28 @@ import java.util.stream.Collectors;
 public class PrescriptionProcedureTransform {
   public static List<PrescriptionProcedure> mapPrescriptionProcedureList(Prescription prescription, List<PrescriptionProcedureDto> prescriptionProcedureDtoList) {
     return prescriptionProcedureDtoList.stream()
-            .map(procedureDto -> mapPrescriptionProcedure(prescription, procedureDto))
-            .collect(Collectors.toList());
+      .map(procedureDto -> mapPrescriptionProcedure(prescription, procedureDto))
+      .collect(Collectors.toList());
   }
 
   public static PrescriptionProcedure mapPrescriptionProcedure(Prescription prescription, PrescriptionProcedureDto procedureDto) {
     PrescriptionProcedure prescriptionProcedure = PrescriptionProcedure.builder()
-            .id(procedureDto.getId())
+      .id(procedureDto.getId())
 
-            .userInput(procedureDto.getUserInput())
-            .opdLookupDetailId(procedureDto.getOpdLookupDetailId())
-            .opdLookupDetailName(procedureDto.getOpdLookupDetailName())
-            .opdLookupDetailNcId(procedureDto.getOpdLookupDetailNcId())
-            .patientId(prescription.getPatientId())
-            .patientRegId(prescription.getPatientRegId())
-            .prescriptionId(prescription.getId())
-            .prescription(prescription)
-            .prescriptionNcId(prescription.getPrescriptionNcId())
-            .admissionId(procedureDto.getAdmissionId())
+      .userInput(procedureDto.getUserInput())
+      .opdLookupDetailId(procedureDto.getOpdLookupDetailId())
+      .opdLookupDetailName(procedureDto.getOpdLookupDetailName())
+      .opdLookupDetailNcId(procedureDto.getOpdLookupDetailNcId())
+      .patientId(prescription.getPatientId())
+      .patientRegId(prescription.getPatientRegId())
+      .prescriptionId(prescription.getId())
+      .prescription(prescription)
+      .prescriptionNcId(prescription.getPrescriptionNcId())
+      .admissionId(procedureDto.getAdmissionId())
 
 
-            .opdLookupDetailNcId(procedureDto.getOpdLookupDetailNcId())
-            .build();
+      .opdLookupDetailNcId(procedureDto.getOpdLookupDetailNcId())
+      .build();
     if (Objects.nonNull(procedureDto.getEnabled()) && procedureDto.getEnabled() == false) {
       prescriptionProcedure.setEnabled(false);
     }
@@ -41,27 +41,27 @@ public class PrescriptionProcedureTransform {
 
   public static List<PrescriptionProcedureDto> mapPrescriptionProcedureDtoList(List<PrescriptionProcedure> prescriptionProcedureList) {
     return prescriptionProcedureList.stream()
-            .map(prescriptionProcedure -> mapPrescriptionProcedureDto(prescriptionProcedure))
-            .collect(Collectors.toList());
+      .map(prescriptionProcedure -> mapPrescriptionProcedureDto(prescriptionProcedure))
+      .collect(Collectors.toList());
   }
 
   public static PrescriptionProcedureDto mapPrescriptionProcedureDto(PrescriptionProcedure procedure) {
     return PrescriptionProcedureDto.builder()
-            .id(procedure.getId())
-            .userInput(procedure.getUserInput())
-            .opdLookupDetailId(procedure.getOpdLookupDetailId())
-            .opdLookupDetailName(procedure.getOpdLookupDetailName())
-            .opdLookupDetailNcId(procedure.getOpdLookupDetailNcId())
-            .prescriptionId(procedure.getPrescriptionId())
+      .id(procedure.getId())
+      .userInput(procedure.getUserInput())
+      .opdLookupDetailId(procedure.getOpdLookupDetailId())
+      .opdLookupDetailName(procedure.getOpdLookupDetailName())
+      .opdLookupDetailNcId(procedure.getOpdLookupDetailNcId())
+      .prescriptionId(procedure.getPrescriptionId())
 //        .prescriptionDto(prescriptionDto)
-            .patientId(procedure.getPatientId())
-            .patientRegId(procedure.getPatientRegId())
-            .prescriptionNcId(procedure.getPrescriptionNcId())
-            .admissionId(procedure.getAdmissionId())
-
-            .opdLookupDetailNcId(procedure.getOpdLookupDetailNcId())
-            .createdDate(procedure.getCreatedDate())
-            .lastModifiedDate(procedure.getLastModifiedDate())
-            .build();
+      .patientId(procedure.getPatientId())
+      .patientRegId(procedure.getPatientRegId())
+      .prescriptionNcId(procedure.getPrescriptionNcId())
+      .admissionId(procedure.getAdmissionId())
+      .enabled(procedure.getEnabled())
+      .opdLookupDetailNcId(procedure.getOpdLookupDetailNcId())
+      .createdDate(procedure.getCreatedDate())
+      .lastModifiedDate(procedure.getLastModifiedDate())
+      .build();
   }
 }
