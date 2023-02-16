@@ -5,9 +5,12 @@ import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseCode;
+import co.egen.somch.common.utill.ErrorUtil;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.proxy.pharmacy_service.PharmacyApi;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import feign.FeignException;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -20,6 +23,7 @@ import java.util.Optional;
 public class PharmacySupport {
 
   private final PharmacyApi pharmacyApi;
+  private final ErrorUtil errorUtil;
 
 
   public MedicineDeliveryDto saveMedicineDelivery(MedicineDeliveryDto medicineDeliveryDto) {
@@ -33,11 +37,13 @@ public class PharmacySupport {
       ApiResponse<MedicineDeliveryDto> medicineDeliveryDtoApiResponse = pharmacyApi.updateMedicineDelivery(medicineDeliveryDto).getBody();
       return medicineDeliveryDtoApiResponse.getData();
     } catch (FeignException.InternalServerError ise) {
-      if (ise.responseBody().isPresent()) {
-        System.out.println("ise: "+new String(ise.responseBody().get().array(), StandardCharsets.UTF_8));
+      if (this.errorUtil.isUserInformException(ise)) {
+        throw new UserInformException(this.errorUtil.getUserInformException(ise));
+      } else {
+        throw new UserInformException("Unexpected error occurred, contact to your system administrator");
       }
-      throw new UserInformException("medicine is already delivered, can not update prescription");
     }
   }
+
 
 }
