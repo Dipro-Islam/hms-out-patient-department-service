@@ -20,16 +20,15 @@ import java.util.List;
 @Slf4j
 @AllArgsConstructor
 public class DoctorDeskController {
-    
-    private final DoctorDeskService doctorDeskService;
-    private final ApiResponseEntityFactory responseFactory;
-    
-    @PostMapping
-    public ResponseEntity<ApiResponse<List<DoctorDeskDepartmentResponse>>> getDoctorDeskStatus(
-        @RequestBody List<String> departmentTypeList) {
 
-            return responseFactory.getResponse(doctorDeskService.getDoctorDeskStatus(departmentTypeList));
+  private final DoctorDeskService doctorDeskService;
+  private final ApiResponseEntityFactory responseFactory;
 
-    }
-    
+  @PostMapping
+  public ResponseEntity<ApiResponse<List<DoctorDeskDepartmentResponse>>> getDoctorDeskStatus(
+    @RequestBody List<String> departmentTypeList) {
+    return responseFactory.getResponse(doctorDeskService.getDoctorDeskStatus(departmentTypeList));
+
+  }
+
 }

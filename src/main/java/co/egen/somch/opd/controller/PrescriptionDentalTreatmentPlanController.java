@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.opd_service.PrescriptionDentalTreatmentPlanDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PrescriptionDentalTreatmentPlanSearchDto;
@@ -37,7 +38,7 @@ public class PrescriptionDentalTreatmentPlanController extends BadRequestHandler
       return responseFactory.getResponse(prescriptionDentalTreatmentPlanService
               .getPrescriptionDentalTreatmentPlanDtoPageByPatientId(searchDto));
     } else {
-      throw new RuntimeException("no page number");
+      throw new UserInformException("no page number");
     }
 
   }

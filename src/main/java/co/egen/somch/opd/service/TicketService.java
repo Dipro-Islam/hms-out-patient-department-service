@@ -137,7 +137,7 @@ public class TicketService {
       invoiceCreationSource = InvoiceCreationSource.TICKET_EMERGENCY_PRIVILEGE;
     }
     else {
-      throw new RuntimeException("unknown invoice source");
+      throw new UserInformException("unknown invoice source");
     }
     invoiceDto.setInvoiceCreationSource(invoiceCreationSource);
     invoiceDto.setTotalBill(ticketPrice);

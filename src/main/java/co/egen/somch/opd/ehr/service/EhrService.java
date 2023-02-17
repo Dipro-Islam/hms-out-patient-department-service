@@ -142,7 +142,7 @@ public class EhrService {
 
   private void searchDiagnosis(EhrSearchDto searchDto, EhrResponseDto ehrResponseDto, EhrSearchDetailDto ehrSearchDetailDto) {
     if (CollectionUtils.isEmpty(searchDto.getDiagnosisTypeList())) {
-      throw new RuntimeException("Diagnosis Type can not be null");
+      throw new UserInformException("Diagnosis Type can not be null");
     }
     PrescriptionDiagnosisSearchDto detailSearchDto = PrescriptionDiagnosisSearchDto.builder()
             .patientRegId(searchDto.getPatientRegId())

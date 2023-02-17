@@ -23,27 +23,14 @@ import java.util.Optional;
 public class PharmacySupport {
 
   private final PharmacyApi pharmacyApi;
-  private final ErrorUtil errorUtil;
-
 
   public MedicineDeliveryDto saveMedicineDelivery(MedicineDeliveryDto medicineDeliveryDto) {
     ApiResponse<MedicineDeliveryDto> medicineDeliveryDtoApiResponse = pharmacyApi.saveMedicineDelivery(medicineDeliveryDto).getBody();
-    return Optional.of(medicineDeliveryDtoApiResponse.getData()).orElseThrow(() -> new RuntimeException("MedicineDelivery save failed."));
+    return Optional.of(medicineDeliveryDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("MedicineDelivery save failed."));
   }
 
-  //todo implement
   public MedicineDeliveryDto updateMedicineDelivery(MedicineDeliveryDto medicineDeliveryDto) {
-    try {
-      ApiResponse<MedicineDeliveryDto> medicineDeliveryDtoApiResponse = pharmacyApi.updateMedicineDelivery(medicineDeliveryDto).getBody();
-      return medicineDeliveryDtoApiResponse.getData();
-    } catch (FeignException.InternalServerError ise) {
-      if (this.errorUtil.isUserInformException(ise)) {
-        throw new UserInformException(this.errorUtil.getUserInformException(ise));
-      } else {
-        throw new UserInformException("Unexpected error occurred, contact to your system administrator");
-      }
-    }
+      return pharmacyApi.updateMedicineDelivery(medicineDeliveryDto).getBody().getData();
   }
-
 
 }
