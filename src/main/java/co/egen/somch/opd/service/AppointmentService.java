@@ -213,9 +213,9 @@ public class AppointmentService {
     Appointment appointment = entityValidationService.validateAppointment(appointmentStatusUpdateDto.getId());
     if (!Objects.equals(appointment.getPrescribingById(), currentEmployeeProvider.getCurrentEmployee().getId())
       && appointment.getAppointmentStatus().equals(AppointmentStatus.Prescribing)
-      && ChronoUnit.SECONDS.between(appointment.getPrescribingAt(), LocalDateTime.now()) < 1*60) {
+      && ChronoUnit.SECONDS.between(appointment.getPrescribingAt(), LocalDateTime.now()) < 30*60) {
       throw new UserInformException(appointment.getPrescribingByName()
-        + " is prescribing now, so wait 5 minutes");
+        + " is prescribing now, so wait 30 minutes");
     }
     appointment.setAppointmentStatus(appointmentStatusUpdateDto.getAppointmentStatus());
     appointment.setPrescribingAt(LocalDateTime.now());

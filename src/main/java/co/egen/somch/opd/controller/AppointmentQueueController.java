@@ -29,13 +29,9 @@ public class AppointmentQueueController {
     @PostMapping("/search")
     public ResponseEntity<ApiResponse<List<AppointmentQueueResponseDto>>> searchAppointmentQueue(
         @RequestBody List<String> roomIdList) {
-        try {
+
             return responseFactory.getResponse(appointmentQueueService.getAllAppointmentQueueList(roomIdList));
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in getting appointments info {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
+
     }
 
 }
