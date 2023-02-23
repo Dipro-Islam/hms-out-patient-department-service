@@ -26,15 +26,12 @@ public class AppointmentQueueService {
     private final EntityValidationService entityValidationService;
     
     public List<AppointmentQueueResponseDto> getAllAppointmentQueueList(List<String> roomIdList) {
-        
         final QAppointment appointment = QAppointment.appointment;
         final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
-        
         List<Appointment> appointmentList = query.from(appointment)
             .where(appointment.roomId.in(roomIdList)
                        .and(appointment.appointmentDate.eq(LocalDate.now())))
             .fetch();
-        
         List<AppointmentQueueResponseDto> appointmentQueueResponseDtoList = new ArrayList<>();
         
         //todo make it more functional
