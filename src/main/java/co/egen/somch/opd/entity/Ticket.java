@@ -90,7 +90,7 @@ public class Ticket extends Auditable {
   @Enumerated(EnumType.STRING)
   private TicketType ticketType;
 
-  @Column(name = "paidFlag")
+  @Column(name = "paid_flag")
   private Boolean paidFlag;
 
   @Column(name = "online_transaction_id")
