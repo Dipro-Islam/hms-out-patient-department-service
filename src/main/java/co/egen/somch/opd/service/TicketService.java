@@ -3,9 +3,7 @@ package co.egen.somch.opd.service;
 import co.egen.somch.common.dto.billing_service.InvoiceDetailDto;
 import co.egen.somch.common.dto.billing_service.InvoiceDto;
 import co.egen.somch.common.dto.opd_service.TicketDto;
-import co.egen.somch.common.dto.registration_service.EmployeeDto;
-import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
-import co.egen.somch.common.dto.registration_service.PrintTypeEnum;
+import co.egen.somch.common.dto.registration_service.*;
 import co.egen.somch.common.enums.LanguageEnum;
 import co.egen.somch.common.enums.billing_service.InvoiceCreationSource;
 import co.egen.somch.common.enums.billing_service.InvoiceReferenceType;
@@ -17,8 +15,10 @@ import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.security_config.CurrentPatientAccountProvider;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
+import co.egen.somch.opd.controller.request_dto.ShurjoPaymentVerifyDto;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.controller.response_dto.TicketResponse;
+import co.egen.somch.opd.dto.enums.TransactionStatus;
 import co.egen.somch.opd.dto.report.TicketCollectionSummaryReportDto;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
@@ -38,6 +38,8 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import com.querydsl.jpa.impl.JPAQueryFactory;
+import com.shurjomukhi.model.PaymentRes;
+import com.shurjomukhi.model.VerifiedPayment;
 import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
@@ -85,6 +87,8 @@ public class TicketService {
   private final EmployeeInfoService employeeInfoService;
   private final CurrentPatientAccountProvider currentPatientAccountProvider;
   private final TicketQueryService ticketQueryService;
+  private final ShurjoPaymentService shurjoPaymentService;
+
   private String DATE_PATTERN = "dd/MM/yyyy";
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
@@ -103,7 +107,9 @@ public class TicketService {
           .setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
 
         Ticket ticket = TicketTransform.toTicket(ticketDto);
-        ticket.setPaidFlag(true);
+        ticket.setPaidFlag(Boolean.FALSE);
+        ticket.setOnlineTransactionInstantiateAt(LocalDateTime.now());
+        ticket.setOnlineTransactionStatus(TransactionStatus.PENDING);
         ticket = ticketRepository.save(ticket);
         ticketDto.setId(ticket.getId());
         this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto);
@@ -114,14 +120,28 @@ public class TicketService {
     }
   }
 
-  public TicketResponse saveTicketByPatient(TicketDto ticketDto) {
+  public PaymentRes saveTicketByPatient(TicketDto ticketDto) {
     if (patientCanBuyCheck(ticketDto)) {
       synchronized (this) {
-        var patientRegInfoDto = this.getPatientRegInfoDto(
-          PatientRegistrationSearch.builder()
-            .patientRegId(ticketDto.getPatientRegId())
-            .build()
-        );
+//        var patientRegInfoDto = this.getPatientRegInfoDto(
+//          PatientRegistrationSearch.builder()
+//            .patientRegId(ticketDto.getPatientRegId())
+//            .build()
+//        );
+
+//        //todo: need to replace by api call
+        PatientRegInfoDto patientRegInfoDto = new PatientRegInfoDto();
+        PatientRegInfoBasicDto basicDto = new PatientRegInfoBasicDto();
+        basicDto.setPatientRegId(ticketDto.getPatientRegId());
+        basicDto.setPatientName("Mahadi Hasan");
+        PatientRegInfoContactDto contactDto = new PatientRegInfoContactDto();
+        contactDto.setEmail("mahadi@gmail.com");
+        contactDto.setPhoneNumber("01830889631");
+        contactDto.setPermanentAddress("permanent address");
+        contactDto.setPermanentAddressDivision("permanent address division");
+        patientRegInfoDto.setPatientRegInfoBasicDto(basicDto);
+        patientRegInfoDto.setPatientRegInfoContactDto(contactDto);
+
         ticketDto.setTicketNcId(this.generateTicketNcId())
           .setTicketStatus(TicketStatus.Pending)
           .setPatientId(patientRegInfoDto.getId())
@@ -133,16 +153,33 @@ public class TicketService {
         ticket = ticketRepository.save(ticket);
         ticketDto.setId(ticket.getId());
         //this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto);
-        return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
+
+        return shurjoPaymentService.paymentRequest(patientRegInfoDto, ticket);
       }
     } else {
       throw new UserInformException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
     }
   }
 
-  public TicketDto onlinePayTicketByPatient(TicketDto ticketDto) {
+  public VerifiedPayment onlinePayTicketByPatient(ShurjoPaymentVerifyDto paymentVerifyDto) {
 
-    return null;
+    VerifiedPayment verifiedPayment  = shurjoPaymentService.verifyTransaction(paymentVerifyDto);
+    System.out.println(verifiedPayment);
+    Ticket ticket = ticketRepository.findByTicketNcId(verifiedPayment.getSpTxnId())
+        .orElseThrow(()-> new UserInformException(String
+            .format("Ticket not found with id [%s]", verifiedPayment.getSpTxnId())));
+    if(verifiedPayment.getSpStatusCode().equals("1000")) {
+      ticket.setPaidFlag(Boolean.TRUE);
+      ticket.setOnlineTransactionId(verifiedPayment.getInvoiceNo());
+      ticket.setOnlineTransactionStatus(TransactionStatus.SUCCESS);
+    } else {
+      ticket.setOnlineTransactionId(verifiedPayment.getInvoiceNo());
+      ticket.setOnlineTransactionStatus(TransactionStatus.FAILED);
+    }
+    ticket.setOnlineTransactionVerifiedAt(LocalDateTime.now());
+    ticketRepository.save(ticket);
+
+    return verifiedPayment;
   }
 
   public void callBillingInvoiceSaveForTicket(

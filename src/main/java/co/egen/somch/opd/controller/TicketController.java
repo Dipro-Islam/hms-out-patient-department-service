@@ -5,9 +5,13 @@ import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.opd.controller.request_dto.ShurjoPaymentVerifyDto;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.controller.response_dto.TicketResponse;
+import co.egen.somch.opd.service.ShurjoPaymentService;
 import co.egen.somch.opd.service.TicketService;
+import com.shurjomukhi.model.PaymentRes;
+import com.shurjomukhi.model.VerifiedPayment;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -37,15 +41,16 @@ public class TicketController extends BadRequestHandler {
   }
 
   @PostMapping("/save/by-patient")
-  public ResponseEntity<ApiResponse<TicketResponse>> saveTicketByPatient(@Valid @RequestBody TicketDto ticketDto) {
+  public ResponseEntity<ApiResponse<PaymentRes>> saveTicketByPatient(@Valid @RequestBody TicketDto ticketDto) {
       return responseFactory.saveResponse("Data Saved Successfully.",
           ticketService.saveTicketByPatient(ticketDto));
   }
 
   @PutMapping("/on-pay/by-patient")
-  public ResponseEntity<ApiResponse<TicketDto>> onlinePayTicketByPatient(@RequestBody TicketDto ticketDto) {
-      return responseFactory.saveResponse("Data Saved Successfully.",
-          ticketService.onlinePayTicketByPatient(ticketDto));
+  public ResponseEntity<ApiResponse<VerifiedPayment>> paymentVerify(
+      @Valid @RequestBody ShurjoPaymentVerifyDto paymentVerifyDto) {
+
+    return responseFactory.getResponse(ticketService.onlinePayTicketByPatient(paymentVerifyDto));
   }
 
   @PutMapping()
