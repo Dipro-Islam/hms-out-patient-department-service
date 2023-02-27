@@ -103,6 +103,7 @@ public class TicketService {
           .setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
 
         Ticket ticket = TicketTransform.toTicket(ticketDto);
+        ticket.setPaidFlag(true);
         ticket = ticketRepository.save(ticket);
         ticketDto.setId(ticket.getId());
         this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto);
@@ -111,6 +112,37 @@ public class TicketService {
     } else {
       throw new UserInformException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
     }
+  }
+
+  public TicketResponse saveTicketByPatient(TicketDto ticketDto) {
+    if (patientCanBuyCheck(ticketDto)) {
+      synchronized (this) {
+        var patientRegInfoDto = this.getPatientRegInfoDto(
+          PatientRegistrationSearch.builder()
+            .patientRegId(ticketDto.getPatientRegId())
+            .build()
+        );
+        ticketDto.setTicketNcId(this.generateTicketNcId())
+          .setTicketStatus(TicketStatus.Pending)
+          .setPatientId(patientRegInfoDto.getId())
+          .setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
+          .setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
+        Ticket ticket = TicketTransform.toTicket(ticketDto);
+        ticket.setPaidFlag(false);
+        ticket.setOnlineTransactionId(null);
+        ticket = ticketRepository.save(ticket);
+        ticketDto.setId(ticket.getId());
+        //this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto);
+        return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
+      }
+    } else {
+      throw new UserInformException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
+    }
+  }
+
+  public TicketDto onlinePayTicketByPatient(TicketDto ticketDto) {
+
+    return null;
   }
 
   public void callBillingInvoiceSaveForTicket(

@@ -26,6 +26,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Slf4j
 public class TicketController extends BadRequestHandler {
+
   private final ApiResponseEntityFactory responseFactory;
   private final TicketService ticketService;
 
@@ -33,6 +34,18 @@ public class TicketController extends BadRequestHandler {
   public ResponseEntity<ApiResponse<TicketResponse>> save(@Valid @RequestBody TicketDto ticketDto) {
       return responseFactory.saveResponse("Data Saved Successfully.",
           ticketService.saveTicket(ticketDto));
+  }
+
+  @PostMapping("/save/by-patient")
+  public ResponseEntity<ApiResponse<TicketResponse>> saveTicketByPatient(@Valid @RequestBody TicketDto ticketDto) {
+      return responseFactory.saveResponse("Data Saved Successfully.",
+          ticketService.saveTicketByPatient(ticketDto));
+  }
+
+  @PutMapping("/on-pay/by-patient")
+  public ResponseEntity<ApiResponse<TicketDto>> onlinePayTicketByPatient(@RequestBody TicketDto ticketDto) {
+      return responseFactory.saveResponse("Data Saved Successfully.",
+          ticketService.onlinePayTicketByPatient(ticketDto));
   }
 
   @PutMapping()

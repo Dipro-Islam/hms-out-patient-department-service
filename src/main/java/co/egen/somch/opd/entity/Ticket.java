@@ -90,6 +90,12 @@ public class Ticket extends Auditable {
   @Enumerated(EnumType.STRING)
   private TicketType ticketType;
 
+  @Column(name = "paidFlag")
+  private Boolean paidFlag;
+
+  @Column(name = "online_transaction_id")
+  private String onlineTransactionId;
+
   @OneToMany(mappedBy = "ticket", fetch = FetchType.LAZY)
   private List<Appointment> appointmentList;
 
