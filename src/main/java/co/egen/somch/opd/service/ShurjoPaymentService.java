@@ -1,6 +1,8 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.exception.UserInformException;
+import co.egen.somch.opd.controller.request_dto.ShurjoPaymentVerifyDto;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientInfo;
 import com.shurjomukhi.Shurjopay;
@@ -11,17 +13,14 @@ import com.shurjomukhi.model.VerifiedPayment;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
-import java.util.UUID;
 
 @Service
 public class ShurjoPaymentService {
 
 
-  public String paymentRequest(PatientInfo patientInfo, Ticket ticket) {
+  public PaymentRes paymentRequest(PatientRegInfoDto patientRegInfoDto, Ticket ticket) {
 
     try {
-
-      String uid = UUID.randomUUID().toString(); // transaction or ticket id as request
 
       Shurjopay shurjopay = new Shurjopay();
 
@@ -29,21 +28,19 @@ public class ShurjoPaymentService {
       PaymentReq request = new PaymentReq();
       request.setPrefix("DEM");
       request.setAmount(ticket.getPrice());
-      request.setCustomerOrderId(uid);
+      request.setCustomerOrderId(ticket.getTicketNcId());
       request.setCurrency("BDT");
-      request.setCustomerName(patientInfo.getPatientName());
-      request.setCustomerPhone(patientInfo.getPhoneNumber());
-      request.setCustomerAddress(StringUtils.isNotEmpty(patientInfo.getPermanentAddress())
-          ? patientInfo.getPermanentAddress(): "No Address Found");
-      request.setCustomerCity(StringUtils.isNotEmpty(patientInfo.getPermanentAddressDivision())
-          ? patientInfo.getPermanentAddressDivision(): "No City Found");
+      request.setCustomerName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
+      request.setCustomerPhone(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
+      request.setCustomerAddress(StringUtils.isNotEmpty(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddress())
+          ? patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddress(): "No Address Found");
+      request.setCustomerCity(StringUtils.isNotEmpty(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDivision())
+          ? patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDivision(): "No City Found");
       request.setCustomerPostCode("1212");
-      request.setCustomerEmail(StringUtils.isNotEmpty(patientInfo.getEmail()) ? patientInfo.getEmail(): "notfoundemail@gmail.com");
+      request.setCustomerEmail(StringUtils.isNotEmpty(patientRegInfoDto.getPatientRegInfoContactDto().getEmail()) ? patientRegInfoDto.getPatientRegInfoContactDto().getEmail(): "notfoundemail@gmail.com");
 
-      // Calls first method to initiate a payment
-      PaymentRes paymentRes = shurjopay.makePayment(request);
 
-      return paymentRes.getPaymentUrl();
+      return shurjopay.makePayment(request);
     } catch (ShurjopayException e) {
       e.printStackTrace();
       throw new UserInformException(String
@@ -52,15 +49,15 @@ public class ShurjoPaymentService {
 
   }
 
-  public VerifiedPayment verifyTransaction(String transactionId) {
+  public VerifiedPayment verifyTransaction(ShurjoPaymentVerifyDto shurjoPaymentVerifyDto) {
     try {
       Shurjopay shurjopay = new Shurjopay();
 
-      return shurjopay.verifyPayment(transactionId);
+      return shurjopay.verifyPayment(shurjoPaymentVerifyDto.getTransactionId());
     } catch (ShurjopayException e) {
       e.printStackTrace();
       throw new UserInformException(String
-          .format("Cannot verify payment request for transaction ID [%s] !!!", transactionId));
+          .format("Cannot verify payment request for transaction ID [%s] !!!", shurjoPaymentVerifyDto.getTransactionId()));
     }
   }
 }
