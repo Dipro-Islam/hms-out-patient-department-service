@@ -87,6 +87,7 @@ public class TicketTransform {
       .setTicketDate(ticketDto.getTicketDate() != null ? ticketDto.getTicketDate() : LocalDate.now())
       .setPatientId(ticketDto.getPatientId())
       .setPatientRegId(ticketDto.getPatientRegId())
+        .setPatientName(ticketDto.getPatientName())
       .setPhoneNumber(ticketDto.getPhoneNumber())
       .setInvoiceId(ticketDto.getInvoiceId())
       .setInvoiceNcId(ticketDto.getInvoiceNcId())

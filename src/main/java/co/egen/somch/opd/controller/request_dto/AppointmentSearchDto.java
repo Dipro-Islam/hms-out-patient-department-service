@@ -46,6 +46,7 @@ public class AppointmentSearchDto extends SearchDto {
 
   private String patientId;
   private List<String> patientIdList;
+  private String patientName;
   private String phoneNumber;
   private String patientRegId;
   private List<String> patientRegIdList;

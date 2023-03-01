@@ -104,7 +104,8 @@ public class TicketService {
           .setTicketStatus(TicketStatus.Pending)
           .setPatientId(patientRegInfoDto.getId())
           .setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
-          .setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
+          .setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())
+            .setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
 
         Ticket ticket = TicketTransform.toTicket(ticketDto);
         ticket.setPaidFlag(Boolean.FALSE);
@@ -367,6 +368,11 @@ public class TicketService {
   }
 
   public TicketResponse updateTicketById(String id, TicketDto ticketDto) {
+
+    if (!patientCanBuyCheck(ticketDto)) {
+      throw new UserInformException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
+    }
+
     var ticket = entityValidationService.validateTicket(id);
     if (ticket.getTicketStatus() == TicketStatus.Pending) {
       var patientRegInfoDto = this.getPatientRegInfoDto(
