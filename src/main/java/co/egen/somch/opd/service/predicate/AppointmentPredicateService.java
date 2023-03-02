@@ -111,8 +111,9 @@ public class AppointmentPredicateService {
       orBuilder.or(appointment.appointmentNcId.containsIgnoreCase(searchTerm));
       orBuilder.or(appointment.ticketId.containsIgnoreCase(searchTerm));
       orBuilder.or(appointment.ticketNcId.containsIgnoreCase(searchTerm));
+      orBuilder.or(appointment.ticket.patientName.containsIgnoreCase(searchTerm));
       orBuilder.or(appointment.departmentName.containsIgnoreCase(searchTerm));
-      orBuilder.or(appointment.doctorName.containsIgnoreCase(searchTerm));
+//      orBuilder.or(appointment.doctorName.containsIgnoreCase(searchTerm));
       orBuilder.or(appointment.roomName.containsIgnoreCase(searchTerm));
       orBuilder.or(ticket.patientRegId.containsIgnoreCase(searchTerm));
       orBuilder.or(ticket.phoneNumber.containsIgnoreCase(searchTerm));

@@ -80,6 +80,7 @@ public class TicketPredicateService {
     if(!StringUtils.isEmpty(searchDto.getSearchTerm())) {
       String searchTerm = searchDto.getSearchTerm();
       orBuilder.or(ticket.patientRegId.containsIgnoreCase(searchTerm));
+      orBuilder.or(ticket.patientName.containsIgnoreCase(searchTerm));
       orBuilder.or(ticket.phoneNumber.containsIgnoreCase(searchTerm));
       orBuilder.or(ticket.departmentName.containsIgnoreCase(searchTerm));
       orBuilder.or(ticket.ticketNcId.containsIgnoreCase(searchTerm));

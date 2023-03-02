@@ -70,6 +70,9 @@ public class Ticket extends Auditable {
   @Column(name = "patient_reg_id")
   private String patientRegId;
 
+  @Column(name = "patient_name")
+  private String patientName;
+
   @Column(name = "phone_number")
   private String phoneNumber;
 
