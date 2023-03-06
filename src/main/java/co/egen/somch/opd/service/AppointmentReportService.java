@@ -64,52 +64,56 @@ public class AppointmentReportService {
 
   public byte[] generateTicketAppointmentDetailReport(AppointmentSearchDto searchDto) throws Exception {
 
+    InputStream reportFile = function.apply("/reports/jrxml/department_patient_appointment_detailV1.jrxml");
 
-    List<Appointment> appointmentList = appointmentQueryService.getTicketAppointmentDetailList(searchDto);
-    List<AppointmentDetailReportDto> appointmentDetailReportDtoList =
-        AppointmentTransform.appointmentDetailReportDtoList(appointmentList);
+    List<Prescription> prescriptionList = appointmentQueryService
+        .emergencyDepartmentPatientAppointmentDetailReport(searchDto).stream()
+        .collect(Collectors.toList());
 
-    var patientRegIdList = AppointmentTransform.getPatientIdListFromAppointment(appointmentList);
+    List<Appointment> appointmentList =  prescriptionList.stream()
+        .map(itm-> itm.getAppointment())
+        .collect(Collectors.toList());
 
-    var patientRegListMap = registrationAPI
+    List<String> doctorIdList = prescriptionList.stream()
+        .map(itm-> itm.getCreatedBy())
+        .distinct()
+        .collect(Collectors.toList());
+
+    Map<String, EmployeeDto> employeeDtoMap = employeeInfoService.getEmployeeDtoMap(doctorIdList);
+
+
+    List<DepartmentWiseAppointmentDetailReportDto> detailReportDtoList = AppointmentReportTransform
+        .toDepartmentWiseAppointmentDetailReportDtoList(appointmentList);
+
+    Map<String, PatientRegInfoBasicDto> patientRegListMap = registrationAPI
         .searchPatientRegInfo(PatientRegistrationSearch.builder()
-            .patientRegIdList(patientRegIdList)
+            .patientRegIdList(AppointmentTransform.getPatientIdListFromAppointment(appointmentList))
             .build()).getBody().getData().stream()
         .collect(Collectors
-            .toMap(itm -> itm.getPatientRegInfoBasicDto().getPatientRegId(), itm -> itm.getPatientRegInfoBasicDto()));
+            .toConcurrentMap(itm -> itm.getPatientRegInfoBasicDto().getPatientRegId(), itm -> itm.getPatientRegInfoBasicDto()));
 
-    var doctorIdList = AppointmentTransform.getDoctorIdListFromAppointment(appointmentList);
-
-    Map<String, String> doctorNameListMap = registrationAPI.searchEmployee(EmployeeSearchDto.builder()
-            .idList(doctorIdList).build())
-        .getBody().getData().getContent().stream()
-        .collect(Collectors.toMap(itm-> itm.getEmployeeNcId(), itm-> itm.getFullName()));
-
-    appointmentDetailReportDtoList.stream().forEach(itm -> {
-      Optional.ofNullable(doctorNameListMap.get(itm.getDoctorId()))
-          .ifPresent(doctorId -> {
-            itm.setDoctorName(doctorNameListMap.get(doctorId));
-          });
-    });
-
-    appointmentDetailReportDtoList.stream().forEach(itm -> {
-      Optional.ofNullable(patientRegListMap.get(itm.getPatientRegId()))
-          .ifPresent(patient -> {
-            itm.setPatientName(patient.getPatientName());
-            itm.setGender(Objects.requireNonNullElse(patient.getGenderName(), null));
-          });
+    detailReportDtoList.parallelStream().forEach(itm-> {
+      if(patientRegListMap.containsKey(itm.getPatientNcId())) {
+        var patientBasicInfo = patientRegListMap.get(itm.getPatientNcId());
+        itm.setPatientName(patientBasicInfo.getPatientName());
+        itm.setGender(patientBasicInfo.getGenderName());
+      }
+      if(employeeDtoMap.containsKey(itm.getDoctorId())) {
+        itm.setDoctorName(employeeDtoMap.get(itm.getDoctorId()).getFullName());
+      }
     });
 
 
-    InputStream reportFile = function.apply("/reports/jrxml/opd_appointment_ticket_detail_report2.jrxml");
+    var params = new HashMap<String, Object>();
+    params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+    params.put("departmentName", searchDto.getDepartmentName());
+    params.put("fromDate", DateUtility.getStringFromDate(searchDto.getStartDate(),"dd/MM/yyyy"));
+    params.put("toDate", DateUtility.getStringFromDate(searchDto.getEndDate(),"dd/MM/yyyy"));
+    params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
 
-    Map<String, Object> params = new HashMap<>();
-    params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), DATE_PATTERN));
-    params.put("endDate", DateUtility.getStringFromDate(searchDto.getEndDate(), DATE_PATTERN));
-
-    JasperPrint jasperPrint = JasperFillManager
-        .fillReport(JasperCompileManager.compileReport(reportFile), params,
-            new JRBeanCollectionDataSource(appointmentDetailReportDtoList));
+    JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager.compileReport(reportFile), params,
+        CollectionUtils.isNotEmpty(detailReportDtoList) ?
+            new JRBeanCollectionDataSource(detailReportDtoList): new JREmptyDataSource());
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
