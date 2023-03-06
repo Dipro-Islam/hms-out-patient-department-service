@@ -14,6 +14,7 @@ import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentDetailReportDto;
 import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentSummaryReportDto;
+import co.egen.somch.opd.dto.report.TicketCollectionSummaryReportDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.proxy.EmployeeInfoService;
 import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
@@ -183,36 +184,45 @@ public class AppointmentReportService {
   }
 
 
-  public byte[] generateTicketSummaryReport(AppointmentSearchDto searchDto) throws Exception {
+  public byte[] generateTicketSummaryReport(TicketSearchDto searchDto) throws Exception {
 
-    InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/ticketCollectionSummary.jrxml");
+    List<Ticket> ticketList = ticketQueryService.getTicketList(searchDto);
+    Map<LocalDate, List<Ticket>> groupByTicketDateMap = TicketTransform.groupByTicketDate(ticketList);
+    Map<String, EmployeeDto> employeeDtoMap = employeeInfoService.getEmployeeDtoMap(
+        TicketTransform.getDistinctCreatedById(ticketList));
+    List<TicketCollectionSummaryReportDto> ticketCollectionSummaryReportDtoList = groupByTicketDateMap.entrySet().stream()
+        .map(itm -> {
+          Map<String, List<Ticket>> groupByUserMap = TicketTransform.groupByCreatedBy(itm.getValue());
+          return groupByUserMap.entrySet().stream()
+              .map(user -> {
+                List<Ticket> userTicketList = user.getValue();
+                Ticket ticketInfo = TicketTransform.getTicket(userTicketList);
+                return TicketCollectionSummaryReportDto.builder()
+                    .ticketDate(ticketInfo.getTicketDate())
+                    .ticketFormattedDate(DateUtility
+                        .getStringFromDate(ticketInfo.getTicketDate(), DATE_PATTERN))
+                    .totalTicketCount(TicketTransform.getTotalTicketCount(userTicketList))
+                    .totalTicketCollection(TicketTransform.getTotalTicketCollection(userTicketList))
+                    .collectedById(ticketInfo.getCreatedBy())
+                    .collectedByName(employeeDtoMap.containsKey(ticketInfo.getCreatedBy()) ?
+                        employeeDtoMap.get(ticketInfo.getCreatedBy()).getFullName() : "")
+                    .build();
+              }).collect(Collectors.toList());
+        }).flatMap(List::stream)
+        .sorted(Comparator.comparing(TicketCollectionSummaryReportDto::getTicketDate))
+        .collect(Collectors.toList());
 
-    Predicate predicate = AppointmentPredicateReportService.getTicketPredicate(searchDto);
-
-    final QTicket ticket = QTicket.ticket;
-    final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
-
-    List<Tuple> tuples = query.select(ticket.id.count(), ticket.ticketDate, ticket.price.sum())
-        .from(ticket)
-        .groupBy(ticket.ticketDate)
-        .where(predicate)
-        .fetch();
-
-    List<TicketCollectionSummaryDto> ticketCollectionSummaryDTOList = tuples.stream().map(tuple -> TicketCollectionSummaryDto.builder()
-        .quantity(tuple.get(0, Long.class))
-        .ticketDate(tuple.get(1, LocalDate.class).toString())
-        .price(tuple.get(2, Double.class))
-        .build()
-    ).collect(Collectors.toList());
-
+    InputStream reportFile = function.apply("/reports/jrxml/opd_ticket_collection_summary_report.jrxml");
     Map<String, Object> params = new HashMap<>();
-    params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), DATE_PATTERN));
-    params.put("endDate", DateUtility.getStringFromDate(searchDto.getEndDate(), DATE_PATTERN));
+
+    params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+    params.put("fromDate", searchDto.getFromDate());
+    params.put("toDate", searchDto.getToDate());
+    params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
 
     JasperPrint jasperPrint = JasperFillManager
         .fillReport(JasperCompileManager.compileReport(reportFile), params,
-            new JRBeanCollectionDataSource(ticketCollectionSummaryDTOList));
-
+            new JRBeanCollectionDataSource(ticketCollectionSummaryReportDtoList));
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 

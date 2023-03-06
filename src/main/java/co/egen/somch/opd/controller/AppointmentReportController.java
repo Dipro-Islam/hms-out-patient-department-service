@@ -45,7 +45,7 @@ public class AppointmentReportController {
     }
 
     @PostMapping("/generate-ticket-collection-summary-report")
-    public ResponseEntity<?> generateTicketCollectionSummaryReport(@RequestBody AppointmentSearchDto searchDto) {
+    public ResponseEntity<?> generateTicketCollectionSummaryReport(@RequestBody TicketSearchDto searchDto) {
         try {
             String fileName = UUID.randomUUID().toString().concat(".pdf");
             HttpHeaders headers = new HttpHeaders();
