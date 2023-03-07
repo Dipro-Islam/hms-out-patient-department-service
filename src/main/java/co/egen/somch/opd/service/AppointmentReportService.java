@@ -226,58 +226,56 @@ public class AppointmentReportService {
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
-  public byte[] generateTicketDetailReport(AppointmentSearchDto searchDto) throws Exception {
+  public byte[] generateTicketDetailReport(TicketSearchDto searchDto) throws Exception {
 
-    InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/ticketCollectionDetail.jrxml");
+    InputStream reportFile = function.apply("/reports/jrxml/opd_ticket_collection_detail_report.jrxml");
 
-    Predicate predicate = AppointmentPredicateReportService.getTicketPredicate(searchDto);
+    List<Ticket> ticketList = ticketQueryService.getTicketList(searchDto);
 
-    final QTicket ticket = QTicket.ticket;
-    final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
+    List<String> employeeByIdList = TicketTransform.getEmployeeIdList(ticketList);
+    List<String> patientRegIdList = TicketTransform.getPatientRegIdList(ticketList);
 
-    List<TicketCollectionDetailReportDto> ticketCollectionDetailReportDTOList =
-        query.select(ticket.ticketDate, ticket.ticketNcId, ticket.price, ticket.invoiceNcId, ticket.createdBy)
-            .from(ticket)
-            .where(predicate)
-            .orderBy(ticket.ticketNcId.asc())
-            .fetch()
-            .stream()
-            .map(tuple -> TicketCollectionDetailReportDto.builder()
-                .ticketDate(tuple.get(0, LocalDate.class).toString())
-                .ticketNcId(tuple.get(1, String.class))
-                .price(tuple.get(2, Double.class))
-                .invoiceNumber(tuple.get(3, String.class))
-                .collectedBy(tuple.get(4, String.class))
-                .build()
-            ).collect(Collectors.toList());
+    Map<String, EmployeeDto> employeeDtoMap = employeeInfoService.getEmployeeDtoMap(employeeByIdList);
 
-    var employeeList = ticketCollectionDetailReportDTOList.stream()
-        .map(itm -> itm.getCollectedBy())
-        .distinct()
+    List<PatientRegInfoDto> patientRegDtoList = registrationSupport
+        .getPatientRegInfoList(PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build());
+
+    Map<String, PatientRegInfoDto> patientRegInfoDtoMap = AppointmentReportTransform
+        .toPatientRegInfoMapList(patientRegDtoList);
+
+
+    Map<String, List<Ticket>> createByTicketMap = TicketTransform.groupByCreatedBy(ticketList);
+
+    List<co.egen.somch.opd.dto.report.TicketCollectionDetailReportDto> ticketCollectionDetailReportDtoList = createByTicketMap.entrySet().stream()
+        .map(itm-> {
+          return itm.getValue().stream()
+              .map(detailDto-> AppointmentReportTransform.toTicketCollectionDetailReportDto(detailDto))
+              .sorted(Comparator.comparing(co.egen.somch.opd.dto.report.TicketCollectionDetailReportDto::getTicketDate))
+              .collect(Collectors.toList());
+        }).flatMap(x -> x.stream())
         .collect(Collectors.toList());
 
-    List<EmployeeDto> employeeDtoList = registrationAPI.searchEmployee(EmployeeSearchDto.builder()
-            .idList(employeeList).build())
-        .getBody().getData().getContent().stream()
-        .collect(Collectors.toList());
+    ticketCollectionDetailReportDtoList.parallelStream().forEach(itm-> {
+      Optional.ofNullable(employeeDtoMap.get(itm.getUserId())).ifPresent(employeeDto -> {
+        itm.setUsername(employeeDto.getUsername());
+        itm.setFullName(employeeDto.getFullName());
+      });
+      Optional.ofNullable(patientRegInfoDtoMap.get(itm.getPatientRegId())).ifPresent(patientRegInfoDto -> {
+        itm.setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
+      });
+    });
 
-    ticketCollectionDetailReportDTOList.stream().map(fs ->
-        employeeDtoList.stream()
-            .filter(sec -> sec.getId().equals(fs.getCollectedBy()))
-            .map(itm -> {
-              fs.setCollectedBy(itm.getFullName());
-              return fs;
-            })
-            .collect(Collectors.toList())
-    ).collect(Collectors.toList());
 
-    var params = new HashMap<String, Object>();
-    params.put("startDate", DateUtility.getStringFromDate(searchDto.getStartDate(), DATE_PATTERN));
-    params.put("endDate", DateUtility.getStringFromDate(searchDto.getEndDate(), DATE_PATTERN));
+    Map<String, Object> params = new HashMap<>();
+    params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+    params.put("fromDate", searchDto.getFromDate());
+    params.put("toDate", searchDto.getToDate());
+    params.put("billType", Objects.nonNull(searchDto.getBillType()) ? searchDto.getBillType().getValue(): "All");
+    params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
 
     JasperPrint jasperPrint = JasperFillManager
         .fillReport(JasperCompileManager.compileReport(reportFile), params,
-            new JRBeanCollectionDataSource(ticketCollectionDetailReportDTOList));
+            new JRBeanCollectionDataSource(ticketCollectionDetailReportDtoList));
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
 
