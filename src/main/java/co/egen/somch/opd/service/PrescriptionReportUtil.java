@@ -1,9 +1,6 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.dto.opd_service.PrescriptionDentalFindingDetailDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionEyeDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionVitalDto;
+import co.egen.somch.common.dto.opd_service.*;
 import co.egen.somch.common.enums.opd_service.HeightType;
 import co.egen.somch.common.enums.opd_service.InvestigationStatusEnum;
 import co.egen.somch.common.enums.opd_service.InvestigationTypeEnum;
@@ -114,31 +111,44 @@ public class PrescriptionReportUtil {
                 }).filter(Objects::nonNull).collect(Collectors.toList());
     }
 
-    public static List<PrescriptionLabelReportDto> putInvestigationPathologyListValue(PrescriptionDto prescriptionDto) {
-        return prescriptionDto.getPrescriptionInvestigationDtoList().stream()
-                .filter(prescriptionInvestigationDto -> (StringUtils.isNotEmpty(prescriptionInvestigationDto.getInvestigationName())) &&
-                        (Objects.nonNull(prescriptionInvestigationDto.getInvestigationTypeEnumKey()) &&
-                                prescriptionInvestigationDto.getInvestigationStatusEnumKey().equals(InvestigationStatusEnum.CURRENT_INVESTIGATION) &&
-                                !prescriptionInvestigationDto.getInvestigationTypeEnumKey().equals(InvestigationTypeEnum.RADIOLOGY)))
-                .map(prescriptionInvestigationDto -> {
+    public static List<PrescriptionLabelReportDto> putInvestigationListValue(PrescriptionDto prescriptionDto) {
+        List<PrescriptionLabelReportDto> resultList = new ArrayList<>();
+        List<PrescriptionInvestigationDto> list = prescriptionDto.getPrescriptionInvestigationDtoList();
+        boolean pathologyFlag = true;
+        boolean radiologyFlag = true;
+        for (PrescriptionInvestigationDto dto : list) {
+            if ((StringUtils.isNotEmpty(dto.getInvestigationName())) &&
+                    (Objects.nonNull(dto.getInvestigationTypeEnumKey()) &&
+                            dto.getInvestigationStatusEnumKey().equals(InvestigationStatusEnum.CURRENT_INVESTIGATION) &&
+                            !dto.getInvestigationTypeEnumKey().equals(InvestigationTypeEnum.RADIOLOGY))) {
+                if (pathologyFlag) {
                     PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
-                    prescriptionLabelReportDto.setText(prescriptionInvestigationDto.getInvestigationName() + "(" + prescriptionInvestigationDto.getDepartmentName() + ")");
-                    return prescriptionLabelReportDto;
-                })
-                .collect(Collectors.toList());
-    }
-
-    public static List<PrescriptionLabelReportDto> putInvestigationRadiologyListValue(PrescriptionDto prescriptionDto) {
-        return prescriptionDto.getPrescriptionInvestigationDtoList().stream()
-                .filter(prescriptionInvestigationDto -> (StringUtils.isNotEmpty(prescriptionInvestigationDto.getInvestigationName())) &&
-                        (Objects.nonNull(prescriptionInvestigationDto.getInvestigationTypeEnumKey()) &&
-                                prescriptionInvestigationDto.getInvestigationStatusEnumKey().equals(InvestigationStatusEnum.CURRENT_INVESTIGATION) &&
-                                prescriptionInvestigationDto.getInvestigationTypeEnumKey().equals(InvestigationTypeEnum.RADIOLOGY)))
-                .map(prescriptionInvestigationDto -> {
+                    prescriptionLabelReportDto.setText("<b>Pathology</b>");
+                    resultList.add(prescriptionLabelReportDto);
+                    pathologyFlag = false;
+                }
+                PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
+                prescriptionLabelReportDto.setText("• " + dto.getInvestigationName() + "(" + dto.getDepartmentName() + ")");
+                resultList.add(prescriptionLabelReportDto);
+            }
+        }
+        for (PrescriptionInvestigationDto dto : list) {
+            if ((StringUtils.isNotEmpty(dto.getInvestigationName())) &&
+                    (Objects.nonNull(dto.getInvestigationTypeEnumKey()) &&
+                            dto.getInvestigationStatusEnumKey().equals(InvestigationStatusEnum.CURRENT_INVESTIGATION) &&
+                            dto.getInvestigationTypeEnumKey().equals(InvestigationTypeEnum.RADIOLOGY))) {
+                if (radiologyFlag) {
                     PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
-                    prescriptionLabelReportDto.setText(prescriptionInvestigationDto.getInvestigationName() + "(" + prescriptionInvestigationDto.getDepartmentName() + ")");
-                    return prescriptionLabelReportDto;
-                }).collect(Collectors.toList());
+                    prescriptionLabelReportDto.setText("<b>Radiology</b>");
+                    resultList.add(prescriptionLabelReportDto);
+                    radiologyFlag = false;
+                }
+                PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
+                prescriptionLabelReportDto.setText("• " + dto.getInvestigationName() + "(" + dto.getDepartmentName() + ")");
+                resultList.add(prescriptionLabelReportDto);
+            }
+        }
+        return resultList;
     }
 
     public static List<PrescriptionLabelReportDto> putInvestigationFindingsListValue(PrescriptionDto prescriptionDto) {
@@ -197,27 +207,27 @@ public class PrescriptionReportUtil {
 
     public static List<PrescriptionLabelReportDto> putHistoryListValue(PrescriptionDto prescriptionDto) {
 
-      List<PrescriptionLabelReportDto> historyList = new ArrayList<>();
+        List<PrescriptionLabelReportDto> historyList = new ArrayList<>();
 
-        if(StringUtils.isNotEmpty(prescriptionDto.getFamilyHistory())) {
-          PrescriptionLabelReportDto familyHistoryDto = new PrescriptionLabelReportDto();
-          familyHistoryDto.setText("Family History - " + prescriptionDto.getFamilyHistory());
-          historyList.add(familyHistoryDto);
+        if (StringUtils.isNotEmpty(prescriptionDto.getFamilyHistory())) {
+            PrescriptionLabelReportDto familyHistoryDto = new PrescriptionLabelReportDto();
+            familyHistoryDto.setText("Family History - " + prescriptionDto.getFamilyHistory());
+            historyList.add(familyHistoryDto);
         }
-        if(StringUtils.isNotEmpty(prescriptionDto.getDrugHistory())) {
-          PrescriptionLabelReportDto drugHistoryDto = new PrescriptionLabelReportDto();
-          drugHistoryDto.setText("Drug History - " + prescriptionDto.getDrugHistory());
-          historyList.add(drugHistoryDto);
+        if (StringUtils.isNotEmpty(prescriptionDto.getDrugHistory())) {
+            PrescriptionLabelReportDto drugHistoryDto = new PrescriptionLabelReportDto();
+            drugHistoryDto.setText("Drug History - " + prescriptionDto.getDrugHistory());
+            historyList.add(drugHistoryDto);
         }
-        if(StringUtils.isNotEmpty(prescriptionDto.getPersonalHistory())) {
-          PrescriptionLabelReportDto personalHistoryDto = new PrescriptionLabelReportDto();
-          personalHistoryDto.setText("Personal History - " + prescriptionDto.getPersonalHistory());
-          historyList.add(personalHistoryDto);
+        if (StringUtils.isNotEmpty(prescriptionDto.getPersonalHistory())) {
+            PrescriptionLabelReportDto personalHistoryDto = new PrescriptionLabelReportDto();
+            personalHistoryDto.setText("Personal History - " + prescriptionDto.getPersonalHistory());
+            historyList.add(personalHistoryDto);
         }
-        if(StringUtils.isNotEmpty(prescriptionDto.getTravelHistory())) {
-          PrescriptionLabelReportDto travelHistoryDto = new PrescriptionLabelReportDto();
-          travelHistoryDto.setText("Travel History - " + prescriptionDto.getTravelHistory());
-          historyList.add(travelHistoryDto);
+        if (StringUtils.isNotEmpty(prescriptionDto.getTravelHistory())) {
+            PrescriptionLabelReportDto travelHistoryDto = new PrescriptionLabelReportDto();
+            travelHistoryDto.setText("Travel History - " + prescriptionDto.getTravelHistory());
+            historyList.add(travelHistoryDto);
         }
 
         return historyList;
@@ -349,11 +359,11 @@ public class PrescriptionReportUtil {
 
     public static List<PrescriptionLabelReportDto> putRightOphthalmologyExaminationValue(PrescriptionEyeDto prescriptionEyeDto) {
 
-      if(Objects.isNull(prescriptionEyeDto)) {
-        return new ArrayList<>();
-      }
+        if (Objects.isNull(prescriptionEyeDto)) {
+            return new ArrayList<>();
+        }
 
-      List<PrescriptionLabelReportDto> rightOpDtoList = new ArrayList<>();
+        List<PrescriptionLabelReportDto> rightOpDtoList = new ArrayList<>();
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalVisualAcuityName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
                     .text(checkValueIsNull("Visual Acuity", prescriptionEyeDto.getRightOphthalVisualAcuityName())
@@ -376,7 +386,7 @@ public class PrescriptionReportUtil {
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOphthalVisualFieldName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
                     .text(checkValueIsNull("Visual Field", prescriptionEyeDto.getRightOphthalVisualFieldName())
-                        + checkValueIsNull("", prescriptionEyeDto.getRightOphthalVisualFieldValueName()) )
+                            + checkValueIsNull("", prescriptionEyeDto.getRightOphthalVisualFieldValueName()))
                     .build();
             rightOpDtoList.add(rightDto);
         }
@@ -480,9 +490,9 @@ public class PrescriptionReportUtil {
     }
 
     public static List<PrescriptionLabelReportDto> putLeftOphthalmologyExaminationValue(PrescriptionEyeDto prescriptionEyeDto) {
-      if(Objects.isNull(prescriptionEyeDto)) {
-        return new ArrayList<>();
-      }
+        if (Objects.isNull(prescriptionEyeDto)) {
+            return new ArrayList<>();
+        }
         List<PrescriptionLabelReportDto> leftOpDtoList = new ArrayList<>();
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalVisualAcuityName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
@@ -506,7 +516,7 @@ public class PrescriptionReportUtil {
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getLeftOphthalVisualFieldName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
                     .text(checkValueIsNull("Visual Field", prescriptionEyeDto.getLeftOphthalVisualFieldName())
-                        + checkValueIsNull("", prescriptionEyeDto.getLeftOphthalVisualFieldValueName()))
+                            + checkValueIsNull("", prescriptionEyeDto.getLeftOphthalVisualFieldValueName()))
                     .build();
             leftOpDtoList.add(rightDto);
         }
@@ -605,18 +615,18 @@ public class PrescriptionReportUtil {
         return leftOpDtoList;
     }
 
-  public static boolean isTeethTreated(PrescriptionDto prescriptionDto, String teethNcId) {
-    Objects.requireNonNull(teethNcId);
-    if (Objects.isNull(prescriptionDto.getPrescriptionDentalFindingDtoList()))
-      return false;
-    return prescriptionDto.getPrescriptionDentalFindingDtoList().stream()
-        .filter(dto-> StringUtils.isNotEmpty(dto.getTeethNcId()))
-        .filter(dto -> dto.getTeethNcId().trim().equals(teethNcId.trim())).findFirst().isPresent();
-  }
+    public static boolean isTeethTreated(PrescriptionDto prescriptionDto, String teethNcId) {
+        Objects.requireNonNull(teethNcId);
+        if (Objects.isNull(prescriptionDto.getPrescriptionDentalFindingDtoList()))
+            return false;
+        return prescriptionDto.getPrescriptionDentalFindingDtoList().stream()
+                .filter(dto -> StringUtils.isNotEmpty(dto.getTeethNcId()))
+                .filter(dto -> dto.getTeethNcId().trim().equals(teethNcId.trim())).findFirst().isPresent();
+    }
 
     public static List<PrescriptionLabelReportDto> putDentalFindingsListValue(PrescriptionDto prescriptionDto) {
         return prescriptionDto.getPrescriptionDentalFindingDtoList().stream()
-            .filter(itm-> StringUtils.isNotEmpty(itm.getTeethNcId()))
+                .filter(itm -> StringUtils.isNotEmpty(itm.getTeethNcId()))
                 .map(prescriptionDentalFindingDto -> {
                     PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
                     prescriptionLabelReportDto.setText(prescriptionDentalFindingDto.getTeethName() + ": ");
@@ -628,15 +638,15 @@ public class PrescriptionReportUtil {
                 }).collect(Collectors.toList());
     }
 
-  public static List<PrescriptionLabelReportDto> putOtherDentalFindingsListValue(PrescriptionDto prescriptionDto) {
-    return prescriptionDto.getPrescriptionDentalFindingDtoList().stream()
-        .filter(itm-> Objects.nonNull(itm.getOtherFindingFlag()) && itm.getOtherFindingFlag())
-        .map(prescriptionDentalFindingDto -> {
-          PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
-          prescriptionLabelReportDto.setText(prescriptionDentalFindingDto.getOtherFinding());
-          return prescriptionLabelReportDto;
-        }).collect(Collectors.toList());
-  }
+    public static List<PrescriptionLabelReportDto> putOtherDentalFindingsListValue(PrescriptionDto prescriptionDto) {
+        return prescriptionDto.getPrescriptionDentalFindingDtoList().stream()
+                .filter(itm -> Objects.nonNull(itm.getOtherFindingFlag()) && itm.getOtherFindingFlag())
+                .map(prescriptionDentalFindingDto -> {
+                    PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
+                    prescriptionLabelReportDto.setText(prescriptionDentalFindingDto.getOtherFinding());
+                    return prescriptionLabelReportDto;
+                }).collect(Collectors.toList());
+    }
 
     public static List<PrescriptionDentalTreatmentPlanReportDto> putDentalTreatmentPlanAndExecutionListValue(PrescriptionDto prescriptionDto) {
         return prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList().stream().map(
@@ -680,22 +690,22 @@ public class PrescriptionReportUtil {
         var reportDto = new PrescriptionReportDto();
         BeanUtils.copyProperties(prescription, reportDto);
         reportDto.setEmergencyPatientType(StringUtils
-            .isNotEmpty(prescription.getMedicoLegalId()) ? "Medico Legal": StringUtils
-            .isNotEmpty(prescription.getClinicalId()) ? "Clinical": "");
+                .isNotEmpty(prescription.getMedicoLegalId()) ? "Medico Legal" : StringUtils
+                .isNotEmpty(prescription.getClinicalId()) ? "Clinical" : "");
         reportDto.setMedicoLegalOrClinicalName(StringUtils
-            .isNotEmpty(prescription.getMedicoLegalId()) ? prescription.getMedicoLegalName(): StringUtils
-            .isNotEmpty(prescription.getClinicalId()) ? prescription.getClinicalName(): "");
+                .isNotEmpty(prescription.getMedicoLegalId()) ? prescription.getMedicoLegalName() : StringUtils
+                .isNotEmpty(prescription.getClinicalId()) ? prescription.getClinicalName() : "");
         reportDto.setPrescriptionDate(prescription.getPrescriptionDate().toLocalDate());
         reportDto.setPrescriptionFormattedDate(DateUtility
                 .getStringFromDateTime(prescription.getPrescriptionDate(), "dd/MM/yyyy"));
         reportDto.setAge(getAge(getDate(prescription.getDob().toString()), today(), AGE_SHORT_FORMATTER));
-        reportDto.setDeathName(!StringUtils.isEmpty(prescription.getDeathName()) ? "Death": "");
+        reportDto.setDeathName(!StringUtils.isEmpty(prescription.getDeathName()) ? "Death" : "");
         return reportDto;
     }
 
     public static List<PrescriptionReportDto> toPrescriptionReportDtoList(List<Prescription> prescriptionList) {
         return prescriptionList.stream()
-                .map(itm-> toPrescriptionReportDto(itm))
+                .map(itm -> toPrescriptionReportDto(itm))
                 .collect(Collectors.toList());
     }
 
@@ -712,11 +722,11 @@ public class PrescriptionReportUtil {
                     .build();
             rightOpDtoList.add(rightDto);
         }
-        if(StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularRetinaName())) {
-          PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
-              .text(checkValueIsNull("Retina", prescriptionEyeDto.getRightOcularRetinaName()))
-              .build();
-          rightOpDtoList.add(rightDto);
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularRetinaName())) {
+            PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("Retina", prescriptionEyeDto.getRightOcularRetinaName()))
+                    .build();
+            rightOpDtoList.add(rightDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularVaPhName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
@@ -725,10 +735,10 @@ public class PrescriptionReportUtil {
             rightOpDtoList.add(rightDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularVitreousName())) {
-          PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
-              .text(checkValueIsNull("Vitreous", prescriptionEyeDto.getRightOcularVitreousName()))
-              .build();
-          rightOpDtoList.add(rightDto);
+            PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("Vitreous", prescriptionEyeDto.getRightOcularVitreousName()))
+                    .build();
+            rightOpDtoList.add(rightDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularVaGlassName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
@@ -737,10 +747,10 @@ public class PrescriptionReportUtil {
             rightOpDtoList.add(rightDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularMotilityName())) {
-          PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
-              .text(checkValueIsNull("Ocular Motility", prescriptionEyeDto.getRightOcularMotilityName()))
-              .build();
-          rightOpDtoList.add(rightDto);
+            PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("Ocular Motility", prescriptionEyeDto.getRightOcularMotilityName()))
+                    .build();
+            rightOpDtoList.add(rightDto);
         }
         if (StringUtils.isNotEmpty(prescriptionEyeDto.getRightOcularEyelidName())) {
             PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
@@ -975,31 +985,31 @@ public class PrescriptionReportUtil {
         return leftOpDtoList;
     }
 
-  public static List<PrescriptionLabelReportDto> getOcularExaminationRemarksList(PrescriptionEyeDto prescriptionEyeDto) {
-    if (Objects.isNull(prescriptionEyeDto)) {
-      return new ArrayList<>();
-    }
-    List<PrescriptionLabelReportDto> remarks = new ArrayList<>();
+    public static List<PrescriptionLabelReportDto> getOcularExaminationRemarksList(PrescriptionEyeDto prescriptionEyeDto) {
+        if (Objects.isNull(prescriptionEyeDto)) {
+            return new ArrayList<>();
+        }
+        List<PrescriptionLabelReportDto> remarks = new ArrayList<>();
 
-    if (StringUtils.isNotEmpty(prescriptionEyeDto.getOcularSpectacleUseHistory())) {
-      PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
-          .text(checkValueIsNull("History Of Spectacle Use", prescriptionEyeDto.getOcularSpectacleUseHistory()))
-          .build();
-      remarks.add(rightDto);
-    }
-    if (StringUtils.isNotEmpty(prescriptionEyeDto.getOcularEyeExam())) {
-      PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
-          .text(checkValueIsNull("Eye Examination", prescriptionEyeDto.getOcularEyeExam()))
-          .build();
-      remarks.add(rightDto);
-    }
-    if (StringUtils.isNotEmpty(prescriptionEyeDto.getOcularRemarks())) {
-      PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
-          .text(checkValueIsNull("Remarks", prescriptionEyeDto.getOcularRemarks()))
-          .build();
-      remarks.add(rightDto);
-    }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getOcularSpectacleUseHistory())) {
+            PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("History Of Spectacle Use", prescriptionEyeDto.getOcularSpectacleUseHistory()))
+                    .build();
+            remarks.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getOcularEyeExam())) {
+            PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("Eye Examination", prescriptionEyeDto.getOcularEyeExam()))
+                    .build();
+            remarks.add(rightDto);
+        }
+        if (StringUtils.isNotEmpty(prescriptionEyeDto.getOcularRemarks())) {
+            PrescriptionLabelReportDto rightDto = PrescriptionLabelReportDto.builder()
+                    .text(checkValueIsNull("Remarks", prescriptionEyeDto.getOcularRemarks()))
+                    .build();
+            remarks.add(rightDto);
+        }
 
-    return remarks;
-  }
+        return remarks;
+    }
 }
