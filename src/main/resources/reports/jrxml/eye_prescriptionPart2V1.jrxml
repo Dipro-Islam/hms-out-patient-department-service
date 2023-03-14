@@ -867,9 +867,9 @@
 				<textFieldExpression><![CDATA[$P{signatory}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMM d, yyyy">
-				<reportElement x="0" y="70" width="175" height="10" uuid="df15df33-9c3c-4daf-842c-fc85625949be">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<reportElement x="0" y="70" width="180" height="10" uuid="df15df33-9c3c-4daf-842c-fc85625949be">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
@@ -877,8 +877,9 @@
 				<textFieldExpression><![CDATA["Printing Date & Time: "+$P{printFormattedDateTime}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement mode="Opaque" x="175" y="70" width="45" height="10" backcolor="#FCFCFC" uuid="55d360e4-71fa-430b-b901-779fc5dc8b7d">
+				<reportElement mode="Opaque" x="180" y="70" width="40" height="10" backcolor="#FCFCFC" uuid="55d360e4-71fa-430b-b901-779fc5dc8b7d">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8"/>
