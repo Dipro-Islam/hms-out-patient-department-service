@@ -98,7 +98,7 @@ public class Ticket extends Auditable {
   @Column(name = "paid_flag")
   private Boolean paidFlag;
 
-  @Column(name = "online_transaction_id")
+  @Column(name = "sp_order_id")
   private String onlineTransactionId;
 
   @Column(name = "online_transaction_instantiate_at")

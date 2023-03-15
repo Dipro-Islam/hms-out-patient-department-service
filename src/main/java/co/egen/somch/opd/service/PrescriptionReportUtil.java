@@ -123,12 +123,12 @@ public class PrescriptionReportUtil {
                             !dto.getInvestigationTypeEnumKey().equals(InvestigationTypeEnum.RADIOLOGY))) {
                 if (pathologyFlag) {
                     PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
-                    prescriptionLabelReportDto.setText("<b>Pathology</b>");
+                    prescriptionLabelReportDto.setText("&nbsp;&nbsp;&nbsp;<b>Pathology</b>");
                     resultList.add(prescriptionLabelReportDto);
                     pathologyFlag = false;
                 }
                 PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
-                prescriptionLabelReportDto.setText("• " + dto.getInvestigationName() + "(" + dto.getDepartmentName() + ")");
+                prescriptionLabelReportDto.setText("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• " + dto.getInvestigationName() + "(" + dto.getDepartmentName() + ")");
                 resultList.add(prescriptionLabelReportDto);
             }
         }
@@ -139,12 +139,12 @@ public class PrescriptionReportUtil {
                             dto.getInvestigationTypeEnumKey().equals(InvestigationTypeEnum.RADIOLOGY))) {
                 if (radiologyFlag) {
                     PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
-                    prescriptionLabelReportDto.setText("<b>Radiology</b>");
+                    prescriptionLabelReportDto.setText("&nbsp;&nbsp;&nbsp;<b>Radiology & Imaging</b>");
                     resultList.add(prescriptionLabelReportDto);
                     radiologyFlag = false;
                 }
                 PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
-                prescriptionLabelReportDto.setText("• " + dto.getInvestigationName() + "(" + dto.getDepartmentName() + ")");
+                prescriptionLabelReportDto.setText("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• " + dto.getInvestigationName() + "(" + dto.getDepartmentName() + ")");
                 resultList.add(prescriptionLabelReportDto);
             }
         }
