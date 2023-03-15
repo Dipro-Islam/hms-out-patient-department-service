@@ -49,6 +49,9 @@ public class TicketPredicateService {
     if (null != searchDto.getTicketIdList() && !searchDto.getTicketIdList().isEmpty()) {
       builder.and(ticket.id.in(searchDto.getTicketIdList()));
     }
+    if (!StringUtils.isEmpty(searchDto.getTicketNcIdSearchTerm())) {
+      builder.and(ticket.ticketNcId.containsIgnoreCase(searchDto.getTicketNcIdSearchTerm()));
+    }
     if (!StringUtils.isEmpty(searchDto.getTicketNcId())) {
       builder.and(ticket.ticketNcId.eq(searchDto.getTicketNcId()));
     }

@@ -38,6 +38,7 @@ public class TicketSearchDto extends SearchDto {
   private String ticketId;
   private List<String> ticketIdList;
 
+  private String ticketNcIdSearchTerm;
   private String ticketNcId;
   private List<String> ticketNcIdList;
 
