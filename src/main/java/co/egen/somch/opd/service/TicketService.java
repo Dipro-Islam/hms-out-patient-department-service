@@ -368,7 +368,6 @@ public class TicketService {
   }
 
   public TicketResponse updateTicketById(String id, TicketDto ticketDto) {
-
     if (!patientCanBuyCheck(ticketDto)) {
       throw new UserInformException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
     }
