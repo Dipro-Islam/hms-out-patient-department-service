@@ -11,4 +11,5 @@ import java.util.Optional;
 public interface TicketRepository extends JpaRepository<Ticket, String> , QuerydslPredicateExecutor<Ticket> {
 
   Optional<Ticket> findByTicketNcId(String ticketNcId);
+  Optional<Ticket> findByOnlineTransactionId(String onlineTransactionId);
 }

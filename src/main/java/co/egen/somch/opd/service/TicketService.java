@@ -150,12 +150,14 @@ public class TicketService {
           .setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
         Ticket ticket = TicketTransform.toTicket(ticketDto);
         ticket.setPaidFlag(false);
-        ticket.setOnlineTransactionId(null);
-        ticket = ticketRepository.save(ticket);
         ticketDto.setId(ticket.getId());
+
+        PaymentRes paymentRes = shurjoPaymentService.paymentRequest(patientRegInfoDto, ticket);
+        ticket.setOnlineTransactionId(paymentRes.getSpTxnId());
+        ticketRepository.save(ticket);
         //this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto);
 
-        return shurjoPaymentService.paymentRequest(patientRegInfoDto, ticket);
+        return paymentRes;
       }
     } else {
       throw new UserInformException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
@@ -165,16 +167,13 @@ public class TicketService {
   public VerifiedPayment onlinePayTicketByPatient(ShurjoPaymentVerifyDto paymentVerifyDto) {
 
     VerifiedPayment verifiedPayment  = shurjoPaymentService.verifyTransaction(paymentVerifyDto);
-    System.out.println(verifiedPayment);
-    Ticket ticket = ticketRepository.findByTicketNcId(verifiedPayment.getSpTxnId())
+    Ticket ticket = ticketRepository.findByOnlineTransactionId(verifiedPayment.getSpTxnId())
         .orElseThrow(()-> new UserInformException(String
             .format("Ticket not found with id [%s]", verifiedPayment.getSpTxnId())));
     if(verifiedPayment.getSpStatusCode().equals("1000")) {
       ticket.setPaidFlag(Boolean.TRUE);
-      ticket.setOnlineTransactionId(verifiedPayment.getInvoiceNo());
       ticket.setOnlineTransactionStatus(TransactionStatus.SUCCESS);
     } else {
-      ticket.setOnlineTransactionId(verifiedPayment.getInvoiceNo());
       ticket.setOnlineTransactionStatus(TransactionStatus.FAILED);
     }
     ticket.setOnlineTransactionVerifiedAt(LocalDateTime.now());

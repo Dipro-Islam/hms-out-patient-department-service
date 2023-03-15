@@ -27,7 +27,7 @@ public class ShurjoPaymentService {
       // Prepare payment request to initiate payment
       PaymentReq request = new PaymentReq();
       request.setPrefix("DEM");
-      request.setAmount(ticket.getPrice());
+      request.setAmount(2);
       request.setCustomerOrderId(ticket.getTicketNcId());
       request.setCurrency("BDT");
       request.setCustomerName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
@@ -52,7 +52,7 @@ public class ShurjoPaymentService {
   public VerifiedPayment verifyTransaction(ShurjoPaymentVerifyDto shurjoPaymentVerifyDto) {
     try {
       Shurjopay shurjopay = new Shurjopay();
-
+      System.out.println(shurjoPaymentVerifyDto);
       return shurjopay.verifyPayment(shurjoPaymentVerifyDto.getTransactionId());
     } catch (ShurjopayException e) {
       e.printStackTrace();
