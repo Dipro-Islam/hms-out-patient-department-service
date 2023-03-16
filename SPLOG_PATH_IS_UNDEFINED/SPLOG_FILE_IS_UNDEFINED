@@ -1,0 +1,182 @@
+17:16:15.087 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 6.2.0.Final
+17:16:15.442 [main] INFO  o.s.c.c.c.ConfigServicePropertySourceLocator - Fetching config from server at : http://localhost:8888
+17:16:15.487 [main] INFO  o.s.c.c.c.ConfigServicePropertySourceLocator - Connect Timeout Exception on Url - http://localhost:8888. Will be trying the next url if available
+17:16:15.487 [main] WARN  o.s.c.c.c.ConfigServicePropertySourceLocator - Could not locate PropertySource: I/O error on GET request for "http://localhost:8888/opd-service/local": Connection refused (Connection refused); nested exception is java.net.ConnectException: Connection refused (Connection refused)
+17:16:15.489 [main] INFO  c.e.somch.opd.OpdServiceApplication - The following profiles are active: local
+17:16:16.167 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+17:16:16.277 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 106 ms. Found 39 JPA repository interfaces.
+17:16:16.562 [main] INFO  o.s.cloud.context.scope.GenericScope - BeanFactory id=83497327-6339-31f1-9acf-c0591ccae316
+17:16:16.735 [main] INFO  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration' of type [org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+17:16:16.737 [main] INFO  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration$ReactorDeferringLoadBalancerFilterConfig' of type [org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration$ReactorDeferringLoadBalancerFilterConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+17:16:16.739 [main] INFO  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'reactorDeferringLoadBalancerExchangeFilterFunction' of type [org.springframework.cloud.client.loadbalancer.reactive.DeferringLoadBalancerExchangeFilterFunction] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+17:16:17.054 [main] WARN  o.s.c.s.a.z.ZipkinAutoConfiguration - Check result of the [RestTemplateSender{http://116.68.206.158:9071/api/v2/spans}] contains an error [CheckResult{ok=false, error=org.springframework.web.client.ResourceAccessException: I/O error on POST request for "http://116.68.206.158:9071/api/v2/spans": Connection refused (Connection refused); nested exception is java.net.ConnectException: Connection refused (Connection refused)}]
+17:16:17.461 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 9015 (http)
+17:16:17.465 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-9015"]
+17:16:17.465 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+17:16:17.465 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.56]
+17:16:17.519 [main] INFO  o.a.c.c.C.[.[.[/api/v1/opd] - Initializing Spring embedded WebApplicationContext
+17:16:17.519 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2022 ms
+17:16:17.640 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+17:16:17.668 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.3.Final
+17:16:17.755 [main] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+17:16:17.815 [main] INFO  com.zaxxer.hikari.HikariDataSource - somch_opd_dev - Starting...
+17:16:17.922 [main] INFO  com.zaxxer.hikari.HikariDataSource - somch_opd_dev - Start completed.
+17:16:17.930 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.PostgreSQLDialect
+17:16:18.970 [main] INFO  o.h.tuple.entity.EntityMetamodel - HHH000157: Lazy property fetching available for: co.egen.somch.opd.entity.Appointment
+17:16:19.043 [main] INFO  o.h.tuple.entity.EntityMetamodel - HHH000157: Lazy property fetching available for: co.egen.somch.opd.entity.ReferredAppointmentInfo
+17:16:19.065 [main] INFO  o.h.tuple.entity.EntityMetamodel - HHH000157: Lazy property fetching available for: co.egen.somch.opd.entity.PrescriptionDentalFinding
+17:16:19.163 [main] INFO  o.h.tuple.entity.EntityMetamodel - HHH000157: Lazy property fetching available for: co.egen.somch.opd.entity.PrescriptionTemplate
+17:16:19.288 [main] INFO  o.h.tuple.entity.EntityMetamodel - HHH000157: Lazy property fetching available for: co.egen.somch.opd.entity.Prescription
+17:16:20.057 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+17:16:20.081 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+17:16:20.738 [main] INFO  o.s.c.o.FeignClientFactoryBean - For 'registration-service' URL not provided. Will try picking an instance via load-balancing.
+17:16:21.484 [main] INFO  o.s.c.o.FeignClientFactoryBean - For 'billing-service' URL not provided. Will try picking an instance via load-balancing.
+17:16:22.256 [main] INFO  o.s.c.o.FeignClientFactoryBean - For 'pharmacy-service' URL not provided. Will try picking an instance via load-balancing.
+17:16:23.552 [main] WARN  o.s.b.a.t.ThymeleafAutoConfiguration$DefaultTemplateResolverConfiguration - Cannot find template location: classpath:/templates/ (please add some templates or check your Thymeleaf configuration)
+17:16:23.831 [main] INFO  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: b388f154-0bd7-47bb-b1ac-2a3890481788
+
+17:16:23.951 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 17 endpoint(s) beneath base path '/actuator'
+17:16:23.965 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure Ant [pattern='/**'] with [org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@16944bfc, org.springframework.security.web.context.SecurityContextPersistenceFilter@314f8420, org.springframework.security.web.header.HeaderWriterFilter@7fdbba5d, org.springframework.web.filter.CorsFilter@a0e33ed, org.springframework.security.web.authentication.logout.LogoutFilter@7a78c7f7, org.springframework.security.oauth2.provider.authentication.OAuth2AuthenticationProcessingFilter@f805ab0, co.egen.somch.common.security_config.PermissionAllFilter@68a9d247, co.egen.somch.common.security_config.AccessControlFilter@75d426e0, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@407fda21, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@524206cb, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@412b580d, org.springframework.security.web.session.SessionManagementFilter@7a2f772a, org.springframework.security.web.access.ExceptionTranslationFilter@6270fadb, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@1abf7c9d]
+17:16:23.992 [main] INFO  o.s.c.n.e.c.DiscoveryClientOptionalArgsConfiguration - Eureka HTTP Client uses RestTemplate.
+17:16:24.126 [main] WARN  o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger - Spring Cloud LoadBalancer is currently working with the default cache. You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+17:16:24.212 [main] INFO  o.s.c.n.eureka.InstanceInfoFactory - Setting initial instance status as: STARTING
+17:16:24.229 [main] INFO  c.netflix.discovery.DiscoveryClient - Initializing Eureka in region us-east-1
+17:16:24.232 [main] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+17:16:24.243 [main] INFO  c.netflix.discovery.DiscoveryClient - Disable delta property : false
+17:16:24.243 [main] INFO  c.netflix.discovery.DiscoveryClient - Single vip registry refresh property : null
+17:16:24.244 [main] INFO  c.netflix.discovery.DiscoveryClient - Force full registry fetch : false
+17:16:24.244 [main] INFO  c.netflix.discovery.DiscoveryClient - Application is null : false
+17:16:24.244 [main] INFO  c.netflix.discovery.DiscoveryClient - Registered Applications size is zero : true
+17:16:24.244 [main] INFO  c.netflix.discovery.DiscoveryClient - Application version is -1: true
+17:16:24.244 [main] INFO  c.netflix.discovery.DiscoveryClient - Getting all instance registry info from the eureka server
+17:16:24.393 [main] INFO  c.netflix.discovery.DiscoveryClient - The response status is 200
+17:16:24.396 [main] INFO  c.netflix.discovery.DiscoveryClient - Starting heartbeat executor: renew interval is: 30
+17:16:24.403 [main] INFO  c.n.discovery.InstanceInfoReplicator - InstanceInfoReplicator onDemand update allowed rate per min is 4
+17:16:24.406 [main] INFO  c.netflix.discovery.DiscoveryClient - Discovery Client initialized at timestamp 1678965384405 with initial instances count: 7
+17:16:24.411 [main] INFO  o.s.c.n.e.s.EurekaServiceRegistry - Registering application OPD-SERVICE with eureka with status UP
+17:16:24.411 [main] INFO  c.netflix.discovery.DiscoveryClient - Saw local status change event StatusChangeEvent [timestamp=1678965384411, current=UP, previous=STARTING]
+17:16:24.413 [DiscoveryClient-InstanceInfoReplicator-0] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_OPD-SERVICE/opd-service:9015: registering service...
+17:16:24.414 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-9015"]
+17:16:24.424 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 9015 (http) with context path '/api/v1/opd'
+17:16:24.426 [SimpleAsyncTaskExecutor-47] INFO  o.s.c.n.e.s.EurekaAutoServiceRegistration - Updating port to 9015
+17:16:24.431 [main] INFO  c.e.somch.opd.OpdServiceApplication - Started OpdServiceApplication in 9.646 seconds (JVM running for 10.103)
+17:16:24.448 [DiscoveryClient-InstanceInfoReplicator-0] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_OPD-SERVICE/opd-service:9015 - registration status: 204
+17:16:24.668 [RMI TCP Connection(2)-127.0.0.1] INFO  o.a.c.c.C.[.[.[/api/v1/opd] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+17:16:24.669 [RMI TCP Connection(2)-127.0.0.1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+17:16:24.672 [RMI TCP Connection(2)-127.0.0.1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 3 ms
+17:16:39.861 [http-nio-9015-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        appointmen0_.id as id1_0_,
+        appointmen0_.created_by as created_2_0_,
+        appointmen0_.created_at as created_3_0_,
+        appointmen0_.enabled as enabled4_0_,
+        appointmen0_.hospital_id as hospital5_0_,
+        appointmen0_.update_by as update_b6_0_,
+        appointmen0_.update_at as update_a7_0_,
+        appointmen0_.appointment_date as appointm8_0_,
+        appointmen0_.appointment_nc_id as appointm9_0_,
+        appointmen0_.appointment_status as appoint10_0_,
+        appointmen0_.department_id as departm11_0_,
+        appointmen0_.department_name as departm12_0_,
+        appointmen0_.doctor_id as doctor_13_0_,
+        appointmen0_.doctor_name as doctor_14_0_,
+        appointmen0_.opd_lookup_detail_id_for_chief_complaint as opd_loo15_0_,
+        appointmen0_.opd_lookup_detail_name_for_chief_complaint as opd_loo16_0_,
+        appointmen0_.opd_lookup_detail_nc_id_for_chief_complaint as opd_loo17_0_,
+        appointmen0_.patient_id as patient18_0_,
+        appointmen0_.patient_reg_id as patient19_0_,
+        appointmen0_.prescribing_at as prescri20_0_,
+        appointmen0_.prescribing_by_id as prescri21_0_,
+        appointmen0_.prescribing_by_name as prescri22_0_,
+        appointmen0_.priority_details as priorit23_0_,
+        appointmen0_.priority_id as priorit24_0_,
+        appointmen0_.referred_appointment_info_id as referre25_0_,
+        appointmen0_.room_id as room_id26_0_,
+        appointmen0_.room_name as room_na27_0_,
+        appointmen0_.serial_no as serial_28_0_,
+        appointmen0_.ticket_id as ticket_29_0_,
+        appointmen0_.ticket_nc_id as ticket_30_0_,
+        appointmen0_.user_input_for_chief_complaint as user_in31_0_ 
+    from
+        opd_appointment appointmen0_ 
+    where
+        appointmen0_.room_id=? 
+        and appointmen0_.appointment_date=?
+17:16:39.865 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [e707a898-30cc-47fe-8e12-cc097dbc601a]
+17:16:39.866 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [DATE] - [2023-03-16]
+17:16:41.039 [AsyncReporter{RestTemplateSender{http://116.68.206.158:9071/api/v2/spans}}] WARN  z.r.AsyncReporter$BoundedAsyncReporter - Spans were dropped due to exceptions. All subsequent errors will be logged at FINE level.
+17:16:41.040 [AsyncReporter{RestTemplateSender{http://116.68.206.158:9071/api/v2/spans}}] WARN  z.r.AsyncReporter$BoundedAsyncReporter - Dropped 2 spans due to ResourceAccessException(I/O error on POST request for "http://116.68.206.158:9071/api/v2/spans": Connection refused (Connection refused); nested exception is java.net.ConnectException: Connection refused (Connection refused))
+org.springframework.web.client.ResourceAccessException: I/O error on POST request for "http://116.68.206.158:9071/api/v2/spans": Connection refused (Connection refused); nested exception is java.net.ConnectException: Connection refused (Connection refused)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:785)
+	at org.springframework.cloud.sleuth.zipkin2.ZipkinRestTemplateWrapper.doExecute(ZipkinRestTemplateWrapper.java:69)
+	at org.springframework.web.client.RestTemplate.exchange(RestTemplate.java:660)
+	at org.springframework.cloud.sleuth.zipkin2.RestTemplateSender.post(RestTemplateSender.java:151)
+	at org.springframework.cloud.sleuth.zipkin2.RestTemplateSender$HttpPostCall.doExecute(RestTemplateSender.java:169)
+	at org.springframework.cloud.sleuth.zipkin2.RestTemplateSender$HttpPostCall.doExecute(RestTemplateSender.java:159)
+	at zipkin2.Call$Base.execute(Call.java:391)
+	at zipkin2.reporter.AsyncReporter$BoundedAsyncReporter.flush(AsyncReporter.java:299)
+	at zipkin2.reporter.AsyncReporter$Flusher.run(AsyncReporter.java:378)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+Caused by: java.net.ConnectException: Connection refused (Connection refused)
+	at java.base/java.net.PlainSocketImpl.socketConnect(Native Method)
+	at java.base/java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:412)
+	at java.base/java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:255)
+	at java.base/java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:237)
+	at java.base/java.net.Socket.connect(Socket.java:609)
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:177)
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:507)
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:602)
+	at java.base/sun.net.www.http.HttpClient.<init>(HttpClient.java:275)
+	at java.base/sun.net.www.http.HttpClient.New(HttpClient.java:374)
+	at java.base/sun.net.www.http.HttpClient.New(HttpClient.java:395)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getNewHttpClient(HttpURLConnection.java:1253)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1187)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1081)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1015)
+	at org.springframework.http.client.SimpleBufferingClientHttpRequest.executeInternal(SimpleBufferingClientHttpRequest.java:76)
+	at org.springframework.http.client.AbstractBufferingClientHttpRequest.executeInternal(AbstractBufferingClientHttpRequest.java:48)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:776)
+	... 9 common frames omitted
+17:17:09.418 [http-nio-9015-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        appointmen0_.id as id1_0_,
+        appointmen0_.created_by as created_2_0_,
+        appointmen0_.created_at as created_3_0_,
+        appointmen0_.enabled as enabled4_0_,
+        appointmen0_.hospital_id as hospital5_0_,
+        appointmen0_.update_by as update_b6_0_,
+        appointmen0_.update_at as update_a7_0_,
+        appointmen0_.appointment_date as appointm8_0_,
+        appointmen0_.appointment_nc_id as appointm9_0_,
+        appointmen0_.appointment_status as appoint10_0_,
+        appointmen0_.department_id as departm11_0_,
+        appointmen0_.department_name as departm12_0_,
+        appointmen0_.doctor_id as doctor_13_0_,
+        appointmen0_.doctor_name as doctor_14_0_,
+        appointmen0_.opd_lookup_detail_id_for_chief_complaint as opd_loo15_0_,
+        appointmen0_.opd_lookup_detail_name_for_chief_complaint as opd_loo16_0_,
+        appointmen0_.opd_lookup_detail_nc_id_for_chief_complaint as opd_loo17_0_,
+        appointmen0_.patient_id as patient18_0_,
+        appointmen0_.patient_reg_id as patient19_0_,
+        appointmen0_.prescribing_at as prescri20_0_,
+        appointmen0_.prescribing_by_id as prescri21_0_,
+        appointmen0_.prescribing_by_name as prescri22_0_,
+        appointmen0_.priority_details as priorit23_0_,
+        appointmen0_.priority_id as priorit24_0_,
+        appointmen0_.referred_appointment_info_id as referre25_0_,
+        appointmen0_.room_id as room_id26_0_,
+        appointmen0_.room_name as room_na27_0_,
+        appointmen0_.serial_no as serial_28_0_,
+        appointmen0_.ticket_id as ticket_29_0_,
+        appointmen0_.ticket_nc_id as ticket_30_0_,
+        appointmen0_.user_input_for_chief_complaint as user_in31_0_ 
+    from
+        opd_appointment appointmen0_ 
+    where
+        appointmen0_.room_id=? 
+        and appointmen0_.appointment_date=?
+17:17:09.418 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [e707a898-30cc-47fe-8e12-cc097dbc601a]
+17:17:09.418 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [DATE] - [2023-03-16]
