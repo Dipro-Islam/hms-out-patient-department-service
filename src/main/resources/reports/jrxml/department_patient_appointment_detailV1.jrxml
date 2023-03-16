@@ -541,7 +541,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="242" y="0" width="40" height="15" backcolor="#FCFCFC" uuid="6d9d038c-9e3c-4c65-a078-52763ade2568">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -550,7 +550,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
 			</textField>
-			<textField pattern="MMM d, yyyy">
+			<textField pattern="MMM d, yyyy" isBlankWhenNull="true">
 				<reportElement x="0" y="0" width="175" height="15" uuid="de696399-eda8-464d-8edf-224b46c84238">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -621,7 +621,7 @@
 				</textElement>
 				<text><![CDATA[Powered By: eGeneration & MARS JV]]></text>
 			</staticText>
-			<textField evaluationTime="Report">
+			<textField evaluationTime="Report" isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="283" y="65" width="20" height="15" backcolor="#FCFCFC" uuid="07897400-749e-4f6e-b125-1f7966f06976">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -640,7 +640,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
 			</textField>
-			<textField pattern="MMM d, yyyy">
+			<textField pattern="MMM d, yyyy" isBlankWhenNull="true">
 				<reportElement x="1" y="65" width="175" height="15" uuid="8e7ae9d3-d302-42a1-8f18-df2d5ad5a26d">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
