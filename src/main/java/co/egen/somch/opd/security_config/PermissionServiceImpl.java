@@ -25,8 +25,8 @@ public class PermissionServiceImpl implements PermissionService {
       new ApiInfoDto("get","/api/v1/opd/v3/api-docs/swagger-config"),
       new ApiInfoDto("get","/api/v1/opd/swagger-ui/favicon-32x32.png"),
       new ApiInfoDto("get","/api/v1/opd/v3/api-docs"),
-      new ApiInfoDto("post","/api/v1/opd/ticket/save/by-patient"),
-        new ApiInfoDto("put","/api/v1/opd/ticket/on-pay/by-patient"),
+//      new ApiInfoDto("post","/api/v1/opd/ticket/save/by-patient"),
+//        new ApiInfoDto("put","/api/v1/opd/ticket/on-pay/by-patient"),
 
       new ApiInfoDto("post","/api/v1/opd/test-with-out-auth")
     );
