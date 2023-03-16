@@ -46,7 +46,7 @@
 					</textElement>
 					<text><![CDATA[User:]]></text>
 				</staticText>
-				<textField>
+				<textField isBlankWhenNull="true">
 					<reportElement x="33" y="6" width="247" height="20" uuid="f82cfc81-6674-4e41-b4a6-38878eed33f9">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -73,7 +73,7 @@
 					</textElement>
 					<text><![CDATA[Date:]]></text>
 				</staticText>
-				<textField>
+				<textField isBlankWhenNull="true">
 					<reportElement x="33" y="1" width="147" height="20" uuid="ba44e0b0-2f51-48c1-b97e-4e61986533e9">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -189,11 +189,11 @@
 		<band height="125">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
-				<reportElement x="118" y="21" width="328" height="15" uuid="4e7cc1ca-37df-46bc-96f4-154a576b0453">
+				<reportElement x="122" y="21" width="432" height="15" uuid="4e7cc1ca-37df-46bc-96f4-154a576b0453">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="9" isBold="true"/>
+					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Medical Road, Kajolshah, Sylhet-3100, Bangladesh Tel:02996640247]]></text>
 			</staticText>
@@ -223,11 +223,11 @@
 				<text><![CDATA[Date:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="118" y="36" width="328" height="15" uuid="7dd11d51-ab8f-4381-afb8-84b9d96f3def">
+				<reportElement x="122" y="36" width="432" height="15" uuid="7dd11d51-ab8f-4381-afb8-84b9d96f3def">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="9" isBold="true"/>
+					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Mob:01716114516 Email: magomch@hospi.dghs.gov.bd]]></text>
 			</staticText>
@@ -261,7 +261,7 @@
 				<textFieldExpression><![CDATA[$P{fromDate}.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"))]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="113" y="1" width="348" height="18" uuid="8de07dbc-aeea-4ee4-8012-6ce28699c07f"/>
+				<reportElement x="122" y="1" width="432" height="18" uuid="8de07dbc-aeea-4ee4-8012-6ce28699c07f"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="14" isBold="true"/>
 				</textElement>
@@ -290,21 +290,21 @@
 	<detail>
 		<band height="20">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="0" y="0" width="37" height="20" uuid="bee9b8f3-0c34-4e88-83ce-14895d605eb9">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$V{dateGroup_COUNT}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="37" y="0" width="200" height="20" uuid="b0254b0a-a3b9-455a-a39c-31f49a03d575">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{totalTicketCount}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="237" y="0" width="165" height="20" uuid="fff378b8-99e9-4afd-8403-d6c2a18bdbac">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -312,7 +312,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{totalTicketCollection}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="402" y="0" width="155" height="20" uuid="fe8aab72-bd12-43a4-a25a-c5d3a46ee238">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
