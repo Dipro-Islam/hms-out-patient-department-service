@@ -13,3 +13,11 @@ spring:
   profiles:
     active: '@spring.active.profile@'
 
+app:
+  shurjopay:
+    username: demo
+    password: demowb4&n$6un28$
+    token-url: https://engine.shurjopayment.com/api/get_token
+    verify-url: https://engine.shurjopayment.com/api/verification
+    return-url: http://localhost:4225/module/buy-ticket/verify
+    cancel-url: http://localhost:4225/module/buy-ticket/cancel

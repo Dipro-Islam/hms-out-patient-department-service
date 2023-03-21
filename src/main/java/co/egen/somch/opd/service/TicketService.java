@@ -34,12 +34,13 @@ import co.egen.somch.opd.service.enums.ReportResourceEnum;
 import co.egen.somch.opd.service.enums.TicketSortKey;
 import co.egen.somch.opd.service.query.TicketQueryService;
 import co.egen.somch.opd.service.transform.TicketTransform;
+import co.egen.somch.opd.shurjopay.ShurjoPayPaymentResponse;
+import co.egen.somch.opd.shurjopay.ShurjoPaymentVerifyRequest;
+import co.egen.somch.opd.shurjopay.ShurjoPaymentVerifyResponse;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import com.querydsl.jpa.impl.JPAQueryFactory;
-import com.shurjomukhi.model.PaymentRes;
-import com.shurjomukhi.model.VerifiedPayment;
 import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
@@ -58,6 +59,7 @@ import java.io.InputStream;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.function.Function;
@@ -105,7 +107,7 @@ public class TicketService {
           .setPatientId(patientRegInfoDto.getId())
           .setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
           .setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())
-            .setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
+          .setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
 
         Ticket ticket = TicketTransform.toTicket(ticketDto);
         ticket.setPaidFlag(Boolean.FALSE);
@@ -121,12 +123,12 @@ public class TicketService {
     }
   }
 
-  public PaymentRes saveTicketByPatient(TicketDto ticketDto) {
+  public ShurjoPayPaymentResponse saveTicketByPatient(TicketDto ticketDto) {
     if (patientCanBuyCheck(ticketDto)) {
       synchronized (this) {
 
         var patientRegInfoDto = this.getPatientRegInfoDto(
-            PatientRegistrationSearch.builder().patientRegId(ticketDto.getPatientRegId()).build()
+          PatientRegistrationSearch.builder().patientRegId(ticketDto.getPatientRegId()).build()
         );
 
 //        //todo: need to replace by api call
@@ -149,34 +151,34 @@ public class TicketService {
           .setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
         Ticket ticket = TicketTransform.toTicket(ticketDto);
         ticket.setPaidFlag(false);
-        ticket.setOnlineTransactionId(null);
         ticket = ticketRepository.save(ticket);
         ticketDto.setId(ticket.getId());
-        //this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto);
 
-        return shurjoPaymentService.paymentRequest(patientRegInfoDto, ticket);
+        ShurjoPayPaymentResponse shurjoPayPaymentResponse = shurjoPaymentService.paymentRequest(patientRegInfoDto, ticket);
+        ticket.setOnlineTransactionId(shurjoPayPaymentResponse.getSpTxnId());
+        return shurjoPayPaymentResponse;
       }
     } else {
       throw new UserInformException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
     }
   }
 
-  public VerifiedPayment onlinePayTicketByPatient(ShurjoPaymentVerifyDto paymentVerifyDto) {
+  public ShurjoPaymentVerifyResponse onlinePayTicketByPatient(ShurjoPaymentVerifyRequest paymentVerifyDto) {
 
 
-    VerifiedPayment verifiedPayment  = shurjoPaymentService.verifyTransaction(paymentVerifyDto);
+    ShurjoPaymentVerifyResponse verifiedPayment  = shurjoPaymentService.verifyTransaction(paymentVerifyDto);
 
-    Ticket ticket = ticketRepository.findByTicketNcId(verifiedPayment.getSpTxnId())
+    Ticket ticket = ticketRepository.findByOnlineTransactionId(verifiedPayment.getSpTxnId())
         .orElseThrow(()-> new UserInformException(String
             .format("Ticket not found with id [%s]", verifiedPayment.getSpTxnId())));
 
     var patientRegInfoDto = this.getPatientRegInfoDto(
-        PatientRegistrationSearch.builder()
-            .patientRegId(ticket.getPatientRegId())
-            .build()
+      PatientRegistrationSearch.builder()
+        .patientRegId(ticket.getPatientRegId())
+        .build()
     );
 
-    if(verifiedPayment.getSpStatusCode().equals("1000")) {
+    if (verifiedPayment.getSpStatusCode().equals("1000")) {
       ticket.setPaidFlag(Boolean.TRUE);
       ticket.setOnlineTransactionStatus(TransactionStatus.SUCCESS);
       this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto);
@@ -199,20 +201,16 @@ public class TicketService {
     if (ticket.getTicketType().equals(TicketType.OPD_GENERAL)) {
       ticketPrice = BigDecimal.valueOf(10);
       invoiceCreationSource = InvoiceCreationSource.TICKET_OPD_GENERAL;
-    }
-    else if (ticket.getTicketType().equals(TicketType.OPD_FREE)) {
+    } else if (ticket.getTicketType().equals(TicketType.OPD_FREE)) {
       ticketPrice = BigDecimal.valueOf(0);
       invoiceCreationSource = InvoiceCreationSource.TICKET_OPD_PRIVILEGE;
-    }
-    else if (ticket.getTicketType().equals(TicketType.EMERGENCY_GENERAL)) {
+    } else if (ticket.getTicketType().equals(TicketType.EMERGENCY_GENERAL)) {
       ticketPrice = BigDecimal.valueOf(0);
       invoiceCreationSource = InvoiceCreationSource.TICKET_EMERGENCY_GENERAL;
-    }
-    else if (ticket.getTicketType().equals(TicketType.EMERGENCY_FREE)) {
+    } else if (ticket.getTicketType().equals(TicketType.EMERGENCY_FREE)) {
       ticketPrice = BigDecimal.valueOf(0);
       invoiceCreationSource = InvoiceCreationSource.TICKET_EMERGENCY_PRIVILEGE;
-    }
-    else {
+    } else {
       throw new UserInformException("unknown invoice source");
     }
     invoiceDto.setInvoiceCreationSource(invoiceCreationSource);
@@ -359,7 +357,7 @@ public class TicketService {
       final QTicket ticket = QTicket.ticket;
       final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
       return query.from(ticket)
-        .where(  ticket.ticketNcId.like("%" + ticketValue + "%")  )
+        .where(ticket.ticketNcId.like("%" + ticketValue + "%"))
         .orderBy(ticket.ticketNcId.desc())
         .fetchFirst();
     }
@@ -374,8 +372,27 @@ public class TicketService {
   }
 
   public TicketResponse updateTicketById(String id, TicketDto ticketDto) {
-    if (!patientCanBuyCheck(ticketDto)) {
-      throw new UserInformException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
+
+    final QTicket qTicket = QTicket.ticket;
+    final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
+
+    var ticketForThisPatient = query.from(qTicket)
+      .where(qTicket.id.eq(ticketDto.getId())).fetchFirst();
+
+    if (!Objects.equals(ticketForThisPatient.getDepartmentId(), ticketDto.getDepartmentId())) {
+
+      final JPAQuery<Ticket> query2 = new JPAQuery<>(entityManager);
+      var ticketListForToday = query2.from(qTicket)
+        .where(
+          qTicket.ticketDate.eq(LocalDate.now())
+            .and(qTicket.patientId.eq(ticketDto.getPatientId()))
+            .and(qTicket.departmentId.eq(ticketDto.getDepartmentId()))
+            .and(qTicket.enabled.eq(true))
+        )
+        .fetch();
+        if( ticketListForToday.size()>0){
+          throw new UserInformException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
+        }
     }
 
     var ticket = entityValidationService.validateTicket(id);
@@ -394,7 +411,7 @@ public class TicketService {
       ticket = ticketRepository.save(ticket);
       return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
     } else {
-      throw new NotFoundException("You can not update the ticket. Ticket is invalid or Already have an appointment for this ticket.");
+      throw new UserInformException("You can not update the ticket. Ticket is invalid or Already have an appointment for this ticket.");
     }
   }
 

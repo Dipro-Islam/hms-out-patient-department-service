@@ -9,10 +9,10 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.ShurjoPaymentVerifyDto;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.controller.response_dto.TicketResponse;
-import co.egen.somch.opd.service.ShurjoPaymentService;
 import co.egen.somch.opd.service.TicketService;
-import com.shurjomukhi.model.PaymentRes;
-import com.shurjomukhi.model.VerifiedPayment;
+import co.egen.somch.opd.shurjopay.ShurjoPayPaymentResponse;
+import co.egen.somch.opd.shurjopay.ShurjoPaymentVerifyRequest;
+import co.egen.somch.opd.shurjopay.ShurjoPaymentVerifyResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -42,7 +42,7 @@ public class TicketController extends BadRequestHandler {
   }
 
   @PostMapping("/save/by-patient")
-  public ResponseEntity<ApiResponse<PaymentRes>> saveTicketByPatient(@Valid @RequestBody TicketDto ticketDto) {
+  public ResponseEntity<ApiResponse<ShurjoPayPaymentResponse>> saveTicketByPatient(@Valid @RequestBody TicketDto ticketDto) {
       try {
         return responseFactory.saveResponse("Data Saved Successfully.",
             ticketService.saveTicketByPatient(ticketDto));
@@ -53,8 +53,8 @@ public class TicketController extends BadRequestHandler {
   }
 
   @PutMapping("/on-pay/by-patient")
-  public ResponseEntity<ApiResponse<VerifiedPayment>> paymentVerify(
-      @Valid @RequestBody ShurjoPaymentVerifyDto paymentVerifyDto) {
+  public ResponseEntity<ApiResponse<ShurjoPaymentVerifyResponse>> paymentVerify(
+      @Valid @RequestBody ShurjoPaymentVerifyRequest paymentVerifyDto) {
 
     return responseFactory.getResponse(ticketService.onlinePayTicketByPatient(paymentVerifyDto));
   }
