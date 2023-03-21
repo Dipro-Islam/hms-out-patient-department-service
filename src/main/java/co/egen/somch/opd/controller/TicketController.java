@@ -3,6 +3,7 @@ package co.egen.somch.opd.controller;
 import co.egen.somch.common.dto.opd_service.TicketDto;
 import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.ShurjoPaymentVerifyDto;
@@ -42,8 +43,13 @@ public class TicketController extends BadRequestHandler {
 
   @PostMapping("/save/by-patient")
   public ResponseEntity<ApiResponse<PaymentRes>> saveTicketByPatient(@Valid @RequestBody TicketDto ticketDto) {
-      return responseFactory.saveResponse("Data Saved Successfully.",
-          ticketService.saveTicketByPatient(ticketDto));
+      try {
+        return responseFactory.saveResponse("Data Saved Successfully.",
+            ticketService.saveTicketByPatient(ticketDto));
+      } catch (Exception e) {
+        e.printStackTrace();
+        throw new UserInformException("error..");
+      }
   }
 
   @PutMapping("/on-pay/by-patient")

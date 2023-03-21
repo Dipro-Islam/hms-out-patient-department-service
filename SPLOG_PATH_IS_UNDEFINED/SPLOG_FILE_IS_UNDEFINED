@@ -1,0 +1,2184 @@
+19:04:31.996 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 6.2.0.Final
+19:04:32.365 [main] INFO  o.s.c.c.c.ConfigServicePropertySourceLocator - Fetching config from server at : http://localhost:8888
+19:04:32.405 [main] INFO  o.s.c.c.c.ConfigServicePropertySourceLocator - Connect Timeout Exception on Url - http://localhost:8888. Will be trying the next url if available
+19:04:32.405 [main] WARN  o.s.c.c.c.ConfigServicePropertySourceLocator - Could not locate PropertySource: I/O error on GET request for "http://localhost:8888/opd-service/local": Connection refused (Connection refused); nested exception is java.net.ConnectException: Connection refused (Connection refused)
+19:04:32.407 [main] INFO  c.e.somch.opd.OpdServiceApplication - The following profiles are active: local
+19:04:33.097 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+19:04:33.204 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 103 ms. Found 39 JPA repository interfaces.
+19:04:33.516 [main] INFO  o.s.cloud.context.scope.GenericScope - BeanFactory id=83497327-6339-31f1-9acf-c0591ccae316
+19:04:33.697 [main] INFO  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration' of type [org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+19:04:33.699 [main] INFO  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration$ReactorDeferringLoadBalancerFilterConfig' of type [org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration$ReactorDeferringLoadBalancerFilterConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+19:04:33.700 [main] INFO  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'reactorDeferringLoadBalancerExchangeFilterFunction' of type [org.springframework.cloud.client.loadbalancer.reactive.DeferringLoadBalancerExchangeFilterFunction] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+19:04:34.526 [main] WARN  o.s.c.s.a.z.ZipkinAutoConfiguration - Check result of the [RestTemplateSender{http://116.68.206.158:9071/api/v2/spans}] contains an error [CheckResult{ok=false, error=org.springframework.web.client.ResourceAccessException: I/O error on POST request for "http://116.68.206.158:9071/api/v2/spans": connect timed out; nested exception is java.net.SocketTimeoutException: connect timed out}]
+19:04:35.745 [main] INFO  o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+19:04:36.809 [main] INFO  o.s.cloud.commons.util.InetUtils - Cannot determine local hostname
+19:04:37.084 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 9015 (http)
+19:04:37.090 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-9015"]
+19:04:37.090 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+19:04:37.090 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.56]
+19:04:37.156 [main] INFO  o.a.c.c.C.[.[.[/api/v1/opd] - Initializing Spring embedded WebApplicationContext
+19:04:37.156 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 4741 ms
+19:04:37.341 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+19:04:37.384 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.3.Final
+19:04:37.470 [main] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+19:04:37.531 [main] INFO  com.zaxxer.hikari.HikariDataSource - somch_opd_dev - Starting...
+19:04:38.561 [main] INFO  com.zaxxer.hikari.HikariDataSource - somch_opd_dev - Start completed.
+19:04:38.575 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.PostgreSQLDialect
+19:04:39.785 [main] INFO  o.h.tuple.entity.EntityMetamodel - HHH000157: Lazy property fetching available for: co.egen.somch.opd.entity.Appointment
+19:04:39.871 [main] INFO  o.h.tuple.entity.EntityMetamodel - HHH000157: Lazy property fetching available for: co.egen.somch.opd.entity.ReferredAppointmentInfo
+19:04:39.891 [main] INFO  o.h.tuple.entity.EntityMetamodel - HHH000157: Lazy property fetching available for: co.egen.somch.opd.entity.PrescriptionDentalFinding
+19:04:39.933 [main] INFO  o.h.tuple.entity.EntityMetamodel - HHH000157: Lazy property fetching available for: co.egen.somch.opd.entity.Ticket
+19:04:39.992 [main] INFO  o.h.tuple.entity.EntityMetamodel - HHH000157: Lazy property fetching available for: co.egen.somch.opd.entity.PrescriptionTemplate
+19:04:40.101 [main] INFO  o.h.tuple.entity.EntityMetamodel - HHH000157: Lazy property fetching available for: co.egen.somch.opd.entity.Prescription
+19:05:35.553 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+19:05:35.576 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+19:05:36.284 [main] INFO  o.s.c.o.FeignClientFactoryBean - For 'registration-service' URL not provided. Will try picking an instance via load-balancing.
+19:05:37.075 [main] INFO  o.s.c.o.FeignClientFactoryBean - For 'billing-service' URL not provided. Will try picking an instance via load-balancing.
+19:05:37.831 [main] INFO  o.s.c.o.FeignClientFactoryBean - For 'pharmacy-service' URL not provided. Will try picking an instance via load-balancing.
+19:05:39.148 [main] WARN  o.s.b.a.t.ThymeleafAutoConfiguration$DefaultTemplateResolverConfiguration - Cannot find template location: classpath:/templates/ (please add some templates or check your Thymeleaf configuration)
+19:05:39.418 [main] INFO  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 0f5b4999-8889-43be-9097-3bb8a2528a2a
+
+19:05:39.522 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 17 endpoint(s) beneath base path '/actuator'
+19:05:39.536 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure Ant [pattern='/**'] with [org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@7e282ec9, org.springframework.security.web.context.SecurityContextPersistenceFilter@26b9269d, org.springframework.security.web.header.HeaderWriterFilter@6943b622, org.springframework.web.filter.CorsFilter@6050ea4e, org.springframework.security.web.authentication.logout.LogoutFilter@7958703d, org.springframework.security.oauth2.provider.authentication.OAuth2AuthenticationProcessingFilter@779ca85f, co.egen.somch.common.security_config.PermissionAllFilter@5f17910c, co.egen.somch.common.security_config.AccessControlFilter@430e10a5, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@df0efb4, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@bc25046, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@7c6f306b, org.springframework.security.web.session.SessionManagementFilter@144cf818, org.springframework.security.web.access.ExceptionTranslationFilter@32ea52d, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@4fddc3cb]
+19:05:39.560 [main] INFO  o.s.c.n.e.c.DiscoveryClientOptionalArgsConfiguration - Eureka HTTP Client uses RestTemplate.
+19:05:39.808 [main] WARN  o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger - Spring Cloud LoadBalancer is currently working with the default cache. You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+19:05:39.890 [main] INFO  o.s.c.n.eureka.InstanceInfoFactory - Setting initial instance status as: STARTING
+19:05:39.906 [main] INFO  c.netflix.discovery.DiscoveryClient - Initializing Eureka in region us-east-1
+19:05:39.909 [main] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+19:05:39.920 [main] INFO  c.netflix.discovery.DiscoveryClient - Disable delta property : false
+19:05:39.920 [main] INFO  c.netflix.discovery.DiscoveryClient - Single vip registry refresh property : null
+19:05:39.920 [main] INFO  c.netflix.discovery.DiscoveryClient - Force full registry fetch : false
+19:05:39.920 [main] INFO  c.netflix.discovery.DiscoveryClient - Application is null : false
+19:05:39.920 [main] INFO  c.netflix.discovery.DiscoveryClient - Registered Applications size is zero : true
+19:05:39.920 [main] INFO  c.netflix.discovery.DiscoveryClient - Application version is -1: true
+19:05:39.920 [main] INFO  c.netflix.discovery.DiscoveryClient - Getting all instance registry info from the eureka server
+19:05:40.049 [main] INFO  c.netflix.discovery.DiscoveryClient - The response status is 200
+19:05:40.051 [main] INFO  c.netflix.discovery.DiscoveryClient - Starting heartbeat executor: renew interval is: 30
+19:05:40.052 [main] INFO  c.n.discovery.InstanceInfoReplicator - InstanceInfoReplicator onDemand update allowed rate per min is 4
+19:05:40.055 [main] INFO  c.netflix.discovery.DiscoveryClient - Discovery Client initialized at timestamp 1679317540055 with initial instances count: 5
+19:05:40.060 [main] INFO  o.s.c.n.e.s.EurekaServiceRegistry - Registering application OPD-SERVICE with eureka with status UP
+19:05:40.060 [main] INFO  c.netflix.discovery.DiscoveryClient - Saw local status change event StatusChangeEvent [timestamp=1679317540060, current=UP, previous=STARTING]
+19:05:40.062 [DiscoveryClient-InstanceInfoReplicator-0] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_OPD-SERVICE/opd-service:9015: registering service...
+19:05:40.062 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-9015"]
+19:05:40.072 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 9015 (http) with context path '/api/v1/opd'
+19:05:40.074 [SimpleAsyncTaskExecutor-47] INFO  o.s.c.n.e.s.EurekaAutoServiceRegistration - Updating port to 9015
+19:05:40.077 [main] INFO  c.e.somch.opd.OpdServiceApplication - Started OpdServiceApplication in 68.447 seconds (JVM running for 68.875)
+19:05:40.095 [DiscoveryClient-InstanceInfoReplicator-0] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_OPD-SERVICE/opd-service:9015 - registration status: 204
+19:05:40.325 [RMI TCP Connection(5)-127.0.0.1] INFO  o.a.c.c.C.[.[.[/api/v1/opd] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+19:05:40.325 [RMI TCP Connection(5)-127.0.0.1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+19:05:40.328 [RMI TCP Connection(5)-127.0.0.1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+19:06:29.766 [http-nio-9015-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_7_0_,
+        appointmen1_.id as id1_0_1_,
+        ticket2_.id as id1_36_2_,
+        prescripti0_.created_by as created_2_7_0_,
+        prescripti0_.created_at as created_3_7_0_,
+        prescripti0_.enabled as enabled4_7_0_,
+        prescripti0_.hospital_id as hospital5_7_0_,
+        prescripti0_.update_by as update_b6_7_0_,
+        prescripti0_.update_at as update_a7_7_0_,
+        prescripti0_.appointment_id as appointm8_7_0_,
+        prescripti0_.appointment_nc_id as appointm9_7_0_,
+        prescripti0_.clinical_id as clinica10_7_0_,
+        prescripti0_.clinical_name as clinica11_7_0_,
+        prescripti0_.continue_indicator as continu12_7_0_,
+        prescripti0_.death_id as death_i13_7_0_,
+        prescripti0_.death_name as death_n14_7_0_,
+        prescripti0_.department_id as departm15_7_0_,
+        prescripti0_.department_name as departm16_7_0_,
+        prescripti0_.disposal_duration as disposa17_7_0_,
+        prescripti0_.disposal_duration_unit_id as disposa18_7_0_,
+        prescripti0_.disposal_duration_unit_name as disposa19_7_0_,
+        prescripti0_.disposal_id as disposa20_7_0_,
+        prescripti0_.disposal_name as disposa21_7_0_,
+        prescripti0_.dob as dob22_7_0_,
+        prescripti0_.drug_history as drug_hi23_7_0_,
+        prescripti0_.family_history as family_24_7_0_,
+        prescripti0_.followup_date as followu25_7_0_,
+        prescripti0_.followup_duration as followu26_7_0_,
+        prescripti0_.followup_duration_unit_id as followu27_7_0_,
+        prescripti0_.followup_duration_unit_name as followu28_7_0_,
+        prescripti0_.gender_name as gender_29_7_0_,
+        prescripti0_.manual_prescription_date as manual_30_7_0_,
+        prescripti0_.medico_legal_id as medico_31_7_0_,
+        prescripti0_.medico_legal_name as medico_32_7_0_,
+        prescripti0_.note as note33_7_0_,
+        prescripti0_.patient_id as patient34_7_0_,
+        prescripti0_.patient_name as patient35_7_0_,
+        prescripti0_.patient_reg_id as patient36_7_0_,
+        prescripti0_.patient_Type_Enum_Key as patient37_7_0_,
+        prescripti0_.patient_Type_Enum_Value as patient38_7_0_,
+        prescripti0_.personal_history as persona39_7_0_,
+        prescripti0_.place_of_prescription as place_o40_7_0_,
+        prescripti0_.police_case_flag as police_41_7_0_,
+        prescripti0_.police_case_nc_id as police_42_7_0_,
+        prescripti0_.police_case_reason as police_43_7_0_,
+        prescripti0_.prescribed_by_id as prescri44_7_0_,
+        prescripti0_.prescribed_by_name as prescri45_7_0_,
+        prescripti0_.prescription_continue_id as prescri46_7_0_,
+        prescripti0_.prescription_date as prescri47_7_0_,
+        prescripti0_.prescription_nc_id as prescri48_7_0_,
+        prescripti0_.prescription_type_key as prescri49_7_0_,
+        prescripti0_.prescription_type_value as prescri50_7_0_,
+        prescripti0_.referred_department_id as referre51_7_0_,
+        prescripti0_.referred_department_name as referre52_7_0_,
+        prescripti0_.referred_doctor_id as referre53_7_0_,
+        prescripti0_.referred_doctor_name as referre54_7_0_,
+        prescripti0_.referred_hospital_id as referre55_7_0_,
+        prescripti0_.referred_hospital_name as referre56_7_0_,
+        prescripti0_.room_id as room_id57_7_0_,
+        prescripti0_.room_name as room_na58_7_0_,
+        prescripti0_.travel_history as travel_59_7_0_,
+        appointmen1_.created_by as created_2_0_1_,
+        appointmen1_.created_at as created_3_0_1_,
+        appointmen1_.enabled as enabled4_0_1_,
+        appointmen1_.hospital_id as hospital5_0_1_,
+        appointmen1_.update_by as update_b6_0_1_,
+        appointmen1_.update_at as update_a7_0_1_,
+        appointmen1_.appointment_date as appointm8_0_1_,
+        appointmen1_.appointment_nc_id as appointm9_0_1_,
+        appointmen1_.appointment_status as appoint10_0_1_,
+        appointmen1_.department_id as departm11_0_1_,
+        appointmen1_.department_name as departm12_0_1_,
+        appointmen1_.doctor_id as doctor_13_0_1_,
+        appointmen1_.doctor_name as doctor_14_0_1_,
+        appointmen1_.opd_lookup_detail_id_for_chief_complaint as opd_loo15_0_1_,
+        appointmen1_.opd_lookup_detail_name_for_chief_complaint as opd_loo16_0_1_,
+        appointmen1_.opd_lookup_detail_nc_id_for_chief_complaint as opd_loo17_0_1_,
+        appointmen1_.patient_id as patient18_0_1_,
+        appointmen1_.patient_reg_id as patient19_0_1_,
+        appointmen1_.prescribing_at as prescri20_0_1_,
+        appointmen1_.prescribing_by_id as prescri21_0_1_,
+        appointmen1_.prescribing_by_name as prescri22_0_1_,
+        appointmen1_.priority_details as priorit23_0_1_,
+        appointmen1_.priority_id as priorit24_0_1_,
+        appointmen1_.referred_appointment_info_id as referre25_0_1_,
+        appointmen1_.room_id as room_id26_0_1_,
+        appointmen1_.room_name as room_na27_0_1_,
+        appointmen1_.serial_no as serial_28_0_1_,
+        appointmen1_.ticket_id as ticket_29_0_1_,
+        appointmen1_.ticket_nc_id as ticket_30_0_1_,
+        appointmen1_.user_input_for_chief_complaint as user_in31_0_1_,
+        ticket2_.created_by as created_2_36_2_,
+        ticket2_.created_at as created_3_36_2_,
+        ticket2_.enabled as enabled4_36_2_,
+        ticket2_.hospital_id as hospital5_36_2_,
+        ticket2_.update_by as update_b6_36_2_,
+        ticket2_.update_at as update_a7_36_2_,
+        ticket2_.department_id as departme8_36_2_,
+        ticket2_.department_name as departme9_36_2_,
+        ticket2_.invoice_date as invoice10_36_2_,
+        ticket2_.invoice_id as invoice11_36_2_,
+        ticket2_.invoice_nc_id as invoice12_36_2_,
+        ticket2_.sp_order_id as sp_orde13_36_2_,
+        ticket2_.online_transaction_instantiate_at as online_14_36_2_,
+        ticket2_.online_transaction_status as online_15_36_2_,
+        ticket2_.online_transaction_verified_at as online_16_36_2_,
+        ticket2_.opd_lookup_detail_id_for_chief_complaint as opd_loo17_36_2_,
+        ticket2_.opd_lookup_detail_name_for_chief_complaint as opd_loo18_36_2_,
+        ticket2_.opd_lookup_detail_nc_id_for_chief_complaint as opd_loo19_36_2_,
+        ticket2_.paid_flag as paid_fl20_36_2_,
+        ticket2_.patient_id as patient21_36_2_,
+        ticket2_.patient_name as patient22_36_2_,
+        ticket2_.patient_reg_id as patient23_36_2_,
+        ticket2_.phone_number as phone_n24_36_2_,
+        ticket2_.previous_department_id as previou25_36_2_,
+        ticket2_.previous_department_name as previou26_36_2_,
+        ticket2_.price as price27_36_2_,
+        ticket2_.ticket_date as ticket_28_36_2_,
+        ticket2_.ticket_nc_id as ticket_29_36_2_,
+        ticket2_.ticket_status as ticket_30_36_2_,
+        ticket2_.ticket_type as ticket_31_36_2_,
+        ticket2_.user_input_for_chief_complaint as user_in32_36_2_ 
+    from
+        opd_prescription prescripti0_ 
+    left outer join
+        opd_appointment appointmen1_ 
+            on prescripti0_.appointment_id=appointmen1_.id 
+    left outer join
+        opd_ticket ticket2_ 
+            on appointmen1_.ticket_id=ticket2_.id 
+    where
+        prescripti0_.id=? 
+        and prescripti0_.enabled=? 
+    order by
+        prescripti0_.prescription_date desc limit ?
+19:06:29.769 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [fe5dc44e-66a5-458d-8b99-c1a934b8dd9f]
+19:06:29.769 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [BOOLEAN] - [true]
+19:06:29.799 [http-nio-9015-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_8_,
+        prescripti0_.created_by as created_2_8_,
+        prescripti0_.created_at as created_3_8_,
+        prescripti0_.enabled as enabled4_8_,
+        prescripti0_.hospital_id as hospital5_8_,
+        prescripti0_.update_by as update_b6_8_,
+        prescripti0_.update_at as update_a7_8_,
+        prescripti0_.admission_id as admissio8_8_,
+        prescripti0_.opd_lookup_detail_id as opd_look9_8_,
+        prescripti0_.opd_lookup_detail_name as opd_loo10_8_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo11_8_,
+        prescripti0_.patient_id as patient12_8_,
+        prescripti0_.patient_reg_id as patient13_8_,
+        prescripti0_.prescription_id as prescri14_8_,
+        prescripti0_.prescription_nc_id as prescri15_8_,
+        prescripti0_.user_input as user_in16_8_ 
+    from
+        opd_prescription_advice prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:29.799 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:29.799 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [fe5dc44e-66a5-458d-8b99-c1a934b8dd9f]
+19:06:29.803 [http-nio-9015-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_34_,
+        prescripti0_.created_by as created_2_34_,
+        prescripti0_.created_at as created_3_34_,
+        prescripti0_.enabled as enabled4_34_,
+        prescripti0_.hospital_id as hospital5_34_,
+        prescripti0_.update_by as update_b6_34_,
+        prescripti0_.update_at as update_a7_34_,
+        prescripti0_.admission_id as admissio8_34_,
+        prescripti0_.blood_glucose_measurement_unit_id as blood_gl9_34_,
+        prescripti0_.blood_glucose_measurement_unit_name as blood_g10_34_,
+        prescripti0_.blood_glucose_time as blood_g11_34_,
+        prescripti0_.blood_glucose_value as blood_g12_34_,
+        prescripti0_.blood_pressure_dia as blood_p13_34_,
+        prescripti0_.blood_pressure_sys as blood_p14_34_,
+        prescripti0_.blood_pressure_time as blood_p15_34_,
+        prescripti0_.heart_rate as heart_r16_34_,
+        prescripti0_.heart_rate_time as heart_r17_34_,
+        prescripti0_.height_cm as height_18_34_,
+        prescripti0_.height_type as height_19_34_,
+        prescripti0_.patient_id as patient20_34_,
+        prescripti0_.patient_reg_id as patient21_34_,
+        prescripti0_.prescription_id as prescri22_34_,
+        prescripti0_.prescription_nc_id as prescri23_34_,
+        prescripti0_.pulse as pulse24_34_,
+        prescripti0_.pulse_type as pulse_t25_34_,
+        prescripti0_.temperature as tempera26_34_,
+        prescripti0_.temperature_time as tempera27_34_,
+        prescripti0_.weight as weight28_34_ 
+    from
+        opd_prescription_vital prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:29.803 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:29.803 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [fe5dc44e-66a5-458d-8b99-c1a934b8dd9f]
+19:06:29.808 [http-nio-9015-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_9_,
+        prescripti0_.created_by as created_2_9_,
+        prescripti0_.created_at as created_3_9_,
+        prescripti0_.enabled as enabled4_9_,
+        prescripti0_.hospital_id as hospital5_9_,
+        prescripti0_.update_by as update_b6_9_,
+        prescripti0_.update_at as update_a7_9_,
+        prescripti0_.admission_id as admissio8_9_,
+        prescripti0_.allergy_date as allergy_9_9_,
+        prescripti0_.allergy_severity_id as allergy10_9_,
+        prescripti0_.allergy_severity_name as allergy11_9_,
+        prescripti0_.allergy_type as allergy12_9_,
+        prescripti0_.doctor_id as doctor_13_9_,
+        prescripti0_.opd_lookup_detail_id as opd_loo14_9_,
+        prescripti0_.opd_lookup_detail_name as opd_loo15_9_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo16_9_,
+        prescripti0_.patient_id as patient17_9_,
+        prescripti0_.patient_reg_id as patient18_9_,
+        prescripti0_.prescribed_by_id as prescri19_9_,
+        prescripti0_.prescribed_by_name as prescri20_9_,
+        prescripti0_.prescription_id as prescri21_9_,
+        prescripti0_.prescription_nc_id as prescri22_9_,
+        prescripti0_.remarks as remarks23_9_,
+        prescripti0_.user_input as user_in24_9_ 
+    from
+        opd_prescription_allergy prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:29.808 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:29.809 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [fe5dc44e-66a5-458d-8b99-c1a934b8dd9f]
+19:06:30.025 [http-nio-9015-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_10_,
+        prescripti0_.created_by as created_2_10_,
+        prescripti0_.created_at as created_3_10_,
+        prescripti0_.enabled as enabled4_10_,
+        prescripti0_.hospital_id as hospital5_10_,
+        prescripti0_.update_by as update_b6_10_,
+        prescripti0_.update_at as update_a7_10_,
+        prescripti0_.admission_id as admissio8_10_,
+        prescripti0_.duration as duration9_10_,
+        prescripti0_.duration_unit_id as duratio10_10_,
+        prescripti0_.duration_unit_name as duratio11_10_,
+        prescripti0_.opd_lookup_detail_id as opd_loo12_10_,
+        prescripti0_.opd_lookup_detail_name as opd_loo13_10_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo14_10_,
+        prescripti0_.patient_id as patient15_10_,
+        prescripti0_.patient_reg_id as patient16_10_,
+        prescripti0_.prescription_id as prescri17_10_,
+        prescripti0_.prescription_nc_id as prescri18_10_,
+        prescripti0_.user_input as user_in19_10_ 
+    from
+        opd_prescription_chief_complaint prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:30.025 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:30.026 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [fe5dc44e-66a5-458d-8b99-c1a934b8dd9f]
+19:06:30.037 [http-nio-9015-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_11_,
+        prescripti0_.created_by as created_2_11_,
+        prescripti0_.created_at as created_3_11_,
+        prescripti0_.enabled as enabled4_11_,
+        prescripti0_.hospital_id as hospital5_11_,
+        prescripti0_.update_by as update_b6_11_,
+        prescripti0_.update_at as update_a7_11_,
+        prescripti0_.admission_id as admissio8_11_,
+        prescripti0_.chronic_disease_severity_id as chronic_9_11_,
+        prescripti0_.chronic_disease_severity_name as chronic10_11_,
+        prescripti0_.duration as duratio11_11_,
+        prescripti0_.duration_unit_id as duratio12_11_,
+        prescripti0_.duration_unit_name as duratio13_11_,
+        prescripti0_.opd_lookup_detail_id as opd_loo14_11_,
+        prescripti0_.opd_lookup_detail_name as opd_loo15_11_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo16_11_,
+        prescripti0_.patient_id as patient17_11_,
+        prescripti0_.patient_reg_id as patient18_11_,
+        prescripti0_.prescribed_by_id as prescri19_11_,
+        prescripti0_.prescribed_by_name as prescri20_11_,
+        prescripti0_.prescription_id as prescri21_11_,
+        prescripti0_.prescription_nc_id as prescri22_11_,
+        prescripti0_.user_input as user_in23_11_ 
+    from
+        opd_prescription_chronic_disease prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:30.038 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:30.038 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [fe5dc44e-66a5-458d-8b99-c1a934b8dd9f]
+19:06:30.048 [http-nio-9015-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_15_,
+        prescripti0_.created_by as created_2_15_,
+        prescripti0_.created_at as created_3_15_,
+        prescripti0_.enabled as enabled4_15_,
+        prescripti0_.hospital_id as hospital5_15_,
+        prescripti0_.update_by as update_b6_15_,
+        prescripti0_.update_at as update_a7_15_,
+        prescripti0_.admission_id as admissio8_15_,
+        prescripti0_.diagnosis_type as diagnosi9_15_,
+        prescripti0_.opd_lookup_detail_id as opd_loo10_15_,
+        prescripti0_.opd_lookup_detail_name as opd_loo11_15_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo12_15_,
+        prescripti0_.patient_id as patient13_15_,
+        prescripti0_.patient_reg_id as patient14_15_,
+        prescripti0_.prescription_id as prescri15_15_,
+        prescripti0_.prescription_nc_id as prescri16_15_,
+        prescripti0_.user_input as user_in17_15_ 
+    from
+        opd_prescription_diagnosis prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:30.049 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:30.049 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [fe5dc44e-66a5-458d-8b99-c1a934b8dd9f]
+19:06:30.061 [http-nio-9015-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_18_,
+        prescripti0_.created_by as created_2_18_,
+        prescripti0_.created_at as created_3_18_,
+        prescripti0_.enabled as enabled4_18_,
+        prescripti0_.hospital_id as hospital5_18_,
+        prescripti0_.update_by as update_b6_18_,
+        prescripti0_.update_at as update_a7_18_,
+        prescripti0_.admission_id as admissio8_18_,
+        prescripti0_.branch_id as branch_i9_18_,
+        prescripti0_.department_id as departm10_18_,
+        prescripti0_.department_name as departm11_18_,
+        prescripti0_.investigation_code as investi12_18_,
+        prescripti0_.investigation_finding_note as investi13_18_,
+        prescripti0_.investigation_id as investi14_18_,
+        prescripti0_.investigation_name as investi15_18_,
+        prescripti0_.investigation_status_enum_key as investi16_18_,
+        prescripti0_.investigation_type_enum_key as investi17_18_,
+        prescripti0_.patient_id as patient18_18_,
+        prescripti0_.patient_reg_id as patient19_18_,
+        prescripti0_.prescribed_by_id as prescri20_18_,
+        prescripti0_.prescribed_by_name as prescri21_18_,
+        prescripti0_.prescription_id as prescri22_18_,
+        prescripti0_.prescription_nc_id as prescri23_18_,
+        prescripti0_.report_delivery_status as report_24_18_,
+        prescripti0_.report_id as report_25_18_ 
+    from
+        opd_prescription_investigation prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:30.061 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:30.062 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [fe5dc44e-66a5-458d-8b99-c1a934b8dd9f]
+19:06:30.274 [http-nio-9015-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_19_,
+        prescripti0_.created_by as created_2_19_,
+        prescripti0_.created_at as created_3_19_,
+        prescripti0_.enabled as enabled4_19_,
+        prescripti0_.hospital_id as hospital5_19_,
+        prescripti0_.update_by as update_b6_19_,
+        prescripti0_.update_at as update_a7_19_,
+        prescripti0_.admission_id as admissio8_19_,
+        prescripti0_.duration as duration9_19_,
+        prescripti0_.duration_unit_id as duratio10_19_,
+        prescripti0_.duration_unit_name as duratio11_19_,
+        prescripti0_.opd_lookup_detail_id as opd_loo12_19_,
+        prescripti0_.opd_lookup_detail_name as opd_loo13_19_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo14_19_,
+        prescripti0_.patient_id as patient15_19_,
+        prescripti0_.patient_reg_id as patient16_19_,
+        prescripti0_.prescription_id as prescri17_19_,
+        prescripti0_.prescription_nc_id as prescri18_19_,
+        prescripti0_.user_input as user_in19_19_ 
+    from
+        opd_prescription_past_history prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:30.274 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:30.275 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [fe5dc44e-66a5-458d-8b99-c1a934b8dd9f]
+19:06:30.279 [http-nio-9015-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_20_,
+        prescripti0_.created_by as created_2_20_,
+        prescripti0_.created_at as created_3_20_,
+        prescripti0_.enabled as enabled4_20_,
+        prescripti0_.hospital_id as hospital5_20_,
+        prescripti0_.update_by as update_b6_20_,
+        prescripti0_.update_at as update_a7_20_,
+        prescripti0_.admission_id as admissio8_20_,
+        prescripti0_.opd_lookup_detail_id as opd_look9_20_,
+        prescripti0_.opd_lookup_detail_name as opd_loo10_20_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo11_20_,
+        prescripti0_.patient_id as patient12_20_,
+        prescripti0_.patient_reg_id as patient13_20_,
+        prescripti0_.prescription_id as prescri14_20_,
+        prescripti0_.prescription_nc_id as prescri15_20_,
+        prescripti0_.user_input as user_in16_20_ 
+    from
+        opd_prescription_procedure prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:30.280 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:30.280 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [fe5dc44e-66a5-458d-8b99-c1a934b8dd9f]
+19:06:30.284 [http-nio-9015-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_33_,
+        prescripti0_.created_by as created_2_33_,
+        prescripti0_.created_at as created_3_33_,
+        prescripti0_.enabled as enabled4_33_,
+        prescripti0_.hospital_id as hospital5_33_,
+        prescripti0_.update_by as update_b6_33_,
+        prescripti0_.update_at as update_a7_33_,
+        prescripti0_.admission_id as admissio8_33_,
+        prescripti0_.continue_indicator as continue9_33_,
+        prescripti0_.detail_note as detail_10_33_,
+        prescripti0_.dose_id as dose_id11_33_,
+        prescripti0_.dose_name as dose_na12_33_,
+        prescripti0_.dose_quantity as dose_qu13_33_,
+        prescripti0_.dose_sequence as dose_se14_33_,
+        prescripti0_.duration as duratio15_33_,
+        prescripti0_.duration_unit_id as duratio16_33_,
+        prescripti0_.duration_unit_name as duratio17_33_,
+        prescripti0_.generic_Id as generic18_33_,
+        prescripti0_.generic_name as generic19_33_,
+        prescripti0_.given_total_medicine as given_t20_33_,
+        prescripti0_.given_total_medicine_for_replace as given_t21_33_,
+        prescripti0_.instruction_id as instruc22_33_,
+        prescripti0_.instruction_name as instruc23_33_,
+        prescripti0_.medication_sequence as medicat24_33_,
+        prescripti0_.medication_type_key as medicat25_33_,
+        prescripti0_.medicine_id as medicin26_33_,
+        prescripti0_.medicine_name as medicin27_33_,
+        prescripti0_.medicine_note as medicin28_33_,
+        prescripti0_.multi_Dose_Ref_Id as multi_d29_33_,
+        prescripti0_.multi_Medication_Ref_Id as multi_m30_33_,
+        prescripti0_.number_of_dose as number_31_33_,
+        prescripti0_.pack_type_enum_key as pack_ty32_33_,
+        prescripti0_.pack_type_enum_value as pack_ty33_33_,
+        prescripti0_.patient_id as patient34_33_,
+        prescripti0_.patient_reg_id as patient35_33_,
+        prescripti0_.prescribed_by_id as prescri36_33_,
+        prescripti0_.prescribed_by_name as prescri37_33_,
+        prescripti0_.prescription_id as prescri38_33_,
+        prescripti0_.prescription_nc_id as prescri39_33_,
+        prescripti0_.replace_medicine_given_by as replace40_33_,
+        prescripti0_.replace_medicine_id as replace41_33_,
+        prescripti0_.replace_medicine_name as replace42_33_,
+        prescripti0_.route_id as route_i43_33_,
+        prescripti0_.route_name as route_n44_33_,
+        prescripti0_.strength as strengt45_33_,
+        prescripti0_.total_medicine as total_m46_33_ 
+    from
+        opd_prescription_treatment prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:30.285 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:30.285 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [fe5dc44e-66a5-458d-8b99-c1a934b8dd9f]
+19:06:30.290 [http-nio-9015-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_17_,
+        prescripti0_.created_by as created_2_17_,
+        prescripti0_.created_at as created_3_17_,
+        prescripti0_.enabled as enabled4_17_,
+        prescripti0_.hospital_id as hospital5_17_,
+        prescripti0_.update_by as update_b6_17_,
+        prescripti0_.update_at as update_a7_17_,
+        prescripti0_.doc_id as doc_id8_17_,
+        prescripti0_.doc_name as doc_name9_17_,
+        prescripti0_.patient_id as patient10_17_,
+        prescripti0_.patient_reg_id as patient11_17_,
+        prescripti0_.prescription_id as prescri12_17_,
+        prescripti0_.prescription_nc_id as prescri13_17_ 
+    from
+        opd_prescription_file_upload prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:30.290 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:30.290 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [fe5dc44e-66a5-458d-8b99-c1a934b8dd9f]
+19:06:30.296 [http-nio-9015-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_12_,
+        prescripti0_.created_by as created_2_12_,
+        prescripti0_.created_at as created_3_12_,
+        prescripti0_.enabled as enabled4_12_,
+        prescripti0_.hospital_id as hospital5_12_,
+        prescripti0_.update_by as update_b6_12_,
+        prescripti0_.update_at as update_a7_12_,
+        prescripti0_.admission_id as admissio8_12_,
+        prescripti0_.other_finding as other_fi9_12_,
+        prescripti0_.other_finding_flag as other_f10_12_,
+        prescripti0_.patient_id as patient11_12_,
+        prescripti0_.patient_reg_id as patient12_12_,
+        prescripti0_.prescription_id as prescri13_12_,
+        prescripti0_.prescription_nc_id as prescri14_12_,
+        prescripti0_.teeth_id as teeth_i15_12_,
+        prescripti0_.teeth_name as teeth_n16_12_,
+        prescripti0_.teeth_nc_id as teeth_n17_12_ 
+    from
+        opd_prescription_dental_finding prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:30.296 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:30.296 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [fe5dc44e-66a5-458d-8b99-c1a934b8dd9f]
+19:06:30.305 [http-nio-9015-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_13_0_,
+        prescripti1_.id as id1_12_1_,
+        prescripti0_.created_by as created_2_13_0_,
+        prescripti0_.created_at as created_3_13_0_,
+        prescripti0_.enabled as enabled4_13_0_,
+        prescripti0_.hospital_id as hospital5_13_0_,
+        prescripti0_.update_by as update_b6_13_0_,
+        prescripti0_.update_at as update_a7_13_0_,
+        prescripti0_.opd_lookup_detail_id as opd_look8_13_0_,
+        prescripti0_.opd_lookup_detail_name as opd_look9_13_0_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo10_13_0_,
+        prescripti0_.prescription_dental_finding_id as prescri11_13_0_,
+        prescripti0_.user_input as user_in12_13_0_,
+        prescripti1_.created_by as created_2_12_1_,
+        prescripti1_.created_at as created_3_12_1_,
+        prescripti1_.enabled as enabled4_12_1_,
+        prescripti1_.hospital_id as hospital5_12_1_,
+        prescripti1_.update_by as update_b6_12_1_,
+        prescripti1_.update_at as update_a7_12_1_,
+        prescripti1_.admission_id as admissio8_12_1_,
+        prescripti1_.other_finding as other_fi9_12_1_,
+        prescripti1_.other_finding_flag as other_f10_12_1_,
+        prescripti1_.patient_id as patient11_12_1_,
+        prescripti1_.patient_reg_id as patient12_12_1_,
+        prescripti1_.prescription_id as prescri13_12_1_,
+        prescripti1_.prescription_nc_id as prescri14_12_1_,
+        prescripti1_.teeth_id as teeth_i15_12_1_,
+        prescripti1_.teeth_name as teeth_n16_12_1_,
+        prescripti1_.teeth_nc_id as teeth_n17_12_1_ 
+    from
+        opd_prescription_dental_finding_detail prescripti0_ 
+    left outer join
+        opd_prescription_dental_finding prescripti1_ 
+            on prescripti0_.prescription_dental_finding_id=prescripti1_.id 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_dental_finding_id=?
+19:06:30.305 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:30.305 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [23985843-fbd3-48e3-9917-cea272e4eaa3]
+19:06:30.323 [http-nio-9015-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_13_0_,
+        prescripti1_.id as id1_12_1_,
+        prescripti0_.created_by as created_2_13_0_,
+        prescripti0_.created_at as created_3_13_0_,
+        prescripti0_.enabled as enabled4_13_0_,
+        prescripti0_.hospital_id as hospital5_13_0_,
+        prescripti0_.update_by as update_b6_13_0_,
+        prescripti0_.update_at as update_a7_13_0_,
+        prescripti0_.opd_lookup_detail_id as opd_look8_13_0_,
+        prescripti0_.opd_lookup_detail_name as opd_look9_13_0_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo10_13_0_,
+        prescripti0_.prescription_dental_finding_id as prescri11_13_0_,
+        prescripti0_.user_input as user_in12_13_0_,
+        prescripti1_.created_by as created_2_12_1_,
+        prescripti1_.created_at as created_3_12_1_,
+        prescripti1_.enabled as enabled4_12_1_,
+        prescripti1_.hospital_id as hospital5_12_1_,
+        prescripti1_.update_by as update_b6_12_1_,
+        prescripti1_.update_at as update_a7_12_1_,
+        prescripti1_.admission_id as admissio8_12_1_,
+        prescripti1_.other_finding as other_fi9_12_1_,
+        prescripti1_.other_finding_flag as other_f10_12_1_,
+        prescripti1_.patient_id as patient11_12_1_,
+        prescripti1_.patient_reg_id as patient12_12_1_,
+        prescripti1_.prescription_id as prescri13_12_1_,
+        prescripti1_.prescription_nc_id as prescri14_12_1_,
+        prescripti1_.teeth_id as teeth_i15_12_1_,
+        prescripti1_.teeth_name as teeth_n16_12_1_,
+        prescripti1_.teeth_nc_id as teeth_n17_12_1_ 
+    from
+        opd_prescription_dental_finding_detail prescripti0_ 
+    left outer join
+        opd_prescription_dental_finding prescripti1_ 
+            on prescripti0_.prescription_dental_finding_id=prescripti1_.id 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_dental_finding_id=?
+19:06:30.324 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:30.324 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [420563fd-2850-457e-bf0d-66d7090926ca]
+19:06:30.343 [http-nio-9015-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_14_,
+        prescripti0_.created_by as created_2_14_,
+        prescripti0_.created_at as created_3_14_,
+        prescripti0_.enabled as enabled4_14_,
+        prescripti0_.hospital_id as hospital5_14_,
+        prescripti0_.update_by as update_b6_14_,
+        prescripti0_.update_at as update_a7_14_,
+        prescripti0_.admission_id as admissio8_14_,
+        prescripti0_.description as descript9_14_,
+        prescripti0_.patient_id as patient10_14_,
+        prescripti0_.patient_reg_id as patient11_14_,
+        prescripti0_.planned_date as planned12_14_,
+        prescripti0_.prescription_id as prescri13_14_,
+        prescripti0_.prescription_nc_id as prescri14_14_,
+        prescripti0_.step as step15_14_,
+        prescripti0_.teeth_id as teeth_i16_14_,
+        prescripti0_.teeth_name as teeth_n17_14_,
+        prescripti0_.teeth_nc_id as teeth_n18_14_,
+        prescripti0_.treat as treat19_14_,
+        prescripti0_.treatment_date as treatme20_14_ 
+    from
+        opd_prescription_dental_treatment_plan prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:30.343 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:30.343 [http-nio-9015-exec-1] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [fe5dc44e-66a5-458d-8b99-c1a934b8dd9f]
+19:06:31.422 [AsyncReporter{RestTemplateSender{http://116.68.206.158:9071/api/v2/spans}}] WARN  z.r.AsyncReporter$BoundedAsyncReporter - Spans were dropped due to exceptions. All subsequent errors will be logged at FINE level.
+19:06:31.424 [AsyncReporter{RestTemplateSender{http://116.68.206.158:9071/api/v2/spans}}] WARN  z.r.AsyncReporter$BoundedAsyncReporter - Dropped 2 spans due to ResourceAccessException(I/O error on POST request for "http://116.68.206.158:9071/api/v2/spans": Connection refused (Connection refused); nested exception is java.net.ConnectException: Connection refused (Connection refused))
+org.springframework.web.client.ResourceAccessException: I/O error on POST request for "http://116.68.206.158:9071/api/v2/spans": Connection refused (Connection refused); nested exception is java.net.ConnectException: Connection refused (Connection refused)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:785)
+	at org.springframework.cloud.sleuth.zipkin2.ZipkinRestTemplateWrapper.doExecute(ZipkinRestTemplateWrapper.java:69)
+	at org.springframework.web.client.RestTemplate.exchange(RestTemplate.java:660)
+	at org.springframework.cloud.sleuth.zipkin2.RestTemplateSender.post(RestTemplateSender.java:151)
+	at org.springframework.cloud.sleuth.zipkin2.RestTemplateSender$HttpPostCall.doExecute(RestTemplateSender.java:169)
+	at org.springframework.cloud.sleuth.zipkin2.RestTemplateSender$HttpPostCall.doExecute(RestTemplateSender.java:159)
+	at zipkin2.Call$Base.execute(Call.java:391)
+	at zipkin2.reporter.AsyncReporter$BoundedAsyncReporter.flush(AsyncReporter.java:299)
+	at zipkin2.reporter.AsyncReporter$Flusher.run(AsyncReporter.java:378)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+Caused by: java.net.ConnectException: Connection refused (Connection refused)
+	at java.base/java.net.PlainSocketImpl.socketConnect(Native Method)
+	at java.base/java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:412)
+	at java.base/java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:255)
+	at java.base/java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:237)
+	at java.base/java.net.Socket.connect(Socket.java:609)
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:177)
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:507)
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:602)
+	at java.base/sun.net.www.http.HttpClient.<init>(HttpClient.java:275)
+	at java.base/sun.net.www.http.HttpClient.New(HttpClient.java:374)
+	at java.base/sun.net.www.http.HttpClient.New(HttpClient.java:395)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getNewHttpClient(HttpURLConnection.java:1253)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1187)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1081)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1015)
+	at org.springframework.http.client.SimpleBufferingClientHttpRequest.executeInternal(SimpleBufferingClientHttpRequest.java:76)
+	at org.springframework.http.client.AbstractBufferingClientHttpRequest.executeInternal(AbstractBufferingClientHttpRequest.java:48)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:776)
+	... 9 common frames omitted
+19:06:44.203 [http-nio-9015-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_7_0_,
+        appointmen1_.id as id1_0_1_,
+        ticket2_.id as id1_36_2_,
+        prescripti0_.created_by as created_2_7_0_,
+        prescripti0_.created_at as created_3_7_0_,
+        prescripti0_.enabled as enabled4_7_0_,
+        prescripti0_.hospital_id as hospital5_7_0_,
+        prescripti0_.update_by as update_b6_7_0_,
+        prescripti0_.update_at as update_a7_7_0_,
+        prescripti0_.appointment_id as appointm8_7_0_,
+        prescripti0_.appointment_nc_id as appointm9_7_0_,
+        prescripti0_.clinical_id as clinica10_7_0_,
+        prescripti0_.clinical_name as clinica11_7_0_,
+        prescripti0_.continue_indicator as continu12_7_0_,
+        prescripti0_.death_id as death_i13_7_0_,
+        prescripti0_.death_name as death_n14_7_0_,
+        prescripti0_.department_id as departm15_7_0_,
+        prescripti0_.department_name as departm16_7_0_,
+        prescripti0_.disposal_duration as disposa17_7_0_,
+        prescripti0_.disposal_duration_unit_id as disposa18_7_0_,
+        prescripti0_.disposal_duration_unit_name as disposa19_7_0_,
+        prescripti0_.disposal_id as disposa20_7_0_,
+        prescripti0_.disposal_name as disposa21_7_0_,
+        prescripti0_.dob as dob22_7_0_,
+        prescripti0_.drug_history as drug_hi23_7_0_,
+        prescripti0_.family_history as family_24_7_0_,
+        prescripti0_.followup_date as followu25_7_0_,
+        prescripti0_.followup_duration as followu26_7_0_,
+        prescripti0_.followup_duration_unit_id as followu27_7_0_,
+        prescripti0_.followup_duration_unit_name as followu28_7_0_,
+        prescripti0_.gender_name as gender_29_7_0_,
+        prescripti0_.manual_prescription_date as manual_30_7_0_,
+        prescripti0_.medico_legal_id as medico_31_7_0_,
+        prescripti0_.medico_legal_name as medico_32_7_0_,
+        prescripti0_.note as note33_7_0_,
+        prescripti0_.patient_id as patient34_7_0_,
+        prescripti0_.patient_name as patient35_7_0_,
+        prescripti0_.patient_reg_id as patient36_7_0_,
+        prescripti0_.patient_Type_Enum_Key as patient37_7_0_,
+        prescripti0_.patient_Type_Enum_Value as patient38_7_0_,
+        prescripti0_.personal_history as persona39_7_0_,
+        prescripti0_.place_of_prescription as place_o40_7_0_,
+        prescripti0_.police_case_flag as police_41_7_0_,
+        prescripti0_.police_case_nc_id as police_42_7_0_,
+        prescripti0_.police_case_reason as police_43_7_0_,
+        prescripti0_.prescribed_by_id as prescri44_7_0_,
+        prescripti0_.prescribed_by_name as prescri45_7_0_,
+        prescripti0_.prescription_continue_id as prescri46_7_0_,
+        prescripti0_.prescription_date as prescri47_7_0_,
+        prescripti0_.prescription_nc_id as prescri48_7_0_,
+        prescripti0_.prescription_type_key as prescri49_7_0_,
+        prescripti0_.prescription_type_value as prescri50_7_0_,
+        prescripti0_.referred_department_id as referre51_7_0_,
+        prescripti0_.referred_department_name as referre52_7_0_,
+        prescripti0_.referred_doctor_id as referre53_7_0_,
+        prescripti0_.referred_doctor_name as referre54_7_0_,
+        prescripti0_.referred_hospital_id as referre55_7_0_,
+        prescripti0_.referred_hospital_name as referre56_7_0_,
+        prescripti0_.room_id as room_id57_7_0_,
+        prescripti0_.room_name as room_na58_7_0_,
+        prescripti0_.travel_history as travel_59_7_0_,
+        appointmen1_.created_by as created_2_0_1_,
+        appointmen1_.created_at as created_3_0_1_,
+        appointmen1_.enabled as enabled4_0_1_,
+        appointmen1_.hospital_id as hospital5_0_1_,
+        appointmen1_.update_by as update_b6_0_1_,
+        appointmen1_.update_at as update_a7_0_1_,
+        appointmen1_.appointment_date as appointm8_0_1_,
+        appointmen1_.appointment_nc_id as appointm9_0_1_,
+        appointmen1_.appointment_status as appoint10_0_1_,
+        appointmen1_.department_id as departm11_0_1_,
+        appointmen1_.department_name as departm12_0_1_,
+        appointmen1_.doctor_id as doctor_13_0_1_,
+        appointmen1_.doctor_name as doctor_14_0_1_,
+        appointmen1_.opd_lookup_detail_id_for_chief_complaint as opd_loo15_0_1_,
+        appointmen1_.opd_lookup_detail_name_for_chief_complaint as opd_loo16_0_1_,
+        appointmen1_.opd_lookup_detail_nc_id_for_chief_complaint as opd_loo17_0_1_,
+        appointmen1_.patient_id as patient18_0_1_,
+        appointmen1_.patient_reg_id as patient19_0_1_,
+        appointmen1_.prescribing_at as prescri20_0_1_,
+        appointmen1_.prescribing_by_id as prescri21_0_1_,
+        appointmen1_.prescribing_by_name as prescri22_0_1_,
+        appointmen1_.priority_details as priorit23_0_1_,
+        appointmen1_.priority_id as priorit24_0_1_,
+        appointmen1_.referred_appointment_info_id as referre25_0_1_,
+        appointmen1_.room_id as room_id26_0_1_,
+        appointmen1_.room_name as room_na27_0_1_,
+        appointmen1_.serial_no as serial_28_0_1_,
+        appointmen1_.ticket_id as ticket_29_0_1_,
+        appointmen1_.ticket_nc_id as ticket_30_0_1_,
+        appointmen1_.user_input_for_chief_complaint as user_in31_0_1_,
+        ticket2_.created_by as created_2_36_2_,
+        ticket2_.created_at as created_3_36_2_,
+        ticket2_.enabled as enabled4_36_2_,
+        ticket2_.hospital_id as hospital5_36_2_,
+        ticket2_.update_by as update_b6_36_2_,
+        ticket2_.update_at as update_a7_36_2_,
+        ticket2_.department_id as departme8_36_2_,
+        ticket2_.department_name as departme9_36_2_,
+        ticket2_.invoice_date as invoice10_36_2_,
+        ticket2_.invoice_id as invoice11_36_2_,
+        ticket2_.invoice_nc_id as invoice12_36_2_,
+        ticket2_.sp_order_id as sp_orde13_36_2_,
+        ticket2_.online_transaction_instantiate_at as online_14_36_2_,
+        ticket2_.online_transaction_status as online_15_36_2_,
+        ticket2_.online_transaction_verified_at as online_16_36_2_,
+        ticket2_.opd_lookup_detail_id_for_chief_complaint as opd_loo17_36_2_,
+        ticket2_.opd_lookup_detail_name_for_chief_complaint as opd_loo18_36_2_,
+        ticket2_.opd_lookup_detail_nc_id_for_chief_complaint as opd_loo19_36_2_,
+        ticket2_.paid_flag as paid_fl20_36_2_,
+        ticket2_.patient_id as patient21_36_2_,
+        ticket2_.patient_name as patient22_36_2_,
+        ticket2_.patient_reg_id as patient23_36_2_,
+        ticket2_.phone_number as phone_n24_36_2_,
+        ticket2_.previous_department_id as previou25_36_2_,
+        ticket2_.previous_department_name as previou26_36_2_,
+        ticket2_.price as price27_36_2_,
+        ticket2_.ticket_date as ticket_28_36_2_,
+        ticket2_.ticket_nc_id as ticket_29_36_2_,
+        ticket2_.ticket_status as ticket_30_36_2_,
+        ticket2_.ticket_type as ticket_31_36_2_,
+        ticket2_.user_input_for_chief_complaint as user_in32_36_2_ 
+    from
+        opd_prescription prescripti0_ 
+    left outer join
+        opd_appointment appointmen1_ 
+            on prescripti0_.appointment_id=appointmen1_.id 
+    left outer join
+        opd_ticket ticket2_ 
+            on appointmen1_.ticket_id=ticket2_.id 
+    where
+        prescripti0_.id=? 
+        and prescripti0_.enabled=? 
+    order by
+        prescripti0_.prescription_date desc limit ?
+19:06:44.207 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:44.207 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [BOOLEAN] - [true]
+19:06:44.212 [http-nio-9015-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_7_0_,
+        appointmen1_.id as id1_0_1_,
+        ticket2_.id as id1_36_2_,
+        prescripti0_.created_by as created_2_7_0_,
+        prescripti0_.created_at as created_3_7_0_,
+        prescripti0_.enabled as enabled4_7_0_,
+        prescripti0_.hospital_id as hospital5_7_0_,
+        prescripti0_.update_by as update_b6_7_0_,
+        prescripti0_.update_at as update_a7_7_0_,
+        prescripti0_.appointment_id as appointm8_7_0_,
+        prescripti0_.appointment_nc_id as appointm9_7_0_,
+        prescripti0_.clinical_id as clinica10_7_0_,
+        prescripti0_.clinical_name as clinica11_7_0_,
+        prescripti0_.continue_indicator as continu12_7_0_,
+        prescripti0_.death_id as death_i13_7_0_,
+        prescripti0_.death_name as death_n14_7_0_,
+        prescripti0_.department_id as departm15_7_0_,
+        prescripti0_.department_name as departm16_7_0_,
+        prescripti0_.disposal_duration as disposa17_7_0_,
+        prescripti0_.disposal_duration_unit_id as disposa18_7_0_,
+        prescripti0_.disposal_duration_unit_name as disposa19_7_0_,
+        prescripti0_.disposal_id as disposa20_7_0_,
+        prescripti0_.disposal_name as disposa21_7_0_,
+        prescripti0_.dob as dob22_7_0_,
+        prescripti0_.drug_history as drug_hi23_7_0_,
+        prescripti0_.family_history as family_24_7_0_,
+        prescripti0_.followup_date as followu25_7_0_,
+        prescripti0_.followup_duration as followu26_7_0_,
+        prescripti0_.followup_duration_unit_id as followu27_7_0_,
+        prescripti0_.followup_duration_unit_name as followu28_7_0_,
+        prescripti0_.gender_name as gender_29_7_0_,
+        prescripti0_.manual_prescription_date as manual_30_7_0_,
+        prescripti0_.medico_legal_id as medico_31_7_0_,
+        prescripti0_.medico_legal_name as medico_32_7_0_,
+        prescripti0_.note as note33_7_0_,
+        prescripti0_.patient_id as patient34_7_0_,
+        prescripti0_.patient_name as patient35_7_0_,
+        prescripti0_.patient_reg_id as patient36_7_0_,
+        prescripti0_.patient_Type_Enum_Key as patient37_7_0_,
+        prescripti0_.patient_Type_Enum_Value as patient38_7_0_,
+        prescripti0_.personal_history as persona39_7_0_,
+        prescripti0_.place_of_prescription as place_o40_7_0_,
+        prescripti0_.police_case_flag as police_41_7_0_,
+        prescripti0_.police_case_nc_id as police_42_7_0_,
+        prescripti0_.police_case_reason as police_43_7_0_,
+        prescripti0_.prescribed_by_id as prescri44_7_0_,
+        prescripti0_.prescribed_by_name as prescri45_7_0_,
+        prescripti0_.prescription_continue_id as prescri46_7_0_,
+        prescripti0_.prescription_date as prescri47_7_0_,
+        prescripti0_.prescription_nc_id as prescri48_7_0_,
+        prescripti0_.prescription_type_key as prescri49_7_0_,
+        prescripti0_.prescription_type_value as prescri50_7_0_,
+        prescripti0_.referred_department_id as referre51_7_0_,
+        prescripti0_.referred_department_name as referre52_7_0_,
+        prescripti0_.referred_doctor_id as referre53_7_0_,
+        prescripti0_.referred_doctor_name as referre54_7_0_,
+        prescripti0_.referred_hospital_id as referre55_7_0_,
+        prescripti0_.referred_hospital_name as referre56_7_0_,
+        prescripti0_.room_id as room_id57_7_0_,
+        prescripti0_.room_name as room_na58_7_0_,
+        prescripti0_.travel_history as travel_59_7_0_,
+        appointmen1_.created_by as created_2_0_1_,
+        appointmen1_.created_at as created_3_0_1_,
+        appointmen1_.enabled as enabled4_0_1_,
+        appointmen1_.hospital_id as hospital5_0_1_,
+        appointmen1_.update_by as update_b6_0_1_,
+        appointmen1_.update_at as update_a7_0_1_,
+        appointmen1_.appointment_date as appointm8_0_1_,
+        appointmen1_.appointment_nc_id as appointm9_0_1_,
+        appointmen1_.appointment_status as appoint10_0_1_,
+        appointmen1_.department_id as departm11_0_1_,
+        appointmen1_.department_name as departm12_0_1_,
+        appointmen1_.doctor_id as doctor_13_0_1_,
+        appointmen1_.doctor_name as doctor_14_0_1_,
+        appointmen1_.opd_lookup_detail_id_for_chief_complaint as opd_loo15_0_1_,
+        appointmen1_.opd_lookup_detail_name_for_chief_complaint as opd_loo16_0_1_,
+        appointmen1_.opd_lookup_detail_nc_id_for_chief_complaint as opd_loo17_0_1_,
+        appointmen1_.patient_id as patient18_0_1_,
+        appointmen1_.patient_reg_id as patient19_0_1_,
+        appointmen1_.prescribing_at as prescri20_0_1_,
+        appointmen1_.prescribing_by_id as prescri21_0_1_,
+        appointmen1_.prescribing_by_name as prescri22_0_1_,
+        appointmen1_.priority_details as priorit23_0_1_,
+        appointmen1_.priority_id as priorit24_0_1_,
+        appointmen1_.referred_appointment_info_id as referre25_0_1_,
+        appointmen1_.room_id as room_id26_0_1_,
+        appointmen1_.room_name as room_na27_0_1_,
+        appointmen1_.serial_no as serial_28_0_1_,
+        appointmen1_.ticket_id as ticket_29_0_1_,
+        appointmen1_.ticket_nc_id as ticket_30_0_1_,
+        appointmen1_.user_input_for_chief_complaint as user_in31_0_1_,
+        ticket2_.created_by as created_2_36_2_,
+        ticket2_.created_at as created_3_36_2_,
+        ticket2_.enabled as enabled4_36_2_,
+        ticket2_.hospital_id as hospital5_36_2_,
+        ticket2_.update_by as update_b6_36_2_,
+        ticket2_.update_at as update_a7_36_2_,
+        ticket2_.department_id as departme8_36_2_,
+        ticket2_.department_name as departme9_36_2_,
+        ticket2_.invoice_date as invoice10_36_2_,
+        ticket2_.invoice_id as invoice11_36_2_,
+        ticket2_.invoice_nc_id as invoice12_36_2_,
+        ticket2_.sp_order_id as sp_orde13_36_2_,
+        ticket2_.online_transaction_instantiate_at as online_14_36_2_,
+        ticket2_.online_transaction_status as online_15_36_2_,
+        ticket2_.online_transaction_verified_at as online_16_36_2_,
+        ticket2_.opd_lookup_detail_id_for_chief_complaint as opd_loo17_36_2_,
+        ticket2_.opd_lookup_detail_name_for_chief_complaint as opd_loo18_36_2_,
+        ticket2_.opd_lookup_detail_nc_id_for_chief_complaint as opd_loo19_36_2_,
+        ticket2_.paid_flag as paid_fl20_36_2_,
+        ticket2_.patient_id as patient21_36_2_,
+        ticket2_.patient_name as patient22_36_2_,
+        ticket2_.patient_reg_id as patient23_36_2_,
+        ticket2_.phone_number as phone_n24_36_2_,
+        ticket2_.previous_department_id as previou25_36_2_,
+        ticket2_.previous_department_name as previou26_36_2_,
+        ticket2_.price as price27_36_2_,
+        ticket2_.ticket_date as ticket_28_36_2_,
+        ticket2_.ticket_nc_id as ticket_29_36_2_,
+        ticket2_.ticket_status as ticket_30_36_2_,
+        ticket2_.ticket_type as ticket_31_36_2_,
+        ticket2_.user_input_for_chief_complaint as user_in32_36_2_ 
+    from
+        opd_prescription prescripti0_ 
+    left outer join
+        opd_appointment appointmen1_ 
+            on prescripti0_.appointment_id=appointmen1_.id 
+    left outer join
+        opd_ticket ticket2_ 
+            on appointmen1_.ticket_id=ticket2_.id 
+    where
+        prescripti0_.id=? 
+        and prescripti0_.enabled=? 
+    order by
+        prescripti0_.prescription_date desc limit ?
+19:06:44.215 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:44.216 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [BOOLEAN] - [true]
+19:06:44.231 [http-nio-9015-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_8_,
+        prescripti0_.created_by as created_2_8_,
+        prescripti0_.created_at as created_3_8_,
+        prescripti0_.enabled as enabled4_8_,
+        prescripti0_.hospital_id as hospital5_8_,
+        prescripti0_.update_by as update_b6_8_,
+        prescripti0_.update_at as update_a7_8_,
+        prescripti0_.admission_id as admissio8_8_,
+        prescripti0_.opd_lookup_detail_id as opd_look9_8_,
+        prescripti0_.opd_lookup_detail_name as opd_loo10_8_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo11_8_,
+        prescripti0_.patient_id as patient12_8_,
+        prescripti0_.patient_reg_id as patient13_8_,
+        prescripti0_.prescription_id as prescri14_8_,
+        prescripti0_.prescription_nc_id as prescri15_8_,
+        prescripti0_.user_input as user_in16_8_ 
+    from
+        opd_prescription_advice prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:44.232 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:44.232 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:44.239 [http-nio-9015-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_34_,
+        prescripti0_.created_by as created_2_34_,
+        prescripti0_.created_at as created_3_34_,
+        prescripti0_.enabled as enabled4_34_,
+        prescripti0_.hospital_id as hospital5_34_,
+        prescripti0_.update_by as update_b6_34_,
+        prescripti0_.update_at as update_a7_34_,
+        prescripti0_.admission_id as admissio8_34_,
+        prescripti0_.blood_glucose_measurement_unit_id as blood_gl9_34_,
+        prescripti0_.blood_glucose_measurement_unit_name as blood_g10_34_,
+        prescripti0_.blood_glucose_time as blood_g11_34_,
+        prescripti0_.blood_glucose_value as blood_g12_34_,
+        prescripti0_.blood_pressure_dia as blood_p13_34_,
+        prescripti0_.blood_pressure_sys as blood_p14_34_,
+        prescripti0_.blood_pressure_time as blood_p15_34_,
+        prescripti0_.heart_rate as heart_r16_34_,
+        prescripti0_.heart_rate_time as heart_r17_34_,
+        prescripti0_.height_cm as height_18_34_,
+        prescripti0_.height_type as height_19_34_,
+        prescripti0_.patient_id as patient20_34_,
+        prescripti0_.patient_reg_id as patient21_34_,
+        prescripti0_.prescription_id as prescri22_34_,
+        prescripti0_.prescription_nc_id as prescri23_34_,
+        prescripti0_.pulse as pulse24_34_,
+        prescripti0_.pulse_type as pulse_t25_34_,
+        prescripti0_.temperature as tempera26_34_,
+        prescripti0_.temperature_time as tempera27_34_,
+        prescripti0_.weight as weight28_34_ 
+    from
+        opd_prescription_vital prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:44.239 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:44.239 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:44.245 [http-nio-9015-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_8_,
+        prescripti0_.created_by as created_2_8_,
+        prescripti0_.created_at as created_3_8_,
+        prescripti0_.enabled as enabled4_8_,
+        prescripti0_.hospital_id as hospital5_8_,
+        prescripti0_.update_by as update_b6_8_,
+        prescripti0_.update_at as update_a7_8_,
+        prescripti0_.admission_id as admissio8_8_,
+        prescripti0_.opd_lookup_detail_id as opd_look9_8_,
+        prescripti0_.opd_lookup_detail_name as opd_loo10_8_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo11_8_,
+        prescripti0_.patient_id as patient12_8_,
+        prescripti0_.patient_reg_id as patient13_8_,
+        prescripti0_.prescription_id as prescri14_8_,
+        prescripti0_.prescription_nc_id as prescri15_8_,
+        prescripti0_.user_input as user_in16_8_ 
+    from
+        opd_prescription_advice prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:44.245 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:44.245 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:44.263 [http-nio-9015-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_9_,
+        prescripti0_.created_by as created_2_9_,
+        prescripti0_.created_at as created_3_9_,
+        prescripti0_.enabled as enabled4_9_,
+        prescripti0_.hospital_id as hospital5_9_,
+        prescripti0_.update_by as update_b6_9_,
+        prescripti0_.update_at as update_a7_9_,
+        prescripti0_.admission_id as admissio8_9_,
+        prescripti0_.allergy_date as allergy_9_9_,
+        prescripti0_.allergy_severity_id as allergy10_9_,
+        prescripti0_.allergy_severity_name as allergy11_9_,
+        prescripti0_.allergy_type as allergy12_9_,
+        prescripti0_.doctor_id as doctor_13_9_,
+        prescripti0_.opd_lookup_detail_id as opd_loo14_9_,
+        prescripti0_.opd_lookup_detail_name as opd_loo15_9_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo16_9_,
+        prescripti0_.patient_id as patient17_9_,
+        prescripti0_.patient_reg_id as patient18_9_,
+        prescripti0_.prescribed_by_id as prescri19_9_,
+        prescripti0_.prescribed_by_name as prescri20_9_,
+        prescripti0_.prescription_id as prescri21_9_,
+        prescripti0_.prescription_nc_id as prescri22_9_,
+        prescripti0_.remarks as remarks23_9_,
+        prescripti0_.user_input as user_in24_9_ 
+    from
+        opd_prescription_allergy prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:44.264 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:44.264 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:44.276 [http-nio-9015-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_10_,
+        prescripti0_.created_by as created_2_10_,
+        prescripti0_.created_at as created_3_10_,
+        prescripti0_.enabled as enabled4_10_,
+        prescripti0_.hospital_id as hospital5_10_,
+        prescripti0_.update_by as update_b6_10_,
+        prescripti0_.update_at as update_a7_10_,
+        prescripti0_.admission_id as admissio8_10_,
+        prescripti0_.duration as duration9_10_,
+        prescripti0_.duration_unit_id as duratio10_10_,
+        prescripti0_.duration_unit_name as duratio11_10_,
+        prescripti0_.opd_lookup_detail_id as opd_loo12_10_,
+        prescripti0_.opd_lookup_detail_name as opd_loo13_10_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo14_10_,
+        prescripti0_.patient_id as patient15_10_,
+        prescripti0_.patient_reg_id as patient16_10_,
+        prescripti0_.prescription_id as prescri17_10_,
+        prescripti0_.prescription_nc_id as prescri18_10_,
+        prescripti0_.user_input as user_in19_10_ 
+    from
+        opd_prescription_chief_complaint prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:44.276 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:44.276 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:44.281 [http-nio-9015-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_11_,
+        prescripti0_.created_by as created_2_11_,
+        prescripti0_.created_at as created_3_11_,
+        prescripti0_.enabled as enabled4_11_,
+        prescripti0_.hospital_id as hospital5_11_,
+        prescripti0_.update_by as update_b6_11_,
+        prescripti0_.update_at as update_a7_11_,
+        prescripti0_.admission_id as admissio8_11_,
+        prescripti0_.chronic_disease_severity_id as chronic_9_11_,
+        prescripti0_.chronic_disease_severity_name as chronic10_11_,
+        prescripti0_.duration as duratio11_11_,
+        prescripti0_.duration_unit_id as duratio12_11_,
+        prescripti0_.duration_unit_name as duratio13_11_,
+        prescripti0_.opd_lookup_detail_id as opd_loo14_11_,
+        prescripti0_.opd_lookup_detail_name as opd_loo15_11_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo16_11_,
+        prescripti0_.patient_id as patient17_11_,
+        prescripti0_.patient_reg_id as patient18_11_,
+        prescripti0_.prescribed_by_id as prescri19_11_,
+        prescripti0_.prescribed_by_name as prescri20_11_,
+        prescripti0_.prescription_id as prescri21_11_,
+        prescripti0_.prescription_nc_id as prescri22_11_,
+        prescripti0_.user_input as user_in23_11_ 
+    from
+        opd_prescription_chronic_disease prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:44.281 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:44.281 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:44.286 [http-nio-9015-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_15_,
+        prescripti0_.created_by as created_2_15_,
+        prescripti0_.created_at as created_3_15_,
+        prescripti0_.enabled as enabled4_15_,
+        prescripti0_.hospital_id as hospital5_15_,
+        prescripti0_.update_by as update_b6_15_,
+        prescripti0_.update_at as update_a7_15_,
+        prescripti0_.admission_id as admissio8_15_,
+        prescripti0_.diagnosis_type as diagnosi9_15_,
+        prescripti0_.opd_lookup_detail_id as opd_loo10_15_,
+        prescripti0_.opd_lookup_detail_name as opd_loo11_15_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo12_15_,
+        prescripti0_.patient_id as patient13_15_,
+        prescripti0_.patient_reg_id as patient14_15_,
+        prescripti0_.prescription_id as prescri15_15_,
+        prescripti0_.prescription_nc_id as prescri16_15_,
+        prescripti0_.user_input as user_in17_15_ 
+    from
+        opd_prescription_diagnosis prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:44.286 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:44.286 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:44.291 [http-nio-9015-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_18_,
+        prescripti0_.created_by as created_2_18_,
+        prescripti0_.created_at as created_3_18_,
+        prescripti0_.enabled as enabled4_18_,
+        prescripti0_.hospital_id as hospital5_18_,
+        prescripti0_.update_by as update_b6_18_,
+        prescripti0_.update_at as update_a7_18_,
+        prescripti0_.admission_id as admissio8_18_,
+        prescripti0_.branch_id as branch_i9_18_,
+        prescripti0_.department_id as departm10_18_,
+        prescripti0_.department_name as departm11_18_,
+        prescripti0_.investigation_code as investi12_18_,
+        prescripti0_.investigation_finding_note as investi13_18_,
+        prescripti0_.investigation_id as investi14_18_,
+        prescripti0_.investigation_name as investi15_18_,
+        prescripti0_.investigation_status_enum_key as investi16_18_,
+        prescripti0_.investigation_type_enum_key as investi17_18_,
+        prescripti0_.patient_id as patient18_18_,
+        prescripti0_.patient_reg_id as patient19_18_,
+        prescripti0_.prescribed_by_id as prescri20_18_,
+        prescripti0_.prescribed_by_name as prescri21_18_,
+        prescripti0_.prescription_id as prescri22_18_,
+        prescripti0_.prescription_nc_id as prescri23_18_,
+        prescripti0_.report_delivery_status as report_24_18_,
+        prescripti0_.report_id as report_25_18_ 
+    from
+        opd_prescription_investigation prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:44.291 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:44.291 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:44.454 [http-nio-9015-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_34_,
+        prescripti0_.created_by as created_2_34_,
+        prescripti0_.created_at as created_3_34_,
+        prescripti0_.enabled as enabled4_34_,
+        prescripti0_.hospital_id as hospital5_34_,
+        prescripti0_.update_by as update_b6_34_,
+        prescripti0_.update_at as update_a7_34_,
+        prescripti0_.admission_id as admissio8_34_,
+        prescripti0_.blood_glucose_measurement_unit_id as blood_gl9_34_,
+        prescripti0_.blood_glucose_measurement_unit_name as blood_g10_34_,
+        prescripti0_.blood_glucose_time as blood_g11_34_,
+        prescripti0_.blood_glucose_value as blood_g12_34_,
+        prescripti0_.blood_pressure_dia as blood_p13_34_,
+        prescripti0_.blood_pressure_sys as blood_p14_34_,
+        prescripti0_.blood_pressure_time as blood_p15_34_,
+        prescripti0_.heart_rate as heart_r16_34_,
+        prescripti0_.heart_rate_time as heart_r17_34_,
+        prescripti0_.height_cm as height_18_34_,
+        prescripti0_.height_type as height_19_34_,
+        prescripti0_.patient_id as patient20_34_,
+        prescripti0_.patient_reg_id as patient21_34_,
+        prescripti0_.prescription_id as prescri22_34_,
+        prescripti0_.prescription_nc_id as prescri23_34_,
+        prescripti0_.pulse as pulse24_34_,
+        prescripti0_.pulse_type as pulse_t25_34_,
+        prescripti0_.temperature as tempera26_34_,
+        prescripti0_.temperature_time as tempera27_34_,
+        prescripti0_.weight as weight28_34_ 
+    from
+        opd_prescription_vital prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:44.454 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:44.455 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:44.458 [http-nio-9015-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_9_,
+        prescripti0_.created_by as created_2_9_,
+        prescripti0_.created_at as created_3_9_,
+        prescripti0_.enabled as enabled4_9_,
+        prescripti0_.hospital_id as hospital5_9_,
+        prescripti0_.update_by as update_b6_9_,
+        prescripti0_.update_at as update_a7_9_,
+        prescripti0_.admission_id as admissio8_9_,
+        prescripti0_.allergy_date as allergy_9_9_,
+        prescripti0_.allergy_severity_id as allergy10_9_,
+        prescripti0_.allergy_severity_name as allergy11_9_,
+        prescripti0_.allergy_type as allergy12_9_,
+        prescripti0_.doctor_id as doctor_13_9_,
+        prescripti0_.opd_lookup_detail_id as opd_loo14_9_,
+        prescripti0_.opd_lookup_detail_name as opd_loo15_9_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo16_9_,
+        prescripti0_.patient_id as patient17_9_,
+        prescripti0_.patient_reg_id as patient18_9_,
+        prescripti0_.prescribed_by_id as prescri19_9_,
+        prescripti0_.prescribed_by_name as prescri20_9_,
+        prescripti0_.prescription_id as prescri21_9_,
+        prescripti0_.prescription_nc_id as prescri22_9_,
+        prescripti0_.remarks as remarks23_9_,
+        prescripti0_.user_input as user_in24_9_ 
+    from
+        opd_prescription_allergy prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:44.458 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:44.458 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:44.464 [http-nio-9015-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_10_,
+        prescripti0_.created_by as created_2_10_,
+        prescripti0_.created_at as created_3_10_,
+        prescripti0_.enabled as enabled4_10_,
+        prescripti0_.hospital_id as hospital5_10_,
+        prescripti0_.update_by as update_b6_10_,
+        prescripti0_.update_at as update_a7_10_,
+        prescripti0_.admission_id as admissio8_10_,
+        prescripti0_.duration as duration9_10_,
+        prescripti0_.duration_unit_id as duratio10_10_,
+        prescripti0_.duration_unit_name as duratio11_10_,
+        prescripti0_.opd_lookup_detail_id as opd_loo12_10_,
+        prescripti0_.opd_lookup_detail_name as opd_loo13_10_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo14_10_,
+        prescripti0_.patient_id as patient15_10_,
+        prescripti0_.patient_reg_id as patient16_10_,
+        prescripti0_.prescription_id as prescri17_10_,
+        prescripti0_.prescription_nc_id as prescri18_10_,
+        prescripti0_.user_input as user_in19_10_ 
+    from
+        opd_prescription_chief_complaint prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:44.464 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:44.464 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:44.468 [http-nio-9015-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_11_,
+        prescripti0_.created_by as created_2_11_,
+        prescripti0_.created_at as created_3_11_,
+        prescripti0_.enabled as enabled4_11_,
+        prescripti0_.hospital_id as hospital5_11_,
+        prescripti0_.update_by as update_b6_11_,
+        prescripti0_.update_at as update_a7_11_,
+        prescripti0_.admission_id as admissio8_11_,
+        prescripti0_.chronic_disease_severity_id as chronic_9_11_,
+        prescripti0_.chronic_disease_severity_name as chronic10_11_,
+        prescripti0_.duration as duratio11_11_,
+        prescripti0_.duration_unit_id as duratio12_11_,
+        prescripti0_.duration_unit_name as duratio13_11_,
+        prescripti0_.opd_lookup_detail_id as opd_loo14_11_,
+        prescripti0_.opd_lookup_detail_name as opd_loo15_11_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo16_11_,
+        prescripti0_.patient_id as patient17_11_,
+        prescripti0_.patient_reg_id as patient18_11_,
+        prescripti0_.prescribed_by_id as prescri19_11_,
+        prescripti0_.prescribed_by_name as prescri20_11_,
+        prescripti0_.prescription_id as prescri21_11_,
+        prescripti0_.prescription_nc_id as prescri22_11_,
+        prescripti0_.user_input as user_in23_11_ 
+    from
+        opd_prescription_chronic_disease prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:44.469 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:44.469 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:44.513 [http-nio-9015-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_19_,
+        prescripti0_.created_by as created_2_19_,
+        prescripti0_.created_at as created_3_19_,
+        prescripti0_.enabled as enabled4_19_,
+        prescripti0_.hospital_id as hospital5_19_,
+        prescripti0_.update_by as update_b6_19_,
+        prescripti0_.update_at as update_a7_19_,
+        prescripti0_.admission_id as admissio8_19_,
+        prescripti0_.duration as duration9_19_,
+        prescripti0_.duration_unit_id as duratio10_19_,
+        prescripti0_.duration_unit_name as duratio11_19_,
+        prescripti0_.opd_lookup_detail_id as opd_loo12_19_,
+        prescripti0_.opd_lookup_detail_name as opd_loo13_19_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo14_19_,
+        prescripti0_.patient_id as patient15_19_,
+        prescripti0_.patient_reg_id as patient16_19_,
+        prescripti0_.prescription_id as prescri17_19_,
+        prescripti0_.prescription_nc_id as prescri18_19_,
+        prescripti0_.user_input as user_in19_19_ 
+    from
+        opd_prescription_past_history prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:44.513 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:44.513 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:44.524 [http-nio-9015-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_20_,
+        prescripti0_.created_by as created_2_20_,
+        prescripti0_.created_at as created_3_20_,
+        prescripti0_.enabled as enabled4_20_,
+        prescripti0_.hospital_id as hospital5_20_,
+        prescripti0_.update_by as update_b6_20_,
+        prescripti0_.update_at as update_a7_20_,
+        prescripti0_.admission_id as admissio8_20_,
+        prescripti0_.opd_lookup_detail_id as opd_look9_20_,
+        prescripti0_.opd_lookup_detail_name as opd_loo10_20_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo11_20_,
+        prescripti0_.patient_id as patient12_20_,
+        prescripti0_.patient_reg_id as patient13_20_,
+        prescripti0_.prescription_id as prescri14_20_,
+        prescripti0_.prescription_nc_id as prescri15_20_,
+        prescripti0_.user_input as user_in16_20_ 
+    from
+        opd_prescription_procedure prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:44.524 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:44.524 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:44.887 [http-nio-9015-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_15_,
+        prescripti0_.created_by as created_2_15_,
+        prescripti0_.created_at as created_3_15_,
+        prescripti0_.enabled as enabled4_15_,
+        prescripti0_.hospital_id as hospital5_15_,
+        prescripti0_.update_by as update_b6_15_,
+        prescripti0_.update_at as update_a7_15_,
+        prescripti0_.admission_id as admissio8_15_,
+        prescripti0_.diagnosis_type as diagnosi9_15_,
+        prescripti0_.opd_lookup_detail_id as opd_loo10_15_,
+        prescripti0_.opd_lookup_detail_name as opd_loo11_15_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo12_15_,
+        prescripti0_.patient_id as patient13_15_,
+        prescripti0_.patient_reg_id as patient14_15_,
+        prescripti0_.prescription_id as prescri15_15_,
+        prescripti0_.prescription_nc_id as prescri16_15_,
+        prescripti0_.user_input as user_in17_15_ 
+    from
+        opd_prescription_diagnosis prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:44.887 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:44.888 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:44.953 [http-nio-9015-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_33_,
+        prescripti0_.created_by as created_2_33_,
+        prescripti0_.created_at as created_3_33_,
+        prescripti0_.enabled as enabled4_33_,
+        prescripti0_.hospital_id as hospital5_33_,
+        prescripti0_.update_by as update_b6_33_,
+        prescripti0_.update_at as update_a7_33_,
+        prescripti0_.admission_id as admissio8_33_,
+        prescripti0_.continue_indicator as continue9_33_,
+        prescripti0_.detail_note as detail_10_33_,
+        prescripti0_.dose_id as dose_id11_33_,
+        prescripti0_.dose_name as dose_na12_33_,
+        prescripti0_.dose_quantity as dose_qu13_33_,
+        prescripti0_.dose_sequence as dose_se14_33_,
+        prescripti0_.duration as duratio15_33_,
+        prescripti0_.duration_unit_id as duratio16_33_,
+        prescripti0_.duration_unit_name as duratio17_33_,
+        prescripti0_.generic_Id as generic18_33_,
+        prescripti0_.generic_name as generic19_33_,
+        prescripti0_.given_total_medicine as given_t20_33_,
+        prescripti0_.given_total_medicine_for_replace as given_t21_33_,
+        prescripti0_.instruction_id as instruc22_33_,
+        prescripti0_.instruction_name as instruc23_33_,
+        prescripti0_.medication_sequence as medicat24_33_,
+        prescripti0_.medication_type_key as medicat25_33_,
+        prescripti0_.medicine_id as medicin26_33_,
+        prescripti0_.medicine_name as medicin27_33_,
+        prescripti0_.medicine_note as medicin28_33_,
+        prescripti0_.multi_Dose_Ref_Id as multi_d29_33_,
+        prescripti0_.multi_Medication_Ref_Id as multi_m30_33_,
+        prescripti0_.number_of_dose as number_31_33_,
+        prescripti0_.pack_type_enum_key as pack_ty32_33_,
+        prescripti0_.pack_type_enum_value as pack_ty33_33_,
+        prescripti0_.patient_id as patient34_33_,
+        prescripti0_.patient_reg_id as patient35_33_,
+        prescripti0_.prescribed_by_id as prescri36_33_,
+        prescripti0_.prescribed_by_name as prescri37_33_,
+        prescripti0_.prescription_id as prescri38_33_,
+        prescripti0_.prescription_nc_id as prescri39_33_,
+        prescripti0_.replace_medicine_given_by as replace40_33_,
+        prescripti0_.replace_medicine_id as replace41_33_,
+        prescripti0_.replace_medicine_name as replace42_33_,
+        prescripti0_.route_id as route_i43_33_,
+        prescripti0_.route_name as route_n44_33_,
+        prescripti0_.strength as strengt45_33_,
+        prescripti0_.total_medicine as total_m46_33_ 
+    from
+        opd_prescription_treatment prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:44.955 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:44.955 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:44.964 [http-nio-9015-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_17_,
+        prescripti0_.created_by as created_2_17_,
+        prescripti0_.created_at as created_3_17_,
+        prescripti0_.enabled as enabled4_17_,
+        prescripti0_.hospital_id as hospital5_17_,
+        prescripti0_.update_by as update_b6_17_,
+        prescripti0_.update_at as update_a7_17_,
+        prescripti0_.doc_id as doc_id8_17_,
+        prescripti0_.doc_name as doc_name9_17_,
+        prescripti0_.patient_id as patient10_17_,
+        prescripti0_.patient_reg_id as patient11_17_,
+        prescripti0_.prescription_id as prescri12_17_,
+        prescripti0_.prescription_nc_id as prescri13_17_ 
+    from
+        opd_prescription_file_upload prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:44.965 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:44.965 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:45.099 [http-nio-9015-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_18_,
+        prescripti0_.created_by as created_2_18_,
+        prescripti0_.created_at as created_3_18_,
+        prescripti0_.enabled as enabled4_18_,
+        prescripti0_.hospital_id as hospital5_18_,
+        prescripti0_.update_by as update_b6_18_,
+        prescripti0_.update_at as update_a7_18_,
+        prescripti0_.admission_id as admissio8_18_,
+        prescripti0_.branch_id as branch_i9_18_,
+        prescripti0_.department_id as departm10_18_,
+        prescripti0_.department_name as departm11_18_,
+        prescripti0_.investigation_code as investi12_18_,
+        prescripti0_.investigation_finding_note as investi13_18_,
+        prescripti0_.investigation_id as investi14_18_,
+        prescripti0_.investigation_name as investi15_18_,
+        prescripti0_.investigation_status_enum_key as investi16_18_,
+        prescripti0_.investigation_type_enum_key as investi17_18_,
+        prescripti0_.patient_id as patient18_18_,
+        prescripti0_.patient_reg_id as patient19_18_,
+        prescripti0_.prescribed_by_id as prescri20_18_,
+        prescripti0_.prescribed_by_name as prescri21_18_,
+        prescripti0_.prescription_id as prescri22_18_,
+        prescripti0_.prescription_nc_id as prescri23_18_,
+        prescripti0_.report_delivery_status as report_24_18_,
+        prescripti0_.report_id as report_25_18_ 
+    from
+        opd_prescription_investigation prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:45.100 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:45.100 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:45.186 [http-nio-9015-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_16_,
+        prescripti0_.created_by as created_2_16_,
+        prescripti0_.created_at as created_3_16_,
+        prescripti0_.enabled as enabled4_16_,
+        prescripti0_.hospital_id as hospital5_16_,
+        prescripti0_.update_by as update_b6_16_,
+        prescripti0_.update_at as update_a7_16_,
+        prescripti0_.admission_id as admissio8_16_,
+        prescripti0_.glass_type_id as glass_ty9_16_,
+        prescripti0_.glass_type_name as glass_t10_16_,
+        prescripti0_.ipdForSpectacles as ipdfors11_16_,
+        prescripti0_.left_add as left_ad12_16_,
+        prescripti0_.left_axis_dv as left_ax13_16_,
+        prescripti0_.left_axis_nv as left_ax14_16_,
+        prescripti0_.left_cyl_dv as left_cy15_16_,
+        prescripti0_.left_cyl_nv as left_cy16_16_,
+        prescripti0_.left_ocular_ac_id as left_oc17_16_,
+        prescripti0_.left_ocular_ac_name as left_oc18_16_,
+        prescripti0_.left_ocular_anterior_segment_id as left_oc19_16_,
+        prescripti0_.left_ocular_anterior_segment_name as left_oc20_16_,
+        prescripti0_.left_ocular_cd_id as left_oc21_16_,
+        prescripti0_.left_ocular_cd_name as left_oc22_16_,
+        prescripti0_.left_ocular_choroid_id as left_oc23_16_,
+        prescripti0_.left_ocular_choroid_name as left_oc24_16_,
+        prescripti0_.left_ocular_conjuctiva_fornices_id as left_oc25_16_,
+        prescripti0_.left_ocular_conjuctiva_fornices_name as left_oc26_16_,
+        prescripti0_.left_ocular_cornea_id as left_oc27_16_,
+        prescripti0_.left_ocular_cornea_name as left_oc28_16_,
+        prescripti0_.left_ocular_eyelash_id as left_oc29_16_,
+        prescripti0_.left_ocular_eyelash_name as left_oc30_16_,
+        prescripti0_.left_ocular_eyelid_id as left_oc31_16_,
+        prescripti0_.left_ocular_eyelid_name as left_oc32_16_,
+        prescripti0_.left_ocular_iop_id as left_oc33_16_,
+        prescripti0_.left_ocular_iop_name as left_oc34_16_,
+        prescripti0_.left_ocular_iris_id as left_oc35_16_,
+        prescripti0_.left_ocular_iris_name as left_oc36_16_,
+        prescripti0_.left_ocular_lens_id as left_oc37_16_,
+        prescripti0_.left_ocular_lens_name as left_oc38_16_,
+        prescripti0_.left_ocular_motility_id as left_oc39_16_,
+        prescripti0_.left_ocular_motility_name as left_oc40_16_,
+        prescripti0_.left_ocular_n5_id as left_oc41_16_,
+        prescripti0_.left_ocular_n5_name as left_oc42_16_,
+        prescripti0_.left_ocular_optic_nerve_id as left_oc43_16_,
+        prescripti0_.left_ocular_optic_nerve_name as left_oc44_16_,
+        prescripti0_.left_ocular_posterior_segment_id as left_oc45_16_,
+        prescripti0_.left_ocular_posterior_segment_name as left_oc46_16_,
+        prescripti0_.left_ocular_pupil_id as left_oc47_16_,
+        prescripti0_.left_ocular_pupil_name as left_oc48_16_,
+        prescripti0_.left_ocular_retina_id as left_oc49_16_,
+        prescripti0_.left_ocular_retina_name as left_oc50_16_,
+        prescripti0_.left_ocular_sclera_id as left_oc51_16_,
+        prescripti0_.left_ocular_sclera_name as left_oc52_16_,
+        prescripti0_.left_ocular_va_glass_id as left_oc53_16_,
+        prescripti0_.left_ocular_va_glass_name as left_oc54_16_,
+        prescripti0_.left_ocular_va_ph_id as left_oc55_16_,
+        prescripti0_.left_ocular_va_ph_name as left_oc56_16_,
+        prescripti0_.left_ocular_va_ua_id as left_oc57_16_,
+        prescripti0_.left_ocular_va_ua_name as left_oc58_16_,
+        prescripti0_.left_ocular_vitreous_id as left_oc59_16_,
+        prescripti0_.left_ocular_vitreous_name as left_oc60_16_,
+        prescripti0_.left_ophthal_angle_anterior_chamber_id as left_op61_16_,
+        prescripti0_.left_ophthal_angle_anterior_chamber_name as left_op62_16_,
+        prescripti0_.left_ophthal_angle_anterior_chamber_other as left_op63_16_,
+        prescripti0_.left_ophthal_anterior_chamber_id as left_op64_16_,
+        prescripti0_.left_ophthal_anterior_chamber_name as left_op65_16_,
+        prescripti0_.left_ophthal_anterior_chamber_other as left_op66_16_,
+        prescripti0_.left_ophthal_colour_perception_id as left_op67_16_,
+        prescripti0_.left_ophthal_colour_perception_name as left_op68_16_,
+        prescripti0_.left_ophthal_conjunctiva_id as left_op69_16_,
+        prescripti0_.left_ophthal_conjunctiva_name as left_op70_16_,
+        prescripti0_.left_ophthal_conjunctiva_other as left_op71_16_,
+        prescripti0_.left_ophthal_corneal_id as left_op72_16_,
+        prescripti0_.left_ophthal_corneal_name as left_op73_16_,
+        prescripti0_.left_ophthal_corneal_other as left_op74_16_,
+        prescripti0_.left_ophthal_crystalline_lens_id as left_op75_16_,
+        prescripti0_.left_ophthal_crystalline_lens_name as left_op76_16_,
+        prescripti0_.left_ophthal_crystalline_lens_other as left_op77_16_,
+        prescripti0_.left_ophthal_eyelid_id as left_op78_16_,
+        prescripti0_.left_ophthal_eyelid_name as left_op79_16_,
+        prescripti0_.left_ophthal_eyelid_other as left_op80_16_,
+        prescripti0_.left_ophthal_eyelid_value_id as left_op81_16_,
+        prescripti0_.left_ophthal_eyelid_value_name as left_op82_16_,
+        prescripti0_.left_ophthal_iris_id as left_op83_16_,
+        prescripti0_.left_ophthal_iris_name as left_op84_16_,
+        prescripti0_.left_ophthal_iris_other as left_op85_16_,
+        prescripti0_.left_ophthal_light_perception_id as left_op86_16_,
+        prescripti0_.left_ophthal_light_perception_name as left_op87_16_,
+        prescripti0_.left_ophthal_ocular_motility_id as left_op88_16_,
+        prescripti0_.left_ophthal_ocular_motility_name as left_op89_16_,
+        prescripti0_.left_ophthal_ocular_motility_value_id as left_op90_16_,
+        prescripti0_.left_ophthal_ocular_motility_value_name as left_op91_16_,
+        prescripti0_.left_ophthal_pupil_id as left_op92_16_,
+        prescripti0_.left_ophthal_pupil_name as left_op93_16_,
+        prescripti0_.left_ophthal_pupil_other as left_op94_16_,
+        prescripti0_.left_ophthal_pupil_value_id as left_op95_16_,
+        prescripti0_.left_ophthal_pupil_value_name as left_op96_16_,
+        prescripti0_.left_ophthal_visual_acuity_id as left_op97_16_,
+        prescripti0_.left_ophthal_visual_acuity_name as left_op98_16_,
+        prescripti0_.left_ophthal_visual_acuity_value_id as left_op99_16_,
+        prescripti0_.left_ophthal_visual_acuity_value_name as left_o100_16_,
+        prescripti0_.left_ophthal_visual_field_id as left_o101_16_,
+        prescripti0_.left_ophthal_visual_field_name as left_o102_16_,
+        prescripti0_.left_ophthal_visual_field_value_id as left_o103_16_,
+        prescripti0_.left_ophthal_visual_field_value_name as left_o104_16_,
+        prescripti0_.left_ophthalmoscopy_id as left_o105_16_,
+        prescripti0_.left_ophthalmoscopy_name as left_o106_16_,
+        prescripti0_.left_ophthalmoscopy_value1_id as left_o107_16_,
+        prescripti0_.left_ophthalmoscopy_value1_name as left_o108_16_,
+        prescripti0_.left_ophthalmoscopy_value1_other as left_o109_16_,
+        prescripti0_.left_ophthalmoscopy_value2_id as left_o110_16_,
+        prescripti0_.left_ophthalmoscopy_value2_name as left_o111_16_,
+        prescripti0_.left_ophthalmoscopy_value3_id as left_o112_16_,
+        prescripti0_.left_ophthalmoscopy_value3_name as left_o113_16_,
+        prescripti0_.left_sph_dv as left_s114_16_,
+        prescripti0_.left_sph_nv as left_s115_16_,
+        prescripti0_.left_va_dv as left_v116_16_,
+        prescripti0_.left_va_nv as left_v117_16_,
+        prescripti0_.ocular_eye_exam as ocular118_16_,
+        prescripti0_.ocular_remarks as ocular119_16_,
+        prescripti0_.ocular_spectacle_use_history as ocular120_16_,
+        prescripti0_.patient_id as patien121_16_,
+        prescripti0_.patient_reg_id as patien122_16_,
+        prescripti0_.prescription_id as prescr123_16_,
+        prescripti0_.prescription_nc_id as prescr124_16_,
+        prescripti0_.right_add as right_125_16_,
+        prescripti0_.right_axis_dv as right_126_16_,
+        prescripti0_.right_axis_nv as right_127_16_,
+        prescripti0_.right_cyl_dv as right_128_16_,
+        prescripti0_.right_cyl_nv as right_129_16_,
+        prescripti0_.right_ocular_ac_id as right_130_16_,
+        prescripti0_.right_ocular_ac_name as right_131_16_,
+        prescripti0_.right_ocular_anterior_segment_id as right_132_16_,
+        prescripti0_.right_ocular_anterior_segment_name as right_133_16_,
+        prescripti0_.right_ocular_cd_id as right_134_16_,
+        prescripti0_.right_ocular_cd_name as right_135_16_,
+        prescripti0_.right_ocular_choroid_id as right_136_16_,
+        prescripti0_.right_ocular_choroid_name as right_137_16_,
+        prescripti0_.right_ocular_conjuctiva_fornices_id as right_138_16_,
+        prescripti0_.right_ocular_conjuctiva_fornices_name as right_139_16_,
+        prescripti0_.right_ocular_cornea_id as right_140_16_,
+        prescripti0_.right_ocular_cornea_name as right_141_16_,
+        prescripti0_.right_ocular_eyelash_id as right_142_16_,
+        prescripti0_.right_ocular_eyelash_name as right_143_16_,
+        prescripti0_.right_ocular_eyelid_id as right_144_16_,
+        prescripti0_.right_ocular_eyelid_name as right_145_16_,
+        prescripti0_.right_ocular_iop_id as right_146_16_,
+        prescripti0_.right_ocular_iop_name as right_147_16_,
+        prescripti0_.right_ocular_iris_id as right_148_16_,
+        prescripti0_.right_ocular_iris_name as right_149_16_,
+        prescripti0_.right_ocular_lens_id as right_150_16_,
+        prescripti0_.right_ocular_lens_name as right_151_16_,
+        prescripti0_.right_ocular_motility_id as right_152_16_,
+        prescripti0_.right_ocular_motility_name as right_153_16_,
+        prescripti0_.right_ocular_n5_id as right_154_16_,
+        prescripti0_.right_ocular_n5_name as right_155_16_,
+        prescripti0_.right_ocular_optic_nerve_id as right_156_16_,
+        prescripti0_.right_ocular_optic_nerve_name as right_157_16_,
+        prescripti0_.right_ocular_posterior_segment_id as right_158_16_,
+        prescripti0_.right_ocular_posterior_segment_name as right_159_16_,
+        prescripti0_.right_ocular_pupil_id as right_160_16_,
+        prescripti0_.right_ocular_pupil_name as right_161_16_,
+        prescripti0_.right_ocular_retina_id as right_162_16_,
+        prescripti0_.right_ocular_retina_name as right_163_16_,
+        prescripti0_.right_ocular_sclera_id as right_164_16_,
+        prescripti0_.right_ocular_sclera_name as right_165_16_,
+        prescripti0_.right_ocular_va_glass_id as right_166_16_,
+        prescripti0_.right_ocular_va_glass_name as right_167_16_,
+        prescripti0_.right_ocular_va_ph_id as right_168_16_,
+        prescripti0_.right_ocular_va_ph_name as right_169_16_,
+        prescripti0_.right_ocular_va_ua_id as right_170_16_,
+        prescripti0_.right_ocular_va_ua_name as right_171_16_,
+        prescripti0_.right_ocular_vitreous_id as right_172_16_,
+        prescripti0_.right_ocular_vitreous_name as right_173_16_,
+        prescripti0_.right_ophthal_angle_anterior_chamber_id as right_174_16_,
+        prescripti0_.right_ophthal_angle_anterior_chamber_name as right_175_16_,
+        prescripti0_.right_ophthal_angle_anterior_chamber_other as right_176_16_,
+        prescripti0_.right_ophthal_anterior_chamber_id as right_177_16_,
+        prescripti0_.right_ophthal_anterior_chamber_name as right_178_16_,
+        prescripti0_.right_ophthal_anterior_chamber_other as right_179_16_,
+        prescripti0_.right_ophthal_colour_perception_id as right_180_16_,
+        prescripti0_.right_ophthal_colour_perception_name as right_181_16_,
+        prescripti0_.right_ophthal_conjunctiva_id as right_182_16_,
+        prescripti0_.right_ophthal_conjunctiva_name as right_183_16_,
+        prescripti0_.right_ophthal_conjunctiva_other as right_184_16_,
+        prescripti0_.right_ophthal_corneal_id as right_185_16_,
+        prescripti0_.right_ophthal_corneal_name as right_186_16_,
+        prescripti0_.right_ophthal_corneal_other as right_187_16_,
+        prescripti0_.right_ophthal_crystalline_lens_id as right_188_16_,
+        prescripti0_.right_ophthal_crystalline_lens_name as right_189_16_,
+        prescripti0_.right_ophthal_crystalline_lens_other as right_190_16_,
+        prescripti0_.right_ophthal_eyelid_id as right_191_16_,
+        prescripti0_.right_ophthal_eyelid_name as right_192_16_,
+        prescripti0_.right_ophthal_eyelid_other as right_193_16_,
+        prescripti0_.right_ophthal_eyelid_value_id as right_194_16_,
+        prescripti0_.right_ophthal_eyelid_value_name as right_195_16_,
+        prescripti0_.right_ophthal_iris_id as right_196_16_,
+        prescripti0_.right_ophthal_iris_name as right_197_16_,
+        prescripti0_.right_ophthal_iris_other as right_198_16_,
+        prescripti0_.right_ophthal_light_perception_id as right_199_16_,
+        prescripti0_.right_ophthal_light_perception_name as right_200_16_,
+        prescripti0_.right_ophthal_ocular_motility_id as right_201_16_,
+        prescripti0_.right_ophthal_ocular_motility_name as right_202_16_,
+        prescripti0_.right_ophthal_ocular_motility_value_id as right_203_16_,
+        prescripti0_.right_ophthal_ocular_motility_value_name as right_204_16_,
+        prescripti0_.right_ophthal_pupil_id as right_205_16_,
+        prescripti0_.right_ophthal_pupil_name as right_206_16_,
+        prescripti0_.right_ophthal_pupil_other as right_207_16_,
+        prescripti0_.right_ophthal_pupil_value_id as right_208_16_,
+        prescripti0_.right_ophthal_pupil_value_name as right_209_16_,
+        prescripti0_.right_ophthal_visual_acuity_id as right_210_16_,
+        prescripti0_.right_ophthal_visual_acuity_name as right_211_16_,
+        prescripti0_.right_ophthal_visual_acuity_value_id as right_212_16_,
+        prescripti0_.right_ophthal_visual_acuity_value_name as right_213_16_,
+        prescripti0_.right_ophthal_visual_field_id as right_214_16_,
+        prescripti0_.right_ophthal_visual_field_name as right_215_16_,
+        prescripti0_.right_ophthal_visual_field_value_id as right_216_16_,
+        prescripti0_.right_ophthal_visual_field_value_name as right_217_16_,
+        prescripti0_.right_ophthalmoscopy_id as right_218_16_,
+        prescripti0_.right_ophthalmoscopy_name as right_219_16_,
+        prescripti0_.right_ophthalmoscopy_value1_id as right_220_16_,
+        prescripti0_.right_ophthalmoscopy_value1_name as right_221_16_,
+        prescripti0_.right_ophthalmoscopy_value1_other as right_222_16_,
+        prescripti0_.right_ophthalmoscopy_value2_id as right_223_16_,
+        prescripti0_.right_ophthalmoscopy_value2_name as right_224_16_,
+        prescripti0_.right_ophthalmoscopy_value3_id as right_225_16_,
+        prescripti0_.right_ophthalmoscopy_value3_name as right_226_16_,
+        prescripti0_.right_sph_dv as right_227_16_,
+        prescripti0_.right_sph_nv as right_228_16_,
+        prescripti0_.right_va_dv as right_229_16_,
+        prescripti0_.right_va_nv as right_230_16_,
+        prescripti0_.spectacle_remarks as specta231_16_,
+        prescripti0_.usage_type_id as usage_232_16_,
+        prescripti0_.usage_type_name as usage_233_16_ 
+    from
+        opd_prescription_eye prescripti0_ 
+    left outer join
+        opd_prescription prescripti1_ 
+            on prescripti0_.prescription_id=prescripti1_.id 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=? limit ?
+19:06:45.196 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:45.196 [http-nio-9015-exec-3] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:45.323 [http-nio-9015-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_19_,
+        prescripti0_.created_by as created_2_19_,
+        prescripti0_.created_at as created_3_19_,
+        prescripti0_.enabled as enabled4_19_,
+        prescripti0_.hospital_id as hospital5_19_,
+        prescripti0_.update_by as update_b6_19_,
+        prescripti0_.update_at as update_a7_19_,
+        prescripti0_.admission_id as admissio8_19_,
+        prescripti0_.duration as duration9_19_,
+        prescripti0_.duration_unit_id as duratio10_19_,
+        prescripti0_.duration_unit_name as duratio11_19_,
+        prescripti0_.opd_lookup_detail_id as opd_loo12_19_,
+        prescripti0_.opd_lookup_detail_name as opd_loo13_19_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo14_19_,
+        prescripti0_.patient_id as patient15_19_,
+        prescripti0_.patient_reg_id as patient16_19_,
+        prescripti0_.prescription_id as prescri17_19_,
+        prescripti0_.prescription_nc_id as prescri18_19_,
+        prescripti0_.user_input as user_in19_19_ 
+    from
+        opd_prescription_past_history prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:45.325 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:45.325 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:45.329 [http-nio-9015-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_20_,
+        prescripti0_.created_by as created_2_20_,
+        prescripti0_.created_at as created_3_20_,
+        prescripti0_.enabled as enabled4_20_,
+        prescripti0_.hospital_id as hospital5_20_,
+        prescripti0_.update_by as update_b6_20_,
+        prescripti0_.update_at as update_a7_20_,
+        prescripti0_.admission_id as admissio8_20_,
+        prescripti0_.opd_lookup_detail_id as opd_look9_20_,
+        prescripti0_.opd_lookup_detail_name as opd_loo10_20_,
+        prescripti0_.opd_lookup_detail_nc_id as opd_loo11_20_,
+        prescripti0_.patient_id as patient12_20_,
+        prescripti0_.patient_reg_id as patient13_20_,
+        prescripti0_.prescription_id as prescri14_20_,
+        prescripti0_.prescription_nc_id as prescri15_20_,
+        prescripti0_.user_input as user_in16_20_ 
+    from
+        opd_prescription_procedure prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:45.330 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:45.330 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:45.334 [http-nio-9015-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_33_,
+        prescripti0_.created_by as created_2_33_,
+        prescripti0_.created_at as created_3_33_,
+        prescripti0_.enabled as enabled4_33_,
+        prescripti0_.hospital_id as hospital5_33_,
+        prescripti0_.update_by as update_b6_33_,
+        prescripti0_.update_at as update_a7_33_,
+        prescripti0_.admission_id as admissio8_33_,
+        prescripti0_.continue_indicator as continue9_33_,
+        prescripti0_.detail_note as detail_10_33_,
+        prescripti0_.dose_id as dose_id11_33_,
+        prescripti0_.dose_name as dose_na12_33_,
+        prescripti0_.dose_quantity as dose_qu13_33_,
+        prescripti0_.dose_sequence as dose_se14_33_,
+        prescripti0_.duration as duratio15_33_,
+        prescripti0_.duration_unit_id as duratio16_33_,
+        prescripti0_.duration_unit_name as duratio17_33_,
+        prescripti0_.generic_Id as generic18_33_,
+        prescripti0_.generic_name as generic19_33_,
+        prescripti0_.given_total_medicine as given_t20_33_,
+        prescripti0_.given_total_medicine_for_replace as given_t21_33_,
+        prescripti0_.instruction_id as instruc22_33_,
+        prescripti0_.instruction_name as instruc23_33_,
+        prescripti0_.medication_sequence as medicat24_33_,
+        prescripti0_.medication_type_key as medicat25_33_,
+        prescripti0_.medicine_id as medicin26_33_,
+        prescripti0_.medicine_name as medicin27_33_,
+        prescripti0_.medicine_note as medicin28_33_,
+        prescripti0_.multi_Dose_Ref_Id as multi_d29_33_,
+        prescripti0_.multi_Medication_Ref_Id as multi_m30_33_,
+        prescripti0_.number_of_dose as number_31_33_,
+        prescripti0_.pack_type_enum_key as pack_ty32_33_,
+        prescripti0_.pack_type_enum_value as pack_ty33_33_,
+        prescripti0_.patient_id as patient34_33_,
+        prescripti0_.patient_reg_id as patient35_33_,
+        prescripti0_.prescribed_by_id as prescri36_33_,
+        prescripti0_.prescribed_by_name as prescri37_33_,
+        prescripti0_.prescription_id as prescri38_33_,
+        prescripti0_.prescription_nc_id as prescri39_33_,
+        prescripti0_.replace_medicine_given_by as replace40_33_,
+        prescripti0_.replace_medicine_id as replace41_33_,
+        prescripti0_.replace_medicine_name as replace42_33_,
+        prescripti0_.route_id as route_i43_33_,
+        prescripti0_.route_name as route_n44_33_,
+        prescripti0_.strength as strengt45_33_,
+        prescripti0_.total_medicine as total_m46_33_ 
+    from
+        opd_prescription_treatment prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:45.336 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:45.336 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:46.882 [http-nio-9015-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_17_,
+        prescripti0_.created_by as created_2_17_,
+        prescripti0_.created_at as created_3_17_,
+        prescripti0_.enabled as enabled4_17_,
+        prescripti0_.hospital_id as hospital5_17_,
+        prescripti0_.update_by as update_b6_17_,
+        prescripti0_.update_at as update_a7_17_,
+        prescripti0_.doc_id as doc_id8_17_,
+        prescripti0_.doc_name as doc_name9_17_,
+        prescripti0_.patient_id as patient10_17_,
+        prescripti0_.patient_reg_id as patient11_17_,
+        prescripti0_.prescription_id as prescri12_17_,
+        prescripti0_.prescription_nc_id as prescri13_17_ 
+    from
+        opd_prescription_file_upload prescripti0_ 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=?
+19:06:46.887 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:46.888 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]
+19:06:47.312 [http-nio-9015-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        prescripti0_.id as id1_16_,
+        prescripti0_.created_by as created_2_16_,
+        prescripti0_.created_at as created_3_16_,
+        prescripti0_.enabled as enabled4_16_,
+        prescripti0_.hospital_id as hospital5_16_,
+        prescripti0_.update_by as update_b6_16_,
+        prescripti0_.update_at as update_a7_16_,
+        prescripti0_.admission_id as admissio8_16_,
+        prescripti0_.glass_type_id as glass_ty9_16_,
+        prescripti0_.glass_type_name as glass_t10_16_,
+        prescripti0_.ipdForSpectacles as ipdfors11_16_,
+        prescripti0_.left_add as left_ad12_16_,
+        prescripti0_.left_axis_dv as left_ax13_16_,
+        prescripti0_.left_axis_nv as left_ax14_16_,
+        prescripti0_.left_cyl_dv as left_cy15_16_,
+        prescripti0_.left_cyl_nv as left_cy16_16_,
+        prescripti0_.left_ocular_ac_id as left_oc17_16_,
+        prescripti0_.left_ocular_ac_name as left_oc18_16_,
+        prescripti0_.left_ocular_anterior_segment_id as left_oc19_16_,
+        prescripti0_.left_ocular_anterior_segment_name as left_oc20_16_,
+        prescripti0_.left_ocular_cd_id as left_oc21_16_,
+        prescripti0_.left_ocular_cd_name as left_oc22_16_,
+        prescripti0_.left_ocular_choroid_id as left_oc23_16_,
+        prescripti0_.left_ocular_choroid_name as left_oc24_16_,
+        prescripti0_.left_ocular_conjuctiva_fornices_id as left_oc25_16_,
+        prescripti0_.left_ocular_conjuctiva_fornices_name as left_oc26_16_,
+        prescripti0_.left_ocular_cornea_id as left_oc27_16_,
+        prescripti0_.left_ocular_cornea_name as left_oc28_16_,
+        prescripti0_.left_ocular_eyelash_id as left_oc29_16_,
+        prescripti0_.left_ocular_eyelash_name as left_oc30_16_,
+        prescripti0_.left_ocular_eyelid_id as left_oc31_16_,
+        prescripti0_.left_ocular_eyelid_name as left_oc32_16_,
+        prescripti0_.left_ocular_iop_id as left_oc33_16_,
+        prescripti0_.left_ocular_iop_name as left_oc34_16_,
+        prescripti0_.left_ocular_iris_id as left_oc35_16_,
+        prescripti0_.left_ocular_iris_name as left_oc36_16_,
+        prescripti0_.left_ocular_lens_id as left_oc37_16_,
+        prescripti0_.left_ocular_lens_name as left_oc38_16_,
+        prescripti0_.left_ocular_motility_id as left_oc39_16_,
+        prescripti0_.left_ocular_motility_name as left_oc40_16_,
+        prescripti0_.left_ocular_n5_id as left_oc41_16_,
+        prescripti0_.left_ocular_n5_name as left_oc42_16_,
+        prescripti0_.left_ocular_optic_nerve_id as left_oc43_16_,
+        prescripti0_.left_ocular_optic_nerve_name as left_oc44_16_,
+        prescripti0_.left_ocular_posterior_segment_id as left_oc45_16_,
+        prescripti0_.left_ocular_posterior_segment_name as left_oc46_16_,
+        prescripti0_.left_ocular_pupil_id as left_oc47_16_,
+        prescripti0_.left_ocular_pupil_name as left_oc48_16_,
+        prescripti0_.left_ocular_retina_id as left_oc49_16_,
+        prescripti0_.left_ocular_retina_name as left_oc50_16_,
+        prescripti0_.left_ocular_sclera_id as left_oc51_16_,
+        prescripti0_.left_ocular_sclera_name as left_oc52_16_,
+        prescripti0_.left_ocular_va_glass_id as left_oc53_16_,
+        prescripti0_.left_ocular_va_glass_name as left_oc54_16_,
+        prescripti0_.left_ocular_va_ph_id as left_oc55_16_,
+        prescripti0_.left_ocular_va_ph_name as left_oc56_16_,
+        prescripti0_.left_ocular_va_ua_id as left_oc57_16_,
+        prescripti0_.left_ocular_va_ua_name as left_oc58_16_,
+        prescripti0_.left_ocular_vitreous_id as left_oc59_16_,
+        prescripti0_.left_ocular_vitreous_name as left_oc60_16_,
+        prescripti0_.left_ophthal_angle_anterior_chamber_id as left_op61_16_,
+        prescripti0_.left_ophthal_angle_anterior_chamber_name as left_op62_16_,
+        prescripti0_.left_ophthal_angle_anterior_chamber_other as left_op63_16_,
+        prescripti0_.left_ophthal_anterior_chamber_id as left_op64_16_,
+        prescripti0_.left_ophthal_anterior_chamber_name as left_op65_16_,
+        prescripti0_.left_ophthal_anterior_chamber_other as left_op66_16_,
+        prescripti0_.left_ophthal_colour_perception_id as left_op67_16_,
+        prescripti0_.left_ophthal_colour_perception_name as left_op68_16_,
+        prescripti0_.left_ophthal_conjunctiva_id as left_op69_16_,
+        prescripti0_.left_ophthal_conjunctiva_name as left_op70_16_,
+        prescripti0_.left_ophthal_conjunctiva_other as left_op71_16_,
+        prescripti0_.left_ophthal_corneal_id as left_op72_16_,
+        prescripti0_.left_ophthal_corneal_name as left_op73_16_,
+        prescripti0_.left_ophthal_corneal_other as left_op74_16_,
+        prescripti0_.left_ophthal_crystalline_lens_id as left_op75_16_,
+        prescripti0_.left_ophthal_crystalline_lens_name as left_op76_16_,
+        prescripti0_.left_ophthal_crystalline_lens_other as left_op77_16_,
+        prescripti0_.left_ophthal_eyelid_id as left_op78_16_,
+        prescripti0_.left_ophthal_eyelid_name as left_op79_16_,
+        prescripti0_.left_ophthal_eyelid_other as left_op80_16_,
+        prescripti0_.left_ophthal_eyelid_value_id as left_op81_16_,
+        prescripti0_.left_ophthal_eyelid_value_name as left_op82_16_,
+        prescripti0_.left_ophthal_iris_id as left_op83_16_,
+        prescripti0_.left_ophthal_iris_name as left_op84_16_,
+        prescripti0_.left_ophthal_iris_other as left_op85_16_,
+        prescripti0_.left_ophthal_light_perception_id as left_op86_16_,
+        prescripti0_.left_ophthal_light_perception_name as left_op87_16_,
+        prescripti0_.left_ophthal_ocular_motility_id as left_op88_16_,
+        prescripti0_.left_ophthal_ocular_motility_name as left_op89_16_,
+        prescripti0_.left_ophthal_ocular_motility_value_id as left_op90_16_,
+        prescripti0_.left_ophthal_ocular_motility_value_name as left_op91_16_,
+        prescripti0_.left_ophthal_pupil_id as left_op92_16_,
+        prescripti0_.left_ophthal_pupil_name as left_op93_16_,
+        prescripti0_.left_ophthal_pupil_other as left_op94_16_,
+        prescripti0_.left_ophthal_pupil_value_id as left_op95_16_,
+        prescripti0_.left_ophthal_pupil_value_name as left_op96_16_,
+        prescripti0_.left_ophthal_visual_acuity_id as left_op97_16_,
+        prescripti0_.left_ophthal_visual_acuity_name as left_op98_16_,
+        prescripti0_.left_ophthal_visual_acuity_value_id as left_op99_16_,
+        prescripti0_.left_ophthal_visual_acuity_value_name as left_o100_16_,
+        prescripti0_.left_ophthal_visual_field_id as left_o101_16_,
+        prescripti0_.left_ophthal_visual_field_name as left_o102_16_,
+        prescripti0_.left_ophthal_visual_field_value_id as left_o103_16_,
+        prescripti0_.left_ophthal_visual_field_value_name as left_o104_16_,
+        prescripti0_.left_ophthalmoscopy_id as left_o105_16_,
+        prescripti0_.left_ophthalmoscopy_name as left_o106_16_,
+        prescripti0_.left_ophthalmoscopy_value1_id as left_o107_16_,
+        prescripti0_.left_ophthalmoscopy_value1_name as left_o108_16_,
+        prescripti0_.left_ophthalmoscopy_value1_other as left_o109_16_,
+        prescripti0_.left_ophthalmoscopy_value2_id as left_o110_16_,
+        prescripti0_.left_ophthalmoscopy_value2_name as left_o111_16_,
+        prescripti0_.left_ophthalmoscopy_value3_id as left_o112_16_,
+        prescripti0_.left_ophthalmoscopy_value3_name as left_o113_16_,
+        prescripti0_.left_sph_dv as left_s114_16_,
+        prescripti0_.left_sph_nv as left_s115_16_,
+        prescripti0_.left_va_dv as left_v116_16_,
+        prescripti0_.left_va_nv as left_v117_16_,
+        prescripti0_.ocular_eye_exam as ocular118_16_,
+        prescripti0_.ocular_remarks as ocular119_16_,
+        prescripti0_.ocular_spectacle_use_history as ocular120_16_,
+        prescripti0_.patient_id as patien121_16_,
+        prescripti0_.patient_reg_id as patien122_16_,
+        prescripti0_.prescription_id as prescr123_16_,
+        prescripti0_.prescription_nc_id as prescr124_16_,
+        prescripti0_.right_add as right_125_16_,
+        prescripti0_.right_axis_dv as right_126_16_,
+        prescripti0_.right_axis_nv as right_127_16_,
+        prescripti0_.right_cyl_dv as right_128_16_,
+        prescripti0_.right_cyl_nv as right_129_16_,
+        prescripti0_.right_ocular_ac_id as right_130_16_,
+        prescripti0_.right_ocular_ac_name as right_131_16_,
+        prescripti0_.right_ocular_anterior_segment_id as right_132_16_,
+        prescripti0_.right_ocular_anterior_segment_name as right_133_16_,
+        prescripti0_.right_ocular_cd_id as right_134_16_,
+        prescripti0_.right_ocular_cd_name as right_135_16_,
+        prescripti0_.right_ocular_choroid_id as right_136_16_,
+        prescripti0_.right_ocular_choroid_name as right_137_16_,
+        prescripti0_.right_ocular_conjuctiva_fornices_id as right_138_16_,
+        prescripti0_.right_ocular_conjuctiva_fornices_name as right_139_16_,
+        prescripti0_.right_ocular_cornea_id as right_140_16_,
+        prescripti0_.right_ocular_cornea_name as right_141_16_,
+        prescripti0_.right_ocular_eyelash_id as right_142_16_,
+        prescripti0_.right_ocular_eyelash_name as right_143_16_,
+        prescripti0_.right_ocular_eyelid_id as right_144_16_,
+        prescripti0_.right_ocular_eyelid_name as right_145_16_,
+        prescripti0_.right_ocular_iop_id as right_146_16_,
+        prescripti0_.right_ocular_iop_name as right_147_16_,
+        prescripti0_.right_ocular_iris_id as right_148_16_,
+        prescripti0_.right_ocular_iris_name as right_149_16_,
+        prescripti0_.right_ocular_lens_id as right_150_16_,
+        prescripti0_.right_ocular_lens_name as right_151_16_,
+        prescripti0_.right_ocular_motility_id as right_152_16_,
+        prescripti0_.right_ocular_motility_name as right_153_16_,
+        prescripti0_.right_ocular_n5_id as right_154_16_,
+        prescripti0_.right_ocular_n5_name as right_155_16_,
+        prescripti0_.right_ocular_optic_nerve_id as right_156_16_,
+        prescripti0_.right_ocular_optic_nerve_name as right_157_16_,
+        prescripti0_.right_ocular_posterior_segment_id as right_158_16_,
+        prescripti0_.right_ocular_posterior_segment_name as right_159_16_,
+        prescripti0_.right_ocular_pupil_id as right_160_16_,
+        prescripti0_.right_ocular_pupil_name as right_161_16_,
+        prescripti0_.right_ocular_retina_id as right_162_16_,
+        prescripti0_.right_ocular_retina_name as right_163_16_,
+        prescripti0_.right_ocular_sclera_id as right_164_16_,
+        prescripti0_.right_ocular_sclera_name as right_165_16_,
+        prescripti0_.right_ocular_va_glass_id as right_166_16_,
+        prescripti0_.right_ocular_va_glass_name as right_167_16_,
+        prescripti0_.right_ocular_va_ph_id as right_168_16_,
+        prescripti0_.right_ocular_va_ph_name as right_169_16_,
+        prescripti0_.right_ocular_va_ua_id as right_170_16_,
+        prescripti0_.right_ocular_va_ua_name as right_171_16_,
+        prescripti0_.right_ocular_vitreous_id as right_172_16_,
+        prescripti0_.right_ocular_vitreous_name as right_173_16_,
+        prescripti0_.right_ophthal_angle_anterior_chamber_id as right_174_16_,
+        prescripti0_.right_ophthal_angle_anterior_chamber_name as right_175_16_,
+        prescripti0_.right_ophthal_angle_anterior_chamber_other as right_176_16_,
+        prescripti0_.right_ophthal_anterior_chamber_id as right_177_16_,
+        prescripti0_.right_ophthal_anterior_chamber_name as right_178_16_,
+        prescripti0_.right_ophthal_anterior_chamber_other as right_179_16_,
+        prescripti0_.right_ophthal_colour_perception_id as right_180_16_,
+        prescripti0_.right_ophthal_colour_perception_name as right_181_16_,
+        prescripti0_.right_ophthal_conjunctiva_id as right_182_16_,
+        prescripti0_.right_ophthal_conjunctiva_name as right_183_16_,
+        prescripti0_.right_ophthal_conjunctiva_other as right_184_16_,
+        prescripti0_.right_ophthal_corneal_id as right_185_16_,
+        prescripti0_.right_ophthal_corneal_name as right_186_16_,
+        prescripti0_.right_ophthal_corneal_other as right_187_16_,
+        prescripti0_.right_ophthal_crystalline_lens_id as right_188_16_,
+        prescripti0_.right_ophthal_crystalline_lens_name as right_189_16_,
+        prescripti0_.right_ophthal_crystalline_lens_other as right_190_16_,
+        prescripti0_.right_ophthal_eyelid_id as right_191_16_,
+        prescripti0_.right_ophthal_eyelid_name as right_192_16_,
+        prescripti0_.right_ophthal_eyelid_other as right_193_16_,
+        prescripti0_.right_ophthal_eyelid_value_id as right_194_16_,
+        prescripti0_.right_ophthal_eyelid_value_name as right_195_16_,
+        prescripti0_.right_ophthal_iris_id as right_196_16_,
+        prescripti0_.right_ophthal_iris_name as right_197_16_,
+        prescripti0_.right_ophthal_iris_other as right_198_16_,
+        prescripti0_.right_ophthal_light_perception_id as right_199_16_,
+        prescripti0_.right_ophthal_light_perception_name as right_200_16_,
+        prescripti0_.right_ophthal_ocular_motility_id as right_201_16_,
+        prescripti0_.right_ophthal_ocular_motility_name as right_202_16_,
+        prescripti0_.right_ophthal_ocular_motility_value_id as right_203_16_,
+        prescripti0_.right_ophthal_ocular_motility_value_name as right_204_16_,
+        prescripti0_.right_ophthal_pupil_id as right_205_16_,
+        prescripti0_.right_ophthal_pupil_name as right_206_16_,
+        prescripti0_.right_ophthal_pupil_other as right_207_16_,
+        prescripti0_.right_ophthal_pupil_value_id as right_208_16_,
+        prescripti0_.right_ophthal_pupil_value_name as right_209_16_,
+        prescripti0_.right_ophthal_visual_acuity_id as right_210_16_,
+        prescripti0_.right_ophthal_visual_acuity_name as right_211_16_,
+        prescripti0_.right_ophthal_visual_acuity_value_id as right_212_16_,
+        prescripti0_.right_ophthal_visual_acuity_value_name as right_213_16_,
+        prescripti0_.right_ophthal_visual_field_id as right_214_16_,
+        prescripti0_.right_ophthal_visual_field_name as right_215_16_,
+        prescripti0_.right_ophthal_visual_field_value_id as right_216_16_,
+        prescripti0_.right_ophthal_visual_field_value_name as right_217_16_,
+        prescripti0_.right_ophthalmoscopy_id as right_218_16_,
+        prescripti0_.right_ophthalmoscopy_name as right_219_16_,
+        prescripti0_.right_ophthalmoscopy_value1_id as right_220_16_,
+        prescripti0_.right_ophthalmoscopy_value1_name as right_221_16_,
+        prescripti0_.right_ophthalmoscopy_value1_other as right_222_16_,
+        prescripti0_.right_ophthalmoscopy_value2_id as right_223_16_,
+        prescripti0_.right_ophthalmoscopy_value2_name as right_224_16_,
+        prescripti0_.right_ophthalmoscopy_value3_id as right_225_16_,
+        prescripti0_.right_ophthalmoscopy_value3_name as right_226_16_,
+        prescripti0_.right_sph_dv as right_227_16_,
+        prescripti0_.right_sph_nv as right_228_16_,
+        prescripti0_.right_va_dv as right_229_16_,
+        prescripti0_.right_va_nv as right_230_16_,
+        prescripti0_.spectacle_remarks as specta231_16_,
+        prescripti0_.usage_type_id as usage_232_16_,
+        prescripti0_.usage_type_name as usage_233_16_ 
+    from
+        opd_prescription_eye prescripti0_ 
+    left outer join
+        opd_prescription prescripti1_ 
+            on prescripti0_.prescription_id=prescripti1_.id 
+    where
+        prescripti0_.enabled=? 
+        and prescripti0_.prescription_id=? limit ?
+19:06:47.315 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BOOLEAN] - [true]
+19:06:47.315 [http-nio-9015-exec-2] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [VARCHAR] - [4ec39071-e0eb-4bb8-83d4-e98baf8b4c12]

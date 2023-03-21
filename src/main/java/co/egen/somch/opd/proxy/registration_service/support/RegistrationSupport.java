@@ -7,11 +7,13 @@ import co.egen.somch.common.dto.registration_service.RoomDto;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.ForbiddenException;
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
 import co.egen.somch.opd.proxy.registration_service.dto.*;
 import feign.FeignException;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.catalina.User;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -35,7 +37,7 @@ public class RegistrationSupport {
 
         PatientRegInfoDto patientRegInfoDto = apiRes.getData().getContent()
           .stream().findFirst()
-          .orElseThrow(()-> new NotFoundException(String
+          .orElseThrow(()-> new UserInformException(String
             .format("Patient not found with id [%s]", patientRegistrationSearch.getPatientRegId())));
 
         return patientRegInfoDto;

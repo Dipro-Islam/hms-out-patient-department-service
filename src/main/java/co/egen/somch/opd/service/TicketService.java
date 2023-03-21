@@ -124,24 +124,23 @@ public class TicketService {
   public PaymentRes saveTicketByPatient(TicketDto ticketDto) {
     if (patientCanBuyCheck(ticketDto)) {
       synchronized (this) {
-//        var patientRegInfoDto = this.getPatientRegInfoDto(
-//          PatientRegistrationSearch.builder()
-//            .patientRegId(ticketDto.getPatientRegId())
-//            .build()
-//        );
+
+        var patientRegInfoDto = this.getPatientRegInfoDto(
+            PatientRegistrationSearch.builder().patientRegId(ticketDto.getPatientRegId()).build()
+        );
 
 //        //todo: need to replace by api call
-        PatientRegInfoDto patientRegInfoDto = new PatientRegInfoDto();
-        PatientRegInfoBasicDto basicDto = new PatientRegInfoBasicDto();
-        basicDto.setPatientRegId(ticketDto.getPatientRegId());
-        basicDto.setPatientName("Mahadi Hasan");
-        PatientRegInfoContactDto contactDto = new PatientRegInfoContactDto();
-        contactDto.setEmail("mahadi@gmail.com");
-        contactDto.setPhoneNumber("01830889631");
-        contactDto.setPermanentAddress("permanent address");
-        contactDto.setPermanentAddressDivision("permanent address division");
-        patientRegInfoDto.setPatientRegInfoBasicDto(basicDto);
-        patientRegInfoDto.setPatientRegInfoContactDto(contactDto);
+//        PatientRegInfoDto patientRegInfoDto = new PatientRegInfoDto();
+//        PatientRegInfoBasicDto basicDto = new PatientRegInfoBasicDto();
+//        basicDto.setPatientRegId(ticketDto.getPatientRegId());
+//        basicDto.setPatientName("Mahadi Hasan");
+//        PatientRegInfoContactDto contactDto = new PatientRegInfoContactDto();
+//        contactDto.setEmail("mahadi@gmail.com");
+//        contactDto.setPhoneNumber("01830889631");
+//        contactDto.setPermanentAddress("permanent address");
+//        contactDto.setPermanentAddressDivision("permanent address division");
+//        patientRegInfoDto.setPatientRegInfoBasicDto(basicDto);
+//        patientRegInfoDto.setPatientRegInfoContactDto(contactDto);
 
         ticketDto.setTicketNcId(this.generateTicketNcId())
           .setTicketStatus(TicketStatus.Pending)
@@ -150,14 +149,12 @@ public class TicketService {
           .setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
         Ticket ticket = TicketTransform.toTicket(ticketDto);
         ticket.setPaidFlag(false);
+        ticket.setOnlineTransactionId(null);
+        ticket = ticketRepository.save(ticket);
         ticketDto.setId(ticket.getId());
-
-        PaymentRes paymentRes = shurjoPaymentService.paymentRequest(patientRegInfoDto, ticket);
-        ticket.setOnlineTransactionId(paymentRes.getSpTxnId());
-        ticketRepository.save(ticket);
         //this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto);
 
-        return paymentRes;
+        return shurjoPaymentService.paymentRequest(patientRegInfoDto, ticket);
       }
     } else {
       throw new UserInformException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
@@ -166,13 +163,23 @@ public class TicketService {
 
   public VerifiedPayment onlinePayTicketByPatient(ShurjoPaymentVerifyDto paymentVerifyDto) {
 
+
     VerifiedPayment verifiedPayment  = shurjoPaymentService.verifyTransaction(paymentVerifyDto);
-    Ticket ticket = ticketRepository.findByOnlineTransactionId(verifiedPayment.getSpTxnId())
+
+    Ticket ticket = ticketRepository.findByTicketNcId(verifiedPayment.getSpTxnId())
         .orElseThrow(()-> new UserInformException(String
             .format("Ticket not found with id [%s]", verifiedPayment.getSpTxnId())));
+
+    var patientRegInfoDto = this.getPatientRegInfoDto(
+        PatientRegistrationSearch.builder()
+            .patientRegId(ticket.getPatientRegId())
+            .build()
+    );
+
     if(verifiedPayment.getSpStatusCode().equals("1000")) {
       ticket.setPaidFlag(Boolean.TRUE);
       ticket.setOnlineTransactionStatus(TransactionStatus.SUCCESS);
+      this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto);
     } else {
       ticket.setOnlineTransactionStatus(TransactionStatus.FAILED);
     }
