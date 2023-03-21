@@ -36,3 +36,5 @@ build/
 .DS_Store
 
 .attach_pid*
+
+SPLOG_PATH_IS_UNDEFINED
