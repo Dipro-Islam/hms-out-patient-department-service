@@ -93,3 +93,12 @@ feign:
         connectTimeout: 15000
         readTimeout: 15000
         loggerLevel: basic
+
+app:
+  shurjopay:
+    username: demo
+    password: demowb4&n$6un28$
+    token-url: https://engine.shurjopayment.com/api/get_token
+    verify-url: https://engine.shurjopayment.com/api/verification
+    return-url: http://119.148.6.90/module/buy-ticket/verify
+    cancel-url: http://119.148.6.90/module/buy-ticket/cancel
