@@ -631,7 +631,11 @@ public class PrescriptionReportUtil {
                     PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
                     prescriptionLabelReportDto.setText(prescriptionDentalFindingDto.getTeethName() + ": ");
                     for (PrescriptionDentalFindingDetailDto prescriptionDentalFindingDetailDto : prescriptionDentalFindingDto.getPrescriptionDentalFindingDetailDtoList()) {
-                        prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText() + prescriptionDentalFindingDetailDto.getOpdLookupDetailName() + ", ");
+                        if(Objects.nonNull(prescriptionDentalFindingDetailDto.getUserInput())){
+                            prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText() + prescriptionDentalFindingDetailDto.getUserInput() + ", ");
+                        } else {
+                            prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText() + prescriptionDentalFindingDetailDto.getOpdLookupDetailName() + ", ");
+                        }
                     }
                     prescriptionLabelReportDto.setText(prescriptionLabelReportDto.getText().substring(0, prescriptionLabelReportDto.getText().length() - 2));
                     return prescriptionLabelReportDto;
@@ -668,7 +672,12 @@ public class PrescriptionReportUtil {
         return prescriptionDto.getPrescriptionTherapyDtoList().stream()
                 .map(prescriptionTherapyDto -> {
                     PrescriptionLabelReportDto reportDto = new PrescriptionLabelReportDto();
-                    reportDto.setText(prescriptionTherapyDto.getOpdLookupDetailName());
+                    if(Objects.nonNull(prescriptionTherapyDto.getUserInput())){
+                        reportDto.setText(prescriptionTherapyDto.getUserInput());
+                    } else {
+                        reportDto.setText(prescriptionTherapyDto.getOpdLookupDetailName());
+                    }
+
                     if (Objects.nonNull(prescriptionTherapyDto.getDurationForTherapy())) {
                         reportDto.setText(reportDto.getText() + prescriptionTherapyDto.getDurationForTherapy()
                                 + prescriptionTherapyDto.getDurationUnitNameForTherapy());
