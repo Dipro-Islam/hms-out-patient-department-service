@@ -58,13 +58,21 @@ public class OpdLookupDetailService {
   }
 
   public OpdLookupDetailDto update(String id, OpdLookupDetailDto opdLookupDetailDto) {
+
     final QOpdLookupDetail qOpdLookupDetail = QOpdLookupDetail.opdLookupDetail;
     final JPAQuery<OpdLookupDetail> query = new JPAQuery<>(entityManager);
     OpdLookupDetail opdLookupDetailFromDb = query.from(qOpdLookupDetail)
-      .where(qOpdLookupDetail.name.equalsIgnoreCase(opdLookupDetailDto.getName()))
+      .where(qOpdLookupDetail.id.eq(opdLookupDetailDto.getId()))
       .fetchFirst();
-    if (!ObjectUtils.isEmpty(opdLookupDetailFromDb)) {
-      throw new UserInformException(String.format("OpdLookupDetail name already exist"));
+
+    if(!opdLookupDetailFromDb.getName().equalsIgnoreCase(opdLookupDetailDto.getName())){
+      final JPAQuery<OpdLookupDetail> query2 = new JPAQuery<>(entityManager);
+      OpdLookupDetail opdLookupDetailFromDb2 = query2.from(qOpdLookupDetail)
+        .where(qOpdLookupDetail.name.equalsIgnoreCase(opdLookupDetailDto.getName()))
+        .fetchFirst();
+      if (!ObjectUtils.isEmpty(opdLookupDetailFromDb)) {
+        throw new UserInformException(String.format("OpdLookupDetail name already exist"));
+      }
     }
 
     OpdLookupDetail ld = null;
@@ -78,6 +86,7 @@ public class OpdLookupDetailService {
     opdLookupDetail.setSerialNo(opdLookupDetailDto.getSerialNo());
     opdLookupDetail.setOpdLookupEnumKey(opdLookupDetailDto.getOpdLookupEnumKey());
     opdLookupDetail.setOpdLookupEnumValue(opdLookupDetailDto.getOpdLookupEnumKey().getValue());
+    opdLookupDetail.setEnabled(opdLookupDetailDto.getEnabled());
     return OpdLookupDetailTransformService.toOpdLookupDetailDto(
       lookupDetailRepository.save(opdLookupDetail));
   }
