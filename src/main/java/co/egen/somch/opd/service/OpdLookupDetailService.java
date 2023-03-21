@@ -45,8 +45,8 @@ public class OpdLookupDetailService {
     final QOpdLookupDetail qOpdLookupDetail = QOpdLookupDetail.opdLookupDetail;
     final JPAQuery<OpdLookupDetail> query = new JPAQuery<>(entityManager);
     OpdLookupDetail opdLookupDetailFromDb = query.from(qOpdLookupDetail)
-            .where(qOpdLookupDetail.name.equalsIgnoreCase(opdLookupDetailDto.getName()))
-            .fetchFirst();
+      .where(qOpdLookupDetail.name.equalsIgnoreCase(opdLookupDetailDto.getName()))
+      .fetchFirst();
 
     if (ObjectUtils.isEmpty(opdLookupDetailFromDb)) {
       OpdLookupDetail opdLookupDetail = OpdLookupDetailTransformService.toOpdLookupDetail(opdLookupDetailDto);
@@ -58,6 +58,15 @@ public class OpdLookupDetailService {
   }
 
   public OpdLookupDetailDto update(String id, OpdLookupDetailDto opdLookupDetailDto) {
+    final QOpdLookupDetail qOpdLookupDetail = QOpdLookupDetail.opdLookupDetail;
+    final JPAQuery<OpdLookupDetail> query = new JPAQuery<>(entityManager);
+    OpdLookupDetail opdLookupDetailFromDb = query.from(qOpdLookupDetail)
+      .where(qOpdLookupDetail.name.equalsIgnoreCase(opdLookupDetailDto.getName()))
+      .fetchFirst();
+    if (!ObjectUtils.isEmpty(opdLookupDetailFromDb)) {
+      throw new UserInformException(String.format("OpdLookupDetail name already exist"));
+    }
+
     OpdLookupDetail ld = null;
     if (opdLookupDetailDto.getParentId() != null) {
       ld = lookupDetailRepository.findById(opdLookupDetailDto.getParentId()).get();
@@ -70,7 +79,7 @@ public class OpdLookupDetailService {
     opdLookupDetail.setOpdLookupEnumKey(opdLookupDetailDto.getOpdLookupEnumKey());
     opdLookupDetail.setOpdLookupEnumValue(opdLookupDetailDto.getOpdLookupEnumKey().getValue());
     return OpdLookupDetailTransformService.toOpdLookupDetailDto(
-            lookupDetailRepository.save(opdLookupDetail));
+      lookupDetailRepository.save(opdLookupDetail));
   }
 
   public void disable(String id) {
@@ -85,14 +94,14 @@ public class OpdLookupDetailService {
     final QOpdLookupDetail ld = QOpdLookupDetail.opdLookupDetail;
     final JPAQuery<OpdLookupDetail> query = new JPAQuery<>(entityManager);
     var lookupDetailList = query.from(ld)
-            .where(predicate)
-            .fetch();
+      .where(predicate)
+      .fetch();
     List<OpdLookupDetail> modifiedLookupDetailList = !StringUtils.isEmpty(lookupDetailSearchDto.getSearchTerm())
-            ? getOpdLookupDetailListStartWithSearchParam(lookupDetailSearchDto, lookupDetailList) : lookupDetailList;
+      ? getOpdLookupDetailListStartWithSearchParam(lookupDetailSearchDto, lookupDetailList) : lookupDetailList;
     return lookupDetailSearchDto.getLookupEnumKeyList()
-            .stream()
-            .map(e -> OpdLookupDetailTransformService.mapToLookupDetailByLookupEnumResponse(e, modifiedLookupDetailList))
-            .collect(Collectors.toList());
+      .stream()
+      .map(e -> OpdLookupDetailTransformService.mapToLookupDetailByLookupEnumResponse(e, modifiedLookupDetailList))
+      .collect(Collectors.toList());
   }
 
   public Page<OpdLookupDetailDto> searchLookupDetail(OpdLookupDetailSearchDto lookupDetailSearchDto) {
@@ -103,18 +112,18 @@ public class OpdLookupDetailService {
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(OpdLookupDetail.class));
 
     List<OpdLookupDetail> resultPageList = querydsl.applySorting(pageable.getSort(), query).from(qOpdLookupDetail)
-            .where(predicate)
-            .limit(pageable.getPageSize())
-            .offset(pageable.getOffset())
-            .fetch();
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset())
+      .fetch();
 
     //List<OpdLookupDetail> modifiedLookupDetailList = getOpdLookupDetailListStartWithSearchParam(lookupDetailSearchDto, resultPageList);
     List<OpdLookupDetail> modifiedLookupDetailList = !StringUtils.isEmpty(lookupDetailSearchDto.getSearchTerm()) ? getOpdLookupDetailListStartWithSearchParam(lookupDetailSearchDto, resultPageList) : resultPageList;
 
 
     var resultList = modifiedLookupDetailList.stream()
-            .map(e -> OpdLookupDetailTransformService.toOpdLookupDetailDto(e))
-            .collect(Collectors.toList());
+      .map(e -> OpdLookupDetailTransformService.toOpdLookupDetailDto(e))
+      .collect(Collectors.toList());
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
@@ -126,15 +135,15 @@ public class OpdLookupDetailService {
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(OpdLookupDetail.class));
 
     List<OpdLookupDetail> resultPageList = querydsl.applySorting(sort, query).from(qOpdLookupDetail)
-            .where(predicate)
-            .fetch();
+      .where(predicate)
+      .fetch();
 
     List<OpdLookupDetail> modifiedLookupDetailList = !StringUtils.isEmpty(opdLookupDetailSearchDto.getSearchTerm())
-            ? getOpdLookupDetailListStartWithSearchParam(opdLookupDetailSearchDto, resultPageList) : resultPageList;
+      ? getOpdLookupDetailListStartWithSearchParam(opdLookupDetailSearchDto, resultPageList) : resultPageList;
 
     List<OpdLookupDetailDto> lookupDetailDtoList = modifiedLookupDetailList.stream()
-            .map(e -> OpdLookupDetailTransformService.toOpdLookupDetailDto(e))
-            .collect(Collectors.toList());
+      .map(e -> OpdLookupDetailTransformService.toOpdLookupDetailDto(e))
+      .collect(Collectors.toList());
     return new PageImpl<>(lookupDetailDtoList);
   }
 

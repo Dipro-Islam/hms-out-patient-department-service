@@ -36,16 +36,8 @@ public class OpdLookupDetailController {
   @PutMapping()
   public ResponseEntity<ApiResponse<OpdLookupDetailDto>> update(
     @RequestParam("id") String id, @RequestBody OpdLookupDetailDto lookupDetailDto) {
-    try {
-      opdLookupDetailService.update(id, lookupDetailDto);
-      return responseFactory.updateResponse("Lookup detail updated successfully");
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in LookupDetail {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
+      return responseFactory.updateResponse("Lookup detail updated successfully",
+        opdLookupDetailService.update(id, lookupDetailDto));
   }
 
   @DeleteMapping()
