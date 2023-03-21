@@ -34,12 +34,13 @@ import co.egen.somch.opd.service.enums.ReportResourceEnum;
 import co.egen.somch.opd.service.enums.TicketSortKey;
 import co.egen.somch.opd.service.query.TicketQueryService;
 import co.egen.somch.opd.service.transform.TicketTransform;
+import co.egen.somch.opd.shurjopay.ShurjoPayPaymentResponse;
+import co.egen.somch.opd.shurjopay.ShurjoPaymentVerifyRequest;
+import co.egen.somch.opd.shurjopay.ShurjoPaymentVerifyResponse;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import com.querydsl.jpa.impl.JPAQueryFactory;
-import com.shurjomukhi.model.PaymentRes;
-import com.shurjomukhi.model.VerifiedPayment;
 import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
@@ -122,7 +123,7 @@ public class TicketService {
     }
   }
 
-  public PaymentRes saveTicketByPatient(TicketDto ticketDto) {
+  public ShurjoPayPaymentResponse saveTicketByPatient(TicketDto ticketDto) {
     if (patientCanBuyCheck(ticketDto)) {
       synchronized (this) {
 
@@ -150,26 +151,26 @@ public class TicketService {
           .setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
         Ticket ticket = TicketTransform.toTicket(ticketDto);
         ticket.setPaidFlag(false);
-        ticket.setOnlineTransactionId(null);
         ticket = ticketRepository.save(ticket);
         ticketDto.setId(ticket.getId());
-        //this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto);
 
-        return shurjoPaymentService.paymentRequest(patientRegInfoDto, ticket);
+        ShurjoPayPaymentResponse shurjoPayPaymentResponse = shurjoPaymentService.paymentRequest(patientRegInfoDto, ticket);
+        ticket.setOnlineTransactionId(shurjoPayPaymentResponse.getSpTxnId());
+        return shurjoPayPaymentResponse;
       }
     } else {
       throw new UserInformException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
     }
   }
 
-  public VerifiedPayment onlinePayTicketByPatient(ShurjoPaymentVerifyDto paymentVerifyDto) {
+  public ShurjoPaymentVerifyResponse onlinePayTicketByPatient(ShurjoPaymentVerifyRequest paymentVerifyDto) {
 
 
-    VerifiedPayment verifiedPayment = shurjoPaymentService.verifyTransaction(paymentVerifyDto);
+    ShurjoPaymentVerifyResponse verifiedPayment  = shurjoPaymentService.verifyTransaction(paymentVerifyDto);
 
-    Ticket ticket = ticketRepository.findByTicketNcId(verifiedPayment.getSpTxnId())
-      .orElseThrow(() -> new UserInformException(String
-        .format("Ticket not found with id [%s]", verifiedPayment.getSpTxnId())));
+    Ticket ticket = ticketRepository.findByOnlineTransactionId(verifiedPayment.getSpTxnId())
+        .orElseThrow(()-> new UserInformException(String
+            .format("Ticket not found with id [%s]", verifiedPayment.getSpTxnId())));
 
     var patientRegInfoDto = this.getPatientRegInfoDto(
       PatientRegistrationSearch.builder()
