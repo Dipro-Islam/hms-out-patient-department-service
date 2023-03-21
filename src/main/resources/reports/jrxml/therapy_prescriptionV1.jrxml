@@ -1298,7 +1298,7 @@
 											<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 										</reportElement>
 										<textElement verticalAlignment="Middle">
-											<font fontName="SansSerif" size="8"/>
+											<font size="8"/>
 										</textElement>
 										<textFieldExpression><![CDATA["• "]]></textFieldExpression>
 									</textField>
@@ -1313,7 +1313,7 @@
 											<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 										</reportElement>
 										<textElement verticalAlignment="Middle">
-											<font fontName="Kalpurush" size="8"/>
+											<font fontName="Nikosh" size="8"/>
 										</textElement>
 										<textFieldExpression><![CDATA[$F{text}]]></textFieldExpression>
 									</textField>
