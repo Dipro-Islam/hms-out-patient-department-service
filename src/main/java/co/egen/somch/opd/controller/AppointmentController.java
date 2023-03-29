@@ -36,16 +36,8 @@ public class AppointmentController extends BadRequestHandler {
 
   @PostMapping()
   public ResponseEntity<ApiResponse<AppointmentResponse>> save(@Valid @RequestBody AppointmentDto appointmentDto) {
-    try {
       return responseFactory.saveResponse(
         "appointment save success", appointmentService.saveAppointment(appointmentDto));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in save appointment {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
   @PutMapping("/updateStatus")

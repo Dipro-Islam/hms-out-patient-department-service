@@ -100,11 +100,11 @@ public class AppointmentService {
           return AppointmentTransform.prepareAppointmentResponse(appointment, patientRegInfoDto);
         } else {
           //todo: need to throw custom exception in here
-          throw new NotFoundException("Patient can not have more then one appointment a day.");
+          throw new UserInformException("Patient can not have more then one appointment a day.");
         }
       } else {
         //todo: need to throw custom exception in here
-        throw new NotFoundException("Ticket is invalid.");
+        throw new UserInformException("Ticket is invalid.");
       }
     }
   }
@@ -183,7 +183,7 @@ public class AppointmentService {
         .where(
           appointment.appointmentDate.eq(appointmentDto.getAppointmentDate() != null ? appointmentDto.getAppointmentDate() : LocalDate.now())
             .and(appointment.departmentId.eq(appointmentDto.getDepartmentId()))
-          //.and(appointment.roomId.eq(appointmentDto.getRoomId()))
+            .and(appointment.roomId.eq(appointmentDto.getRoomId()))
           //.and(appointment.doctorId.eq(appointmentDto.getDoctorId()))
         )
         .orderBy(appointment.serialNo.desc())
@@ -213,7 +213,7 @@ public class AppointmentService {
     Appointment appointment = entityValidationService.validateAppointment(appointmentStatusUpdateDto.getId());
     if (!Objects.equals(appointment.getPrescribingById(), currentEmployeeProvider.getCurrentEmployee().getId())
       && appointment.getAppointmentStatus().equals(AppointmentStatus.Prescribing)
-      && ChronoUnit.SECONDS.between(appointment.getPrescribingAt(), LocalDateTime.now()) < 30*60) {
+      && ChronoUnit.SECONDS.between(appointment.getPrescribingAt(), LocalDateTime.now()) < 30 * 60) {
       throw new UserInformException(appointment.getPrescribingByName()
         + " is prescribing now, so wait 30 minutes");
     }
