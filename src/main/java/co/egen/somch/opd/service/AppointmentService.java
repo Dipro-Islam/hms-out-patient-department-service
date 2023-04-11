@@ -22,6 +22,7 @@ import co.egen.somch.opd.proxy.EmployeeInfoService;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.AppointmentRepository;
+import co.egen.somch.opd.repository.ReferredAppointmentInfoRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.common.ReportResourceService;
 import co.egen.somch.opd.service.enums.AppointmentSortKey;
@@ -33,6 +34,7 @@ import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
@@ -66,6 +68,7 @@ public class AppointmentService {
   private final EntityManager entityManager;
   private final EntityValidationService entityValidationService;
   private final AppointmentRepository appointmentRepository;
+  private final ReferredAppointmentInfoRepository referredAppointmentInfoRepository;
   private final ReportResourceService reportResourceService;
   private final RegistrationSupport registrationSupport;
   private final TicketService ticketService;
@@ -80,7 +83,7 @@ public class AppointmentService {
       Ticket ticket = entityValidationService.validateTicket(appointmentDto.getTicketId());
 
       if (ticketService.ticketValidityCheck(ticket)) {
-        if (patientCanAppointmentCheck(appointmentDto)) {
+        if (patientCanAppointmentCheck(appointmentDto) || !StringUtils.isEmpty(appointmentDto.getReferredAppointmentInfoId())) {
 
           var patientRegInfoDto = this.getPatientRegInfoDto(
             PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
@@ -95,8 +98,20 @@ public class AppointmentService {
           appointment.setTicket(ticket);
           appointment.setTicketNcId(ticket.getTicketNcId());
           appointmentRepository.save(appointment);
-
           ticketService.updateTicketStatus(appointmentDto.getTicketId(), TicketStatus.Appointed);
+
+          if(!StringUtils.isEmpty(appointmentDto.getReferredAppointmentInfoId())){
+            final QReferredAppointmentInfo qReferredAppointmentInfo = QReferredAppointmentInfo.referredAppointmentInfo;
+            final JPAQuery<ReferredAppointmentInfo> query = new JPAQuery<>(entityManager);
+            var referredAppointmentInfo= query.from(qReferredAppointmentInfo)
+              .where(
+                qReferredAppointmentInfo.id.eq(appointmentDto.getReferredAppointmentInfoId())
+              )
+              .fetchFirst();
+            referredAppointmentInfo.setIsAppointed(true);
+            referredAppointmentInfoRepository.save(referredAppointmentInfo);
+          }
+
           return AppointmentTransform.prepareAppointmentResponse(appointment, patientRegInfoDto);
         } else {
           //todo: need to throw custom exception in here
