@@ -47,6 +47,7 @@ public class ReferredAppointmentInfoSearchDto extends SearchDto {
   private String ticketNcId;
   private List<ReferredType> referredTypeList;
   private String searchTerm;
+  private Boolean isAppointed;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")

@@ -19,6 +19,9 @@ public class ReferredPatientPredicateService {
     if (!StringUtils.isEmpty(searchDto.getId())) {
       builder.and(qReferredAppointmentInfo.id.eq(searchDto.getId()));
     }
+    if (Objects.nonNull(searchDto.getIsAppointed())) {
+      builder.and(qReferredAppointmentInfo.isAppointed.eq(searchDto.getIsAppointed()));
+    }
     if (Objects.nonNull(searchDto.getReferredDateFrom()) && Objects.nonNull(searchDto.getReferredDateTo())) {
       LocalDateTime startOfDay = LocalDateTime.of(searchDto.getReferredDateFrom(), LocalTime.MIN);
       LocalDateTime endOfDay = LocalDateTime.of(searchDto.getReferredDateTo(), LocalTime.MAX);
