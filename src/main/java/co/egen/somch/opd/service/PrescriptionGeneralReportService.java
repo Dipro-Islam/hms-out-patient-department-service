@@ -80,7 +80,8 @@ public class PrescriptionGeneralReportService {
         params.put("chronicDiseaseList", new JRBeanCollectionDataSource(putChronicDiseaseListValue(prescriptionDto)));
         params.put("allergyList", new JRBeanCollectionDataSource(putAllergyListValue(prescriptionDto)));
         params.put("vitalList", new JRBeanCollectionDataSource(putVitalListValue(prescriptionDto)));
-        params.put("investigationPathologyList", new JRBeanCollectionDataSource(putInvestigationListValue(prescriptionDto)));
+        params.put("investigationPathologyList", new JRBeanCollectionDataSource(putInvestigationPathologyListValue(prescriptionDto)));
+        params.put("investigationRadiologyList", new JRBeanCollectionDataSource(putInvestigationRadiologyListValue(prescriptionDto)));
         params.put("investigationFindingsList", new JRBeanCollectionDataSource(putInvestigationFindingsListValue(prescriptionDto)));
         params.put("diagnosisList", new JRBeanCollectionDataSource(putDiagnosisListValue(prescriptionDto)));
         params.put("procedureList", new JRBeanCollectionDataSource(putProcedureListValue(prescriptionDto)));
