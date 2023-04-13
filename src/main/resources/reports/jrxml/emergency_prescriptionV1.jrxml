@@ -1414,7 +1414,7 @@
 					<reportElement positionType="Float" x="0" y="52" width="180" height="10" isRemoveLineWhenBlank="true" uuid="b4583331-babd-4ee2-abf1-fc59235eb498">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-						<printWhenExpression><![CDATA[$P{investigationPathologyList} !=null || $P{investigationRadiologyList} !=null]]></printWhenExpression>
+						<printWhenExpression><![CDATA[!$P{investigationPathologyList}.getData().isEmpty() || !$P{investigationRadiologyList}.getData().isEmpty()]]></printWhenExpression>
 					</reportElement>
 					<textElement verticalAlignment="Middle" markup="html">
 						<font size="8"/>

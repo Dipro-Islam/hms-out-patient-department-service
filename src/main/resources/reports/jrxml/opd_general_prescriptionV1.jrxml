@@ -1432,10 +1432,11 @@
 					</jr:table>
 				</componentElement>
 				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="0" y="51" width="180" height="10" isRemoveLineWhenBlank="true" uuid="37643f8a-5bdd-4bf5-84a1-f42dbbe9bf8b">
+					<reportElement positionType="Float" x="0" y="51" width="180" height="10" isRemoveLineWhenBlank="true" uuid="8a411fd0-38b7-42fa-82f0-7c0fa36a5f5b">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-						<printWhenExpression><![CDATA[$P{investigationPathologyList} !=null || $P{investigationRadiologyList} != null]]></printWhenExpression>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<printWhenExpression><![CDATA[!$P{investigationPathologyList}.getData().isEmpty() || !$P{investigationRadiologyList}.getData().isEmpty()]]></printWhenExpression>
 					</reportElement>
 					<textElement verticalAlignment="Middle" markup="html">
 						<font size="8"/>
