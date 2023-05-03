@@ -69,3 +69,14 @@ Authorization: Bearer {{access_token}}
 POST http://localhost:9009/api/v1/opd/ticket/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+
+#### TicketController::paymentRetry
+PUT http://localhost:9009/api/v1/opd/ticket/on-retry/by-patient
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "order_id": "DEM645217a2cccd1"
+}
+

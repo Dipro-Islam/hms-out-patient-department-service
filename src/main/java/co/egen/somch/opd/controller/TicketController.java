@@ -11,6 +11,7 @@ import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.controller.response_dto.TicketResponse;
 import co.egen.somch.opd.service.TicketService;
 import co.egen.somch.opd.shurjopay.ShurjoPayPaymentResponse;
+import co.egen.somch.opd.shurjopay.ShurjoPaymentRetryResponse;
 import co.egen.somch.opd.shurjopay.ShurjoPaymentVerifyRequest;
 import co.egen.somch.opd.shurjopay.ShurjoPaymentVerifyResponse;
 import lombok.RequiredArgsConstructor;
@@ -57,6 +58,13 @@ public class TicketController extends BadRequestHandler {
       @Valid @RequestBody ShurjoPaymentVerifyRequest paymentVerifyDto) {
 
     return responseFactory.getResponse(ticketService.onlinePayTicketByPatient(paymentVerifyDto));
+  }
+
+  @PutMapping("/on-retry/by-patient")
+  public ResponseEntity<ApiResponse<ShurjoPaymentRetryResponse>> paymentRetry(
+      @Valid @RequestBody ShurjoPaymentVerifyRequest paymentVerifyDto) {
+
+    return responseFactory.getResponse(ticketService.paymentRetryByPatient(paymentVerifyDto));
   }
 
   @PutMapping()

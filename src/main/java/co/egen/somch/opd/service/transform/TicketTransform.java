@@ -68,6 +68,9 @@ public class TicketTransform {
       .permanentAddressDistrict(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDistrict())
       .permanentAddressUpazila(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressUpazila())
       .permanentAddress(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddress())
+        .paidFlag(Objects.nonNull(ticket.getPaidFlag()) ? ticket.getPaidFlag(): null)
+        .onlineTransactionId(Objects.nonNull(ticket.getOnlineTransactionId()) ? ticket.getOnlineTransactionId(): null)
+        .onlineTransactionStatus(Objects.nonNull(ticket.getOnlineTransactionStatus()) ? ticket.getOnlineTransactionStatus(): null)
       .build();
   }
 

@@ -6,11 +6,13 @@ import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
 import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.common.enums.opd_service.TicketStatus;
+import co.egen.somch.opd.dto.enums.TransactionStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import javax.persistence.Column;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import java.time.LocalDate;
@@ -101,4 +103,10 @@ public class TicketResponse {
   private LocalDateTime lastModifiedDate;
 
   private List<AppointmentDto> appointmentList;
+
+  private Boolean paidFlag;
+
+  private String onlineTransactionId;
+
+  private TransactionStatus onlineTransactionStatus;
 }
