@@ -35,6 +35,7 @@ import co.egen.somch.opd.service.enums.TicketSortKey;
 import co.egen.somch.opd.service.query.TicketQueryService;
 import co.egen.somch.opd.service.transform.TicketTransform;
 import co.egen.somch.opd.shurjopay.ShurjoPayPaymentResponse;
+import co.egen.somch.opd.shurjopay.ShurjoPaymentRetryResponse;
 import co.egen.somch.opd.shurjopay.ShurjoPaymentVerifyRequest;
 import co.egen.somch.opd.shurjopay.ShurjoPaymentVerifyResponse;
 import com.querydsl.core.types.Predicate;
@@ -45,6 +46,7 @@ import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -189,6 +191,35 @@ public class TicketService {
     ticketRepository.save(ticket);
 
     return verifiedPayment;
+  }
+
+  public ShurjoPaymentRetryResponse paymentRetryByPatient(ShurjoPaymentVerifyRequest paymentVerifyDto) {
+
+    ShurjoPaymentVerifyResponse shurjoPaymentVerifyResponse = this.onlinePayTicketByPatient(paymentVerifyDto);
+
+    if(shurjoPaymentVerifyResponse.getSpStatusCode().equals("1000")) {
+      var rest = new ShurjoPaymentRetryResponse();
+      BeanUtils.copyProperties(shurjoPaymentVerifyResponse, rest);
+      return  rest;
+    }
+
+    Ticket ticket = ticketRepository.findByOnlineTransactionId(shurjoPaymentVerifyResponse.getSpTxnId())
+        .orElseThrow(()-> new UserInformException(String
+            .format("Ticket not found with id [%s]", shurjoPaymentVerifyResponse.getSpTxnId())));
+
+    var patientRegInfoDto = this.getPatientRegInfoDto(
+        PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
+    );
+
+    ShurjoPayPaymentResponse shurjoPayPaymentResponse = shurjoPaymentService.paymentRequest(patientRegInfoDto, ticket);
+    ticket.setPaidFlag(Boolean.FALSE);
+    ticket.setOnlineTransactionId(shurjoPayPaymentResponse.getSpTxnId());
+    ticketRepository.save(ticket);
+
+    var rest = new ShurjoPaymentRetryResponse();
+    BeanUtils.copyProperties(shurjoPayPaymentResponse, rest);
+    return rest;
+
   }
 
   public void callBillingInvoiceSaveForTicket(
