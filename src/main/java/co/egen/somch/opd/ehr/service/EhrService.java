@@ -1,6 +1,7 @@
 package co.egen.somch.opd.ehr.service;
 
 import co.egen.somch.common.dto.opd_service.*;
+import co.egen.somch.common.dto.opd_service.request_dto.PrescriptionSearchDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentPatientAccountProvider;

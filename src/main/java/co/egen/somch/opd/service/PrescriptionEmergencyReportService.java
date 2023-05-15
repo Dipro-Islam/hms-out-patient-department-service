@@ -1,10 +1,10 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
+import co.egen.somch.common.dto.opd_service.request_dto.PrescriptionSearchDto;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.utill.DateUtility;
-import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.dto.report.PrescriptionReportDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
@@ -21,7 +21,6 @@ import org.springframework.stereotype.Service;
 
 import java.io.InputStream;
 import java.text.DecimalFormat;
-import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;

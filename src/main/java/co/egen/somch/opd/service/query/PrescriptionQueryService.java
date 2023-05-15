@@ -1,9 +1,8 @@
 package co.egen.somch.opd.service.query;
 
-import co.egen.somch.opd.controller.request_dto.PrescriptionSearchDto;
+import co.egen.somch.common.dto.opd_service.request_dto.PrescriptionSearchDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.QPrescription;
-import co.egen.somch.opd.repository.PrescriptionRepository;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
