@@ -82,6 +82,11 @@ public class PrescriptionController extends BadRequestHandler {
     return responseFactory.getResponse(prescriptionService.getOnePrescription(searchDto));
   }
 
+  @PostMapping("/findOne/PrescribeByAnyone")
+  public ResponseEntity<ApiResponse<PrescriptionDto>> getOnePrescriptionPrescribeByAnyone(@RequestBody PrescriptionSearchDto searchDto) {
+    return responseFactory.getResponse(prescriptionService.getOnePrescriptionPrescribeByAnyone(searchDto));
+  }
+
   @PostMapping("/findOne/by-patient")
   public ResponseEntity<ApiResponse<PrescriptionDto>> getOnePrescriptionByPatient(@RequestBody PrescriptionSearchDto searchDto) {
     return responseFactory.getResponse(prescriptionService.getOnePrescriptionByPatient(searchDto));

@@ -37,7 +37,7 @@ public class PrescriptionPredicateService {
       builder.and(prescription.prescriptionDate.between(startOfDay, endOfDay));
     }
     if (!StringUtils.isEmpty(searchDto.getPrescriptionNcId())) {
-      builder.and(prescription.prescriptionNcId.containsIgnoreCase(searchDto.getPrescriptionNcId()));
+      builder.and(prescription.prescriptionNcId.eq(searchDto.getPrescriptionNcId()));
     }
     if (!CollectionUtils.isEmpty(searchDto.getPrescriptionNcIdList())) {
       builder.and(prescription.prescriptionNcId.in(searchDto.getPrescriptionNcIdList()));
@@ -52,7 +52,7 @@ public class PrescriptionPredicateService {
       builder.and(prescription.appointmentNcId.containsIgnoreCase(searchDto.getAppointmentNcId()));
     }
     if (!CollectionUtils.isEmpty(searchDto.getAppointmentNcIdList())) {
-      builder.and(prescription.prescriptionNcId.in(searchDto.getAppointmentNcIdList()));
+      builder.and(prescription.appointmentNcId.in(searchDto.getAppointmentNcIdList()));
     }
     if (!StringUtils.isEmpty(searchDto.getTicketId())) {
       builder.and(appointment.ticketId.eq(searchDto.getTicketId()));
