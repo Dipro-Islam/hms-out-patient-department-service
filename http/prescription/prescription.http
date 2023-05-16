@@ -143,9 +143,10 @@ Authorization: Bearer {{access_token}}
 Content-Type: application/json
 
 {
-  "prescriptionNcId": "P0123010000048"
+  "id": "56e8604e-9276-4e58-a107-ea5fcfe3fbdc"
+
 }
 
-###
+###    "prescriptionNcId": "P0123010000048"
 
 
