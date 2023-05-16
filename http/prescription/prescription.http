@@ -137,7 +137,7 @@ Content-Type: application/json
 }
 
 ### find one PrescribeByAnyone
-POST http://localhost:9015/api/v1/opd/prescription/findOnePrescription/PrescribeByAnyone
+POST http://localhost:9015/api/v1/opd/prescription/findOne/PrescribeByAnyone
 Accept: application/json
 Authorization: Bearer {{access_token}}
 Content-Type: application/json
