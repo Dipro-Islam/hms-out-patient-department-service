@@ -88,8 +88,8 @@ public class PrescriptionInvestigationPredicateService {
     }
 
     if (Objects.nonNull(searchDto.getCreatedDateTo()) && Objects.isNull(searchDto.getCreatedDateFrom())) {
-      LocalDateTime startOfDay = LocalDateTime.of(searchDto.getCreatedDateTo(), LocalTime.MIN);
-      builder.and(investigation.createdDate.lt(startOfDay));
+      LocalDateTime endDay = LocalDateTime.of(searchDto.getCreatedDateTo(), LocalTime.now());
+      builder.and(investigation.createdDate.lt(endDay));
     }
 
     if (Objects.nonNull(searchDto.getLastModifiedDateFrom()) && Objects.nonNull(searchDto.getLastModifiedDateTo())) {
