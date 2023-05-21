@@ -121,6 +121,18 @@ public class Prescription extends Auditable {
   @Column(name = "referred_hospital_id")
   private String referredHospitalId;//lookup
 
+  @Column(name = "admission_request_department_id")
+  private String admissionRequestDepartmentId;
+
+  @Column(name = "admission_request_department_name")
+  private String admissionRequestDepartmentName;
+
+  @Column(name = "admission_request_ward_id")
+  private String admissionRequestWardId;
+
+  @Column(name = "admission_request_ward_name")
+  private String admissionRequestWardName;
+
   @OneToOne(mappedBy = "prescription", fetch = FetchType.LAZY)
   @LazyToOne(LazyToOneOption.PROXY)
   private ReferredAppointmentInfo referredAppointmentInfo;

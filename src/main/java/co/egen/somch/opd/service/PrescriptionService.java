@@ -10,6 +10,7 @@ import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTherapySearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionWithTreatmentSearchDto;
 import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.proxy.clinical_service.support.ClinicalSupport;
 import co.egen.somch.opd.proxy.pharmacy_service.support.PharmacySupport;
 import co.egen.somch.opd.repository.PrescriptionRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
@@ -72,6 +73,7 @@ public class PrescriptionService {
   private final ReferredAppointmentInfoService referredAppointmentInfoService;
   private final CurrentEmployeeProvider currentEmployeeProvider;
   private final PharmacySupport pharmacySupport;
+  private final ClinicalSupport clinicalSupport;
   private final PrescriptionTreatmentService prescriptionTreatmentService;
   private final PrescriptionFileUploadService prescriptionFileUploadService;
   private final PrescriptionTherapyService prescriptionTherapyService;
@@ -96,6 +98,11 @@ public class PrescriptionService {
     // todo if prescriptionTreatment is empty then ...
     var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb, prescriptionDto);
     pharmacySupport.saveMedicineDelivery(medicineDeliveryDto);
+
+    if(!StringUtils.isEmpty(prescriptionDto.getAdmissionRequestDepartmentId())){
+      var admissionRequestDto = PrescriptionTransform.toAdmissionRequestDto(prescriptionFromDb, prescriptionDto);
+      clinicalSupport.saveAdmissionRequest(admissionRequestDto);
+    }
 
     var appointment = appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
     return mapPrescriptionDto(prescriptionFromDb);
