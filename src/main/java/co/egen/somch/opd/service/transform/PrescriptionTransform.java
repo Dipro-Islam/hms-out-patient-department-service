@@ -1,8 +1,9 @@
 package co.egen.somch.opd.service.transform;
 
-import co.egen.somch.common.dto.opd_service.PrescriptionAllergyDto;
+import co.egen.somch.common.dto.clinical_service.AdmissionRequestDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDto;
+import co.egen.somch.common.enums.clinical_service.AdmissionRequestStatus;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Prescription;
 import org.springframework.beans.BeanUtils;
@@ -11,11 +12,12 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+
 import static co.egen.somch.opd.service.transform.AppointmentTransform.prepareAppointmentDto;
 import static co.egen.somch.opd.service.transform.PrescriptionDentalTreatmentPlanTransform.mapPrescriptionDentalTreatmentPlanDtoList;
 import static co.egen.somch.opd.service.transform.PrescriptionEyeTransform.mapPrescriptionEyeDto;
 import static co.egen.somch.opd.service.transform.PrescriptionTreatmentTransform.toPrescriptionTreatmentDtoList;
-import static co.egen.somch.opd.service.transform.PrescriptionTreatmentTransform.toPrescriptionTreatmentList;
+
 
 public class PrescriptionTransform {
 
@@ -444,4 +446,29 @@ public class PrescriptionTransform {
     prescription.setPrescriptionTreatmentList((toPrescriptionTreatmentList(prescriptionDto.getPrescriptionTreatmentDtoList())));
     return prescription;
   }*/
+
+  public static AdmissionRequestDto toAdmissionRequestDto(Prescription prescription, PrescriptionDto prescriptionDto){
+    return new AdmissionRequestDto()
+
+      .setPatientName(prescriptionDto.getPatientName())
+      .setPatientRegId(prescriptionDto.getPatientRegId())
+      .setDob(prescriptionDto.getDob())
+      .setGenderId(prescriptionDto.getGenderName())
+      .setGenderName(prescriptionDto.getGenderName())
+    //  .setMobileNumber(prescriptionDto.getMo())
+      .setGenderName(prescriptionDto.getGenderName())
+      .setPrescriptionId(prescription.getId())
+      .setPrescriptionNcId(prescription.getPrescriptionNcId())
+      .setDepartmentIdFrom(prescriptionDto.getDepartmentId())
+      .setDepartmentNameFrom(prescriptionDto.getDepartmentName())
+      .setDepartmentIdTo(prescriptionDto.getAdmissionRequestDepartmentId())
+      .setDepartmentNameTo(prescriptionDto.getAdmissionRequestDepartmentName())
+      .setWardId(prescriptionDto.getAdmissionRequestWardId())
+      .setWardName(prescriptionDto.getAdmissionRequestWardName())
+      //requestDateTime
+      .setRequestedById(prescription.getPrescribedById())
+      .setRequestedByName(prescription.getPrescribedByName())
+      .setAdmissionRequestStatusKey(AdmissionRequestStatus.PENDING)
+      .setEnabled(true);
+  }
 }
