@@ -7,6 +7,7 @@ import co.egen.somch.common.model.ApiResponse;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 @FeignClient(name = "clinical-service", configuration = FeignProxyConfig.class)
@@ -14,6 +15,10 @@ public interface ClinicalApi {
 
   @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveAdmissionRequest)
   ResponseEntity<ApiResponse<AdmissionRequestDto>> saveAdmissionRequest(
+    @RequestBody AdmissionRequestDto admissionRequestDto);
+
+  @PutMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveAdmissionRequest)
+  ResponseEntity<ApiResponse<AdmissionRequestDto>> updateAdmissionRequest(
     @RequestBody AdmissionRequestDto admissionRequestDto);
 
 
