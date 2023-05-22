@@ -31,6 +31,9 @@ public class TicketSearchDto extends SearchDto {
   private String patientRegId;
   private List<String> patientRegIdList;
   private String phoneNumber;
+  private String genderId;
+  private String genderName;
+  private LocalDate dob;
 
   private String departmentId;
   private String departmentName;
