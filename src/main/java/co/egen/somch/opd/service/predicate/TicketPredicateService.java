@@ -37,6 +37,15 @@ public class TicketPredicateService {
     if (!StringUtils.isEmpty(searchDto.getPhoneNumber())) {
       builder.and(ticket.phoneNumber.containsIgnoreCase(searchDto.getPhoneNumber()));
     }
+    if(StringUtils.isNotEmpty(searchDto.getGenderId())) {
+      builder.and(ticket.genderId.eq(searchDto.getGenderId()));
+    }
+    if(StringUtils.isNotEmpty(searchDto.getGenderName())) {
+      builder.and(ticket.genderName.eq(searchDto.getGenderName()));
+    }
+    if(Objects.nonNull(searchDto.getDob())) {
+      builder.and(ticket.dob.eq(searchDto.getDob()));
+    }
     if (!StringUtils.isEmpty(searchDto.getDepartmentId())) {
       builder.and(ticket.departmentId.eq(searchDto.getDepartmentId()));
     }

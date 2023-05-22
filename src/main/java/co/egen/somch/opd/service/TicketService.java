@@ -109,7 +109,10 @@ public class TicketService {
           .setPatientId(patientRegInfoDto.getId())
           .setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
           .setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())
-          .setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
+          .setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
+            .setGenderId(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderId())
+            .setGenderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())
+            .setDob(LocalDate.parse(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()));
 
         Ticket ticket = TicketTransform.toTicket(ticketDto);
         ticket.setPaidFlag(Boolean.FALSE);
