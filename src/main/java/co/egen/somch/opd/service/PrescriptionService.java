@@ -24,9 +24,7 @@ import com.querydsl.jpa.impl.JPAQuery;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -300,7 +298,8 @@ public class PrescriptionService {
 
   public Page<PrescriptionDto> searchPrescriptionPage(PrescriptionSearchDto searchDto) {
     Predicate predicate = getPrescriptionPredicate(searchDto);
-    Pageable pageable = getPageable(searchDto, PrescriptionSortKey.sortKeyMap);
+    Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(),
+      Sort.by("createdDate").descending());
     final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment ap = new QAppointment("ap");
     final QTicket t = new QTicket("t");
