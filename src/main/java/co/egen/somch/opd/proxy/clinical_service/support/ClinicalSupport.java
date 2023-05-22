@@ -21,8 +21,8 @@ public class ClinicalSupport {
     return Optional.of(admissionRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Admission Request save failed."));
   }
 
- /* public MedicineDeliveryDto updateMedicineDelivery(MedicineDeliveryDto medicineDeliveryDto) {
-      return pharmacyApi.updateMedicineDelivery(medicineDeliveryDto).getBody().getData();
-  }*/
+  public AdmissionRequestDto updateAdmissionRequest(AdmissionRequestDto admissionRequestDto) {
+      return clinicalApi.updateAdmissionRequest(admissionRequestDto).getBody().getData();
+  }
 
 }

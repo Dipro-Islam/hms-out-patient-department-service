@@ -152,6 +152,9 @@ public class PrescriptionService {
     var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb2, prescriptionDto);
     pharmacySupport.updateMedicineDelivery(medicineDeliveryDto);
 
+      var admissionRequestDto = PrescriptionTransform.toAdmissionRequestDto(prescriptionFromDb2, prescriptionDto);
+      clinicalSupport.updateAdmissionRequest(admissionRequestDto);
+
     return mapPrescriptionDto(prescriptionFromDb2);
   }
 
