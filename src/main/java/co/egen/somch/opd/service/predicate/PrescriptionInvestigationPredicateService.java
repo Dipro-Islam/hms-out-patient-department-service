@@ -16,6 +16,9 @@ public class PrescriptionInvestigationPredicateService {
 
   public static Predicate getPrescriptionInvestigationPredicate(PrescriptionInvestigationSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
+    if (!CollectionUtils.isEmpty(searchDto.getPrescriptionIdList())) {
+      builder.and(investigation.prescriptionId.in(searchDto.getPrescriptionIdList()));
+    }
     if (!StringUtils.isEmpty(searchDto.getPrescriptionId())) {
       builder.and(investigation.prescriptionId.eq(searchDto.getPrescriptionId()));
     }
