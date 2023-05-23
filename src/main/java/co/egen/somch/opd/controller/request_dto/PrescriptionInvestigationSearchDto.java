@@ -17,7 +17,7 @@ import java.util.List;
 @NoArgsConstructor
 @Builder
 public class PrescriptionInvestigationSearchDto extends SearchDto {
-
+  private List<String> prescriptionIdList;
   private String prescriptionId;
   private String prescriptionNcId;
   private String prescriptionTypeValue;
