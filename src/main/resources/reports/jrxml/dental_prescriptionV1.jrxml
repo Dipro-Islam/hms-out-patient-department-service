@@ -3053,7 +3053,7 @@
 							<jr:detailCell style="Table 4_TD" height="10">
 								<textField>
 									<reportElement x="0" y="0" width="14" height="10" uuid="440f0174-41ef-463a-a652-fb6b0e6ad21e"/>
-									<textElement textAlignment="Right" verticalAlignment="Bottom">
+									<textElement textAlignment="Right" verticalAlignment="Top">
 										<font size="7" isBold="true"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$V{serialNo}+". "]]></textFieldExpression>
