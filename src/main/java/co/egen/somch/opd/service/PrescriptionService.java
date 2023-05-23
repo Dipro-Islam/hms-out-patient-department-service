@@ -223,7 +223,7 @@ public class PrescriptionService {
       .fetchFirst();
 
     if (Objects.isNull(prescription)) {
-      throw new UserInformException("No prescription found");
+      throw new UserInformException("This prescription is not done by you, so you can not edit this prescription");
     }
 
     return prepareResponsePrescriptionDto(prescription.getId(), prescription);
