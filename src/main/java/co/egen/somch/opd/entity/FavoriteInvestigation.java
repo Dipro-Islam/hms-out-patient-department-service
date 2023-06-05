@@ -56,4 +56,11 @@ public class FavoriteInvestigation extends Auditable {
   @Column(name = "department_name")
   private String departmentName;
 
+
+  @Column(name = "investigation_from_department_id") // From which department it's been favourite (user's current department)
+  private String investigationFromDepartmentId;
+
+  @Column(name = "investigation_from_department_name")
+  private String investigationFromDepartmentName;
+
 }

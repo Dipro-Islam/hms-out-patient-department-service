@@ -15,6 +15,8 @@ public class FavoriteInvestigationTransform {
             .investigationBranchId(favoriteInvestigation.getInvestigationBranchId())
             .departmentId(favoriteInvestigation.getDepartmentId())
             .departmentName(favoriteInvestigation.getDepartmentName())
+            .investigationFromDepartmentId(favoriteInvestigation.getInvestigationFromDepartmentId())
+            .investigationFromDepartmentName(favoriteInvestigation.getInvestigationFromDepartmentName())
             .prescribedById(favoriteInvestigation.getPrescribedById())
             .prescribedByName(favoriteInvestigation.getPrescribedByName())
             .build();
@@ -31,6 +33,8 @@ public class FavoriteInvestigationTransform {
             .investigationBranchId(favoriteInvestigationDto.getInvestigationBranchId())
             .departmentId(favoriteInvestigationDto.getDepartmentId())
             .departmentName(favoriteInvestigationDto.getDepartmentName())
+            .investigationFromDepartmentId(favoriteInvestigationDto.getInvestigationFromDepartmentId())
+            .investigationFromDepartmentName(favoriteInvestigationDto.getInvestigationFromDepartmentName())
             .prescribedById(favoriteInvestigationDto.getPrescribedById())
             .prescribedByName(favoriteInvestigationDto.getPrescribedByName())
             .build();
