@@ -56,4 +56,11 @@ public class FavoriteInvestigation extends Auditable {
   @Column(name = "department_name")
   private String departmentName;
 
+
+  @Column(name = "investigation_from_department_id")
+  private String investigationFromDepartmentId;
+
+  @Column(name = "investigation_from_department_name")
+  private String investigationFromDepartmentName;
+
 }

@@ -21,4 +21,6 @@ public class FavoriteInvestigationSearchDto extends SearchDto {
   private String prescribedByName;
   private String departmentId;
   private String departmentName;
+  private String investigationFromDepartmentId;
+  private String investigationFromDepartmentName;
 }
