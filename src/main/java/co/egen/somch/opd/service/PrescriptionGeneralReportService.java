@@ -16,7 +16,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
 import java.io.InputStream;
-import java.text.DecimalFormat;
 import java.util.HashMap;
 import java.util.function.Function;
 
@@ -29,10 +28,10 @@ import static co.egen.somch.opd.service.PrescriptionReportUtil.*;
 @Service
 @RequiredArgsConstructor
 public class PrescriptionGeneralReportService {
+
     private final ReportResourceService reportResourceService;
     private final PrescriptionService prescriptionService;
     private final RegistrationSupport registrationSupport;
-    private static final DecimalFormat df = new DecimalFormat("0.00");
     private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
 
     public byte[] printGeneralPrescription(String id) throws Exception {
@@ -49,8 +48,7 @@ public class PrescriptionGeneralReportService {
         var params = new HashMap<String, Object>();
 
         params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
-        params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
-        params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+        params.put("rxLogo", reportResourceService.getResource(ReportResourceEnum.RX_LOGO));
         params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
         params.put("signatory", employeeDto.getSignatory());
 
