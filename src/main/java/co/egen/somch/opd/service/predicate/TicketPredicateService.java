@@ -69,22 +69,24 @@ public class TicketPredicateService {
     }
     if (Objects.nonNull(searchDto.getFromDate()) && Objects.nonNull(searchDto.getToDate())) {
       builder.and(ticket.ticketDate.between(searchDto.getFromDate(), searchDto.getToDate()));
-    } else {
-
-      if (Objects.isNull(searchDto.getTicketStatus()) &&
-        StringUtils.isEmpty(searchDto.getPatientRegId()) &&
-        (null == searchDto.getPatientRegIdList() || searchDto.getPatientRegIdList().isEmpty()) &&
-        StringUtils.isEmpty(searchDto.getPhoneNumber()) &&
-        StringUtils.isEmpty(searchDto.getDepartmentId()) &&
-        StringUtils.isEmpty(searchDto.getDepartmentName()) &&
-        StringUtils.isEmpty(searchDto.getTicketId()) &&
-        (null == searchDto.getTicketIdList() || searchDto.getTicketIdList().isEmpty()) &&
-        StringUtils.isEmpty(searchDto.getTicketNcId()) &&
-        (null == searchDto.getTicketNcIdList() || searchDto.getTicketNcIdList().isEmpty()) ) {
-
-        builder.and(ticket.ticketDate.eq(LocalDate.now()));
-      }
     }
+
+//    else {
+//
+//      if (Objects.isNull(searchDto.getTicketStatus()) &&
+//        StringUtils.isEmpty(searchDto.getPatientRegId()) &&
+//        (null == searchDto.getPatientRegIdList() || searchDto.getPatientRegIdList().isEmpty()) &&
+//        StringUtils.isEmpty(searchDto.getPhoneNumber()) &&
+//        StringUtils.isEmpty(searchDto.getDepartmentId()) &&
+//        StringUtils.isEmpty(searchDto.getDepartmentName()) &&
+//        StringUtils.isEmpty(searchDto.getTicketId()) &&
+//        (null == searchDto.getTicketIdList() || searchDto.getTicketIdList().isEmpty()) &&
+//        StringUtils.isEmpty(searchDto.getTicketNcId()) &&
+//        (null == searchDto.getTicketNcIdList() || searchDto.getTicketNcIdList().isEmpty()) ) {
+//
+//        builder.and(ticket.ticketDate.eq(LocalDate.now()));
+//      }
+//    }
 
     builder.and(ticket.enabled.eq(true));
 

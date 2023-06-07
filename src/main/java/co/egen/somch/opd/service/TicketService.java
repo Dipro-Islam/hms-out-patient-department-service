@@ -453,8 +453,8 @@ public class TicketService {
     var patientRegInfoDtoList = this.getPatientRegInfoListForPatient(
       PatientRegistrationSearch.builder().
         patientAccountId(currentPatientAccountProvider.getCurrentPatientAccount().getId())
-        .page(0)
-        .size(500)
+        .page(searchDto.getPage())
+        .size(searchDto.getSize())
         .build()
     );
     var patientIdList = patientRegInfoDtoList.stream()
@@ -504,7 +504,7 @@ public class TicketService {
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
-  public Page<TicketResponse> searchTicketList(TicketSearchDto searchDto) {
+  /*public Page<TicketResponse> searchTicketList(TicketSearchDto searchDto) {
     Predicate predicate = getTicketPredicate(searchDto);
     Sort sort = getSort(searchDto, FavoriteSortKey.sortKeyMap);
     final QTicket t = QTicket.ticket;
@@ -526,7 +526,7 @@ public class TicketService {
       .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
-  }
+  }*/
 
   private TicketResponse prepareTicketResponseDto(Ticket ticket, List<PatientRegInfoDto> patientRegInfoDtoList) {
     var patientRegInfoDtoOptional = patientRegInfoDtoList.stream()
