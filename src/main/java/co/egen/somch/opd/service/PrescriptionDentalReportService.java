@@ -29,10 +29,10 @@ import static co.egen.somch.opd.service.PrescriptionReportUtil.*;
 @Service
 @RequiredArgsConstructor
 public class PrescriptionDentalReportService {
+
     private final ReportResourceService reportResourceService;
     private final PrescriptionService prescriptionService;
     private final RegistrationSupport registrationSupport;
-    private static final DecimalFormat df = new DecimalFormat("0.00");
     private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
 
     public byte[] printDentalPrescription(String id) throws Exception {
@@ -49,8 +49,7 @@ public class PrescriptionDentalReportService {
         var params = new HashMap<String, Object>();
 
         params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
-        params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
-        params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+        params.put("rxLogo", reportResourceService.getResource(ReportResourceEnum.RX_LOGO));
         params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
         params.put("patientRegId", prescriptionDto.getPatientRegId());
         params.put("patientName", prescriptionDto.getPatientName());

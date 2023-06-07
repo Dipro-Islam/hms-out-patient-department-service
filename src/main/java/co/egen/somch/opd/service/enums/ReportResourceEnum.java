@@ -8,5 +8,6 @@ public enum ReportResourceEnum {
     FRONT_IMAGE,
     MARS_LOGO,
     SOMCH_LOGO,
-    SUST_LOGO
+    SUST_LOGO,
+    RX_LOGO,
 }

@@ -30,6 +30,7 @@ public class ReportResourceService {
             cashResource.put(ReportResourceEnum.MARS_LOGO, ImageIO.read(functionInputStream.apply("/reports/images/mars.png")));
             cashResource.put(ReportResourceEnum.BCC_LOGO, ImageIO.read(functionInputStream.apply("/reports/images/bcc-logo.png")));
             cashResource.put(ReportResourceEnum.SUST_LOGO, ImageIO.read(functionInputStream.apply("/reports/images/sust-logo.png")));
+            cashResource.put(ReportResourceEnum.RX_LOGO, ImageIO.read(functionInputStream.apply("/reports/images/rx.png")));
         } catch (Exception e) {
             e.printStackTrace();
         }

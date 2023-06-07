@@ -83,8 +83,7 @@ public class PrescriptionEmergencyReportService {
             var params = new HashMap<String, Object>();
 
             params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
-            params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
-            params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+            params.put("rxLogo", reportResourceService.getResource(ReportResourceEnum.RX_LOGO));
             params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
             params.put("signatory", employeeDto.getSignatory());
 
