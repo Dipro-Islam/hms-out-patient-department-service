@@ -141,7 +141,7 @@ public class PrescriptionTreatmentTransform {
 
   public static MedicineDeliveryDetailDto toMedicineDeliveryDetailDto(Prescription prescription,PrescriptionTreatmentDto prescriptionTreatmentDto){
     return new MedicineDeliveryDetailDto()
-            .setMedicationTypeKey(prescriptionTreatmentDto.getMedicationTypeKey())
+            .setMedicationTypeEnumKey(prescriptionTreatmentDto.getMedicationTypeKey())
             .setPrescriptionId(prescription.getId())
             .setPrescriptionNcId(prescription.getPrescriptionNcId())
             .setPrescribedById(prescription.getPrescribedById())
