@@ -53,7 +53,7 @@ public class OpdLookupDetailController {
       return responseFactory.errorResponse("Error");
     }
   }
-
+// ###use_pagination
 
   @PostMapping("/byEnumKeyList")
   public ResponseEntity<ApiResponse<List<OpdLookupDetailByLookupEnumResponse<OpdLookupDetailDto>>>>
@@ -67,7 +67,7 @@ public class OpdLookupDetailController {
       return responseFactory.errorResponse("Error");
     }
   }
-
+  // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<OpdLookupDetailDto>>> searchLookupDetailPage(
     @RequestBody OpdLookupDetailSearchDto lookupDetailSearchDto) {

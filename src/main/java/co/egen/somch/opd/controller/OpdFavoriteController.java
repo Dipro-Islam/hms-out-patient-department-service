@@ -37,7 +37,7 @@ public class OpdFavoriteController {
       return responseFactory.errorResponse("Error");
     }
   }
-
+  // ###use_pagination
   @PostMapping("/byEnumKeyList")
   public ResponseEntity<ApiResponse<List<FavoriteByLookupEnumResponse<OpdFavoriteDto>>>> searchLookupDetailByEnumKeyList(
       @RequestBody FavoriteSearchDto searchDto) {
@@ -49,7 +49,7 @@ public class OpdFavoriteController {
       return responseFactory.errorResponse("Error");
     }
   }
-
+  // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<OpdFavoriteDto>>> searchFavorite(@RequestBody FavoriteSearchDto searchDto) {
     try {

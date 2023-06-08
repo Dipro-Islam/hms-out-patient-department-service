@@ -23,7 +23,7 @@ public class DoctorDeskController {
 
   private final DoctorDeskService doctorDeskService;
   private final ApiResponseEntityFactory responseFactory;
-
+  // ###use_pagination
   @PostMapping
   public ResponseEntity<ApiResponse<List<DoctorDeskDepartmentResponse>>> getDoctorDeskStatus(
     @RequestBody List<String> departmentTypeList) {

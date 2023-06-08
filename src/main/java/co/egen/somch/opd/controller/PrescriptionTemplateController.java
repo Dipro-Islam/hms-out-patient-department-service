@@ -72,7 +72,7 @@ public class PrescriptionTemplateController extends BadRequestHandler {
     }
   }
 
-
+  // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<PrescriptionTemplateDto>>> searchPrescriptionTemplate(
     @RequestBody PrescriptionTemplateSearchDto searchDto) {

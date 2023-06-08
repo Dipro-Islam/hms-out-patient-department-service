@@ -47,7 +47,7 @@ public class AppointmentController extends BadRequestHandler {
       return responseFactory.updateResponse("Successfully Updated");
   }
 
-
+  // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<AppointmentResponse>>> searchAppointment(@RequestBody AppointmentSearchDto searchDto) {
     try {
@@ -62,7 +62,7 @@ public class AppointmentController extends BadRequestHandler {
       return responseFactory.errorResponse("Error");
     }
   }
-
+  // ###use_pagination
   @PostMapping("/patient/search")
   public ResponseEntity<ApiResponse<Page<AppointmentResponse>>> searchAppointmentForPatient(
     @RequestBody AppointmentSearchDto searchDto) {
@@ -74,7 +74,7 @@ public class AppointmentController extends BadRequestHandler {
       return responseFactory.errorResponse("Error");
     }
   }
-
+  // ###use_pagination
   @PostMapping("/search/currentEmployee")
   public ResponseEntity<ApiResponse<Page<AppointmentResponse>>> searchAppointmentByCurrentEmployee(@RequestBody AppointmentSearchDto searchDto) {
     try {
@@ -96,7 +96,7 @@ public class AppointmentController extends BadRequestHandler {
       return responseFactory.errorResponse("Error");
     }
   }
-
+  // ###use_pagination
   @GetMapping("/appointmentRoomSummery/department")
   public ResponseEntity<ApiResponse<List<AppointmentRoomSummeryResponse>>> appointmentRoomSummery(
     @RequestParam String departmentId) {

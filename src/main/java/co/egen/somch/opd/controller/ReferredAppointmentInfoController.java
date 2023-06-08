@@ -60,7 +60,7 @@ public class ReferredAppointmentInfoController {
     throw new UserInformException("no page number");
 
   }
-
+  // ###use_pagination
   @PostMapping("/search-with-detail")
   public ResponseEntity<ApiResponse<Page<ReferredAppointmentInfoDto>>> searchReferredPatientWithDetail(
     @RequestBody ReferredAppointmentInfoSearchDto searchDto) {
