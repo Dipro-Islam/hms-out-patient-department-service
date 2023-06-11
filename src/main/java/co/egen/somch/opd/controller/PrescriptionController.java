@@ -54,7 +54,7 @@ public class PrescriptionController extends BadRequestHandler {
       return responseFactory.errorResponse("Error");
     }
   }
-
+  // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescription(
           @RequestBody PrescriptionSearchDto searchDto) {
@@ -84,7 +84,7 @@ public class PrescriptionController extends BadRequestHandler {
   public ResponseEntity<ApiResponse<PrescriptionDto>> getOnePrescriptionByPatient(@RequestBody PrescriptionSearchDto searchDto) {
     return responseFactory.getResponse(prescriptionService.getOnePrescriptionByPatient(searchDto));
   }
-
+  // ###use_pagination
   @PostMapping("/search-with-eye")
   public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionEye(
           @RequestBody PrescriptionSearchDto searchDto) {
@@ -99,7 +99,7 @@ public class PrescriptionController extends BadRequestHandler {
       return responseFactory.errorResponse("Error");
     }
   }
-
+  // ###use_pagination
   @PostMapping("/search-with-dental-clinical-finding")
   public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionDentalClinicalFinding(
           @RequestBody PrescriptionSearchDto searchDto) {
@@ -115,7 +115,7 @@ public class PrescriptionController extends BadRequestHandler {
       return responseFactory.errorResponse("Error");
     }
   }
-
+  // ###use_pagination
   @PostMapping("/search-with-dental-treatment-plan")
   public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionDentalTreatmentPlan(
           @RequestBody PrescriptionSearchDto searchDto) {

@@ -25,7 +25,7 @@ public class AppointmentQueueController {
     
     private final ApiResponseEntityFactory responseFactory;
     private final AppointmentQueueService appointmentQueueService;
-    
+    // ###use_pagination
     @PostMapping("/search")
     public ResponseEntity<ApiResponse<List<AppointmentQueueResponseDto>>> searchAppointmentQueue(
         @RequestBody List<String> roomIdList) {

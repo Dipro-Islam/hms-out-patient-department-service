@@ -54,7 +54,7 @@ public class PrescriptionDiagnosisService {
     }
     return Collections.EMPTY_LIST;
   }
-
+  // ###use_pagination
   public Page<PrescriptionDiagnosisDto> searchPrescriptionDiagnosisList(PrescriptionDiagnosisSearchDto searchDto) {
     Predicate predicate = getPrescriptionDiagnosisPredicate(searchDto);
 

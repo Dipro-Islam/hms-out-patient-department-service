@@ -26,7 +26,7 @@ import java.util.Objects;
 public class PrescriptionPastHistoryController {
   private final ApiResponseEntityFactory responseFactory;
   private final PrescriptionPastHistoryService prescriptionPastHistoryService;
-
+  // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<PrescriptionPastHistoryDto>>> searchPrescriptionPastHistory(
     @RequestBody PrescriptionPastHistorySearchDto searchDto) {

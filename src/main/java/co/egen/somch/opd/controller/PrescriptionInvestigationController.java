@@ -24,7 +24,7 @@ import java.util.Objects;
 public class PrescriptionInvestigationController {
   private final ApiResponseEntityFactory responseFactory;
   private final PrescriptionInvestigationService prescriptionInvestigationService;
-
+  // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<PrescriptionInvestigationDto>>> searchPrescriptionInvestigation(
     @RequestBody PrescriptionInvestigationSearchDto searchDto) {

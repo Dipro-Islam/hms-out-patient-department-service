@@ -53,7 +53,7 @@ public class PrescriptionProcedureService {
     }
     return Collections.EMPTY_LIST;
   }
-
+  // ###use_pagination
   public Page<PrescriptionProcedureDto> searchPrescriptionProcedureList(PrescriptionProcedureSearchDto searchDto) {
     Predicate predicate = getPrescriptionProcedurePredicate(searchDto);
 

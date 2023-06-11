@@ -38,7 +38,7 @@ public class FavoriteInvestigationController {
       return responseFactory.errorResponse("Error");
     }
   }
-
+  // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<FavoriteInvestigationDto>>> searchFavorite(
     @RequestBody FavoriteInvestigationSearchDto searchDto) {

@@ -21,7 +21,7 @@ public class LookupEnumController {
     
     private final LookupEnumService lookupEnumService;
     private final ApiResponseEntityFactory responseFactory;
-    
+    // ###use_pagination
     @GetMapping()
     public ResponseEntity<ApiResponse<List<OpdLookupEnumDto>>> getAll() {
         try {
