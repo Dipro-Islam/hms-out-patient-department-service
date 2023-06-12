@@ -625,7 +625,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{prescriptionId}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="75" y="108" width="100" height="10" uuid="c53c6e74-51a8-43ad-bffa-71afdaf6e747">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
