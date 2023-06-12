@@ -97,8 +97,12 @@ public class PrescriptionService {
     var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb, prescriptionDto);
     pharmacySupport.saveMedicineDelivery(medicineDeliveryDto);
 
-    if(!StringUtils.isEmpty(prescriptionDto.getAdmissionRequestDepartmentId())){
+    if (!StringUtils.isEmpty(prescriptionDto.getAdmissionRequestDepartmentId())) {
       var admissionRequestDto = PrescriptionTransform.toAdmissionRequestDto(prescriptionFromDb, prescriptionDto);
+
+      if (prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.EMERGENCY_GENERAL)) {
+        admissionRequestDto.setFormEmergencyDepartmentFlag(true);
+      }
       clinicalSupport.saveAdmissionRequest(admissionRequestDto);
     }
 
@@ -150,8 +154,8 @@ public class PrescriptionService {
     var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb2, prescriptionDto);
     pharmacySupport.updateMedicineDelivery(medicineDeliveryDto);
 
-      var admissionRequestDto = PrescriptionTransform.toAdmissionRequestDto(prescriptionFromDb2, prescriptionDto);
-      clinicalSupport.updateAdmissionRequest(admissionRequestDto);
+    var admissionRequestDto = PrescriptionTransform.toAdmissionRequestDto(prescriptionFromDb2, prescriptionDto);
+    clinicalSupport.updateAdmissionRequest(admissionRequestDto);
 
     return mapPrescriptionDto(prescriptionFromDb2);
   }
