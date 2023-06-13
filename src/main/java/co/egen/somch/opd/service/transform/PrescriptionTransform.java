@@ -464,6 +464,7 @@ public class PrescriptionTransform {
     return new AdmissionRequestDto()
 
       .setPatientName(prescriptionDto.getPatientName())
+      .setPatientId(prescriptionDto.getPatientId())
       .setPatientRegId(prescriptionDto.getPatientRegId())
       .setDob(prescriptionDto.getDob())
       .setGenderId(prescriptionDto.getGenderName())
