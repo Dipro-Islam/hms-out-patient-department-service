@@ -1446,9 +1446,11 @@
 				</textField>
 			</frame>
 			<frame>
-				<reportElement x="181" y="2" width="199" height="100" uuid="edd3ff50-62f4-4935-8889-8914425e2fd8"/>
+				<reportElement x="181" y="2" width="208" height="100" uuid="edd3ff50-62f4-4935-8889-8914425e2fd8">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<componentElement>
-					<reportElement positionType="Float" x="9" y="32" width="190" height="10" isRemoveLineWhenBlank="true" uuid="7fce2cea-32db-4701-8fd8-c7365bd656d9">
+					<reportElement positionType="Float" x="9" y="32" width="198" height="25" isRemoveLineWhenBlank="true" uuid="7fce2cea-32db-4701-8fd8-c7365bd656d9">
 						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
 						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 4_TH"/>
 						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 4_CH"/>
@@ -1456,16 +1458,20 @@
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<property name="com.jaspersoft.studio.components.autoresize.proportional" value="true"/>
+						<property name="com.jaspersoft.studio.components.autoresize.next" value="true"/>
 					</reportElement>
 					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
 						<datasetRun subDataset="medicines" uuid="130bf873-9ca6-4806-8c4c-d64efedf4543">
 							<dataSourceExpression><![CDATA[$P{medicinesList}]]></dataSourceExpression>
 						</datasetRun>
-						<jr:column width="15" uuid="315d0102-8368-4de0-b26c-7454bb506992">
+						<jr:column width="19" uuid="315d0102-8368-4de0-b26c-7454bb506992">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
-							<jr:detailCell style="Table 4_TD" height="10">
+							<jr:detailCell style="Table 4_TD" height="25">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
 								<textField>
-									<reportElement x="0" y="0" width="15" height="10" uuid="326ffb79-756c-45aa-b4a1-5f8d6ac751ab"/>
+									<reportElement stretchType="ContainerHeight" x="0" y="0" width="19" height="25" uuid="326ffb79-756c-45aa-b4a1-5f8d6ac751ab">
+										<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+									</reportElement>
 									<textElement textAlignment="Right" verticalAlignment="Top">
 										<font size="7" isBold="true"/>
 									</textElement>
@@ -1473,16 +1479,28 @@
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="175" uuid="ee66d55b-b283-4f53-8f7d-90800bc6f61e">
+						<jr:column width="179" uuid="ee66d55b-b283-4f53-8f7d-90800bc6f61e">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
-							<jr:detailCell style="Table 4_TD" height="10">
+							<jr:detailCell style="Table 4_TD" height="25">
 								<property name="com.jaspersoft.studio.unit.height" value="px"/>
-								<textField textAdjust="StretchHeight">
-									<reportElement x="0" y="0" width="175" height="10" uuid="ff479f37-1e1e-422c-8f70-39fa73f337c8"/>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="false">
+									<reportElement x="0" y="0" width="179" height="10" uuid="ff479f37-1e1e-422c-8f70-39fa73f337c8">
+										<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+									</reportElement>
 									<textElement verticalAlignment="Top" markup="html">
+										<font fontName="SansSerif" size="8" isBold="false"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{label}]]></textFieldExpression>
+								</textField>
+								<textField textAdjust="StretchHeight">
+									<reportElement positionType="Float" x="0" y="10" width="179" height="15" uuid="3a45e03f-04e4-4316-8349-356e9ffec008">
+										<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+										<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+									</reportElement>
+									<textElement verticalAlignment="Top">
 										<font fontName="Nikosh" size="8"/>
 									</textElement>
-									<textFieldExpression><![CDATA[$F{label}+ "<br><small>" +$F{text}+"</small>"]]></textFieldExpression>
+									<textFieldExpression><![CDATA[$F{text}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>

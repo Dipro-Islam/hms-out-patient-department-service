@@ -11,6 +11,7 @@ import co.egen.somch.opd.service.common.ReportResourceService;
 import co.egen.somch.opd.service.enums.ReportResourceEnum;
 import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
 import java.io.InputStream;
@@ -41,6 +42,22 @@ public class PrescriptionEyeSpectacleReportService {
         PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
                 .patientRegId(prescriptionDto.getPatientRegId())
                 .build());
+
+        if(Objects.isNull(prescriptionDto.getPrescriptionEyeDto())) {
+            return new byte[0];
+        }
+
+        if(StringUtils.isEmpty(prescriptionDto.getPrescriptionEyeDto().getRightSphDv())
+            && StringUtils.isEmpty(prescriptionDto.getPrescriptionEyeDto().getRightCylDv())
+            && StringUtils.isEmpty(prescriptionDto.getPrescriptionEyeDto().getRightAxisDv())
+            && StringUtils.isEmpty(prescriptionDto.getPrescriptionEyeDto().getRightVaDv())
+            && StringUtils.isEmpty(prescriptionDto.getPrescriptionEyeDto().getLeftSphDv())
+            && StringUtils.isEmpty(prescriptionDto.getPrescriptionEyeDto().getLeftCylDv())
+            && StringUtils.isEmpty(prescriptionDto.getPrescriptionEyeDto().getLeftAxisDv())
+            && StringUtils.isEmpty(prescriptionDto.getPrescriptionEyeDto().getLeftVaDv())) {
+
+            return new byte[0];
+        }
 
         EmployeeDto employeeDto = registrationSupport.getEmployeeById(prescriptionDto.getPrescribedById());
 
