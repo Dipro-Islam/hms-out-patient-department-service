@@ -396,15 +396,15 @@ public class PrescriptionReportUtil {
         medication = medication + prescriptionTreatmentDto.getPackTypeEnumValue() + " ";
       }
       if (Objects.nonNull(prescriptionTreatmentDto.getMedicineName())) {
-        medication = medication + prescriptionTreatmentDto.getMedicineName() + " ";
+        medication = medication +"<b>"+ prescriptionTreatmentDto.getMedicineName() + "</b>";
       }
       if (Objects.nonNull(prescriptionTreatmentDto.getGenericName())) {
-        medication = medication + "(" + prescriptionTreatmentDto.getGenericName() + ") ";
+        medication = medication + " (" + prescriptionTreatmentDto.getGenericName() + ")";
       }
       if (Objects.nonNull(prescriptionTreatmentDto.getRouteName())) {
-        medication = medication + "[" + prescriptionTreatmentDto.getRouteName() + "] ";
+        medication = medication + " [" + prescriptionTreatmentDto.getRouteName() + "]";
       }
-      return medication;
+      return medication.trim();
     }
 
     public static String getDozeText(PrescriptionTreatmentDto prescriptionTreatmentDto) {
