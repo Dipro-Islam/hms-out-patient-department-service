@@ -427,6 +427,9 @@ public class PrescriptionReportUtil {
       if (Objects.nonNull(prescriptionTreatmentDto.getInstructionName())) {
         dose = dose + " " + prescriptionTreatmentDto.getInstructionName();
       }
+      if (StringUtils.isNotEmpty(prescriptionTreatmentDto.getMedicineNote())) {
+        dose = dose + " " + prescriptionTreatmentDto.getMedicineNote();
+      }
       return dose;
     }
 
