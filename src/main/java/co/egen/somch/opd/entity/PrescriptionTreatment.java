@@ -22,7 +22,7 @@ public class PrescriptionTreatment extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-  private Integer serial;
+  private Double treatmentSerial;
 
   @Column(name = "medication_type_key")
   @Enumerated(EnumType.STRING)

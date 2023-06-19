@@ -85,7 +85,7 @@ public class PrescriptionTreatmentService {
     return complaintQuery.from(qPrescriptionTreatment)
       .where(qPrescriptionTreatment.enabled.eq(true)
         .and(qPrescriptionTreatment.prescriptionId.eq(prescriptionId)))
-      .orderBy(qPrescriptionTreatment.serial.asc())
+      .orderBy(qPrescriptionTreatment.treatmentSerial.asc())
       .fetch();
   }
 }
