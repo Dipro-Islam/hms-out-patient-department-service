@@ -24,6 +24,7 @@ public class PrescriptionTreatmentTransform {
 
     PrescriptionTreatmentDto prescriptionTreatmentDto = PrescriptionTreatmentDto.builder()
             .id(prescriptionTreatment.getId())
+            .serial(prescriptionTreatment.getSerial())
             .medicationTypeKey(prescriptionTreatment.getMedicationTypeKey())
             .multiMedicationRefId(prescriptionTreatment.getMultiMedicationRefId())
             .multiDoseRefId(prescriptionTreatment.getMultiDoseRefId())
@@ -77,6 +78,7 @@ public class PrescriptionTreatmentTransform {
 
     PrescriptionTreatment prescriptionTreatment = PrescriptionTreatment.builder()
             .id(prescriptionTreatmentDto.getId())
+            .serial(prescriptionTreatmentDto.getSerial())
             .medicationTypeKey(prescriptionTreatmentDto.getMedicationTypeKey())
             .multiMedicationRefId(prescriptionTreatmentDto.getMultiMedicationRefId())
             .multiDoseRefId(prescriptionTreatmentDto.getMultiDoseRefId())

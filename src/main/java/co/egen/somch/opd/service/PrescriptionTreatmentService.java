@@ -28,64 +28,64 @@ import static co.egen.somch.opd.service.transform.PrescriptionTreatmentTransform
 @AllArgsConstructor
 public class PrescriptionTreatmentService {
 
-    private final EntityValidationService entityValidationService;
-    private final EntityManager entityManager;
-    private final PrescriptionTreatmentRepository prescriptionTreatmentRepository;
-    private final CurrentEmployeeProvider currentEmployeeProvider;
+  private final EntityValidationService entityValidationService;
+  private final EntityManager entityManager;
+  private final PrescriptionTreatmentRepository prescriptionTreatmentRepository;
+  private final CurrentEmployeeProvider currentEmployeeProvider;
 
-    public void savePrescriptionTreatment(Prescription prescription, List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList) {
-        for (PrescriptionTreatmentDto prescriptionTreatmentDto : prescriptionTreatmentDtoList) {
-            prescriptionTreatmentDto.setGivenTotalMedicine(0.0);
-            prescriptionTreatmentDto.setReplaceMedicineId(null);
-            prescriptionTreatmentDto.setReplaceMedicineName(null);
-            prescriptionTreatmentDto.setGivenTotalMedicineForReplace(0.0);
+  public void savePrescriptionTreatment(Prescription prescription, List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList) {
+    for (PrescriptionTreatmentDto prescriptionTreatmentDto : prescriptionTreatmentDtoList) {
+      prescriptionTreatmentDto.setGivenTotalMedicine(0.0);
+      prescriptionTreatmentDto.setReplaceMedicineId(null);
+      prescriptionTreatmentDto.setReplaceMedicineName(null);
+      prescriptionTreatmentDto.setGivenTotalMedicineForReplace(0.0);
             /*if (prescriptionTreatmentDto.getMedicationTypeKey().equals(SINGLE_MEDICATION_SINGLE_DOSE)) {
             } else if (prescriptionTreatmentDtoList.equals(MULTI_MEDICATION_SINGLE_DOSE)) {
             } else if (prescriptionTreatmentDtoList.equals(SINGLE_MEDICATION_MULTI_DOSE)) {
             }*/
-        }
-        var prescriptionTreatmentList = PrescriptionTreatmentTransform
-                .toPrescriptionTreatmentList(prescription,prescriptionTreatmentDtoList);
-        prescriptionTreatmentRepository.saveAll(prescriptionTreatmentList);
     }
+    var prescriptionTreatmentList = PrescriptionTreatmentTransform
+      .toPrescriptionTreatmentList(prescription, prescriptionTreatmentDtoList);
+    prescriptionTreatmentRepository.saveAll(prescriptionTreatmentList);
+  }
 
-    public Page<PrescriptionTreatmentDto> search(PrescriptionTreatmentSearchDto prescriptionTreatmentSearchDto) {
+  public Page<PrescriptionTreatmentDto> search(PrescriptionTreatmentSearchDto prescriptionTreatmentSearchDto) {
 
-        //todo use this in search
-        //currentEmployeeProvider.getCurrentEmployee().getId();
+    //todo use this in search
+    //currentEmployeeProvider.getCurrentEmployee().getId();
 
-        final QPrescriptionTreatment qPrescriptionTreatment = QPrescriptionTreatment.prescriptionTreatment;
-        final JPAQuery<PrescriptionTreatment> query = new JPAQuery<>(entityManager);
-        Pageable pageable = PageRequest.of(prescriptionTreatmentSearchDto.getPage(), prescriptionTreatmentSearchDto.getSize(),
-                Sort.by("createdDate").descending());
+    final QPrescriptionTreatment qPrescriptionTreatment = QPrescriptionTreatment.prescriptionTreatment;
+    final JPAQuery<PrescriptionTreatment> query = new JPAQuery<>(entityManager);
+    Pageable pageable = PageRequest.of(prescriptionTreatmentSearchDto.getPage(), prescriptionTreatmentSearchDto.getSize());
 
-        var prescriptionTreatmentList = query.from(qPrescriptionTreatment)
-                .where(PrescriptionTreatmentPredicate.getPredicate(prescriptionTreatmentSearchDto))
-                .limit(pageable.getPageSize())
-                .offset(pageable.getOffset())
-                .orderBy(qPrescriptionTreatment.createdDate.desc())
-                .fetch();
+    var prescriptionTreatmentList = query.from(qPrescriptionTreatment)
+      .where(PrescriptionTreatmentPredicate.getPredicate(prescriptionTreatmentSearchDto))
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset())
+      .orderBy(qPrescriptionTreatment.createdDate.desc())
+      .fetch();
 
-        List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList =
-                toPrescriptionTreatmentDtoList(prescriptionTreatmentList);
+    List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList =
+      toPrescriptionTreatmentDtoList(prescriptionTreatmentList);
 
-        return new PageImpl<>(prescriptionTreatmentDtoList, pageable, query.fetchCount());
+    return new PageImpl<>(prescriptionTreatmentDtoList, pageable, query.fetchCount());
+  }
+
+  public List<PrescriptionTreatmentDto> prescriptionTreatmentDtoListByPrescriptionId(String prescriptionId) {
+    List<PrescriptionTreatment> prescriptionTreatmentList = getPrescriptionTreatmentList(prescriptionId);
+    if (!CollectionUtils.isEmpty(prescriptionTreatmentList)) {
+      return toPrescriptionTreatmentDtoList(prescriptionTreatmentList);
     }
+    return Collections.EMPTY_LIST;
+  }
 
-    public List<PrescriptionTreatmentDto> prescriptionTreatmentDtoListByPrescriptionId(String prescriptionId) {
-        List<PrescriptionTreatment> prescriptionTreatmentList = getPrescriptionTreatmentList(prescriptionId);
-        if (!CollectionUtils.isEmpty(prescriptionTreatmentList)) {
-            return toPrescriptionTreatmentDtoList(prescriptionTreatmentList);
-        }
-        return Collections.EMPTY_LIST;
-    }
-
-    private List<PrescriptionTreatment> getPrescriptionTreatmentList(String prescriptionId) {
-        final QPrescriptionTreatment ptt = QPrescriptionTreatment.prescriptionTreatment;
-        final JPAQuery<PrescriptionTreatment> complaintQuery = new JPAQuery<>(entityManager);
-        return complaintQuery.from(ptt)
-                .where(ptt.enabled.eq(true)
-                        .and(ptt.prescriptionId.eq(prescriptionId)))
-                .fetch();
-    }
+  private List<PrescriptionTreatment> getPrescriptionTreatmentList(String prescriptionId) {
+    final QPrescriptionTreatment qPrescriptionTreatment = QPrescriptionTreatment.prescriptionTreatment;
+    final JPAQuery<PrescriptionTreatment> complaintQuery = new JPAQuery<>(entityManager);
+    return complaintQuery.from(qPrescriptionTreatment)
+      .where(qPrescriptionTreatment.enabled.eq(true)
+        .and(qPrescriptionTreatment.prescriptionId.eq(prescriptionId)))
+      .orderBy(qPrescriptionTreatment.serial.asc())
+      .fetch();
+  }
 }
