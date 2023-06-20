@@ -3258,7 +3258,7 @@
 										<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
 										<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 									</reportElement>
-									<textElement verticalAlignment="Top">
+									<textElement verticalAlignment="Top" markup="html">
 										<font fontName="Nikosh" size="8"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$F{text}]]></textFieldExpression>
