@@ -60,6 +60,7 @@ public class PrescriptionService {
   private final PrescriptionVitalService prescriptionVitalService;
   private final PrescriptionAllergyService prescriptionAllergyService;
   private final PrescriptionChiefComplaintService prescriptionChiefComplaintService;
+  private final PrescriptionMedicalHistoryService prescriptionMedicalHistoryService;
   private final PrescriptionChronicDiseaseService prescriptionChronicDiseaseService;
   private final PrescriptionDiagnosisService prescriptionDiagnosisService;
   private final PrescriptionInvestigationService prescriptionInvestigationService;
@@ -113,6 +114,7 @@ public class PrescriptionService {
   private void savePrescriptionComposition(Prescription prescription, PrescriptionDto prescriptionDto) {
     prescriptionVitalService.savePrescriptionVital(prescription, prescriptionDto.getPrescriptionVitalDtoList());
     prescriptionChiefComplaintService.savePrescriptionChiefComplaint(prescription, prescriptionDto.getPrescriptionChiefComplaintDtoList());
+    prescriptionMedicalHistoryService.savePrescriptionMedicalHistory(prescription, prescriptionDto.getPrescriptionMedicalHistoryDtoList());
     prescriptionPastHistoryService.savePrescriptionPastHistory(prescription, prescriptionDto.getPrescriptionPastHistoryDtoList());
     prescriptionAdviceService.savePrescriptionAdvice(prescription, prescriptionDto.getPrescriptionAdviceDtoList());
     prescriptionAllergyService.savePrescriptionAllergy(prescription, prescriptionDto.getPrescriptionAllergyDtoList());
@@ -164,6 +166,7 @@ public class PrescriptionService {
     prescriptionAdviceService.updatePrescriptionAdviceByPrescriptionId(prescription, prescriptionDto.getPrescriptionAdviceDtoList());
     prescriptionVitalService.updatePrescriptionVitalByPrescriptionId(prescription, prescriptionDto.getPrescriptionVitalDtoList());
     prescriptionChiefComplaintService.updatePrescriptionChiefComplaintByPrescriptionId(prescription, prescriptionDto.getPrescriptionChiefComplaintDtoList());
+    prescriptionMedicalHistoryService.updatePrescriptionMedicalHistoryByPrescriptionId(prescription, prescriptionDto.getPrescriptionMedicalHistoryDtoList());
     prescriptionPastHistoryService.updatePrescriptionPastHistoryByPrescriptionId(prescription, prescriptionDto.getPrescriptionPastHistoryDtoList());
     prescriptionAllergyService.updatePrescriptionAllergyByPrescriptionId(prescription, prescriptionDto.getPrescriptionAllergyDtoList());
     prescriptionDiagnosisService.updatePrescriptionDiagnosisByPrescriptionId(prescription, prescriptionDto.getPrescriptionDiagnosisDtoList());
@@ -269,6 +272,7 @@ public class PrescriptionService {
     prescriptionDto.setPrescriptionVitalDtoList(prescriptionVitalService.prescriptionVitalDtoListByPrescriptionId(prescriptionId));
     prescriptionDto.setPrescriptionAllergyDtoList(prescriptionAllergyService.prescriptionAllergyDtoListByPrescriptionId(prescriptionId));
     prescriptionDto.setPrescriptionChiefComplaintDtoList(prescriptionChiefComplaintService.prescriptionChiefComplaintDtoListByPrescriptionId(prescriptionId));
+    prescriptionDto.setPrescriptionMedicalHistoryDtoList(prescriptionMedicalHistoryService.prescriptionMedicalHistoryListByPrescriptionId(prescriptionId));
     prescriptionDto.setPrescriptionChronicDiseaseDtoList(prescriptionChronicDiseaseService.prescriptionChronicDiseaseDtoListByPrescriptionId(prescriptionId));
     prescriptionDto.setPrescriptionDiagnosisDtoList(prescriptionDiagnosisService.prescriptionDiagnosisDtoListByPrescriptionId(prescriptionId));
     prescriptionDto.setPrescriptionInvestigationDtoList(prescriptionInvestigationService.prescriptionInvestigationDtoListByPrescriptionId(prescriptionId));
