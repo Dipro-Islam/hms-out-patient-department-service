@@ -15,10 +15,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 
 import java.text.DecimalFormat;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.AgeUtil.AGE_SHORT_FORMATTER;
@@ -295,57 +292,83 @@ public class PrescriptionReportUtil {
 
     public static List<PrescriptionLabelReportDto> putMedicineListValue(PrescriptionDto prescriptionDto) {
 
-      List<PrescriptionLabelReportDto> reportDtoList = new ArrayList<>();
-
-      List<PrescriptionTreatmentDto> treatmentDtoList = prescriptionDto.getPrescriptionTreatmentDtoList();
-
-      List<PrescriptionTreatmentDto> singleMedicineSingleDozeList = treatmentDtoList.stream()
-          .filter(itm-> itm.getMedicationTypeKey().equals(MedicationType.SINGLE_MEDICATION_SINGLE_DOSE))
+      List<PrescriptionTreatmentDto> treatmentDtoList = prescriptionDto.getPrescriptionTreatmentDtoList().stream()
+          .sorted(Comparator.comparing(PrescriptionTreatmentDto::getTreatmentSerial))
           .collect(Collectors.toList());
 
-      List<PrescriptionLabelReportDto> singleMedicineSingleDozeReportDtoList = singleMedicineSingleDozeList.stream()
-          .map(itm-> PrescriptionLabelReportDto.builder()
-              .label(getMedicationText(itm))
-              .text(getDozeText(itm))
-              .build()).collect(Collectors.toList());
-
-      reportDtoList.addAll(singleMedicineSingleDozeReportDtoList);
-
-      List<PrescriptionTreatmentDto> singleMedicineMultiDozeList = treatmentDtoList.stream()
-          .filter(itm-> itm.getMedicationTypeKey().equals(MedicationType.SINGLE_MEDICATION_MULTI_DOSE))
+      List<MedicationType> medicationTypeList = treatmentDtoList.stream()
+          .map(itm-> itm.getMedicationTypeKey())
+          .distinct()
           .collect(Collectors.toList());
 
-      Map<String, List<PrescriptionTreatmentDto>> singleMedicineMultiDozeListMap = singleMedicineMultiDozeList.stream()
-          .collect(Collectors.groupingBy(PrescriptionTreatmentDto::getMedicineId));
-
-      List<PrescriptionLabelReportDto> singleMedicineMultiDozeReportDtoList = singleMedicineMultiDozeListMap.entrySet().stream()
-          .map(itm-> {
-            var firstDto = itm.getValue().stream().findFirst().orElseThrow();
-            return PrescriptionLabelReportDto.builder()
-                .label(getMedicationText(firstDto))
-                .text(itm.getValue().stream().map(doze-> getDozeText(doze)).distinct().collect(Collectors.joining("<br>")))
-                .build();
-          }).collect(Collectors.toList());
-
-      reportDtoList.addAll(singleMedicineMultiDozeReportDtoList);
-
-      List<PrescriptionTreatmentDto> multiMedicineSingleDozeList = treatmentDtoList.stream()
-          .filter(itm-> itm.getMedicationTypeKey().equals(MedicationType.MULTI_MEDICATION_SINGLE_DOSE))
+      return medicationTypeList.stream()
+          .map(itm-> getMedicationTypeWisePrescriptionLabelReportDto(treatmentDtoList, itm))
+          .flatMap(x-> x.stream())
           .collect(Collectors.toList());
+    }
 
-      Map<String, List<PrescriptionTreatmentDto>> multiMedicineSingleDozeListMap = multiMedicineSingleDozeList.stream()
-          .collect(Collectors.groupingBy(PrescriptionTreatmentDto::getMultiMedicationRefId));
+    public static List<PrescriptionLabelReportDto> getMedicationTypeWisePrescriptionLabelReportDto
+        (List<PrescriptionTreatmentDto> treatmentDtoList, MedicationType medicationType) {
 
-      List<PrescriptionLabelReportDto> multiMedicineSingleDozeReportDtoList = multiMedicineSingleDozeListMap.entrySet().stream()
-          .map(itm-> PrescriptionLabelReportDto.builder()
-              .label(itm.getValue().stream().map(doze-> getMedicationText(doze)).collect(Collectors.joining("+")))
-              .text(itm.getValue().stream().map(doze-> getDozeText(doze)).distinct().collect(Collectors.joining("<br>")))
-              .build()).collect(Collectors.toList());
+      List<PrescriptionLabelReportDto> prescriptionLabelReportDtoList;
 
-      reportDtoList.addAll(multiMedicineSingleDozeReportDtoList);
+      switch (medicationType) {
 
+        case SINGLE_MEDICATION_SINGLE_DOSE: {
 
-      return reportDtoList;
+          List<PrescriptionTreatmentDto> singleMedicineSingleDozeList = treatmentDtoList.stream()
+              .filter(itm-> itm.getMedicationTypeKey().equals(MedicationType.SINGLE_MEDICATION_SINGLE_DOSE))
+              .collect(Collectors.toList());
+
+          prescriptionLabelReportDtoList = singleMedicineSingleDozeList.stream()
+              .map(itm-> PrescriptionLabelReportDto.builder()
+                  .label(getMedicationText(itm))
+                  .text(getDozeText(itm))
+                  .build()).collect(Collectors.toList());
+          break;
+        }
+
+        case SINGLE_MEDICATION_MULTI_DOSE: {
+
+          List<PrescriptionTreatmentDto> singleMedicineMultiDozeList = treatmentDtoList.stream()
+              .filter(itm-> itm.getMedicationTypeKey().equals(MedicationType.SINGLE_MEDICATION_MULTI_DOSE))
+              .collect(Collectors.toList());
+
+          Map<String, List<PrescriptionTreatmentDto>> singleMedicineMultiDozeListMap = singleMedicineMultiDozeList.stream()
+              .collect(Collectors.groupingBy(PrescriptionTreatmentDto::getMedicineId));
+
+          prescriptionLabelReportDtoList = singleMedicineMultiDozeListMap.entrySet().stream()
+              .map(itm-> {
+                var firstDto = itm.getValue().stream().findFirst().orElseThrow();
+                return PrescriptionLabelReportDto.builder()
+                    .label(getMedicationText(firstDto))
+                    .text(itm.getValue().stream().map(doze-> getDozeText(doze)).distinct().collect(Collectors.joining("<br>")))
+                    .build();
+              }).collect(Collectors.toList());
+          break;
+        }
+
+        case MULTI_MEDICATION_SINGLE_DOSE: {
+
+          List<PrescriptionTreatmentDto> multiMedicineSingleDozeList = treatmentDtoList.stream()
+              .filter(itm-> itm.getMedicationTypeKey().equals(MedicationType.MULTI_MEDICATION_SINGLE_DOSE))
+              .collect(Collectors.toList());
+
+          Map<String, List<PrescriptionTreatmentDto>> multiMedicineSingleDozeListMap = multiMedicineSingleDozeList.stream()
+              .collect(Collectors.groupingBy(PrescriptionTreatmentDto::getMultiMedicationRefId));
+
+          prescriptionLabelReportDtoList = multiMedicineSingleDozeListMap.entrySet().stream()
+              .map(itm-> PrescriptionLabelReportDto.builder()
+                  .label(itm.getValue().stream().map(doze-> getMedicationText(doze)).collect(Collectors.joining("+")))
+                  .text(itm.getValue().stream().map(doze-> getDozeText(doze)).distinct().collect(Collectors.joining("<br>")))
+                  .build()).collect(Collectors.toList());
+          break;
+        }
+        default:
+          prescriptionLabelReportDtoList = new ArrayList<>();
+          break;
+      }
+      return prescriptionLabelReportDtoList;
     }
 
     public static String getMedicationText(PrescriptionTreatmentDto prescriptionTreatmentDto) {
