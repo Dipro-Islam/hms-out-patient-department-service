@@ -63,6 +63,9 @@ public class PrescriptionTransform {
       .personalHistory(prescription.getPersonalHistory())
       .travelHistory(prescription.getTravelHistory())
       .note(prescription.getNote())
+      .generalExamination(prescription.getGeneralExamination())
+      .localExamination(prescription.getLocalExamination())
+      .systemicExamination(prescription.getSystemicExamination())
       .prescriptionTypeKey(prescription.getPrescriptionTypeKey())
       .prescriptionTypeValue(prescription.getPrescriptionTypeValue())
       .manualPrescriptionDate(prescription.getManualPrescriptionDate())
@@ -141,6 +144,10 @@ public class PrescriptionTransform {
       .travelHistory(prescription.getTravelHistory())
       .note(prescription.getNote())
 
+      .generalExamination(prescription.getGeneralExamination())
+      .localExamination(prescription.getLocalExamination())
+      .systemicExamination(prescription.getSystemicExamination())
+
       .prescriptionTypeKey(prescription.getPrescriptionTypeKey())
       .prescriptionTypeValue(prescription.getPrescriptionTypeValue())
       .manualPrescriptionDate(prescription.getManualPrescriptionDate())
@@ -216,6 +223,10 @@ public class PrescriptionTransform {
       .personalHistory(prescription.getPersonalHistory())
       .travelHistory(prescription.getTravelHistory())
       .note(prescription.getNote())
+
+      .generalExamination(prescription.getGeneralExamination())
+      .localExamination(prescription.getLocalExamination())
+      .systemicExamination(prescription.getSystemicExamination())
 
       .prescriptionTypeKey(prescription.getPrescriptionTypeKey())
       .prescriptionTypeValue(prescription.getPrescriptionTypeValue())
@@ -294,6 +305,10 @@ public class PrescriptionTransform {
       .travelHistory(prescription.getTravelHistory())
       .note(prescription.getNote())
 
+      .generalExamination(prescription.getGeneralExamination())
+      .localExamination(prescription.getLocalExamination())
+      .systemicExamination(prescription.getSystemicExamination())
+
       .prescriptionTypeKey(prescription.getPrescriptionTypeKey())
       .prescriptionTypeValue(prescription.getPrescriptionTypeValue())
       .manualPrescriptionDate(prescription.getManualPrescriptionDate())
@@ -362,6 +377,10 @@ public class PrescriptionTransform {
       .travelHistory(prescriptionDto.getTravelHistory())
       .note(prescriptionDto.getNote())
 
+      .generalExamination(prescriptionDto.getGeneralExamination())
+      .localExamination(prescriptionDto.getLocalExamination())
+      .systemicExamination(prescriptionDto.getSystemicExamination())
+
       .prescriptionTypeKey(prescriptionDto.getPrescriptionTypeKey())
       .prescriptionTypeValue(prescriptionDto.getPrescriptionTypeValue())
       .manualPrescriptionDate(prescriptionDto.getManualPrescriptionDate())
@@ -411,6 +430,9 @@ public class PrescriptionTransform {
     prescription.setPersonalHistory(prescriptionDto.getPersonalHistory());
     prescription.setTravelHistory(prescriptionDto.getTravelHistory());
     prescription.setNote(prescriptionDto.getNote());
+    prescription.setGeneralExamination(prescriptionDto.getGeneralExamination());
+    prescription.setLocalExamination(prescriptionDto.getLocalExamination());
+    prescription.setSystemicExamination(prescriptionDto.getSystemicExamination());
     prescription.setClinicalId(prescriptionDto.getClinicalId());
     prescription.setClinicalName(prescriptionDto.getClinicalName());
     prescription.setMedicoLegalId(prescriptionDto.getMedicoLegalId());

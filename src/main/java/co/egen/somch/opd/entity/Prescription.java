@@ -186,6 +186,15 @@ public class Prescription extends Auditable {
   @Type(type = "org.hibernate.type.TextType")
   private String travelHistory;
 
+  @Column(name = "general_examination")
+  private String generalExamination;
+
+  @Column(name = "local_examination")
+  private String localExamination;
+
+  @Column(name = "systemic_examination")
+  private String systemicExamination;
+
   @Column(name = "note")
   @Lob
   @Type(type = "org.hibernate.type.TextType")
