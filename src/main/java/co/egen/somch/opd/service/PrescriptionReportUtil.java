@@ -323,7 +323,7 @@ public class PrescriptionReportUtil {
             var firstDto = itm.getValue().stream().findFirst().orElseThrow();
             return PrescriptionLabelReportDto.builder()
                 .label(getMedicationText(firstDto))
-                .text(itm.getValue().stream().map(doze-> getDozeText(doze)).collect(Collectors.joining("<br>")))
+                .text(itm.getValue().stream().map(doze-> getDozeText(doze)).distinct().collect(Collectors.joining("<br>")))
                 .build();
           }).collect(Collectors.toList());
 
@@ -339,55 +339,13 @@ public class PrescriptionReportUtil {
       List<PrescriptionLabelReportDto> multiMedicineSingleDozeReportDtoList = multiMedicineSingleDozeListMap.entrySet().stream()
           .map(itm-> PrescriptionLabelReportDto.builder()
               .label(itm.getValue().stream().map(doze-> getMedicationText(doze)).collect(Collectors.joining("+")))
-              .text(itm.getValue().stream().map(doze-> getDozeText(doze)).collect(Collectors.joining("<br>")))
+              .text(itm.getValue().stream().map(doze-> getDozeText(doze)).distinct().collect(Collectors.joining("<br>")))
               .build()).collect(Collectors.toList());
 
       reportDtoList.addAll(multiMedicineSingleDozeReportDtoList);
 
 
       return reportDtoList;
-
-
-//        return prescriptionDto.getPrescriptionTreatmentDtoList().stream().map(
-//                prescriptionTreatmentDto -> {
-//                    PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
-//                    String medication = "";
-//                    if (Objects.nonNull(prescriptionTreatmentDto.getPackTypeEnumValue())) {
-//                        medication = medication + prescriptionTreatmentDto.getPackTypeEnumValue() + " ";
-//                    }
-//                    if (Objects.nonNull(prescriptionTreatmentDto.getMedicineName())) {
-//                        medication = medication + prescriptionTreatmentDto.getMedicineName() + " ";
-//                    }
-//                    if (Objects.nonNull(prescriptionTreatmentDto.getGenericName())) {
-//                        medication = medication + "(" + prescriptionTreatmentDto.getGenericName() + ") ";
-//                    }
-//                    if (Objects.nonNull(prescriptionTreatmentDto.getRouteName())) {
-//                        medication = medication + "[" + prescriptionTreatmentDto.getRouteName() + "] ";
-//                    }
-//                    prescriptionLabelReportDto.setLabel(medication);
-//
-//                    String dose = "";
-//                    if (Objects.nonNull(prescriptionTreatmentDto.getDoseName())) {
-//                        dose = dose + prescriptionTreatmentDto.getDoseName() + " ";
-//                    }
-//                    if (Objects.nonNull(prescriptionTreatmentDto.getDuration())) {
-//                        dose = dose + "[" + prescriptionTreatmentDto.getDuration() + " ";
-//                    }
-//                    if (Objects.nonNull(prescriptionTreatmentDto.getDurationUnitName())) {
-//                        dose = dose + prescriptionTreatmentDto.getDurationUnitName() + "] ";
-//                    }
-//                    if (Objects.nonNull(prescriptionTreatmentDto.getTotalMedicine())) {
-//                        dose = dose + "Qty " + prescriptionTreatmentDto.getTotalMedicine().intValue();
-//                    }
-//                    if (Objects.nonNull(prescriptionTreatmentDto.getContinueIndicator()) && prescriptionTreatmentDto.getContinueIndicator()) {
-//                        dose = dose + " Continue";
-//                    }
-//                    if (Objects.nonNull(prescriptionTreatmentDto.getInstructionName())) {
-//                        dose = dose + " " + prescriptionTreatmentDto.getInstructionName();
-//                    }
-//                    prescriptionLabelReportDto.setText(dose);
-//                    return prescriptionLabelReportDto;
-//                }).collect(Collectors.toList());
     }
 
     public static String getMedicationText(PrescriptionTreatmentDto prescriptionTreatmentDto) {
@@ -398,9 +356,9 @@ public class PrescriptionReportUtil {
       if (Objects.nonNull(prescriptionTreatmentDto.getMedicineName())) {
         medication = medication +"<b>"+ prescriptionTreatmentDto.getMedicineName() + "</b>";
       }
-      if (Objects.nonNull(prescriptionTreatmentDto.getGenericName())) {
-        medication = medication + " (" + prescriptionTreatmentDto.getGenericName() + ")";
-      }
+//      if (Objects.nonNull(prescriptionTreatmentDto.getGenericName())) {
+//        medication = medication + " (" + prescriptionTreatmentDto.getGenericName() + ")";
+//      }
       if (Objects.nonNull(prescriptionTreatmentDto.getRouteName())) {
         medication = medication + " [" + prescriptionTreatmentDto.getRouteName() + "]";
       }
@@ -430,7 +388,7 @@ public class PrescriptionReportUtil {
       if (StringUtils.isNotEmpty(prescriptionTreatmentDto.getMedicineNote())) {
         dose = dose + " " + prescriptionTreatmentDto.getMedicineNote();
       }
-      return dose;
+      return dose.trim();
     }
 
     public static Map<String, String> getVitalFormattedText(PrescriptionVitalDto vitalOpt) {
