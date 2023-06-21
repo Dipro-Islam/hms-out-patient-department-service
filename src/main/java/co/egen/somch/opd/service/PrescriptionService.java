@@ -6,6 +6,7 @@ import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
+import co.egen.somch.common.utill.ObjectUtil;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTherapySearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionWithTreatmentSearchDto;
@@ -84,31 +85,32 @@ public class PrescriptionService {
     prescriptionDto.setPrescriptionDate(LocalDateTime.now());
     prescriptionDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
     prescriptionDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
-    prescriptionDto.setAppointmentId(prescriptionDto.getAppointmentDto().getId());
     if (prescriptionDto.getPoliceCaseFlag()) {
       prescriptionDto.setPoliceCaseNcId(generateNcId(POLICE_CASE_PREFIX));
     }
+
     Prescription prescriptionFromDb = prescriptionRepository.save(mapPrescription(prescriptionDto));
 
     savePrescriptionComposition(prescriptionFromDb, prescriptionDto);
 
     this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionFromDb, prescriptionDto);
 
-    // todo if prescriptionTreatment is empty then ...
     var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb, prescriptionDto);
     pharmacySupport.saveMedicineDelivery(medicineDeliveryDto);
 
     if (!StringUtils.isEmpty(prescriptionDto.getAdmissionRequestDepartmentId())) {
       var admissionRequestDto = PrescriptionTransform.toAdmissionRequestDto(prescriptionFromDb, prescriptionDto);
-
       if (prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.EMERGENCY_GENERAL)) {
         admissionRequestDto.setFormEmergencyDepartmentFlag(true);
       }
       clinicalSupport.saveAdmissionRequest(admissionRequestDto);
     }
 
-    var appointment = appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
+    if(Objects.nonNull(prescriptionDto.getAppointmentDto()) && StringUtils.isNotBlank(prescriptionDto.getAppointmentDto().getId())){
+      var appointment = appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentDto().getId(), AppointmentStatus.Prescribed);
+    }
     return mapPrescriptionDto(prescriptionFromDb);
+
   }
 
   private void savePrescriptionComposition(Prescription prescription, PrescriptionDto prescriptionDto) {

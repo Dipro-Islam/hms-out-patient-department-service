@@ -29,16 +29,16 @@ public class PrescriptionController extends BadRequestHandler {
 
   @PostMapping()
   public ResponseEntity<ApiResponse<PrescriptionDto>> save(
-          @Valid @RequestBody PrescriptionDto prescriptionDto) {
-      return responseFactory.saveResponse("prescription save success",
-              prescriptionService.savePrescription(prescriptionDto));
+    @Valid @RequestBody PrescriptionDto prescriptionDto) {
+    return responseFactory.saveResponse("prescription save success",
+      prescriptionService.savePrescription(prescriptionDto));
   }
 
   @PutMapping("/update")
   public ResponseEntity<ApiResponse<PrescriptionDto>> update(
-          @Valid @RequestBody PrescriptionDto prescriptionDto) {
-      return responseFactory.updateResponse("Successfully Updated",
-              prescriptionService.updatePrescription(prescriptionDto));
+    @Valid @RequestBody PrescriptionDto prescriptionDto) {
+    return responseFactory.updateResponse("Successfully Updated",
+      prescriptionService.updatePrescription(prescriptionDto));
   }
 
   @DeleteMapping()
@@ -54,10 +54,11 @@ public class PrescriptionController extends BadRequestHandler {
       return responseFactory.errorResponse("Error");
     }
   }
+
   // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescription(
-          @RequestBody PrescriptionSearchDto searchDto) {
+    @RequestBody PrescriptionSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(prescriptionService.searchPrescriptionPage(searchDto));
@@ -84,10 +85,11 @@ public class PrescriptionController extends BadRequestHandler {
   public ResponseEntity<ApiResponse<PrescriptionDto>> getOnePrescriptionByPatient(@RequestBody PrescriptionSearchDto searchDto) {
     return responseFactory.getResponse(prescriptionService.getOnePrescriptionByPatient(searchDto));
   }
+
   // ###use_pagination
   @PostMapping("/search-with-eye")
   public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionEye(
-          @RequestBody PrescriptionSearchDto searchDto) {
+    @RequestBody PrescriptionSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(prescriptionService.searchPrescriptionEyePage(searchDto));
@@ -99,10 +101,11 @@ public class PrescriptionController extends BadRequestHandler {
       return responseFactory.errorResponse("Error");
     }
   }
+
   // ###use_pagination
   @PostMapping("/search-with-dental-clinical-finding")
   public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionDentalClinicalFinding(
-          @RequestBody PrescriptionSearchDto searchDto) {
+    @RequestBody PrescriptionSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(prescriptionService.searchPrescriptionDentalClinicalFindingPage(searchDto));
@@ -115,10 +118,11 @@ public class PrescriptionController extends BadRequestHandler {
       return responseFactory.errorResponse("Error");
     }
   }
+
   // ###use_pagination
   @PostMapping("/search-with-dental-treatment-plan")
   public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> searchPrescriptionDentalTreatmentPlan(
-          @RequestBody PrescriptionSearchDto searchDto) {
+    @RequestBody PrescriptionSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(prescriptionService.searchPrescriptionDentalTreatmentPlanPage(searchDto));
@@ -133,7 +137,7 @@ public class PrescriptionController extends BadRequestHandler {
 
   @PostMapping("/search-with-prescription-treatment")
   public ResponseEntity<ApiResponse<Page<PrescriptionDto>>> prescriptionWithTreatment(
-          @RequestBody PrescriptionWithTreatmentSearchDto prescriptionWithTreatmentSearchDto) {
+    @RequestBody PrescriptionWithTreatmentSearchDto prescriptionWithTreatmentSearchDto) {
 
     if (Objects.nonNull(prescriptionWithTreatmentSearchDto.getPage())) {
       return responseFactory.getResponse(prescriptionService.searchPrescriptionTreatmentPage(prescriptionWithTreatmentSearchDto));

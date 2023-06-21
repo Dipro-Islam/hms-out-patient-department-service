@@ -37,6 +37,8 @@ public class PrescriptionInvestigationTransform {
       .investigationFindingNote(investigationDto.getInvestigationFindingNote())
       .reportDeliveryStatus(investigationDto.getReportDeliveryStatus())
       .reportId(investigationDto.getReportId())
+      .onBehalfOfDoctorId(investigationDto.getOnBehalfOfDoctorId())
+      .onBehalfOfDoctorName(investigationDto.getOnBehalfOfDoctorName())
       .build();
     if (Objects.nonNull(investigationDto.getEnabled()) && investigationDto.getEnabled() == false) {
       prescriptionInvestigation.setEnabled(false);
@@ -74,6 +76,8 @@ public class PrescriptionInvestigationTransform {
       .reportId(investigation.getReportId())
       .createdDate(investigation.getCreatedDate())
       .lastModifiedDate(investigation.getLastModifiedDate())
+      .onBehalfOfDoctorId(investigation.getOnBehalfOfDoctorId())
+      .onBehalfOfDoctorName(investigation.getOnBehalfOfDoctorName())
       .enabled(investigation.getEnabled())
       .build();
   }
