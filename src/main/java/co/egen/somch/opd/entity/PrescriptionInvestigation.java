@@ -85,4 +85,11 @@ public class PrescriptionInvestigation extends Auditable {
   @Column(name = "report_id")
   private String reportId; //rediology or pathology report id
 
+
+  @Column(name = "on_behalf_of_doctor_id")
+  private String onBehalfOfDoctorId;
+
+  @Column(name = "on_behalf_of_doctor_name")
+  private String onBehalfOfDoctorName;
+
 }

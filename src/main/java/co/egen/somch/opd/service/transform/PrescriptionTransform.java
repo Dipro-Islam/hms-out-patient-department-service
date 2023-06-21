@@ -24,8 +24,7 @@ public class PrescriptionTransform {
   public static PrescriptionDto mapPrescriptionDto(Prescription prescription) {
     return PrescriptionDto.builder()
       .id(prescription.getId())
-      .appointmentDto(Objects.nonNull(prescription.getAppointment()) ?
-        prepareAppointmentDto(prescription.getAppointment()) : null)
+      .appointmentDto(Objects.nonNull(prescription.getAppointment()) ? prepareAppointmentDto(prescription.getAppointment()) : null)
       .appointmentId(prescription.getAppointmentId())
       .appointmentNcId(prescription.getAppointmentNcId())
       .prescriptionNcId(prescription.getPrescriptionNcId())
@@ -91,12 +90,10 @@ public class PrescriptionTransform {
   public static PrescriptionDto mapPrescriptionWithEyeDto(Prescription prescription) {
     return PrescriptionDto.builder()
       .id(prescription.getId())
-      .appointmentDto(Objects.nonNull(prescription.getAppointment()) ?
-        prepareAppointmentDto(prescription.getAppointment()) : null)
+      .appointmentDto(Objects.nonNull(prescription.getAppointment()) ? prepareAppointmentDto(prescription.getAppointment()) : null)
       .appointmentId(prescription.getAppointmentId())
       .appointmentNcId(prescription.getAppointmentNcId())
       .prescriptionNcId(prescription.getPrescriptionNcId())
-
       .prescriptionDate(prescription.getPrescriptionDate())
       .prescribedById(prescription.getPrescribedById())
       .prescribedByName(prescription.getPrescribedByName())
@@ -333,7 +330,7 @@ public class PrescriptionTransform {
     return Prescription.builder()
       .id(prescriptionDto.getId())
       .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
-      .appointment(new Appointment(prescriptionDto.getAppointmentId()))
+      .appointment(Objects.nonNull(prescriptionDto.getAppointmentDto()) ? new Appointment(prescriptionDto.getAppointmentDto().getId()) : null)
       .appointmentNcId(prescriptionDto.getAppointmentNcId())
       .prescriptionDate(prescriptionDto.getPrescriptionDate())
       .prescribedById(prescriptionDto.getPrescribedById())
