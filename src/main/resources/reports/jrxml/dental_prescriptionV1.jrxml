@@ -3207,7 +3207,7 @@
 				</jr:table>
 			</componentElement>
 			<frame>
-				<reportElement x="183" y="122" width="208" height="100" uuid="5a0703c9-82d3-419b-8a89-e1817adfb649">
+				<reportElement positionType="Float" x="183" y="122" width="208" height="100" uuid="5a0703c9-82d3-419b-8a89-e1817adfb649">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<componentElement>
