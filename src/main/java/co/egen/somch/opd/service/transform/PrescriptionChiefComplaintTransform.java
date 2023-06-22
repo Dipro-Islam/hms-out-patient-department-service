@@ -30,7 +30,7 @@ public class PrescriptionChiefComplaintTransform {
             .prescriptionId(prescription.getId())
             .prescription(prescription)
             .prescriptionNcId(prescription.getPrescriptionNcId())
-            .admissionId(prescriptionChiefComplaintDto.getAdmissionId())
+            .admissionId(prescription.getAdmissionId())
             .opdLookupDetailNcId(prescriptionChiefComplaintDto.getOpdLookupDetailNcId())
             .duration(prescriptionChiefComplaintDto.getDuration())
             .durationUnitId(prescriptionChiefComplaintDto.getDurationUnitId())

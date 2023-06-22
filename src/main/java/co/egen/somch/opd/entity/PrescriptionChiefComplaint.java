@@ -54,6 +54,9 @@ public class PrescriptionChiefComplaint extends Auditable {
   @Column(name = "admission_id")
   private String admissionId;
 
+  @Column(name = "admission_nc_id")
+  private String admissionNcId;
+
   @Column(name = "duration")
   private Double duration;
 
