@@ -21,7 +21,7 @@ public class PrescriptionVitalTransform {
             .prescriptionId(prescription.getId())
             .prescription(prescription)
             .prescriptionNcId(prescription.getPrescriptionNcId())
-            .admissionId(prescriptionVitalDto.getAdmissionId())
+            .admissionId(prescription.getAdmissionId())
             .patientId(prescription.getPatientId())
             .patientRegId(prescription.getPatientRegId())
             .heightCm(prescriptionVitalDto.getHeightCm())

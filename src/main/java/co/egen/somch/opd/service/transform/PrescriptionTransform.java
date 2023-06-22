@@ -338,6 +338,8 @@ public class PrescriptionTransform {
       .patientId(prescriptionDto.getPatientId())
       .patientRegId(prescriptionDto.getPatientRegId())
       .patientName(prescriptionDto.getPatientName())
+      .admissionId(prescriptionDto.getAdmissionId())
+      .admissionNcId(prescriptionDto.getAdmissionNcId())
       .dob(prescriptionDto.getDob())
       .genderName(prescriptionDto.getGenderName())
       .patientTypeEnumKey(prescriptionDto.getPatientTypeEnumKey())
