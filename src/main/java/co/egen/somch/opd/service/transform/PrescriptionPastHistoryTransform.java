@@ -29,6 +29,7 @@ public class PrescriptionPastHistoryTransform {
             .prescription(prescription)
             .prescriptionNcId(prescription.getPrescriptionNcId())
             .admissionId(prescriptionPastHistoryDto.getAdmissionId())
+            .admissionNcId(prescriptionPastHistoryDto.getAdmissionNcId())
             .patientId(prescription.getPatientId())
             .patientRegId(prescription.getPatientRegId())
             .duration(prescriptionPastHistoryDto.getDuration())

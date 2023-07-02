@@ -59,6 +59,9 @@ public class PrescriptionTreatment extends Auditable {
   @Column(name = "admission_id")
   private String admissionId;
 
+  @Column(name = "admission_nc_id")
+  private String admissionNcId;
+
   @Column(name = "pack_type_enum_key")
   @Enumerated(EnumType.STRING)
   private PackTypeEnum packTypeEnumKey;

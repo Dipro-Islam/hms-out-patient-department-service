@@ -45,6 +45,9 @@ public class PrescriptionPastHistory extends Auditable {
   @Column(name = "admission_id")
   private String admissionId;
 
+  @Column(name = "admission_nc_id")
+  private String admissionNcId;
+
   @Column(name = "patient_id")
   private String patientId;
 

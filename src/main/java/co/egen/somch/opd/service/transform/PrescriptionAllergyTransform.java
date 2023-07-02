@@ -13,35 +13,37 @@ import java.util.stream.Collectors;
 public class PrescriptionAllergyTransform {
   public static List<PrescriptionAllergy> mapPrescriptionAllergyList(Prescription prescription, List<PrescriptionAllergyDto> prescriptionAllergyDtoList) {
     return prescriptionAllergyDtoList.stream()
-            .map(allergyDto -> mapPrescriptionAllergy(prescription, allergyDto))
-            .collect(Collectors.toList());
+      .map(allergyDto -> mapPrescriptionAllergy(prescription, allergyDto))
+      .collect(Collectors.toList());
   }
 
   public static PrescriptionAllergy mapPrescriptionAllergy(Prescription prescription, PrescriptionAllergyDto allergyDto) {
     PrescriptionAllergy prescriptionAllergy = PrescriptionAllergy.builder()
-            .id(allergyDto.getId())
+      .id(allergyDto.getId())
 
-            .userInput(allergyDto.getUserInput())
-            .opdLookupDetailId(allergyDto.getOpdLookupDetailId())
-            .opdLookupDetailName(allergyDto.getOpdLookupDetailName())
-            .opdLookupDetailNcId(allergyDto.getOpdLookupDetailNcId())
+      .userInput(allergyDto.getUserInput())
+      .opdLookupDetailId(allergyDto.getOpdLookupDetailId())
+      .opdLookupDetailName(allergyDto.getOpdLookupDetailName())
+      .opdLookupDetailNcId(allergyDto.getOpdLookupDetailNcId())
 
-            .prescriptionId(prescription.getId())
-            .prescription(prescription)
-            .prescriptionNcId(prescription.getPrescriptionNcId())
-            .prescribedById(prescription.getPrescribedById())
-            .prescribedByName(prescription.getPrescribedByName())
-            .patientId(prescription.getPatientId())
-            .patientRegId(prescription.getPatientRegId())
-            .admissionId(allergyDto.getAdmissionId())
-            .allergyDate(allergyDto.getAllergyDate())
-            .doctorId(allergyDto.getDoctorId())
+      .prescriptionId(prescription.getId())
+      .prescription(prescription)
+      .prescriptionNcId(prescription.getPrescriptionNcId())
+      .prescribedById(prescription.getPrescribedById())
+      .prescribedByName(prescription.getPrescribedByName())
+      .patientId(prescription.getPatientId())
+      .patientRegId(prescription.getPatientRegId())
+      .admissionId(prescription.getAdmissionId())
+      .admissionNcId(prescription.getAdmissionNcId())
+      .admissionId(allergyDto.getAdmissionId())
+      .allergyDate(allergyDto.getAllergyDate())
+      .doctorId(allergyDto.getDoctorId())
 
-            .allergySeverityId(allergyDto.getAllergySeverityId())
-            .allergySeverityName(allergyDto.getAllergySeverityName())
-            .allergyType(allergyDto.getAllergyType())
-            .remarks(allergyDto.getRemarks())
-            .build();
+      .allergySeverityId(allergyDto.getAllergySeverityId())
+      .allergySeverityName(allergyDto.getAllergySeverityName())
+      .allergyType(allergyDto.getAllergyType())
+      .remarks(allergyDto.getRemarks())
+      .build();
 
     if (Objects.nonNull(allergyDto.getEnabled()) && allergyDto.getEnabled() == false) {
       prescriptionAllergy.setEnabled(false);
@@ -55,7 +57,7 @@ public class PrescriptionAllergyTransform {
 
   public static PrescriptionAllergyDto mapPrescriptionAllergyDto(PrescriptionAllergy allergy) {
     var prescriptionAllergyDto = new PrescriptionAllergyDto();
-    BeanUtils.copyProperties(allergy,prescriptionAllergyDto);
+    BeanUtils.copyProperties(allergy, prescriptionAllergyDto);
     return prescriptionAllergyDto;
   }
 }

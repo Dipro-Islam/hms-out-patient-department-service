@@ -37,6 +37,12 @@ public class PrescriptionTherapy extends Auditable {
   @Column(name = "patient_reg_id")
   private String patientRegId;
 
+  @Column(name = "admission_id")
+  private String admissionId;
+
+  @Column(name = "admission_nc_id")
+  private String admissionNcId;
+
   @Column(name = "user_input")
   private String userInput;
   @Column(name = "opd_lookup_detail_id")

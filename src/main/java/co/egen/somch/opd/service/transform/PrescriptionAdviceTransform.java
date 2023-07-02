@@ -28,6 +28,8 @@ public class PrescriptionAdviceTransform {
       .prescription(prescription)
       .patientId(prescription.getPatientId())
       .patientRegId(prescription.getPatientRegId())
+      .admissionId(prescription.getAdmissionId())
+      .admissionNcId(prescription.getAdmissionNcId())
       .prescriptionNcId(prescription.getPrescriptionNcId())
       .opdLookupDetailNcId(prescriptionAdviceDto.getOpdLookupDetailNcId())
       .build();
@@ -51,6 +53,8 @@ public class PrescriptionAdviceTransform {
       .admissionId(prescriptionAdvice.getAdmissionId())
       .patientId(prescriptionAdvice.getPatientId())
       .patientRegId(prescriptionAdvice.getPatientRegId())
+      .admissionId(prescriptionAdvice.getAdmissionId())
+      .admissionNcId(prescriptionAdvice.getAdmissionNcId())
       .userInput(prescriptionAdvice.getUserInput())
       .opdLookupDetailId(prescriptionAdvice.getOpdLookupDetailId())
       .opdLookupDetailName(prescriptionAdvice.getOpdLookupDetailName())

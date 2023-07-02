@@ -14,27 +14,28 @@ public class PrescriptionDentalTreatmentPlanTransform {
 
   public static List<PrescriptionDentalTreatmentPlan> mapPrescriptionDentalTreatmentPlanList(Prescription prescription, List<PrescriptionDentalTreatmentPlanDto> prescriptionDentalTreatmentPlanDtoList) {
     return prescriptionDentalTreatmentPlanDtoList.stream()
-            .map(prescriptionDentalTreatmentPlanDto -> mapPrescriptionDentalTreatmentPlan(prescription, prescriptionDentalTreatmentPlanDto))
-            .collect(Collectors.toList());
+      .map(prescriptionDentalTreatmentPlanDto -> mapPrescriptionDentalTreatmentPlan(prescription, prescriptionDentalTreatmentPlanDto))
+      .collect(Collectors.toList());
   }
 
   public static PrescriptionDentalTreatmentPlan mapPrescriptionDentalTreatmentPlan(Prescription prescription, PrescriptionDentalTreatmentPlanDto prescriptionDentalTreatmentPlanDto) {
     PrescriptionDentalTreatmentPlan prescriptionDentalTreatmentPlan = PrescriptionDentalTreatmentPlan.builder()
-            .id(prescriptionDentalTreatmentPlanDto.getId())
-            .prescriptionId(prescription.getId())
-            .prescription(prescription)
-            .prescriptionNcId(prescription.getPrescriptionNcId())
-//            .admissionId(prescription.getAdmissionId())
-            .patientId(prescription.getPatientId())
-            .patientRegId(prescription.getPatientRegId())
-            .teethId(prescriptionDentalTreatmentPlanDto.getTeethId())
-            .teethName(prescriptionDentalTreatmentPlanDto.getTeethName())
-            .teethNcId(prescriptionDentalTreatmentPlanDto.getTeethNcId())
-            .step(prescriptionDentalTreatmentPlanDto.getStep())
-            .description(prescriptionDentalTreatmentPlanDto.getDescription())
-            .plannedDate(prescriptionDentalTreatmentPlanDto.getPlannedDate())
-            .treatmentDate(prescriptionDentalTreatmentPlanDto.getTreatmentDate())
-            .build();
+      .id(prescriptionDentalTreatmentPlanDto.getId())
+      .prescriptionId(prescription.getId())
+      .prescription(prescription)
+      .prescriptionNcId(prescription.getPrescriptionNcId())
+      .admissionId(prescription.getAdmissionId())
+      .admissionNcId(prescription.getAdmissionNcId())
+      .patientId(prescription.getPatientId())
+      .patientRegId(prescription.getPatientRegId())
+      .teethId(prescriptionDentalTreatmentPlanDto.getTeethId())
+      .teethName(prescriptionDentalTreatmentPlanDto.getTeethName())
+      .teethNcId(prescriptionDentalTreatmentPlanDto.getTeethNcId())
+      .step(prescriptionDentalTreatmentPlanDto.getStep())
+      .description(prescriptionDentalTreatmentPlanDto.getDescription())
+      .plannedDate(prescriptionDentalTreatmentPlanDto.getPlannedDate())
+      .treatmentDate(prescriptionDentalTreatmentPlanDto.getTreatmentDate())
+      .build();
     if (Objects.nonNull(prescriptionDentalTreatmentPlanDto.getEnabled()) && prescriptionDentalTreatmentPlanDto.getEnabled() == false) {
       prescriptionDentalTreatmentPlan.setEnabled(false);
     }
@@ -78,29 +79,29 @@ public class PrescriptionDentalTreatmentPlanTransform {
 
   public static PrescriptionDentalTreatmentPlanDto mapPrescriptionDentalTreatmentPlanDto(PrescriptionDentalTreatmentPlan prescriptionDentalTreatmentPlan) {
     return PrescriptionDentalTreatmentPlanDto.builder()
-            .id(prescriptionDentalTreatmentPlan.getId())
-            .prescriptionId(prescriptionDentalTreatmentPlan.getPrescriptionId())
-            .prescriptionNcId(prescriptionDentalTreatmentPlan.getPrescriptionNcId())
-//            .admissionId(prescriptionDentalTreatmentPlan.getAdmissionId())
-            .patientId(prescriptionDentalTreatmentPlan.getPatientId())
-            .patientRegId(prescriptionDentalTreatmentPlan.getPatientRegId())
-            .teethId(prescriptionDentalTreatmentPlan.getTeethId())
-            .teethName(prescriptionDentalTreatmentPlan.getTeethName())
-            .teethNcId(prescriptionDentalTreatmentPlan.getTeethNcId())
-            .step(prescriptionDentalTreatmentPlan.getStep())
-            .description(prescriptionDentalTreatmentPlan.getDescription())
-            .plannedDate(prescriptionDentalTreatmentPlan.getPlannedDate())
-            .treatmentDate(prescriptionDentalTreatmentPlan.getTreatmentDate())
-            .createdDate(prescriptionDentalTreatmentPlan.getCreatedDate())
-            .lastModifiedDate(prescriptionDentalTreatmentPlan.getLastModifiedDate())
-            .build();
+      .id(prescriptionDentalTreatmentPlan.getId())
+      .prescriptionId(prescriptionDentalTreatmentPlan.getPrescriptionId())
+      .prescriptionNcId(prescriptionDentalTreatmentPlan.getPrescriptionNcId())
+      .admissionId(prescriptionDentalTreatmentPlan.getAdmissionId())
+      .admissionNcId(prescriptionDentalTreatmentPlan.getAdmissionNcId())
+      .patientId(prescriptionDentalTreatmentPlan.getPatientId())
+      .patientRegId(prescriptionDentalTreatmentPlan.getPatientRegId())
+      .teethId(prescriptionDentalTreatmentPlan.getTeethId())
+      .teethName(prescriptionDentalTreatmentPlan.getTeethName())
+      .teethNcId(prescriptionDentalTreatmentPlan.getTeethNcId())
+      .step(prescriptionDentalTreatmentPlan.getStep())
+      .description(prescriptionDentalTreatmentPlan.getDescription())
+      .plannedDate(prescriptionDentalTreatmentPlan.getPlannedDate())
+      .treatmentDate(prescriptionDentalTreatmentPlan.getTreatmentDate())
+      .createdDate(prescriptionDentalTreatmentPlan.getCreatedDate())
+      .lastModifiedDate(prescriptionDentalTreatmentPlan.getLastModifiedDate())
+      .build();
   }
 
 
-
-  public static PrescriptionDentalTreatmentPlanDto  toPrescriptionDentalTreatmentPlanDto(PrescriptionDentalTreatmentPlan prescriptionDentalTreatmentPlan){
+  public static PrescriptionDentalTreatmentPlanDto toPrescriptionDentalTreatmentPlanDto(PrescriptionDentalTreatmentPlan prescriptionDentalTreatmentPlan) {
     var prescriptionDentalTreatmentPlanDto = new PrescriptionDentalTreatmentPlanDto();
-    BeanUtils.copyProperties(prescriptionDentalTreatmentPlan,prescriptionDentalTreatmentPlanDto);
+    BeanUtils.copyProperties(prescriptionDentalTreatmentPlan, prescriptionDentalTreatmentPlanDto);
     return prescriptionDentalTreatmentPlanDto;
   }
 
