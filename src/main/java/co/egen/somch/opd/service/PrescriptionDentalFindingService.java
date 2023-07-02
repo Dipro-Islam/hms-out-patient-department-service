@@ -40,6 +40,8 @@ public class PrescriptionDentalFindingService {
             prescriptionDentalFinding.setPrescriptionNcId(prescription.getPrescriptionNcId());
             prescriptionDentalFinding.setPatientId(prescription.getPatientId());
             prescriptionDentalFinding.setPatientRegId(prescription.getPatientRegId());
+            prescriptionDentalFinding.setAdmissionId(prescription.getAdmissionId());
+            prescriptionDentalFinding.setAdmissionNcId(prescription.getAdmissionNcId());
             prescriptionDentalFinding.setEnabled(true);
             PrescriptionDentalFinding prescriptionDentalFindingFromDb =prescriptionDentalFindingRepository.save(prescriptionDentalFinding);
             prescriptionDentalFindingDetailService.savePrescriptionDentalFindingDetail(prescriptionDentalFindingFromDb,e.getPrescriptionDentalFindingDetailDtoList());
@@ -63,6 +65,8 @@ public class PrescriptionDentalFindingService {
                 prescriptionDentalFinding.setPrescriptionNcId(prescription.getPrescriptionNcId());
                 prescriptionDentalFinding.setPatientId(prescription.getPatientId());
                 prescriptionDentalFinding.setPatientRegId(prescription.getPatientRegId());
+                prescriptionDentalFinding.setAdmissionId(prescription.getAdmissionId());
+                prescriptionDentalFinding.setAdmissionNcId(prescription.getAdmissionNcId());
                 PrescriptionDentalFinding prescriptionDentalFindingFromDb = prescriptionDentalFindingRepository.save(prescriptionDentalFinding);
                 prescriptionDentalFindingDetailService.updatePrescriptionDentalFindingDetail(
                         prescriptionDentalFindingFromDb,e.getPrescriptionDentalFindingDetailDtoList());

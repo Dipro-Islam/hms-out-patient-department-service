@@ -29,6 +29,7 @@ public class PrescriptionDiagnosisTransform {
       .patientId(prescription.getPatientId())
       .patientRegId(prescription.getPatientRegId())
       .admissionId(diagnosisDto.getAdmissionId())
+      .admissionNcId(diagnosisDto.getAdmissionNcId())
 
       .diagnosisType(diagnosisDto.getDiagnosisType())
       .build();
@@ -59,6 +60,8 @@ public class PrescriptionDiagnosisTransform {
       .admissionId(diagnosis.getAdmissionId())
       .patientId(diagnosis.getPatientId())
       .patientRegId(diagnosis.getPatientRegId())
+      .admissionId(diagnosis.getAdmissionId())
+      .admissionNcId(diagnosis.getAdmissionNcId())
       .diagnosisType(diagnosis.getDiagnosisType())
       .createdDate(diagnosis.getCreatedDate())
       .lastModifiedDate(diagnosis.getLastModifiedDate())

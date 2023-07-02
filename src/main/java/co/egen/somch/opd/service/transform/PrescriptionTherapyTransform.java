@@ -30,6 +30,8 @@ public class PrescriptionTherapyTransform {
     prescriptionTherapy.setEnabled(prescriptionTherapyDto.getEnabled());
     prescriptionTherapy.setPatientId(prescription.getPatientId());
     prescriptionTherapy.setPatientRegId(prescription.getPatientRegId());
+    prescriptionTherapy.setAdmissionId(prescription.getAdmissionId());
+    prescriptionTherapy.setAdmissionNcId(prescription.getAdmissionNcId());
 
     return prescriptionTherapy;
   }

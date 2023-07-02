@@ -29,6 +29,7 @@ public class PrescriptionProcedureTransform {
       .prescription(prescription)
       .prescriptionNcId(prescription.getPrescriptionNcId())
       .admissionId(procedureDto.getAdmissionId())
+      .admissionNcId(procedureDto.getAdmissionNcId())
 
 
       .opdLookupDetailNcId(procedureDto.getOpdLookupDetailNcId())
@@ -58,6 +59,7 @@ public class PrescriptionProcedureTransform {
       .patientRegId(procedure.getPatientRegId())
       .prescriptionNcId(procedure.getPrescriptionNcId())
       .admissionId(procedure.getAdmissionId())
+      .admissionNcId(procedure.getAdmissionNcId())
       .enabled(procedure.getEnabled())
       .opdLookupDetailNcId(procedure.getOpdLookupDetailNcId())
       .createdDate(procedure.getCreatedDate())
