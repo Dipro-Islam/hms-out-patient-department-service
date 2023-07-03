@@ -1,7 +1,7 @@
 eureka:
   client:
     serviceUrl:
-      defaultZone: http://localhost:9011/eureka/
+      defaultZone: http://shaiful:local123456@localhost:9011/eureka
   instance:
     instanceId: opd-service
     hostname: localhost
