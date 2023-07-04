@@ -66,7 +66,7 @@ public class Prescription extends Auditable {
   @Column(name = "patient_name")
   private String patientName;
 
-  @Column(name = "admission_id", insertable = false, updatable = false)
+  @Column(name = "admission_id")
   private String admissionId;
 
   @Column(name = "admission_nc_id")
@@ -296,6 +296,9 @@ public class Prescription extends Auditable {
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionMedicalHistory> prescriptionMedicalHistoryList;
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PrescriptionIpdProcedure> prescriptionIpdProcedureList;
 
   public Prescription(String id) {
     this.id = id;

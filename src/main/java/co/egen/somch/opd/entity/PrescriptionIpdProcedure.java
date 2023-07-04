@@ -58,10 +58,10 @@ public class PrescriptionIpdProcedure extends Auditable {
   @Column(name = "quantity")
   private Double quantity;
 
-  @Column(name = "clinical_lookup_detail_for_quantity_unit_id")
-  private String clinicalLookupDetailForQuantityUnitId;
-  @Column(name = "clinical_lookup_detail_for_quantity_unit_name")
-  private String clinicalLookupDetailForQuantityUnitName;
+  @Column(name = "clinical_lookup_detail_id_for_quantity_unit")
+  private String clinicalLookupDetailIdForQuantityUnit;
+  @Column(name = "clinical_lookup_detail_name_for_quantity_unit")
+  private String clinicalLookupDetailNameForQuantityUnit;
 
   @Column(name = "remark")
   private String remark;
