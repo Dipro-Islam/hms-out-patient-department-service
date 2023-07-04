@@ -1,10 +1,8 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionIpdProcedureDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionProcedureDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionIpdProcedure;
-import co.egen.somch.opd.entity.PrescriptionProcedure;
 
 import java.util.List;
 import java.util.Objects;
@@ -29,6 +27,8 @@ public class PrescriptionIpdProcedureTransform {
       .admissionNcId(prescription.getAdmissionNcId())
       .onBehalfOfDoctorId(ipdProcedureDto.getOnBehalfOfDoctorId())
       .onBehalfOfDoctorName(ipdProcedureDto.getOnBehalfOfDoctorName())
+      .entryById(ipdProcedureDto.getEntryById())
+      .entryByName(ipdProcedureDto.getEntryByName())
       .serviceItemId(ipdProcedureDto.getServiceItemId())
       .serviceItemName(ipdProcedureDto.getServiceItemName())
       .quantity(ipdProcedureDto.getQuantity())
@@ -60,6 +60,8 @@ public class PrescriptionIpdProcedureTransform {
       .admissionNcId(ipdProcedure.getAdmissionNcId())
       .onBehalfOfDoctorId(ipdProcedure.getOnBehalfOfDoctorId())
       .onBehalfOfDoctorName(ipdProcedure.getOnBehalfOfDoctorName())
+      .entryById(ipdProcedure.getEntryById())
+      .entryByName(ipdProcedure.getEntryByName())
       .serviceItemId(ipdProcedure.getServiceItemId())
       .serviceItemName(ipdProcedure.getServiceItemName())
       .quantity(ipdProcedure.getQuantity())
