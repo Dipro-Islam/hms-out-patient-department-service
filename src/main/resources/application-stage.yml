@@ -1,7 +1,7 @@
 eureka:
   client:
     serviceUrl:
-      defaultZone: http://shaiful:dev123@192.168.100.10:9011/eureka
+      defaultZone: http://shaiful:stage123@192.168.100.10:9011/eureka
   instance:
     instanceId: opd-service
     hostname: 192.168.100.10
