@@ -35,7 +35,7 @@ public class PrescriptionTemplateTreatmentTransform {
             .medicineName(prescriptionTemplateTreatmentDto.getMedicineName())
             .routeId(prescriptionTemplateTreatmentDto.getRouteId())
             .routeName(prescriptionTemplateTreatmentDto.getRouteName())
-            .detailNote(prescriptionTemplateTreatmentDto.getDetailNote())
+
             .medicationSequence(prescriptionTemplateTreatmentDto.getMedicationSequence())
             .doseId(prescriptionTemplateTreatmentDto.getDoseId())
             .doseName(prescriptionTemplateTreatmentDto.getDoseName())
@@ -79,7 +79,7 @@ public class PrescriptionTemplateTreatmentTransform {
             .medicineName(prescriptionTemplateTreatment.getMedicineName())
             .routeId(prescriptionTemplateTreatment.getRouteId())
             .routeName(prescriptionTemplateTreatment.getRouteName())
-            .detailNote(prescriptionTemplateTreatment.getDetailNote())
+
             .medicationSequence(prescriptionTemplateTreatment.getMedicationSequence())
             .doseId(prescriptionTemplateTreatment.getDoseId())
             .doseName(prescriptionTemplateTreatment.getDoseName())

@@ -87,9 +87,6 @@ public class PrescriptionTreatment extends Auditable {
   @Column(name = "route_name")
   private String routeName;
 
-  @Column(name = "detail_note", length = 5000)
-  private String detailNote;
-
   @Column(name = "medication_sequence")
   private Integer medicationSequence;
 
