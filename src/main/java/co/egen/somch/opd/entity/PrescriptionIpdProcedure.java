@@ -50,6 +50,12 @@ public class PrescriptionIpdProcedure extends Auditable {
   @Column(name = "on_behalf_of_doctor_name")
   private String onBehalfOfDoctorName;
 
+  @Column(name = "entry_by_id")
+  private String entryById;
+
+  @Column(name = "entry_by_name")
+  private String entryByName;
+
   @Column(name = "service_item_id")
   private String serviceItemId;
   @Column(name = "service_item_name")
