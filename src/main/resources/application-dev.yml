@@ -1,7 +1,7 @@
 eureka:
   client:
     serviceUrl:
-      defaultZone: http://116.68.206.158:9011/eureka/
+      defaultZone: http://shaiful:dev123@116.68.206.158:9011/eureka
   instance:
     hostname: 116.68.206.158
     instance-id: ${spring.application.name}:${server.port}
