@@ -17,6 +17,7 @@ public class PrescriptionIpdProcedureSearchDto extends SearchDto {
   private String prescriptionId;
   private String prescriptionNcId;
   private String admissionId;
+  private String multiSearchProp;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")

@@ -7,6 +7,7 @@ import co.egen.somch.common.dto.registration_service.*;
 import co.egen.somch.common.enums.LanguageEnum;
 import co.egen.somch.common.enums.billing_service.InvoiceCreationSource;
 import co.egen.somch.common.enums.billing_service.InvoiceReferenceType;
+import co.egen.somch.common.enums.billing_service.PaymentTypeEnum;
 import co.egen.somch.common.enums.opd_service.TicketStatus;
 import co.egen.somch.common.enums.opd_service.TicketType;
 import co.egen.somch.common.exception.NotFoundException;
@@ -120,7 +121,8 @@ public class TicketService {
         ticket.setOnlineTransactionStatus(TransactionStatus.PENDING);
         ticket = ticketRepository.save(ticket);
         ticketDto.setId(ticket.getId());
-        this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto);
+        PaymentTypeEnum paymentType = PaymentTypeEnum.CASH;
+        this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto,paymentType);
         return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
       }
     } else {
@@ -186,7 +188,8 @@ public class TicketService {
     if (verifiedPayment.getSpStatusCode().equals("1000")) {
       ticket.setPaidFlag(Boolean.TRUE);
       ticket.setOnlineTransactionStatus(TransactionStatus.SUCCESS);
-      this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto);
+      PaymentTypeEnum paymentType = PaymentTypeEnum.PAYMENT_GATEWAY;
+      this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto,paymentType);
     } else {
       ticket.setOnlineTransactionStatus(TransactionStatus.FAILED);
     }
@@ -227,7 +230,7 @@ public class TicketService {
 
   public void callBillingInvoiceSaveForTicket(
     Ticket ticket,
-    PatientRegInfoDto patientRegInfoDto) {
+    PatientRegInfoDto patientRegInfoDto, PaymentTypeEnum paymentType) {
 
     var invoiceDto = new InvoiceDto();
     BigDecimal ticketPrice;
@@ -247,6 +250,7 @@ public class TicketService {
     } else {
       throw new UserInformException("unknown invoice source");
     }
+    invoiceDto.setPaymentTypeEnumKey(paymentType);
     invoiceDto.setInvoiceCreationSource(invoiceCreationSource);
     invoiceDto.setTotalBill(ticketPrice);
     invoiceDto.setTotalGivenDiscount(BigDecimal.ZERO);
