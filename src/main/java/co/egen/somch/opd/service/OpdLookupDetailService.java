@@ -70,7 +70,7 @@ public class OpdLookupDetailService {
       OpdLookupDetail opdLookupDetailFromDb2 = query2.from(qOpdLookupDetail)
         .where(qOpdLookupDetail.name.equalsIgnoreCase(opdLookupDetailDto.getName()))
         .fetchFirst();
-      if (!ObjectUtils.isEmpty(opdLookupDetailFromDb)) {
+      if (!ObjectUtils.isEmpty(opdLookupDetailFromDb2)) {
         throw new UserInformException(String.format("OpdLookupDetail name already exist"));
       }
     }
