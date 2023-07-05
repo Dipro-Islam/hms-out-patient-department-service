@@ -1,5 +1,6 @@
 package co.egen.somch.opd.controller;
 
+import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PrescriptionInvestigationSearchDto;
@@ -21,7 +22,7 @@ import java.util.Objects;
 @RequestMapping(path = "/prescription-investigation")
 @RequiredArgsConstructor
 @Slf4j
-public class PrescriptionInvestigationController {
+public class PrescriptionInvestigationController extends BadRequestHandler {
   private final ApiResponseEntityFactory responseFactory;
   private final PrescriptionInvestigationService prescriptionInvestigationService;
   // ###use_pagination

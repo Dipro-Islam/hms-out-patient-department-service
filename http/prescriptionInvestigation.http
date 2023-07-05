@@ -4,6 +4,9 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "prescriptionId":"70dc541f-5974-49b7-85cd-f2f795f81707"
+  "admissionId":"99a51be3-0a88-4aa4-9268-208e98a33978",
+  "investigationStatusEnumKeyList": ["PATHOLOGY", "LABORATORY", "BLOOD_BANK", "LABORATORY_PATHOLOGY"],
+  "page": 0,
+  "size": 100
 }
 

@@ -34,8 +34,8 @@ public class PrescriptionInvestigationPredicateService {
     if (Objects.nonNull(searchDto.getInvestigationStatusEnumKey())) {
       builder.and(investigation.investigationStatusEnumKey.eq(searchDto.getInvestigationStatusEnumKey()));
     }
-    if (Objects.nonNull(searchDto.getInvestigationStatusEnumKeyList())) {
-      builder.and(investigation.investigationStatusEnumKey.in(searchDto.getInvestigationStatusEnumKeyList()));
+    if (Objects.nonNull(searchDto.getInvestigationTypeEnumList())) {
+      builder.and(investigation.investigationTypeEnumKey.in(searchDto.getInvestigationTypeEnumList()));
     }
     if (!StringUtils.isEmpty(searchDto.getPrescribedByName())) {
       builder.and(investigation.prescribedByName.containsIgnoreCase(searchDto.getPrescribedByName()));
