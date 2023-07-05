@@ -18,6 +18,7 @@ import java.util.List;
 @Builder
 public class PrescriptionInvestigationSearchDto extends SearchDto {
   private List<String> prescriptionIdList;
+  private List<InvestigationStatusEnum> investigationStatusEnumKeyList;
   private String prescriptionId;
   private String prescriptionNcId;
   private String prescriptionTypeValue;
