@@ -99,7 +99,7 @@ public class Prescription extends Auditable {
   @Column(name = "room_name")
   private String roomName;
 
-  @Column(name = "continue_indicator")
+/*  @Column(name = "continue_indicator")
   private Integer continueIndicator;
 
   @ManyToOne(fetch = FetchType.LAZY)
@@ -107,7 +107,7 @@ public class Prescription extends Auditable {
   private Prescription prescriptionContinue;
 
   @Column(name = "prescription_continue_id", insertable = false, updatable = false)
-  private String prescriptionContinueId;
+  private String prescriptionContinueId;*/
 
   @Column(name = "referred_doctor_id")
   private String referredDoctorId;
