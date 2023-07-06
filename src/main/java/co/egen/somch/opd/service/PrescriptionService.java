@@ -161,7 +161,10 @@ public class PrescriptionService {
     pharmacySupport.updateMedicineDelivery(medicineDeliveryDto);
 
     var admissionRequestDto = PrescriptionTransform.toAdmissionRequestDto(prescriptionFromDb2, prescriptionDto);
-    clinicalSupport.updateAdmissionRequest(admissionRequestDto);
+
+    if(!prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.EMERGENCY_GENERAL)){
+      clinicalSupport.updateAdmissionRequest(admissionRequestDto);
+    }
 
     return mapPrescriptionDto(prescriptionFromDb2);
   }
