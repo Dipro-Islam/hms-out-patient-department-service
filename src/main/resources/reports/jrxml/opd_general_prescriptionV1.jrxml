@@ -483,6 +483,8 @@
 	<parameter name="printFormattedDateTime" class="java.lang.String"/>
 	<parameter name="signatory" class="java.lang.String"/>
 	<parameter name="historyList" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="medicalHistoryList" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="physicalExaminationList" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<queryString language="SQL">
 		<![CDATA[select * from address]]>
 	</queryString>
@@ -1277,7 +1279,7 @@
 					<textFieldExpression><![CDATA[" <p><b>Note:</b> "+$P{noteOrExamination}+"</p>"]]></textFieldExpression>
 				</textField>
 				<componentElement>
-					<reportElement positionType="Float" x="0" y="211" width="180" height="10" isRemoveLineWhenBlank="true" uuid="0e9a331f-86ac-4381-93a3-93bbc458e07e">
+					<reportElement positionType="Float" x="0" y="216" width="180" height="5" isRemoveLineWhenBlank="true" uuid="0e9a331f-86ac-4381-93a3-93bbc458e07e">
 						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 8_TH"/>
 						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 8_CH"/>
@@ -1391,7 +1393,7 @@
 					<textFieldExpression><![CDATA["<b>Police Case Reason:</b> "+$P{policeCaseReason}]]></textFieldExpression>
 				</textField>
 				<componentElement>
-					<reportElement positionType="Float" x="0" y="201" width="180" height="10" isRemoveLineWhenBlank="true" uuid="a8663337-7bda-4847-aadd-1e3b96a51f17">
+					<reportElement positionType="Float" x="0" y="211" width="180" height="5" isRemoveLineWhenBlank="true" uuid="a8663337-7bda-4847-aadd-1e3b96a51f17">
 						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 8_TH"/>
 						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 8_CH"/>
@@ -1444,6 +1446,90 @@
 					</textElement>
 					<textFieldExpression><![CDATA["<b>Investigation</b>"]]></textFieldExpression>
 				</textField>
+				<componentElement>
+					<reportElement positionType="Float" x="0" y="201" width="180" height="5" isRemoveLineWhenBlank="true" uuid="ee8884a4-943c-46df-bfcb-4ec6ac627136">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 8_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 8_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table 8_TD"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.components.autoresize.proportional" value="true"/>
+						<printWhenExpression><![CDATA[$P{medicalHistoryList}!=null]]></printWhenExpression>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
+						<datasetRun subDataset="Dataset1" uuid="152ea945-438b-40db-9967-175606073462">
+							<dataSourceExpression><![CDATA[$P{medicalHistoryList}]]></dataSourceExpression>
+						</datasetRun>
+						<jr:column width="180" uuid="efe9e280-41f7-4425-aade-9a27375dcf78">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+							<jr:tableHeader style="Table 8_TH" height="10">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<staticText>
+									<reportElement x="0" y="0" width="180" height="10" uuid="2afc24ae-f6d2-4eb1-b2be-3d16f6645a57"/>
+									<textElement verticalAlignment="Middle">
+										<font size="8" isBold="true"/>
+									</textElement>
+									<text><![CDATA[Medical History]]></text>
+								</staticText>
+							</jr:tableHeader>
+							<jr:detailCell style="Table 8_TD" height="10">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<textField textAdjust="StretchHeight">
+									<reportElement x="0" y="0" width="180" height="10" uuid="77888829-c0e2-4b0f-abfb-784aa3f3f335">
+										<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+									</reportElement>
+									<textElement verticalAlignment="Middle">
+										<font size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA["• "+$F{text}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+				<componentElement>
+					<reportElement positionType="Float" x="0" y="206" width="180" height="5" isRemoveLineWhenBlank="true" uuid="4da25a48-c6ca-4673-975d-b42928114712">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 8_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 8_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table 8_TD"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.components.autoresize.proportional" value="true"/>
+						<printWhenExpression><![CDATA[$P{physicalExaminationList}!=null]]></printWhenExpression>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
+						<datasetRun subDataset="Dataset1" uuid="8e3397e0-628f-4ee8-858d-86e905bc07cf">
+							<dataSourceExpression><![CDATA[$P{physicalExaminationList}]]></dataSourceExpression>
+						</datasetRun>
+						<jr:column width="180" uuid="d11d69e8-4c91-490e-9d6a-d12bd0b3998a">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+							<jr:tableHeader style="Table 8_TH" height="10">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<staticText>
+									<reportElement x="0" y="0" width="180" height="10" uuid="5b3ec777-937a-4aea-8238-c584c2e34fed"/>
+									<textElement verticalAlignment="Middle">
+										<font size="8" isBold="true"/>
+									</textElement>
+									<text><![CDATA[Physical Examination]]></text>
+								</staticText>
+							</jr:tableHeader>
+							<jr:detailCell style="Table 8_TD" height="10">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<textField textAdjust="StretchHeight">
+									<reportElement x="0" y="0" width="180" height="10" uuid="452f3d0f-3781-4c61-91cd-40eb6a6b49e3">
+										<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+									</reportElement>
+									<textElement verticalAlignment="Middle">
+										<font size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA["• "+$F{text}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:table>
+				</componentElement>
 			</frame>
 			<frame>
 				<reportElement x="181" y="2" width="208" height="100" uuid="edd3ff50-62f4-4935-8889-8914425e2fd8">

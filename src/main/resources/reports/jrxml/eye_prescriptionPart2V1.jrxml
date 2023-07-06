@@ -75,6 +75,8 @@
 	<parameter name="usageType" class="java.lang.String"/>
 	<parameter name="signatory" class="java.lang.String"/>
 	<parameter name="ipd" class="java.lang.String"/>
+	<parameter name="ipdDistance" class="java.lang.String"/>
+	<parameter name="ipdNear" class="java.lang.String"/>
 	<queryString language="SQL">
 		<![CDATA[select * from address]]>
 	</queryString>
@@ -453,7 +455,6 @@
 				<textField>
 					<reportElement x="80" y="31" width="40" height="20" uuid="a1f19c1c-018d-42bb-bd1a-7ee54cfea22a">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1">
 						<pen lineWidth="1.0" lineStyle="Solid"/>
@@ -715,16 +716,17 @@
 					<textFieldExpression><![CDATA["<b>Additional Left : </b>"+$P{additionalLeft}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="2" y="131" width="28" height="10" uuid="3acfc73c-b455-4d66-8f48-55422cbb2e13">
+					<reportElement x="2" y="131" width="70" height="10" uuid="3acfc73c-b455-4d66-8f48-55422cbb2e13">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font size="8" isBold="true"/>
 					</textElement>
-					<text><![CDATA[I.P.D :]]></text>
+					<text><![CDATA[I.P.D Distance : ]]></text>
 				</staticText>
 				<line>
-					<reportElement x="30" y="141" width="348" height="1" uuid="715ca521-f40a-495d-bb09-0c428b2e7e03"/>
+					<reportElement x="72" y="141" width="105" height="1" uuid="715ca521-f40a-495d-bb09-0c428b2e7e03"/>
 					<graphicElement>
 						<pen lineStyle="Dotted"/>
 					</graphicElement>
@@ -794,14 +796,61 @@
 					<text><![CDATA[N.B Please preseve this for future reference]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="30" y="131" width="108" height="10" uuid="cb95bc04-56ae-48d9-ab7d-f8b7eb0f7dec">
+					<reportElement x="72" y="131" width="105" height="10" uuid="cb95bc04-56ae-48d9-ab7d-f8b7eb0f7dec">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement verticalAlignment="Middle">
 						<font size="8" isBold="false"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$P{ipd}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$P{ipdDistance}]]></textFieldExpression>
 				</textField>
+				<staticText>
+					<reportElement x="111" y="34" width="10" height="12" uuid="f60b6627-9517-4129-b25e-417841bf63d5">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement verticalAlignment="Top">
+						<font size="6" isBold="true"/>
+					</textElement>
+					<text><![CDATA[(o)]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="329" y="34" width="10" height="12" uuid="12f8f808-157f-4248-9119-17c3e8931604">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement verticalAlignment="Top">
+						<font size="6" isBold="true"/>
+					</textElement>
+					<text><![CDATA[(o)]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="190" y="131" width="75" height="10" uuid="6641c356-9d80-4dbb-bc2a-9b9e5c77de71">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[I.P.D Proximity : ]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="265" y="131" width="105" height="10" uuid="6e39536d-1ad3-41a2-ab31-b61e0f90a415">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font size="8" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$P{ipdNear}]]></textFieldExpression>
+				</textField>
+				<line>
+					<reportElement x="265" y="141" width="105" height="1" uuid="e2cdfe77-c2a3-462f-b6eb-e1d1a886be12"/>
+					<graphicElement>
+						<pen lineStyle="Dotted"/>
+					</graphicElement>
+				</line>
 			</frame>
 		</band>
 	</detail>

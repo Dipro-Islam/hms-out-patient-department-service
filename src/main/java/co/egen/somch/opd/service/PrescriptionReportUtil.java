@@ -417,10 +417,10 @@ public class PrescriptionReportUtil {
     public static Map<String, String> getVitalFormattedText(PrescriptionVitalDto vitalOpt) {
         if (Objects.nonNull(vitalOpt)) {
             StringBuilder sb = new StringBuilder();
-            if (Objects.nonNull(vitalOpt.getPulse())) {
+            if (Objects.nonNull(vitalOpt.getPulseType()) && Objects.nonNull(vitalOpt.getPulse())) {
                 sb.append("Pulse: ").append(vitalOpt.getPulse());
             }
-            if (Objects.nonNull(vitalOpt.getPulseType())) {
+            if (Objects.nonNull(vitalOpt.getPulseType()) && Objects.nonNull(vitalOpt.getPulse())) {
                 sb.append(" bpm: ").append(vitalOpt.getPulseType().getValue());
             }
             if (Objects.nonNull(vitalOpt.getBloodPressureSys())) {
@@ -1130,4 +1130,44 @@ public class PrescriptionReportUtil {
 
         return remarks;
     }
+
+
+  public static List<PrescriptionLabelReportDto> getPrescriptionMedicalHistoryList(PrescriptionDto prescriptionDto) {
+
+      if(CollectionUtils.isEmpty(prescriptionDto.getPrescriptionMedicalHistoryDtoList())) {
+        return new ArrayList<>();
+      }
+
+      return prescriptionDto.getPrescriptionMedicalHistoryDtoList().stream()
+          .filter(itm-> StringUtils.isNotEmpty(itm.getOpdLookupDetailName()))
+          .map(itm-> PrescriptionLabelReportDto.builder()
+              .text(itm.getOpdLookupDetailName()
+                  .concat(StringUtils.isNotEmpty(itm.getNote()) ? " > ": "")
+                  .concat(Objects.requireNonNullElse(itm.getNote(), "")))
+              .build())
+          .collect(Collectors.toList());
+  }
+
+  public static List<PrescriptionLabelReportDto> getPrescriptionPhysicalExaminationList(PrescriptionDto prescriptionDto) {
+
+      var list = new ArrayList<PrescriptionLabelReportDto>();
+
+      if(StringUtils.isNotEmpty(prescriptionDto.getGeneralExamination())) {
+        list.add(PrescriptionLabelReportDto.builder()
+                .text("General Examination > ".concat(prescriptionDto.getGeneralExamination()))
+            .build());
+      }
+      if(StringUtils.isNotEmpty(prescriptionDto.getLocalExamination())) {
+        list.add(PrescriptionLabelReportDto.builder()
+                .text("Local Examination > ".concat(prescriptionDto.getLocalExamination()))
+            .build());
+      }
+      if(StringUtils.isNotEmpty(prescriptionDto.getSystemicExamination())) {
+        list.add(PrescriptionLabelReportDto.builder()
+                .text("Systemic Examination > ".concat(prescriptionDto.getSystemicExamination()))
+            .build());
+      }
+
+      return list;
+  }
 }
