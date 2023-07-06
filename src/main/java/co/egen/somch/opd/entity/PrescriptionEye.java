@@ -92,8 +92,11 @@ public class PrescriptionEye extends Auditable {
   @Column(name = "right_add")
   private String rightAdd;
 
-  @Column(name = "ipdForSpectacles")
-  private String ipdForSpectacles;
+  @Column(name = "ipd_distance")
+  private String ipdDistance;
+
+  @Column(name = "ipd_near")
+  private String ipdNear;
 
   @Column(name = "left_add")
   private String leftAdd;
