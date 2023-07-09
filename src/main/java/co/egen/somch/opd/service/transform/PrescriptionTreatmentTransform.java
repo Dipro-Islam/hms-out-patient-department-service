@@ -91,8 +91,8 @@ public class PrescriptionTreatmentTransform {
             .prescribedByName(prescription.getPrescribedByName())
             .patientId(prescription.getPatientId())
             .patientRegId(prescription.getPatientRegId())
-            .admissionId(prescriptionTreatmentDto.getAdmissionId())
-            .admissionNcId(prescriptionTreatmentDto.getAdmissionNcId())
+            .admissionId(prescription.getAdmissionId())
+            .admissionNcId(prescription.getAdmissionNcId())
             .packTypeEnumKey(prescriptionTreatmentDto.getPackTypeEnumKey())
             .packTypeEnumValue(prescriptionTreatmentDto.getPackTypeEnumValue())
 
