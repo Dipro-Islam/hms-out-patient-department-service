@@ -35,7 +35,7 @@ public class PrescriptionAllergyTransform {
       .patientRegId(prescription.getPatientRegId())
       .admissionId(prescription.getAdmissionId())
       .admissionNcId(prescription.getAdmissionNcId())
-      .admissionId(allergyDto.getAdmissionId())
+      .admissionId(prescription.getAdmissionId())
       .allergyDate(allergyDto.getAllergyDate())
       .doctorId(allergyDto.getDoctorId())
 

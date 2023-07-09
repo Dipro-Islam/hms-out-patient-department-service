@@ -33,7 +33,6 @@ public class PrescriptionMedicalHistoryTransform {
       .prescriptionId(prescription.getId())
       .prescription(prescription)
       .prescriptionNcId(prescription.getPrescriptionNcId())
-      .admissionId(prescriptionMedicalHistoryDto.getAdmissionId())
       .opdLookupDetailNcId(prescriptionMedicalHistoryDto.getOpdLookupDetailNcId())
       .note(prescriptionMedicalHistoryDto.getNote())
       .build();

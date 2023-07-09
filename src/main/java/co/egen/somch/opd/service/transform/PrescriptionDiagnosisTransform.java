@@ -28,8 +28,8 @@ public class PrescriptionDiagnosisTransform {
       .prescriptionNcId(prescription.getPrescriptionNcId())
       .patientId(prescription.getPatientId())
       .patientRegId(prescription.getPatientRegId())
-      .admissionId(diagnosisDto.getAdmissionId())
-      .admissionNcId(diagnosisDto.getAdmissionNcId())
+      .admissionId(prescription.getAdmissionId())
+      .admissionNcId(prescription.getAdmissionNcId())
 
       .diagnosisType(diagnosisDto.getDiagnosisType())
       .build();
