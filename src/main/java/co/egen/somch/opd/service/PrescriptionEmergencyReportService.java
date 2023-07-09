@@ -122,6 +122,8 @@ public class PrescriptionEmergencyReportService {
             String disposal = putDisposalValue(prescriptionDto);
             params.put("disposal", StringUtils.isNotEmpty(disposal) ? disposal : null);
             params.put("followupDate", putFollowupValue(prescriptionDto));
+            params.put("medicalHistoryList", new JRBeanCollectionDataSource(getPrescriptionMedicalHistoryList(prescriptionDto)));
+            params.put("physicalExaminationList", new JRBeanCollectionDataSource(getPrescriptionPhysicalExaminationList(prescriptionDto)));
             params.put("historyList", new JRBeanCollectionDataSource(putHistoryListValue(prescriptionDto)));
             params.put("medicinesList", new JRBeanCollectionDataSource(putMedicineListValue(prescriptionDto)));
 
