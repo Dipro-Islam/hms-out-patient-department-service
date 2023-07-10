@@ -508,6 +508,8 @@ public class PrescriptionTransform {
       .setDepartmentNameTo(prescriptionDto.getAdmissionRequestDepartmentName())
       .setWardId(prescriptionDto.getAdmissionRequestWardId())
       .setWardName(prescriptionDto.getAdmissionRequestWardName())
+      .setPatientTypeEnumKey(prescription.getPatientTypeEnumKey())
+      .setPatientTypeEnumValue(prescription.getPatientTypeEnumValue())
       //requestDateTime
       .setRequestedById(prescription.getPrescribedById())
       .setRequestedByName(prescription.getPrescribedByName())
