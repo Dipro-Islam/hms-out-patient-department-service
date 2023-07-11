@@ -80,6 +80,12 @@ public class PrescriptionTransform {
       .policeCaseFlag(prescription.getPoliceCaseFlag())
       .policeCaseNcId(prescription.getPoliceCaseNcId())
       .policeCaseReason(prescription.getPoliceCaseReason())
+      .dischargeDoctorId(prescription.getDischargeDoctorId())
+      .dischargeDoctorName(prescription.getDischargeDoctorName())
+      .preOtNote(prescription.getPreOtNote())
+      .postOtNote(prescription.getPostOtNote())
+      .dischargeTypeEnumKey(prescription.getDischargeTypeEnumKey())
+      .dischargeTypeEnumValue(prescription.getDischargeTypeEnumValue())
       .createdDate(prescription.getCreatedDate())
       .lastModifiedDate(prescription.getLastModifiedDate())
       .admissionRequestDepartmentId(prescription.getAdmissionRequestDepartmentId())
@@ -402,7 +408,12 @@ public class PrescriptionTransform {
       .policeCaseFlag(prescriptionDto.getPoliceCaseFlag())
       .policeCaseNcId(prescriptionDto.getPoliceCaseNcId())
       .policeCaseReason(prescriptionDto.getPoliceCaseReason())
-
+      .dischargeDoctorId(prescriptionDto.getDischargeDoctorId())
+      .dischargeDoctorName(prescriptionDto.getDischargeDoctorName())
+      .preOtNote(prescriptionDto.getPreOtNote())
+      .postOtNote(prescriptionDto.getPostOtNote())
+      .dischargeTypeEnumKey(prescriptionDto.getDischargeTypeEnumKey())
+      .dischargeTypeEnumValue(prescriptionDto.getDischargeTypeEnumValue())
       .admissionRequestDepartmentId(prescriptionDto.getAdmissionRequestDepartmentId())
       .admissionRequestDepartmentName(prescriptionDto.getAdmissionRequestDepartmentName())
       .admissionRequestWardId(prescriptionDto.getAdmissionRequestWardId())
@@ -448,6 +459,12 @@ public class PrescriptionTransform {
     prescription.setDeathName(prescriptionDto.getDeathName());
     prescription.setPoliceCaseFlag(prescriptionDto.getPoliceCaseFlag());
     prescription.setPoliceCaseReason(prescriptionDto.getPoliceCaseReason());
+    prescription.setDischargeDoctorId(prescriptionDto.getDischargeDoctorId());
+    prescription.setDischargeDoctorName(prescriptionDto.getDischargeDoctorName());
+    prescription.setPreOtNote(prescriptionDto.getPreOtNote());
+    prescription.setPostOtNote(prescriptionDto.getPostOtNote());
+    prescription.setDischargeTypeEnumKey(prescriptionDto.getDischargeTypeEnumKey());
+    prescription.setDischargeTypeEnumValue(prescriptionDto.getDischargeTypeEnumValue());
     prescription.setAdmissionRequestDepartmentId(prescriptionDto.getAdmissionRequestDepartmentId());
     prescription.setAdmissionRequestDepartmentName(prescriptionDto.getAdmissionRequestDepartmentName());
     prescription.setAdmissionRequestWardId(prescriptionDto.getAdmissionRequestWardId());

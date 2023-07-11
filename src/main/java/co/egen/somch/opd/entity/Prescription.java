@@ -1,6 +1,7 @@
 package co.egen.somch.opd.entity;
 
 
+import co.egen.somch.common.enums.opd_service.DischargeTypeEnum;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -247,6 +248,25 @@ public class Prescription extends Auditable {
 
   @Column(name = "police_case_reason", length = 6000)
   private String policeCaseReason; //lookup
+
+  @Column(name = "discharge_doctor_id")
+  private String dischargeDoctorId;
+
+  @Column(name = "discharge_doctor_name")
+  private String dischargeDoctorName;
+
+  @Column(name = "pre_ot_note")
+  private String preOtNote;
+
+  @Column(name = "post_ot_note")
+  private String postOtNote;
+
+  @Column(name = "discharge_type_enum_key")
+  @Enumerated(EnumType.STRING)
+  private DischargeTypeEnum dischargeTypeEnumKey;
+
+  @Column(name = "discharge_type_enum_value")
+  private String dischargeTypeEnumValue;
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionVital> prescriptionVitalList;
