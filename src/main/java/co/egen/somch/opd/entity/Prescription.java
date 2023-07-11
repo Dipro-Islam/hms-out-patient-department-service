@@ -1,8 +1,8 @@
 package co.egen.somch.opd.entity;
 
 
+import co.egen.somch.common.enums.opd_service.DischargeTypeEnum;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
-import co.egen.somch.common.enums.registration_service.DischargeTypeEnum;
 import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
