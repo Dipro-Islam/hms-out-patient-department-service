@@ -249,23 +249,23 @@ public class Prescription extends Auditable {
   @Column(name = "police_case_reason", length = 6000)
   private String policeCaseReason; //lookup
 
-  @Column(name = "dischargeDoctorId")
+  @Column(name = "discharge_doctor_id")
   private String dischargeDoctorId;
 
-  @Column(name = "dischargeDoctorName")
+  @Column(name = "discharge_doctor_name")
   private String dischargeDoctorName;
 
-  @Column(name = "preOtNote")
+  @Column(name = "pre_ot_note")
   private String preOtNote;
 
-  @Column(name = "postOtNote")
+  @Column(name = "post_ot_note")
   private String postOtNote;
 
-  @Column(name = "discharge_Type_Enum_Key")
+  @Column(name = "discharge_type_enum_key")
   @Enumerated(EnumType.STRING)
   private DischargeTypeEnum dischargeTypeEnumKey;
 
-  @Column(name = "discharge_Type_Enum_Value")
+  @Column(name = "discharge_type_enum_value")
   private String dischargeTypeEnumValue;
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
