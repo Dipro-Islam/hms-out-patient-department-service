@@ -6,6 +6,7 @@ import co.egen.somch.common.enums.opd_service.InvestigationStatusEnum;
 import co.egen.somch.common.enums.opd_service.InvestigationTypeEnum;
 import co.egen.somch.common.enums.opd_service.MedicationType;
 import co.egen.somch.common.utill.DateUtility;
+import co.egen.somch.common.utill.NumberConversionUtil;
 import co.egen.somch.opd.dto.prescription_report.PrescriptionDentalTreatmentPlanReportDto;
 import co.egen.somch.opd.dto.prescription_report.PrescriptionLabelReportDto;
 import co.egen.somch.opd.dto.report.PrescriptionReportDto;
@@ -304,6 +305,7 @@ public class PrescriptionReportUtil {
       return medicationTypeList.stream()
           .map(itm-> getMedicationTypeWisePrescriptionLabelReportDto(treatmentDtoList, itm))
           .flatMap(x-> x.stream())
+          .sorted(Comparator.comparing(PrescriptionLabelReportDto::getTreatmentSerial))
           .collect(Collectors.toList());
     }
 
@@ -324,6 +326,7 @@ public class PrescriptionReportUtil {
               .map(itm-> PrescriptionLabelReportDto.builder()
                   .label(getMedicationText(itm))
                   .text(getDozeText(itm))
+                  .treatmentSerial(itm.getTreatmentSerial())
                   .build()).collect(Collectors.toList());
           break;
         }
@@ -343,6 +346,7 @@ public class PrescriptionReportUtil {
                 return PrescriptionLabelReportDto.builder()
                     .label(getMedicationText(firstDto))
                     .text(itm.getValue().stream().map(doze-> getDozeText(doze)).distinct().collect(Collectors.joining("<br>")))
+                    .treatmentSerial(firstDto.getTreatmentSerial())
                     .build();
               }).collect(Collectors.toList());
           break;
@@ -361,6 +365,7 @@ public class PrescriptionReportUtil {
               .map(itm-> PrescriptionLabelReportDto.builder()
                   .label(itm.getValue().stream().map(doze-> getMedicationText(doze)).collect(Collectors.joining("+")))
                   .text(itm.getValue().stream().map(doze-> getDozeText(doze)).distinct().collect(Collectors.joining("<br>")))
+                  .treatmentSerial(itm.getValue().stream().findFirst().get().getTreatmentSerial())
                   .build()).collect(Collectors.toList());
           break;
         }
@@ -388,28 +393,29 @@ public class PrescriptionReportUtil {
       return medication.trim();
     }
 
-    public static String getDozeText(PrescriptionTreatmentDto prescriptionTreatmentDto) {
+    public static String getDozeText(PrescriptionTreatmentDto dto) {
       String dose = "";
-      if (Objects.nonNull(prescriptionTreatmentDto.getDoseName())) {
-        dose = dose + prescriptionTreatmentDto.getDoseName() + " ";
+      if (Objects.nonNull(dto.getDoseName())) {
+        dose = dose + dto.getDoseName() + " ";
       }
-      if (Objects.nonNull(prescriptionTreatmentDto.getDuration())) {
-        dose = dose + "[" + prescriptionTreatmentDto.getDuration() + " ";
+      if (Objects.nonNull(dto.getDuration())) {
+
+        dose = dose + "[" + (NumberConversionUtil.englishToBengaliNumber(dto.getDuration()))  + " ";
       }
-      if (Objects.nonNull(prescriptionTreatmentDto.getDurationUnitName())) {
-        dose = dose + prescriptionTreatmentDto.getDurationUnitName() + "] ";
+      if (Objects.nonNull(dto.getDurationUnitName())) {
+        dose = dose + dto.getDurationUnitName() + "] ";
       }
-      if (Objects.nonNull(prescriptionTreatmentDto.getTotalMedicine())) {
-        dose = dose + "Qty " + prescriptionTreatmentDto.getTotalMedicine().intValue();
+      if (Objects.nonNull(dto.getTotalMedicine())) {
+        dose = dose + "Qty " + dto.getTotalMedicine().intValue();
       }
-      if (Objects.nonNull(prescriptionTreatmentDto.getContinueIndicator()) && prescriptionTreatmentDto.getContinueIndicator()) {
+      if (Objects.nonNull(dto.getContinueIndicator()) && dto.getContinueIndicator()) {
         dose = dose + " Continue";
       }
-      if (Objects.nonNull(prescriptionTreatmentDto.getInstructionName())) {
-        dose = dose + " " + prescriptionTreatmentDto.getInstructionName();
+      if (Objects.nonNull(dto.getInstructionName())) {
+        dose = dose + " " + dto.getInstructionName();
       }
-      if (StringUtils.isNotEmpty(prescriptionTreatmentDto.getMedicineNote())) {
-        dose = dose + " " + prescriptionTreatmentDto.getMedicineNote();
+      if (StringUtils.isNotEmpty(dto.getMedicineNote())) {
+        dose = dose + " " + dto.getMedicineNote();
       }
       return dose.trim();
     }

@@ -10,4 +10,6 @@ import lombok.*;
 public class PrescriptionLabelReportDto {
   private String label;
   private String text;
+  private Double treatmentSerial;
+
 }
