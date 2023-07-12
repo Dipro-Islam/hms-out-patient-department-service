@@ -101,9 +101,6 @@ public class PrescriptionService {
 
     if (!StringUtils.isEmpty(prescriptionDto.getAdmissionRequestDepartmentId())) {
       var admissionRequestDto = PrescriptionTransform.toAdmissionRequestDto(prescriptionFromDb, prescriptionDto);
-      if (prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.EMERGENCY_GENERAL)) {
-        admissionRequestDto.setFormEmergencyDepartmentFlag(true);
-      }
       clinicalSupport.saveAdmissionRequest(admissionRequestDto);
     }
 
