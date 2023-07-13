@@ -11,7 +11,7 @@ security:
   oauth2:
     resource:
       jwk:
-        key-set-uri: http://116.68.206.158:9012/api/v1/authentication/oauth2/jwk
+        key-set-uri: http://192.168.10.84:9012/api/v1/authentication/oauth2/jwk
 
 spring:
   cloud:
@@ -24,8 +24,8 @@ spring:
       maximum-pool-size: 100
       idle-timeout: 10000
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://116.68.206.158:9042/somch_opd_dev
-    # jdbc:postgresql://116.68.206.158:9042/somch_opd_dev?user=somch_dev_user&password=somch_dev_user
+    url: jdbc:postgresql://192.168.10.84:5432/somch_opd_dev
+    # jdbc:postgresql://192.168.10.84:5432/somch_opd_dev?user=somch_dev_user&password=somch_dev_user
     name: somch_opd_dev
     username: somch_dev_user
     password: somch_dev_user
@@ -53,7 +53,7 @@ spring:
       FAIL_ON_EMPTY_BEANS: false
 
   zipkin:
-    base-url: http://116.68.206.158:9071/
+    base-url: http://192.168.10.84:9071/
   sleuth:
     sampler:
       probability: 1.0
