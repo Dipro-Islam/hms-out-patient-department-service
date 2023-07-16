@@ -1,6 +1,7 @@
 package co.egen.somch.opd.proxy.clinical_service;
 
 import co.egen.somch.common.dto.clinical_service.AdmissionRequestDto;
+import co.egen.somch.common.dto.clinical_service.TransferRequestDto;
 import co.egen.somch.common.feign.FeignProxyConfig;
 import co.egen.somch.common.feign.OpdMicroServiceUsingFeignApi;
 import co.egen.somch.common.model.ApiResponse;
@@ -20,6 +21,10 @@ public interface ClinicalApi {
   @PutMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveAdmissionRequest)
   ResponseEntity<ApiResponse<AdmissionRequestDto>> updateAdmissionRequest(
     @RequestBody AdmissionRequestDto admissionRequestDto);
+
+  @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveTransferRequest)
+  ResponseEntity<ApiResponse<TransferRequestDto>> saveTransferRequest(
+    @RequestBody TransferRequestDto transferRequestDto);
 
 
 }

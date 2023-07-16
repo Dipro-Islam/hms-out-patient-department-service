@@ -140,17 +140,8 @@ public class Prescription extends Auditable {
   @Column(name = "admission_request_ward_name")
   private String admissionRequestWardName;
 
-  @Column(name = "ipd_transfer_request_department_id_to")
-  private String ipdTransferRequestDepartmentIdTo;
-
-  @Column(name = "ipd_transfer_request_department_name_to")
-  private String ipdTransferRequestDepartmentNameTo;
-
-  @Column(name = "ipd_transfer_request_ward_id_to")
-  private String ipdTransferRequestWardIdTo;
-
-  @Column(name = "ipd_transfer_request_ward_name_to")
-  private String ipdTransferRequestWardNameTo;
+  @Column(name = "ipd_transfer_request_id")
+  private String ipdTransferRequestId;
 
   @OneToOne(mappedBy = "prescription", fetch = FetchType.LAZY)
   @LazyToOne(LazyToOneOption.PROXY)

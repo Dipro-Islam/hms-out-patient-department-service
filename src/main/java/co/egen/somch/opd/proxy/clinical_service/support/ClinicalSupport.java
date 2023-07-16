@@ -2,6 +2,7 @@ package co.egen.somch.opd.proxy.clinical_service.support;
 
 
 import co.egen.somch.common.dto.clinical_service.AdmissionRequestDto;
+import co.egen.somch.common.dto.clinical_service.TransferRequestDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.opd.proxy.clinical_service.ClinicalApi;
@@ -23,6 +24,11 @@ public class ClinicalSupport {
 
   public AdmissionRequestDto updateAdmissionRequest(AdmissionRequestDto admissionRequestDto) {
       return clinicalApi.updateAdmissionRequest(admissionRequestDto).getBody().getData();
+  }
+
+  public TransferRequestDto saveTransferRequest(TransferRequestDto transferRequestDto) {
+    ApiResponse<TransferRequestDto> transferRequestDtoApiResponse = clinicalApi.saveTransferRequest(transferRequestDto).getBody();
+    return Optional.of(transferRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Transfer Request save failed."));
   }
 
 }
