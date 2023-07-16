@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.common.dto.clinical_service.AdmissionRequestDto;
+import co.egen.somch.common.dto.clinical_service.TransferRequestDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDto;
 import co.egen.somch.common.enums.clinical_service.AdmissionRequestStatus;
@@ -92,6 +93,10 @@ public class PrescriptionTransform {
       .admissionRequestDepartmentName(prescription.getAdmissionRequestDepartmentName())
       .admissionRequestWardId(prescription.getAdmissionRequestWardId())
       .admissionRequestWardName(prescription.getAdmissionRequestWardName())
+      .ipdTransferRequestDepartmentIdTo(prescription.getIpdTransferRequestDepartmentIdTo())
+      .ipdTransferRequestDepartmentNameTo(prescription.getIpdTransferRequestDepartmentNameTo())
+      .ipdTransferRequestWardIdTo(prescription.getIpdTransferRequestWardIdTo())
+      .ipdTransferRequestWardNameTo(prescription.getIpdTransferRequestWardNameTo())
       .build();
   }
 
@@ -418,6 +423,10 @@ public class PrescriptionTransform {
       .admissionRequestDepartmentName(prescriptionDto.getAdmissionRequestDepartmentName())
       .admissionRequestWardId(prescriptionDto.getAdmissionRequestWardId())
       .admissionRequestWardName(prescriptionDto.getAdmissionRequestWardName())
+      .ipdTransferRequestDepartmentIdTo(prescriptionDto.getIpdTransferRequestDepartmentIdTo())
+      .ipdTransferRequestDepartmentNameTo(prescriptionDto.getIpdTransferRequestDepartmentNameTo())
+      .ipdTransferRequestWardIdTo(prescriptionDto.getIpdTransferRequestWardIdTo())
+      .ipdTransferRequestWardNameTo(prescriptionDto.getIpdTransferRequestWardNameTo())
       .build();
   }
 
@@ -469,6 +478,10 @@ public class PrescriptionTransform {
     prescription.setAdmissionRequestDepartmentName(prescriptionDto.getAdmissionRequestDepartmentName());
     prescription.setAdmissionRequestWardId(prescriptionDto.getAdmissionRequestWardId());
     prescription.setAdmissionRequestWardName(prescriptionDto.getAdmissionRequestWardName());
+    prescription.setIpdTransferRequestDepartmentIdTo(prescriptionDto.getIpdTransferRequestDepartmentIdTo());
+    prescription.setIpdTransferRequestDepartmentNameTo(prescriptionDto.getIpdTransferRequestDepartmentNameTo());
+    prescription.setIpdTransferRequestWardIdTo(prescriptionDto.getIpdTransferRequestWardIdTo());
+    prescription.setIpdTransferRequestWardNameTo(prescriptionDto.getIpdTransferRequestWardNameTo());
   }
 
   public static MedicineDeliveryDto toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(Prescription prescription, PrescriptionDto prescriptionDto) {
@@ -533,4 +546,31 @@ public class PrescriptionTransform {
       .setRequestedByName(prescription.getPrescribedByName())
       .setEnabled(true);
   }
+
+  public static TransferRequestDto toTransferRequestDto(Prescription prescription, PrescriptionDto prescriptionDto) {
+    return new TransferRequestDto()
+
+      .setPatientName(prescriptionDto.getPatientName())
+      .setPatientId(prescriptionDto.getPatientId())
+      .setPatientRegId(prescriptionDto.getPatientRegId())
+      .setDob(prescriptionDto.getDob())
+      .setGenderId(prescriptionDto.getGenderName())
+      .setGenderName(prescriptionDto.getGenderName())
+      //  .setMobileNumber(prescriptionDto.getMo())
+      .setGenderName(prescriptionDto.getGenderName())
+      .setPrescriptionId(prescription.getId())
+      .setPrescriptionNcId(prescription.getPrescriptionNcId())
+      .setDepartmentIdTo(prescriptionDto.getIpdTransferRequestDepartmentIdTo())
+      .setDepartmentNameTo(prescriptionDto.getIpdTransferRequestDepartmentNameTo())
+      .setWardIdTo(prescriptionDto.getIpdTransferRequestWardIdTo())
+      .setWardNameTo(prescriptionDto.getIpdTransferRequestWardNameTo())
+
+      //requestDateTime
+      .setTransferRequestById(prescription.getPrescribedById())
+      .setTransferRequestByName(prescription.getPrescribedByName())
+      .setTransferRequestAt(prescription.getCreatedDate())
+      .setEnabled(true);
+  }
+
+
 }
