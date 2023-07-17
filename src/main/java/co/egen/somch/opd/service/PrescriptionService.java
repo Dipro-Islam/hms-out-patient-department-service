@@ -103,12 +103,16 @@ public class PrescriptionService {
       var admissionRequestDto = PrescriptionTransform.toAdmissionRequestDto(prescriptionFromDb, prescriptionDto);
       clinicalSupport.saveAdmissionRequest(admissionRequestDto);
     }
-
-    if(Objects.nonNull(prescriptionDto.getAppointmentDto()) && StringUtils.isNotBlank(prescriptionDto.getAppointmentDto().getId())){
+    if (!StringUtils.isEmpty(prescriptionDto.getIpdTransferRequestDepartmentIdTo()) &&
+    prescriptionFromDb.getPrescriptionTypeKey().equals(PrescriptionType.IPD_GENERAL)) {
+      var transferRequestDto = PrescriptionTransform.toTransferRequestDto(prescriptionFromDb, prescriptionDto);
+      var admissionRequestDtoFromClinical = clinicalSupport.saveTransferRequest(transferRequestDto);
+      prescriptionFromDb.setIpdTransferRequestId(admissionRequestDtoFromClinical.getId());
+    }
+    if (Objects.nonNull(prescriptionDto.getAppointmentDto()) && StringUtils.isNotBlank(prescriptionDto.getAppointmentDto().getId())) {
       var appointment = appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentDto().getId(), AppointmentStatus.Prescribed);
     }
     return mapPrescriptionDto(prescriptionFromDb);
-
   }
 
   private void savePrescriptionComposition(Prescription prescription, PrescriptionDto prescriptionDto) {
@@ -159,7 +163,7 @@ public class PrescriptionService {
 
     var admissionRequestDto = PrescriptionTransform.toAdmissionRequestDto(prescriptionFromDb2, prescriptionDto);
 
-    if(!prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.EMERGENCY_GENERAL)){
+    if (!prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.EMERGENCY_GENERAL)) {
       clinicalSupport.updateAdmissionRequest(admissionRequestDto);
     }
 
