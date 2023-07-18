@@ -93,6 +93,8 @@ public class PrescriptionTransform {
       .admissionRequestDepartmentName(prescription.getAdmissionRequestDepartmentName())
       .admissionRequestWardId(prescription.getAdmissionRequestWardId())
       .admissionRequestWardName(prescription.getAdmissionRequestWardName())
+      .lifeStyle(prescription.getLifeStyle())
+      .dischargeNote(prescription.getDischargeNote())
       .build();
   }
 
@@ -419,6 +421,8 @@ public class PrescriptionTransform {
       .admissionRequestDepartmentName(prescriptionDto.getAdmissionRequestDepartmentName())
       .admissionRequestWardId(prescriptionDto.getAdmissionRequestWardId())
       .admissionRequestWardName(prescriptionDto.getAdmissionRequestWardName())
+      .lifeStyle(prescriptionDto.getLifeStyle())
+      .dischargeNote(prescriptionDto.getDischargeNote())
       .build();
   }
 
@@ -470,6 +474,8 @@ public class PrescriptionTransform {
     prescription.setAdmissionRequestDepartmentName(prescriptionDto.getAdmissionRequestDepartmentName());
     prescription.setAdmissionRequestWardId(prescriptionDto.getAdmissionRequestWardId());
     prescription.setAdmissionRequestWardName(prescriptionDto.getAdmissionRequestWardName());
+    prescription.setLifeStyle(prescriptionDto.getLifeStyle());
+    prescription.setDischargeNote(prescriptionDto.getDischargeNote());
   }
 
   public static MedicineDeliveryDto toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(Prescription prescription, PrescriptionDto prescriptionDto) {
@@ -550,7 +556,6 @@ public class PrescriptionTransform {
       .setDepartmentNameTo(prescriptionDto.getIpdTransferRequestDepartmentNameTo())
       .setWardIdTo(prescriptionDto.getIpdTransferRequestWardIdTo())
       .setWardNameTo(prescriptionDto.getIpdTransferRequestWardNameTo())
-
       //requestDateTime
       .setTransferRequestById(prescription.getPrescribedById())
       .setTransferRequestByName(prescription.getPrescribedByName())
