@@ -264,6 +264,12 @@ public class Prescription extends Auditable {
   @Column(name = "post_ot_note")
   private String postOtNote;
 
+  @Column(name = "discharge_note")
+  private String dischargeNote;
+
+  @Column(name = "life_style")
+  private String lifeStyle;
+
   @Column(name = "discharge_type_enum_key")
   @Enumerated(EnumType.STRING)
   private DischargeTypeEnum dischargeTypeEnumKey;
