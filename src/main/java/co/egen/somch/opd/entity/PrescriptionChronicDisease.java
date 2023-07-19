@@ -1,6 +1,8 @@
 package co.egen.somch.opd.entity;
 
 
+import co.egen.somch.common.enums.opd_service.AllergyType;
+import co.egen.somch.common.enums.opd_service.DiseaseType;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
@@ -77,4 +79,8 @@ public class PrescriptionChronicDisease extends Auditable {
 
   @Column(name = "duration_unit_name")
   private String durationUnitName; //lookup
+
+  @Column(name = "disease_type", nullable = false)
+  @Enumerated(EnumType.STRING)
+  private DiseaseType diseaseType;
 }

@@ -258,12 +258,6 @@ public class Prescription extends Auditable {
   @Column(name = "discharge_doctor_name")
   private String dischargeDoctorName;
 
-  @Column(name = "pre_ot_note")
-  private String preOtNote;
-
-  @Column(name = "post_ot_note")
-  private String postOtNote;
-
   @Column(name = "discharge_note")
   private String dischargeNote;
 
