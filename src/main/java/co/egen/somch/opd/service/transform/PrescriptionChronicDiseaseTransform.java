@@ -40,6 +40,7 @@ public class PrescriptionChronicDiseaseTransform {
       .duration(chronicDiseaseDto.getDuration())
       .durationUnitId(chronicDiseaseDto.getDurationUnitId())
       .durationUnitName(chronicDiseaseDto.getDurationUnitName())
+      .diseaseType(chronicDiseaseDto.getDiseaseType())
       .build();
     if (Objects.nonNull(chronicDiseaseDto.getEnabled()) && chronicDiseaseDto.getEnabled() == false) {
       prescriptionChronicDisease.setEnabled(false);
@@ -79,6 +80,7 @@ public class PrescriptionChronicDiseaseTransform {
       .durationUnitName(chronicDisease.getDurationUnitName())
       .createdDate(chronicDisease.getCreatedDate())
       .lastModifiedDate(chronicDisease.getLastModifiedDate())
+      .diseaseType(chronicDisease.getDiseaseType())
       .build();
   }
 }

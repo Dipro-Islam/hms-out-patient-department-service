@@ -83,8 +83,6 @@ public class PrescriptionTransform {
       .policeCaseReason(prescription.getPoliceCaseReason())
       .dischargeDoctorId(prescription.getDischargeDoctorId())
       .dischargeDoctorName(prescription.getDischargeDoctorName())
-      .preOtNote(prescription.getPreOtNote())
-      .postOtNote(prescription.getPostOtNote())
       .dischargeTypeEnumKey(prescription.getDischargeTypeEnumKey())
       .dischargeTypeEnumValue(prescription.getDischargeTypeEnumValue())
       .createdDate(prescription.getCreatedDate())
@@ -413,8 +411,6 @@ public class PrescriptionTransform {
       .policeCaseReason(prescriptionDto.getPoliceCaseReason())
       .dischargeDoctorId(prescriptionDto.getDischargeDoctorId())
       .dischargeDoctorName(prescriptionDto.getDischargeDoctorName())
-      .preOtNote(prescriptionDto.getPreOtNote())
-      .postOtNote(prescriptionDto.getPostOtNote())
       .dischargeTypeEnumKey(prescriptionDto.getDischargeTypeEnumKey())
       .dischargeTypeEnumValue(prescriptionDto.getDischargeTypeEnumValue())
       .admissionRequestDepartmentId(prescriptionDto.getAdmissionRequestDepartmentId())
@@ -466,8 +462,6 @@ public class PrescriptionTransform {
     prescription.setPoliceCaseReason(prescriptionDto.getPoliceCaseReason());
     prescription.setDischargeDoctorId(prescriptionDto.getDischargeDoctorId());
     prescription.setDischargeDoctorName(prescriptionDto.getDischargeDoctorName());
-    prescription.setPreOtNote(prescriptionDto.getPreOtNote());
-    prescription.setPostOtNote(prescriptionDto.getPostOtNote());
     prescription.setDischargeTypeEnumKey(prescriptionDto.getDischargeTypeEnumKey());
     prescription.setDischargeTypeEnumValue(prescriptionDto.getDischargeTypeEnumValue());
     prescription.setAdmissionRequestDepartmentId(prescriptionDto.getAdmissionRequestDepartmentId());
