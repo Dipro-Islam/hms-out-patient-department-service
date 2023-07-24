@@ -1,7 +1,8 @@
 package co.egen.somch.opd.proxy.clinical_service;
 
-import co.egen.somch.common.dto.clinical_service.AdmissionRequestDto;
-import co.egen.somch.common.dto.clinical_service.TransferRequestDto;
+import co.egen.somch.common.dto.clinical_service.request_dto.AdmissionRequestDto;
+import co.egen.somch.common.dto.clinical_service.request_dto.DischargeRequestDto;
+import co.egen.somch.common.dto.clinical_service.request_dto.TransferRequestDto;
 import co.egen.somch.common.feign.FeignProxyConfig;
 import co.egen.somch.common.feign.OpdMicroServiceUsingFeignApi;
 import co.egen.somch.common.model.ApiResponse;
@@ -25,6 +26,10 @@ public interface ClinicalApi {
   @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveTransferRequest)
   ResponseEntity<ApiResponse<TransferRequestDto>> saveTransferRequest(
     @RequestBody TransferRequestDto transferRequestDto);
+
+  @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveDischargeRequest)
+  ResponseEntity<ApiResponse<DischargeRequestDto>> saveDischargeRequest(
+    @RequestBody DischargeRequestDto dischargeRequestDto);
 
 
 }
