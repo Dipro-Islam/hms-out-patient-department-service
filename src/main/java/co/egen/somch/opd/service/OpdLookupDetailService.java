@@ -27,6 +27,7 @@ import org.springframework.util.ObjectUtils;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -45,7 +46,10 @@ public class OpdLookupDetailService {
     final QOpdLookupDetail qOpdLookupDetail = QOpdLookupDetail.opdLookupDetail;
     final JPAQuery<OpdLookupDetail> query = new JPAQuery<>(entityManager);
     OpdLookupDetail opdLookupDetailFromDb = query.from(qOpdLookupDetail)
-      .where(qOpdLookupDetail.name.equalsIgnoreCase(opdLookupDetailDto.getName()))
+      .where(
+        qOpdLookupDetail.name.equalsIgnoreCase(opdLookupDetailDto.getName())
+          .and(qOpdLookupDetail.opdLookupEnumKey.eq(opdLookupDetailDto.getOpdLookupEnumKey()))
+      )
       .fetchFirst();
 
     if (ObjectUtils.isEmpty(opdLookupDetailFromDb)) {
@@ -60,20 +64,18 @@ public class OpdLookupDetailService {
   public OpdLookupDetailDto update(String id, OpdLookupDetailDto opdLookupDetailDto) {
 
     final QOpdLookupDetail qOpdLookupDetail = QOpdLookupDetail.opdLookupDetail;
-    final JPAQuery<OpdLookupDetail> query = new JPAQuery<>(entityManager);
-    OpdLookupDetail opdLookupDetailFromDb = query.from(qOpdLookupDetail)
-      .where(qOpdLookupDetail.id.eq(opdLookupDetailDto.getId()))
+    final JPAQuery<OpdLookupDetail> query3 = new JPAQuery<>(entityManager);
+    OpdLookupDetail opdLookupDetailFromDb3 = query3.from(qOpdLookupDetail)
+      .where(
+        qOpdLookupDetail.name.equalsIgnoreCase(opdLookupDetailDto.getName())
+          .and(qOpdLookupDetail.opdLookupEnumKey.eq(opdLookupDetailDto.getOpdLookupEnumKey()))
+          .and(qOpdLookupDetail.id.ne(opdLookupDetailDto.getId()))
+      )
       .fetchFirst();
-
-    if(!opdLookupDetailFromDb.getName().equalsIgnoreCase(opdLookupDetailDto.getName())){
-      final JPAQuery<OpdLookupDetail> query2 = new JPAQuery<>(entityManager);
-      OpdLookupDetail opdLookupDetailFromDb2 = query2.from(qOpdLookupDetail)
-        .where(qOpdLookupDetail.name.equalsIgnoreCase(opdLookupDetailDto.getName()))
-        .fetchFirst();
-      if (!ObjectUtils.isEmpty(opdLookupDetailFromDb2)) {
-        throw new UserInformException(String.format("OpdLookupDetail name already exist"));
-      }
+    if( Objects.nonNull(opdLookupDetailFromDb3)){
+      throw new UserInformException(String.format("OpdLookupDetail name already exist"));
     }
+
 
     OpdLookupDetail ld = null;
     if (opdLookupDetailDto.getParentId() != null) {
