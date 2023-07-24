@@ -1,8 +1,9 @@
 package co.egen.somch.opd.proxy.clinical_service.support;
 
 
-import co.egen.somch.common.dto.clinical_service.AdmissionRequestDto;
-import co.egen.somch.common.dto.clinical_service.TransferRequestDto;
+import co.egen.somch.common.dto.clinical_service.request_dto.AdmissionRequestDto;
+import co.egen.somch.common.dto.clinical_service.request_dto.DischargeRequestDto;
+import co.egen.somch.common.dto.clinical_service.request_dto.TransferRequestDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.opd.proxy.clinical_service.ClinicalApi;
@@ -29,6 +30,11 @@ public class ClinicalSupport {
   public TransferRequestDto saveTransferRequest(TransferRequestDto transferRequestDto) {
     ApiResponse<TransferRequestDto> transferRequestDtoApiResponse = clinicalApi.saveTransferRequest(transferRequestDto).getBody();
     return Optional.of(transferRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Transfer Request save failed."));
+  }
+
+  public DischargeRequestDto saveDischargeRequest(DischargeRequestDto dischargeRequestDto) {
+    ApiResponse<DischargeRequestDto> dischargeRequestDtoApiResponse = clinicalApi.saveDischargeRequest(dischargeRequestDto).getBody();
+    return Optional.of(dischargeRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Discharge Request save failed."));
   }
 
 }
