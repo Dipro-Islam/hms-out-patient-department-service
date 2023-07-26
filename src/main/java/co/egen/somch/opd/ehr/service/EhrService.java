@@ -137,7 +137,7 @@ public class EhrService {
 
     List<PatientTimelineResponseDto> responseDtoList = Stream.concat(patientTimelineResponseDtoForPrescriptionList.stream(), patientTimelineResponseDtoForInvestigationList.stream())
             .collect(Collectors.toList());
-    responseDtoList.sort(Comparator.comparing(PatientTimelineResponseDto::getCreatedDate));
+    responseDtoList.sort(Comparator.comparing(PatientTimelineResponseDto::getCreatedDate, Comparator.nullsFirst(Comparator.naturalOrder())));
     return responseDtoList;
   }
 

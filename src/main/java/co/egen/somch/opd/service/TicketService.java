@@ -634,7 +634,7 @@ public class TicketService {
               .build();
           }).collect(Collectors.toList());
       }).flatMap(List::stream)
-      .sorted(Comparator.comparing(TicketCollectionSummaryReportDto::getTicketDate))
+      .sorted(Comparator.comparing(TicketCollectionSummaryReportDto::getTicketDate, Comparator.nullsFirst(Comparator.naturalOrder())))
       .collect(Collectors.toList());
 
     InputStream reportFile = functionInputStream.apply("/reports/jrxml/ticket_collection_summary_report.jrxml");

@@ -50,7 +50,8 @@ public class PrescriptionEmergencyReportService {
             List<Prescription> prescriptionList = prescriptionQueryService.getPrescriptionList(searchDto);
 
             List<PrescriptionReportDto> prescriptionReportDtoList = toPrescriptionReportDtoList(prescriptionList).stream()
-                .sorted(Comparator.comparing(PrescriptionReportDto::getEmergencyPatientType))
+                .sorted(Comparator.comparing(PrescriptionReportDto::getEmergencyPatientType,
+                  Comparator.nullsFirst(Comparator.naturalOrder())))
                 .collect(Collectors.toList());
 
             InputStream reportFile = function.apply("/reports/jrxml/emergencyPrescriptionListReportV2.jrxml");

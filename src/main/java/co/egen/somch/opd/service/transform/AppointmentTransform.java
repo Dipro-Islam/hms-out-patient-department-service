@@ -183,7 +183,7 @@ public class AppointmentTransform {
   public static List<AppointmentDetailReportDto> appointmentDetailReportDtoList(List<Appointment> appointmentList) {
     return appointmentList.stream()
       .map(itm-> prepareAppointmentDetailReportDto(itm))
-      .sorted(Comparator.comparing(AppointmentDetailReportDto::getDepartmentName))
+      .sorted(Comparator.comparing(AppointmentDetailReportDto::getDepartmentName, Comparator.nullsFirst(Comparator.naturalOrder())))
       .collect(Collectors.toList());
   }
 
