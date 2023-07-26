@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="opd_general_prescriptionV1" pageWidth="420" pageHeight="595" columnWidth="380" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="6e264ffb-27b9-4a3a-bb19-8eb69c795ec9">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Sample DB"/>
@@ -1110,13 +1110,14 @@
 					</jr:table>
 				</componentElement>
 				<componentElement>
-					<reportElement positionType="Float" x="0" y="92" width="180" height="10" isRemoveLineWhenBlank="true" uuid="c2e7f41f-f0a4-414c-bf0a-5355350cbd6b">
+					<reportElement positionType="Float" x="0" y="92" width="180" height="5" isRemoveLineWhenBlank="true" uuid="c2e7f41f-f0a4-414c-bf0a-5355350cbd6b">
 						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 6_TH"/>
 						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 6_CH"/>
 						<property name="com.jaspersoft.studio.table.style.detail" value="Table 6_TD"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<property name="com.jaspersoft.studio.components.autoresize.proportional" value="true"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<printWhenExpression><![CDATA[$P{diagnosisList}!=null]]></printWhenExpression>
 					</reportElement>
 					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
@@ -1148,7 +1149,7 @@
 					</jr:table>
 				</componentElement>
 				<componentElement>
-					<reportElement positionType="Float" x="0" y="102" width="180" height="10" isRemoveLineWhenBlank="true" uuid="c704b3c9-b471-4002-ba1a-5dda25ff2965">
+					<reportElement positionType="Float" x="0" y="97" width="180" height="4" isRemoveLineWhenBlank="true" uuid="c704b3c9-b471-4002-ba1a-5dda25ff2965">
 						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 7_TH"/>
 						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 7_CH"/>
@@ -1304,7 +1305,7 @@
 					</jr:table>
 				</componentElement>
 				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="0" y="112" width="180" height="10" isRemoveLineWhenBlank="true" uuid="cd41c088-4f84-41ed-baaf-30219cd4b254">
+					<reportElement positionType="Float" x="0" y="101" width="180" height="10" isRemoveLineWhenBlank="true" uuid="cd41c088-4f84-41ed-baaf-30219cd4b254">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<printWhenExpression><![CDATA[$P{disposal} !=null]]></printWhenExpression>
@@ -1315,7 +1316,7 @@
 					<textFieldExpression><![CDATA["<b>Disposal : </b> "+$P{disposal}]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="0" y="122" width="180" height="10" isRemoveLineWhenBlank="true" uuid="968ceb58-f678-47a7-afce-5627916b6aec">
+					<reportElement positionType="Float" x="0" y="111" width="180" height="10" isRemoveLineWhenBlank="true" uuid="968ceb58-f678-47a7-afce-5627916b6aec">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<printWhenExpression><![CDATA[$P{referredHospital} !=null]]></printWhenExpression>
@@ -1326,7 +1327,7 @@
 					<textFieldExpression><![CDATA["<b>Referred Hospital:</b> "+$P{referredHospital}]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="0" y="132" width="180" height="10" isRemoveLineWhenBlank="true" uuid="f9a4df06-5284-4421-b73e-bfb313c62e15">
+					<reportElement positionType="Float" x="0" y="121" width="180" height="10" isRemoveLineWhenBlank="true" uuid="f9a4df06-5284-4421-b73e-bfb313c62e15">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<printWhenExpression><![CDATA[$P{referredDoctor} !=null]]></printWhenExpression>
@@ -1337,7 +1338,7 @@
 					<textFieldExpression><![CDATA["<b>Referred Doctor:</b> "+$P{referredDoctor}]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="0" y="142" width="180" height="10" isRemoveLineWhenBlank="true" uuid="8ec9a6f5-8047-477a-8fd6-8ebaffc38e12">
+					<reportElement positionType="Float" x="0" y="131" width="180" height="10" isRemoveLineWhenBlank="true" uuid="8ec9a6f5-8047-477a-8fd6-8ebaffc38e12">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<printWhenExpression><![CDATA[$P{referredDepartment}!=null]]></printWhenExpression>
@@ -1356,7 +1357,7 @@
 					<textElement verticalAlignment="Middle" markup="html">
 						<font fontName="Nikosh" size="8"/>
 					</textElement>
-					<textFieldExpression><![CDATA["<b>Note:</b> "+$P{noteOrExamination}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$P{noteOrExamination}]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="0" y="162" width="180" height="10" isRemoveLineWhenBlank="true" uuid="37e1c860-94c9-4d51-a618-80e521c0728e">
@@ -1508,6 +1509,17 @@
 						</jr:column>
 					</jr:table>
 				</componentElement>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement positionType="Float" x="0" y="141" width="180" height="10" isRemoveLineWhenBlank="true" uuid="3ed23cb8-5b70-40fa-a353-33135315aa09">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<printWhenExpression><![CDATA[$P{noteOrExamination} !=null]]></printWhenExpression>
+					</reportElement>
+					<textElement verticalAlignment="Middle" markup="html">
+						<font fontName="SansSerif" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA["<b>Note:</b>"]]></textFieldExpression>
+				</textField>
 			</frame>
 			<frame>
 				<reportElement x="181" y="2" width="208" height="100" uuid="117264f3-7cdd-4aa5-87fb-25c0fc3a5a0e">
