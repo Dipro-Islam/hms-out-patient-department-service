@@ -294,7 +294,7 @@ public class PrescriptionReportUtil {
     public static List<PrescriptionLabelReportDto> putMedicineListValue(PrescriptionDto prescriptionDto) {
 
       List<PrescriptionTreatmentDto> treatmentDtoList = prescriptionDto.getPrescriptionTreatmentDtoList().stream()
-          .sorted(Comparator.comparing(PrescriptionTreatmentDto::getTreatmentSerial))
+          .sorted(Comparator.comparing(PrescriptionTreatmentDto::getTreatmentSerial, Comparator.nullsFirst(Comparator.naturalOrder())))
           .collect(Collectors.toList());
 
       List<MedicationType> medicationTypeList = treatmentDtoList.stream()
@@ -305,7 +305,7 @@ public class PrescriptionReportUtil {
       return medicationTypeList.stream()
           .map(itm-> getMedicationTypeWisePrescriptionLabelReportDto(treatmentDtoList, itm))
           .flatMap(x-> x.stream())
-          .sorted(Comparator.comparing(PrescriptionLabelReportDto::getTreatmentSerial))
+          .sorted(Comparator.comparing(PrescriptionLabelReportDto::getTreatmentSerial, Comparator.nullsFirst(Comparator.naturalOrder())))
           .collect(Collectors.toList());
     }
 

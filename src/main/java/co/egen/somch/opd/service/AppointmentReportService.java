@@ -157,7 +157,7 @@ public class AppointmentReportService {
                   .toDepartmentWiseAppointmentSummaryReportDto(doctorDateApp.getValue()))
               .collect(Collectors.toList());
         }).flatMap(x -> x.stream())
-        .sorted(Comparator.comparing(DepartmentWiseAppointmentSummaryReportDto::getDoctorName))
+        .sorted(Comparator.comparing(DepartmentWiseAppointmentSummaryReportDto::getDoctorName, Comparator.nullsFirst(Comparator.naturalOrder())))
         .collect(Collectors.toList());
 
     String roomNo = "";
@@ -209,7 +209,7 @@ public class AppointmentReportService {
                     .build();
               }).collect(Collectors.toList());
         }).flatMap(List::stream)
-        .sorted(Comparator.comparing(TicketCollectionSummaryReportDto::getTicketDate))
+        .sorted(Comparator.comparing(TicketCollectionSummaryReportDto::getTicketDate, Comparator.nullsFirst(Comparator.naturalOrder())))
         .collect(Collectors.toList());
 
     InputStream reportFile = function.apply("/reports/jrxml/opd_ticket_collection_summary_report.jrxml");
@@ -250,7 +250,8 @@ public class AppointmentReportService {
         .map(itm-> {
           return itm.getValue().stream()
               .map(detailDto-> AppointmentReportTransform.toTicketCollectionDetailReportDto(detailDto))
-              .sorted(Comparator.comparing(co.egen.somch.opd.dto.report.TicketCollectionDetailReportDto::getTicketDate))
+              .sorted(Comparator.comparing(co.egen.somch.opd.dto.report.TicketCollectionDetailReportDto::getTicketDate,
+                Comparator.nullsFirst(Comparator.naturalOrder())))
               .collect(Collectors.toList());
         }).flatMap(x -> x.stream())
         .collect(Collectors.toList());
@@ -381,7 +382,7 @@ public class AppointmentReportService {
                   .toDepartmentWiseAppointmentSummaryReportDto(doctorDateApp.getValue()))
               .collect(Collectors.toList());
         }).flatMap(x -> x.stream())
-        .sorted(Comparator.comparing(DepartmentWiseAppointmentSummaryReportDto::getDoctorName))
+        .sorted(Comparator.comparing(DepartmentWiseAppointmentSummaryReportDto::getDoctorName, Comparator.nullsFirst(Comparator.naturalOrder())))
         .collect(Collectors.toList());
 
     String roomNo = "";
@@ -429,7 +430,8 @@ public class AppointmentReportService {
         .map(itm-> {
           return itm.getValue().stream()
               .map(detailDto-> AppointmentReportTransform.toTicketCollectionDetailReportDto(detailDto))
-              .sorted(Comparator.comparing(co.egen.somch.opd.dto.report.TicketCollectionDetailReportDto::getTicketDate))
+              .sorted(Comparator.comparing(co.egen.somch.opd.dto.report.TicketCollectionDetailReportDto::getTicketDate,
+                Comparator.nullsFirst(Comparator.naturalOrder())))
               .collect(Collectors.toList());
         }).flatMap(x -> x.stream())
         .collect(Collectors.toList());

@@ -28,7 +28,8 @@ public class LookupEnumService {
         .setLookupKey(le.getValue0())
         .setLookupName(le.getValue1())
         .setParentKey(le.getValue2())
-      ).sorted(Comparator.comparing(OpdLookupEnumDto::getLookupKey)).collect(Collectors.toList());
+      ).sorted(Comparator.comparing(OpdLookupEnumDto::getLookupKey,
+        Comparator.nullsFirst(Comparator.naturalOrder()))).collect(Collectors.toList());
   }
 
 }
