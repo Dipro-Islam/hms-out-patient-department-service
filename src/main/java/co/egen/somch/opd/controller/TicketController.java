@@ -33,125 +33,121 @@ import java.util.UUID;
 @Slf4j
 public class TicketController extends BadRequestHandler {
 
-    private final ApiResponseEntityFactory responseFactory;
-    private final TicketService ticketService;
+  private final ApiResponseEntityFactory responseFactory;
+  private final TicketService ticketService;
 
-    @PostMapping()
-    public ResponseEntity<ApiResponse<TicketResponse>> save(@Valid @RequestBody TicketDto ticketDto) {
-        return responseFactory.saveResponse("Data Saved Successfully.",
-                ticketService.saveTicket(ticketDto));
+  @PostMapping("/save-from-walkin-for-general")
+  public ResponseEntity<ApiResponse<TicketResponse>> saveFromWalkinForGeneral(@Valid @RequestBody TicketDto ticketDto) {
+    return responseFactory.saveResponse("Data Saved Successfully.",
+      ticketService.saveFromWalkinForGeneral(ticketDto));
+  }
+
+  @PostMapping("/save-from-walkin-for-privilege")
+  public ResponseEntity<ApiResponse<TicketResponse>> saveFromWalkinForPrivilege(@Valid @RequestBody TicketDto ticketDto) {
+    return responseFactory.saveResponse("Data Saved Successfully.",
+      ticketService.saveFromWalkinForPrivilege(ticketDto));
+  }
+
+  @PostMapping("/save/by-patient")
+  public ResponseEntity<ApiResponse<ShurjoPayPaymentResponse>> saveTicketByPatient(@Valid @RequestBody TicketDto ticketDto) {
+    return responseFactory.saveResponse("Data Saved Successfully.",
+      ticketService.saveTicketByPatient(ticketDto));
+  }
+
+  @PutMapping("/on-pay/by-patient")
+  public ResponseEntity<ApiResponse<ShurjoPaymentVerifyResponse>> paymentVerify(
+    @Valid @RequestBody ShurjoPaymentVerifyRequest paymentVerifyDto) {
+    return responseFactory.getResponse(ticketService.onlinePayTicketByPatient(paymentVerifyDto));
+  }
+
+  @PutMapping("/on-retry/by-patient")
+  public ResponseEntity<ApiResponse<ShurjoPaymentRetryResponse>> paymentRetry(
+    @Valid @RequestBody ShurjoPaymentVerifyRequest paymentVerifyDto) {
+    return responseFactory.getResponse(ticketService.paymentRetryByPatient(paymentVerifyDto));
+  }
+
+  @PutMapping("/update")
+  public ResponseEntity<ApiResponse<TicketResponse>> update(
+    @RequestParam String id,
+    @Valid @RequestBody TicketDto ticketDto) {
+    return responseFactory.updateResponse("Successfully Updated",
+      ticketService.updateTicketById(id, ticketDto));
+  }
+
+  @PostMapping("/search")
+  public ResponseEntity<ApiResponse<Page<TicketResponse>>> searchTicket(@RequestBody TicketSearchDto searchDto) {
+    if (Objects.isNull(searchDto.getPage())) {
+      throw new UserInformException("Page must be not null");
     }
-
-    @PostMapping("/save/by-patient")
-    public ResponseEntity<ApiResponse<ShurjoPayPaymentResponse>> saveTicketByPatient(@Valid @RequestBody TicketDto ticketDto) {
-        try {
-            return responseFactory.saveResponse("Data Saved Successfully.",
-                    ticketService.saveTicketByPatient(ticketDto));
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw new UserInformException("error..");
-        }
+    if (Objects.isNull(searchDto.getSize()) || searchDto.getSize() > 300) {
+      throw new UserInformException("Size must be from 0 to 300");
     }
+    return responseFactory.getResponse(ticketService.searchTicketPage(searchDto));
+  }
 
-    @PutMapping("/on-pay/by-patient")
-    public ResponseEntity<ApiResponse<ShurjoPaymentVerifyResponse>> paymentVerify(
-            @Valid @RequestBody ShurjoPaymentVerifyRequest paymentVerifyDto) {
-
-        return responseFactory.getResponse(ticketService.onlinePayTicketByPatient(paymentVerifyDto));
+  @PostMapping("/patient/search")
+  public ResponseEntity<ApiResponse<Page<TicketResponse>>> searchTicketForSearch(@RequestBody TicketSearchDto searchDto) {
+    if (Objects.isNull(searchDto.getPage())) {
+      throw new UserInformException("Page must be not null");
     }
-
-    @PutMapping("/on-retry/by-patient")
-    public ResponseEntity<ApiResponse<ShurjoPaymentRetryResponse>> paymentRetry(
-            @Valid @RequestBody ShurjoPaymentVerifyRequest paymentVerifyDto) {
-
-        return responseFactory.getResponse(ticketService.paymentRetryByPatient(paymentVerifyDto));
+    if (Objects.isNull(searchDto.getSize()) || searchDto.getSize() > 300) {
+      throw new UserInformException("Size must be from 0 to 300");
     }
+    return responseFactory.getResponse(ticketService.searchTicketPageForPatient(searchDto));
+  }
 
-    @PutMapping()
-    public ResponseEntity<ApiResponse<TicketResponse>> update(
-            @RequestParam String id,
-            @Valid @RequestBody TicketDto ticketDto) {
-        return responseFactory.updateResponse("Successfully Updated",
-                ticketService.updateTicketById(id, ticketDto));
+  @PostMapping("/download-registration-ticket")
+  public ResponseEntity<?> generateRegistrationTicket(@RequestBody TicketSearchDto searchDto) {
+    try {
+      String fileName = UUID.randomUUID().toString().concat(".pdf");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_PDF);
+      headers.setContentDispositionFormData("filename", fileName);
+      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+        .body(ticketService.generateRegistrationTicket(searchDto));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound();
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in TicketController:: generateRegistrationTicket [{}]", e.getMessage());
+      return responseFactory.errorResponse("Error");
     }
+  }
 
-    @PostMapping("/search")
-    public ResponseEntity<ApiResponse<Page<TicketResponse>>> searchTicket(@RequestBody TicketSearchDto searchDto) {
-        if (Objects.isNull(searchDto.getPage())) {
-            throw new UserInformException("Page must be not null");
-        }
-        if (Objects.isNull(searchDto.getSize()) || searchDto.getSize() > 300) {
-            throw new UserInformException("Size must be from 0 to 300");
-        }
-        return responseFactory.getResponse(ticketService.searchTicketPage(searchDto));
-
+  @PostMapping("/generate-emergency-ticket-collection-summary-report")
+  public ResponseEntity<?> generateEmergencyTicketCollectionSummaryReport(@RequestBody TicketSearchDto searchDto) {
+    try {
+      String fileName = UUID.randomUUID().toString().concat(".pdf");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_PDF);
+      headers.setContentDispositionFormData("filename", fileName);
+      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+        .body(ticketService.generateEmergencyTicketCollectionSummaryReport(searchDto));
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in TicketController:: generateEmergencyTicketCollectionSummaryReport [{}]", e.getMessage());
+      return responseFactory.errorResponse("Error");
     }
+  }
 
-    @PostMapping("/patient/search")
-    public ResponseEntity<ApiResponse<Page<TicketResponse>>> searchTicketForSearch(@RequestBody TicketSearchDto searchDto) {
-
-        if (Objects.isNull(searchDto.getPage())) {
-            throw new UserInformException("Page must be not null");
-        }
-        if (Objects.isNull(searchDto.getSize()) || searchDto.getSize() > 300) {
-            throw new UserInformException("Size must be from 0 to 300");
-        }
-        return responseFactory.getResponse(ticketService.searchTicketPageForPatient(searchDto));
+  @PostMapping("/download-emergency-registration-ticket")
+  public ResponseEntity<?> generateEmergencyRegistrationTicket(@RequestBody TicketSearchDto searchDto) {
+    try {
+      String fileName = UUID.randomUUID().toString().concat(".pdf");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_PDF);
+      headers.setContentDispositionFormData("filename", fileName);
+      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+        .body(ticketService.generateEmergencyRegistrationTicket(searchDto));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound();
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in TicketController:: generateEmergencyRegistrationTicketWithAppointmentSlip [{}]", e.getMessage());
+      return responseFactory.errorResponse("Error");
     }
-
-    @PostMapping("/download-registration-ticket")
-    public ResponseEntity<?> generateRegistrationTicket(@RequestBody TicketSearchDto searchDto) {
-        try {
-            String fileName = UUID.randomUUID().toString().concat(".pdf");
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", fileName);
-            return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(ticketService.generateRegistrationTicket(searchDto));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound();
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in TicketController:: generateRegistrationTicket [{}]", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-
-    @PostMapping("/generate-emergency-ticket-collection-summary-report")
-    public ResponseEntity<?> generateEmergencyTicketCollectionSummaryReport(@RequestBody TicketSearchDto searchDto) {
-        try {
-            String fileName = UUID.randomUUID().toString().concat(".pdf");
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", fileName);
-            return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(ticketService.generateEmergencyTicketCollectionSummaryReport(searchDto));
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in TicketController:: generateEmergencyTicketCollectionSummaryReport [{}]", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-
-
-    @PostMapping("/download-emergency-registration-ticket")
-    public ResponseEntity<?> generateEmergencyRegistrationTicket(@RequestBody TicketSearchDto searchDto) {
-        try {
-            String fileName = UUID.randomUUID().toString().concat(".pdf");
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", fileName);
-            return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(ticketService.generateEmergencyRegistrationTicket(searchDto));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound();
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in TicketController:: generateEmergencyRegistrationTicketWithAppointmentSlip [{}]", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
+  }
 
 }

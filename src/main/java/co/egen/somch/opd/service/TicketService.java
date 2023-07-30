@@ -97,126 +97,150 @@ public class TicketService {
   private String DATE_PATTERN = "dd/MM/yyyy";
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
-  public TicketResponse saveTicket(TicketDto ticketDto) {
-    if (patientCanBuyCheck(ticketDto)) {
-      synchronized (this) {
-        var patientRegInfoDto = this.getPatientRegInfoDto(
-          PatientRegistrationSearch.builder()
-            .patientRegId(ticketDto.getPatientRegId())
-            .build()
-        );
-        ticketDto.setTicketNcId(this.generateTicketNcId())
-          .setTicketStatus(TicketStatus.Pending)
-          .setPatientId(patientRegInfoDto.getId())
-          .setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
-          .setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())
-          .setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
-            .setGenderId(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderId())
-            .setGenderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())
-            .setDob(LocalDate.parse(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()));
 
-        Ticket ticket = TicketTransform.toTicket(ticketDto);
-        ticket.setPaidFlag(Boolean.FALSE);
-        ticket.setOnlineTransactionInstantiateAt(LocalDateTime.now());
-        ticket.setOnlineTransactionStatus(TransactionStatus.PENDING);
-        ticket = ticketRepository.save(ticket);
-        ticketDto.setId(ticket.getId());
-        PaymentTypeEnum paymentType = PaymentTypeEnum.CASH;
-        this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto,paymentType);
-        return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
-      }
-    } else {
-      throw new UserInformException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
+  /*public TicketResponse saveTicket(TicketDto ticketDto) {
+    patientCanBuyCheck(ticketDto);
+    synchronized (this) {
+      var patientRegInfoDto = this.getPatientRegInfoDto(
+        PatientRegistrationSearch.builder()
+          .patientRegId(ticketDto.getPatientRegId())
+          .build()
+      );
+      Ticket ticket = new Ticket();
+      ticket.setTicketNcId(this.generateTicketNcId());
+      ticket.setTicketStatus(TicketStatus.Pending);
+      ticket.setPatientId(patientRegInfoDto.getId());
+      ticket.setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId());
+
+      ticket.setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())
+      ticket.setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
+      ticket.setGenderId(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderId())
+      ticket.setGenderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())
+      ticket.setDob(LocalDate.parse(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()))
+      ticket.setPaidFlag(Boolean.FALSE);
+      ticket.setOnlineTransactionInstantiateAt(LocalDateTime.now());
+      ticket.setOnlineTransactionStatus(TransactionStatus.PENDING);
+      ticket = ticketRepository.save(ticket);
+      ticketDto.setId(ticket.getId());
+      PaymentTypeEnum paymentType = PaymentTypeEnum.CASH;
+      this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto, paymentType);
+      return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
+    }
+  }*/
+
+  public TicketResponse saveFromWalkinForGeneral(TicketDto ticketDto) {
+    patientCanBuyCheck(ticketDto);
+    synchronized (this) {
+      var patientRegInfoDto = this.getPatientRegInfoDto(
+        PatientRegistrationSearch.builder()
+          .patientRegId(ticketDto.getPatientRegId())
+          .build()
+      );
+      Ticket ticket = new Ticket();
+      ticket.setTicketNcId(this.generateTicketNcId());
+      ticket.setTicketStatus(TicketStatus.Pending);
+      ticket.setPatientId(patientRegInfoDto.getId());
+      ticket.setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId());
+      ticket.setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
+      ticket.setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
+      ticket.setGenderId(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderId());
+      ticket.setGenderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
+      ticket.setDob(LocalDate.parse(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()));
+      ticket.setPaidFlag(Boolean.TRUE);
+      ticket.setOnlineTransactionInstantiateAt(LocalDateTime.now());
+      ticket.setOnlineTransactionStatus(TransactionStatus.PENDING);
+      Ticket ticketFromDb = ticketRepository.save(ticket);
+      ticketDto.setId(ticketFromDb.getId());
+      this.callBillingInvoiceSaveForTicket(ticketFromDb, patientRegInfoDto,  PaymentTypeEnum.CASH);
+      return TicketTransform.prepareTicketResponse(ticketFromDb, patientRegInfoDto);
+    }
+  }
+
+  public TicketResponse saveFromWalkinForPrivilege(TicketDto ticketDto) {
+    patientCanBuyCheck(ticketDto);
+    synchronized (this) {
+      var patientRegInfoDto = this.getPatientRegInfoDto(
+        PatientRegistrationSearch.builder()
+          .patientRegId(ticketDto.getPatientRegId())
+          .build()
+      );
+      Ticket ticket = new Ticket();
+      ticket.setTicketNcId(this.generateTicketNcId());
+      ticket.setTicketStatus(TicketStatus.Pending);
+      ticket.setPatientId(patientRegInfoDto.getId());
+      ticket.setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId());
+      ticket.setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
+      ticket.setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
+      ticket.setGenderId(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderId());
+      ticket.setGenderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
+      ticket.setDob(LocalDate.parse(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()));
+      ticket.setPaidFlag(Boolean.TRUE);
+      ticket.setOnlineTransactionInstantiateAt(LocalDateTime.now());
+      ticket.setOnlineTransactionStatus(TransactionStatus.PENDING);
+      ticket = ticketRepository.save(ticket);
+      ticketDto.setId(ticket.getId());
+      this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto, PaymentTypeEnum.CASH);
+      return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
     }
   }
 
   public ShurjoPayPaymentResponse saveTicketByPatient(TicketDto ticketDto) {
-    if (patientCanBuyCheck(ticketDto)) {
-      synchronized (this) {
+    patientCanBuyCheck(ticketDto);
+    synchronized (this) {
+      var patientRegInfoDto = this.getPatientRegInfoDto(
+        PatientRegistrationSearch.builder().patientRegId(ticketDto.getPatientRegId()).build()
+      );
+      ticketDto.setTicketNcId(this.generateTicketNcId())
+        .setTicketStatus(TicketStatus.Pending)
+        .setPatientId(patientRegInfoDto.getId())
+        .setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
+        .setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
+      Ticket ticket = TicketTransform.toTicket(ticketDto);
+      ticket.setPaidFlag(false);
+      ticket = ticketRepository.save(ticket);
+      ticketDto.setId(ticket.getId());
 
-        var patientRegInfoDto = this.getPatientRegInfoDto(
-          PatientRegistrationSearch.builder().patientRegId(ticketDto.getPatientRegId()).build()
-        );
-
-//        //todo: need to replace by api call
-//        PatientRegInfoDto patientRegInfoDto = new PatientRegInfoDto();
-//        PatientRegInfoBasicDto basicDto = new PatientRegInfoBasicDto();
-//        basicDto.setPatientRegId(ticketDto.getPatientRegId());
-//        basicDto.setPatientName("Mahadi Hasan");
-//        PatientRegInfoContactDto contactDto = new PatientRegInfoContactDto();
-//        contactDto.setEmail("mahadi@gmail.com");
-//        contactDto.setPhoneNumber("01830889631");
-//        contactDto.setPermanentAddress("permanent address");
-//        contactDto.setPermanentAddressDivision("permanent address division");
-//        patientRegInfoDto.setPatientRegInfoBasicDto(basicDto);
-//        patientRegInfoDto.setPatientRegInfoContactDto(contactDto);
-
-        ticketDto.setTicketNcId(this.generateTicketNcId())
-          .setTicketStatus(TicketStatus.Pending)
-          .setPatientId(patientRegInfoDto.getId())
-          .setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
-          .setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
-        Ticket ticket = TicketTransform.toTicket(ticketDto);
-        ticket.setPaidFlag(false);
-        ticket = ticketRepository.save(ticket);
-        ticketDto.setId(ticket.getId());
-
-        ShurjoPayPaymentResponse shurjoPayPaymentResponse = shurjoPaymentService.paymentRequest(patientRegInfoDto, ticket);
-        ticket.setOnlineTransactionId(shurjoPayPaymentResponse.getSpTxnId());
-        return shurjoPayPaymentResponse;
-      }
-    } else {
-      throw new UserInformException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
+      ShurjoPayPaymentResponse shurjoPayPaymentResponse = shurjoPaymentService.paymentRequest(patientRegInfoDto, ticket);
+      ticket.setOnlineTransactionId(shurjoPayPaymentResponse.getSpTxnId());
+      return shurjoPayPaymentResponse;
     }
   }
 
   public ShurjoPaymentVerifyResponse onlinePayTicketByPatient(ShurjoPaymentVerifyRequest paymentVerifyDto) {
-
-
-    ShurjoPaymentVerifyResponse verifiedPayment  = shurjoPaymentService.verifyTransaction(paymentVerifyDto);
-
+    ShurjoPaymentVerifyResponse verifiedPayment = shurjoPaymentService.verifyTransaction(paymentVerifyDto);
     Ticket ticket = ticketRepository.findByOnlineTransactionId(verifiedPayment.getSpTxnId())
-        .orElseThrow(()-> new UserInformException(String
-            .format("Ticket not found with id [%s]", verifiedPayment.getSpTxnId())));
-
+      .orElseThrow(() -> new UserInformException(String
+        .format("Ticket not found with id [%s]", verifiedPayment.getSpTxnId())));
     var patientRegInfoDto = this.getPatientRegInfoDto(
       PatientRegistrationSearch.builder()
         .patientRegId(ticket.getPatientRegId())
         .build()
     );
-
     if (verifiedPayment.getSpStatusCode().equals("1000")) {
       ticket.setPaidFlag(Boolean.TRUE);
       ticket.setOnlineTransactionStatus(TransactionStatus.SUCCESS);
-      PaymentTypeEnum paymentType = PaymentTypeEnum.PAYMENT_GATEWAY;
-      this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto,paymentType);
+      this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto, PaymentTypeEnum.PAYMENT_GATEWAY);
     } else {
       ticket.setOnlineTransactionStatus(TransactionStatus.FAILED);
     }
     ticket.setOnlineTransactionVerifiedAt(LocalDateTime.now());
     ticketRepository.save(ticket);
-
     return verifiedPayment;
   }
 
   public ShurjoPaymentRetryResponse paymentRetryByPatient(ShurjoPaymentVerifyRequest paymentVerifyDto) {
-
     ShurjoPaymentVerifyResponse shurjoPaymentVerifyResponse = this.onlinePayTicketByPatient(paymentVerifyDto);
-
-    if(shurjoPaymentVerifyResponse.getSpStatusCode().equals("1000")) {
+    if (shurjoPaymentVerifyResponse.getSpStatusCode().equals("1000")) {
       var rest = new ShurjoPaymentRetryResponse();
       BeanUtils.copyProperties(shurjoPaymentVerifyResponse, rest);
-      return  rest;
+      return rest;
     }
-
     Ticket ticket = ticketRepository.findByOnlineTransactionId(shurjoPaymentVerifyResponse.getSpTxnId())
-        .orElseThrow(()-> new UserInformException(String
-            .format("Ticket not found with id [%s]", shurjoPaymentVerifyResponse.getSpTxnId())));
-
+      .orElseThrow(() -> new UserInformException(String
+        .format("Ticket not found with id [%s]", shurjoPaymentVerifyResponse.getSpTxnId())));
     var patientRegInfoDto = this.getPatientRegInfoDto(
-        PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
+      PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
     );
-
     ShurjoPayPaymentResponse shurjoPayPaymentResponse = shurjoPaymentService.paymentRequest(patientRegInfoDto, ticket);
     ticket.setPaidFlag(Boolean.FALSE);
     ticket.setOnlineTransactionId(shurjoPayPaymentResponse.getSpTxnId());
@@ -228,10 +252,7 @@ public class TicketService {
 
   }
 
-  public void callBillingInvoiceSaveForTicket(
-    Ticket ticket,
-    PatientRegInfoDto patientRegInfoDto, PaymentTypeEnum paymentType) {
-
+  public void callBillingInvoiceSaveForTicket(Ticket ticket, PatientRegInfoDto patientRegInfoDto, PaymentTypeEnum paymentType) {
     var invoiceDto = new InvoiceDto();
     BigDecimal ticketPrice;
     InvoiceCreationSource invoiceCreationSource;
@@ -318,13 +339,13 @@ public class TicketService {
       .set(qTicket.invoiceId, invoiceDtoResponse.getId())
       .set(qTicket.invoiceNcId, invoiceDtoResponse.getInvoiceNcId())
       .set(qTicket.invoiceDate, invoiceDtoResponse.getInvoiceDate())
-      .set(qTicket.lastModifiedBy, this.getUserId())
+      .set(qTicket.lastModifiedBy, this.getCurrentUserId())
       .set(qTicket.lastModifiedDate, LocalDateTime.now())
       .where(qTicket.id.eq(ticket.getId()))
       .execute();
   }
 
-  public String getUserId() {
+  public String getCurrentUserId() {
     String username = "";
     if (Optional.ofNullable(currentEmployeeProvider.getCurrentEmployee()).isPresent()) {
       username = currentEmployeeProvider.getCurrentEmployee().getId();
@@ -334,22 +355,11 @@ public class TicketService {
     return username;
   }
 
+  //can buy one ticket in one department today
   private boolean patientCanBuyCheck(TicketDto ticketDto) {
-    //one ticket daily
-    /*if (CollectionUtils.isEmpty(this.patientDailyTicketList(ticketDto))) {
-      return true;
-    }*/
-    //one ticket per department daily
-    if (CollectionUtils.isEmpty(this.patientDepartmentWiseDailyTicketList(ticketDto))) {
-      return true;
-    }
-    return false;
-  }
-
-  private List<Ticket> patientDepartmentWiseDailyTicketList(TicketDto ticketDto) {
     final QTicket ticket = QTicket.ticket;
     final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
-    return query.from(ticket)
+    List<Ticket> ticketList = query.from(ticket)
       .where(
         ticket.ticketDate.eq(LocalDate.now())
           .and(ticket.patientRegId.eq(ticketDto.getPatientRegId()))
@@ -358,7 +368,12 @@ public class TicketService {
           .and(ticket.ticketStatus.ne(TicketStatus.Invalid))
       )
       .fetch();
+    if (CollectionUtils.isEmpty(ticketList)) {
+      return true;
+    }
+    throw new UserInformException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
   }
+
 
   private List<Ticket> patientDailyTicketList(TicketDto ticketDto) {
     final QTicket ticket = QTicket.ticket;
@@ -428,9 +443,9 @@ public class TicketService {
             .and(qTicket.enabled.eq(true))
         )
         .fetch();
-        if( ticketListForToday.size()>0){
-          throw new UserInformException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
-        }
+      if (ticketListForToday.size() > 0) {
+        throw new UserInformException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
+      }
     }
 
     var ticket = entityValidationService.validateTicket(id);
