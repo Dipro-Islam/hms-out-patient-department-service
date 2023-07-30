@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionTreatmentDto;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTreatmentSearchDto;
 import co.egen.somch.opd.entity.*;
@@ -17,6 +18,7 @@ import org.springframework.util.CollectionUtils;
 import javax.persistence.EntityManager;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -35,6 +37,9 @@ public class PrescriptionTreatmentService {
 
   public void savePrescriptionTreatment(Prescription prescription, List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList) {
     for (PrescriptionTreatmentDto prescriptionTreatmentDto : prescriptionTreatmentDtoList) {
+      if(Objects.isNull(prescriptionTreatmentDto.getTotalMedicine())){
+        throw new UserInformException("Total medicine quantity can not be null");
+      }
       prescriptionTreatmentDto.setGivenTotalMedicine(0.0);
       prescriptionTreatmentDto.setReplaceMedicineId(null);
       prescriptionTreatmentDto.setReplaceMedicineName(null);
