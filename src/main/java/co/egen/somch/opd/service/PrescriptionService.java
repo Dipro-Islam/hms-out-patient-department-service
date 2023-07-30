@@ -248,6 +248,25 @@ public class PrescriptionService {
     return prepareResponsePrescriptionDto(prescription.getId(), prescription);
   }
 
+  public PrescriptionDto getOnePrescriptionForDischarge(PrescriptionSearchDto searchDto) {
+
+    //need to check from clinical whether the discharge request status is pending/completed
+    Predicate predicate = getPrescriptionPredicate(searchDto);
+    final QPrescription qPrescription = QPrescription.prescription;
+
+    final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
+    var prescription = query.from(qPrescription)
+      .where(predicate)
+      .orderBy(qPrescription.prescriptionDate.desc())
+      .fetchFirst();
+
+    if (Objects.isNull(prescription)) {
+      return new PrescriptionDto();
+    }
+
+    return prepareResponsePrescriptionDto(prescription.getId(), prescription);
+  }
+
   public PrescriptionDto getOnePrescriptionByPatient(PrescriptionSearchDto searchDto) {
     //todo check if patient have access to this prescription
     final QPrescription qPrescription = QPrescription.prescription;
