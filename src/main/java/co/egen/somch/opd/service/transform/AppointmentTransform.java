@@ -89,7 +89,9 @@ public class AppointmentTransform {
       .permanentAddressDistrict(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDistrict())
       .permanentAddressUpazila(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressUpazila())
       .permanentAddress(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddress())
-
+      .prescribedAt(appointment.getPrescribedAt())
+      .prescribedById(appointment.getPrescribedById())
+      .prescribedByName(appointment.getPrescribedByName())
       .build();
   }
 

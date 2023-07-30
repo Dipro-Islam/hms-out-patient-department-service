@@ -1,5 +1,6 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.request_dto.PrescriptionSearchDto;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
@@ -114,7 +115,8 @@ public class PrescriptionService {
       clinicalSupport.saveDischargeRequest(dischargeRequestDto);
     }
     if (Objects.nonNull(prescriptionDto.getAppointmentDto()) && StringUtils.isNotBlank(prescriptionDto.getAppointmentDto().getId())) {
-      var appointment = appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentDto().getId(), AppointmentStatus.Prescribed);
+      var appointment = appointmentService
+        .updateAppointmentStatusForPrescriptionSaveAndUpdate(prescriptionDto.getAppointmentDto().getId());
     }
     return mapPrescriptionDto(prescriptionFromDb);
   }
@@ -160,7 +162,10 @@ public class PrescriptionService {
     updatePrescriptionComposition(prescriptionFromDb2, prescriptionDto);
     this.referredAppointmentInfoService.updateReferredAppointmentInfo(prescriptionFromDb2, prescriptionDto);
 
-    var appointment = appointmentService.updateAppointmentStatus(prescriptionDto.getAppointmentId(), AppointmentStatus.Prescribed);
+    if (Objects.nonNull(prescriptionDto.getAppointmentDto()) && StringUtils.isNotBlank(prescriptionDto.getAppointmentDto().getId())) {
+      var appointment = appointmentService
+        .updateAppointmentStatusForPrescriptionSaveAndUpdate(prescriptionDto.getAppointmentDto().getId());
+    }
 
     var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb2, prescriptionDto);
     pharmacySupport.updateMedicineDelivery(medicineDeliveryDto);
