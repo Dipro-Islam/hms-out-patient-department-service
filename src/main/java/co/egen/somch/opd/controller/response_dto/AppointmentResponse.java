@@ -107,4 +107,10 @@ public class AppointmentResponse {
     private String permanentAddressUpazila;
     private String permanentAddress;
 
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime prescribedAt;
+    private String prescribedById;
+    private String prescribedByName;
+
 }
