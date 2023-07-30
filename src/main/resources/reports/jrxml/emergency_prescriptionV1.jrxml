@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="opd_general_prescriptionV1" pageWidth="420" pageHeight="595" columnWidth="380" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="6e264ffb-27b9-4a3a-bb19-8eb69c795ec9">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Sample DB"/>
@@ -1437,8 +1437,8 @@
 						<printWhenExpression><![CDATA[$P{medicalHistoryList}!=null]]></printWhenExpression>
 					</reportElement>
 					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
-						<datasetRun subDataset="Dataset1" uuid="7a2e70e1-4cab-424a-b15b-00d390e7a988">
-							<dataSourceExpression><![CDATA[$P{historyList}]]></dataSourceExpression>
+						<datasetRun subDataset="Dataset1" uuid="bf830b87-f279-4530-aa52-fc42a702b2b4">
+							<dataSourceExpression><![CDATA[$P{medicalHistoryList}]]></dataSourceExpression>
 						</datasetRun>
 						<jr:column width="180" uuid="c11c14b0-0831-48a8-b242-7544b0c44df0">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
@@ -1479,8 +1479,8 @@
 						<printWhenExpression><![CDATA[$P{physicalExaminationList}!=null]]></printWhenExpression>
 					</reportElement>
 					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
-						<datasetRun subDataset="Dataset1" uuid="53d22b00-b1e9-4bc4-9b82-e9315ac2ff1b">
-							<dataSourceExpression><![CDATA[$P{historyList}]]></dataSourceExpression>
+						<datasetRun subDataset="Dataset1" uuid="f63267cf-c26d-462f-9b5f-d8f465d4faaa">
+							<dataSourceExpression><![CDATA[$P{physicalExaminationList}]]></dataSourceExpression>
 						</datasetRun>
 						<jr:column width="180" uuid="45fa8050-18fa-4476-8c73-ebcbfe5be897">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
