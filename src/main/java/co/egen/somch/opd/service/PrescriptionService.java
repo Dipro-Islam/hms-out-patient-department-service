@@ -1,13 +1,10 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.request_dto.PrescriptionSearchDto;
-import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
-import co.egen.somch.common.utill.ObjectUtil;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTherapySearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionWithTreatmentSearchDto;
@@ -204,6 +201,9 @@ public class PrescriptionService {
     }
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTherapyDtoList())) {
       prescriptionTherapyService.saveOrUpdatePrescriptionTherapy(prescription, prescriptionDto.getPrescriptionTherapyDtoList());
+    }
+    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionFileUploadDtoList())) {
+      prescriptionFileUploadService.updatePrescriptionFileUploadByPrescriptionId(prescription, prescriptionDto.getPrescriptionFileUploadDtoList());
     }
   }
 
