@@ -259,32 +259,14 @@ public class AppointmentService {
         }
         return new AppointmentResponse();//appointmentTransform.prepareAppointmentResponse(ref.updatedAppointment);
     }*/
-
-  public Appointment updateAppointmentStatus(String appointmentId, AppointmentStatus status) {
-    Appointment appointment = entityValidationService.validateAppointment(appointmentId);
-    appointment.setAppointmentStatus(status);
-    appointment.setAppointmentStatus(status);
-    appointment.setAppointmentStatus(status);
-    return appointmentRepository.save(appointment);
-  }
-
   public Appointment updateAppointmentStatusForPrescriptionSaveAndUpdate(String appointmentId) {
-
     Appointment appointment = entityValidationService.validateAppointment(appointmentId);
     appointment.setAppointmentStatus(AppointmentStatus.Prescribed);
     appointment.setPrescribedAt(LocalDateTime.now());
     appointment.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
     appointment.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
-
     return appointmentRepository.save(appointment);
   }
-
-  public Appointment updateAppointmentStatusForUpdate(String appointmentId, AppointmentStatus status) {
-    Appointment appointment = entityValidationService.validateAppointment(appointmentId);
-    appointment.setAppointmentStatus(status);
-    return appointmentRepository.save(appointment);
-  }
-
 
   public Page<AppointmentResponse> getAllAppointmentList(AppointmentSearchDto searchDto) {
     Predicate predicate = getAppointmentPredicate(searchDto);
