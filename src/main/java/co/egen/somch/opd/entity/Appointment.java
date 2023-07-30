@@ -44,6 +44,8 @@ public class Appointment extends Auditable {
   @Enumerated(EnumType.STRING)
   private AppointmentStatus appointmentStatus;
 
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   @Column(name = "prescribing_at")
   private LocalDateTime prescribingAt;
 
@@ -52,6 +54,17 @@ public class Appointment extends Auditable {
 
   @Column(name = "prescribing_by_name")
   private String prescribingByName;
+
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  @Column(name = "prescribed_at")
+  private LocalDateTime prescribedAt;
+
+  @Column(name = "prescribed_by_id")
+  private String prescribedById;
+
+  @Column(name = "prescribed_by_name")
+  private String prescribedByName;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "ticket_id", foreignKey = @ForeignKey(name = "fk_opd_appointment_ticket_id"))
