@@ -759,7 +759,9 @@ public class PrescriptionReportUtil {
 
     public static List<PrescriptionLabelReportDto> putOtherDentalFindingsListValue(PrescriptionDto prescriptionDto) {
         return prescriptionDto.getPrescriptionDentalFindingDtoList().stream()
-                .filter(itm -> Objects.nonNull(itm.getOtherFindingFlag()) && itm.getOtherFindingFlag())
+                .filter(itm -> Objects.nonNull(itm.getOtherFindingFlag())
+                    && itm.getOtherFindingFlag()
+                    && StringUtils.isNotEmpty(itm.getOtherFinding()))
                 .map(prescriptionDentalFindingDto -> {
                     PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
                     prescriptionLabelReportDto.setText(prescriptionDentalFindingDto.getOtherFinding());
