@@ -1,6 +1,7 @@
 package co.egen.somch.opd.entity;
 
 import co.egen.somch.common.enums.opd_service.FavoriteType;
+import co.egen.somch.common.enums.opd_service.OpdLookupEnum;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
@@ -37,6 +38,13 @@ public class OpdFavorite extends Auditable {
 	private String opdLookupDetailName;
 	@Column(name = "opd_lookup_detail_nc_id")
 	private String opdLookupDetailNcId;
+
+	@Column(name = "opd_lookup_enum_key")
+	@Enumerated(EnumType.STRING)
+	private OpdLookupEnum opdLookupEnumKey;
+
+	@Column(name = "opd_lookup_enum_value")
+	private String opdLookupEnumValue;
 
 	@Column(name = "favorite_type", nullable = false)
 	@Enumerated(EnumType.STRING)
