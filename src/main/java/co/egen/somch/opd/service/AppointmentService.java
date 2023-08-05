@@ -28,6 +28,7 @@ import co.egen.somch.opd.service.common.ReportResourceService;
 import co.egen.somch.opd.service.enums.AppointmentSortKey;
 import co.egen.somch.opd.service.enums.ReportResourceEnum;
 import co.egen.somch.opd.service.transform.AppointmentTransform;
+import co.egen.somch.opd.service.validator.TicketValidatorService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -75,12 +76,20 @@ public class AppointmentService {
   private final EmployeeInfoService employeeInfoService;
   private final CurrentPatientAccountProvider currentPatientAccountProvider;
   private final CurrentEmployeeProvider currentEmployeeProvider;
+<<<<<<< Updated upstream
+=======
+  private final AppointmentQueryService appointmentQueryService;
+  private final TicketValidatorService ticketValidatorService;
+>>>>>>> Stashed changes
 
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
   public AppointmentResponse saveAppointment(AppointmentDto appointmentDto) {
     synchronized (this) {
+
       Ticket ticket = entityValidationService.validateTicket(appointmentDto.getTicketId());
+
+      ticketValidatorService.ifTicketNotPaidThrow(ticket);
 
       if (ticketService.ticketValidityCheck(ticket)) {
         if (patientCanAppointmentCheck(appointmentDto) || !StringUtils.isEmpty(appointmentDto.getReferredAppointmentInfoId())) {
