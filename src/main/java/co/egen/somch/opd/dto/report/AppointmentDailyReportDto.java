@@ -39,6 +39,13 @@ public class AppointmentDailyReportDto {
   private Long above50Female;
   private Long above50Total;
 
+  private Long grandTotalMale;
+  private Long grandTotalFemale;
+  private Long grantTotalAll;
+
+  private Long indoorTotalMale;
+  private Long indoorTotalFemale;
+
   public void setZeroTo4Total() {
     this.zeroTo4Total = Objects.requireNonNullElse(zeroTo4Male, 0L) +  Objects.requireNonNullElse(zeroTo4Female, 0L);;
   }
@@ -57,5 +64,18 @@ public class AppointmentDailyReportDto {
 
   public void setAbove50Total() {
     this.above50Total = Objects.requireNonNullElse(above50Male, 0L) +  Objects.requireNonNullElse(above50Female, 0L);
+  }
+
+
+  public void setGrandTotalMale() {
+    this.grandTotalMale = zeroTo4Male + fiveTo14Male + fifteenTo24Male + twentyFiveTo49Male + above50Male;
+  }
+
+  public void setGrandTotalFemale() {
+    this.grandTotalFemale = zeroTo4Female + fiveTo14Female + fifteenTo24Female + twentyFiveTo49Female + above50Female;;
+  }
+
+  public void setGrantTotalAll() {
+    this.grantTotalAll = grandTotalMale+grandTotalFemale;
   }
 }

@@ -8,6 +8,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.security_config.CurrentPatientAccountProvider;
+import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.controller.request_dto.AppointmentSerialSlipDto;
@@ -37,14 +38,13 @@ import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.CollectionUtils;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import javax.persistence.EntityManager;
 import java.io.InputStream;
@@ -59,7 +59,6 @@ import java.util.stream.StreamSupport;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.AppointmentPredicateService.getAppointmentPredicate;
-import static co.egen.somch.opd.service.predicate.PrescriptionPredicateService.getPrescriptionPredicate;
 import static co.egen.somch.opd.service.transform.AppointmentTransform.prepareAppointment;
 
 @Service
@@ -624,29 +623,50 @@ public class AppointmentService {
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
-  public byte[] downloadDailyAppointmentPatientList(AppointmentSearchDto searchDto) {
+  public byte[] downloadDailyAppointmentPatientList(AppointmentSearchDto searchDto) throws Exception{
 
 
-    List<Appointment> appointmentList = appointmentQueryService.searchList(searchDto);
+    List<Appointment> appointmentList = appointmentQueryService.searchList(searchDto)
+        .stream()
+        .filter(itm-> StringUtils.isNotEmpty(itm.getDepartmentId()) && StringUtils.isNotEmpty(itm.getDepartmentName()) )
+        .collect(Collectors.toList());
+
+    if(CollectionUtils.isEmpty(appointmentList)) {
+      throw new UserInformException("No data found !!!!");
+    }
 
     List<AppointmentDailyReportDto> reportDtoList = AppointmentReportTransform
         .toAppointmentDailyReportDtoList(appointmentList).stream()
-        .sorted(Comparator.comparing(AppointmentDailyReportDto::getAppointmentDate))
         .collect(Collectors.toList());
 
-    Map<LocalDate, List<AppointmentDailyReportDto>> appointmentMap = reportDtoList.stream()
+    Map<LocalDate, List<AppointmentDailyReportDto>> appointmentDailyReportDtoMap = reportDtoList.stream()
         .collect(Collectors.groupingBy(AppointmentDailyReportDto::getAppointmentDate));
 
-    List<AppointmentDailyReportDto> appointmentDailyReportDtoList = appointmentMap.entrySet()
+    List<AppointmentDailyReportDto> appointmentDailyReportDtoList = appointmentDailyReportDtoMap.entrySet()
         .stream()
         .map(itm-> AppointmentReportTransform.toGroupByDepartmentWiseAppointmentDailyReportDtoList(itm.getValue()))
         .flatMap(x-> x.stream())
+        .sorted(Comparator.comparing(AppointmentDailyReportDto::getAppointmentDate)
+            .thenComparing(AppointmentDailyReportDto::getDepartmentName))
         .collect(Collectors.toList());
 
-    //todo: need to develop report
+    InputStream reportFile = functionInputStream.apply("/reports/jrxml/opd_appointment_daily_patient_list.jrxml");
 
+    var params = new HashMap<String, Object>();
 
-    return new byte[0];
+    params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+    params.put("headerAddress", reportResourceService.getReportAddress());
+    params.put("headerContact", reportResourceService.getReportContact());
+    params.put("appointmentStartDate", DateUtility.formatDate(searchDto.getStartDate()));
+    params.put("appointmentEndDate", DateUtility.formatDate(searchDto.getEndDate()));
+    params.put("preparedAt", reportResourceService.getCurrentDateTime());
+
+    JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager
+            .compileReport(reportFile), params,
+        CollectionUtils.isNotEmpty(appointmentDailyReportDtoList) ?
+            new JRBeanCollectionDataSource(appointmentDailyReportDtoList) : new JREmptyDataSource());
+
+    return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
 
