@@ -32,6 +32,7 @@ import co.egen.somch.opd.service.enums.ReportResourceEnum;
 import co.egen.somch.opd.service.query.AppointmentQueryService;
 import co.egen.somch.opd.service.transform.AppointmentReportTransform;
 import co.egen.somch.opd.service.transform.AppointmentTransform;
+import co.egen.somch.opd.service.validator.TicketValidatorService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -77,12 +78,15 @@ public class AppointmentService {
   private final CurrentPatientAccountProvider currentPatientAccountProvider;
   private final CurrentEmployeeProvider currentEmployeeProvider;
   private final AppointmentQueryService appointmentQueryService;
+  private final TicketValidatorService ticketValidatorService;
 
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
   public AppointmentResponse saveAppointment(AppointmentDto appointmentDto) {
     synchronized (this) {
       Ticket ticket = entityValidationService.validateTicket(appointmentDto.getTicketId());
+
+      ticketValidatorService.ifTicketNotPaidThrow(ticket);
 
       if (ticketValidityCheckForAppointment(ticket)) {
         if (patientCanAppointmentCheck(appointmentDto) || !StringUtils.isEmpty(appointmentDto.getReferredAppointmentInfoId())) {
