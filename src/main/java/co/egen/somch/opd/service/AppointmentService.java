@@ -1,10 +1,11 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.dto.registration_service.PrintTypeEnum;
-import co.egen.somch.common.enums.registration_service.AppointmentStatusEnum;
+import co.egen.somch.common.enums.opd_service.AppointmentStatus;
+import co.egen.somch.common.enums.opd_service.TicketStatus;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
-import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.security_config.CurrentPatientAccountProvider;
@@ -15,11 +16,8 @@ import co.egen.somch.opd.controller.request_dto.AppointmentSerialSlipDto;
 import co.egen.somch.opd.controller.request_dto.AppointmentStatusUpdateDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
 import co.egen.somch.opd.controller.response_dto.AppointmentRoomSummeryResponse;
-import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.opd.dto.report.AppointmentDailyReportDto;
 import co.egen.somch.opd.entity.*;
-import co.egen.somch.common.enums.opd_service.AppointmentStatus;
-import co.egen.somch.common.enums.opd_service.TicketStatus;
 import co.egen.somch.opd.proxy.EmployeeInfoService;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
@@ -41,8 +39,9 @@ import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.BeanUtils;
-import org.springframework.data.domain.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -56,11 +55,11 @@ import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-import java.util.stream.StreamSupport;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.AppointmentPredicateService.getAppointmentPredicate;
 import static co.egen.somch.opd.service.transform.AppointmentTransform.prepareAppointment;
+import static java.time.temporal.ChronoUnit.DAYS;
 
 @Service
 @Transactional
@@ -106,10 +105,10 @@ public class AppointmentService {
           appointmentRepository.save(appointment);
           ticketService.updateTicketStatus(appointmentDto.getTicketId(), TicketStatus.Appointed);
 
-          if(!StringUtils.isEmpty(appointmentDto.getReferredAppointmentInfoId())){
+          if (!StringUtils.isEmpty(appointmentDto.getReferredAppointmentInfoId())) {
             final QReferredAppointmentInfo qReferredAppointmentInfo = QReferredAppointmentInfo.referredAppointmentInfo;
             final JPAQuery<ReferredAppointmentInfo> query = new JPAQuery<>(entityManager);
-            var referredAppointmentInfo= query.from(qReferredAppointmentInfo)
+            var referredAppointmentInfo = query.from(qReferredAppointmentInfo)
               .where(
                 qReferredAppointmentInfo.id.eq(appointmentDto.getReferredAppointmentInfoId())
               )
@@ -135,15 +134,22 @@ public class AppointmentService {
     if (Objects.equals(ticket.getTicketStatus(), TicketStatus.Invalid)) {
       throw new UserInformException("Ticket is invalid, So can not do appointment");
     }
-    //todo check if applicable for appointment with this ticket (ticket paid)
-    if (1==2) {
+    if (!ticket.getPaidFlag().equals(true)) {
       throw new UserInformException("Ticket is not paid");
     }
-    if (1==2) {
-      throw new UserInformException("Ticket is bought more then 3 days ago");
+    if (DAYS.between(LocalDate.now(), ticket.getTicketDate()) > 3) {
+      throw new UserInformException("Ticket is bought more then 3 days earlier");
     }
-    if (1==2) {
-      throw new UserInformException("Used this ticket for an appointment today");
+    final QAppointment qAppointment = QAppointment.appointment;
+    final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
+    var t = query.from(qAppointment)
+      .where(
+        qAppointment.ticketId.eq(ticket.getId())
+          .and(qAppointment.appointmentDate.eq(LocalDate.now()))
+      )
+      .fetchFirst();
+    if (Objects.nonNull(t)) {
+      throw new UserInformException("This ticket is already used today");
     }
     return true;
   }
@@ -627,32 +633,32 @@ public class AppointmentService {
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
-  public byte[] downloadDailyAppointmentPatientList(AppointmentSearchDto searchDto) throws Exception{
+  public byte[] downloadDailyAppointmentPatientList(AppointmentSearchDto searchDto) throws Exception {
 
 
     List<Appointment> appointmentList = appointmentQueryService.searchList(searchDto)
-        .stream()
-        .filter(itm-> StringUtils.isNotEmpty(itm.getDepartmentId()) && StringUtils.isNotEmpty(itm.getDepartmentName()) )
-        .collect(Collectors.toList());
+      .stream()
+      .filter(itm -> StringUtils.isNotEmpty(itm.getDepartmentId()) && StringUtils.isNotEmpty(itm.getDepartmentName()))
+      .collect(Collectors.toList());
 
-    if(CollectionUtils.isEmpty(appointmentList)) {
+    if (CollectionUtils.isEmpty(appointmentList)) {
       throw new UserInformException("No data found !!!!");
     }
 
     List<AppointmentDailyReportDto> reportDtoList = AppointmentReportTransform
-        .toAppointmentDailyReportDtoList(appointmentList).stream()
-        .collect(Collectors.toList());
+      .toAppointmentDailyReportDtoList(appointmentList).stream()
+      .collect(Collectors.toList());
 
     Map<LocalDate, List<AppointmentDailyReportDto>> appointmentDailyReportDtoMap = reportDtoList.stream()
-        .collect(Collectors.groupingBy(AppointmentDailyReportDto::getAppointmentDate));
+      .collect(Collectors.groupingBy(AppointmentDailyReportDto::getAppointmentDate));
 
     List<AppointmentDailyReportDto> appointmentDailyReportDtoList = appointmentDailyReportDtoMap.entrySet()
-        .stream()
-        .map(itm-> AppointmentReportTransform.toGroupByDepartmentWiseAppointmentDailyReportDtoList(itm.getValue()))
-        .flatMap(x-> x.stream())
-        .sorted(Comparator.comparing(AppointmentDailyReportDto::getAppointmentDate)
-            .thenComparing(AppointmentDailyReportDto::getDepartmentName))
-        .collect(Collectors.toList());
+      .stream()
+      .map(itm -> AppointmentReportTransform.toGroupByDepartmentWiseAppointmentDailyReportDtoList(itm.getValue()))
+      .flatMap(x -> x.stream())
+      .sorted(Comparator.comparing(AppointmentDailyReportDto::getAppointmentDate)
+        .thenComparing(AppointmentDailyReportDto::getDepartmentName))
+      .collect(Collectors.toList());
 
     InputStream reportFile = functionInputStream.apply("/reports/jrxml/opd_appointment_daily_patient_list.jrxml");
 
@@ -666,9 +672,9 @@ public class AppointmentService {
     params.put("preparedAt", reportResourceService.getCurrentDateTime());
 
     JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager
-            .compileReport(reportFile), params,
-        CollectionUtils.isNotEmpty(appointmentDailyReportDtoList) ?
-            new JRBeanCollectionDataSource(appointmentDailyReportDtoList) : new JREmptyDataSource());
+        .compileReport(reportFile), params,
+      CollectionUtils.isNotEmpty(appointmentDailyReportDtoList) ?
+        new JRBeanCollectionDataSource(appointmentDailyReportDtoList) : new JREmptyDataSource());
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }

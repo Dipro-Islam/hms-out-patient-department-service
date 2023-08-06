@@ -37,13 +37,13 @@ public class TicketPredicateService {
     if (!StringUtils.isEmpty(searchDto.getPhoneNumber())) {
       builder.and(ticket.phoneNumber.containsIgnoreCase(searchDto.getPhoneNumber()));
     }
-    if(StringUtils.isNotEmpty(searchDto.getGenderId())) {
+    if (StringUtils.isNotEmpty(searchDto.getGenderId())) {
       builder.and(ticket.genderId.eq(searchDto.getGenderId()));
     }
-    if(StringUtils.isNotEmpty(searchDto.getGenderName())) {
+    if (StringUtils.isNotEmpty(searchDto.getGenderName())) {
       builder.and(ticket.genderName.eq(searchDto.getGenderName()));
     }
-    if(Objects.nonNull(searchDto.getDob())) {
+    if (Objects.nonNull(searchDto.getDob())) {
       builder.and(ticket.dob.eq(searchDto.getDob()));
     }
     if (!StringUtils.isEmpty(searchDto.getDepartmentId())) {
@@ -70,14 +70,18 @@ public class TicketPredicateService {
     if (Objects.nonNull(searchDto.getFromDate()) && Objects.nonNull(searchDto.getToDate())) {
       builder.and(ticket.ticketDate.between(searchDto.getFromDate(), searchDto.getToDate()));
     }
-    if (Objects.nonNull(searchDto.getPaidFlag()) ) {
+    if (Objects.nonNull(searchDto.getPaidFlag())) {
       builder.and(ticket.paidFlag.eq(searchDto.getPaidFlag()));
+    }
+    if (Objects.nonNull(searchDto.getNumberOfDayBeforeTicketBought())) {
+      var t = LocalDate.now().plusDays(-searchDto.getNumberOfDayBeforeTicketBought());
+      builder.and(ticket.ticketDate.between(t, LocalDate.now()));
     }
 
     builder.and(ticket.enabled.eq(true));
 
     BooleanBuilder orBuilder = new BooleanBuilder();
-    if(!StringUtils.isEmpty(searchDto.getSearchTerm())) {
+    if (!StringUtils.isEmpty(searchDto.getSearchTerm())) {
       String searchTerm = searchDto.getSearchTerm();
       orBuilder.or(ticket.patientRegId.containsIgnoreCase(searchTerm));
       orBuilder.or(ticket.patientName.containsIgnoreCase(searchTerm));
@@ -101,7 +105,7 @@ public class TicketPredicateService {
     if (Objects.nonNull(searchDto.getBillType()) && searchDto.getBillType().equals(BillTypeEnum.PAID)) {
       builder.and(ticket.price.notIn(0.0D));
     }
-    if(StringUtils.isNotEmpty(searchDto.getCreatedBy())) {
+    if (StringUtils.isNotEmpty(searchDto.getCreatedBy())) {
       builder.and(ticket.createdBy.eq(searchDto.getCreatedBy()));
     }
     builder.and(ticket.enabled.eq(Boolean.TRUE));
