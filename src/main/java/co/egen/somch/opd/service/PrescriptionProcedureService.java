@@ -43,13 +43,13 @@ public class PrescriptionProcedureService {
   public void savePrescriptionProcedure(Prescription prescription, List<PrescriptionProcedureDto> prescriptionProcedureDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionProcedureDtoList)) {
       var prescriptionProcedureList = prescriptionProcedureRepository.saveAll(mapPrescriptionProcedureList(prescription, prescriptionProcedureDtoList));
-    /*  for (PrescriptionProcedure prescriptionProcedure : prescriptionProcedureList) {
+      for (PrescriptionProcedure prescriptionProcedure : prescriptionProcedureList) {
         if (prescriptionProcedure.getOpdLookupEnumKey().equals(OpdLookupEnum.PROCEDURE)) {
           clinicalSupport.saveOtherServiceRequest(mapPrescriptionProcedureDto(prescriptionProcedure));
         } else if (prescriptionProcedure.getOpdLookupEnumKey().equals(OpdLookupEnum.MINOR_OT)) {
           clinicalSupport.saveMinorOtRequest(mapPrescriptionProcedureDto(prescriptionProcedure));
         }
-      }*/
+      }
     }
   }
 
