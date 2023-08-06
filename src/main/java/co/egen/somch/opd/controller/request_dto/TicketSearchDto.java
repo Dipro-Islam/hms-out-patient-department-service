@@ -64,4 +64,6 @@ public class TicketSearchDto extends SearchDto {
   private BillTypeEnum billType;
 
   private String createdBy;
+
+  private Boolean paidFlag;
 }
