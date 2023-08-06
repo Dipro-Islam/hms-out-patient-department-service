@@ -160,6 +160,13 @@ public class AppointmentReportTransform {
               .count());
           reportDto.setAbove50Total();
 
+          reportDto.setGrandTotalMale();
+          reportDto.setGrandTotalFemale();
+          reportDto.setGrantTotalAll();
+
+          reportDto.setIndoorTotalMale(0L);
+          reportDto.setIndoorTotalFemale(0L);
+
           return reportDto;
         }).sorted(Comparator.comparing(AppointmentDailyReportDto::getDepartmentName)).collect(Collectors.toList());
   }
