@@ -44,6 +44,18 @@ public class ReportResourceService {
         return DateUtility.getStringFromDateTime(LocalDateTime.now(), DD_MM_YYYY_HH_MM_A);
     }
 
+    public String getReportAddress() {
+        return new StringBuilder()
+            .append( "Medical Rode, Kajolshah, Sylhet-3100, Bangladesh Tel:02996640250/02996640247")
+            .toString();
+    }
+
+    public String getReportContact() {
+        return new StringBuilder()
+            .append( "Mob: 01716114516, Email: magomch@hospi.dghs.gov.bd")
+            .toString();
+    }
+
 
 
 

@@ -97,37 +97,6 @@ public class TicketService {
   private String DATE_PATTERN = "dd/MM/yyyy";
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
-
-  /*public TicketResponse saveTicket(TicketDto ticketDto) {
-    patientCanBuyCheck(ticketDto);
-    synchronized (this) {
-      var patientRegInfoDto = this.getPatientRegInfoDto(
-        PatientRegistrationSearch.builder()
-          .patientRegId(ticketDto.getPatientRegId())
-          .build()
-      );
-      Ticket ticket = new Ticket();
-      ticket.setTicketNcId(this.generateTicketNcId());
-      ticket.setTicketStatus(TicketStatus.Pending);
-      ticket.setPatientId(patientRegInfoDto.getId());
-      ticket.setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId());
-
-      ticket.setPhoneNumber(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())
-      ticket.setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
-      ticket.setGenderId(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderId())
-      ticket.setGenderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())
-      ticket.setDob(LocalDate.parse(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()))
-      ticket.setPaidFlag(Boolean.FALSE);
-      ticket.setOnlineTransactionInstantiateAt(LocalDateTime.now());
-      ticket.setOnlineTransactionStatus(TransactionStatus.PENDING);
-      ticket = ticketRepository.save(ticket);
-      ticketDto.setId(ticket.getId());
-      PaymentTypeEnum paymentType = PaymentTypeEnum.CASH;
-      this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto, paymentType);
-      return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
-    }
-  }*/
-
   public TicketResponse saveFromWalkinForGeneral(TicketDto ticketDto) {
     patientCanBuyCheck(ticketDto);
     synchronized (this) {
@@ -147,22 +116,22 @@ public class TicketService {
       ticket.setGenderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
       ticket.setDob(LocalDate.parse(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()));
       ticket.setPaidFlag(Boolean.TRUE);
-//      ticket.setOnlineTransactionInstantiateAt(LocalDateTime.now());
-//      ticket.setOnlineTransactionStatus(TransactionStatus.PENDING);
       ticket.setTicketDate(LocalDate.now());
       ticket.setPrice(ticketDto.getPrice());
       ticket.setDepartmentId(ticketDto.getDepartmentId());
       ticket.setDepartmentName(ticketDto.getDepartmentName());
       ticket.setTicketType(ticketDto.getTicketType());
+      ticket.setPaidFlag(true);
       Ticket ticketFromDb = ticketRepository.save(ticket);
       ticketDto.setId(ticketFromDb.getId());
-      this.callBillingInvoiceSaveForTicket(ticketFromDb, patientRegInfoDto,  PaymentTypeEnum.CASH);
+      this.callBillingInvoiceSaveForTicket(ticketFromDb, patientRegInfoDto, PaymentTypeEnum.CASH);
       return TicketTransform.prepareTicketResponse(ticketFromDb, patientRegInfoDto);
     }
   }
 
   public TicketResponse saveFromWalkinForPrivilege(TicketDto ticketDto) {
     patientCanBuyCheck(ticketDto);
+    //todo is patient applicable for privilege
     synchronized (this) {
       var patientRegInfoDto = this.getPatientRegInfoDto(
         PatientRegistrationSearch.builder()
@@ -180,15 +149,15 @@ public class TicketService {
       ticket.setGenderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
       ticket.setDob(LocalDate.parse(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()));
       ticket.setPaidFlag(Boolean.TRUE);
-//      ticket.setOnlineTransactionInstantiateAt(LocalDateTime.now());
-//      ticket.setOnlineTransactionStatus(TransactionStatus.PENDING);
       ticket.setTicketDate(LocalDate.now());
       ticket.setPrice(ticketDto.getPrice());
       ticket.setDepartmentId(ticketDto.getDepartmentId());
       ticket.setDepartmentName(ticketDto.getDepartmentName());
       ticket.setTicketType(ticketDto.getTicketType());
+      ticket.setPaidFlag(true);
       ticket = ticketRepository.save(ticket);
       ticketDto.setId(ticket.getId());
+
       this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto, PaymentTypeEnum.CASH);
       return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
     }
@@ -273,7 +242,7 @@ public class TicketService {
       ticketPrice = BigDecimal.valueOf(0);
       invoiceCreationSource = InvoiceCreationSource.TICKET_OPD_PRIVILEGE;
     } else if (ticket.getTicketType().equals(TicketType.EMERGENCY_GENERAL)) {
-      ticketPrice = BigDecimal.valueOf(0);
+      ticketPrice = BigDecimal.valueOf(10);
       invoiceCreationSource = InvoiceCreationSource.TICKET_EMERGENCY_GENERAL;
     } else if (ticket.getTicketType().equals(TicketType.EMERGENCY_FREE)) {
       ticketPrice = BigDecimal.valueOf(0);
@@ -600,7 +569,6 @@ public class TicketService {
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
-
   public byte[] generateEmergencyRegistrationTicket(TicketSearchDto searchDto) throws Exception {
     InputStream reportFile = functionInputStream.apply("/reports/jrxml/emergency_registration_ticket_bn.jrxml");
     TicketResponse ticketResponse = getTicketById(searchDto.getTicketId());
@@ -617,16 +585,6 @@ public class TicketService {
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(ticketResponse)));
     return JasperExportManager.exportReportToPdf(jasperPrint);
-  }
-
-
-  public boolean ticketValidityCheck(Ticket ticket) {
-    //todo need to rewrite the service to check ticket Validity
-    //Ticket ticket = entityValidationService.validateTicket(ticketId);
-    if (!Objects.equals(ticket.getTicketStatus(), TicketStatus.Invalid)) {
-      return true;
-    }
-    return false;
   }
 
   public void updateTicketStatus(String id, TicketStatus status) {

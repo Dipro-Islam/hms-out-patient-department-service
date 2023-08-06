@@ -2,16 +2,17 @@ package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
+import co.egen.somch.common.utill.AgeUtil;
 import co.egen.somch.common.utill.DateUtility;
-import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentDetailReportDto;
-import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentSummaryReportDto;
-import co.egen.somch.opd.dto.report.TicketCollectionDetailReportDto;
+import co.egen.somch.opd.dto.report.*;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentSummaryReportDto;
 import co.egen.somch.opd.entity.Appointment;
+import org.springframework.beans.BeanUtils;
 
 import java.time.LocalDate;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -91,5 +92,84 @@ public class AppointmentReportTransform {
         .map(AppointmentReportTransform::toDepartmentWiseAppointmentDetailReportDto)
         .collect(Collectors.toList());
   }
+
+  public static AppointmentDailyReportDto toAppointmentDailyReportDto(Appointment appointment) {
+    var reportDto = new AppointmentDailyReportDto();
+    reportDto.setAppointmentDate(appointment.getAppointmentDate());
+    reportDto.setAppointmentDateFormatted(DateUtility.formatDate(appointment.getAppointmentDate()));
+    reportDto.setDepartmentId(appointment.getDepartmentId());
+    reportDto.setDepartmentName(appointment.getDepartmentName());
+    reportDto.setGender(appointment.getTicket().getGenderName());
+    reportDto.setAge(AgeUtil.getAge(appointment.getTicket().getDob(), appointment.getAppointmentDate()));
+    return reportDto;
+  }
+
+  public static List<AppointmentDailyReportDto> toAppointmentDailyReportDtoList(List<Appointment> list) {
+    return list.parallelStream()
+        .map(AppointmentReportTransform::toAppointmentDailyReportDto)
+        .collect(Collectors.toList());
+  }
+
+  public static List<AppointmentDailyReportDto> toGroupByDepartmentWiseAppointmentDailyReportDtoList(List<AppointmentDailyReportDto> reportDtoList) {
+
+    Map<String, List<AppointmentDailyReportDto>> appointmentMap = reportDtoList.stream()
+        .collect(Collectors.groupingBy(AppointmentDailyReportDto::getDepartmentId));
+
+    return appointmentMap.entrySet().stream()
+        .map(itm-> {
+          var reportDto = new AppointmentDailyReportDto();
+          AppointmentDailyReportDto dto = itm.getValue().stream().findFirst().orElseThrow();
+          BeanUtils.copyProperties(dto, reportDto);
+          reportDto.setZeroTo4Male(itm.getValue().stream()
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Male") && itm2.getAge() >= 0 && itm2.getAge() <=4)
+              .count());
+          reportDto.setZeroTo4Female(itm.getValue().stream()
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Female") && itm2.getAge() >= 0 && itm2.getAge() <=4)
+              .count());
+          reportDto.setZeroTo4Total();
+
+          reportDto.setFiveTo14Male(itm.getValue().stream()
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Male") && itm2.getAge() >= 5 && itm2.getAge() <=14)
+              .count());
+          reportDto.setFiveTo14Female(itm.getValue().stream()
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Female") && itm2.getAge() >= 5 && itm2.getAge() <=14)
+              .count());
+          reportDto.setFiveTo14Total();
+
+          reportDto.setFifteenTo24Male(itm.getValue().stream()
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Male") && itm2.getAge() >= 15 && itm2.getAge() <=24)
+              .count());
+          reportDto.setFifteenTo24Female(itm.getValue().stream()
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Female") && itm2.getAge() >= 15 && itm2.getAge() <=24)
+              .count());
+          reportDto.setFifteenTo24Total();
+
+          reportDto.setTwentyFiveTo49Male(itm.getValue().stream()
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Male") && itm2.getAge() >= 25 && itm2.getAge() <=49)
+              .count());
+          reportDto.setTwentyFiveTo49Female(itm.getValue().stream()
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Female") && itm2.getAge() >= 25 && itm2.getAge() <=49)
+              .count());
+          reportDto.setTwentyFiveTo49Total();
+
+          reportDto.setAbove50Male(itm.getValue().stream()
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Male") && itm2.getAge() > 50)
+              .count());
+          reportDto.setAbove50Female(itm.getValue().stream()
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Female") && itm2.getAge() > 50)
+              .count());
+          reportDto.setAbove50Total();
+
+          reportDto.setGrandTotalMale();
+          reportDto.setGrandTotalFemale();
+          reportDto.setGrantTotalAll();
+
+          reportDto.setIndoorTotalMale(0L);
+          reportDto.setIndoorTotalFemale(0L);
+
+          return reportDto;
+        }).sorted(Comparator.comparing(AppointmentDailyReportDto::getDepartmentName)).collect(Collectors.toList());
+  }
+
 
 }

@@ -12,21 +12,23 @@ public class PrescriptionTemplateProcedureTransform {
   public static List<PrescriptionTemplateProcedure> mapPrescriptionTemplateProcedureList(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateProcedureDto> prescriptionTemplateProcedureDtoList) {
 
     return prescriptionTemplateProcedureDtoList.stream()
-            .map(procedureTemplateDto -> mapPrescriptionTemplateProcedure(prescriptionTemplate, procedureTemplateDto))
-            .collect(Collectors.toList());
+      .map(procedureTemplateDto -> mapPrescriptionTemplateProcedure(prescriptionTemplate, procedureTemplateDto))
+      .collect(Collectors.toList());
   }
 
   public static PrescriptionTemplateProcedure mapPrescriptionTemplateProcedure(
-          PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateProcedureDto procedureTemplateDto) {
+    PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateProcedureDto procedureTemplateDto) {
     PrescriptionTemplateProcedure prescriptionTemplateProcedure = PrescriptionTemplateProcedure.builder()
-            .id(procedureTemplateDto.getId())
-            .prescriptionTemplate(prescriptionTemplate)
-            .prescriptionTemplateId(procedureTemplateDto.getPrescriptionTemplateId())
-            .userInput(procedureTemplateDto.getUserInput())
-            .opdLookupDetailId(procedureTemplateDto.getOpdLookupDetailId())
-            .opdLookupDetailName(procedureTemplateDto.getOpdLookupDetailName())
-            .opdLookupDetailNcId(procedureTemplateDto.getOpdLookupDetailNcId())
-            .build();
+      .id(procedureTemplateDto.getId())
+      .prescriptionTemplate(prescriptionTemplate)
+      .prescriptionTemplateId(procedureTemplateDto.getPrescriptionTemplateId())
+      .userInput(procedureTemplateDto.getUserInput())
+      .opdLookupDetailId(procedureTemplateDto.getOpdLookupDetailId())
+      .opdLookupDetailName(procedureTemplateDto.getOpdLookupDetailName())
+      .opdLookupDetailNcId(procedureTemplateDto.getOpdLookupDetailNcId())
+      .opdLookupEnumKey(procedureTemplateDto.getOpdLookupEnumKey())
+      .opdLookupEnumValue(procedureTemplateDto.getOpdLookupEnumValue())
+      .build();
     prescriptionTemplateProcedure.setEnabled(procedureTemplateDto.getEnabled());
 
     return prescriptionTemplateProcedure;
@@ -34,20 +36,22 @@ public class PrescriptionTemplateProcedureTransform {
 
   public static List<PrescriptionTemplateProcedureDto> mapPrescriptionTemplateProcedureDtoList(List<PrescriptionTemplateProcedure> prescriptionTemplateProcedureList) {
     return prescriptionTemplateProcedureList.stream()
-            .map(prescriptionTemplateProcedure -> mapPrescriptionTemplateProcedureDto(prescriptionTemplateProcedure))
-            .collect(Collectors.toList());
+      .map(prescriptionTemplateProcedure -> mapPrescriptionTemplateProcedureDto(prescriptionTemplateProcedure))
+      .collect(Collectors.toList());
   }
 
   public static PrescriptionTemplateProcedureDto mapPrescriptionTemplateProcedureDto(PrescriptionTemplateProcedure prescriptionTemplateProcedure) {
     return PrescriptionTemplateProcedureDto.builder()
-            .id(prescriptionTemplateProcedure.getId())
-           // .prescriptionTemplate(prescriptionTemplate)
-            .prescriptionTemplateId(prescriptionTemplateProcedure.getPrescriptionTemplateId())
-            .userInput(prescriptionTemplateProcedure.getUserInput())
-            .opdLookupDetailId(prescriptionTemplateProcedure.getOpdLookupDetailId())
-            .opdLookupDetailName(prescriptionTemplateProcedure.getOpdLookupDetailName())
-            .opdLookupDetailNcId(prescriptionTemplateProcedure.getOpdLookupDetailNcId())
-            .enabled(prescriptionTemplateProcedure.getEnabled())
-            .build();
+      .id(prescriptionTemplateProcedure.getId())
+      // .prescriptionTemplate(prescriptionTemplate)
+      .prescriptionTemplateId(prescriptionTemplateProcedure.getPrescriptionTemplateId())
+      .userInput(prescriptionTemplateProcedure.getUserInput())
+      .opdLookupDetailId(prescriptionTemplateProcedure.getOpdLookupDetailId())
+      .opdLookupDetailName(prescriptionTemplateProcedure.getOpdLookupDetailName())
+      .opdLookupDetailNcId(prescriptionTemplateProcedure.getOpdLookupDetailNcId())
+      .opdLookupEnumKey(prescriptionTemplateProcedure.getOpdLookupEnumKey())
+      .opdLookupEnumValue(prescriptionTemplateProcedure.getOpdLookupEnumValue())
+      .enabled(prescriptionTemplateProcedure.getEnabled())
+      .build();
   }
 }
