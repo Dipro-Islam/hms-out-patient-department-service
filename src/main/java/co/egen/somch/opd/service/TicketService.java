@@ -569,7 +569,6 @@ public class TicketService {
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
-
   public byte[] generateEmergencyRegistrationTicket(TicketSearchDto searchDto) throws Exception {
     InputStream reportFile = functionInputStream.apply("/reports/jrxml/emergency_registration_ticket_bn.jrxml");
     TicketResponse ticketResponse = getTicketById(searchDto.getTicketId());
@@ -586,16 +585,6 @@ public class TicketService {
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(ticketResponse)));
     return JasperExportManager.exportReportToPdf(jasperPrint);
-  }
-
-
-  public boolean ticketValidityCheck(Ticket ticket) {
-    //todo need to rewrite the service to check ticket Validity
-    //Ticket ticket = entityValidationService.validateTicket(ticketId);
-    if (!Objects.equals(ticket.getTicketStatus(), TicketStatus.Invalid)) {
-      return true;
-    }
-    return false;
   }
 
   public void updateTicketStatus(String id, TicketStatus status) {

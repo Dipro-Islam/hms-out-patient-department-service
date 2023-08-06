@@ -82,7 +82,7 @@ public class AppointmentService {
     synchronized (this) {
       Ticket ticket = entityValidationService.validateTicket(appointmentDto.getTicketId());
 
-      if (ticketService.ticketValidityCheck(ticket)) {
+      if (ticketValidityCheckForAppointment(ticket)) {
         if (patientCanAppointmentCheck(appointmentDto) || !StringUtils.isEmpty(appointmentDto.getReferredAppointmentInfoId())) {
 
           var patientRegInfoDto = this.getPatientRegInfoDto(
@@ -122,6 +122,24 @@ public class AppointmentService {
         throw new UserInformException("Ticket is invalid.");
       }
     }
+  }
+
+  public boolean ticketValidityCheckForAppointment(Ticket ticket) {
+
+    if (Objects.equals(ticket.getTicketStatus(), TicketStatus.Invalid)) {
+      throw new UserInformException("Ticket is invalid, So can not do appointment");
+    }
+    //todo check if applicable for appointment with this ticket (ticket paid)
+    if (1==2) {
+      throw new UserInformException("Ticket is not paid");
+    }
+    if (1==2) {
+      throw new UserInformException("Ticket is bought more then 3 days ago");
+    }
+    if (1==2) {
+      throw new UserInformException("Used this ticket for an appointment today");
+    }
+    return true;
   }
 
   private String generateAppointmentNcId() {
