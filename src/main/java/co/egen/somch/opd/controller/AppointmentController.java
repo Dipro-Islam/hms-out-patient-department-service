@@ -192,4 +192,23 @@ public class AppointmentController extends BadRequestHandler {
     }
   }
 
+  @PostMapping("/download-daily-patient-list")
+  public ResponseEntity<?> downloadDailyAppointmentPatientList(@RequestBody AppointmentSearchDto searchDto) {
+    try {
+      String fileName = UUID.randomUUID().toString().concat(".pdf");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_PDF);
+      headers.setContentDispositionFormData("filename", fileName);
+      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+          .body(appointmentService.downloadDailyAppointmentPatientList(searchDto));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound();
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in AppointmentController::downloadDailyAppointmentPatientList [{}]", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
 }

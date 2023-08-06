@@ -3,6 +3,7 @@ package co.egen.somch.opd.service.query;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.service.predicate.AppointmentPredicateReportService;
+import co.egen.somch.opd.service.predicate.AppointmentPredicateService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
@@ -71,6 +72,17 @@ public class AppointmentQueryService {
         .leftJoin(qPrescription.appointment, qAppointment).fetchJoin()
         .orderBy(qPrescription.appointment.appointmentDate.asc())
         .where(predicate)
+        .fetch();
+  }
+
+  public List<Appointment> searchList(AppointmentSearchDto searchDto) {
+
+    final QAppointment qAppointment = QAppointment.appointment;
+    final QTicket qTicket = QTicket.ticket;
+
+    return new JPAQuery<Appointment>(entityManager).from(qAppointment)
+        .leftJoin(qAppointment.ticket, qTicket)
+        .where(AppointmentPredicateService.getAppointmentPredicate(searchDto))
         .fetch();
   }
 

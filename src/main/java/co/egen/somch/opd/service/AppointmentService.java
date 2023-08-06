@@ -15,6 +15,7 @@ import co.egen.somch.opd.controller.request_dto.AppointmentStatusUpdateDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
 import co.egen.somch.opd.controller.response_dto.AppointmentRoomSummeryResponse;
 import co.egen.somch.common.dto.opd_service.AppointmentDto;
+import co.egen.somch.opd.dto.report.AppointmentDailyReportDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.enums.opd_service.TicketStatus;
@@ -27,6 +28,8 @@ import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.common.ReportResourceService;
 import co.egen.somch.opd.service.enums.AppointmentSortKey;
 import co.egen.somch.opd.service.enums.ReportResourceEnum;
+import co.egen.somch.opd.service.query.AppointmentQueryService;
+import co.egen.somch.opd.service.transform.AppointmentReportTransform;
 import co.egen.somch.opd.service.transform.AppointmentTransform;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
@@ -35,6 +38,7 @@ import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
@@ -48,10 +52,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
@@ -65,6 +66,7 @@ import static co.egen.somch.opd.service.transform.AppointmentTransform.prepareAp
 @Transactional
 @RequiredArgsConstructor
 public class AppointmentService {
+
   private final EntityManager entityManager;
   private final EntityValidationService entityValidationService;
   private final AppointmentRepository appointmentRepository;
@@ -75,6 +77,7 @@ public class AppointmentService {
   private final EmployeeInfoService employeeInfoService;
   private final CurrentPatientAccountProvider currentPatientAccountProvider;
   private final CurrentEmployeeProvider currentEmployeeProvider;
+  private final AppointmentQueryService appointmentQueryService;
 
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
@@ -620,4 +623,31 @@ public class AppointmentService {
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
+
+  public byte[] downloadDailyAppointmentPatientList(AppointmentSearchDto searchDto) {
+
+
+    List<Appointment> appointmentList = appointmentQueryService.searchList(searchDto);
+
+    List<AppointmentDailyReportDto> reportDtoList = AppointmentReportTransform
+        .toAppointmentDailyReportDtoList(appointmentList).stream()
+        .sorted(Comparator.comparing(AppointmentDailyReportDto::getAppointmentDate))
+        .collect(Collectors.toList());
+
+    Map<LocalDate, List<AppointmentDailyReportDto>> appointmentMap = reportDtoList.stream()
+        .collect(Collectors.groupingBy(AppointmentDailyReportDto::getAppointmentDate));
+
+    List<AppointmentDailyReportDto> appointmentDailyReportDtoList = appointmentMap.entrySet()
+        .stream()
+        .map(itm-> AppointmentReportTransform.toGroupByDepartmentWiseAppointmentDailyReportDtoList(itm.getValue()))
+        .flatMap(x-> x.stream())
+        .collect(Collectors.toList());
+
+    //todo: need to develop report
+
+
+    return new byte[0];
+  }
+
+
 }

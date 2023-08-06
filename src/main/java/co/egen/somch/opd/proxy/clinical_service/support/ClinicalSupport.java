@@ -1,9 +1,12 @@
 package co.egen.somch.opd.proxy.clinical_service.support;
 
 
+import co.egen.somch.common.dto.clinical_service.MinorOtRequestDto;
+import co.egen.somch.common.dto.clinical_service.OtherServiceRequestDto;
 import co.egen.somch.common.dto.clinical_service.request_dto.AdmissionRequestDto;
 import co.egen.somch.common.dto.clinical_service.request_dto.DischargeRequestDto;
 import co.egen.somch.common.dto.clinical_service.request_dto.TransferRequestDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionProcedureDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.opd.proxy.clinical_service.ClinicalApi;
@@ -35,6 +38,16 @@ public class ClinicalSupport {
   public DischargeRequestDto saveDischargeRequest(DischargeRequestDto dischargeRequestDto) {
     ApiResponse<DischargeRequestDto> dischargeRequestDtoApiResponse = clinicalApi.saveDischargeRequest(dischargeRequestDto).getBody();
     return Optional.of(dischargeRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Discharge Request save failed."));
+  }
+
+  public OtherServiceRequestDto saveOtherServiceRequest(PrescriptionProcedureDto prescriptionProcedureDto) {
+    ApiResponse<OtherServiceRequestDto> otherServiceRequestDtoApiResponse = clinicalApi.saveOtherServiceRequest(prescriptionProcedureDto).getBody();
+    return Optional.of(otherServiceRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Other Service Request save failed."));
+  }
+
+  public MinorOtRequestDto saveMinorOtRequest(PrescriptionProcedureDto prescriptionProcedureDto) {
+    ApiResponse<MinorOtRequestDto> minorOtRequestDtoApiResponse = clinicalApi.saveMinorOtRequest(prescriptionProcedureDto).getBody();
+    return Optional.of(minorOtRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Minor Ot Request save failed."));
   }
 
 }
