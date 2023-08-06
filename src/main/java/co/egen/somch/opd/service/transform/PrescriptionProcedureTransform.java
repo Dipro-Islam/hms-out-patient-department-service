@@ -1,5 +1,9 @@
 package co.egen.somch.opd.service.transform;
 
+import co.egen.somch.common.dto.clinical_service.MinorOtRequestDto;
+import co.egen.somch.common.dto.clinical_service.OtherServiceRequestDto;
+import co.egen.somch.common.dto.clinical_service.request_dto.DischargeRequestDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionProcedureDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionProcedure;
@@ -23,6 +27,8 @@ public class PrescriptionProcedureTransform {
       .opdLookupDetailId(procedureDto.getOpdLookupDetailId())
       .opdLookupDetailName(procedureDto.getOpdLookupDetailName())
       .opdLookupDetailNcId(procedureDto.getOpdLookupDetailNcId())
+      .opdLookupEnumKey(procedureDto.getOpdLookupEnumKey())
+      .opdLookupEnumValue(procedureDto.getOpdLookupEnumValue())
       .patientId(prescription.getPatientId())
       .patientRegId(prescription.getPatientRegId())
       .prescriptionId(prescription.getId())
@@ -53,6 +59,8 @@ public class PrescriptionProcedureTransform {
       .opdLookupDetailId(procedure.getOpdLookupDetailId())
       .opdLookupDetailName(procedure.getOpdLookupDetailName())
       .opdLookupDetailNcId(procedure.getOpdLookupDetailNcId())
+      .opdLookupEnumKey(procedure.getOpdLookupEnumKey())
+      .opdLookupEnumValue(procedure.getOpdLookupEnumValue())
       .prescriptionId(procedure.getPrescriptionId())
 //        .prescriptionDto(prescriptionDto)
       .patientId(procedure.getPatientId())
