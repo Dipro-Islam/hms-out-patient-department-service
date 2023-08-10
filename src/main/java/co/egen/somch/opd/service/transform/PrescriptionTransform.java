@@ -81,6 +81,8 @@ public class PrescriptionTransform {
       .medicoLegalName(prescription.getMedicoLegalName())
       .deathId(prescription.getDeathId())
       .deathName(prescription.getDeathName())
+      .deathAt(prescription.getDeathAt())
+      .deathReason(prescription.getDeathReason())
       .policeCaseFlag(prescription.getPoliceCaseFlag())
       .policeCaseNcId(prescription.getPoliceCaseNcId())
       .policeCaseReason(prescription.getPoliceCaseReason())
@@ -170,6 +172,8 @@ public class PrescriptionTransform {
       .medicoLegalName(prescription.getMedicoLegalName())
       .deathId(prescription.getDeathId())
       .deathName(prescription.getDeathName())
+      .deathAt(prescription.getDeathAt())
+      .deathReason(prescription.getDeathReason())
       .policeCaseFlag(prescription.getPoliceCaseFlag())
       .policeCaseNcId(prescription.getPoliceCaseNcId())
       .policeCaseReason(prescription.getPoliceCaseReason())
@@ -252,6 +256,8 @@ public class PrescriptionTransform {
       .medicoLegalName(prescription.getMedicoLegalName())
       .deathId(prescription.getDeathId())
       .deathName(prescription.getDeathName())
+      .deathAt(prescription.getDeathAt())
+      .deathReason(prescription.getDeathReason())
       .policeCaseFlag(prescription.getPoliceCaseFlag())
       .policeCaseNcId(prescription.getPoliceCaseNcId())
       .policeCaseReason(prescription.getPoliceCaseReason())
@@ -335,6 +341,8 @@ public class PrescriptionTransform {
       .medicoLegalName(prescription.getMedicoLegalName())
       .deathId(prescription.getDeathId())
       .deathName(prescription.getDeathName())
+      .deathAt(prescription.getDeathAt())
+      .deathReason(prescription.getDeathReason())
       .policeCaseFlag(prescription.getPoliceCaseFlag())
       .policeCaseNcId(prescription.getPoliceCaseNcId())
       .policeCaseReason(prescription.getPoliceCaseReason())
@@ -409,6 +417,8 @@ public class PrescriptionTransform {
       .medicoLegalName(prescriptionDto.getMedicoLegalName())
       .deathId(prescriptionDto.getDeathId())
       .deathName(prescriptionDto.getDeathName())
+      .deathAt(prescriptionDto.getDeathAt())
+      .deathReason(prescriptionDto.getDeathReason())
       .policeCaseFlag(prescriptionDto.getPoliceCaseFlag())
       .policeCaseNcId(prescriptionDto.getPoliceCaseNcId())
       .policeCaseReason(prescriptionDto.getPoliceCaseReason())
@@ -461,6 +471,8 @@ public class PrescriptionTransform {
     prescription.setMedicoLegalName(prescriptionDto.getMedicoLegalName());
     prescription.setDeathId(prescriptionDto.getDeathId());
     prescription.setDeathName(prescriptionDto.getDeathName());
+    prescription.setDeathAt(prescriptionDto.getDeathAt());
+    prescription.setDeathReason(prescriptionDto.getDeathReason());
     prescription.setPoliceCaseFlag(prescriptionDto.getPoliceCaseFlag());
     prescription.setPoliceCaseReason(prescriptionDto.getPoliceCaseReason());
     prescription.setDischargeDoctorId(prescriptionDto.getDischargeDoctorId());
