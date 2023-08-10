@@ -1,5 +1,6 @@
 package co.egen.somch.opd.proxy.clinical_service;
 
+import co.egen.somch.common.dto.clinical_service.DeathDeclarationInfoDto;
 import co.egen.somch.common.dto.clinical_service.MinorOtRequestDto;
 import co.egen.somch.common.dto.clinical_service.OtherServiceRequestDto;
 import co.egen.somch.common.dto.clinical_service.request_dto.AdmissionRequestDto;
@@ -41,6 +42,10 @@ public interface ClinicalApi {
   @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveMinorOtRequest)
   ResponseEntity<ApiResponse<MinorOtRequestDto>> saveMinorOtRequest(
     @RequestBody PrescriptionProcedureDto prescriptionProcedureDto);
+
+  @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveDeathDeclarationInfo)
+  ResponseEntity<ApiResponse<DeathDeclarationInfoDto>> saveDeathDeclarationInfo(
+    @RequestBody DeathDeclarationInfoDto deathDeclarationInfoDto);
 
 
 }

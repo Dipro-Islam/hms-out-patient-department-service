@@ -115,6 +115,11 @@ public class PrescriptionService {
       var appointment = appointmentService
         .updateAppointmentStatusForPrescriptionSaveAndUpdate(prescriptionDto.getAppointmentDto().getId());
     }
+    if (prescriptionFromDb.getPrescriptionTypeKey().equals(PrescriptionType.EMERGENCY_GENERAL)
+      && StringUtils.isNotEmpty(prescriptionFromDb.getDeathId())) {
+      var deathDeclarationInfoDto = PrescriptionTransform.toDeathDeclarationInfoDto(prescriptionFromDb);
+      clinicalSupport.saveDeathDeclarationInfo(deathDeclarationInfoDto);
+    }
     return mapPrescriptionDto(prescriptionFromDb);
   }
 
