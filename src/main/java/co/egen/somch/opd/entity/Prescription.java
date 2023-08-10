@@ -243,6 +243,14 @@ public class Prescription extends Auditable {
   @Column(name = "death_name")
   private String deathName; //lookup
 
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  @Column(name = "death_at")
+  private LocalDateTime deathAt;
+
+  @Column(name = "death_reason")
+  private String deathReason;
+
   @Column(name = "police_case_flag")
   private Boolean policeCaseFlag; //lookup
 

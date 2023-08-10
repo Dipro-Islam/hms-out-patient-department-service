@@ -1,6 +1,7 @@
 package co.egen.somch.opd.proxy.clinical_service.support;
 
 
+import co.egen.somch.common.dto.clinical_service.DeathDeclarationInfoDto;
 import co.egen.somch.common.dto.clinical_service.MinorOtRequestDto;
 import co.egen.somch.common.dto.clinical_service.OtherServiceRequestDto;
 import co.egen.somch.common.dto.clinical_service.request_dto.AdmissionRequestDto;
@@ -48,6 +49,11 @@ public class ClinicalSupport {
   public MinorOtRequestDto saveMinorOtRequest(PrescriptionProcedureDto prescriptionProcedureDto) {
     ApiResponse<MinorOtRequestDto> minorOtRequestDtoApiResponse = clinicalApi.saveMinorOtRequest(prescriptionProcedureDto).getBody();
     return Optional.of(minorOtRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Minor Ot Request save failed."));
+  }
+
+  public DeathDeclarationInfoDto saveDeathDeclarationInfo(DeathDeclarationInfoDto deathDeclarationInfoDto) {
+    ApiResponse<DeathDeclarationInfoDto> deathDeclarationInfoDtoApiResponse = clinicalApi.saveDeathDeclarationInfo(deathDeclarationInfoDto).getBody();
+    return Optional.of(deathDeclarationInfoDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Death Declare save failed."));
   }
 
 }
