@@ -34,8 +34,8 @@ public class PrescriptionProcedureTransform {
       .prescriptionId(prescription.getId())
       .prescription(prescription)
       .prescriptionNcId(prescription.getPrescriptionNcId())
-      .admissionId(procedureDto.getAdmissionId())
-      .admissionNcId(procedureDto.getAdmissionNcId())
+      .admissionId(prescription.getAdmissionId())
+      .admissionNcId(prescription.getAdmissionNcId())
 
 
       .opdLookupDetailNcId(procedureDto.getOpdLookupDetailNcId())
