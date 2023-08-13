@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import java.util.List;
+
 @FeignClient(name = "clinical-service", configuration = FeignProxyConfig.class)
 public interface ClinicalApi {
 
@@ -39,9 +41,17 @@ public interface ClinicalApi {
   ResponseEntity<ApiResponse<OtherServiceRequestDto>> saveOtherServiceRequest(
     @RequestBody PrescriptionProcedureDto prescriptionProcedureDto);
 
-  @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveMinorOtRequest)
+  @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveAndUpdateMinorOtRequest)
   ResponseEntity<ApiResponse<MinorOtRequestDto>> saveMinorOtRequest(
     @RequestBody PrescriptionProcedureDto prescriptionProcedureDto);
+
+  @PutMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveAndUpdateMinorOtRequest)
+  ResponseEntity<ApiResponse<List<MinorOtRequestDto>>> updateMinorOtRequestList(
+    @RequestBody List<PrescriptionProcedureDto> prescriptionProcedureDtoList);
+
+  @PutMapping(OpdMicroServiceUsingFeignApi.ClinicalAPIUpdateOtherServiceRequest)
+  ResponseEntity<ApiResponse<List<OtherServiceRequestDto>>> updateOtherServiceRequestList(
+    @RequestBody List<PrescriptionProcedureDto> prescriptionProcedureDtoList);
 
   @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveDeathDeclarationInfo)
   ResponseEntity<ApiResponse<DeathDeclarationInfoDto>> saveDeathDeclarationInfo(
