@@ -1,9 +1,13 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.clinical_service.MinorOtRequestDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionProcedureDto;
 import co.egen.somch.common.enums.opd_service.OpdLookupEnum;
 import co.egen.somch.opd.controller.request_dto.PrescriptionProcedureSearchDto;
-import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.entity.Prescription;
+import co.egen.somch.opd.entity.PrescriptionProcedure;
+import co.egen.somch.opd.entity.QPrescription;
+import co.egen.somch.opd.entity.QPrescriptionProcedure;
 import co.egen.somch.opd.proxy.clinical_service.support.ClinicalSupport;
 import co.egen.somch.opd.repository.PrescriptionProcedureRepository;
 import co.egen.somch.opd.service.enums.PrescriptionProcedureSortKey;
@@ -20,17 +24,15 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionProcedurePredicateService.getPrescriptionProcedurePredicate;
-import static co.egen.somch.opd.service.transform.PrescriptionInvestigationTransform.mapPrescriptionInvestigation;
 import static co.egen.somch.opd.service.transform.PrescriptionProcedureTransform.*;
-import static co.egen.somch.opd.service.transform.PrescriptionProcedureTransform.mapPrescriptionProcedureDto;
 
 @Service
 @AllArgsConstructor
@@ -113,7 +115,22 @@ public class PrescriptionProcedureService {
       List<PrescriptionProcedure> requestedPrescriptionProcedureList = requestedPrescriptionProcedureDtoList.stream()
         .map(prescriptionProcedureDto -> mapPrescriptionProcedure(prescription, prescriptionProcedureDto))
         .collect(Collectors.toList());
-      prescriptionProcedureRepository.saveAll(requestedPrescriptionProcedureList);
+    var prescriptionProcedureListFromDb=  prescriptionProcedureRepository.saveAll(requestedPrescriptionProcedureList);
+      List<PrescriptionProcedureDto> prescriptionProcedureDtoListForMinorOT = new ArrayList<>();
+      List<PrescriptionProcedureDto> prescriptionProcedureDtoListForOtherService = new ArrayList<>();
+      for (PrescriptionProcedure prescriptionProcedure : prescriptionProcedureListFromDb) {
+        if (prescriptionProcedure.getOpdLookupEnumKey().equals(OpdLookupEnum.PROCEDURE) && prescriptionProcedure.getEnabled().equals(true)) {
+          prescriptionProcedureDtoListForOtherService.add(mapPrescriptionProcedureDto(prescriptionProcedure));
+        } else if (prescriptionProcedure.getOpdLookupEnumKey().equals(OpdLookupEnum.MINOR_OT) && prescriptionProcedure.getEnabled().equals(true)) {
+          prescriptionProcedureDtoListForMinorOT.add(mapPrescriptionProcedureDto(prescriptionProcedure));
+        }
+      }
+      if (!CollectionUtils.isEmpty(prescriptionProcedureDtoListForMinorOT)) {
+        clinicalSupport.updateMinorOtRequestList(prescriptionProcedureDtoListForMinorOT);
+      }
+      if (!CollectionUtils.isEmpty(prescriptionProcedureDtoListForOtherService)) {
+        clinicalSupport.updateOtherServiceRequestList(prescriptionProcedureDtoListForOtherService);
+      }
     }
   }
 }

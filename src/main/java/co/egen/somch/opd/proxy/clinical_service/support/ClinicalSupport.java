@@ -14,6 +14,7 @@ import co.egen.somch.opd.proxy.clinical_service.ClinicalApi;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Optional;
 
 @Component
@@ -50,7 +51,15 @@ public class ClinicalSupport {
     ApiResponse<MinorOtRequestDto> minorOtRequestDtoApiResponse = clinicalApi.saveMinorOtRequest(prescriptionProcedureDto).getBody();
     return Optional.of(minorOtRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Minor Ot Request save failed."));
   }
+  public List<MinorOtRequestDto> updateMinorOtRequestList(List<PrescriptionProcedureDto> prescriptionProcedureDtoList) {
+    ApiResponse<List<MinorOtRequestDto>> minorOtRequestDtoListApiResponseForUpdate = clinicalApi.updateMinorOtRequestList(prescriptionProcedureDtoList).getBody();
+    return Optional.of(minorOtRequestDtoListApiResponseForUpdate.getData()).orElseThrow(() -> new UserInformException("Minor Ot Request update failed."));
+  }
 
+  public List<OtherServiceRequestDto> updateOtherServiceRequestList(List<PrescriptionProcedureDto> prescriptionProcedureDtoList) {
+    ApiResponse<List<OtherServiceRequestDto>> OtherServiceRequestDtoListApiResponseForUpdate = clinicalApi.updateOtherServiceRequestList(prescriptionProcedureDtoList).getBody();
+    return Optional.of(OtherServiceRequestDtoListApiResponseForUpdate.getData()).orElseThrow(() -> new UserInformException("Minor Ot Request update failed."));
+  }
   public DeathDeclarationInfoDto saveDeathDeclarationInfo(DeathDeclarationInfoDto deathDeclarationInfoDto) {
     ApiResponse<DeathDeclarationInfoDto> deathDeclarationInfoDtoApiResponse = clinicalApi.saveDeathDeclarationInfo(deathDeclarationInfoDto).getBody();
     return Optional.of(deathDeclarationInfoDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Death Declare save failed."));
