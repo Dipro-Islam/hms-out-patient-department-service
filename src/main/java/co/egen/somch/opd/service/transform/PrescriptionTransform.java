@@ -42,6 +42,7 @@ public class PrescriptionTransform {
       .admissionNcId(prescription.getAdmissionNcId())
       .patientName(prescription.getPatientName())
       .dob(prescription.getDob())
+      .genderId(prescription.getGenderId())
       .genderName(prescription.getGenderName())
       .patientTypeEnumKey(prescription.getPatientTypeEnumKey())
       .patientTypeEnumValue(prescription.getPatientTypeEnumValue())
@@ -118,6 +119,7 @@ public class PrescriptionTransform {
       .admissionNcId(prescription.getAdmissionNcId())
       .patientName(prescription.getPatientName())
       .dob(prescription.getDob())
+      .genderId(prescription.getGenderId())
       .genderName(prescription.getGenderName())
       .patientTypeEnumKey(prescription.getPatientTypeEnumKey())
       .patientTypeEnumValue(prescription.getPatientTypeEnumValue())
@@ -202,6 +204,7 @@ public class PrescriptionTransform {
       .admissionNcId(prescription.getAdmissionNcId())
       .patientName(prescription.getPatientName())
       .dob(prescription.getDob())
+      .genderId(prescription.getGenderId())
       .genderName(prescription.getGenderName())
       .patientTypeEnumKey(prescription.getPatientTypeEnumKey())
       .patientTypeEnumValue(prescription.getPatientTypeEnumValue())
@@ -287,6 +290,7 @@ public class PrescriptionTransform {
       .admissionNcId(prescription.getAdmissionNcId())
       .patientName(prescription.getPatientName())
       .dob(prescription.getDob())
+      .genderId(prescription.getGenderId())
       .genderName(prescription.getGenderName())
       .patientTypeEnumKey(prescription.getPatientTypeEnumKey())
       .patientTypeEnumValue(prescription.getPatientTypeEnumValue())
@@ -368,6 +372,7 @@ public class PrescriptionTransform {
       .admissionId(prescriptionDto.getAdmissionId())
       .admissionNcId(prescriptionDto.getAdmissionNcId())
       .dob(prescriptionDto.getDob())
+      .genderId(prescriptionDto.getGenderId())
       .genderName(prescriptionDto.getGenderName())
       .patientTypeEnumKey(prescriptionDto.getPatientTypeEnumKey())
       .patientTypeEnumValue(prescriptionDto.getPatientTypeEnumValue())
@@ -530,10 +535,9 @@ public class PrescriptionTransform {
       .setPatientId(prescriptionDto.getPatientId())
       .setPatientRegId(prescriptionDto.getPatientRegId())
       .setDob(prescriptionDto.getDob())
-      // .setGenderId(prescriptionDto.getGenderId())
+      .setGenderId(prescriptionDto.getGenderId())
       .setGenderName(prescriptionDto.getGenderName())
       //  .setMobileNumber(prescriptionDto.getMo())
-      .setGenderName(prescriptionDto.getGenderName())
       .setPrescriptionId(prescription.getId())
       .setPrescriptionNcId(prescription.getPrescriptionNcId())
       .setDepartmentIdFrom(prescriptionDto.getDepartmentId())
@@ -581,7 +585,7 @@ public class PrescriptionTransform {
       .setPatientRegId(prescriptionDto.getPatientRegId())
       .setPatientAdmissionInfoId(prescriptionDto.getAdmissionId())
       .setDob(prescriptionDto.getDob())
-      //genderId
+      .setGenderId(prescriptionDto.getGenderId())
       .setGenderName(prescriptionDto.getGenderName())
       .setDischargeTypeEnumKey(prescriptionDto.getDischargeTypeEnumKey())
       .setDischargeTypeEnumValue(prescriptionDto.getDischargeTypeEnumValue())
@@ -601,7 +605,7 @@ public class PrescriptionTransform {
     deathDeclarationInfoDto.setAdmissionId(prescription.getId());
     deathDeclarationInfoDto.setAdmissionNcId(prescription.getAdmissionNcId());
     deathDeclarationInfoDto.setDob(prescription.getDob());
-//    deathDeclarationInfoDto.setGenderId(prescription.getGenderId());
+    deathDeclarationInfoDto.setGenderId(prescription.getGenderId());
     deathDeclarationInfoDto.setGenderName(prescription.getGenderName());
 //    deathDeclarationInfoDto.setBloodGroupId(prescription.getBloodGroupId());
 //    deathDeclarationInfoDto.setBloodGroupName(prescription.getBloodGroupName());

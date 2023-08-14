@@ -85,6 +85,10 @@ public class Prescription extends Auditable {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate dob;
 
+  @Column(name = "gender_id")
+  private String genderId;
+
+
   @Column(name = "gender_name")
   private String genderName;
 
