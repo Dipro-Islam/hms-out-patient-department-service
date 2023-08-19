@@ -36,9 +36,15 @@ public class PrescriptionProcedureTransform {
       .prescriptionNcId(prescription.getPrescriptionNcId())
       .admissionId(prescription.getAdmissionId())
       .admissionNcId(prescription.getAdmissionNcId())
-
-
       .opdLookupDetailNcId(procedureDto.getOpdLookupDetailNcId())
+      .onBehalfOfDoctorId(procedureDto.getOnBehalfOfDoctorId())
+      .onBehalfOfDoctorName(procedureDto.getOnBehalfOfDoctorName())
+      .givenByNurseId(procedureDto.getGivenByNurseId())
+      .givenByNurseName(procedureDto.getGivenByNurseName())
+      .quantity(procedureDto.getQuantity())
+      .quantityUnitId(procedureDto.getQuantityUnitId())
+      .quantityUnitName(procedureDto.getQuantityUnitName())
+      .remark(procedureDto.getRemark())
       .build();
     if (Objects.nonNull(procedureDto.getEnabled()) && procedureDto.getEnabled() == false) {
       prescriptionProcedure.setEnabled(false);
@@ -68,6 +74,14 @@ public class PrescriptionProcedureTransform {
       .prescriptionNcId(procedure.getPrescriptionNcId())
       .admissionId(procedure.getAdmissionId())
       .admissionNcId(procedure.getAdmissionNcId())
+      .onBehalfOfDoctorId(procedure.getOnBehalfOfDoctorId())
+      .onBehalfOfDoctorName(procedure.getOnBehalfOfDoctorName())
+      .givenByNurseId(procedure.getGivenByNurseId())
+      .givenByNurseName(procedure.getGivenByNurseName())
+      .quantity(procedure.getQuantity())
+      .quantityUnitId(procedure.getQuantityUnitId())
+      .quantityUnitName(procedure.getQuantityUnitName())
+      .remark(procedure.getRemark())
       .enabled(procedure.getEnabled())
       .opdLookupDetailNcId(procedure.getOpdLookupDetailNcId())
       .createdDate(procedure.getCreatedDate())
