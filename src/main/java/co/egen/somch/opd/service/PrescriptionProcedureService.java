@@ -45,13 +45,13 @@ public class PrescriptionProcedureService {
   public void savePrescriptionProcedure(Prescription prescription, List<PrescriptionProcedureDto> prescriptionProcedureDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionProcedureDtoList)) {
       var prescriptionProcedureList = prescriptionProcedureRepository.saveAll(mapPrescriptionProcedureList(prescription, prescriptionProcedureDtoList));
-      for (PrescriptionProcedure prescriptionProcedure : prescriptionProcedureList) {
+  /*    for (PrescriptionProcedure prescriptionProcedure : prescriptionProcedureList) {
         if (prescriptionProcedure.getOpdLookupEnumKey().equals(OpdLookupEnum.PROCEDURE)) {
           clinicalSupport.saveOtherServiceRequest(mapPrescriptionProcedureDto(prescriptionProcedure));
         } else if (prescriptionProcedure.getOpdLookupEnumKey().equals(OpdLookupEnum.MINOR_OT)) {
           clinicalSupport.saveMinorOtRequest(mapPrescriptionProcedureDto(prescriptionProcedure));
         }
-      }
+      }*/
     }
   }
 
@@ -115,8 +115,10 @@ public class PrescriptionProcedureService {
       List<PrescriptionProcedure> requestedPrescriptionProcedureList = requestedPrescriptionProcedureDtoList.stream()
         .map(prescriptionProcedureDto -> mapPrescriptionProcedure(prescription, prescriptionProcedureDto))
         .collect(Collectors.toList());
+      prescriptionProcedureRepository.saveAll(requestedPrescriptionProcedureList);
+    /*
     var prescriptionProcedureListFromDb=  prescriptionProcedureRepository.saveAll(requestedPrescriptionProcedureList);
-      List<PrescriptionProcedureDto> prescriptionProcedureDtoListForMinorOT = new ArrayList<>();
+     List<PrescriptionProcedureDto> prescriptionProcedureDtoListForMinorOT = new ArrayList<>();
       List<PrescriptionProcedureDto> prescriptionProcedureDtoListForOtherService = new ArrayList<>();
       for (PrescriptionProcedure prescriptionProcedure : prescriptionProcedureListFromDb) {
         if (prescriptionProcedure.getOpdLookupEnumKey().equals(OpdLookupEnum.PROCEDURE) && prescriptionProcedure.getEnabled().equals(true)) {
@@ -130,7 +132,7 @@ public class PrescriptionProcedureService {
       }
       if (!CollectionUtils.isEmpty(prescriptionProcedureDtoListForOtherService)) {
         clinicalSupport.updateOtherServiceRequestList(prescriptionProcedureDtoListForOtherService);
-      }
+      }*/
     }
   }
 }

@@ -65,7 +65,6 @@ public class PrescriptionService {
   private final PrescriptionInvestigationService prescriptionInvestigationService;
   private final PrescriptionPastHistoryService prescriptionPastHistoryService;
   private final PrescriptionProcedureService prescriptionProcedureService;
-  private final PrescriptionIpdProcedureService prescriptionIpdProcedureService;
   private final PrescriptionEyeService prescriptionEyeService;
   private final PrescriptionDentalFindingService prescriptionDentalFindingService;
   private final PrescriptionDentalTreatmentPlanService prescriptionDentalTreatmentPlanService;
@@ -134,7 +133,6 @@ public class PrescriptionService {
     prescriptionChronicDiseaseService.savePrescriptionChronicDisease(prescription, prescriptionDto.getPrescriptionChronicDiseaseDtoList());
     prescriptionInvestigationService.savePrescriptionInvestigation(prescription, prescriptionDto.getPrescriptionInvestigationDtoList());
     prescriptionProcedureService.savePrescriptionProcedure(prescription, prescriptionDto.getPrescriptionProcedureDtoList());
-    prescriptionIpdProcedureService.savePrescriptionIpdProcedure(prescription, prescriptionDto.getPrescriptionIpdProcedureDtoList());
 
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionFileUploadDtoList())) {
       prescriptionFileUploadService.saveFileUpload(prescription, prescriptionDto.getPrescriptionFileUploadDtoList());
