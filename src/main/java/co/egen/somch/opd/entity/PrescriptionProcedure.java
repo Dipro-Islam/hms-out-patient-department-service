@@ -61,4 +61,27 @@ public class PrescriptionProcedure extends Auditable {
   @Column(name = "patient_reg_id")
   private String patientRegId;
 
+  @Column(name = "on_behalf_of_doctor_id")
+  private String onBehalfOfDoctorId;
+
+  @Column(name = "on_behalf_of_doctor_name")
+  private String onBehalfOfDoctorName;
+
+  @Column(name = "given_by_nurse_id")
+  private String givenByNurseId;
+
+  @Column(name = "given_by_nurse_name")
+  private String givenByNurseName;
+
+  @Column(name = "quantity")
+  private String quantity;
+
+  @Column(name = "quantity_unit_id")
+  private String quantityUnitId;
+
+  @Column(name = "quantity_unit_name")
+  private String quantityUnitName;
+
+  @Column(name = "remark")
+  private String remark;
 }
