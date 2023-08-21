@@ -42,14 +42,14 @@ public class ClinicalSupport {
     return Optional.of(dischargeRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Discharge Request save failed."));
   }
 
-  public OtherServiceRequestDto saveOtherServiceRequest(PrescriptionProcedureDto prescriptionProcedureDto) {
-    ApiResponse<OtherServiceRequestDto> otherServiceRequestDtoApiResponse = clinicalApi.saveOtherServiceRequest(prescriptionProcedureDto).getBody();
-    return Optional.of(otherServiceRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Other Service Request save failed."));
+  public List<OtherServiceRequestDto> saveOtherServiceRequestList(List<PrescriptionProcedureDto> prescriptionProcedureDtoList) {
+    ApiResponse<List<OtherServiceRequestDto>> otherServiceRequestDtoListApiResponse = clinicalApi.saveOtherServiceRequestList(prescriptionProcedureDtoList).getBody();
+    return Optional.of(otherServiceRequestDtoListApiResponse.getData()).orElseThrow(() -> new UserInformException("Other Service Request save failed."));
   }
 
-  public MinorOtRequestDto saveMinorOtRequest(PrescriptionProcedureDto prescriptionProcedureDto) {
-    ApiResponse<MinorOtRequestDto> minorOtRequestDtoApiResponse = clinicalApi.saveMinorOtRequest(prescriptionProcedureDto).getBody();
-    return Optional.of(minorOtRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Minor Ot Request save failed."));
+  public List<MinorOtRequestDto> saveMinorOtRequestList(List<PrescriptionProcedureDto> prescriptionProcedureDtoList) {
+    ApiResponse<List<MinorOtRequestDto>> minorOtRequestDtoListApiResponse = clinicalApi.saveMinorOtRequestList(prescriptionProcedureDtoList).getBody();
+    return Optional.of(minorOtRequestDtoListApiResponse.getData()).orElseThrow(() -> new UserInformException("Minor Ot Request save failed."));
   }
   public List<MinorOtRequestDto> updateMinorOtRequestList(List<PrescriptionProcedureDto> prescriptionProcedureDtoList) {
     ApiResponse<List<MinorOtRequestDto>> minorOtRequestDtoListApiResponseForUpdate = clinicalApi.updateMinorOtRequestList(prescriptionProcedureDtoList).getBody();
