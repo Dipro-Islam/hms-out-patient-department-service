@@ -1,6 +1,5 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.dto.clinical_service.MinorOtRequestDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionProcedureDto;
 import co.egen.somch.common.enums.opd_service.OpdLookupEnum;
 import co.egen.somch.opd.controller.request_dto.PrescriptionProcedureSearchDto;
@@ -44,14 +43,23 @@ public class PrescriptionProcedureService {
   @Transactional
   public void savePrescriptionProcedure(Prescription prescription, List<PrescriptionProcedureDto> prescriptionProcedureDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionProcedureDtoList)) {
-      var prescriptionProcedureList = prescriptionProcedureRepository.saveAll(mapPrescriptionProcedureList(prescription, prescriptionProcedureDtoList));
-  /*    for (PrescriptionProcedure prescriptionProcedure : prescriptionProcedureList) {
-        if (prescriptionProcedure.getOpdLookupEnumKey().equals(OpdLookupEnum.PROCEDURE)) {
-          clinicalSupport.saveOtherServiceRequest(mapPrescriptionProcedureDto(prescriptionProcedure));
-        } else if (prescriptionProcedure.getOpdLookupEnumKey().equals(OpdLookupEnum.MINOR_OT)) {
-          clinicalSupport.saveMinorOtRequest(mapPrescriptionProcedureDto(prescriptionProcedure));
+      var prescriptionProcedureListFromDb = prescriptionProcedureRepository.saveAll(mapPrescriptionProcedureList(prescription, prescriptionProcedureDtoList));
+
+      List<PrescriptionProcedureDto> prescriptionProcedureDtoListForMinorOT = new ArrayList<>();
+      List<PrescriptionProcedureDto> prescriptionProcedureDtoListForOtherService = new ArrayList<>();
+      for (PrescriptionProcedure prescriptionProcedure : prescriptionProcedureListFromDb) {
+        if (prescriptionProcedure.getOpdLookupEnumKey().equals(OpdLookupEnum.PROCEDURE) && prescriptionProcedure.getEnabled().equals(true)) {
+          prescriptionProcedureDtoListForOtherService.add(mapPrescriptionProcedureDto(prescriptionProcedure));
+        } else if (prescriptionProcedure.getOpdLookupEnumKey().equals(OpdLookupEnum.MINOR_OT) && prescriptionProcedure.getEnabled().equals(true)) {
+          prescriptionProcedureDtoListForMinorOT.add(mapPrescriptionProcedureDto(prescriptionProcedure));
         }
-      }*/
+      }
+      if (!CollectionUtils.isEmpty(prescriptionProcedureDtoListForMinorOT)) {
+        clinicalSupport.saveMinorOtRequestList(prescriptionProcedureDtoListForMinorOT);
+      }
+      if (!CollectionUtils.isEmpty(prescriptionProcedureDtoListForOtherService)) {
+        clinicalSupport.saveOtherServiceRequestList(prescriptionProcedureDtoListForOtherService);
+      }
     }
   }
 
@@ -115,10 +123,8 @@ public class PrescriptionProcedureService {
       List<PrescriptionProcedure> requestedPrescriptionProcedureList = requestedPrescriptionProcedureDtoList.stream()
         .map(prescriptionProcedureDto -> mapPrescriptionProcedure(prescription, prescriptionProcedureDto))
         .collect(Collectors.toList());
-      prescriptionProcedureRepository.saveAll(requestedPrescriptionProcedureList);
-    /*
-    var prescriptionProcedureListFromDb=  prescriptionProcedureRepository.saveAll(requestedPrescriptionProcedureList);
-     List<PrescriptionProcedureDto> prescriptionProcedureDtoListForMinorOT = new ArrayList<>();
+      var prescriptionProcedureListFromDb = prescriptionProcedureRepository.saveAll(requestedPrescriptionProcedureList);
+      List<PrescriptionProcedureDto> prescriptionProcedureDtoListForMinorOT = new ArrayList<>();
       List<PrescriptionProcedureDto> prescriptionProcedureDtoListForOtherService = new ArrayList<>();
       for (PrescriptionProcedure prescriptionProcedure : prescriptionProcedureListFromDb) {
         if (prescriptionProcedure.getOpdLookupEnumKey().equals(OpdLookupEnum.PROCEDURE) && prescriptionProcedure.getEnabled().equals(true)) {
@@ -132,7 +138,7 @@ public class PrescriptionProcedureService {
       }
       if (!CollectionUtils.isEmpty(prescriptionProcedureDtoListForOtherService)) {
         clinicalSupport.updateOtherServiceRequestList(prescriptionProcedureDtoListForOtherService);
-      }*/
+      }
     }
   }
 }
