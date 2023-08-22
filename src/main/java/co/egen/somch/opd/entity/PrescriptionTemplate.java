@@ -1,5 +1,6 @@
 package co.egen.somch.opd.entity;
 
+import co.egen.somch.common.enums.clinical_service.DeathTypeEnum;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
@@ -139,11 +140,12 @@ public class PrescriptionTemplate extends Auditable {
   @Column(name = "medico_legal_name")
   private String medicoLegalName; //lookup
 
-  @Column(name = "death_id")
-  private String deathId; //lookup
+  @Column(name = "death_type_enum_key")
+  @Enumerated(EnumType.STRING)
+  private DeathTypeEnum deathTypeEnumKey;
 
-  @Column(name = "death_name")
-  private String deathName; //lookup
+  @Column(name = "death_type_enum_value")
+  private String deathTypeEnumValue;
 
   @Column(name = "police_case_flag")
   private Boolean policeCaseFlag; //lookup

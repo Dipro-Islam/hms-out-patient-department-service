@@ -63,8 +63,8 @@ public class PrescriptionDentalReportService {
         params.put("clinicalName", prescriptionDto.getClinicalName());
         params.put("medicoLegalId", prescriptionDto.getMedicoLegalId());
         params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
-        params.put("deathId", prescriptionDto.getDeathId());
-        params.put("deathName", prescriptionDto.getDeathName());
+        params.put("deathId", prescriptionDto.getDeathTypeEnumKey());
+        params.put("deathName", prescriptionDto.getDeathTypeEnumValue());
         params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
         params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason()) ? prescriptionDto.getPoliceCaseReason() : null);
 

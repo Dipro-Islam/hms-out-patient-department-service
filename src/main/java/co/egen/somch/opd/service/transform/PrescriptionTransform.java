@@ -81,8 +81,8 @@ public class PrescriptionTransform {
       .clinicalName(prescription.getClinicalName())
       .medicoLegalId(prescription.getMedicoLegalId())
       .medicoLegalName(prescription.getMedicoLegalName())
-      .deathId(prescription.getDeathId())
-      .deathName(prescription.getDeathName())
+      .deathTypeEnumKey(prescription.getDeathTypeEnumKey())
+      .deathTypeEnumValue(prescription.getDeathTypeEnumValue())
       .deathAt(prescription.getDeathAt())
       .deathReason(prescription.getDeathReason())
       .policeCaseFlag(prescription.getPoliceCaseFlag())
@@ -173,8 +173,8 @@ public class PrescriptionTransform {
       .clinicalName(prescription.getClinicalName())
       .medicoLegalId(prescription.getMedicoLegalId())
       .medicoLegalName(prescription.getMedicoLegalName())
-      .deathId(prescription.getDeathId())
-      .deathName(prescription.getDeathName())
+      .deathTypeEnumKey(prescription.getDeathTypeEnumKey())
+      .deathTypeEnumValue(prescription.getDeathTypeEnumValue())
       .deathAt(prescription.getDeathAt())
       .deathReason(prescription.getDeathReason())
       .policeCaseFlag(prescription.getPoliceCaseFlag())
@@ -258,8 +258,8 @@ public class PrescriptionTransform {
       .clinicalName(prescription.getClinicalName())
       .medicoLegalId(prescription.getMedicoLegalId())
       .medicoLegalName(prescription.getMedicoLegalName())
-      .deathId(prescription.getDeathId())
-      .deathName(prescription.getDeathName())
+      .deathTypeEnumKey(prescription.getDeathTypeEnumKey())
+      .deathTypeEnumValue(prescription.getDeathTypeEnumValue())
       .deathAt(prescription.getDeathAt())
       .deathReason(prescription.getDeathReason())
       .policeCaseFlag(prescription.getPoliceCaseFlag())
@@ -344,8 +344,8 @@ public class PrescriptionTransform {
       .clinicalName(prescription.getClinicalName())
       .medicoLegalId(prescription.getMedicoLegalId())
       .medicoLegalName(prescription.getMedicoLegalName())
-      .deathId(prescription.getDeathId())
-      .deathName(prescription.getDeathName())
+      .deathTypeEnumKey(prescription.getDeathTypeEnumKey())
+      .deathTypeEnumValue(prescription.getDeathTypeEnumValue())
       .deathAt(prescription.getDeathAt())
       .deathReason(prescription.getDeathReason())
       .policeCaseFlag(prescription.getPoliceCaseFlag())
@@ -421,8 +421,8 @@ public class PrescriptionTransform {
       .clinicalName(prescriptionDto.getClinicalName())
       .medicoLegalId(prescriptionDto.getMedicoLegalId())
       .medicoLegalName(prescriptionDto.getMedicoLegalName())
-      .deathId(prescriptionDto.getDeathId())
-      .deathName(prescriptionDto.getDeathName())
+      .deathTypeEnumKey(prescriptionDto.getDeathTypeEnumKey())
+      .deathTypeEnumValue(prescriptionDto.getDeathTypeEnumValue())
       .deathAt(prescriptionDto.getDeathAt())
       .deathReason(prescriptionDto.getDeathReason())
       .policeCaseFlag(prescriptionDto.getPoliceCaseFlag())
@@ -475,8 +475,8 @@ public class PrescriptionTransform {
     prescription.setClinicalName(prescriptionDto.getClinicalName());
     prescription.setMedicoLegalId(prescriptionDto.getMedicoLegalId());
     prescription.setMedicoLegalName(prescriptionDto.getMedicoLegalName());
-    prescription.setDeathId(prescriptionDto.getDeathId());
-    prescription.setDeathName(prescriptionDto.getDeathName());
+    prescription.setDeathTypeEnumKey(prescriptionDto.getDeathTypeEnumKey());
+    prescription.setDeathTypeEnumValue(prescriptionDto.getDeathTypeEnumValue());
     prescription.setDeathAt(prescriptionDto.getDeathAt());
     prescription.setDeathReason(prescriptionDto.getDeathReason());
     prescription.setPoliceCaseFlag(prescriptionDto.getPoliceCaseFlag());
@@ -602,8 +602,6 @@ public class PrescriptionTransform {
     deathDeclarationInfoDto.setPatientRegId(prescription.getPatientRegId());
     deathDeclarationInfoDto.setPatientTypeEnumKey(prescription.getPatientTypeEnumKey());
     deathDeclarationInfoDto.setPatientTypeEnumValue(prescription.getPatientTypeEnumValue());
-    deathDeclarationInfoDto.setAdmissionId(prescription.getId());
-    deathDeclarationInfoDto.setAdmissionNcId(prescription.getAdmissionNcId());
     deathDeclarationInfoDto.setDob(prescription.getDob());
     deathDeclarationInfoDto.setGenderId(prescription.getGenderId());
     deathDeclarationInfoDto.setGenderName(prescription.getGenderName());
@@ -611,10 +609,10 @@ public class PrescriptionTransform {
 //    deathDeclarationInfoDto.setBloodGroupName(prescription.getBloodGroupName());
     deathDeclarationInfoDto.setDepartmentId(prescription.getDepartmentId());
     deathDeclarationInfoDto.setDepartmentName(prescription.getDepartmentName());
-    deathDeclarationInfoDto.setDeathAt(LocalDateTime.now());
     deathDeclarationInfoDto.setDeathReason(prescription.getDeathReason());
     deathDeclarationInfoDto.setDeathAt(prescription.getDeathAt());
-    deathDeclarationInfoDto.setDeathReason(prescription.getDeathReason());
+    deathDeclarationInfoDto.setDeathTypeEnumKey(prescription.getDeathTypeEnumKey());
+    deathDeclarationInfoDto.setDeathTypeEnumValue(prescription.getDeathTypeEnumValue());
     return deathDeclarationInfoDto;
   }
 }
