@@ -38,3 +38,7 @@ build/
 .attach_pid*
 
 SPLOG_PATH_IS_UNDEFINED
+
+
+application-prod.yml
+src/main/resources/application-prod.yml
