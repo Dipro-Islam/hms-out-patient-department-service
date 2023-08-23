@@ -105,7 +105,7 @@ public class PrescriptionEmergencyReportService {
 
             params.put("clinicalName", prescriptionDto.getClinicalName());
             params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
-            params.put("deathName", prescriptionDto.getDeathName());
+            params.put("deathName", prescriptionDto.getDeathTypeEnumValue());
             params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
             params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason()) ? prescriptionDto.getPoliceCaseReason() : null);
 

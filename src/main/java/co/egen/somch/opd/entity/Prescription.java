@@ -1,6 +1,7 @@
 package co.egen.somch.opd.entity;
 
 
+import co.egen.somch.common.enums.clinical_service.DeathTypeEnum;
 import co.egen.somch.common.enums.opd_service.DischargeTypeEnum;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
@@ -241,11 +242,12 @@ public class Prescription extends Auditable {
   @Column(name = "medico_legal_name")
   private String medicoLegalName; //lookup
 
-  @Column(name = "death_id")
-  private String deathId; //lookup
+  @Column(name = "death_type_enum_key")
+  @Enumerated(EnumType.STRING)
+  private DeathTypeEnum deathTypeEnumKey;
 
-  @Column(name = "death_name")
-  private String deathName; //lookup
+  @Column(name = "death_type_enum_value")
+  private String deathTypeEnumValue;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")

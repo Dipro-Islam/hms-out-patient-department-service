@@ -115,7 +115,7 @@ public class PrescriptionService {
         .updateAppointmentStatusForPrescriptionSaveAndUpdate(prescriptionDto.getAppointmentDto().getId());
     }
     if (prescriptionFromDb.getPrescriptionTypeKey().equals(PrescriptionType.EMERGENCY_GENERAL)
-      && StringUtils.isNotEmpty(prescriptionFromDb.getDeathId())) {
+      && Objects.nonNull(prescriptionFromDb.getDeathTypeEnumKey())) {
       var deathDeclarationInfoDto = PrescriptionTransform.toDeathDeclarationInfoDto(prescriptionFromDb);
       clinicalSupport.saveDeathDeclarationInfo(deathDeclarationInfoDto);
     }

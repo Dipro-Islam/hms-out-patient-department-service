@@ -40,8 +40,8 @@ public class PrescriptionTemplateTransform {
                 .clinicalName(prescriptionTemplate.getClinicalName())
                 .medicoLegalId(prescriptionTemplate.getMedicoLegalId())
                 .medicoLegalName(prescriptionTemplate.getMedicoLegalName())
-                .deathId(prescriptionTemplate.getDeathId())
-                .deathName(prescriptionTemplate.getDeathName())
+                .deathTypeEnumKey(prescriptionTemplate.getDeathTypeEnumKey())
+                .deathTypeEnumValue(prescriptionTemplate.getDeathTypeEnumValue())
                 .policeCaseFlag(prescriptionTemplate.getPoliceCaseFlag())
                 .policeCaseNcId(prescriptionTemplate.getPoliceCaseNcId())
                 .policeCaseReason(prescriptionTemplate.getPoliceCaseReason())
@@ -83,8 +83,8 @@ public class PrescriptionTemplateTransform {
                 .clinicalName(prescriptionTemplateDto.getClinicalName())
                 .medicoLegalId(prescriptionTemplateDto.getMedicoLegalId())
                 .medicoLegalName(prescriptionTemplateDto.getMedicoLegalName())
-                .deathId(prescriptionTemplateDto.getDeathId())
-                .deathName(prescriptionTemplateDto.getDeathName())
+                .deathTypeEnumKey(prescriptionTemplateDto.getDeathTypeEnumKey())
+                .deathTypeEnumValue(prescriptionTemplateDto.getDeathTypeEnumValue())
                 .policeCaseFlag(prescriptionTemplateDto.getPoliceCaseFlag())
                 .policeCaseNcId(prescriptionTemplateDto.getPoliceCaseNcId())
                 .policeCaseReason(prescriptionTemplateDto.getPoliceCaseReason())
@@ -127,8 +127,8 @@ public class PrescriptionTemplateTransform {
         prescriptionTemplate.setClinicalName(prescriptionTemplateDto.getClinicalName());
         prescriptionTemplate.setMedicoLegalId(prescriptionTemplateDto.getMedicoLegalId());
         prescriptionTemplate.setMedicoLegalName(prescriptionTemplateDto.getMedicoLegalName());
-        prescriptionTemplate.setDeathId(prescriptionTemplateDto.getDeathId());
-        prescriptionTemplate.setDeathName(prescriptionTemplateDto.getDeathName());
+        prescriptionTemplate.setDeathTypeEnumKey(prescriptionTemplateDto.getDeathTypeEnumKey());
+        prescriptionTemplate.setDeathTypeEnumValue(prescriptionTemplateDto.getDeathTypeEnumValue());
         prescriptionTemplate.setPoliceCaseFlag(prescriptionTemplateDto.getPoliceCaseFlag());
         prescriptionTemplate.setPoliceCaseNcId(prescriptionTemplateDto.getPoliceCaseNcId());
         prescriptionTemplate.setPoliceCaseReason(prescriptionTemplateDto.getPoliceCaseReason());
