@@ -33,4 +33,14 @@ services:
     environment:
       - JAVA_TOOL_OPTIONS= "-Dspring.profiles.active=stage"
 
+  opd-service-prod-1:
+    image: shaiful365/opd-service-0.0.1
+    container_name: opd-service-prod-1
+    profiles:
+      - "prod"
+    ports:
+      - '9015:9015'
+    environment:
+      - JAVA_TOOL_OPTIONS= "-Dspring.profiles.active=prod"
+
 # docker-compose -f docker-compose.yml up -d
