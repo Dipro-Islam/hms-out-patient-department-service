@@ -1,0 +1,65 @@
+### save
+POST http://localhost:9009/api/v1/opd/doctor-queue-display
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "id":"",
+  "doctorComputerIp":"192.168.200.10",
+  "doctorId": "doctorId 1",
+  "doctorName": "doctorName 1",
+  "queueDisplayId": "50b052a5-dfbd-4a12-9cea-c3a2f6a6654f",
+  "queueDisplayName": "TV1",
+  "roomId": "eb50614b-d886-4577-85f5-2cb9ef3d7fac",
+  "roomName": "502",
+  "patientId": "patientId 1",
+  "patientName": "patientName 1",
+  "currentSerialId": 1,
+  "nextSerialId": 2
+}
+
+
+### update
+
+PUT http://localhost:9009/api/v1/opd/doctor-queue-display
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "id":"aaff82a5-e5e7-4566-be68-39e61c586d8b",
+  "doctorComputerIp":"doctorComputerIp update 1",
+  "doctorId": "doctorId update 1",
+  "doctorName": "doctorName update 1",
+  "queueDisplayId": "queueDisplayId update 1",
+  "queueDisplayName": "queueDisplayName update 1",
+  "roomId": "roomId update 1",
+  "roomName": "roomName update 1",
+  "patientId": "patientId update 1",
+  "patientName": "patientName update 1",
+  "currentSerialId": 1,
+  "nextSerialId": 2
+}
+
+### search
+POST http://localhost:9009/api/v1/opd/doctor-queue-display/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "id":"aaff82a5-e5e7-4566-be68-39e61c586d8b"
+}
+
+
+### search
+POST http://localhost:9009/api/v1/opd/doctor-queue-display/search-by-doctor-computer-ip
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "doctorComputerIp":"192.68.200.12"
+}
+
+
+
+
+
