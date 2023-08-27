@@ -55,7 +55,7 @@ public class DoctorQueueDisplay extends Auditable {
   private Integer currentSerialId;
 
   @Column(name = "next_serial_id")
-  private String nextSerialId;
+  private Integer nextSerialId;
 
   public DoctorQueueDisplay(String id) {
     this.id = id;
