@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.opd_service.DoctorQueueDisplayDto;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.DoctorQueueDisplaySearchDto;
+import co.egen.somch.opd.controller.response_dto.DoctorQueueDisplayResponseDto;
 import co.egen.somch.opd.service.DoctorQueueDisplayService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -37,11 +38,6 @@ public class DoctorQueueDisplayController {
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<List<DoctorQueueDisplayDto>>> search(@RequestBody DoctorQueueDisplaySearchDto doctorQueueDisplaySearchDto) {
     return responseFactory.getResponse(doctorQueueDisplayService.search(doctorQueueDisplaySearchDto));
-  }
-
-  @PostMapping("/search-by-doctor-computer-ip")
-  public ResponseEntity<ApiResponse<DoctorQueueDisplayDto>> searchByComputerIp(@RequestBody DoctorQueueDisplaySearchDto doctorQueueDisplaySearchDto) {
-    return responseFactory.getResponse(doctorQueueDisplayService.searchByDoctorComputerIp(doctorQueueDisplaySearchDto));
   }
 
 }
