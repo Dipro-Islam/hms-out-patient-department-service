@@ -4,6 +4,9 @@ import co.egen.somch.common.dto.opd_service.DoctorQueueDisplayDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.utill.TransformUtil;
 import co.egen.somch.opd.controller.request_dto.DoctorQueueDisplaySearchDto;
+import co.egen.somch.opd.controller.response_dto.DoctorQueueDisplayResponseDto;
+import co.egen.somch.opd.controller.response_dto.MessageDto;
+import co.egen.somch.opd.controller.response_dto.TokenDto;
 import co.egen.somch.opd.entity.DoctorQueueDisplay;
 import co.egen.somch.opd.entity.QDoctorQueueDisplay;
 import co.egen.somch.opd.repository.DoctorQueueDisplayRepository;
@@ -51,15 +54,35 @@ public class DoctorQueueDisplayService {
       .collect(Collectors.toList());
   }
 
-  public DoctorQueueDisplayDto searchByDoctorComputerIp(DoctorQueueDisplaySearchDto searchDto) {
+  public DoctorQueueDisplayResponseDto searchByDoctorComputerIp(DoctorQueueDisplaySearchDto doctorQueueDisplaySearchDto) {
     final QDoctorQueueDisplay qDoctorQueueDisplay = QDoctorQueueDisplay.doctorQueueDisplay;
     final JPAQuery<DoctorQueueDisplay> query = new JPAQuery<>(entityManager);
-    Predicate predicate = DoctorQueueDisplayPredicate.makePredicate(searchDto);
     var doctorQueueDisplay = query.from(qDoctorQueueDisplay)
-      .where(predicate)
+      .where(qDoctorQueueDisplay.doctorComputerIp.eq(doctorQueueDisplaySearchDto.getDevice_ip()))
       .orderBy(qDoctorQueueDisplay.createdDate.desc())
       .fetchFirst();
-    return TransformUtil.copyProp(doctorQueueDisplay, DoctorQueueDisplayDto.class);
+    var doctorQueueDisplayResponseDto = new DoctorQueueDisplayResponseDto();
+
+    var message = new MessageDto();
+    message.setMessage("Wellcome to SOMCH HIMS");
+    message.setMessage_color("RED");
+    message.setBorder_color("GREEN");
+    message.setBorder_shape("ROUND");
+
+    var token = new TokenDto();
+    token.setToken_part_1("201");
+    token.setPart_1_color("RED");
+    token.setPart_1_border_color("GREEN");
+    token.setPart_1_border_shape("SQUARE");
+    token.setToken_part_2("T001");
+    token.setPart_2_color("GREEN");
+    token.setPart_2_border_color("RED");
+    token.setPart_2_border_shape("ROUND");
+
+    doctorQueueDisplayResponseDto.setMessage(message);
+    doctorQueueDisplayResponseDto.setToken(token);
+
+    return doctorQueueDisplayResponseDto;
   }
 
 

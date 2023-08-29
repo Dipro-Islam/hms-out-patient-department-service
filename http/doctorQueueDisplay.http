@@ -56,7 +56,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "doctorComputerIp":"192.68.200.12"
+  "device_ip":"192.68.200.12"
 }
 
 
