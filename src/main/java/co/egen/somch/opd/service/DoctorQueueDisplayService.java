@@ -61,7 +61,6 @@ public class DoctorQueueDisplayService {
     final JPAQuery<DoctorQueueDisplay> query = new JPAQuery<>(entityManager);
     var doctorQueueDisplay = query.from(qDoctorQueueDisplay)
       .where(qDoctorQueueDisplay.doctorComputerIp.eq(doctorQueueDisplaySearchDto.getDevice_ip()))
-      .orderBy(qDoctorQueueDisplay.createdDate.desc())
       .fetchFirst();
 
     var doctorQueueDisplayResponseDto = new DoctorQueueDisplayResponseDto();
@@ -76,11 +75,7 @@ public class DoctorQueueDisplayService {
       token.setPart_2_color("GREEN");
       token.setPart_2_border_color("RED");
       token.setPart_2_border_shape("ROUND");
-
       doctorQueueDisplayResponseDto.setToken(token);
-
-
-
     }else{
       var message = new MessageDto();
       message.setMessage("Device IP is not Registered");
