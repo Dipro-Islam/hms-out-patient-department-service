@@ -14,6 +14,8 @@ import co.egen.somch.opd.service.predicate.DoctorQueueDisplayPredicate;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.ObjectUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
@@ -61,26 +63,34 @@ public class DoctorQueueDisplayService {
       .where(qDoctorQueueDisplay.doctorComputerIp.eq(doctorQueueDisplaySearchDto.getDevice_ip()))
       .orderBy(qDoctorQueueDisplay.createdDate.desc())
       .fetchFirst();
+
     var doctorQueueDisplayResponseDto = new DoctorQueueDisplayResponseDto();
+    if(ObjectUtils.isNotEmpty(doctorQueueDisplay)){
+      var token = new TokenDto();
+      token.setToken_part_1(ObjectUtils.isNotEmpty(doctorQueueDisplay.getCurrentSerialId())
+          ?doctorQueueDisplay.getCurrentSerialId().toString():null);
+      token.setPart_1_color("RED");
+      token.setPart_1_border_color("GREEN");
+      token.setPart_1_border_shape("SQUARE");
+      token.setToken_part_2(doctorQueueDisplay.getRoomName());
+      token.setPart_2_color("GREEN");
+      token.setPart_2_border_color("RED");
+      token.setPart_2_border_shape("ROUND");
 
-    var message = new MessageDto();
-    message.setMessage("Wellcome to SOMCH HIMS");
-    message.setMessage_color("RED");
-    message.setBorder_color("GREEN");
-    message.setBorder_shape("ROUND");
+      doctorQueueDisplayResponseDto.setToken(token);
 
-    var token = new TokenDto();
-    token.setToken_part_1("201");
-    token.setPart_1_color("RED");
-    token.setPart_1_border_color("GREEN");
-    token.setPart_1_border_shape("SQUARE");
-    token.setToken_part_2("T001");
-    token.setPart_2_color("GREEN");
-    token.setPart_2_border_color("RED");
-    token.setPart_2_border_shape("ROUND");
 
-    doctorQueueDisplayResponseDto.setMessage(message);
-    doctorQueueDisplayResponseDto.setToken(token);
+
+    }else{
+      var message = new MessageDto();
+      message.setMessage("Device IP is not Registered");
+      message.setMessage_color("RED");
+      message.setBorder_color("GREEN");
+      message.setBorder_shape("ROUND");
+      doctorQueueDisplayResponseDto.setMessage(message);
+    }
+
+
 
     return doctorQueueDisplayResponseDto;
   }
