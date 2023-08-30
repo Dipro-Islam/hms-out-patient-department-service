@@ -66,8 +66,7 @@ public class DoctorQueueDisplayService {
     var doctorQueueDisplayResponseDto = new DoctorQueueDisplayResponseDto();
     if(ObjectUtils.isNotEmpty(doctorQueueDisplay)){
       var token = new TokenDto();
-      token.setToken_part_1(ObjectUtils.isNotEmpty(doctorQueueDisplay.getCurrentSerialId())
-          ?doctorQueueDisplay.getCurrentSerialId().toString():null);
+      token.setToken_part_1(doctorQueueDisplay.getCurrentSerialId());
       token.setPart_1_color("RED");
       token.setPart_1_border_color("GREEN");
       token.setPart_1_border_shape("SQUARE");
