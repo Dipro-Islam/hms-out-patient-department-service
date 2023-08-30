@@ -50,16 +50,3 @@ Authorization: Bearer {{access_token}}
 }
 
 
-### search
-POST http://localhost:9009/api/v1/opd/queue-display
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
-
-{
-  "device_ip":"192.68.200.12"
-}
-
-
-
-
-
