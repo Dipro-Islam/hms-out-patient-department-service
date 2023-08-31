@@ -4,7 +4,7 @@ POST http://localhost:9015/api/v1/opd/queue-display
 Content-Type: application/json
 
 {
-  "device_ip":"192.168.10.20"
+  "device_ip":"192.168.204.50"
 }
 
 
@@ -13,7 +13,23 @@ POST http://localhost:9015/api/v1/opd/queue-display
 Content-Type: application/json
 
 {
-  "device_ip":"192.68.200.12"
+  "device_ip":"192.168.204.50"
 }
 
+
+### Queue Display for ESL
+POST http://192.168.200.17:9009/api/v1/opd/queue-display
+Content-Type: application/json
+
+{
+  "device_ip":"192.168.204.50"
+}
+
+### Queue Display for ESL
+POST http://119.148.6.90:9009/api/v1/opd/queue-display
+Content-Type: application/json
+
+{
+  "device_ip":"192.168.204.50"
+}
 
