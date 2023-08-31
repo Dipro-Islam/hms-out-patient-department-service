@@ -31,7 +31,8 @@ services:
     ports:
       - '9015:9015'
     environment:
-      - JAVA_TOOL_OPTIONS= "-Dspring.profiles.active=stage"
+      JAVA_TOOL_OPTIONS: "-Dspring.profiles.active=stage"
+      TZ: "Asia/Dhaka"
 
   opd-service-prod-1:
     image: shaiful365/opd-service-0.0.1
@@ -41,6 +42,7 @@ services:
     ports:
       - '9015:9015'
     environment:
-      - JAVA_TOOL_OPTIONS= "-Dspring.profiles.active=prod"
+      JAVA_TOOL_OPTIONS: "-Dspring.profiles.active=prod"
+      TZ: "Asia/Dhaka"
 
 # docker-compose -f docker-compose.yml up -d
