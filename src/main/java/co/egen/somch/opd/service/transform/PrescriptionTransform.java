@@ -1,20 +1,16 @@
 package co.egen.somch.opd.service.transform;
 
+import co.egen.somch.common.dto.clinical_service.AdmissionRequestDto;
 import co.egen.somch.common.dto.clinical_service.DeathDeclarationInfoDto;
-import co.egen.somch.common.dto.clinical_service.request_dto.AdmissionRequestDto;
-import co.egen.somch.common.dto.clinical_service.request_dto.DischargeRequestDto;
-import co.egen.somch.common.dto.clinical_service.request_dto.TransferRequestDto;
+import co.egen.somch.common.dto.clinical_service.DischargeRequestDto;
+import co.egen.somch.common.dto.clinical_service.TransferRequestDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDto;
-import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Prescription;
-import com.querydsl.jpa.impl.JPAQuery;
 import org.springframework.beans.BeanUtils;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
