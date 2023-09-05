@@ -1,11 +1,6 @@
 package co.egen.somch.opd.proxy.clinical_service;
 
-import co.egen.somch.common.dto.clinical_service.DeathDeclarationInfoDto;
-import co.egen.somch.common.dto.clinical_service.MinorOtRequestDto;
-import co.egen.somch.common.dto.clinical_service.OtherServiceRequestDto;
-import co.egen.somch.common.dto.clinical_service.request_dto.AdmissionRequestDto;
-import co.egen.somch.common.dto.clinical_service.request_dto.DischargeRequestDto;
-import co.egen.somch.common.dto.clinical_service.request_dto.TransferRequestDto;
+import co.egen.somch.common.dto.clinical_service.*;
 import co.egen.somch.common.dto.opd_service.PrescriptionProcedureDto;
 import co.egen.somch.common.feign.FeignProxyConfig;
 import co.egen.somch.common.feign.OpdMicroServiceUsingFeignApi;
