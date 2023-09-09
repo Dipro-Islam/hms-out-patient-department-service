@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
@@ -182,7 +183,7 @@ public class AppointmentController extends BadRequestHandler {
       headers.setContentDispositionFormData("filename", fileName);
       return ResponseEntity.status(HttpStatus.OK).headers(headers)
           .body(appointmentService.downloadTicketAppointmentSlipForPrivileged(searchDto));
-    } catch (NotFoundException e) {
+    } catch (UserInformException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound();
     } catch (Exception e) {
@@ -201,9 +202,9 @@ public class AppointmentController extends BadRequestHandler {
       headers.setContentDispositionFormData("filename", fileName);
       return ResponseEntity.status(HttpStatus.OK).headers(headers)
           .body(appointmentService.downloadDailyAppointmentPatientList(searchDto));
-    } catch (NotFoundException e) {
+    } catch (UserInformException e) {
       log.error("{}", e.getMessage());
-      return responseFactory.notFound();
+      return responseFactory.errorResponse(e.getMessage());
     } catch (Exception e) {
       e.printStackTrace();
       log.error("Error in AppointmentController::downloadDailyAppointmentPatientList [{}]", e.getMessage());

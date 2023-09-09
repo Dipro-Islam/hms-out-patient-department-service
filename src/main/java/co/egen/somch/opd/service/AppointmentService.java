@@ -38,6 +38,7 @@ import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -638,7 +639,10 @@ public class AppointmentService {
 
     List<Appointment> appointmentList = appointmentQueryService.searchList(searchDto)
       .stream()
-      .filter(itm -> StringUtils.isNotEmpty(itm.getDepartmentId()) && StringUtils.isNotEmpty(itm.getDepartmentName()))
+      .filter(itm -> StringUtils.isNotEmpty(itm.getDepartmentId())
+          && StringUtils.isNotEmpty(itm.getDepartmentName())
+          && ObjectUtils.isNotEmpty(itm.getTicket())
+          && ObjectUtils.isNotEmpty(itm.getTicket().getDob()))
       .collect(Collectors.toList());
 
     if (CollectionUtils.isEmpty(appointmentList)) {
@@ -646,16 +650,15 @@ public class AppointmentService {
     }
 
     List<AppointmentDailyReportDto> reportDtoList = AppointmentReportTransform
-      .toAppointmentDailyReportDtoList(appointmentList).stream()
-      .collect(Collectors.toList());
+      .toAppointmentDailyReportDtoList(appointmentList);
 
     Map<LocalDate, List<AppointmentDailyReportDto>> appointmentDailyReportDtoMap = reportDtoList.stream()
       .collect(Collectors.groupingBy(AppointmentDailyReportDto::getAppointmentDate));
 
-    List<AppointmentDailyReportDto> appointmentDailyReportDtoList = appointmentDailyReportDtoMap.entrySet()
+    List<AppointmentDailyReportDto> appointmentDailyReportDtoList = appointmentDailyReportDtoMap.values()
       .stream()
-      .map(itm -> AppointmentReportTransform.toGroupByDepartmentWiseAppointmentDailyReportDtoList(itm.getValue()))
-      .flatMap(x -> x.stream())
+      .map(AppointmentReportTransform::toGroupByDepartmentWiseAppointmentDailyReportDtoList)
+      .flatMap(Collection::stream)
       .sorted(Comparator.comparing(AppointmentDailyReportDto::getAppointmentDate)
         .thenComparing(AppointmentDailyReportDto::getDepartmentName))
       .collect(Collectors.toList());
