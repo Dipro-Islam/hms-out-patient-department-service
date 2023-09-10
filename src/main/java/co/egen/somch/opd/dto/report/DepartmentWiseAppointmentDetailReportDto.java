@@ -13,6 +13,8 @@ public class DepartmentWiseAppointmentDetailReportDto {
 
   private LocalDate appointmentDate; // group by
   private String appointmentFormattedDate;
+  private String departmentId;
+  private String departmentName;
   private String roomId; // group by
   private String roomName;
   private String patientNcId;

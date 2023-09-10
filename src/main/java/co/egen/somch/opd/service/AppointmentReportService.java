@@ -52,9 +52,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class AppointmentReportService {
 
-  private final EntityManager entityManager;
   private final RegistrationAPI registrationAPI;
-  private final String DATE_PATTERN = "dd/MM/yyyy";
   private final ReportResourceService reportResourceService;
   private final AppointmentQueryService appointmentQueryService;
   private final TicketQueryService ticketQueryService;
@@ -67,21 +65,11 @@ public class AppointmentReportService {
 
     InputStream reportFile = function.apply("/reports/jrxml/department_patient_appointment_detailV1.jrxml");
 
-    List<Prescription> prescriptionList = appointmentQueryService
-        .emergencyDepartmentPatientAppointmentDetailReport(searchDto).stream()
-        .collect(Collectors.toList());
+    List<Appointment> appointmentList = appointmentQueryService.searchList(searchDto);
 
-    List<Appointment> appointmentList =  prescriptionList.stream()
-        .map(itm-> itm.getAppointment())
-        .collect(Collectors.toList());
-
-    List<String> doctorIdList = prescriptionList.stream()
-        .map(itm-> itm.getCreatedBy())
-        .distinct()
-        .collect(Collectors.toList());
-
-    Map<String, EmployeeDto> employeeDtoMap = employeeInfoService.getEmployeeDtoMap(doctorIdList);
-
+    Map<String, String> employeeDtoMap = appointmentList.stream()
+        .filter(itm-> StringUtils.isNotEmpty(itm.getPrescribedById()))
+        .collect(Collectors.toMap(itm-> itm.getPrescribedById(), itm-> itm.getPrescribedByName(), (itm1, itm2)-> itm1));
 
     List<DepartmentWiseAppointmentDetailReportDto> detailReportDtoList = AppointmentReportTransform
         .toDepartmentWiseAppointmentDetailReportDtoList(appointmentList);
@@ -100,16 +88,15 @@ public class AppointmentReportService {
         itm.setGender(patientBasicInfo.getGenderName());
       }
       if(employeeDtoMap.containsKey(itm.getDoctorId())) {
-        itm.setDoctorName(employeeDtoMap.get(itm.getDoctorId()).getFullName());
+        itm.setDoctorName(employeeDtoMap.get(itm.getDoctorId()));
       }
     });
-
 
     var params = new HashMap<String, Object>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
     params.put("departmentName", searchDto.getDepartmentName());
-    params.put("fromDate", DateUtility.getStringFromDate(searchDto.getStartDate(),"dd/MM/yyyy"));
-    params.put("toDate", DateUtility.getStringFromDate(searchDto.getEndDate(),"dd/MM/yyyy"));
+    params.put("fromDate", DateUtility.formatDate(searchDto.getStartDate()));
+    params.put("toDate", DateUtility.formatDate(searchDto.getEndDate()));
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
 
     JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager.compileReport(reportFile), params,
@@ -199,8 +186,7 @@ public class AppointmentReportService {
                 Ticket ticketInfo = TicketTransform.getTicket(userTicketList);
                 return TicketCollectionSummaryReportDto.builder()
                     .ticketDate(ticketInfo.getTicketDate())
-                    .ticketFormattedDate(DateUtility
-                        .getStringFromDate(ticketInfo.getTicketDate(), DATE_PATTERN))
+                    .ticketFormattedDate(DateUtility.formatDate(ticketInfo.getTicketDate()))
                     .totalTicketCount(TicketTransform.getTotalTicketCount(userTicketList))
                     .totalTicketCollection(TicketTransform.getTotalTicketCollection(userTicketList))
                     .collectedById(ticketInfo.getCreatedBy())
