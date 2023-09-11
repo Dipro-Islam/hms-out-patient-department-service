@@ -9,6 +9,8 @@ import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentSummaryReportDto;
 import co.egen.somch.opd.entity.Appointment;
+import org.apache.commons.lang3.ObjectUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 
 import java.time.LocalDate;
@@ -76,11 +78,15 @@ public class AppointmentReportTransform {
     var dto = new DepartmentWiseAppointmentDetailReportDto();
     dto.setAppointmentDate(appointment.getAppointmentDate());
     dto.setAppointmentFormattedDate(DateUtility.getStringFromDate(appointment.getAppointmentDate(),"dd/MM/yyyy"));
+    dto.setDepartmentId(appointment.getDepartmentId());
+    dto.setDepartmentName(appointment.getDepartmentName());
     dto.setRoomId(appointment.getRoomId());
     dto.setRoomName(appointment.getRoomName());
     dto.setPatientNcId(appointment.getPatientRegId());
     dto.setAppointmentNcId(appointment.getAppointmentNcId());
-    dto.setDoctorId(appointment.getCreatedBy());
+    if(StringUtils.isNotEmpty(appointment.getPrescribedById())) {
+      dto.setDoctorId(appointment.getPrescribedById());
+    }
     dto.setSerialNo(appointment.getSerialNo());
     dto.setStatus(appointment.getAppointmentStatus().equals(AppointmentStatus.Prescribed) ? "Prescribed": "Appointed");
     return dto;
