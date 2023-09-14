@@ -15,6 +15,7 @@ import co.egen.somch.opd.repository.PrescriptionRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionSortKey;
 import co.egen.somch.opd.service.predicate.PrescriptionPredicateService;
+import co.egen.somch.opd.service.transform.IpdReferredInfoTransform;
 import co.egen.somch.opd.service.transform.PrescriptionTransform;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
@@ -75,6 +76,8 @@ public class PrescriptionService {
   private final PrescriptionTreatmentService prescriptionTreatmentService;
   private final PrescriptionFileUploadService prescriptionFileUploadService;
   private final PrescriptionTherapyService prescriptionTherapyService;
+  private final IpdReferredInfoService ipdReferredInfoService;
+
   private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
 
   @Transactional
@@ -88,10 +91,19 @@ public class PrescriptionService {
     }
 
     Prescription prescriptionFromDb = prescriptionRepository.save(mapPrescription(prescriptionDto));
-
     savePrescriptionComposition(prescriptionFromDb, prescriptionDto);
 
-    this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionFromDb, prescriptionDto);
+    if (prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.IPD_GENERAL) ||
+      prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.IPD_DISCHARGE) ||
+      prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.IPD_NURSE) ||
+      prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.ICU_NURSE)) {
+      if (!StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId()) ||
+        !StringUtils.isEmpty(prescriptionDto.getReferredHospitalId())) {
+        ipdReferredInfoService.save(IpdReferredInfoTransform.toIpdReferredInfoDto(prescriptionFromDb));
+      }
+    } else {
+      this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionFromDb, prescriptionDto);
+    }
 
     var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb, prescriptionDto);
     pharmacySupport.saveMedicineDelivery(medicineDeliveryDto);
@@ -160,7 +172,15 @@ public class PrescriptionService {
     mapPrescription(prescriptionFromDb1, prescriptionDto);
     var prescriptionFromDb2 = prescriptionRepository.save(prescriptionFromDb1);
     updatePrescriptionComposition(prescriptionFromDb2, prescriptionDto);
-    this.referredAppointmentInfoService.updateReferredAppointmentInfo(prescriptionFromDb2, prescriptionDto);
+
+    if (prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.IPD_GENERAL) ||
+      prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.IPD_DISCHARGE) ||
+      prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.IPD_NURSE) ||
+      prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.ICU_NURSE)) {
+      ipdReferredInfoService.update(prescriptionFromDb2);
+    } else {
+      this.referredAppointmentInfoService.updateReferredAppointmentInfo(prescriptionFromDb2, prescriptionDto);
+    }
 
     if (Objects.nonNull(prescriptionDto.getAppointmentDto()) && StringUtils.isNotBlank(prescriptionDto.getAppointmentDto().getId())) {
       var appointment = appointmentService
