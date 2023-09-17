@@ -21,6 +21,7 @@ public class IpdReferredInfoSearchDto extends SearchDto {
   private String patientRegId;
   private String admissionId;
   private String departmentId;
+  private List<String> departmentIdList;
   private String referredDepartmentId;
   private List<String> referredDepartmentIdList;
   private String wardId;

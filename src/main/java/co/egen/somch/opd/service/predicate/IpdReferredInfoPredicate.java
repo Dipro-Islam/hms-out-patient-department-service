@@ -24,6 +24,9 @@ public class IpdReferredInfoPredicate {
     if (!StringUtils.isEmpty(searchDto.getReferredDepartmentId())) {
       builder.and(qIpdReferredInfo.referredDepartmentId.eq(searchDto.getReferredDepartmentId()));
     }
+    if (!CollectionUtils.isEmpty(searchDto.getDepartmentIdList())) {
+      builder.and(qIpdReferredInfo.departmentId.in(searchDto.getDepartmentIdList()));
+    }
     if (!StringUtils.isEmpty(searchDto.getDepartmentId())) {
       builder.and(qIpdReferredInfo.departmentId.eq(searchDto.getDepartmentId()));
     }
