@@ -3,6 +3,7 @@ package co.egen.somch.opd.service.predicate;
 import co.egen.somch.opd.controller.request_dto.IpdReferredInfoSearchDto;
 import co.egen.somch.opd.entity.QIpdReferredInfo;
 import com.querydsl.core.BooleanBuilder;
+import org.springframework.util.CollectionUtils;
 import org.thymeleaf.util.StringUtils;
 
 import java.util.Objects;
@@ -16,6 +17,12 @@ public class IpdReferredInfoPredicate {
     BooleanBuilder builder = new BooleanBuilder();
     if (!StringUtils.isEmpty(searchDto.getAdmissionId())) {
       builder.and(qIpdReferredInfo.admissionId.eq(searchDto.getAdmissionId()));
+    }
+    if (!CollectionUtils.isEmpty(searchDto.getReferredDepartmentIdList())) {
+      builder.and(qIpdReferredInfo.referredDepartmentId.in(searchDto.getReferredDepartmentIdList()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getReferredDepartmentId())) {
+      builder.and(qIpdReferredInfo.referredDepartmentId.eq(searchDto.getReferredDepartmentId()));
     }
     if (!StringUtils.isEmpty(searchDto.getDepartmentId())) {
       builder.and(qIpdReferredInfo.departmentId.eq(searchDto.getDepartmentId()));

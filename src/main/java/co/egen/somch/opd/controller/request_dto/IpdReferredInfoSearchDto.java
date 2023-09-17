@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import org.springframework.format.annotation.DateTimeFormat;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Getter
 @Setter
@@ -20,6 +21,8 @@ public class IpdReferredInfoSearchDto extends SearchDto {
   private String patientRegId;
   private String admissionId;
   private String departmentId;
+  private String referredDepartmentId;
+  private List<String> referredDepartmentIdList;
   private String wardId;
   private String ipdUnitId;
   private String bedId;
