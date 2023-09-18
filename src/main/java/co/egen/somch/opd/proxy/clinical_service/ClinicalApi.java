@@ -1,6 +1,7 @@
 package co.egen.somch.opd.proxy.clinical_service;
 
 import co.egen.somch.common.dto.clinical_service.*;
+import co.egen.somch.common.dto.clinical_service.request_dto.PatientAdmissionInfoSearchDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionProcedureDto;
 import co.egen.somch.common.feign.FeignProxyConfig;
 import co.egen.somch.common.feign.OpdMicroServiceUsingFeignApi;
@@ -19,6 +20,10 @@ public interface ClinicalApi {
   @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveAdmissionRequest)
   ResponseEntity<ApiResponse<AdmissionRequestDto>> saveAdmissionRequest(
     @RequestBody AdmissionRequestDto admissionRequestDto);
+
+  @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISearchAdmissionInfo)
+  ResponseEntity<ApiResponse<PatientAdmissionInfoDto>> getOneAdmissionInfoByPatient(
+    @RequestBody PatientAdmissionInfoSearchDto patientAdmissionInfoSearchDto);
 
   @PutMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveAdmissionRequest)
   ResponseEntity<ApiResponse<AdmissionRequestDto>> updateAdmissionRequest(

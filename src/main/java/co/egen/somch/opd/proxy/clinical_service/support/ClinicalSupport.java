@@ -2,6 +2,7 @@ package co.egen.somch.opd.proxy.clinical_service.support;
 
 
 import co.egen.somch.common.dto.clinical_service.*;
+import co.egen.somch.common.dto.clinical_service.request_dto.PatientAdmissionInfoSearchDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionProcedureDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
@@ -21,6 +22,11 @@ public class ClinicalSupport {
   public AdmissionRequestDto saveAdmissionRequest(AdmissionRequestDto admissionRequestDto) {
     ApiResponse<AdmissionRequestDto> admissionRequestDtoApiResponse = clinicalApi.saveAdmissionRequest(admissionRequestDto).getBody();
     return Optional.of(admissionRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Admission Request save failed."));
+  }
+
+  public PatientAdmissionInfoDto getOneAdmissionInfoByPatient(PatientAdmissionInfoSearchDto patientAdmissionInfoSearchDto) {
+    ApiResponse<PatientAdmissionInfoDto> patientAdmissionInfoDtoApiResponse = clinicalApi.getOneAdmissionInfoByPatient(patientAdmissionInfoSearchDto).getBody();
+    return Optional.of(patientAdmissionInfoDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Patient Admission Info search failed."));
   }
 
   public AdmissionRequestDto updateAdmissionRequest(AdmissionRequestDto admissionRequestDto) {
