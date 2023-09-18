@@ -35,6 +35,9 @@ public class PrescriptionPredicateService {
       LocalDateTime endOfDay = LocalDateTime.of(searchDto.getFromDate(), LocalTime.MAX);
       builder.and(prescription.prescriptionDate.between(startOfDay, endOfDay));
     }
+    if (!StringUtils.isEmpty(searchDto.getAdmissionId())) {
+      builder.and(prescription.admissionId.eq(searchDto.getAdmissionId()));
+    }
     if (!StringUtils.isEmpty(searchDto.getPrescriptionNcId())) {
       builder.and(prescription.prescriptionNcId.eq(searchDto.getPrescriptionNcId()));
     }
