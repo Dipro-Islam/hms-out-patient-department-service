@@ -526,7 +526,6 @@ public class PrescriptionTransform {
 
   public static AdmissionRequestDto toAdmissionRequestDto(Prescription prescription, PrescriptionDto prescriptionDto) {
     return new AdmissionRequestDto()
-
       .setPatientName(prescriptionDto.getPatientName())
       .setPatientId(prescriptionDto.getPatientId())
       .setPatientRegId(prescriptionDto.getPatientRegId())
@@ -545,7 +544,8 @@ public class PrescriptionTransform {
       .setPatientTypeEnumKey(prescription.getPatientTypeEnumKey())
       .setPatientTypeEnumValue(prescription.getPatientTypeEnumValue())
       .setPrescriptionType(prescription.getPrescriptionTypeKey())
-      //requestDateTime
+      .setPoliceCaseNcId(prescription.getPoliceCaseNcId())
+      .setPoliceCaseReason(prescription.getPoliceCaseReason())
       .setRequestedById(prescription.getPrescribedById())
       .setRequestedByName(prescription.getPrescribedByName())
       .setEnabled(true);
