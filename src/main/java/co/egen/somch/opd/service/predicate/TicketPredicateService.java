@@ -5,6 +5,7 @@ import co.egen.somch.opd.dto.enums.BillTypeEnum;
 import co.egen.somch.opd.entity.QTicket;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import java.time.LocalDate;
@@ -107,6 +108,9 @@ public class TicketPredicateService {
     }
     if (StringUtils.isNotEmpty(searchDto.getCreatedBy())) {
       builder.and(ticket.createdBy.eq(searchDto.getCreatedBy()));
+    }
+    if (CollectionUtils.isNotEmpty(searchDto.getTicketTypeList())) {
+      builder.and(ticket.ticketType.in(searchDto.getTicketTypeList()));
     }
     builder.and(ticket.enabled.eq(Boolean.TRUE));
     return builder;

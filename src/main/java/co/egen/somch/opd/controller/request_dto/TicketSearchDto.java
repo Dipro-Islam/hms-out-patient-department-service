@@ -67,4 +67,5 @@ public class TicketSearchDto extends SearchDto {
 
   private Boolean paidFlag;
   private Integer numberOfDayBeforeTicketBought;
+  private List<TicketType> ticketTypeList;
 }

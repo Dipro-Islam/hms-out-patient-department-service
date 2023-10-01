@@ -645,9 +645,9 @@ public class AppointmentService {
           && ObjectUtils.isNotEmpty(itm.getTicket().getDob()))
       .collect(Collectors.toList());
 
-    if (CollectionUtils.isEmpty(appointmentList)) {
-      throw new UserInformException("No data found !!!!");
-    }
+//    if (CollectionUtils.isEmpty(appointmentList)) {
+//      throw new UserInformException("No data found !!!!");
+//    }
 
     List<AppointmentDailyReportDto> reportDtoList = AppointmentReportTransform
       .toAppointmentDailyReportDtoList(appointmentList);
@@ -674,10 +674,13 @@ public class AppointmentService {
     params.put("appointmentEndDate", DateUtility.formatDate(searchDto.getEndDate()));
     params.put("preparedAt", reportResourceService.getCurrentDateTime());
 
+//    JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager
+//        .compileReport(reportFile), params,
+//      CollectionUtils.isNotEmpty(appointmentDailyReportDtoList) ?
+//        new JRBeanCollectionDataSource(appointmentDailyReportDtoList) : new JREmptyDataSource());
+
     JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager
-        .compileReport(reportFile), params,
-      CollectionUtils.isNotEmpty(appointmentDailyReportDtoList) ?
-        new JRBeanCollectionDataSource(appointmentDailyReportDtoList) : new JREmptyDataSource());
+                    .compileReport(reportFile), params, new JRBeanCollectionDataSource(appointmentDailyReportDtoList));
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
