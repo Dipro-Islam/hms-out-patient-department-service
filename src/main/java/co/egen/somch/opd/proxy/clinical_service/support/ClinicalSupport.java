@@ -42,6 +42,10 @@ public class ClinicalSupport {
     ApiResponse<DischargeRequestDto> dischargeRequestDtoApiResponse = clinicalApi.saveDischargeRequest(dischargeRequestDto).getBody();
     return Optional.of(dischargeRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Discharge Request save failed."));
   }
+  public DischargeRequestDto updateDischargeRequest(DischargeRequestDto dischargeRequestDto) {
+    ApiResponse<DischargeRequestDto> dischargeRequestDtoApiResponse = clinicalApi.UpdateDischargeRequest(dischargeRequestDto).getBody();
+    return Optional.of(dischargeRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Discharge Request Update failed."));
+  }
 
   public List<OtherServiceRequestDto> saveOtherServiceRequestList(List<PrescriptionProcedureDto> prescriptionProcedureDtoList) {
     ApiResponse<List<OtherServiceRequestDto>> otherServiceRequestDtoListApiResponse = clinicalApi.saveOtherServiceRequestList(prescriptionProcedureDtoList).getBody();

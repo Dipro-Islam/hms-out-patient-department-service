@@ -575,7 +575,6 @@ public class PrescriptionTransform {
 
   public static DischargeRequestDto toDischargeRequestDto(Prescription prescription, PrescriptionDto prescriptionDto) {
     return new DischargeRequestDto()
-
       .setPatientName(prescriptionDto.getPatientName())
       .setPatientId(prescription.getPatientId())
       .setPatientRegId(prescriptionDto.getPatientRegId())
@@ -586,6 +585,8 @@ public class PrescriptionTransform {
       .setDischargeTypeEnumKey(prescriptionDto.getDischargeTypeEnumKey())
       .setDischargeTypeEnumValue(prescriptionDto.getDischargeTypeEnumValue())
       .setDischargeNote(prescriptionDto.getDischargeNote())
+      .setPrescriptionId(prescription.getId())
+      .setPrescriptionNcId(prescription.getPrescriptionNcId())
       .setEnabled(true);
   }
 

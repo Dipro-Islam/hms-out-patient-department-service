@@ -45,6 +45,9 @@ public class PrescriptionProcedureTransform {
     if (Objects.nonNull(procedureDto.getEnabled()) && procedureDto.getEnabled() == false) {
       prescriptionProcedure.setEnabled(false);
     }
+    if (Objects.isNull(procedureDto.getQuantity())) {
+      prescriptionProcedure.setQuantity(1.0);
+    }
     return prescriptionProcedure;
   }
 

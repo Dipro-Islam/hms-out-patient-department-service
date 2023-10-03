@@ -37,6 +37,10 @@ public interface ClinicalApi {
   ResponseEntity<ApiResponse<DischargeRequestDto>> saveDischargeRequest(
     @RequestBody DischargeRequestDto dischargeRequestDto);
 
+  @PutMapping(OpdMicroServiceUsingFeignApi.ClinicalAPIUpdateDischargeRequest)
+  ResponseEntity<ApiResponse<DischargeRequestDto>> UpdateDischargeRequest(
+    @RequestBody DischargeRequestDto dischargeRequestDto);
+
   @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveOtherServiceRequest)
   ResponseEntity<ApiResponse<List<OtherServiceRequestDto>>> saveOtherServiceRequestList(
     @RequestBody List<PrescriptionProcedureDto> prescriptionProcedureDtoList);
