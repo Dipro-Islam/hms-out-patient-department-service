@@ -195,6 +195,10 @@ public class PrescriptionService {
     if (!prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.EMERGENCY_GENERAL)) {
       clinicalSupport.updateAdmissionRequest(admissionRequestDto);
     }
+    if (prescriptionFromDb2.getPrescriptionTypeKey().equals(PrescriptionType.IPD_DISCHARGE)) {
+      var dischargeRequestDto = PrescriptionTransform.toDischargeRequestDto(prescriptionFromDb2, prescriptionDto);
+      clinicalSupport.updateDischargeRequest(dischargeRequestDto);
+    }
 
     return mapPrescriptionDto(prescriptionFromDb2);
   }
