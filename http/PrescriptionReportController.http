@@ -29,3 +29,8 @@ Authorization: Bearer {{access_token}}
 GET http://localhost:9015/api/v1/opd/prescription-report/print-therapy-prescription?id=50dc688a-5a1f-43f8-8461-dddf779ed026
 Accept: application/json
 Authorization: Bearer {{access_token}}
+
+### PrescriptionReportController:printIpdPrescription
+GET http://localhost:9015/api/v1/opd/prescription-report/print-ipd-prescription?id=49f680af-88f4-448b-b20b-68980c417115
+Accept: application/json
+Authorization: Bearer {{access_token}}

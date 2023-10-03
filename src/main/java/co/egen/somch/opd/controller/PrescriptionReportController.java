@@ -27,6 +27,7 @@ public class PrescriptionReportController {
     private final PrescriptionEyeSpectacleReportService prescriptionEyeSpectacleReportService;
     private final PrescriptionDentalReportService prescriptionDentalReportService;
     private final PrescriptionTherapyReportService prescriptionTherapyReportService;
+    private final PrescriptionIpdReportService prescriptionIpdReportService;
 
     @GetMapping("/print-general-prescription")
     public ResponseEntity<?> printGeneralPrescription(@RequestParam("id") String id) {
@@ -160,6 +161,23 @@ public class PrescriptionReportController {
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in PrescriptionController:: generateEmergencyPrescriptionListReport [{}]", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+    @GetMapping("/print-ipd-prescription")
+    public ResponseEntity<?> printIpdPrescription(@RequestParam("id") String id) {
+        try {
+            String fileName = UUID.randomUUID().toString().concat(".pdf");
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.setContentDispositionFormData("filename", fileName);
+
+            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+                .body(prescriptionIpdReportService.printIpdPrescription(id));
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in PrescriptionReportController:printGeneralPrescription {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
