@@ -586,6 +586,8 @@ public class PrescriptionTransform {
       .setDischargeTypeEnumKey(prescriptionDto.getDischargeTypeEnumKey())
       .setDischargeTypeEnumValue(prescriptionDto.getDischargeTypeEnumValue())
       .setDischargeNote(prescriptionDto.getDischargeNote())
+      .setPrescriptionId(prescription.getId())
+      .setPrescriptionNcId(prescription.getPrescriptionNcId())
       .setEnabled(true);
   }
 
