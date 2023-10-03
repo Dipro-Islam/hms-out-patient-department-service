@@ -60,19 +60,16 @@ public class AppointmentQueryService {
 //        .fetch();
 //  }
 
-  public List<Prescription> emergencyDepartmentPatientAppointmentSummaryReport(AppointmentSearchDto searchDto) {
+  public List<Appointment> emergencyDepartmentPatientAppointmentSummaryReport(AppointmentSearchDto searchDto) {
 
     Predicate predicate = AppointmentPredicateReportService
         .emergencyDepartmentPatientAppointmentSummaryReportPredicate(searchDto);
 
-    final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment qAppointment = QAppointment.appointment;
 
-    return new JPAQuery<Prescription>(entityManager).from(qPrescription)
-        .leftJoin(qPrescription.appointment, qAppointment).fetchJoin()
-        .orderBy(qPrescription.appointment.appointmentDate.asc())
-        .where(predicate)
-        .fetch();
+    return new JPAQuery<Appointment>(entityManager).from(qAppointment)
+            .where(predicate)
+            .fetch();
   }
 
   public List<Appointment> searchList(AppointmentSearchDto searchDto) {

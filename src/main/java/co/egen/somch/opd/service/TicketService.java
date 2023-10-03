@@ -631,6 +631,7 @@ public class TicketService {
     JasperPrint jasperPrint = JasperFillManager
       .fillReport(JasperCompileManager.compileReport(reportFile), params,
         new JRBeanCollectionDataSource(ticketCollectionSummaryReportDtoList));
+
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 }

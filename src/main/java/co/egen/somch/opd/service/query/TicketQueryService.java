@@ -1,10 +1,8 @@
 package co.egen.somch.opd.service.query;
 
-import co.egen.somch.common.dto.opd_service.TicketCollectionDetailReportDto;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
-import co.egen.somch.opd.service.predicate.AppointmentPredicateReportService;
 import co.egen.somch.opd.service.predicate.TicketPredicateService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="emergencyPrescriptionListReportV2" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="90fd66e0-2f05-4413-99fb-b6a33223a4ad">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="emergencyPrescriptionListReportV2" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="90fd66e0-2f05-4413-99fb-b6a33223a4ad">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<parameter name="somchLogo" class="java.awt.Image"/>
 	<parameter name="startDate" class="java.lang.String"/>
@@ -40,7 +40,7 @@
 		<groupHeader>
 			<band height="22">
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				<textField>
+				<textField isBlankWhenNull="true">
 					<reportElement x="34" y="0" width="138" height="20" uuid="f6b1235a-263b-4b7a-9729-9cf1728e7abd">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
@@ -68,7 +68,7 @@
 					</textElement>
 					<text><![CDATA[Type:]]></text>
 				</staticText>
-				<textField>
+				<textField isBlankWhenNull="true">
 					<reportElement x="277" y="1" width="120" height="20" uuid="88a03285-dda8-4718-9d67-9c57f1c59f4c">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -91,7 +91,7 @@
 		<groupHeader>
 			<band height="42">
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				<textField>
+				<textField isBlankWhenNull="true">
 					<reportElement x="1" y="0" width="178" height="20" uuid="abc99ecc-a43a-4f8e-8e91-b36a12443748">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
@@ -196,7 +196,7 @@
 					</textElement>
 					<text><![CDATA[No. of Patient:]]></text>
 				</staticText>
-				<textField>
+				<textField isBlankWhenNull="true">
 					<reportElement x="432" y="1" width="68" height="20" uuid="a8eebeb7-b932-4473-a4c3-72ef39f3bd3f">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
@@ -264,7 +264,7 @@
 				</textElement>
 				<text><![CDATA[To]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="387" y="86" width="70" height="14" uuid="85a0d2b0-806e-4354-8390-493e747e3578">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -284,7 +284,7 @@
 				</textElement>
 				<text><![CDATA[Date:]]></text>
 			</staticText>
-			<textField pattern="dd/mm/yyyy">
+			<textField pattern="dd/mm/yyyy" isBlankWhenNull="true">
 				<reportElement x="470" y="86" width="80" height="14" uuid="4f4d6b72-87e4-4026-88a1-a21ebf21f6cd">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -527,7 +527,7 @@
 				</textElement>
 				<text><![CDATA[Total No. of Patient:]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="298" y="0" width="68" height="20" uuid="0c3b6d15-43b8-4529-95c7-1e288cb31502">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ticket_collection_summary_report" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="25896c4f-572d-4c54-8311-484076856461">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ticket_collection_summary_report" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="25896c4f-572d-4c54-8311-484076856461">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<parameter name="fromDate" class="java.time.LocalDate"/>
 	<parameter name="toDate" class="java.time.LocalDate"/>
@@ -17,19 +17,19 @@
 	<field name="totalTicketCollection" class="java.lang.Double"/>
 	<field name="collectedById" class="java.lang.String"/>
 	<field name="collectedByName" class="java.lang.String"/>
-	<variable name="tickets" class="java.lang.Long" resetType="Group" resetGroup="dateGroup" calculation="Sum">
+	<variable name="tickets" class="java.lang.Integer" resetType="Group" resetGroup="dateGroup" calculation="Sum">
 		<variableExpression><![CDATA[$F{totalTicketCount}]]></variableExpression>
 		<initialValueExpression><![CDATA[0]]></initialValueExpression>
 	</variable>
-	<variable name="collections" class="java.lang.Double" resetType="Group" resetGroup="dateGroup" calculation="Sum">
+	<variable name="collections" class="java.lang.Integer" resetType="Group" resetGroup="dateGroup" calculation="Sum">
 		<variableExpression><![CDATA[$F{totalTicketCollection}]]></variableExpression>
 		<initialValueExpression><![CDATA[0]]></initialValueExpression>
 	</variable>
-	<variable name="ticketGrandTotal" class="java.lang.Long" calculation="Sum">
+	<variable name="ticketGrandTotal" class="java.lang.Integer" calculation="Sum">
 		<variableExpression><![CDATA[$F{totalTicketCount}]]></variableExpression>
 		<initialValueExpression><![CDATA[0]]></initialValueExpression>
 	</variable>
-	<variable name="collectionsGrandTotal" class="java.lang.Double" calculation="Sum">
+	<variable name="collectionsGrandTotal" class="java.lang.Integer" calculation="Sum">
 		<variableExpression><![CDATA[$F{totalTicketCollection}]]></variableExpression>
 		<initialValueExpression><![CDATA[0]]></initialValueExpression>
 	</variable>
@@ -46,7 +46,7 @@
 					</textElement>
 					<text><![CDATA[User:]]></text>
 				</staticText>
-				<textField>
+				<textField isBlankWhenNull="true">
 					<reportElement x="33" y="6" width="247" height="20" uuid="f82cfc81-6674-4e41-b4a6-38878eed33f9">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -73,7 +73,7 @@
 					</textElement>
 					<text><![CDATA[Date:]]></text>
 				</staticText>
-				<textField>
+				<textField isBlankWhenNull="true">
 					<reportElement x="33" y="1" width="147" height="20" uuid="ba44e0b0-2f51-48c1-b97e-4e61986533e9">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -128,7 +128,7 @@
 		<groupFooter>
 			<band height="34">
 				<staticText>
-					<reportElement x="41" y="0" width="90" height="20" uuid="1caf9f2f-3cdc-47c5-a625-0a68b778bb7e">
+					<reportElement x="41" y="-1" width="90" height="20" uuid="1caf9f2f-3cdc-47c5-a625-0a68b778bb7e">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					</reportElement>
@@ -139,7 +139,7 @@
 					<text><![CDATA[Total No of Ticket:]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="131" y="0" width="90" height="20" uuid="0b922e92-80a7-4608-a58d-641ada954716">
+					<reportElement x="131" y="-1" width="90" height="20" uuid="0b922e92-80a7-4608-a58d-641ada954716">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					</reportElement>
@@ -150,7 +150,7 @@
 					<textFieldExpression><![CDATA[$V{tickets}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement x="311" y="0" width="90" height="20" uuid="3b5e683a-9ee6-4b49-9396-ede9dfeda16c">
+					<reportElement x="311" y="-1" width="90" height="20" uuid="3b5e683a-9ee6-4b49-9396-ede9dfeda16c">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					</reportElement>
@@ -161,7 +161,7 @@
 					<textFieldExpression><![CDATA[$V{collections}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="221" y="0" width="90" height="20" uuid="9c84d7ac-eb90-4cf8-a750-07f4c507a18c">
+					<reportElement x="221" y="-1" width="90" height="20" uuid="9c84d7ac-eb90-4cf8-a750-07f4c507a18c">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					</reportElement>
@@ -172,7 +172,7 @@
 					<text><![CDATA[Total Collections:]]></text>
 				</staticText>
 				<frame>
-					<reportElement x="0" y="1" width="549" height="21" uuid="066812cf-a663-48e4-827d-d01f4a22292a">
+					<reportElement x="0" y="0" width="557" height="21" uuid="066812cf-a663-48e4-827d-d01f4a22292a">
 						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 					</reportElement>
 					<box>
@@ -297,14 +297,14 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$V{dateGroup_COUNT}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="37" y="0" width="200" height="20" uuid="b0254b0a-a3b9-455a-a39c-31f49a03d575">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{totalTicketCount}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="237" y="0" width="165" height="20" uuid="fff378b8-99e9-4afd-8403-d6c2a18bdbac">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -312,7 +312,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{totalTicketCollection}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="402" y="0" width="155" height="20" uuid="fe8aab72-bd12-43a4-a25a-c5d3a46ee238">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
