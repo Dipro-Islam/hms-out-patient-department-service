@@ -1,37 +1,28 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.dto.opd_service.AppointmentDetailReportDto;
-import co.egen.somch.common.dto.opd_service.AppointmentSummaryReportDto;
-import co.egen.somch.common.dto.opd_service.TicketCollectionDetailReportDto;
-import co.egen.somch.common.dto.opd_service.TicketCollectionSummaryDto;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoBasicDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
-import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
-
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentDetailReportDto;
 import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentSummaryReportDto;
 import co.egen.somch.opd.dto.report.TicketCollectionSummaryReportDto;
-import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.entity.Appointment;
+import co.egen.somch.opd.entity.Prescription;
+import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.proxy.EmployeeInfoService;
 import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
-import co.egen.somch.opd.proxy.registration_service.dto.EmployeeSearchDto;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.service.common.ReportResourceService;
 import co.egen.somch.opd.service.enums.ReportResourceEnum;
-import co.egen.somch.opd.service.predicate.AppointmentPredicateReportService;
 import co.egen.somch.opd.service.query.AppointmentQueryService;
 import co.egen.somch.opd.service.query.TicketQueryService;
 import co.egen.somch.opd.service.transform.AppointmentReportTransform;
 import co.egen.somch.opd.service.transform.AppointmentTransform;
 import co.egen.somch.opd.service.transform.TicketTransform;
-import com.querydsl.core.Tuple;
-import com.querydsl.core.types.Predicate;
-import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
@@ -40,7 +31,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.EntityManager;
 import java.io.InputStream;
 import java.time.LocalDate;
 import java.util.*;
@@ -111,28 +101,10 @@ public class AppointmentReportService {
 
     InputStream reportFile = function.apply("/reports/jrxml/opd_department_wise_appointment_summaryV2.jrxml");
 
-    List<Prescription> prescriptionList = appointmentQueryService
+    List<Appointment> appointmentList = appointmentQueryService
         .emergencyDepartmentPatientAppointmentSummaryReport(searchDto);
 
-    List<String> doctorIdList = prescriptionList.stream()
-        .map(itm-> itm.getCreatedBy())
-        .distinct()
-        .collect(Collectors.toList());
-
-    Map<String, EmployeeDto> employeeDtoMap = employeeInfoService.getEmployeeDtoMap(doctorIdList);
-
-    List<Appointment> appointmentList = prescriptionList.stream()
-        .map(itm-> {
-          Appointment appointment = itm.getAppointment();
-          appointment.setDoctorId(itm.getCreatedBy());
-          if(employeeDtoMap.containsKey(itm.getCreatedBy())) {
-            appointment.setDoctorName(employeeDtoMap.get(itm.getCreatedBy()).getFullName());
-          }
-          return appointment;
-        })
-        .collect(Collectors.toList());
-
-    Map<String, List<Appointment>> doctorAppointmentMap = AppointmentReportTransform.groupByDoctorId(appointmentList);
+    Map<String, List<Appointment>> doctorAppointmentMap = AppointmentReportTransform.groupByPrescribedById(appointmentList);
 
     List<DepartmentWiseAppointmentSummaryReportDto> departmentWiseAppointmentSummaryReportDtoList = doctorAppointmentMap.entrySet().stream()
         .map(itm-> {
@@ -162,10 +134,8 @@ public class AppointmentReportService {
     params.put("toDate", DateUtility.getStringFromDate(searchDto.getEndDate(),"dd/MM/yyyy"));
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
 
-
     JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager.compileReport(reportFile), params,
-        CollectionUtils.isNotEmpty(departmentWiseAppointmentSummaryReportDtoList) ?
-            new JRBeanCollectionDataSource(departmentWiseAppointmentSummaryReportDtoList): new JREmptyDataSource());
+            new JRBeanCollectionDataSource(departmentWiseAppointmentSummaryReportDtoList));
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
@@ -277,11 +247,6 @@ public class AppointmentReportService {
         .emergencyDepartmentPatientAppointmentDetailReport(searchDto).stream()
         .collect(Collectors.toList());
 
-//    List<Appointment> appointmentList =  appointmentQueryService
-//        .emergencyDepartmentPatientAppointmentDetailReport(searchDto).stream()
-//        .collect(Collectors.toList());
-
-
     List<Appointment> appointmentList =  prescriptionList.stream()
         .map(itm-> itm.getAppointment())
         .collect(Collectors.toList());
@@ -315,7 +280,6 @@ public class AppointmentReportService {
       }
     });
 
-
     var params = new HashMap<String, Object>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
     params.put("departmentName", searchDto.getDepartmentName());
@@ -324,8 +288,7 @@ public class AppointmentReportService {
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
 
     JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager.compileReport(reportFile), params,
-            CollectionUtils.isNotEmpty(detailReportDtoList) ?
-                new JRBeanCollectionDataSource(detailReportDtoList): new JREmptyDataSource());
+                new JRBeanCollectionDataSource(detailReportDtoList));
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
 
@@ -335,28 +298,10 @@ public class AppointmentReportService {
 
     InputStream reportFile = function.apply("/reports/jrxml/department_wise_appointment_summaryV2.jrxml");
 
-    List<Prescription> prescriptionList = appointmentQueryService
-        .emergencyDepartmentPatientAppointmentSummaryReport(searchDto);
+    List<Appointment> appointmentList =  appointmentQueryService
+            .emergencyDepartmentPatientAppointmentSummaryReport(searchDto);
 
-    List<String> doctorIdList = prescriptionList.stream()
-        .map(itm-> itm.getCreatedBy())
-        .distinct()
-        .collect(Collectors.toList());
-
-    Map<String, EmployeeDto> employeeDtoMap = employeeInfoService.getEmployeeDtoMap(doctorIdList);
-
-    List<Appointment> appointmentList = prescriptionList.stream()
-        .map(itm-> {
-          Appointment appointment = itm.getAppointment();
-          appointment.setDoctorId(itm.getCreatedBy());
-          if(employeeDtoMap.containsKey(itm.getCreatedBy())) {
-            appointment.setDoctorName(employeeDtoMap.get(itm.getCreatedBy()).getFullName());
-          }
-          return appointment;
-        })
-        .collect(Collectors.toList());
-
-    Map<String, List<Appointment>> doctorAppointmentMap = AppointmentReportTransform.groupByDoctorId(appointmentList);
+    Map<String, List<Appointment>> doctorAppointmentMap = AppointmentReportTransform.groupByPrescribedById(appointmentList);
 
     List<DepartmentWiseAppointmentSummaryReportDto> departmentWiseAppointmentSummaryReportDtoList = doctorAppointmentMap.entrySet().stream()
         .map(itm-> {
@@ -386,10 +331,8 @@ public class AppointmentReportService {
     params.put("toDate", DateUtility.getStringFromDate(searchDto.getEndDate(),"dd/MM/yyyy"));
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
 
-
     JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager.compileReport(reportFile), params,
-        CollectionUtils.isNotEmpty(departmentWiseAppointmentSummaryReportDtoList) ?
-            new JRBeanCollectionDataSource(departmentWiseAppointmentSummaryReportDtoList): new JREmptyDataSource());
+            new JRBeanCollectionDataSource(departmentWiseAppointmentSummaryReportDtoList));
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }

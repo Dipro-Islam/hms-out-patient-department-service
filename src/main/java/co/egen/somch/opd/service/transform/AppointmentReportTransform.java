@@ -4,12 +4,12 @@ import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.utill.AgeUtil;
 import co.egen.somch.common.utill.DateUtility;
-import co.egen.somch.opd.dto.report.*;
+import co.egen.somch.opd.dto.report.AppointmentDailyReportDto;
+import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentDetailReportDto;
+import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentSummaryReportDto;
+import co.egen.somch.opd.dto.report.TicketCollectionDetailReportDto;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Ticket;
-import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentSummaryReportDto;
-import co.egen.somch.opd.entity.Appointment;
-import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 
@@ -22,11 +22,21 @@ import java.util.stream.Collectors;
 
 public class AppointmentReportTransform {
 
-  public static Map<String, List<Appointment>> groupByDoctorId(List<Appointment> appointmentList) {
+  public static Map<String, List<Appointment>> groupByPrescribedById(List<Appointment> appointmentList) {
     return appointmentList.stream()
-        .filter(itm -> Objects.nonNull(itm.getDoctorId()))
-        .collect(Collectors.groupingBy(Appointment::getDoctorId));
+            .map(itm->{
+                if(StringUtils.isEmpty(itm.getPrescribedById())) {
+                    itm.setPrescribedById(StringUtils.EMPTY);
+                }
+                return itm;
+            }).collect(Collectors.groupingBy(Appointment::getPrescribedById));
   }
+
+    public static Map<String, List<Appointment>> groupByDoctorId(List<Appointment> appointmentList) {
+        return appointmentList.stream()
+                .filter(itm -> Objects.nonNull(itm.getDoctorId()))
+                .collect(Collectors.groupingBy(Appointment::getDoctorId));
+    }
 
   public static Map<LocalDate, List<Appointment>> groupByAppointmentDate(List<Appointment> appointmentList) {
     return appointmentList.stream()
@@ -45,7 +55,7 @@ public class AppointmentReportTransform {
     dto.setDoctorName(appointment.getDoctorName());
     dto.setTotalAppointment(appointmentList.size());
     List<Appointment> prescribedList = appointmentList
-        .stream().filter(itm-> itm.getAppointmentStatus().equals(AppointmentStatus.Prescribed))
+        .stream().filter(itm-> StringUtils.isNotEmpty(itm.getPrescribedById()))
         .collect(Collectors.toList());
     dto.setTotalPrescription(prescribedList.size());
     return dto;

@@ -15,7 +15,6 @@ import co.egen.somch.opd.service.query.PrescriptionQueryService;
 import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
@@ -63,8 +62,7 @@ public class PrescriptionEmergencyReportService {
 
             JasperPrint jasperPrint = JasperFillManager
               .fillReport(JasperCompileManager.compileReport(reportFile), params,
-                  CollectionUtils.isNotEmpty(prescriptionReportDtoList) ?
-                      new JRBeanCollectionDataSource(prescriptionReportDtoList) : new JREmptyDataSource());
+                      new JRBeanCollectionDataSource(prescriptionReportDtoList));
 
             return JasperExportManager.exportReportToPdf(jasperPrint);
       }
