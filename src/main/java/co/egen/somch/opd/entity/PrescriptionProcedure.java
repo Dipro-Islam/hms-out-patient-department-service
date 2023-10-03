@@ -74,7 +74,7 @@ public class PrescriptionProcedure extends Auditable {
   private String givenByNurseName;
 
   @Column(name = "quantity")
-  private String quantity;
+  private Double quantity;
 
   @Column(name = "quantity_unit_id")
   private String quantityUnitId;
