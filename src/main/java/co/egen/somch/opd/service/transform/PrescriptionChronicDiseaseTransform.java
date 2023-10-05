@@ -81,6 +81,7 @@ public class PrescriptionChronicDiseaseTransform {
       .createdDate(chronicDisease.getCreatedDate())
       .lastModifiedDate(chronicDisease.getLastModifiedDate())
       .diseaseType(chronicDisease.getDiseaseType())
+      .enabled(chronicDisease.getEnabled())
       .build();
   }
 }
