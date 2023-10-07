@@ -195,7 +195,9 @@ public class PrescriptionService {
       var prescriptionUpdated = prescriptionRepository.save(prescriptionFromDb1);
       //System.out.println("police case saved ");
     } else if (prescriptionFromDb1.getPoliceCaseFlag().equals(true) && prescriptionDto.getPoliceCaseFlag().equals(false)) {
-      clinicalSupport.deletePoliceCase(new PatientPoliceCaseDto());
+      var t = new PatientPoliceCaseDto();
+      t.setId(prescriptionFromDb1.getPoliceCaseId());
+      clinicalSupport.deletePoliceCase(t);
       prescriptionFromDb1.setPoliceCaseFlag(false);
       prescriptionFromDb1.setPoliceCaseId(null);
       prescriptionFromDb1.setPoliceCaseNcId(null);

@@ -78,9 +78,9 @@ public class ClinicalSupport {
     return Optional.of(patientPoliceCaseDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Police case save failed."));
   }
 
-  public PatientPoliceCaseDto deletePoliceCase(PatientPoliceCaseDto patientPoliceCaseDto) {
-    ApiResponse<PatientPoliceCaseDto> patientPoliceCaseDtoApiResponse = clinicalApi.deletePoliceCase(patientPoliceCaseDto).getBody();
-    return Optional.of(patientPoliceCaseDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Police case delete failed."));
+  public Boolean deletePoliceCase(PatientPoliceCaseDto patientPoliceCaseDto) {
+    clinicalApi.deletePoliceCase(patientPoliceCaseDto);
+    return true;
   }
 
 }

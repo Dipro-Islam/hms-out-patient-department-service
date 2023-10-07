@@ -68,7 +68,7 @@ public interface ClinicalApi {
     @RequestBody PatientPoliceCaseDto patientPoliceCaseDto);
 
   @DeleteMapping(OpdMicroServiceUsingFeignApi.ClinicalAPIPoliceCase)
-  ResponseEntity<ApiResponse<PatientPoliceCaseDto>> deletePoliceCase(
+  ResponseEntity<ApiResponse<Boolean>> deletePoliceCase(
     @RequestBody PatientPoliceCaseDto patientPoliceCaseDto);
 
 }
