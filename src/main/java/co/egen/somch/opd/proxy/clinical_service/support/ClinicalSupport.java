@@ -30,7 +30,7 @@ public class ClinicalSupport {
   }
 
   public AdmissionRequestDto updateAdmissionRequest(AdmissionRequestDto admissionRequestDto) {
-      return clinicalApi.updateAdmissionRequest(admissionRequestDto).getBody().getData();
+    return clinicalApi.updateAdmissionRequest(admissionRequestDto).getBody().getData();
   }
 
   public TransferRequestDto saveTransferRequest(TransferRequestDto transferRequestDto) {
@@ -42,8 +42,9 @@ public class ClinicalSupport {
     ApiResponse<DischargeRequestDto> dischargeRequestDtoApiResponse = clinicalApi.saveDischargeRequest(dischargeRequestDto).getBody();
     return Optional.of(dischargeRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Discharge Request save failed."));
   }
+
   public DischargeRequestDto updateDischargeRequest(DischargeRequestDto dischargeRequestDto) {
-    ApiResponse<DischargeRequestDto> dischargeRequestDtoApiResponse = clinicalApi.UpdateDischargeRequest(dischargeRequestDto).getBody();
+    ApiResponse<DischargeRequestDto> dischargeRequestDtoApiResponse = clinicalApi.updateDischargeRequest(dischargeRequestDto).getBody();
     return Optional.of(dischargeRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Discharge Request Update failed."));
   }
 
@@ -56,6 +57,7 @@ public class ClinicalSupport {
     ApiResponse<List<MinorOtRequestDto>> minorOtRequestDtoListApiResponse = clinicalApi.saveMinorOtRequestList(prescriptionProcedureDtoList).getBody();
     return Optional.of(minorOtRequestDtoListApiResponse.getData()).orElseThrow(() -> new UserInformException("Minor Ot Request save failed."));
   }
+
   public List<MinorOtRequestDto> updateMinorOtRequestList(List<PrescriptionProcedureDto> prescriptionProcedureDtoList) {
     ApiResponse<List<MinorOtRequestDto>> minorOtRequestDtoListApiResponseForUpdate = clinicalApi.updateMinorOtRequestList(prescriptionProcedureDtoList).getBody();
     return Optional.of(minorOtRequestDtoListApiResponseForUpdate.getData()).orElseThrow(() -> new UserInformException("Minor Ot Request update failed."));
@@ -65,9 +67,20 @@ public class ClinicalSupport {
     ApiResponse<List<OtherServiceRequestDto>> OtherServiceRequestDtoListApiResponseForUpdate = clinicalApi.updateOtherServiceRequestList(prescriptionProcedureDtoList).getBody();
     return Optional.of(OtherServiceRequestDtoListApiResponseForUpdate.getData()).orElseThrow(() -> new UserInformException("Minor Ot Request update failed."));
   }
+
   public DeathDeclarationInfoDto saveDeathDeclarationInfo(DeathDeclarationInfoDto deathDeclarationInfoDto) {
     ApiResponse<DeathDeclarationInfoDto> deathDeclarationInfoDtoApiResponse = clinicalApi.saveDeathDeclarationInfo(deathDeclarationInfoDto).getBody();
     return Optional.of(deathDeclarationInfoDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Death Declare save failed."));
+  }
+
+  public PatientPoliceCaseDto saveUpdatePoliceCase(PatientPoliceCaseDto patientPoliceCaseDto) {
+    ApiResponse<PatientPoliceCaseDto> patientPoliceCaseDtoApiResponse = clinicalApi.saveUpdatePoliceCase(patientPoliceCaseDto).getBody();
+    return Optional.of(patientPoliceCaseDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Police case save failed."));
+  }
+
+  public PatientPoliceCaseDto deletePoliceCase(PatientPoliceCaseDto patientPoliceCaseDto) {
+    ApiResponse<PatientPoliceCaseDto> patientPoliceCaseDtoApiResponse = clinicalApi.deletePoliceCase(patientPoliceCaseDto).getBody();
+    return Optional.of(patientPoliceCaseDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Police case delete failed."));
   }
 
 }

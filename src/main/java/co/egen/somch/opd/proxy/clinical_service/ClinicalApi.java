@@ -8,6 +8,7 @@ import co.egen.somch.common.feign.OpdMicroServiceUsingFeignApi;
 import co.egen.somch.common.model.ApiResponse;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -38,8 +39,9 @@ public interface ClinicalApi {
     @RequestBody DischargeRequestDto dischargeRequestDto);
 
   @PutMapping(OpdMicroServiceUsingFeignApi.ClinicalAPIUpdateDischargeRequest)
-  ResponseEntity<ApiResponse<DischargeRequestDto>> UpdateDischargeRequest(
+  ResponseEntity<ApiResponse<DischargeRequestDto>> updateDischargeRequest(
     @RequestBody DischargeRequestDto dischargeRequestDto);
+
 
   @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveOtherServiceRequest)
   ResponseEntity<ApiResponse<List<OtherServiceRequestDto>>> saveOtherServiceRequestList(
@@ -61,5 +63,12 @@ public interface ClinicalApi {
   ResponseEntity<ApiResponse<DeathDeclarationInfoDto>> saveDeathDeclarationInfo(
     @RequestBody DeathDeclarationInfoDto deathDeclarationInfoDto);
 
+  @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPIPoliceCase)
+  ResponseEntity<ApiResponse<PatientPoliceCaseDto>> saveUpdatePoliceCase(
+    @RequestBody PatientPoliceCaseDto patientPoliceCaseDto);
+
+  @DeleteMapping(OpdMicroServiceUsingFeignApi.ClinicalAPIPoliceCase)
+  ResponseEntity<ApiResponse<PatientPoliceCaseDto>> deletePoliceCase(
+    @RequestBody PatientPoliceCaseDto patientPoliceCaseDto);
 
 }

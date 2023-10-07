@@ -1,5 +1,6 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.clinical_service.PatientPoliceCaseDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.request_dto.PrescriptionSearchDto;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
@@ -50,7 +51,7 @@ public class PrescriptionService {
 
   public static final String HOSPITAL_ID = "01";
   public static final String PRESCRIPTION_PREFIX = "P";
-  public static final String POLICE_CASE_PREFIX = "PC";
+
 
   private final AppointmentService appointmentService;
   private final EntityValidationService entityValidationService;
@@ -86,12 +87,9 @@ public class PrescriptionService {
     prescriptionDto.setPrescriptionDate(LocalDateTime.now());
     prescriptionDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
     prescriptionDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
-    if (prescriptionDto.getPoliceCaseFlag()) {
-      prescriptionDto.setPoliceCaseNcId(generateNcId(POLICE_CASE_PREFIX));
-    }
 
-    Prescription prescriptionFromDb = prescriptionRepository.save(mapPrescription(prescriptionDto));
-    savePrescriptionComposition(prescriptionFromDb, prescriptionDto);
+    Prescription prescriptionSaved = prescriptionRepository.save(mapPrescription(prescriptionDto));
+    savePrescriptionComposition(prescriptionSaved, prescriptionDto);
 
     if (prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.IPD_GENERAL) ||
       prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.IPD_DISCHARGE) ||
@@ -99,39 +97,51 @@ public class PrescriptionService {
       prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.ICU_NURSE)) {
       if (!StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId()) ||
         !StringUtils.isEmpty(prescriptionDto.getReferredHospitalId())) {
-        ipdReferredInfoService.save(IpdReferredInfoTransform.toIpdReferredInfoDto(prescriptionFromDb));
+        ipdReferredInfoService.save(IpdReferredInfoTransform.toIpdReferredInfoDto(prescriptionSaved));
       }
     } else {
-      this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionFromDb, prescriptionDto);
+      this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionSaved, prescriptionDto);
     }
 
-    var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb, prescriptionDto);
+    var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionSaved, prescriptionDto);
     pharmacySupport.saveMedicineDelivery(medicineDeliveryDto);
 
     if (!StringUtils.isEmpty(prescriptionDto.getAdmissionRequestDepartmentId())) {
-      var admissionRequestDto = PrescriptionTransform.toAdmissionRequestDto(prescriptionFromDb, prescriptionDto);
+      var admissionRequestDto = PrescriptionTransform.toAdmissionRequestDto(prescriptionSaved, prescriptionDto);
       clinicalSupport.saveAdmissionRequest(admissionRequestDto);
     }
     if (!StringUtils.isEmpty(prescriptionDto.getIpdTransferRequestDepartmentIdTo()) &&
-      prescriptionFromDb.getPrescriptionTypeKey().equals(PrescriptionType.IPD_GENERAL)) {
-      var transferRequestDto = PrescriptionTransform.toTransferRequestDto(prescriptionFromDb, prescriptionDto);
+      prescriptionSaved.getPrescriptionTypeKey().equals(PrescriptionType.IPD_GENERAL)) {
+      var transferRequestDto = PrescriptionTransform.toTransferRequestDto(prescriptionSaved, prescriptionDto);
       var admissionRequestDtoFromClinical = clinicalSupport.saveTransferRequest(transferRequestDto);
-      prescriptionFromDb.setIpdTransferRequestId(admissionRequestDtoFromClinical.getId());
+      prescriptionSaved.setIpdTransferRequestId(admissionRequestDtoFromClinical.getId());
     }
-    if (prescriptionFromDb.getPrescriptionTypeKey().equals(PrescriptionType.IPD_DISCHARGE)) {
-      var dischargeRequestDto = PrescriptionTransform.toDischargeRequestDto(prescriptionFromDb, prescriptionDto);
+    if (prescriptionSaved.getPrescriptionTypeKey().equals(PrescriptionType.IPD_DISCHARGE)) {
+      var dischargeRequestDto = PrescriptionTransform.toDischargeRequestDto(prescriptionSaved, prescriptionDto);
       clinicalSupport.saveDischargeRequest(dischargeRequestDto);
     }
     if (Objects.nonNull(prescriptionDto.getAppointmentDto()) && StringUtils.isNotBlank(prescriptionDto.getAppointmentDto().getId())) {
       var appointment = appointmentService
         .updateAppointmentStatusForPrescriptionSaveAndUpdate(prescriptionDto.getAppointmentDto().getId());
     }
-    if (prescriptionFromDb.getPrescriptionTypeKey().equals(PrescriptionType.EMERGENCY_GENERAL)
-      && Objects.nonNull(prescriptionFromDb.getDeathTypeEnumKey())) {
-      var deathDeclarationInfoDto = PrescriptionTransform.toDeathDeclarationInfoDto(prescriptionFromDb);
+    if (prescriptionSaved.getPrescriptionTypeKey().equals(PrescriptionType.EMERGENCY_GENERAL)
+      && Objects.nonNull(prescriptionSaved.getDeathTypeEnumKey())) {
+      var deathDeclarationInfoDto = PrescriptionTransform.toDeathDeclarationInfoDto(prescriptionSaved);
       clinicalSupport.saveDeathDeclarationInfo(deathDeclarationInfoDto);
     }
-    return mapPrescriptionDto(prescriptionFromDb);
+    if (prescriptionDto.getPoliceCaseFlag().equals(true)) {
+      var t = new PatientPoliceCaseDto();
+      t.setReason(prescriptionDto.getPoliceCaseReason());
+      t.setPrescriptionId(prescriptionSaved.getId());
+      t.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
+      t.setPatientId(prescriptionSaved.getPatientId());
+      t.setPatientRegId(prescriptionSaved.getPatientRegId());
+      var patientPoliceCaseDto = clinicalSupport.saveUpdatePoliceCase(t);
+      prescriptionSaved.setPoliceCaseId(patientPoliceCaseDto.getId());
+      prescriptionSaved.setPoliceCaseNcId(patientPoliceCaseDto.getNcId());
+      prescriptionRepository.save(prescriptionSaved);
+    }
+    return mapPrescriptionDto(prescriptionSaved);
   }
 
   private void savePrescriptionComposition(Prescription prescription, PrescriptionDto prescriptionDto) {
@@ -168,18 +178,52 @@ public class PrescriptionService {
 
   @Transactional
   public PrescriptionDto updatePrescription(PrescriptionDto prescriptionDto) {
+
     Prescription prescriptionFromDb1 = entityValidationService.validatePrescription(prescriptionDto.getId());
+
+    if (prescriptionFromDb1.getPoliceCaseFlag().equals(false) && prescriptionDto.getPoliceCaseFlag().equals(true)) {
+      var t = new PatientPoliceCaseDto();
+      t.setReason(prescriptionDto.getPoliceCaseReason());
+      t.setPrescriptionId(prescriptionFromDb1.getId());
+      t.setPrescriptionNcId(prescriptionFromDb1.getPrescriptionNcId());
+      t.setPatientId(prescriptionFromDb1.getPatientId());
+      t.setPatientRegId(prescriptionFromDb1.getPatientRegId());
+      var patientPoliceCaseDto = clinicalSupport.saveUpdatePoliceCase(t);
+      prescriptionFromDb1.setPoliceCaseFlag(true);
+      prescriptionFromDb1.setPoliceCaseId(patientPoliceCaseDto.getId());
+      prescriptionFromDb1.setPoliceCaseNcId(patientPoliceCaseDto.getNcId());
+      var prescriptionUpdated = prescriptionRepository.save(prescriptionFromDb1);
+      //System.out.println("police case saved ");
+    } else if (prescriptionFromDb1.getPoliceCaseFlag().equals(true) && prescriptionDto.getPoliceCaseFlag().equals(false)) {
+      clinicalSupport.deletePoliceCase(new PatientPoliceCaseDto());
+      prescriptionFromDb1.setPoliceCaseFlag(false);
+      prescriptionFromDb1.setPoliceCaseId(null);
+      prescriptionFromDb1.setPoliceCaseNcId(null);
+      var prescriptionUpdated = prescriptionRepository.save(prescriptionFromDb1);
+      //System.out.println("police case deleted ");
+    } else if (prescriptionFromDb1.getPoliceCaseFlag().equals(true) && prescriptionDto.getPoliceCaseFlag().equals(true)
+      && !Objects.equals(prescriptionFromDb1.getPoliceCaseReason(), prescriptionDto.getPoliceCaseReason())) {
+      var t = new PatientPoliceCaseDto();
+      t.setId(prescriptionDto.getPoliceCaseId());
+      t.setReason(prescriptionDto.getPoliceCaseReason());
+      t.setPrescriptionId(prescriptionFromDb1.getId());
+      t.setPrescriptionNcId(prescriptionFromDb1.getPrescriptionNcId());
+      clinicalSupport.saveUpdatePoliceCase(t);
+      //System.out.println("police case updated ");
+    }else{
+    }
+
     mapPrescription(prescriptionFromDb1, prescriptionDto);
-    var prescriptionFromDb2 = prescriptionRepository.save(prescriptionFromDb1);
-    updatePrescriptionComposition(prescriptionFromDb2, prescriptionDto);
+    var prescriptionSaved = prescriptionRepository.save(prescriptionFromDb1);
+    updatePrescriptionComposition(prescriptionSaved, prescriptionDto);
 
     if (prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.IPD_GENERAL) ||
       prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.IPD_DISCHARGE) ||
       prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.IPD_NURSE) ||
       prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.ICU_NURSE)) {
-      ipdReferredInfoService.update(prescriptionFromDb2);
+      ipdReferredInfoService.update(prescriptionSaved);
     } else {
-      this.referredAppointmentInfoService.updateReferredAppointmentInfo(prescriptionFromDb2, prescriptionDto);
+      this.referredAppointmentInfoService.updateReferredAppointmentInfo(prescriptionSaved, prescriptionDto);
     }
 
     if (Objects.nonNull(prescriptionDto.getAppointmentDto()) && StringUtils.isNotBlank(prescriptionDto.getAppointmentDto().getId())) {
@@ -187,20 +231,21 @@ public class PrescriptionService {
         .updateAppointmentStatusForPrescriptionSaveAndUpdate(prescriptionDto.getAppointmentDto().getId());
     }
 
-    var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionFromDb2, prescriptionDto);
+    var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionSaved, prescriptionDto);
     pharmacySupport.updateMedicineDelivery(medicineDeliveryDto);
 
-    var admissionRequestDto = PrescriptionTransform.toAdmissionRequestDto(prescriptionFromDb2, prescriptionDto);
+    var admissionRequestDto = PrescriptionTransform.toAdmissionRequestDto(prescriptionSaved, prescriptionDto);
 
     if (!prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.EMERGENCY_GENERAL)) {
       clinicalSupport.updateAdmissionRequest(admissionRequestDto);
     }
-    if (prescriptionFromDb2.getPrescriptionTypeKey().equals(PrescriptionType.IPD_DISCHARGE)) {
-      var dischargeRequestDto = PrescriptionTransform.toDischargeRequestDto(prescriptionFromDb2, prescriptionDto);
+    if (prescriptionSaved.getPrescriptionTypeKey().equals(PrescriptionType.IPD_DISCHARGE)) {
+      var dischargeRequestDto = PrescriptionTransform.toDischargeRequestDto(prescriptionSaved, prescriptionDto);
       clinicalSupport.updateDischargeRequest(dischargeRequestDto);
     }
 
-    return mapPrescriptionDto(prescriptionFromDb2);
+
+    return mapPrescriptionDto(prescriptionSaved);
   }
 
   private void updatePrescriptionComposition(Prescription prescription, PrescriptionDto prescriptionDto) {
@@ -590,14 +635,6 @@ public class PrescriptionService {
           .fetchFirst();
         if (Objects.nonNull(data)) {
           return data.getPrescriptionNcId();
-        }
-      } else if (POLICE_CASE_PREFIX.equals(prefix)) {
-        Prescription data = query.from(prescription)
-          .where(prescription.policeCaseNcId.like("%" + prescriptionValue + "%"))
-          .orderBy(prescription.policeCaseNcId.desc())
-          .fetchFirst();
-        if (Objects.nonNull(data)) {
-          return data.getPoliceCaseNcId();
         }
       }
       return StringUtils.EMPTY;
