@@ -181,4 +181,21 @@ public class PrescriptionReportController {
             return responseFactory.errorResponse("Error");
         }
     }
+
+    @GetMapping("/print-discharge-summary")
+    public ResponseEntity<?> printDischargeSummaryReport(@RequestParam("id") String id) {
+        try {
+            String fileName = UUID.randomUUID().toString().concat(".pdf");
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.setContentDispositionFormData("filename", fileName);
+
+            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+                .body(prescriptionIpdReportService.printDischargeSummaryReport(id));
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in PrescriptionReportController:printDischargeSummaryReport {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
 }
