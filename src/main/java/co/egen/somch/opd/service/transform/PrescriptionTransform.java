@@ -82,6 +82,7 @@ public class PrescriptionTransform {
       .deathAt(prescription.getDeathAt())
       .deathReason(prescription.getDeathReason())
       .policeCaseFlag(prescription.getPoliceCaseFlag())
+      .policeCaseId(prescription.getPoliceCaseId())
       .policeCaseNcId(prescription.getPoliceCaseNcId())
       .policeCaseReason(prescription.getPoliceCaseReason())
       .dischargeDoctorId(prescription.getDischargeDoctorId())

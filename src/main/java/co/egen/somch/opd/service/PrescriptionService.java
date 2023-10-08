@@ -210,6 +210,8 @@ public class PrescriptionService {
       t.setReason(prescriptionDto.getPoliceCaseReason());
       t.setPrescriptionId(prescriptionFromDb1.getId());
       t.setPrescriptionNcId(prescriptionFromDb1.getPrescriptionNcId());
+      t.setPatientId(prescriptionFromDb1.getPatientId());
+      t.setPatientRegId(prescriptionFromDb1.getPatientRegId());
       clinicalSupport.saveUpdatePoliceCase(t);
       //System.out.println("police case updated ");
     }else{
