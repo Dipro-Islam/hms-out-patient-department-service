@@ -5,6 +5,7 @@ import co.egen.somch.common.dto.opd_service.OpdLookupDetailDto;
 import co.egen.somch.opd.entity.OpdLookupDetail;
 import co.egen.somch.common.enums.opd_service.OpdLookupEnum;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -57,7 +58,7 @@ public class OpdLookupDetailTransformService {
         lookupDetailList.stream()
             .filter(e -> e.getOpdLookupEnumKey().equals(key))
             .map(e -> toOpdLookupDetailDto(e))
-            //.sorted(Comparator.comparing(OpdLookupDetailDto::getSerialNo))
+            .sorted(Comparator.comparing(OpdLookupDetailDto::getSerialNo,Comparator.nullsFirst(Comparator.naturalOrder())))
             .collect(Collectors.toList()));
 
     return lookupDetailByLookupEnumResponse;
