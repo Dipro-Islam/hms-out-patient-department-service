@@ -1,9 +1,9 @@
 eureka:
   client:
     serviceUrl:
-      defaultZone: http://shaiful:qa123@119.148.6.90:9011/eureka
+      defaultZone: http://shaiful:qa123@192.168.10.120:9011/eureka
   instance:
-    hostname: 119.148.6.90
+    hostname: 192.168.10.120
     instance-id: ${spring.application.name}:${server.port}
     prefer-ip-address: false
 
@@ -11,12 +11,12 @@ security:
   oauth2:
     resource:
       jwk:
-        key-set-uri: http://119.148.6.90:9009/api/v1/authentication/oauth2/jwk
+        key-set-uri: http://192.168.10.120:9009/api/v1/authentication/oauth2/jwk
 
 spring:
   cloud:
     config:
-      uri: http://119.148.6.90:9015
+      uri: http://192.168.10.120:9015
   datasource:
     hikari:
       connection-timeout: 60000
@@ -24,8 +24,8 @@ spring:
       maximum-pool-size: 100
       idle-timeout: 10000
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://119.148.6.90:5432/somch_opd_qa
-    # jdbc:postgresql://119.148.6.90:5432/somch_opd_qa?user=somch_qa_user&password=somch_qa_user
+    url: jdbc:postgresql://192.168.10.120:5432/somch_opd_qa
+    # jdbc:postgresql://192.168.10.120:5432/somch_opd_qa?user=somch_qa_user&password=somch_qa_user
     name: somch_opd_qa
     username: somch_qa_user
     password: somch_qa_user
@@ -53,7 +53,7 @@ spring:
       FAIL_ON_EMPTY_BEANS: false
 
   zipkin:
-    base-url: http://119.148.6.90:9071/
+    base-url: http://192.168.10.120:9071/
   sleuth:
     sampler:
       probability: 1.0
@@ -100,5 +100,5 @@ app:
     password: demowb4&n$6un28$
     token-url: https://engine.shurjopayment.com/api/get_token
     verify-url: https://engine.shurjopayment.com/api/verification
-    return-url: http://119.148.6.90:9030/module/buy-ticket/verify
-    cancel-url: http://119.148.6.90:9030/module/buy-ticket/cancel
+    return-url: http://192.168.10.120:9030/module/buy-ticket/verify
+    cancel-url: http://192.168.10.120:9030/module/buy-ticket/cancel
