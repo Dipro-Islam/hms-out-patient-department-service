@@ -262,7 +262,7 @@ public class TicketService {
     invoiceDto.setTotalAdjustmentAmount(BigDecimal.ZERO);
     invoiceDto.setTotalGivenAdjustment(BigDecimal.ZERO);
     invoiceDto.setLatestTotalAdjustmentRefund(BigDecimal.ZERO);
-    invoiceDto.setTotalCollectionAfterAdjustment(BigDecimal.ZERO);
+//    invoiceDto.setTotalCollectionAfterAdjustment(BigDecimal.ZERO);
     invoiceDto.setTotalCancelRefund(BigDecimal.ZERO);
     invoiceDto.setTotalReturnDiscount(BigDecimal.ZERO);
     invoiceDto.setTotalReturnAdjustment(BigDecimal.ZERO);
@@ -296,12 +296,12 @@ public class TicketService {
         .setAdjustmentPercent(0d)
         .setAdjustmentAmount(BigDecimal.ZERO)
         .setGivenAdjustment(BigDecimal.ZERO)
-        .setLatestAdjustmentRefund(BigDecimal.ZERO)
-        .setCollectionAfterAdjustment(BigDecimal.ZERO)
-        .setCancelRefund(BigDecimal.ZERO)
-        .setReturnDiscount(BigDecimal.ZERO)
+//        .setLatestAdjustmentRefund(BigDecimal.ZERO)
+//        .setCollectionAfterAdjustment(BigDecimal.ZERO)
+//        .setCancelRefund(BigDecimal.ZERO)
+//        .setReturnDiscount(BigDecimal.ZERO)
         .setReturnAdjustment(BigDecimal.ZERO)
-        .setCollectionAfterCancel(BigDecimal.ZERO)
+//        .setCollectionAfterCancel(BigDecimal.ZERO)
         .setInvoiceReferenceTypeKey(InvoiceReferenceType.TICKET)
         .setReferenceId(ticket.getId())
         .setReferenceNcId(ticket.getTicketNcId())
