@@ -3,6 +3,7 @@ package co.egen.somch.opd.service;
 import co.egen.somch.common.dto.clinical_service.PatientPoliceCaseDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.request_dto.PrescriptionSearchDto;
+import co.egen.somch.common.dto.registration_service.DepartmentSearchDto;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
@@ -12,6 +13,7 @@ import co.egen.somch.opd.controller.request_dto.PrescriptionWithTreatmentSearchD
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.proxy.clinical_service.support.ClinicalSupport;
 import co.egen.somch.opd.proxy.pharmacy_service.support.PharmacySupport;
+import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.PrescriptionRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionSortKey;
@@ -36,6 +38,7 @@ import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
@@ -74,6 +77,7 @@ public class PrescriptionService {
   private final CurrentEmployeeProvider currentEmployeeProvider;
   private final PharmacySupport pharmacySupport;
   private final ClinicalSupport clinicalSupport;
+  private final RegistrationSupport registrationSupport;
   private final PrescriptionTreatmentService prescriptionTreatmentService;
   private final PrescriptionFileUploadService prescriptionFileUploadService;
   private final PrescriptionTherapyService prescriptionTherapyService;
@@ -110,12 +114,19 @@ public class PrescriptionService {
       var admissionRequestDto = PrescriptionTransform.toAdmissionRequestDto(prescriptionSaved, prescriptionDto);
       clinicalSupport.saveAdmissionRequest(admissionRequestDto);
     }
+
     if (!StringUtils.isEmpty(prescriptionDto.getIpdTransferRequestDepartmentIdTo()) &&
       prescriptionSaved.getPrescriptionTypeKey().equals(PrescriptionType.IPD_GENERAL)) {
-      var transferRequestDto = PrescriptionTransform.toTransferRequestDto(prescriptionSaved, prescriptionDto);
+      var departmentIdList = new ArrayList<String>();
+      departmentIdList.add(prescriptionDto.getDepartmentId());
+      departmentIdList.add(prescriptionDto.getIpdTransferRequestDepartmentIdTo());
+      var departmentSearchDto = new DepartmentSearchDto().setDepartmentIdList(departmentIdList);
+      var departmentDtoList = registrationSupport.searchDepartment(departmentSearchDto).getContent();
+      var transferRequestDto = PrescriptionTransform.toTransferRequestDto(prescriptionSaved, prescriptionDto, departmentDtoList);
       var admissionRequestDtoFromClinical = clinicalSupport.saveTransferRequest(transferRequestDto);
       prescriptionSaved.setIpdTransferRequestId(admissionRequestDtoFromClinical.getId());
     }
+
     if (prescriptionSaved.getPrescriptionTypeKey().equals(PrescriptionType.IPD_DISCHARGE)) {
       var dischargeRequestDto = PrescriptionTransform.toDischargeRequestDto(prescriptionSaved, prescriptionDto);
       clinicalSupport.saveDischargeRequest(dischargeRequestDto);

@@ -1,9 +1,6 @@
 package co.egen.somch.opd.proxy.registration_service.support;
 
-import co.egen.somch.common.dto.registration_service.DepartmentDto;
-import co.egen.somch.common.dto.registration_service.EmployeeDto;
-import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
-import co.egen.somch.common.dto.registration_service.RoomDto;
+import co.egen.somch.common.dto.registration_service.*;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.ForbiddenException;
 import co.egen.somch.common.exception.NotFoundException;
@@ -70,5 +67,10 @@ public class RegistrationSupport {
     public EmployeeDto getEmployeeById(String id) {
         ApiResponse<EmployeeDto> apiRes = registrationAPI.getEmployeeById(id).getBody();
         return apiRes.getData();
+    }
+
+    public Page<DepartmentDto> searchDepartment(DepartmentSearchDto departmentSearchDto) {
+        ApiResponse<Page<DepartmentDto>> apiResponse = registrationAPI.searchDepartment(departmentSearchDto).getBody();
+        return apiResponse.getData();
     }
 }

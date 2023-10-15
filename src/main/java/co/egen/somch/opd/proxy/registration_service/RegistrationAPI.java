@@ -1,8 +1,6 @@
 package co.egen.somch.opd.proxy.registration_service;
 
-import co.egen.somch.common.dto.registration_service.EmployeeDto;
-import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
-import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
+import co.egen.somch.common.dto.registration_service.*;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.feign.FeignProxyConfig;
 import co.egen.somch.common.feign.OpdMicroServiceUsingFeignApi;
@@ -46,5 +44,8 @@ public interface  RegistrationAPI {
 
     @PostMapping(OpdMicroServiceUsingFeignApi.RegistrationAPISearchEmployee)
     ResponseEntity<ApiResponse<Page<EmployeeDto>>> searchEmployee(@RequestBody EmployeeSearchDto searchDto);
+
+    @PostMapping(OpdMicroServiceUsingFeignApi.RegistrationAPISearchDepartment)
+    ResponseEntity<ApiResponse<Page<DepartmentDto>>> searchDepartment(@RequestBody DepartmentSearchDto departmentSearchDto);
 
 }

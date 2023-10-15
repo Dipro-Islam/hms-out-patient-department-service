@@ -6,12 +6,17 @@ import co.egen.somch.common.dto.clinical_service.DischargeRequestDto;
 import co.egen.somch.common.dto.clinical_service.TransferRequestDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDto;
+import co.egen.somch.common.dto.registration_service.DepartmentDto;
+import co.egen.somch.common.enums.clinical_service.TransferRequestType;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Prescription;
 import org.springframework.beans.BeanUtils;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.opd.service.transform.AppointmentTransform.prepareAppointmentDto;
@@ -552,9 +557,8 @@ public class PrescriptionTransform {
       .setEnabled(true);
   }
 
-  public static TransferRequestDto toTransferRequestDto(Prescription prescription, PrescriptionDto prescriptionDto) {
-    return new TransferRequestDto()
-
+  public static TransferRequestDto toTransferRequestDto(Prescription prescription, PrescriptionDto prescriptionDto, List<DepartmentDto> departmentDtoList) {
+    var transferRequestDto = new TransferRequestDto()
       .setPatientName(prescriptionDto.getPatientName())
       .setPatientId(prescriptionDto.getPatientId())
       .setPatientRegId(prescriptionDto.getPatientRegId())
@@ -572,6 +576,55 @@ public class PrescriptionTransform {
       .setTransferRequestByName(prescription.getPrescribedByName())
       .setTransferRequestAt(prescription.getCreatedDate())
       .setEnabled(true);
+
+
+    Optional<DepartmentDto> fromDeptOp = departmentDtoList.stream().filter(dept -> dept.getId().equals(prescriptionDto.getDepartmentId())).findFirst();
+    Optional<DepartmentDto> toDeptOP = departmentDtoList.stream().filter(dept -> dept.getId().equals(prescriptionDto.getIpdTransferRequestDepartmentIdTo())).findFirst();
+
+    if (fromDeptOp.isPresent() && Objects.nonNull(fromDeptOp.get().getEmergency()) && fromDeptOp.get().getEmergency().equals(true)) {
+      if (toDeptOP.isPresent() && Objects.nonNull(toDeptOP.get().getIpd()) && toDeptOP.get().getIpd().equals(true)) {
+        transferRequestDto.setTransferRequestTypeKey(TransferRequestType.EMERGENCY_TO_IPD);
+        transferRequestDto.setTransferRequestTypeValue(TransferRequestType.EMERGENCY_TO_IPD.getValue());
+      } else if (toDeptOP.isPresent() && Objects.nonNull(toDeptOP.get().getGynecology()) && toDeptOP.get().getGynecology().equals(true)) {
+        transferRequestDto.setTransferRequestTypeKey(TransferRequestType.EMERGENCY_TO_LABOR_ROOM);
+        transferRequestDto.setTransferRequestTypeValue(TransferRequestType.EMERGENCY_TO_LABOR_ROOM.getValue());
+      } else {
+        throw new UserInformException("Requested from Emergency, but Transfer to Department is not matched");
+      }
+    } else if (fromDeptOp.isPresent() && Objects.nonNull(fromDeptOp.get().getIpd()) && fromDeptOp.get().getIpd().equals(true)) {
+      if (toDeptOP.isPresent() && Objects.nonNull(toDeptOP.get().getIpd()) && toDeptOP.get().getIpd().equals(true)) {
+        transferRequestDto.setTransferRequestTypeKey(TransferRequestType.IPD_TO_IPD);
+        transferRequestDto.setTransferRequestTypeValue(TransferRequestType.IPD_TO_IPD.getValue());
+      } else if (toDeptOP.isPresent() && Objects.nonNull(toDeptOP.get().getGynecology()) && toDeptOP.get().getGynecology().equals(true)) {
+        transferRequestDto.setTransferRequestTypeKey(TransferRequestType.IPD_TO_LABOR_ROOM);
+        transferRequestDto.setTransferRequestTypeValue(TransferRequestType.IPD_TO_LABOR_ROOM.getValue());
+      } else {
+        throw new UserInformException("Requested from IPD, but Transfer to Department is not matched");
+      }
+    } else if (fromDeptOp.isPresent() && Objects.nonNull(fromDeptOp.get().getIcu()) && fromDeptOp.get().getIcu().equals(true)) {
+      if (toDeptOP.isPresent() && Objects.nonNull(toDeptOP.get().getIpd()) && toDeptOP.get().getIpd().equals(true)) {
+        transferRequestDto.setTransferRequestTypeKey(TransferRequestType.ICU_TO_IPD);
+        transferRequestDto.setTransferRequestTypeValue(TransferRequestType.ICU_TO_IPD.getValue());
+      } else if (toDeptOP.isPresent() && Objects.nonNull(toDeptOP.get().getGynecology()) && toDeptOP.get().getGynecology().equals(true)) {
+        transferRequestDto.setTransferRequestTypeKey(TransferRequestType.ICU_TO_LABOR_ROOM);
+        transferRequestDto.setTransferRequestTypeValue(TransferRequestType.ICU_TO_LABOR_ROOM.getValue());
+      }else {
+        throw new UserInformException("Requested from ICU, but Transfer to Department is not matched");
+      }
+    } else if (fromDeptOp.isPresent() && Objects.nonNull(fromDeptOp.get().getGynecology()) && fromDeptOp.get().getGynecology().equals(true)) {
+      if (toDeptOP.isPresent() && Objects.nonNull(toDeptOP.get().getIpd()) && toDeptOP.get().getIpd().equals(true)) {
+        transferRequestDto.setTransferRequestTypeKey(TransferRequestType.LABOR_ROOM_TO_IPD);
+        transferRequestDto.setTransferRequestTypeValue(TransferRequestType.LABOR_ROOM_TO_IPD.getValue());
+      } else if (toDeptOP.isPresent() && Objects.nonNull(toDeptOP.get().getGynecology()) && toDeptOP.get().getGynecology().equals(true)) {
+        transferRequestDto.setTransferRequestTypeKey(TransferRequestType.LABOR_ROOM_TO_LABOR_ROOM);
+        transferRequestDto.setTransferRequestTypeValue(TransferRequestType.LABOR_ROOM_TO_LABOR_ROOM.getValue());
+      }else {
+        throw new UserInformException("Requested from Labor Room, but Transfer to Department is not matched");
+      }
+    }else {
+      throw new UserInformException("Requested from Department is not matched");
+    }
+    return transferRequestDto;
   }
 
   public static DischargeRequestDto toDischargeRequestDto(Prescription prescription, PrescriptionDto prescriptionDto) {

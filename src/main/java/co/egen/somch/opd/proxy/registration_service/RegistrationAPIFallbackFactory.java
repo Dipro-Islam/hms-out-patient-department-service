@@ -66,10 +66,13 @@ public class RegistrationAPIFallbackFactory implements FallbackFactory<Registrat
         return responseFactory.errorResponse("searchDepartmentRoomProjectionList of registration-service ERROR");
       }
 
-
       @Override
       public ResponseEntity<ApiResponse<Page<EmployeeDto>>> searchEmployee(EmployeeSearchDto searchDto) {
         return responseFactory.errorResponse("RegistrationAPIFallbackFactory:searchEmployee  ERROR");
+      }
+      @Override
+      public ResponseEntity<ApiResponse<Page<DepartmentDto>>> searchDepartment(DepartmentSearchDto departmentSearchDto) {
+        return responseFactory.errorResponse("RegistrationAPIFallbackFactory:searchDepartment  ERROR");
       }
     };
   }
