@@ -255,19 +255,11 @@ public class TicketService {
     invoiceDto.setTotalBill(ticketPrice);
     invoiceDto.setTotalGivenDiscount(BigDecimal.ZERO);
     invoiceDto.setNetCollection(ticketPrice);
-    invoiceDto.setLatestNetCollection(ticketPrice);
+    invoiceDto.setNetPayable(ticketPrice);
     invoiceDto.setTotalDiscountPercent(0d);
     invoiceDto.setTotalDiscountAmount(BigDecimal.ZERO);
     invoiceDto.setTotalAdjustmentPercent(0d);
     invoiceDto.setTotalAdjustmentAmount(BigDecimal.ZERO);
-    invoiceDto.setTotalGivenAdjustment(BigDecimal.ZERO);
-    invoiceDto.setLatestTotalAdjustmentRefund(BigDecimal.ZERO);
-//    invoiceDto.setTotalCollectionAfterAdjustment(BigDecimal.ZERO);
-    invoiceDto.setTotalCancelRefund(BigDecimal.ZERO);
-    invoiceDto.setTotalReturnDiscount(BigDecimal.ZERO);
-    invoiceDto.setTotalReturnAdjustment(BigDecimal.ZERO);
-    invoiceDto.setNetCollectionAfterCancel(BigDecimal.ZERO);
-    invoiceDto.setTotalCollectionAfterDiscount(BigDecimal.ZERO);
     invoiceDto.setPatientId(patientRegInfoDto.getId());
     invoiceDto.setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId());
     invoiceDto.setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
@@ -287,21 +279,13 @@ public class TicketService {
         .setDiscountAmount(BigDecimal.ZERO)
         .setGivenDiscount(BigDecimal.ZERO)
         .setCollection(ticketPrice)
-        .setLatestCollection(ticketPrice)
+        .setPayable(ticketPrice)
         .setItemQuantity(1.0)
         .setApprovedIndicator(true)
         .setCancelIndicator(false)
         .setDraftIndicator(false)
-        .setCollectionAfterDiscount(ticketPrice)
         .setAdjustmentPercent(0d)
         .setAdjustmentAmount(BigDecimal.ZERO)
-        .setGivenAdjustment(BigDecimal.ZERO)
-//        .setLatestAdjustmentRefund(BigDecimal.ZERO)
-//        .setCollectionAfterAdjustment(BigDecimal.ZERO)
-//        .setCancelRefund(BigDecimal.ZERO)
-//        .setReturnDiscount(BigDecimal.ZERO)
-        .setReturnAdjustment(BigDecimal.ZERO)
-//        .setCollectionAfterCancel(BigDecimal.ZERO)
         .setInvoiceReferenceTypeKey(InvoiceReferenceType.TICKET)
         .setReferenceId(ticket.getId())
         .setReferenceNcId(ticket.getTicketNcId())
