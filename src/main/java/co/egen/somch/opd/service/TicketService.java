@@ -279,7 +279,7 @@ public class TicketService {
         .setDiscountAmount(BigDecimal.ZERO)
         .setGivenDiscount(BigDecimal.ZERO)
         .setCollection(ticketPrice)
-        .setLatestCollection(ticketPrice)
+        .setPayable(ticketPrice)
         .setItemQuantity(1.0)
         .setApprovedIndicator(true)
         .setCancelIndicator(false)
