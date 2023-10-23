@@ -57,6 +57,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
+import javax.persistence.Column;
 import javax.persistence.EntityManager;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -121,6 +122,10 @@ public class TicketService {
       ticket.setDepartmentId(ticketDto.getDepartmentId());
       ticket.setDepartmentName(ticketDto.getDepartmentName());
       ticket.setTicketType(ticketDto.getTicketType());
+      ticket.setUserInputForChiefComplaint(ticketDto.getUserInputForChiefComplaint());
+      ticket.setOpdLookupDetailIdForChiefComplaint(ticketDto.getOpdLookupDetailIdForChiefComplaint());
+      ticket.setOpdLookupDetailNameForChiefComplaint(ticketDto.getOpdLookupDetailNameForChiefComplaint());
+      ticket.setOpdLookupDetailNcIdForChiefComplaint(ticketDto.getOpdLookupDetailNcIdForChiefComplaint());
       ticket.setPaidFlag(true);
       Ticket ticketFromDb = ticketRepository.save(ticket);
       ticketDto.setId(ticketFromDb.getId());
@@ -154,6 +159,10 @@ public class TicketService {
       ticket.setDepartmentId(ticketDto.getDepartmentId());
       ticket.setDepartmentName(ticketDto.getDepartmentName());
       ticket.setTicketType(ticketDto.getTicketType());
+      ticket.setUserInputForChiefComplaint(ticketDto.getUserInputForChiefComplaint());
+      ticket.setOpdLookupDetailIdForChiefComplaint(ticketDto.getOpdLookupDetailIdForChiefComplaint());
+      ticket.setOpdLookupDetailNameForChiefComplaint(ticketDto.getOpdLookupDetailNameForChiefComplaint());
+      ticket.setOpdLookupDetailNcIdForChiefComplaint(ticketDto.getOpdLookupDetailNcIdForChiefComplaint());
       ticket.setPaidFlag(true);
       ticket = ticketRepository.save(ticket);
       ticketDto.setId(ticket.getId());
