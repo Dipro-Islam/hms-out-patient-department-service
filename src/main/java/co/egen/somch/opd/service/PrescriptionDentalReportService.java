@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.request_dto.PrescriptionSearchDto;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
+import co.egen.somch.common.enums.opd_service.DiagnosisType;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
@@ -78,20 +79,6 @@ public class PrescriptionDentalReportService {
         params.put("prescriptionId", prescriptionDto.getPrescriptionNcId());
         params.put("visitDateTime", DateUtility.getStringFromDateTime(prescriptionDto.getPrescriptionDate(), "dd/MM/yyyy hh:mm a"));
 
-        // teeth 52
-//        List<OpdLookupEnum> lookupEnumKeyList = new ArrayList<>();
-//        lookupEnumKeyList.add(OpdLookupEnum.TOOTH);
-//        Page<OpdLookupDetailDto> opdLookupDetailDtoPage = opdLookupDetailService.getAllLookupDetail(OpdLookupDetailSearchDto.builder()
-//                .lookupEnumKeyList(lookupEnumKeyList)
-//                .build());
-//        List<String> teethNameList = opdLookupDetailDtoPage.stream().map(opdLookupDetailDto -> opdLookupDetailDto.getName()).collect(Collectors.toList());
-//        for(String teethName: teethNameList){
-//            params.put(teethName, false);
-//        }
-//        for(PrescriptionDentalTreatmentPlanDto dto: prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList()) {
-//            params.put(dto.getTeethName(), dto.getTreat().booleanValue());
-//        }
-
         params.put("teeth18", isTeethTreated(prescriptionDto, "18"));
         params.put("teeth17", isTeethTreated(prescriptionDto, "17"));
         params.put("teeth16", isTeethTreated(prescriptionDto, "16"));
@@ -161,6 +148,8 @@ public class PrescriptionDentalReportService {
         params.put("investigationRadiologyList", new JRBeanCollectionDataSource(putInvestigationRadiologyListValue(prescriptionDto)));
         params.put("investigationFindingsList", new JRBeanCollectionDataSource(putInvestigationFindingsListValue(prescriptionDto)));
         params.put("diagnosisList", new JRBeanCollectionDataSource(putDiagnosisListValue(prescriptionDto)));
+        params.put("provisionalDiagnosisList", new JRBeanCollectionDataSource(putDiagnosisListValue(prescriptionDto, DiagnosisType.PROVISIONAL)));
+        params.put("finalDiagnosisList", new JRBeanCollectionDataSource(putDiagnosisListValue(prescriptionDto, DiagnosisType.FINAL)));
         params.put("procedureList", new JRBeanCollectionDataSource(putProcedureListValue(prescriptionDto)));
         params.put("adviceList", new JRBeanCollectionDataSource(putAdviceListValue(prescriptionDto)));
         String disposal = putDisposalValue(prescriptionDto);

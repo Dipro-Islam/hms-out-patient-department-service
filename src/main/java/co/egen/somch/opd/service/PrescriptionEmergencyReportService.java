@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.request_dto.PrescriptionSearchDto;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
+import co.egen.somch.common.enums.opd_service.DiagnosisType;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.dto.report.PrescriptionReportDto;
 import co.egen.somch.opd.entity.Prescription;
@@ -116,6 +117,8 @@ public class PrescriptionEmergencyReportService {
             params.put("investigationRadiologyList", new JRBeanCollectionDataSource(putInvestigationRadiologyListValue(prescriptionDto)));
             params.put("investigationFindingsList", new JRBeanCollectionDataSource(putInvestigationFindingsListValue(prescriptionDto)));
             params.put("diagnosisList", new JRBeanCollectionDataSource(putDiagnosisListValue(prescriptionDto)));
+            params.put("provisionalDiagnosisList", new JRBeanCollectionDataSource(putDiagnosisListValue(prescriptionDto, DiagnosisType.PROVISIONAL)));
+            params.put("finalDiagnosisList", new JRBeanCollectionDataSource(putDiagnosisListValue(prescriptionDto, DiagnosisType.FINAL)));
             params.put("procedureList", new JRBeanCollectionDataSource(putProcedureListValue(prescriptionDto)));
             params.put("adviceList", new JRBeanCollectionDataSource(putAdviceListValue(prescriptionDto)));
             String disposal = putDisposalValue(prescriptionDto);

@@ -1,10 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.*;
-import co.egen.somch.common.enums.opd_service.HeightType;
-import co.egen.somch.common.enums.opd_service.InvestigationStatusEnum;
-import co.egen.somch.common.enums.opd_service.InvestigationTypeEnum;
-import co.egen.somch.common.enums.opd_service.MedicationType;
+import co.egen.somch.common.enums.opd_service.*;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.NumberConversionUtil;
 import co.egen.somch.opd.dto.prescription_report.PrescriptionDentalTreatmentPlanReportDto;
@@ -206,6 +203,21 @@ public class PrescriptionReportUtil {
                 })
                 .collect(Collectors.toList());
     }
+
+  public static List<PrescriptionLabelReportDto> putDiagnosisListValue(PrescriptionDto prescriptionDto, DiagnosisType diagnosisType) {
+    return prescriptionDto.getPrescriptionDiagnosisDtoList().stream()
+        .filter(itm-> itm.getDiagnosisType().equals(diagnosisType))
+        .map(prescriptionDiagnosisDto -> {
+          PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
+          if (Objects.nonNull(prescriptionDiagnosisDto.getUserInput())) {
+            prescriptionLabelReportDto.setText(prescriptionDiagnosisDto.getUserInput());
+          } else {
+            prescriptionLabelReportDto.setText(prescriptionDiagnosisDto.getOpdLookupDetailName());
+          }
+          return prescriptionLabelReportDto;
+        })
+        .collect(Collectors.toList());
+  }
 
     public static List<PrescriptionLabelReportDto> putProcedureListValue(PrescriptionDto prescriptionDto) {
         return prescriptionDto.getPrescriptionProcedureDtoList().stream()
