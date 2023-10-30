@@ -78,7 +78,6 @@ public class AppointmentController extends BadRequestHandler {
   // ###use_pagination
   @PostMapping("/search/currentEmployee")
   public ResponseEntity<ApiResponse<Page<AppointmentResponse>>> searchAppointmentByCurrentEmployee(@RequestBody AppointmentSearchDto searchDto) {
-    try {
       var departmentIdList = appointmentService.getAllDepartmentForLoginEmployee(
         Arrays.asList(ResourceWiseAccessEnum.CAN_MAKE_APPOINTMENT_IN_OPD)
       );
@@ -91,12 +90,8 @@ public class AppointmentController extends BadRequestHandler {
       } else {
         return responseFactory.getResponse(appointmentService.getAllAppointmentList(searchDto));
       }
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in getting appointments info {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
+
   // ###use_pagination
   @GetMapping("/appointmentRoomSummery/department")
   public ResponseEntity<ApiResponse<List<AppointmentRoomSummeryResponse>>> appointmentRoomSummery(

@@ -67,7 +67,10 @@ logging:
           descriptor:
             sql:
               BasicBinder: TRACE
-
+      springframework:
+        web:
+          filter:
+            CommonsRequestLoggingFilter: DEBUG
 
 
 management:
