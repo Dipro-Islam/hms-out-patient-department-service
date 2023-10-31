@@ -288,6 +288,62 @@ public class Prescription extends Auditable {
   @Column(name = "discharge_type_enum_value")
   private String dischargeTypeEnumValue;
 
+  //For OT Requisition
+  @Column(name = "ot_request_department_id_from")
+  private String otRequestDepartmentIdFrom;
+
+  @Column(name = "ot_request_department_name_from")
+  private String otRequestDepartmentNameFrom;
+
+  @Column(name = "ot_request_ward_id_from")
+  private String otRequestWardIdFrom;
+
+  @Column(name = "ot_request_ward_name_from")
+  private String otRequestWardNameFrom;
+
+  @Column(name = "ot_request_department_id_to")
+  private String otRequestDepartmentIdTo;
+
+  @Column(name = "ot_request_department_name_to")
+  private String otRequestDepartmentNameTo;
+
+  @Column(name = "ot_propose_date")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate otProposeDate;
+
+  @Column(name = "ot_id")   // clinicalLookup
+  private String otId;
+
+  @Column(name = "ot_name")
+  private String otName;
+
+  @Column(name = "on_behalf_of_doctor_id_for_ot_request")
+  private String onBehalfOfDoctorIdForOtRequest;
+
+  @Column(name = "on_behalf_of_doctor_name_for_ot_request")
+  private String onBehalfOfDoctorNameForOtRequest;
+
+  //For Diet Requisition
+  @Column(name = "meal_plan_id")   // cateringDietMealPlan
+  private String mealPlanId;
+
+  @Column(name = "meal_plan_name")
+  private String mealPlanName;
+
+  @Column(name = "catering_diet_id")
+  private String cateringDietId;
+
+  @Column(name = "catering_diet_name")
+  private String cateringDietName;
+
+  @Column(name = "catering_diet_number")
+  private String cateringDietNumber;
+
+  @Column(name = "remark_for_diet_request")
+  private String remarkForDietRequest;
+
+
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionVital> prescriptionVitalList;
 

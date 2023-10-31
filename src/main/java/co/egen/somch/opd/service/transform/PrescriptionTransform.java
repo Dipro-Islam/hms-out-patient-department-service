@@ -440,6 +440,25 @@ public class PrescriptionTransform {
       .admissionRequestWardName(prescriptionDto.getAdmissionRequestWardName())
       .lifeStyle(prescriptionDto.getLifeStyle())
       .dischargeNote(prescriptionDto.getDischargeNote())
+
+      .otRequestDepartmentIdFrom(prescriptionDto.getOtRequestDepartmentIdFrom())
+      .otRequestDepartmentNameFrom(prescriptionDto.getOtRequestDepartmentNameFrom())
+      .otRequestWardIdFrom(prescriptionDto.getOtRequestWardIdFrom())
+      .otRequestWardNameFrom(prescriptionDto.getOtRequestWardNameFrom())
+      .otRequestDepartmentIdTo(prescriptionDto.getOtRequestDepartmentIdTo())
+      .otRequestDepartmentNameTo(prescriptionDto.getOtRequestDepartmentNameTo())
+      .otProposeDate(prescriptionDto.getOtProposeDate())
+      .otId(prescriptionDto.getOtId())
+      .otName(prescriptionDto.getOtName())
+      .onBehalfOfDoctorIdForOtRequest(prescriptionDto.getOnBehalfOfDoctorIdForOtRequest())
+      .onBehalfOfDoctorNameForOtRequest(prescriptionDto.getOnBehalfOfDoctorNameForOtRequest())
+
+      .mealPlanId(prescriptionDto.getMealPlanId())
+      .mealPlanName(prescriptionDto.getMealPlanName())
+      .cateringDietId(prescriptionDto.getCateringDietId())
+      .cateringDietName(prescriptionDto.getCateringDietName())
+      .cateringDietNumber(prescriptionDto.getCateringDietNumber())
+      .remarkForDietRequest(prescriptionDto.getRemarkForDietRequest())
       .build();
   }
 
