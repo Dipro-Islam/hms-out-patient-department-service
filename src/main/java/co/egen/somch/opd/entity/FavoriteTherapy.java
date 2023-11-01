@@ -1,7 +1,5 @@
 package co.egen.somch.opd.entity;
 
-import co.egen.somch.common.enums.opd_service.MedicationType;
-import co.egen.somch.common.enums.pharmacy_service.PackTypeEnum;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
@@ -46,7 +44,6 @@ public class FavoriteTherapy extends Auditable {
   @Column(name = "duration_unit_name_for_therapy")
   private String durationUnitNameForTherapy;  //lookup
 
-
   @Column(name = "duration_for_session")
   private Double durationForSession;
 
@@ -58,7 +55,6 @@ public class FavoriteTherapy extends Auditable {
 
   @Column(name = "number_of_session")
   private Integer numberOfSession;
-
 
   @Column(name = "department_id")
   private String departmentId;

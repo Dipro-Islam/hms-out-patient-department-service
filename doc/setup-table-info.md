@@ -1,0 +1,44 @@
+ipd_referred_info
+opd_appointment
+opd_doctor_queue_display
+opd_doctor_room_inout_log
+
+opd_favorite   setup
+opd_favorite_investigation   setup
+opd_favorite_therapy   setup
+opd_favorite_treatment   setup
+opd_lookup_detail   setup
+
+opd_prescription
+opd_prescription_advice
+opd_prescription_allergy
+opd_prescription_chief_complaint
+opd_prescription_chronic_disease
+opd_prescription_dental_finding
+opd_prescription_dental_finding_detail
+opd_prescription_dental_treatment_plan
+opd_prescription_diagnosis
+opd_prescription_eye
+opd_prescription_file_upload
+opd_prescription_investigation
+opd_prescription_medical_history
+opd_prescription_past_history
+opd_prescription_procedure
+
+opd_prescription_template   setup
+opd_prescription_template_advice   setup
+opd_prescription_template_allergy   setup
+opd_prescription_template_chief_complaint   setup
+opd_prescription_template_chronic_disease   setup
+opd_prescription_template_diagnosis   setup
+opd_prescription_template_investigation   setup
+opd_prescription_template_past_history   setup
+opd_prescription_template_procedure   setup
+opd_prescription_template_therapy   setup
+opd_prescription_template_treatment   setup
+
+opd_prescription_therapy
+opd_prescription_treatment
+opd_prescription_vital
+opd_referred_appointment_info
+opd_ticket

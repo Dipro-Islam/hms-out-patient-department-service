@@ -47,7 +47,7 @@ public class PrescriptionTemplateAllergy extends Auditable {
   @Column(name = "allergy_severity_name")
   private String allergySeverityName; //lookup
 
-  @Column(name = "date_of_allergy")
+  @Column(name = "allergy_date")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate allergyDate;
