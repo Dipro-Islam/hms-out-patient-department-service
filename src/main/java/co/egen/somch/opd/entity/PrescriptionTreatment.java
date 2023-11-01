@@ -28,10 +28,10 @@ public class PrescriptionTreatment extends Auditable {
   @Enumerated(EnumType.STRING)
   private MedicationType medicationTypeKey;     //SINGLE_MEDICATION_SINGLE_DOSE   SINGLE_MEDICATION_MULTI_DOSE  MULTI_MEDICATION_SINGLE_DOSE
 
-  @Column(name = "multi_Medication_Ref_Id")
+  @Column(name = "multi_medication_ref_id")
   private String multiMedicationRefId;    // reference id for multi medication
 
-  @Column(name = "multi_Dose_Ref_Id")
+  @Column(name = "multi_dose_ref_id")
   private String multiDoseRefId;     // reference id for multi dose
 
   @ManyToOne(fetch = FetchType.LAZY)

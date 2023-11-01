@@ -38,7 +38,7 @@ public class PrescriptionTemplateInvestigation extends Auditable {
   @Column(name = "investigation_name")
   private String investigationName; //lis, ris
 
-  @Column(name = "investigation_status_enum_key", nullable = false)  // todo investigation_type  to investigation_status_enum_key
+  @Column(name = "investigation_status_enum_key", nullable = false)
   @Enumerated(EnumType.STRING)
   private InvestigationStatusEnum investigationStatusEnumKey;
 

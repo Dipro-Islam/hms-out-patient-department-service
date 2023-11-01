@@ -39,7 +39,6 @@ public class PrescriptionTemplateTherapy extends Auditable {
   @Column(name = "opd_lookup_detail_nc_id")
   private String opdLookupDetailNcId;
 
-
   @Column(name = "duration_for_therapy")
   private Double durationForTherapy;
 
@@ -48,7 +47,6 @@ public class PrescriptionTemplateTherapy extends Auditable {
 
   @Column(name = "duration_unit_name_for_therapy")
   private String durationUnitNameForTherapy;  //lookup
-
 
   @Column(name = "duration_for_session")
   private Double durationForSession;
