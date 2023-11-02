@@ -289,17 +289,6 @@ public class Prescription extends Auditable {
   private String dischargeTypeEnumValue;
 
   //For OT Requisition
-  @Column(name = "ot_request_department_id_from")
-  private String otRequestDepartmentIdFrom;
-
-  @Column(name = "ot_request_department_name_from")
-  private String otRequestDepartmentNameFrom;
-
-  @Column(name = "ot_request_ward_id_from")
-  private String otRequestWardIdFrom;
-
-  @Column(name = "ot_request_ward_name_from")
-  private String otRequestWardNameFrom;
 
   @Column(name = "ot_request_department_id_to")
   private String otRequestDepartmentIdTo;
@@ -342,6 +331,12 @@ public class Prescription extends Auditable {
 
   @Column(name = "remark_for_diet_request")
   private String remarkForDietRequest;
+
+  @Column(name = "on_behalf_of_doctor_id_for_diet_request")
+  private String onBehalfOfDoctorIdForDietRequest;
+
+  @Column(name = "on_behalf_of_doctor_name_for_diet_request")
+  private String onBehalfOfDoctorNameForDietRequest;
 
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)

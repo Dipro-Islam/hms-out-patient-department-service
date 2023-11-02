@@ -441,10 +441,6 @@ public class PrescriptionTransform {
       .lifeStyle(prescriptionDto.getLifeStyle())
       .dischargeNote(prescriptionDto.getDischargeNote())
 
-      .otRequestDepartmentIdFrom(prescriptionDto.getOtRequestDepartmentIdFrom())
-      .otRequestDepartmentNameFrom(prescriptionDto.getOtRequestDepartmentNameFrom())
-      .otRequestWardIdFrom(prescriptionDto.getOtRequestWardIdFrom())
-      .otRequestWardNameFrom(prescriptionDto.getOtRequestWardNameFrom())
       .otRequestDepartmentIdTo(prescriptionDto.getOtRequestDepartmentIdTo())
       .otRequestDepartmentNameTo(prescriptionDto.getOtRequestDepartmentNameTo())
       .otProposeDate(prescriptionDto.getOtProposeDate())
@@ -459,6 +455,8 @@ public class PrescriptionTransform {
       .cateringDietName(prescriptionDto.getCateringDietName())
       .cateringDietNumber(prescriptionDto.getCateringDietNumber())
       .remarkForDietRequest(prescriptionDto.getRemarkForDietRequest())
+      .onBehalfOfDoctorIdForDietRequest(prescriptionDto.getOnBehalfOfDoctorIdForDietRequest())
+      .onBehalfOfDoctorNameForDietRequest(prescriptionDto.getOnBehalfOfDoctorNameForDietRequest())
       .build();
   }
 
