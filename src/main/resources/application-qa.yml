@@ -103,5 +103,5 @@ app:
     password: demowb4&n$6un28$
     token-url: https://engine.shurjopayment.com/api/get_token
     verify-url: https://engine.shurjopayment.com/api/verification
-    return-url: http://192.168.10.120:9030/module/buy-ticket/verify
-    cancel-url: http://192.168.10.120:9030/module/buy-ticket/cancel
+    return-url: http://119.148.6.90:9030/module/buy-ticket/verify
+    cancel-url: http://119.148.6.90:9030/module/buy-ticket/cancel
