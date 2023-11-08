@@ -24,11 +24,11 @@ spring:
       maximum-pool-size: 100
       idle-timeout: 10000
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://192.168.10.80:5432/somch_opd_qa
-    # jdbc:postgresql://192.168.10.80:5432/somch_opd_qa?user=somch_qa_user&password=somch_qa_user
-    name: somch_opd_qa
-    username: somch_qa_user
-    password: somch_qa_user
+    url: jdbc:postgresql://192.168.10.80:5432/somch_opd_demo
+    # jdbc:postgresql://192.168.10.80:5432/somch_opd_demo?user=somch_demo_user&password=somch_demo_user
+    name: somch_opd_demo
+    username: somch_demo_user
+    password: somch_demo_user
   jpa:
     hibernate:
       naming:
@@ -104,5 +104,5 @@ app:
     password: demowb4&n$6un28$
     token-url: https://engine.shurjopayment.com/api/get_token
     verify-url: https://engine.shurjopayment.com/api/verification
-    return-url: http://192.168.10.80:9030/module/buy-ticket/verify
-    cancel-url: http://192.168.10.80:9030/module/buy-ticket/cancel
+    return-url: http://116.68.206.157:9030/module/buy-ticket/verify
+    cancel-url: http://116.68.206.157:9030/module/buy-ticket/cancel
