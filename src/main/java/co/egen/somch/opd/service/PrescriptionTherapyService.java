@@ -2,6 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionTherapyDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionTreatmentDto;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTherapySearchDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.PrescriptionTherapyRepository;
@@ -32,12 +33,16 @@ public class PrescriptionTherapyService {
   private final PrescriptionTherapyRepository prescriptionTherapyRepository;
   private final EntityManager entityManager;
 
-  public void saveOrUpdatePrescriptionTherapy(Prescription prescription, List<PrescriptionTherapyDto> prescriptionTherapyDtoList) {
-    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionTherapyDtoList)) {
-      List<PrescriptionTherapy> prescriptionTherapyList = prescriptionTherapyDtoList.stream()
-        .map(prescriptionTherapyDto -> PrescriptionTherapyTransform.toPrescriptionTherapy(prescription, prescriptionTherapyDto))
-        .collect(Collectors.toList());
-      prescriptionTherapyRepository.saveAll(prescriptionTherapyList);
+  public List<PrescriptionTherapy> savePrescriptionTherapy(List<PrescriptionTherapy> prescriptionTherapyList) {
+    prescriptionTherapyList.forEach(e -> {
+      if (Objects.isNull(e.getPrescription()) || Objects.isNull(e.getPrescription().getId())) {
+        throw new UserInformException("Prescription id is not present in Prescription Therapy");
+      }
+    });
+    if (!CollectionUtils.isEmpty(prescriptionTherapyList)) {
+      return prescriptionTherapyRepository.saveAll(prescriptionTherapyList);
+    } else {
+      throw new UserInformException("Prescription Therapy List is empty");
     }
   }
 
@@ -76,7 +81,7 @@ public class PrescriptionTherapyService {
       .where(predicate)
       .fetch();
 
-    if(CollectionUtils.isEmpty(prescriptionTherapyList)){
+    if (CollectionUtils.isEmpty(prescriptionTherapyList)) {
       return Collections.EMPTY_LIST;
     }
     return prescriptionTherapyList.stream()

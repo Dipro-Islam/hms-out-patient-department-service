@@ -2,6 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionProcedureDto;
 import co.egen.somch.common.enums.opd_service.OpdLookupEnum;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.controller.request_dto.PrescriptionProcedureSearchDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionProcedure;
@@ -41,25 +42,16 @@ public class PrescriptionProcedureService {
   private final ClinicalSupport clinicalSupport;
 
   @Transactional
-  public void savePrescriptionProcedure(Prescription prescription, List<PrescriptionProcedureDto> prescriptionProcedureDtoList) {
-    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionProcedureDtoList)) {
-      var prescriptionProcedureListFromDb = prescriptionProcedureRepository.saveAll(mapPrescriptionProcedureList(prescription, prescriptionProcedureDtoList));
-
-      List<PrescriptionProcedureDto> prescriptionProcedureDtoListForMinorOT = new ArrayList<>();
-      List<PrescriptionProcedureDto> prescriptionProcedureDtoListForOtherService = new ArrayList<>();
-      for (PrescriptionProcedure prescriptionProcedure : prescriptionProcedureListFromDb) {
-        if (prescriptionProcedure.getOpdLookupEnumKey().equals(OpdLookupEnum.PROCEDURE) && prescriptionProcedure.getEnabled().equals(true)) {
-          prescriptionProcedureDtoListForOtherService.add(mapPrescriptionProcedureDto(prescriptionProcedure));
-        } else if (prescriptionProcedure.getOpdLookupEnumKey().equals(OpdLookupEnum.MINOR_OT) && prescriptionProcedure.getEnabled().equals(true)) {
-          prescriptionProcedureDtoListForMinorOT.add(mapPrescriptionProcedureDto(prescriptionProcedure));
-        }
+  public List<PrescriptionProcedure> savePrescriptionProcedure(List<PrescriptionProcedure> prescriptionProcedureList) {
+    prescriptionProcedureList.forEach(e -> {
+      if (Objects.isNull(e.getPrescription()) || Objects.isNull(e.getPrescription().getId())) {
+        throw new UserInformException("Prescription id is not present in Prescription Procedure");
       }
-      if (!CollectionUtils.isEmpty(prescriptionProcedureDtoListForMinorOT)) {
-        clinicalSupport.saveMinorOtRequestList(prescriptionProcedureDtoListForMinorOT);
-      }
-      if (!CollectionUtils.isEmpty(prescriptionProcedureDtoListForOtherService)) {
-        clinicalSupport.saveOtherServiceRequestList(prescriptionProcedureDtoListForOtherService);
-      }
+    });
+    if (!CollectionUtils.isEmpty(prescriptionProcedureList)) {
+      return prescriptionProcedureRepository.saveAll(prescriptionProcedureList);
+    } else {
+      throw new UserInformException("Prescription Procedure List is empty");
     }
   }
 
@@ -133,12 +125,12 @@ public class PrescriptionProcedureService {
           prescriptionProcedureDtoListForMinorOT.add(mapPrescriptionProcedureDto(prescriptionProcedure));
         }
       }
-      if (!CollectionUtils.isEmpty(prescriptionProcedureDtoListForMinorOT)) {
+/*      if (!CollectionUtils.isEmpty(prescriptionProcedureDtoListForMinorOT)) {
         clinicalSupport.updateMinorOtRequestList(prescriptionProcedureDtoListForMinorOT);
       }
       if (!CollectionUtils.isEmpty(prescriptionProcedureDtoListForOtherService)) {
         clinicalSupport.updateOtherServiceRequestList(prescriptionProcedureDtoListForOtherService);
-      }
+      }*/
     }
   }
 }

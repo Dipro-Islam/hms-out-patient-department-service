@@ -16,7 +16,7 @@ public interface PharmacyApi {
 
   @PostMapping(OpdMicroServiceUsingFeignApi.PharmacyAPISavesWithMedicineDeliveryDto)
   ResponseEntity<ApiResponse<MedicineDeliveryDto>> saveMedicineDelivery(
-    @RequestBody MedicineDeliveryDto medicineDeliveryDto);
+    @RequestBody MedicineDeliveryDto medicineDeliveryWithDetailDto);
 
   @PostMapping(OpdMicroServiceUsingFeignApi.PharmacyAPIUpdateWithMedicineDeliveryDto)
   ResponseEntity<ApiResponse<MedicineDeliveryDto>> updateMedicineDelivery(

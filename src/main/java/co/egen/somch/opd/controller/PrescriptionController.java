@@ -31,7 +31,7 @@ public class PrescriptionController extends BadRequestHandler {
   public ResponseEntity<ApiResponse<PrescriptionDto>> save(
     @Valid @RequestBody PrescriptionDto prescriptionDto) {
     return responseFactory.saveResponse("prescription save success",
-      prescriptionService.savePrescription(prescriptionDto));
+      prescriptionService.savePrescriptionMain(prescriptionDto));
   }
 
   @PutMapping("/update")

@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionAdviceDto;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.controller.request_dto.PrescriptionAdviceSearchDto;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionAdvice;
@@ -36,19 +37,26 @@ public class PrescriptionAdviceService {
   private final PrescriptionAdviceRepository prescriptionAdviceRepository;
   private final EntityManager entityManager;
 
-  public void savePrescriptionAdvice(Prescription prescription, List<PrescriptionAdviceDto> prescriptionAdviceDtoList){
-      if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionAdviceDtoList)) {
-          prescriptionAdviceRepository.saveAll(mapPrescriptionAdviceList(prescription, prescriptionAdviceDtoList));
+  public List<PrescriptionAdvice> savePrescriptionAdvice(List<PrescriptionAdvice> prescriptionAdviceList) {
+    prescriptionAdviceList.forEach(e -> {
+      if (Objects.isNull(e.getPrescription()) || Objects.isNull(e.getPrescription().getId())) {
+        throw new UserInformException("Prescription id is not present in Prescription Advice");
       }
+    });
+    if (!CollectionUtils.isEmpty(prescriptionAdviceList)) {
+      return prescriptionAdviceRepository.saveAll(prescriptionAdviceList);
+    } else {
+      throw new UserInformException("Prescription Advice List is empty");
+    }
   }
 
   public List<PrescriptionAdviceDto> prescriptionAdviceDtoListByPrescriptionId(String prescriptionId) {
     final QPrescriptionAdvice pad = QPrescriptionAdvice.prescriptionAdvice;
     final JPAQuery<PrescriptionAdvice> adviceQuery = new JPAQuery<>(entityManager);
     var prescriptionAdviceList = adviceQuery.from(pad)
-        .where(pad.enabled.eq(true)
-            .and(pad.prescriptionId.eq(prescriptionId)))
-        .fetch();
+      .where(pad.enabled.eq(true)
+        .and(pad.prescriptionId.eq(prescriptionId)))
+      .fetch();
 
     if (!CollectionUtils.isEmpty(prescriptionAdviceList)) {
       return mapPrescriptionAdviceDtoList(prescriptionAdviceList);
@@ -63,13 +71,13 @@ public class PrescriptionAdviceService {
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionAdvice> query = new JPAQuery<>(entityManager);
     var prescriptionAdviceList = query.from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-        .fetch();
+      .leftJoin(pad.prescription, p)
+      .where(predicate)
+      .fetch();
 
     List<PrescriptionAdviceDto> resultList = prescriptionAdviceList.stream()
-        .map(prescriptionAdvice -> mapPrescriptionAdviceDto(prescriptionAdvice))
-        .collect(Collectors.toList());
+      .map(prescriptionAdvice -> mapPrescriptionAdviceDto(prescriptionAdvice))
+      .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
   }
@@ -83,15 +91,15 @@ public class PrescriptionAdviceService {
     final JPAQuery<PrescriptionAdvice> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionAdvice.class));
     var prescriptionAdviceList = querydsl.applySorting(pageable.getSort(), query).from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-            .limit(pageable.getPageSize())
-            .offset(pageable.getOffset())
-        .fetch();
+      .leftJoin(pad.prescription, p)
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset())
+      .fetch();
 
     List<PrescriptionAdviceDto> resultList = prescriptionAdviceList.stream()
-        .map(prescriptionAdvice -> mapPrescriptionAdviceDto(prescriptionAdvice))
-        .collect(Collectors.toList());
+      .map(prescriptionAdvice -> mapPrescriptionAdviceDto(prescriptionAdvice))
+      .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
@@ -99,8 +107,8 @@ public class PrescriptionAdviceService {
   public void updatePrescriptionAdviceByPrescriptionId(Prescription prescription, List<PrescriptionAdviceDto> requestedPrescriptionAdviceDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionAdviceDtoList)) {
       List<PrescriptionAdvice> requestedPrescriptionAdviceList = requestedPrescriptionAdviceDtoList.stream()
-              .map(prescriptionAdviceDto -> mapPrescriptionAdvice(prescription, prescriptionAdviceDto))
-              .collect(Collectors.toList());
+        .map(prescriptionAdviceDto -> mapPrescriptionAdvice(prescription, prescriptionAdviceDto))
+        .collect(Collectors.toList());
       prescriptionAdviceRepository.saveAll(requestedPrescriptionAdviceList);
     }
   }

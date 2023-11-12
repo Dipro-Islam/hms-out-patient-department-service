@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionPastHistoryDto;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.controller.request_dto.PrescriptionAllergySearchDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionAllergyDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
@@ -37,9 +38,16 @@ public class PrescriptionAllergyService {
   private final PrescriptionAllergyRepository prescriptionAllergyRepository;
   private final EntityManager entityManager;
 
-  public void savePrescriptionAllergy(Prescription prescription, List<PrescriptionAllergyDto> prescriptionAllergyDtoList){
-    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionAllergyDtoList)) {
-      prescriptionAllergyRepository.saveAll(mapPrescriptionAllergyList(prescription, prescriptionAllergyDtoList));
+  public List<PrescriptionAllergy> savePrescriptionAllergy(List<PrescriptionAllergy> prescriptionAllergyList) {
+    prescriptionAllergyList.forEach(e -> {
+      if (Objects.isNull(e.getPrescription()) || Objects.isNull(e.getPrescription().getId())) {
+        throw new UserInformException("Prescription id is not present in Prescription Allergy");
+      }
+    });
+    if (!CollectionUtils.isEmpty(prescriptionAllergyList)) {
+      return prescriptionAllergyRepository.saveAll(prescriptionAllergyList);
+    } else {
+      throw new UserInformException("Prescription Allergy List is empty");
     }
   }
 
@@ -47,9 +55,9 @@ public class PrescriptionAllergyService {
     final QPrescriptionAllergy pal = QPrescriptionAllergy.prescriptionAllergy;
     final JPAQuery<PrescriptionAllergy> allergyQuery = new JPAQuery<>(entityManager);
     var prescriptionAllergyList = allergyQuery.from(pal)
-        .where(pal.enabled.eq(true)
-            .and(pal.prescriptionId.eq(prescriptionId)))
-        .fetch();
+      .where(pal.enabled.eq(true)
+        .and(pal.prescriptionId.eq(prescriptionId)))
+      .fetch();
 
     if (!CollectionUtils.isEmpty(prescriptionAllergyList)) {
       return mapPrescriptionAllergyDtoList(prescriptionAllergyList);
@@ -64,13 +72,13 @@ public class PrescriptionAllergyService {
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionAllergy> query = new JPAQuery<>(entityManager);
     var prescriptionAllergyList = query.from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-        .fetch();
+      .leftJoin(pad.prescription, p)
+      .where(predicate)
+      .fetch();
 
     List<PrescriptionAllergyDto> resultList = prescriptionAllergyList.stream()
-        .map(prescriptionAllergy -> mapPrescriptionAllergyDto(prescriptionAllergy))
-        .collect(Collectors.toList());
+      .map(prescriptionAllergy -> mapPrescriptionAllergyDto(prescriptionAllergy))
+      .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
   }
@@ -84,15 +92,15 @@ public class PrescriptionAllergyService {
     final JPAQuery<PrescriptionAllergy> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionAllergy.class));
     var prescriptionAllergyList = querydsl.applySorting(pageable.getSort(), query).from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-            .limit(pageable.getPageSize())
-            .offset(pageable.getOffset())
-        .fetch();
+      .leftJoin(pad.prescription, p)
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset())
+      .fetch();
 
     List<PrescriptionAllergyDto> resultList = prescriptionAllergyList.stream()
-        .map(prescriptionAllergy -> mapPrescriptionAllergyDto(prescriptionAllergy))
-        .collect(Collectors.toList());
+      .map(prescriptionAllergy -> mapPrescriptionAllergyDto(prescriptionAllergy))
+      .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
@@ -100,8 +108,8 @@ public class PrescriptionAllergyService {
   public void updatePrescriptionAllergyByPrescriptionId(Prescription prescription, List<PrescriptionAllergyDto> requestedPrescriptionAllergyDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionAllergyDtoList)) {
       List<PrescriptionAllergy> requestedPrescriptionAllergyList = requestedPrescriptionAllergyDtoList.stream()
-              .map(prescriptionAllergyDto -> mapPrescriptionAllergy(prescription, prescriptionAllergyDto))
-              .collect(Collectors.toList());
+        .map(prescriptionAllergyDto -> mapPrescriptionAllergy(prescription, prescriptionAllergyDto))
+        .collect(Collectors.toList());
       prescriptionAllergyRepository.saveAll(requestedPrescriptionAllergyList);
     }
   }

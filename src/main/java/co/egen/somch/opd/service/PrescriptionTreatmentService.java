@@ -3,6 +3,7 @@ package co.egen.somch.opd.service;
 import co.egen.somch.common.dto.opd_service.PrescriptionTreatmentDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
+import co.egen.somch.common.utill.TransformUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTreatmentSearchDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.PrescriptionTreatmentRepository;
@@ -35,23 +36,23 @@ public class PrescriptionTreatmentService {
   private final PrescriptionTreatmentRepository prescriptionTreatmentRepository;
   private final CurrentEmployeeProvider currentEmployeeProvider;
 
-  public void savePrescriptionTreatment(Prescription prescription, List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList) {
-    for (PrescriptionTreatmentDto prescriptionTreatmentDto : prescriptionTreatmentDtoList) {
-      if(Objects.isNull(prescriptionTreatmentDto.getTotalMedicine())){
+  public List<PrescriptionTreatment>  savePrescriptionTreatment(List<PrescriptionTreatment> prescriptionTreatmentList) {
+    prescriptionTreatmentList.forEach(ptd->{
+      if(Objects.isNull(ptd.getPrescription()) || Objects.isNull(ptd.getPrescription().getId())){
+        throw new UserInformException("No prescription id in prescription treatment");
+      }
+    });
+    for (PrescriptionTreatment prescriptionTreatment : prescriptionTreatmentList) {
+      if(Objects.isNull(prescriptionTreatment.getTotalMedicine())){
         throw new UserInformException("Total medicine quantity can not be null");
       }
-      prescriptionTreatmentDto.setGivenTotalMedicine(0.0);
-      prescriptionTreatmentDto.setReplaceMedicineId(null);
-      prescriptionTreatmentDto.setReplaceMedicineName(null);
-      prescriptionTreatmentDto.setGivenTotalMedicineForReplace(0.0);
-            /*if (prescriptionTreatmentDto.getMedicationTypeKey().equals(SINGLE_MEDICATION_SINGLE_DOSE)) {
-            } else if (prescriptionTreatmentDtoList.equals(MULTI_MEDICATION_SINGLE_DOSE)) {
-            } else if (prescriptionTreatmentDtoList.equals(SINGLE_MEDICATION_MULTI_DOSE)) {
-            }*/
+      prescriptionTreatment.setGivenTotalMedicine(0.0);
+      prescriptionTreatment.setReplaceMedicineId(null);
+      prescriptionTreatment.setReplaceMedicineName(null);
+      prescriptionTreatment.setGivenTotalMedicineForReplace(0.0);
     }
-    var prescriptionTreatmentList = PrescriptionTreatmentTransform
-      .toPrescriptionTreatmentList(prescription, prescriptionTreatmentDtoList);
-    prescriptionTreatmentRepository.saveAll(prescriptionTreatmentList);
+
+    return prescriptionTreatmentRepository.saveAll(prescriptionTreatmentList);
   }
 
   public Page<PrescriptionTreatmentDto> search(PrescriptionTreatmentSearchDto prescriptionTreatmentSearchDto) {

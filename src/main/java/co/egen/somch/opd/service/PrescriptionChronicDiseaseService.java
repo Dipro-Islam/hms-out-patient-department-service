@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionChronicDiseaseDto;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.controller.request_dto.PrescriptionChronicDiseaseSearchDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.PrescriptionChronicDiseaseRepository;
@@ -34,9 +35,16 @@ public class PrescriptionChronicDiseaseService {
   private final PrescriptionChronicDiseaseRepository prescriptionChronicDiseaseRepository;
   private final EntityManager entityManager;
 
-  public void savePrescriptionChronicDisease(Prescription prescription, List<PrescriptionChronicDiseaseDto> prescriptionChronicDiseaseDtoList){
-    if (!CollectionUtils.isEmpty(prescriptionChronicDiseaseDtoList)) {
-      prescriptionChronicDiseaseRepository.saveAll(mapPrescriptionChronicDiseaseList(prescription, prescriptionChronicDiseaseDtoList));
+  public List<PrescriptionChronicDisease> savePrescriptionChronicDisease(List<PrescriptionChronicDisease> prescriptionChronicDiseaseList) {
+    prescriptionChronicDiseaseList.forEach(e -> {
+      if (Objects.isNull(e.getPrescription()) || Objects.isNull(e.getPrescription().getId())) {
+        throw new UserInformException("Prescription id is not present in Prescription Chronic Disease");
+      }
+    });
+    if (!CollectionUtils.isEmpty(prescriptionChronicDiseaseList)) {
+      return prescriptionChronicDiseaseRepository.saveAll(prescriptionChronicDiseaseList);
+    } else {
+      throw new UserInformException("Prescription Chronic Disease List is empty");
     }
   }
 
@@ -44,9 +52,9 @@ public class PrescriptionChronicDiseaseService {
     final QPrescriptionChronicDisease pchr = QPrescriptionChronicDisease.prescriptionChronicDisease;
     final JPAQuery<PrescriptionChronicDisease> chronicQuery = new JPAQuery<>(entityManager);
     var prescriptionChronicDiseaseList = chronicQuery.from(pchr)
-        .where(pchr.enabled.eq(true)
-            .and(pchr.prescriptionId.eq(prescriptionId)))
-        .fetch();
+      .where(pchr.enabled.eq(true)
+        .and(pchr.prescriptionId.eq(prescriptionId)))
+      .fetch();
 
     if (!CollectionUtils.isEmpty(prescriptionChronicDiseaseList)) {
       return mapPrescriptionChronicDiseaseDtoList(prescriptionChronicDiseaseList);
@@ -61,13 +69,13 @@ public class PrescriptionChronicDiseaseService {
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionChronicDisease> query = new JPAQuery<>(entityManager);
     var prescriptionChronicDiseaseList = query.from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-        .fetch();
+      .leftJoin(pad.prescription, p)
+      .where(predicate)
+      .fetch();
 
     List<PrescriptionChronicDiseaseDto> resultList = prescriptionChronicDiseaseList.stream()
-        .map(prescriptionChronicDisease -> mapPrescriptionChronicDiseaseDto(prescriptionChronicDisease))
-        .collect(Collectors.toList());
+      .map(prescriptionChronicDisease -> mapPrescriptionChronicDiseaseDto(prescriptionChronicDisease))
+      .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
   }
@@ -81,15 +89,15 @@ public class PrescriptionChronicDiseaseService {
     final JPAQuery<PrescriptionChronicDisease> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionChronicDisease.class));
     var prescriptionChronicDiseaseList = querydsl.applySorting(pageable.getSort(), query).from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-            .limit(pageable.getPageSize())
-            .offset(pageable.getOffset())
-        .fetch();
+      .leftJoin(pad.prescription, p)
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset())
+      .fetch();
 
     List<PrescriptionChronicDiseaseDto> resultList = prescriptionChronicDiseaseList.stream()
-        .map(prescriptionChronicDisease -> mapPrescriptionChronicDiseaseDto(prescriptionChronicDisease))
-        .collect(Collectors.toList());
+      .map(prescriptionChronicDisease -> mapPrescriptionChronicDiseaseDto(prescriptionChronicDisease))
+      .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
@@ -97,8 +105,8 @@ public class PrescriptionChronicDiseaseService {
   public void updatePrescriptionChronicDiseaseByPrescriptionId(Prescription prescription, List<PrescriptionChronicDiseaseDto> requestedPrescriptionChronicDiseaseDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionChronicDiseaseDtoList)) {
       List<PrescriptionChronicDisease> requestedPrescriptionChronicDiseaseList = requestedPrescriptionChronicDiseaseDtoList.stream()
-              .map(prescriptionChronicDiseaseDto -> mapPrescriptionChronicDisease(prescription, prescriptionChronicDiseaseDto))
-              .collect(Collectors.toList());
+        .map(prescriptionChronicDiseaseDto -> mapPrescriptionChronicDisease(prescription, prescriptionChronicDiseaseDto))
+        .collect(Collectors.toList());
       prescriptionChronicDiseaseRepository.saveAll(requestedPrescriptionChronicDiseaseList);
     }
   }

@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionFileUploadDto;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.PrescriptionFileUpload;
 import co.egen.somch.opd.entity.QPrescriptionFileUpload;
@@ -23,12 +24,16 @@ public class PrescriptionFileUploadService {
   private final PrescriptionFileUploadRepository prescriptionFileUploadRepository;
   private final EntityManager entityManager;
 
-  public void saveFileUpload(Prescription prescription, List<PrescriptionFileUploadDto> prescriptionFileUploadDtoList) {
-    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionFileUploadDtoList)) {
-      var prescriptionFileUploadList = prescriptionFileUploadDtoList.stream()
-        .map(prescriptionFileUploadDto -> mapPrescriptionFileUpload(prescription, prescriptionFileUploadDto))
-        .collect(Collectors.toList());
-      prescriptionFileUploadRepository.saveAll(prescriptionFileUploadList);
+  public List<PrescriptionFileUpload> saveFileUpload(List<PrescriptionFileUpload> prescriptionFileUploadList) {
+    prescriptionFileUploadList.forEach(e -> {
+      if (Objects.isNull(e.getPrescription()) || Objects.isNull(e.getPrescription().getId())) {
+        throw new UserInformException("Prescription id is not present in Prescription File upload");
+      }
+    });
+    if (!CollectionUtils.isEmpty(prescriptionFileUploadList)) {
+      return prescriptionFileUploadRepository.saveAll(prescriptionFileUploadList);
+    } else {
+      throw new UserInformException("Prescription File Upload List is empty");
     }
   }
 

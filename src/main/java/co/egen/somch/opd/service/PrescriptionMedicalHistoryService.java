@@ -2,6 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionChiefComplaintDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionMedicalHistoryDto;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.controller.request_dto.PrescriptionChiefComplaintSearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionMedicalHistorySearchDto;
 import co.egen.somch.opd.entity.*;
@@ -35,9 +36,16 @@ public class PrescriptionMedicalHistoryService {
   private final PrescriptionMedicalHistoryRepository prescriptionMedicalHistoryRepository;
   private final EntityManager entityManager;
 
-  public void savePrescriptionMedicalHistory(Prescription prescription, List<PrescriptionMedicalHistoryDto> prescriptionMedicalHistoryDtoList){
-    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionMedicalHistoryDtoList)) {
-      prescriptionMedicalHistoryRepository.saveAll(mapPrescriptionMedicalHistoryList(prescription, prescriptionMedicalHistoryDtoList));
+  public List<PrescriptionMedicalHistory> savePrescriptionMedicalHistory(List<PrescriptionMedicalHistory> prescriptionMedicalHistoryList) {
+    prescriptionMedicalHistoryList.forEach(e -> {
+      if (Objects.isNull(e.getPrescription()) || Objects.isNull(e.getPrescription().getId())) {
+        throw new UserInformException("Prescription id is not present in Prescription chief complaint");
+      }
+    });
+    if (!CollectionUtils.isEmpty(prescriptionMedicalHistoryList)) {
+      return prescriptionMedicalHistoryRepository.saveAll(prescriptionMedicalHistoryList);
+    } else {
+      throw new UserInformException("Prescription Medical History List is empty");
     }
   }
 
@@ -45,12 +53,12 @@ public class PrescriptionMedicalHistoryService {
     final QPrescriptionMedicalHistory qPrescriptionMedicalHistory = QPrescriptionMedicalHistory.prescriptionMedicalHistory;
     final JPAQuery<PrescriptionMedicalHistory> medicalHistoryQuery = new JPAQuery<>(entityManager);
     var prescriptionMedicalHistoryList = medicalHistoryQuery.from(qPrescriptionMedicalHistory)
-        .where(qPrescriptionMedicalHistory.enabled.eq(true)
-            .and(qPrescriptionMedicalHistory.prescriptionId.eq(prescriptionId)))
-        .fetch();
+      .where(qPrescriptionMedicalHistory.enabled.eq(true)
+        .and(qPrescriptionMedicalHistory.prescriptionId.eq(prescriptionId)))
+      .fetch();
 
     if (!CollectionUtils.isEmpty(prescriptionMedicalHistoryList)) {
-      return mapPrescriptionMedicalHistoryDtoList(new Prescription(),prescriptionMedicalHistoryList);
+      return mapPrescriptionMedicalHistoryDtoList(new Prescription(), prescriptionMedicalHistoryList);
     }
     return Collections.EMPTY_LIST;
   }
@@ -62,13 +70,13 @@ public class PrescriptionMedicalHistoryService {
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionMedicalHistory> query = new JPAQuery<>(entityManager);
     var prescriptionMedicalHistoryList = query.from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-        .fetch();
+      .leftJoin(pad.prescription, p)
+      .where(predicate)
+      .fetch();
 
     List<PrescriptionMedicalHistoryDto> resultList = prescriptionMedicalHistoryList.stream()
-        .map(prescriptionMedicalHistory -> mapPrescriptionMedicalHistoryDto(new Prescription(),prescriptionMedicalHistory))
-        .collect(Collectors.toList());
+      .map(prescriptionMedicalHistory -> mapPrescriptionMedicalHistoryDto(new Prescription(), prescriptionMedicalHistory))
+      .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
   }
@@ -83,15 +91,15 @@ public class PrescriptionMedicalHistoryService {
     final JPAQuery<PrescriptionMedicalHistory> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionMedicalHistory.class));
     var prescriptionMedicalHistoryList = querydsl.applySorting(pageable.getSort(), query).from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-            .limit(pageable.getPageSize())
-            .offset(pageable.getOffset())
-        .fetch();
+      .leftJoin(pad.prescription, p)
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset())
+      .fetch();
 
     List<PrescriptionMedicalHistoryDto> resultList = prescriptionMedicalHistoryList.stream()
-        .map(prescriptionMedicalHistory -> mapPrescriptionMedicalHistoryDto(new Prescription(),prescriptionMedicalHistory))
-        .collect(Collectors.toList());
+      .map(prescriptionMedicalHistory -> mapPrescriptionMedicalHistoryDto(new Prescription(), prescriptionMedicalHistory))
+      .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
@@ -99,8 +107,8 @@ public class PrescriptionMedicalHistoryService {
   public void updatePrescriptionMedicalHistoryByPrescriptionId(Prescription prescription, List<PrescriptionMedicalHistoryDto> requestedPrescriptionMedicalHistoryDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionMedicalHistoryDtoList)) {
       List<PrescriptionMedicalHistory> requestedPrescriptionMedicalHistoryList = requestedPrescriptionMedicalHistoryDtoList.stream()
-              .map(prescriptionMedicalHistoryDto -> mapPrescriptionMedicalHistory(prescription, prescriptionMedicalHistoryDto))
-              .collect(Collectors.toList());
+        .map(prescriptionMedicalHistoryDto -> mapPrescriptionMedicalHistory(prescription, prescriptionMedicalHistoryDto))
+        .collect(Collectors.toList());
       prescriptionMedicalHistoryRepository.saveAll(requestedPrescriptionMedicalHistoryList);
     }
   }
