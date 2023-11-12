@@ -91,7 +91,7 @@ public class PrescriptionService {
     prescriptionDto.setPrescriptionDate(LocalDateTime.now());
     prescriptionDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
     prescriptionDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
-    Prescription prescriptionSaved = prescriptionRepository.save(mapPrescription(prescriptionDto));
+    Prescription prescriptionSaved = prescriptionRepository.save(TransformUtil.copyProp(prescriptionDto,Prescription.class));
     PrescriptionDto prescriptionDtoReturn = TransformUtil.copyProp(prescriptionSaved, PrescriptionDto.class);
     return prescriptionDtoReturn;
   }
