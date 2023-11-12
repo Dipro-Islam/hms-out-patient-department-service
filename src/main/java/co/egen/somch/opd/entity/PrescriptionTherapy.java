@@ -73,7 +73,7 @@ public class PrescriptionTherapy extends Auditable {
   private String durationUnitNameForSession; //lookup
 
   @Column(name = "number_of_session")
-  private Integer numberOfSession;
+  private Double numberOfSession;
 
 
   public PrescriptionTherapy(String id) {

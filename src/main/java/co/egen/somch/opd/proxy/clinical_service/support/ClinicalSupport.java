@@ -3,6 +3,7 @@ package co.egen.somch.opd.proxy.clinical_service.support;
 
 import co.egen.somch.common.dto.clinical_service.*;
 import co.egen.somch.common.dto.clinical_service.request_dto.PatientAdmissionInfoSearchDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionProcedureDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
@@ -22,6 +23,11 @@ public class ClinicalSupport {
   public AdmissionRequestDto saveAdmissionRequest(AdmissionRequestDto admissionRequestDto) {
     ApiResponse<AdmissionRequestDto> admissionRequestDtoApiResponse = clinicalApi.saveAdmissionRequest(admissionRequestDto).getBody();
     return Optional.of(admissionRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Admission Request save failed."));
+  }
+
+  public PrescriptionDto saveAbcd(PrescriptionDto prescriptionDto) {
+    ApiResponse<PrescriptionDto> abcdRequestDtoApiResponse = clinicalApi.saveAbcdRequest(prescriptionDto).getBody();
+    return Optional.of(abcdRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Abcd save failed."));
   }
 
   public PatientAdmissionInfoDto getOneAdmissionInfoByPatient(PatientAdmissionInfoSearchDto patientAdmissionInfoSearchDto) {
@@ -46,21 +52,6 @@ public class ClinicalSupport {
   public DischargeRequestDto updateDischargeRequest(DischargeRequestDto dischargeRequestDto) {
     ApiResponse<DischargeRequestDto> dischargeRequestDtoApiResponse = clinicalApi.updateDischargeRequest(dischargeRequestDto).getBody();
     return Optional.of(dischargeRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Discharge Request Update failed."));
-  }
-
-  public List<OtherServiceRequestDto> saveOtherServiceRequestList(List<PrescriptionProcedureDto> prescriptionProcedureDtoList) {
-    ApiResponse<List<OtherServiceRequestDto>> otherServiceRequestDtoListApiResponse = clinicalApi.saveOtherServiceRequestList(prescriptionProcedureDtoList).getBody();
-    return Optional.of(otherServiceRequestDtoListApiResponse.getData()).orElseThrow(() -> new UserInformException("Other Service Request save failed."));
-  }
-
-  public List<MinorOtRequestDto> saveMinorOtRequestList(List<PrescriptionProcedureDto> prescriptionProcedureDtoList) {
-    ApiResponse<List<MinorOtRequestDto>> minorOtRequestDtoListApiResponse = clinicalApi.saveMinorOtRequestList(prescriptionProcedureDtoList).getBody();
-    return Optional.of(minorOtRequestDtoListApiResponse.getData()).orElseThrow(() -> new UserInformException("Minor Ot Request save failed."));
-  }
-
-  public List<MinorOtRequestDto> updateMinorOtRequestList(List<PrescriptionProcedureDto> prescriptionProcedureDtoList) {
-    ApiResponse<List<MinorOtRequestDto>> minorOtRequestDtoListApiResponseForUpdate = clinicalApi.updateMinorOtRequestList(prescriptionProcedureDtoList).getBody();
-    return Optional.of(minorOtRequestDtoListApiResponseForUpdate.getData()).orElseThrow(() -> new UserInformException("Minor Ot Request update failed."));
   }
 
   public List<OtherServiceRequestDto> updateOtherServiceRequestList(List<PrescriptionProcedureDto> prescriptionProcedureDtoList) {

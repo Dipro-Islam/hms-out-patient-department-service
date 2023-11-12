@@ -2,6 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDentalFindingDetailDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDentalFindingDto;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.PrescriptionDentalFindingDetailRepository;
 import co.egen.somch.opd.service.transform.PrescriptionDentalFindingDetailTransform;
@@ -27,46 +28,46 @@ import static co.egen.somch.opd.service.transform.PrescriptionDentalFindingTrans
 @AllArgsConstructor
 public class PrescriptionDentalFindingDetailService {
 
-    private final PrescriptionDentalFindingDetailRepository prescriptionDentalFindingDetailRepository;
-    private final EntityManager entityManager;
+  private final PrescriptionDentalFindingDetailRepository prescriptionDentalFindingDetailRepository;
+  private final EntityManager entityManager;
 
-    @Transactional
-    public void savePrescriptionDentalFindingDetail(
-            PrescriptionDentalFinding prescriptionDentalFinding,
-            List<PrescriptionDentalFindingDetailDto> prescriptionDentalFindingDetailDtoList) {
+  @Transactional
+  public List<PrescriptionDentalFindingDetail> savePrescriptionDentalFindingDetail(PrescriptionDentalFinding prescriptionDentalFinding,
+                                                                                   List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailList) {
 
-        List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailList = PrescriptionDentalFindingDetailTransform
-                .toPrescriptionDentalFindingDetailList(prescriptionDentalFindingDetailDtoList);
-
-        prescriptionDentalFindingDetailList.forEach(e->{
-            if(!Objects.isNull(e)){
-                e.setPrescriptionDentalFinding(prescriptionDentalFinding);
-                e.setPrescriptionDentalFindingId(prescriptionDentalFinding.getId());
-                e.setEnabled(true);
-                prescriptionDentalFindingDetailRepository.save(e);
-            }
-        });
+    if (Objects.isNull(prescriptionDentalFinding) || Objects.isNull(prescriptionDentalFinding.getId())) {
+      throw new UserInformException("Prescription Dental Finding id is not present ");
     }
+    prescriptionDentalFindingDetailList.forEach(e -> {
+      if (!Objects.isNull(e)) {
+        e.setPrescriptionDentalFinding(prescriptionDentalFinding);
+        e.setPrescriptionDentalFindingId(prescriptionDentalFinding.getId());
+        e.setEnabled(true);
+        prescriptionDentalFindingDetailRepository.save(e);
+      }
+    });
+    return prescriptionDentalFindingDetailList;
+  }
 
-    public void updatePrescriptionDentalFindingDetail(PrescriptionDentalFinding prescriptionDentalFindingFromDb,
-                                                        List<PrescriptionDentalFindingDetailDto> prescriptionDentalFindingDetailDtoList) {
-        if (Objects.nonNull(prescriptionDentalFindingFromDb) && !CollectionUtils.isEmpty(prescriptionDentalFindingDetailDtoList)) {
-            List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailList = prescriptionDentalFindingDetailDtoList.parallelStream()
-                    .map(e -> mapPrescriptionDentalFindingDetail(prescriptionDentalFindingFromDb, e))
-                    .collect(Collectors.toList());
-            prescriptionDentalFindingDetailRepository.saveAll(prescriptionDentalFindingDetailList);
-        }
+  public void updatePrescriptionDentalFindingDetail(PrescriptionDentalFinding prescriptionDentalFindingFromDb,
+                                                    List<PrescriptionDentalFindingDetailDto> prescriptionDentalFindingDetailDtoList) {
+    if (Objects.nonNull(prescriptionDentalFindingFromDb) && !CollectionUtils.isEmpty(prescriptionDentalFindingDetailDtoList)) {
+      List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailList = prescriptionDentalFindingDetailDtoList.parallelStream()
+        .map(e -> mapPrescriptionDentalFindingDetail(prescriptionDentalFindingFromDb, e))
+        .collect(Collectors.toList());
+      prescriptionDentalFindingDetailRepository.saveAll(prescriptionDentalFindingDetailList);
     }
+  }
 
-    public List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailListByPrescriptionDentalFindingId(String id) {
-        final QPrescriptionDentalFinding pdcf = QPrescriptionDentalFinding.prescriptionDentalFinding;
-        final QPrescriptionDentalFindingDetail pdcfd = QPrescriptionDentalFindingDetail.prescriptionDentalFindingDetail;
-        final JPAQuery<PrescriptionDentalFindingDetail> queryDetail = new JPAQuery<>(entityManager);
-        return queryDetail.from(pdcfd)
-                .distinct().setHint(QueryHints.PASS_DISTINCT_THROUGH, false)
-                .leftJoin(pdcfd.prescriptionDentalFinding, pdcf).fetchJoin()
-                .where(pdcfd.enabled.eq(true)
-                        .and(pdcfd.prescriptionDentalFindingId.eq(id)))
-                .fetch();
-    }
+  public List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailListByPrescriptionDentalFindingId(String id) {
+    final QPrescriptionDentalFinding pdcf = QPrescriptionDentalFinding.prescriptionDentalFinding;
+    final QPrescriptionDentalFindingDetail pdcfd = QPrescriptionDentalFindingDetail.prescriptionDentalFindingDetail;
+    final JPAQuery<PrescriptionDentalFindingDetail> queryDetail = new JPAQuery<>(entityManager);
+    return queryDetail.from(pdcfd)
+      .distinct().setHint(QueryHints.PASS_DISTINCT_THROUGH, false)
+      .leftJoin(pdcfd.prescriptionDentalFinding, pdcf).fetchJoin()
+      .where(pdcfd.enabled.eq(true)
+        .and(pdcfd.prescriptionDentalFindingId.eq(id)))
+      .fetch();
+  }
 }

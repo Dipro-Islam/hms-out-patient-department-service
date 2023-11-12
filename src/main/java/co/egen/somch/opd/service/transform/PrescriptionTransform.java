@@ -5,6 +5,7 @@ import co.egen.somch.common.dto.clinical_service.DeathDeclarationInfoDto;
 import co.egen.somch.common.dto.clinical_service.DischargeRequestDto;
 import co.egen.somch.common.dto.clinical_service.TransferRequestDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
+import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDetailDto;
 import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDto;
 import co.egen.somch.common.dto.registration_service.DepartmentDto;
 import co.egen.somch.common.enums.clinical_service.TransferRequestType;
@@ -12,6 +13,7 @@ import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Prescription;
 import org.springframework.beans.BeanUtils;
+import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -512,23 +514,24 @@ public class PrescriptionTransform {
     prescription.setDischargeNote(prescriptionDto.getDischargeNote());
   }
 
-  public static MedicineDeliveryDto toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(Prescription prescription, PrescriptionDto prescriptionDto) {
-
-    var medicineDeliveryDetailDtoList = prescriptionDto.getPrescriptionTreatmentDtoList()
-      .parallelStream().map((e) -> PrescriptionTreatmentTransform.toMedicineDeliveryDetailDto(prescription, e)).collect(Collectors.toList());
-
+  public static MedicineDeliveryDto toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(PrescriptionDto prescriptionDtoForReturn) {
+    List<MedicineDeliveryDetailDto> medicineDeliveryDetailDtoList = List.of();
+    if (!CollectionUtils.isEmpty(prescriptionDtoForReturn.getPrescriptionTreatmentDtoList())) {
+      medicineDeliveryDetailDtoList = prescriptionDtoForReturn.getPrescriptionTreatmentDtoList()
+        .parallelStream().map((ptd) -> PrescriptionTreatmentTransform.toMedicineDeliveryDetailDto(prescriptionDtoForReturn, ptd)).collect(Collectors.toList());
+    }
     return new MedicineDeliveryDto()
       .setDeliveryDate(LocalDateTime.now())
-      .setPrescribedById(prescription.getPrescribedById())
-      .setPrescribedByName(prescription.getPrescribedByName())
-      .setPrescriptionId(prescription.getId())
-      .setPrescriptionNcId(prescription.getPrescriptionNcId())
-      .setPrescriptionDate(prescription.getPrescriptionDate())
-      .setPatientId(prescription.getPatientId())
-      .setPatientNcId(prescription.getPatientRegId())
-      .setPatientName(prescription.getPatientName())
-      .setPatientTypeEnumKey(prescription.getPatientTypeEnumKey())
-      .setPatientTypeEnumValue(prescription.getPatientTypeEnumValue())
+      .setPrescribedById(prescriptionDtoForReturn.getPrescribedById())
+      .setPrescribedByName(prescriptionDtoForReturn.getPrescribedByName())
+      .setPrescriptionId(prescriptionDtoForReturn.getId())
+      .setPrescriptionNcId(prescriptionDtoForReturn.getPrescriptionNcId())
+      .setPrescriptionDate(prescriptionDtoForReturn.getPrescriptionDate())
+      .setPatientId(prescriptionDtoForReturn.getPatientId())
+      .setPatientNcId(prescriptionDtoForReturn.getPatientRegId())
+      .setPatientName(prescriptionDtoForReturn.getPatientName())
+      .setPatientTypeEnumKey(prescriptionDtoForReturn.getPatientTypeEnumKey())
+      .setPatientTypeEnumValue(prescriptionDtoForReturn.getPatientTypeEnumValue())
       .setMedicineDeliveryDetailDtoList(medicineDeliveryDetailDtoList);
 
   }
@@ -547,139 +550,5 @@ public class PrescriptionTransform {
     return prescription;
   }*/
 
-  public static AdmissionRequestDto toAdmissionRequestDto(Prescription prescription, PrescriptionDto prescriptionDto) {
-    return new AdmissionRequestDto()
-      .setPatientName(prescriptionDto.getPatientName())
-      .setPatientId(prescriptionDto.getPatientId())
-      .setPatientRegId(prescriptionDto.getPatientRegId())
-      .setDob(prescriptionDto.getDob())
-      .setGenderId(prescriptionDto.getGenderId())
-      .setGenderName(prescriptionDto.getGenderName())
-      //  .setMobileNumber(prescriptionDto.getMo())
-      .setPrescriptionId(prescription.getId())
-      .setPrescriptionNcId(prescription.getPrescriptionNcId())
-      .setDepartmentIdFrom(prescriptionDto.getDepartmentId())
-      .setDepartmentNameFrom(prescriptionDto.getDepartmentName())
-      .setDepartmentIdTo(prescriptionDto.getAdmissionRequestDepartmentId())
-      .setDepartmentNameTo(prescriptionDto.getAdmissionRequestDepartmentName())
-      .setWardId(prescriptionDto.getAdmissionRequestWardId())
-      .setWardName(prescriptionDto.getAdmissionRequestWardName())
-      .setPatientTypeEnumKey(prescription.getPatientTypeEnumKey())
-      .setPatientTypeEnumValue(prescription.getPatientTypeEnumValue())
-      .setPrescriptionTypeKey(prescription.getPrescriptionTypeKey())
-      .setPrescriptionTypeValue(prescription.getPrescriptionTypeValue())
-      .setPoliceCaseNcId(prescription.getPoliceCaseNcId())
-      .setPoliceCaseReason(prescription.getPoliceCaseReason())
-      .setRequestedById(prescription.getPrescribedById())
-      .setRequestedByName(prescription.getPrescribedByName())
-      .setEnabled(true);
-  }
 
-  public static TransferRequestDto toTransferRequestDto(Prescription prescription, PrescriptionDto prescriptionDto, List<DepartmentDto> departmentDtoList) {
-    var transferRequestDto = new TransferRequestDto()
-      .setPatientName(prescriptionDto.getPatientName())
-      .setPatientId(prescriptionDto.getPatientId())
-      .setPatientRegId(prescriptionDto.getPatientRegId())
-      .setPatientAdmissionInfoId(prescriptionDto.getAdmissionId())
-      .setAdmissionNcId(prescription.getAdmissionNcId())
-      .setDob(prescriptionDto.getDob())
-      .setPrescriptionId(prescription.getId())
-      .setPrescriptionNcId(prescription.getPrescriptionNcId())
-      .setDepartmentIdTo(prescriptionDto.getIpdTransferRequestDepartmentIdTo())
-      .setDepartmentNameTo(prescriptionDto.getIpdTransferRequestDepartmentNameTo())
-      .setWardIdTo(prescriptionDto.getIpdTransferRequestWardIdTo())
-      .setWardNameTo(prescriptionDto.getIpdTransferRequestWardNameTo())
-      //requestDateTime
-      .setTransferRequestById(prescription.getPrescribedById())
-      .setTransferRequestByName(prescription.getPrescribedByName())
-      .setTransferRequestAt(prescription.getCreatedDate())
-      .setEnabled(true);
-
-
-    Optional<DepartmentDto> fromDeptOp = departmentDtoList.stream().filter(dept -> dept.getId().equals(prescriptionDto.getDepartmentId())).findFirst();
-    Optional<DepartmentDto> toDeptOP = departmentDtoList.stream().filter(dept -> dept.getId().equals(prescriptionDto.getIpdTransferRequestDepartmentIdTo())).findFirst();
-
-    if (fromDeptOp.isPresent() && Objects.nonNull(fromDeptOp.get().getEmergency()) && fromDeptOp.get().getEmergency().equals(true)) {
-      if (toDeptOP.isPresent() && Objects.nonNull(toDeptOP.get().getIpd()) && toDeptOP.get().getIpd().equals(true)) {
-        transferRequestDto.setTransferRequestTypeKey(TransferRequestType.EMERGENCY_TO_IPD);
-        transferRequestDto.setTransferRequestTypeValue(TransferRequestType.EMERGENCY_TO_IPD.getValue());
-      } else if (toDeptOP.isPresent() && Objects.nonNull(toDeptOP.get().getGynecology()) && toDeptOP.get().getGynecology().equals(true)) {
-        transferRequestDto.setTransferRequestTypeKey(TransferRequestType.EMERGENCY_TO_LABOR_ROOM);
-        transferRequestDto.setTransferRequestTypeValue(TransferRequestType.EMERGENCY_TO_LABOR_ROOM.getValue());
-      } else {
-        throw new UserInformException("Requested from Emergency, but Transfer to Department is not matched");
-      }
-    } else if (fromDeptOp.isPresent() && Objects.nonNull(fromDeptOp.get().getIpd()) && fromDeptOp.get().getIpd().equals(true)) {
-      if (toDeptOP.isPresent() && Objects.nonNull(toDeptOP.get().getIpd()) && toDeptOP.get().getIpd().equals(true)) {
-        transferRequestDto.setTransferRequestTypeKey(TransferRequestType.IPD_TO_IPD);
-        transferRequestDto.setTransferRequestTypeValue(TransferRequestType.IPD_TO_IPD.getValue());
-      } else if (toDeptOP.isPresent() && Objects.nonNull(toDeptOP.get().getGynecology()) && toDeptOP.get().getGynecology().equals(true)) {
-        transferRequestDto.setTransferRequestTypeKey(TransferRequestType.IPD_TO_LABOR_ROOM);
-        transferRequestDto.setTransferRequestTypeValue(TransferRequestType.IPD_TO_LABOR_ROOM.getValue());
-      } else {
-        throw new UserInformException("Requested from IPD, but Transfer to Department is not matched");
-      }
-    } else if (fromDeptOp.isPresent() && Objects.nonNull(fromDeptOp.get().getIcu()) && fromDeptOp.get().getIcu().equals(true)) {
-      if (toDeptOP.isPresent() && Objects.nonNull(toDeptOP.get().getIpd()) && toDeptOP.get().getIpd().equals(true)) {
-        transferRequestDto.setTransferRequestTypeKey(TransferRequestType.ICU_TO_IPD);
-        transferRequestDto.setTransferRequestTypeValue(TransferRequestType.ICU_TO_IPD.getValue());
-      } else if (toDeptOP.isPresent() && Objects.nonNull(toDeptOP.get().getGynecology()) && toDeptOP.get().getGynecology().equals(true)) {
-        transferRequestDto.setTransferRequestTypeKey(TransferRequestType.ICU_TO_LABOR_ROOM);
-        transferRequestDto.setTransferRequestTypeValue(TransferRequestType.ICU_TO_LABOR_ROOM.getValue());
-      }else {
-        throw new UserInformException("Requested from ICU, but Transfer to Department is not matched");
-      }
-    } else if (fromDeptOp.isPresent() && Objects.nonNull(fromDeptOp.get().getGynecology()) && fromDeptOp.get().getGynecology().equals(true)) {
-      if (toDeptOP.isPresent() && Objects.nonNull(toDeptOP.get().getIpd()) && toDeptOP.get().getIpd().equals(true)) {
-        transferRequestDto.setTransferRequestTypeKey(TransferRequestType.LABOR_ROOM_TO_IPD);
-        transferRequestDto.setTransferRequestTypeValue(TransferRequestType.LABOR_ROOM_TO_IPD.getValue());
-      } else if (toDeptOP.isPresent() && Objects.nonNull(toDeptOP.get().getGynecology()) && toDeptOP.get().getGynecology().equals(true)) {
-        transferRequestDto.setTransferRequestTypeKey(TransferRequestType.LABOR_ROOM_TO_LABOR_ROOM);
-        transferRequestDto.setTransferRequestTypeValue(TransferRequestType.LABOR_ROOM_TO_LABOR_ROOM.getValue());
-      }else {
-        throw new UserInformException("Requested from Labor Room, but Transfer to Department is not matched");
-      }
-    }else {
-      throw new UserInformException("Requested from Department is not matched");
-    }
-    return transferRequestDto;
-  }
-
-  public static DischargeRequestDto toDischargeRequestDto(Prescription prescription, PrescriptionDto prescriptionDto) {
-    return new DischargeRequestDto()
-      .setPatientName(prescriptionDto.getPatientName())
-      .setPatientId(prescription.getPatientId())
-      .setPatientRegId(prescriptionDto.getPatientRegId())
-      .setPatientAdmissionInfoId(prescriptionDto.getAdmissionId())
-      .setDob(prescriptionDto.getDob())
-      .setGenderId(prescriptionDto.getGenderId())
-      .setGenderName(prescriptionDto.getGenderName())
-      .setDischargeTypeEnumKey(prescriptionDto.getDischargeTypeEnumKey())
-      .setDischargeTypeEnumValue(prescriptionDto.getDischargeTypeEnumValue())
-      .setDischargeNote(prescriptionDto.getDischargeNote())
-      .setPrescriptionId(prescription.getId())
-      .setPrescriptionNcId(prescription.getPrescriptionNcId())
-      .setEnabled(true);
-  }
-
-  public static DeathDeclarationInfoDto toDeathDeclarationInfoDto(Prescription prescription) {
-    DeathDeclarationInfoDto deathDeclarationInfoDto = new DeathDeclarationInfoDto();
-    deathDeclarationInfoDto.setPatientId(prescription.getPatientId());
-    deathDeclarationInfoDto.setPatientName(prescription.getPatientName());
-    deathDeclarationInfoDto.setPatientRegId(prescription.getPatientRegId());
-    deathDeclarationInfoDto.setPatientTypeEnumKey(prescription.getPatientTypeEnumKey());
-    deathDeclarationInfoDto.setPatientTypeEnumValue(prescription.getPatientTypeEnumValue());
-    deathDeclarationInfoDto.setDob(prescription.getDob());
-    deathDeclarationInfoDto.setGenderId(prescription.getGenderId());
-    deathDeclarationInfoDto.setGenderName(prescription.getGenderName());
-//    deathDeclarationInfoDto.setBloodGroupId(prescription.getBloodGroupId());
-//    deathDeclarationInfoDto.setBloodGroupName(prescription.getBloodGroupName());
-    deathDeclarationInfoDto.setDepartmentId(prescription.getDepartmentId());
-    deathDeclarationInfoDto.setDepartmentName(prescription.getDepartmentName());
-    deathDeclarationInfoDto.setDeathReason(prescription.getDeathReason());
-    deathDeclarationInfoDto.setDeathAt(prescription.getDeathAt());
-    deathDeclarationInfoDto.setDeathTypeEnumKey(prescription.getDeathTypeEnumKey());
-    deathDeclarationInfoDto.setDeathTypeEnumValue(prescription.getDeathTypeEnumValue());
-    return deathDeclarationInfoDto;
-  }
 }

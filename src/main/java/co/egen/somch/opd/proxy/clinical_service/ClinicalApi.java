@@ -2,6 +2,7 @@ package co.egen.somch.opd.proxy.clinical_service;
 
 import co.egen.somch.common.dto.clinical_service.*;
 import co.egen.somch.common.dto.clinical_service.request_dto.PatientAdmissionInfoSearchDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionProcedureDto;
 import co.egen.somch.common.feign.FeignProxyConfig;
 import co.egen.somch.common.feign.OpdMicroServiceUsingFeignApi;
@@ -22,6 +23,10 @@ public interface ClinicalApi {
   ResponseEntity<ApiResponse<AdmissionRequestDto>> saveAdmissionRequest(
     @RequestBody AdmissionRequestDto admissionRequestDto);
 
+  @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveAbcdRequest)
+  ResponseEntity<ApiResponse<PrescriptionDto>> saveAbcdRequest(
+    @RequestBody PrescriptionDto prescriptionDto);
+
   @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISearchAdmissionInfo)
   ResponseEntity<ApiResponse<PatientAdmissionInfoDto>> getOneAdmissionInfoByPatient(
     @RequestBody PatientAdmissionInfoSearchDto patientAdmissionInfoSearchDto);
@@ -41,19 +46,6 @@ public interface ClinicalApi {
   @PutMapping(OpdMicroServiceUsingFeignApi.ClinicalAPIUpdateDischargeRequest)
   ResponseEntity<ApiResponse<DischargeRequestDto>> updateDischargeRequest(
     @RequestBody DischargeRequestDto dischargeRequestDto);
-
-
-  @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveOtherServiceRequest)
-  ResponseEntity<ApiResponse<List<OtherServiceRequestDto>>> saveOtherServiceRequestList(
-    @RequestBody List<PrescriptionProcedureDto> prescriptionProcedureDtoList);
-
-  @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveAndUpdateMinorOtRequest)
-  ResponseEntity<ApiResponse<List<MinorOtRequestDto>>> saveMinorOtRequestList(
-    @RequestBody List<PrescriptionProcedureDto> prescriptionProcedureDtoList);
-
-  @PutMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveAndUpdateMinorOtRequest)
-  ResponseEntity<ApiResponse<List<MinorOtRequestDto>>> updateMinorOtRequestList(
-    @RequestBody List<PrescriptionProcedureDto> prescriptionProcedureDtoList);
 
   @PutMapping(OpdMicroServiceUsingFeignApi.ClinicalAPIUpdateOtherServiceRequest)
   ResponseEntity<ApiResponse<List<OtherServiceRequestDto>>> updateOtherServiceRequestList(

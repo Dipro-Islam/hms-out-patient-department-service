@@ -1,5 +1,6 @@
 package co.egen.somch.opd.service.transform;
 
+import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionTreatmentDto;
 import co.egen.somch.common.dto.pharmacy_service.InventoryItemDto;
 import co.egen.somch.common.dto.pharmacy_service.MedicineDeliveryDetailDto;
@@ -140,15 +141,15 @@ public class PrescriptionTreatmentTransform {
     return prescriptionTreatmentDtoList.parallelStream().map(e-> toPrescriptionTreatment(prescription,e)).collect(Collectors.toList());
   }
 
-  public static MedicineDeliveryDetailDto toMedicineDeliveryDetailDto(Prescription prescription,PrescriptionTreatmentDto prescriptionTreatmentDto){
+  public static MedicineDeliveryDetailDto toMedicineDeliveryDetailDto(PrescriptionDto prescriptionDto, PrescriptionTreatmentDto prescriptionTreatmentDto){
     return new MedicineDeliveryDetailDto()
             .setMedicationTypeEnumKey(prescriptionTreatmentDto.getMedicationTypeKey())
-            .setPrescriptionId(prescription.getId())
-            .setPrescriptionNcId(prescription.getPrescriptionNcId())
-            .setPrescribedById(prescription.getPrescribedById())
-            .setPrescribedByName(prescription.getPrescribedByName())
-            .setPatientId(prescription.getPatientId())
-            .setPatientRegId(prescription.getPatientRegId())
+            .setPrescriptionId(prescriptionDto.getId())
+            .setPrescriptionNcId(prescriptionDto.getPrescriptionNcId())
+            .setPrescribedById(prescriptionDto.getPrescribedById())
+            .setPrescribedByName(prescriptionDto.getPrescribedByName())
+            .setPatientId(prescriptionDto.getPatientId())
+            .setPatientRegId(prescriptionDto.getPatientRegId())
             .setAdmissionId(prescriptionTreatmentDto.getAdmissionId())
             .setPackTypeEnumKey(prescriptionTreatmentDto.getPackTypeEnumKey())
             .setPackTypeEnumValue(prescriptionTreatmentDto.getPackTypeEnumValue())

@@ -8,6 +8,7 @@ import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
+import co.egen.somch.common.utill.TransformUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTherapySearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionWithTreatmentSearchDto;
 import co.egen.somch.opd.entity.*;
@@ -53,9 +54,6 @@ import static co.egen.somch.opd.service.transform.PrescriptionTransform.*;
 public class PrescriptionService {
 
   public static final String HOSPITAL_ID = "01";
-  public static final String PRESCRIPTION_PREFIX = "P";
-
-
   private final AppointmentService appointmentService;
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
@@ -82,115 +80,62 @@ public class PrescriptionService {
   private final PrescriptionFileUploadService prescriptionFileUploadService;
   private final PrescriptionTherapyService prescriptionTherapyService;
   private final IpdReferredInfoService ipdReferredInfoService;
+  private final PrescriptionCompositionService prescriptionCompositionService;
 
   private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
 
+
   @Transactional
-  public PrescriptionDto savePrescription(PrescriptionDto prescriptionDto) {
-    prescriptionDto.setPrescriptionNcId(generateNcId(PRESCRIPTION_PREFIX));
+  public PrescriptionDto savePrescriptionOnly(PrescriptionDto prescriptionDto) {
+    prescriptionDto.setPrescriptionNcId(generateNcId("P"));
     prescriptionDto.setPrescriptionDate(LocalDateTime.now());
     prescriptionDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
     prescriptionDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
-
     Prescription prescriptionSaved = prescriptionRepository.save(mapPrescription(prescriptionDto));
-    savePrescriptionComposition(prescriptionSaved, prescriptionDto);
-
-    if (prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.IPD_GENERAL) ||
-      prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.IPD_DISCHARGE) ||
-      prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.IPD_NURSE) ||
-      prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.ICU_NURSE)) {
-      if (!StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId()) ||
-        !StringUtils.isEmpty(prescriptionDto.getReferredHospitalId())) {
-        ipdReferredInfoService.save(IpdReferredInfoTransform.toIpdReferredInfoDto(prescriptionSaved));
-      }
-    } else {
-      this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionSaved, prescriptionDto);
-    }
-
-    var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionSaved, prescriptionDto);
-    pharmacySupport.saveMedicineDelivery(medicineDeliveryDto);
-
-    if (!StringUtils.isEmpty(prescriptionDto.getAdmissionRequestDepartmentId())) {
-      var admissionRequestDto = PrescriptionTransform.toAdmissionRequestDto(prescriptionSaved, prescriptionDto);
-      clinicalSupport.saveAdmissionRequest(admissionRequestDto);
-    }
-
-    if (!StringUtils.isEmpty(prescriptionDto.getIpdTransferRequestDepartmentIdTo()) &&
-      prescriptionSaved.getPrescriptionTypeKey().equals(PrescriptionType.IPD_GENERAL)) {
-      var departmentIdList = new ArrayList<String>();
-      departmentIdList.add(prescriptionDto.getDepartmentId());
-      departmentIdList.add(prescriptionDto.getIpdTransferRequestDepartmentIdTo());
-      var departmentSearchDto = new DepartmentSearchDto().setDepartmentIdList(departmentIdList);
-      var departmentDtoList = registrationSupport.searchDepartment(departmentSearchDto).getContent();
-      var transferRequestDto = PrescriptionTransform.toTransferRequestDto(prescriptionSaved, prescriptionDto, departmentDtoList);
-      var admissionRequestDtoFromClinical = clinicalSupport.saveTransferRequest(transferRequestDto);
-      prescriptionSaved.setIpdTransferRequestId(admissionRequestDtoFromClinical.getId());
-    }
-
-    if (prescriptionSaved.getPrescriptionTypeKey().equals(PrescriptionType.IPD_DISCHARGE)) {
-      var dischargeRequestDto = PrescriptionTransform.toDischargeRequestDto(prescriptionSaved, prescriptionDto);
-      clinicalSupport.saveDischargeRequest(dischargeRequestDto);
-    }
-    if (Objects.nonNull(prescriptionDto.getAppointmentDto()) && StringUtils.isNotBlank(prescriptionDto.getAppointmentDto().getId())) {
-      var appointment = appointmentService
-        .updateAppointmentStatusForPrescriptionSaveAndUpdate(prescriptionDto.getAppointmentDto().getId());
-    }
-    if (prescriptionSaved.getPrescriptionTypeKey().equals(PrescriptionType.EMERGENCY_GENERAL)
-      && Objects.nonNull(prescriptionSaved.getDeathTypeEnumKey())) {
-      var deathDeclarationInfoDto = PrescriptionTransform.toDeathDeclarationInfoDto(prescriptionSaved);
-      clinicalSupport.saveDeathDeclarationInfo(deathDeclarationInfoDto);
-    }
-    if (prescriptionDto.getPoliceCaseFlag().equals(true)) {
-      var t = new PatientPoliceCaseDto();
-      t.setReason(prescriptionDto.getPoliceCaseReason());
-      t.setPrescriptionId(prescriptionSaved.getId());
-      t.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
-      t.setPatientId(prescriptionSaved.getPatientId());
-      t.setPatientRegId(prescriptionSaved.getPatientRegId());
-      var patientPoliceCaseDto = clinicalSupport.saveUpdatePoliceCase(t);
-      prescriptionSaved.setPoliceCaseId(patientPoliceCaseDto.getId());
-      prescriptionSaved.setPoliceCaseNcId(patientPoliceCaseDto.getNcId());
-      prescriptionRepository.save(prescriptionSaved);
-    }
-    return mapPrescriptionDto(prescriptionSaved);
+    PrescriptionDto prescriptionDtoReturn = TransformUtil.copyProp(prescriptionSaved, PrescriptionDto.class);
+    return prescriptionDtoReturn;
   }
 
-  private void savePrescriptionComposition(Prescription prescription, PrescriptionDto prescriptionDto) {
-    prescriptionVitalService.savePrescriptionVital(prescription, prescriptionDto.getPrescriptionVitalDtoList());
-    prescriptionChiefComplaintService.savePrescriptionChiefComplaint(prescription, prescriptionDto.getPrescriptionChiefComplaintDtoList());
-    prescriptionMedicalHistoryService.savePrescriptionMedicalHistory(prescription, prescriptionDto.getPrescriptionMedicalHistoryDtoList());
-    prescriptionPastHistoryService.savePrescriptionPastHistory(prescription, prescriptionDto.getPrescriptionPastHistoryDtoList());
-    prescriptionAdviceService.savePrescriptionAdvice(prescription, prescriptionDto.getPrescriptionAdviceDtoList());
-    prescriptionAllergyService.savePrescriptionAllergy(prescription, prescriptionDto.getPrescriptionAllergyDtoList());
-    prescriptionDiagnosisService.savePrescriptionDiagnosis(prescription, prescriptionDto.getPrescriptionDiagnosisDtoList());
-    prescriptionChronicDiseaseService.savePrescriptionChronicDisease(prescription, prescriptionDto.getPrescriptionChronicDiseaseDtoList());
-    prescriptionInvestigationService.savePrescriptionInvestigation(prescription, prescriptionDto.getPrescriptionInvestigationDtoList());
-    prescriptionProcedureService.savePrescriptionProcedure(prescription, prescriptionDto.getPrescriptionProcedureDtoList());
 
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionFileUploadDtoList())) {
-      prescriptionFileUploadService.saveFileUpload(prescription, prescriptionDto.getPrescriptionFileUploadDtoList());
+  @Transactional
+  public PrescriptionDto savePrescriptionMain(PrescriptionDto prescriptionDtoRequest) {
+
+    PrescriptionDto prescriptionDtoForReturn = savePrescriptionOnly(prescriptionDtoRequest);
+    prescriptionDtoForReturn = this.prescriptionCompositionService.savePrescriptionComposition1(prescriptionDtoRequest, prescriptionDtoForReturn);
+
+    if (prescriptionDtoRequest.getPrescriptionTypeKey().equals(PrescriptionType.IPD_GENERAL) ||
+      prescriptionDtoRequest.getPrescriptionTypeKey().equals(PrescriptionType.IPD_DISCHARGE) ||
+      prescriptionDtoRequest.getPrescriptionTypeKey().equals(PrescriptionType.IPD_NURSE) ||
+      prescriptionDtoRequest.getPrescriptionTypeKey().equals(PrescriptionType.ICU_NURSE)) {
+      if (!StringUtils.isEmpty(prescriptionDtoRequest.getReferredDepartmentId()) ||
+        !StringUtils.isEmpty(prescriptionDtoRequest.getReferredHospitalId())) {
+        ipdReferredInfoService.save(IpdReferredInfoTransform.toIpdReferredInfoDto(prescriptionDtoForReturn));
+      }
+    } else {
+      this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionDtoForReturn);
     }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTreatmentDtoList())) {
-      prescriptionTreatmentService.savePrescriptionTreatment(prescription, prescriptionDto.getPrescriptionTreatmentDtoList());
+
+    var medicineDeliveryWithDetailDto = PrescriptionTransform
+      .toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionDtoForReturn);
+    pharmacySupport.saveMedicineDelivery(medicineDeliveryWithDetailDto);
+
+    if (Objects.nonNull(prescriptionDtoRequest.getAppointmentDto()) && StringUtils.isNotBlank(prescriptionDtoRequest.getAppointmentDto().getId())) {
+      var appointment = appointmentService
+        .updateAppointmentStatusForPrescriptionSaveAndUpdate(prescriptionDtoRequest.getAppointmentDto().getId());
     }
-    if (Objects.nonNull(prescriptionDto.getPrescriptionEyeDto())) {
-      prescriptionEyeService.savePrescriptionEye(prescription, prescriptionDto.getPrescriptionEyeDto());
-    }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalFindingDtoList())) {
-      prescriptionDentalFindingService.savePrescriptionDentalFinding(prescription, prescriptionDto.getPrescriptionDentalFindingDtoList());
-    }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList())) {
-      prescriptionDentalTreatmentPlanService.savePrescriptionDentalTreatmentPlan(prescription, prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList());
-    }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTherapyDtoList())) {
-      prescriptionTherapyService.saveOrUpdatePrescriptionTherapy(prescription, prescriptionDto.getPrescriptionTherapyDtoList());
-    }
+
+    PrescriptionDto prescriptionDtoFromClinical = clinicalSupport.saveAbcd(prescriptionDtoForReturn);
+    this.prescriptionRepository.save(TransformUtil.copyProp(prescriptionDtoFromClinical, Prescription.class));
+    return prescriptionDtoForReturn;
   }
 
   @Transactional
-  public PrescriptionDto updatePrescription(PrescriptionDto prescriptionDto) {
+  public PrescriptionDto updatePrescription(PrescriptionDto prescriptionDtoRequest) {
+    PrescriptionDto prescriptionDtoForReturn = savePrescriptionOnly(prescriptionDtoRequest);
+    prescriptionDtoForReturn = this.prescriptionCompositionService.savePrescriptionComposition1(prescriptionDtoRequest, prescriptionDtoForReturn);
+    return prescriptionDtoForReturn;
 
-    Prescription prescriptionFromDb1 = entityValidationService.validatePrescription(prescriptionDto.getId());
+  /*  Prescription prescriptionFromDb1 = entityValidationService.validatePrescription(prescriptionDto.getId());
 
     if (prescriptionFromDb1.getPoliceCaseFlag().equals(false) && prescriptionDto.getPoliceCaseFlag().equals(true)) {
       var t = new PatientPoliceCaseDto();
@@ -225,7 +170,7 @@ public class PrescriptionService {
       t.setPatientRegId(prescriptionFromDb1.getPatientRegId());
       clinicalSupport.saveUpdatePoliceCase(t);
       //System.out.println("police case updated ");
-    }else{
+    } else {
     }
 
     mapPrescription(prescriptionFromDb1, prescriptionDto);
@@ -246,21 +191,21 @@ public class PrescriptionService {
         .updateAppointmentStatusForPrescriptionSaveAndUpdate(prescriptionDto.getAppointmentDto().getId());
     }
 
-    var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionSaved, prescriptionDto);
+    var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionDto);
     pharmacySupport.updateMedicineDelivery(medicineDeliveryDto);
 
-    var admissionRequestDto = PrescriptionTransform.toAdmissionRequestDto(prescriptionSaved, prescriptionDto);
+ *//*   var admissionRequestDto = PrescriptionTransform.toAdmissionRequestDto(prescriptionSaved, prescriptionDto);
 
     if (!prescriptionDto.getPrescriptionTypeKey().equals(PrescriptionType.EMERGENCY_GENERAL)) {
       clinicalSupport.updateAdmissionRequest(admissionRequestDto);
-    }
-    if (prescriptionSaved.getPrescriptionTypeKey().equals(PrescriptionType.IPD_DISCHARGE)) {
+    }*//*
+ *//*   if (prescriptionSaved.getPrescriptionTypeKey().equals(PrescriptionType.IPD_DISCHARGE)) {
       var dischargeRequestDto = PrescriptionTransform.toDischargeRequestDto(prescriptionSaved, prescriptionDto);
       clinicalSupport.updateDischargeRequest(dischargeRequestDto);
-    }
+    }*//*
 
 
-    return mapPrescriptionDto(prescriptionSaved);
+    return mapPrescriptionDto(prescriptionSaved);*/
   }
 
   private void updatePrescriptionComposition(Prescription prescription, PrescriptionDto prescriptionDto) {
@@ -274,9 +219,9 @@ public class PrescriptionService {
     prescriptionChronicDiseaseService.updatePrescriptionChronicDiseaseByPrescriptionId(prescription, prescriptionDto.getPrescriptionChronicDiseaseDtoList());
     prescriptionInvestigationService.updatePrescriptionInvestigationByPrescriptionId(prescription, prescriptionDto.getPrescriptionInvestigationDtoList());
     prescriptionProcedureService.updatePrescriptionProcedureByPrescriptionId(prescription, prescriptionDto.getPrescriptionProcedureDtoList());
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTreatmentDtoList())) {
+    /*if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTreatmentDtoList())) {
       prescriptionTreatmentService.savePrescriptionTreatment(prescription, prescriptionDto.getPrescriptionTreatmentDtoList());
-    }
+    }*/
     if (Objects.nonNull(prescriptionDto.getPrescriptionEyeDto())) {
       prescriptionEyeService.updatePrescriptionEye(prescription, prescriptionDto.getPrescriptionEyeDto());
     }
@@ -286,9 +231,9 @@ public class PrescriptionService {
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList())) {
       prescriptionDentalTreatmentPlanService.updatePrescriptionDentalTreatmentPlan(prescription, prescriptionDto.getPrescriptionDentalTreatmentPlanDtoList());
     }
-    if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTherapyDtoList())) {
+   /* if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionTherapyDtoList())) {
       prescriptionTherapyService.saveOrUpdatePrescriptionTherapy(prescription, prescriptionDto.getPrescriptionTherapyDtoList());
-    }
+    }*/
     if (!CollectionUtils.isEmpty(prescriptionDto.getPrescriptionFileUploadDtoList())) {
       prescriptionFileUploadService.updatePrescriptionFileUploadByPrescriptionId(prescription, prescriptionDto.getPrescriptionFileUploadDtoList());
     }
@@ -643,15 +588,14 @@ public class PrescriptionService {
     synchronized (this) {
       final QPrescription prescription = QPrescription.prescription;
       final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
-      if (PRESCRIPTION_PREFIX.equals(prefix)) {
-        Prescription data = query.from(prescription)
-          .where(prescription.prescriptionNcId.like("%" + prescriptionValue + "%"))
-          .orderBy(prescription.prescriptionNcId.desc())
-          .fetchFirst();
-        if (Objects.nonNull(data)) {
-          return data.getPrescriptionNcId();
-        }
+      Prescription data = query.from(prescription)
+        .where(prescription.prescriptionNcId.like("%" + prescriptionValue + "%"))
+        .orderBy(prescription.prescriptionNcId.desc())
+        .fetchFirst();
+      if (Objects.nonNull(data)) {
+        return data.getPrescriptionNcId();
       }
+
       return StringUtils.EMPTY;
     }
   }

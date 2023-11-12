@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionInvestigationDto;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.controller.request_dto.PrescriptionInvestigationSearchDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.PrescriptionInvestigationRepository;
@@ -34,9 +35,16 @@ public class PrescriptionInvestigationService {
   private final PrescriptionInvestigationRepository prescriptionInvestigationRepository;
   private final EntityManager entityManager;
 
-  public void savePrescriptionInvestigation(Prescription prescription, List<PrescriptionInvestigationDto> prescriptionInvestigationDtoList){
-    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionInvestigationDtoList)) {
-      prescriptionInvestigationRepository.saveAll(mapPrescriptionInvestigationList(prescription, prescriptionInvestigationDtoList));
+  public List<PrescriptionInvestigation> savePrescriptionInvestigation(List<PrescriptionInvestigation> prescriptionInvestigationList) {
+    prescriptionInvestigationList.forEach(e -> {
+      if (Objects.isNull(e.getPrescription()) || Objects.isNull(e.getPrescription().getId())) {
+        throw new UserInformException("Prescription id is not present in Prescription Investigation");
+      }
+    });
+    if (!CollectionUtils.isEmpty(prescriptionInvestigationList)) {
+      return prescriptionInvestigationRepository.saveAll(prescriptionInvestigationList);
+    } else {
+      throw new UserInformException("Prescription Investigation List is empty");
     }
   }
 
@@ -44,9 +52,9 @@ public class PrescriptionInvestigationService {
     final QPrescriptionInvestigation pinv = QPrescriptionInvestigation.prescriptionInvestigation;
     final JPAQuery<PrescriptionInvestigation> investigationQuery = new JPAQuery<>(entityManager);
     var prescriptionInvestigationList = investigationQuery.from(pinv)
-        .where(pinv.enabled.eq(true)
-            .and(pinv.prescriptionId.eq(prescriptionId)))
-        .fetch();
+      .where(pinv.enabled.eq(true)
+        .and(pinv.prescriptionId.eq(prescriptionId)))
+      .fetch();
 
     if (!CollectionUtils.isEmpty(prescriptionInvestigationList)) {
       return mapPrescriptionInvestigationDtoList(prescriptionInvestigationList);
@@ -61,13 +69,13 @@ public class PrescriptionInvestigationService {
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionInvestigation> query = new JPAQuery<>(entityManager);
     var prescriptionInvestigationList = query.from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-        .fetch();
+      .leftJoin(pad.prescription, p)
+      .where(predicate)
+      .fetch();
 
     List<PrescriptionInvestigationDto> resultList = prescriptionInvestigationList.stream()
-        .map(prescriptionInvestigation -> mapPrescriptionInvestigationDto(prescriptionInvestigation))
-        .collect(Collectors.toList());
+      .map(prescriptionInvestigation -> mapPrescriptionInvestigationDto(prescriptionInvestigation))
+      .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
   }
@@ -81,15 +89,15 @@ public class PrescriptionInvestigationService {
     final JPAQuery<PrescriptionInvestigation> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionInvestigation.class));
     var prescriptionInvestigationList = querydsl.applySorting(pageable.getSort(), query).from(pad)
-        .leftJoin(pad.prescription, p)
-        .where(predicate)
-            .limit(pageable.getPageSize())
-            .offset(pageable.getOffset())
-        .fetch();
+      .leftJoin(pad.prescription, p)
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset())
+      .fetch();
 
     List<PrescriptionInvestigationDto> resultList = prescriptionInvestigationList.stream()
-        .map(prescriptionInvestigation -> mapPrescriptionInvestigationDto(prescriptionInvestigation))
-        .collect(Collectors.toList());
+      .map(prescriptionInvestigation -> mapPrescriptionInvestigationDto(prescriptionInvestigation))
+      .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
@@ -97,8 +105,8 @@ public class PrescriptionInvestigationService {
   public void updatePrescriptionInvestigationByPrescriptionId(Prescription prescription, List<PrescriptionInvestigationDto> requestedPrescriptionInvestigationDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionInvestigationDtoList)) {
       List<PrescriptionInvestigation> requestedPrescriptionInvestigationList = requestedPrescriptionInvestigationDtoList.stream()
-              .map(prescriptionInvestigationDto -> mapPrescriptionInvestigation(prescription, prescriptionInvestigationDto))
-              .collect(Collectors.toList());
+        .map(prescriptionInvestigationDto -> mapPrescriptionInvestigation(prescription, prescriptionInvestigationDto))
+        .collect(Collectors.toList());
       prescriptionInvestigationRepository.saveAll(requestedPrescriptionInvestigationList);
     }
   }

@@ -24,8 +24,8 @@ public class PharmacySupport {
 
   private final PharmacyApi pharmacyApi;
 
-  public MedicineDeliveryDto saveMedicineDelivery(MedicineDeliveryDto medicineDeliveryDto) {
-    ApiResponse<MedicineDeliveryDto> medicineDeliveryDtoApiResponse = pharmacyApi.saveMedicineDelivery(medicineDeliveryDto).getBody();
+  public MedicineDeliveryDto saveMedicineDelivery(MedicineDeliveryDto medicineDeliveryWithDetailDto) {
+    ApiResponse<MedicineDeliveryDto> medicineDeliveryDtoApiResponse = pharmacyApi.saveMedicineDelivery(medicineDeliveryWithDetailDto).getBody();
     return Optional.of(medicineDeliveryDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("MedicineDelivery save failed."));
   }
 

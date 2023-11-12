@@ -59,7 +59,7 @@ public class IpdReferredInfoService {
       .fetchFirst();
     if (Objects.isNull(ipdReferredInfoDtoFromDB) &&
       StringUtils.isEmpty(prescription.getReferredDepartmentId()) || StringUtils.isEmpty(prescription.getReferredDoctorId())) {
-      this.save(IpdReferredInfoTransform.toIpdReferredInfoDto(prescription));
+/*      this.save(IpdReferredInfoTransform.toIpdReferredInfoDto(prescription));*/
     }
     if (!Objects.isNull(ipdReferredInfoDtoFromDB)) {
       if (StringUtils.isEmpty(prescription.getReferredDepartmentId()) || StringUtils.isEmpty(prescription.getReferredDoctorId())) {

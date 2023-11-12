@@ -297,9 +297,9 @@ public class Prescription extends Auditable {
   private String otRequestDepartmentNameTo;
 
   @Column(name = "ot_propose_date")
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  @JsonFormat(pattern = "yyyy-MM-dd")
-  private LocalDate otProposeDate;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime otProposeDate;
 
   @Column(name = "ot_id")   // clinicalLookup
   private String otId;

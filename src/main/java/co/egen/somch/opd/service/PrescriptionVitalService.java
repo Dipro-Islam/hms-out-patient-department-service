@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionVitalDto;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.controller.request_dto.PrescriptionVitalSearchDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.PrescriptionVitalRepository;
@@ -34,9 +35,16 @@ public class PrescriptionVitalService {
   private final PrescriptionVitalRepository prescriptionVitalRepository;
   private final EntityManager entityManager;
 
-  public void savePrescriptionVital(Prescription prescription, List<PrescriptionVitalDto> prescriptionVitalDtoList){
-    if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionVitalDtoList)) {
-      prescriptionVitalRepository.saveAll(mapPrescriptionVitalList(prescription, prescriptionVitalDtoList));
+  public List<PrescriptionVital> savePrescriptionVital(List<PrescriptionVital> prescriptionVitalList){
+    prescriptionVitalList.forEach(e->{
+      if(Objects.isNull(e.getPrescription()) || Objects.isNull(e.getPrescription().getId())){
+        throw new UserInformException("Prescription id is not present in Prescription vital");
+      }
+    });
+    if (!CollectionUtils.isEmpty(prescriptionVitalList)) {
+      return prescriptionVitalRepository.saveAll(prescriptionVitalList);
+    } else {
+      throw new UserInformException("Prescription Vital List is empty");
     }
   }
 

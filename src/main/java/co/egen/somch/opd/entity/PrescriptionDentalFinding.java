@@ -23,6 +23,9 @@ public class PrescriptionDentalFinding extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
+  @Column(name = "id_temp")
+  private String idTemp;
+
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "prescription_id",
     foreignKey = @ForeignKey(name = "fk_opd_prescription_dental_finding_prescription_id"))
@@ -59,4 +62,8 @@ public class PrescriptionDentalFinding extends Auditable {
 
   @OneToMany(mappedBy = "prescriptionDentalFinding", fetch = FetchType.LAZY)
   private List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailList;
+
+  public PrescriptionDentalFinding(String id) {
+    this.id = id;
+  }
 }

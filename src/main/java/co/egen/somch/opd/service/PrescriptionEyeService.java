@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionEyeDto;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.PrescriptionEyeRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
@@ -28,14 +29,14 @@ public class PrescriptionEyeService {
   private final PrescriptionEyeRepository prescriptionEyeRepository;
 
   @Transactional
-  public void savePrescriptionEye(Prescription prescription, PrescriptionEyeDto prescriptionEyeDto) {
-    if (Objects.nonNull(prescription) && Objects.nonNull(prescriptionEyeDto)) {
-      PrescriptionEye prescriptionEye = mapPrescriptionEye(prescriptionEyeDto);
-      prescriptionEye.setPrescription(prescription);
-      prescriptionEye.setPatientId(prescription.getPatientId());
-      prescriptionEye.setPatientRegId(prescription.getPatientRegId());
-      prescriptionEyeRepository.save(prescriptionEye);
+  public PrescriptionEye savePrescriptionEye(PrescriptionEye prescriptionEye) {
+    if (Objects.isNull(prescriptionEye.getPrescription())) {
+      throw new UserInformException("Prescription id is not present in Prescription Eye");
     }
+    if (Objects.isNull(prescriptionEye)) {
+      throw new UserInformException("Prescription Eye is empty");
+    }
+    return prescriptionEyeRepository.save(prescriptionEye);
   }
 
   @Transactional
@@ -53,12 +54,12 @@ public class PrescriptionEyeService {
     final JPAQuery<PrescriptionEye> query = new JPAQuery<>(entityManager);
 
     var prescriptionEye = query.from(pe)
-            .leftJoin(pe.prescription, p)
-            .where(pe.enabled.eq(true)
-                    .and(pe.prescriptionId.eq(prescriptionId)))
-            .fetchFirst();
+      .leftJoin(pe.prescription, p)
+      .where(pe.enabled.eq(true)
+        .and(pe.prescriptionId.eq(prescriptionId)))
+      .fetchFirst();
 
-    if(Objects.isNull(prescriptionEye)) {
+    if (Objects.isNull(prescriptionEye)) {
       return null;
     }
     return mapPrescriptionEyeDto(prescriptionEye);

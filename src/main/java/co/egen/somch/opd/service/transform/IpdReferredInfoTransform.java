@@ -1,33 +1,34 @@
 package co.egen.somch.opd.service.transform;
 
 import co.egen.somch.common.dto.opd_service.IpdReferredInfoDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.opd.entity.Prescription;
 
 public class IpdReferredInfoTransform {
 
-  public static IpdReferredInfoDto toIpdReferredInfoDto(Prescription prescriptionFromDB) {
+  public static IpdReferredInfoDto toIpdReferredInfoDto(PrescriptionDto prescriptionDto) {
     return IpdReferredInfoDto.builder()
-      .prescriptionId(prescriptionFromDB.getId())
-      .prescriptionNcId(prescriptionFromDB.getPrescriptionNcId())
-      .prescriptionDate(prescriptionFromDB.getPrescriptionDate())
-      .prescribedById(prescriptionFromDB.getPrescribedById())
-      .prescribedByName(prescriptionFromDB.getPrescribedByName())
-      .patientId(prescriptionFromDB.getPatientId())
-      .patientRegId(prescriptionFromDB.getPatientRegId())
-      .patientName(prescriptionFromDB.getPatientName())
-      .admissionId(prescriptionFromDB.getAdmissionId())
-      .admissionNcId(prescriptionFromDB.getAdmissionNcId())
-      .dob(prescriptionFromDB.getDob())
-      .genderId(prescriptionFromDB.getGenderId())
-      .genderName(prescriptionFromDB.getGenderName())
-      .departmentId(prescriptionFromDB.getDepartmentId())
-      .departmentName(prescriptionFromDB.getDepartmentName())
-      .referredDoctorId(prescriptionFromDB.getReferredDoctorId())
-      .referredDoctorName(prescriptionFromDB.getReferredDoctorName())
-      .referredDepartmentId(prescriptionFromDB.getReferredDepartmentId())
-      .referredDepartmentName(prescriptionFromDB.getReferredDepartmentName())
-      .referredHospitalId(prescriptionFromDB.getReferredHospitalId())
-      .referredHospitalName(prescriptionFromDB.getReferredHospitalName())
+      .prescriptionId(prescriptionDto.getId())
+      .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
+      .prescriptionDate(prescriptionDto.getPrescriptionDate())
+      .prescribedById(prescriptionDto.getPrescribedById())
+      .prescribedByName(prescriptionDto.getPrescribedByName())
+      .patientId(prescriptionDto.getPatientId())
+      .patientRegId(prescriptionDto.getPatientRegId())
+      .patientName(prescriptionDto.getPatientName())
+      .admissionId(prescriptionDto.getAdmissionId())
+      .admissionNcId(prescriptionDto.getAdmissionNcId())
+      .dob(prescriptionDto.getDob())
+      .genderId(prescriptionDto.getGenderId())
+      .genderName(prescriptionDto.getGenderName())
+      .departmentId(prescriptionDto.getDepartmentId())
+      .departmentName(prescriptionDto.getDepartmentName())
+      .referredDoctorId(prescriptionDto.getReferredDoctorId())
+      .referredDoctorName(prescriptionDto.getReferredDoctorName())
+      .referredDepartmentId(prescriptionDto.getReferredDepartmentId())
+      .referredDepartmentName(prescriptionDto.getReferredDepartmentName())
+      .referredHospitalId(prescriptionDto.getReferredHospitalId())
+      .referredHospitalName(prescriptionDto.getReferredHospitalName())
       .build();
   }
 
