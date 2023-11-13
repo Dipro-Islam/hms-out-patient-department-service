@@ -113,6 +113,7 @@ public class PrescriptionProcedureService {
 
   public void updatePrescriptionProcedureByPrescriptionId(Prescription prescription, List<PrescriptionProcedureDto> requestedPrescriptionProcedureDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionProcedureDtoList)) {
+
       List<PrescriptionProcedure> requestedPrescriptionProcedureList = requestedPrescriptionProcedureDtoList.stream()
         .map(prescriptionProcedureDto -> mapPrescriptionProcedure(prescription, prescriptionProcedureDto))
         .collect(Collectors.toList());

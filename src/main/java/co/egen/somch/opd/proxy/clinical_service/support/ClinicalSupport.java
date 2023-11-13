@@ -20,23 +20,20 @@ public class ClinicalSupport {
 
   private final ClinicalApi clinicalApi;
 
-  public AdmissionRequestDto saveAdmissionRequest(AdmissionRequestDto admissionRequestDto) {
-    ApiResponse<AdmissionRequestDto> admissionRequestDtoApiResponse = clinicalApi.saveAdmissionRequest(admissionRequestDto).getBody();
-    return Optional.of(admissionRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Admission Request save failed."));
-  }
 
   public PrescriptionDto saveAbcd(PrescriptionDto prescriptionDto) {
     ApiResponse<PrescriptionDto> abcdRequestDtoApiResponse = clinicalApi.saveAbcdRequest(prescriptionDto).getBody();
     return Optional.of(abcdRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Abcd save failed."));
   }
 
+  public PrescriptionDto updateAbcd(PrescriptionDto prescriptionDto) {
+    ApiResponse<PrescriptionDto> abcdRequestDtoApiResponse = clinicalApi.updateAbcdRequest(prescriptionDto).getBody();
+    return Optional.of(abcdRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Abcd update failed."));
+  }
+
   public PatientAdmissionInfoDto getOneAdmissionInfoByPatient(PatientAdmissionInfoSearchDto patientAdmissionInfoSearchDto) {
     ApiResponse<PatientAdmissionInfoDto> patientAdmissionInfoDtoApiResponse = clinicalApi.getOneAdmissionInfoByPatient(patientAdmissionInfoSearchDto).getBody();
     return Optional.of(patientAdmissionInfoDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Patient Admission Info search failed."));
-  }
-
-  public AdmissionRequestDto updateAdmissionRequest(AdmissionRequestDto admissionRequestDto) {
-    return clinicalApi.updateAdmissionRequest(admissionRequestDto).getBody().getData();
   }
 
   public TransferRequestDto saveTransferRequest(TransferRequestDto transferRequestDto) {

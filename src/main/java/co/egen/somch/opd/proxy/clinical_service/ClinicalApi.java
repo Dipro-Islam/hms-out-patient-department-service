@@ -18,47 +18,33 @@ import java.util.List;
 
 @FeignClient(name = "clinical-service", configuration = FeignProxyConfig.class)
 public interface ClinicalApi {
-
-  @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveAdmissionRequest)
-  ResponseEntity<ApiResponse<AdmissionRequestDto>> saveAdmissionRequest(
-    @RequestBody AdmissionRequestDto admissionRequestDto);
-
   @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveAbcdRequest)
   ResponseEntity<ApiResponse<PrescriptionDto>> saveAbcdRequest(
     @RequestBody PrescriptionDto prescriptionDto);
-
+  @PutMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveAbcdRequest)
+  ResponseEntity<ApiResponse<PrescriptionDto>> updateAbcdRequest(
+    @RequestBody PrescriptionDto prescriptionDto);
   @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISearchAdmissionInfo)
   ResponseEntity<ApiResponse<PatientAdmissionInfoDto>> getOneAdmissionInfoByPatient(
     @RequestBody PatientAdmissionInfoSearchDto patientAdmissionInfoSearchDto);
-
-  @PutMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveAdmissionRequest)
-  ResponseEntity<ApiResponse<AdmissionRequestDto>> updateAdmissionRequest(
-    @RequestBody AdmissionRequestDto admissionRequestDto);
-
   @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveTransferRequest)
   ResponseEntity<ApiResponse<TransferRequestDto>> saveTransferRequest(
     @RequestBody TransferRequestDto transferRequestDto);
-
   @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveDischargeRequest)
   ResponseEntity<ApiResponse<DischargeRequestDto>> saveDischargeRequest(
     @RequestBody DischargeRequestDto dischargeRequestDto);
-
   @PutMapping(OpdMicroServiceUsingFeignApi.ClinicalAPIUpdateDischargeRequest)
   ResponseEntity<ApiResponse<DischargeRequestDto>> updateDischargeRequest(
     @RequestBody DischargeRequestDto dischargeRequestDto);
-
   @PutMapping(OpdMicroServiceUsingFeignApi.ClinicalAPIUpdateOtherServiceRequest)
   ResponseEntity<ApiResponse<List<OtherServiceRequestDto>>> updateOtherServiceRequestList(
     @RequestBody List<PrescriptionProcedureDto> prescriptionProcedureDtoList);
-
   @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveDeathDeclarationInfo)
   ResponseEntity<ApiResponse<DeathDeclarationInfoDto>> saveDeathDeclarationInfo(
     @RequestBody DeathDeclarationInfoDto deathDeclarationInfoDto);
-
   @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPIPoliceCase)
   ResponseEntity<ApiResponse<PatientPoliceCaseDto>> saveUpdatePoliceCase(
     @RequestBody PatientPoliceCaseDto patientPoliceCaseDto);
-
   @DeleteMapping(OpdMicroServiceUsingFeignApi.ClinicalAPIPoliceCase)
   ResponseEntity<ApiResponse<Boolean>> deletePoliceCase(
     @RequestBody PatientPoliceCaseDto patientPoliceCaseDto);
