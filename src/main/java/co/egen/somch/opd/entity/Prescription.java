@@ -148,6 +148,12 @@ public class Prescription extends Auditable {
   @Column(name = "ipd_transfer_request_id")
   private String ipdTransferRequestId;
 
+  @Column(name = "ipd_transfer_request_department_id_to")
+  private String ipdTransferRequestDepartmentIdTo;
+
+  @Column(name = "ipd_transfer_request_department_name_to")
+  private String ipdTransferRequestDepartmentNameTo;
+
   @OneToOne(mappedBy = "prescription", fetch = FetchType.LAZY)
   @LazyToOne(LazyToOneOption.PROXY)
   private ReferredAppointmentInfo referredAppointmentInfo;

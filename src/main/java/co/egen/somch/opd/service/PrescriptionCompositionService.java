@@ -322,6 +322,7 @@ public class PrescriptionCompositionService {
       prescriptionProcedure.setAdmissionId(prescriptionDto.getAdmissionId());
       prescriptionProcedure.setAdmissionNcId(prescriptionDto.getAdmissionNcId());
       prescriptionProcedure.setPrescription(new Prescription(prescriptionDto.getId()));
+      prescriptionProcedure.setPrescriptionId(prescriptionDto.getId());
       prescriptionProcedure.setPrescriptionNcId(prescriptionDto.getPrescriptionNcId());
       return prescriptionProcedure;
     }).collect(Collectors.toList());
@@ -335,6 +336,7 @@ public class PrescriptionCompositionService {
       prescriptionFileUpload.setAdmissionId(prescriptionDto.getAdmissionId());
       prescriptionFileUpload.setAdmissionNcId(prescriptionDto.getAdmissionNcId());
       prescriptionFileUpload.setPrescription(new Prescription(prescriptionDto.getId()));
+      prescriptionFileUpload.setPrescriptionId(prescriptionDto.getId());
       prescriptionFileUpload.setPrescriptionNcId(prescriptionDto.getPrescriptionNcId());
       return prescriptionFileUpload;
     }).collect(Collectors.toList());
@@ -347,6 +349,7 @@ public class PrescriptionCompositionService {
     prescriptionEye.setAdmissionId(prescriptionDto.getAdmissionId());
     prescriptionEye.setAdmissionNcId(prescriptionDto.getAdmissionNcId());
     prescriptionEye.setPrescription(new Prescription(prescriptionDto.getId()));
+    prescriptionEye.setPrescriptionId(prescriptionDto.getId());
     prescriptionEye.setPrescriptionNcId(prescriptionDto.getPrescriptionNcId());
     return prescriptionEye;
   }
@@ -360,6 +363,7 @@ public class PrescriptionCompositionService {
       prescriptionDentalFinding.setAdmissionId(prescriptionDto.getAdmissionId());
       prescriptionDentalFinding.setAdmissionNcId(prescriptionDto.getAdmissionNcId());
       prescriptionDentalFinding.setPrescription(new Prescription(prescriptionDto.getId()));
+      prescriptionDentalFinding.setPrescriptionId(prescriptionDto.getId());
       prescriptionDentalFinding.setPrescriptionNcId(prescriptionDto.getPrescriptionNcId());
       prescriptionDentalFinding.setIdTemp(pdfd.getId());
       return prescriptionDentalFinding;
@@ -396,25 +400,6 @@ public class PrescriptionCompositionService {
         }).findFirst().orElse(null);
     }).collect(Collectors.toList());
   }
-
-  List<PrescriptionDentalFinding> toPrescriptionDentalFindingDetailList(PrescriptionDto prescriptionDto,
-                                                                        List<PrescriptionDentalFinding> prescriptionDentalFindingList,
-                                                                        List<PrescriptionDentalFindingDto> prescriptionDentalFindingDtoList
-  ) {
-    return prescriptionDentalFindingDtoList.stream().map(pdfd -> {
-      PrescriptionDentalFinding prescriptionDentalFinding = TransformUtil.copyProp(pdfd, PrescriptionDentalFinding.class);
-      prescriptionDentalFinding.setPatientId(prescriptionDto.getPatientId());
-      prescriptionDentalFinding.setPatientRegId(prescriptionDto.getPatientRegId());
-      prescriptionDentalFinding.setAdmissionId(prescriptionDto.getAdmissionId());
-      prescriptionDentalFinding.setAdmissionNcId(prescriptionDto.getAdmissionNcId());
-      prescriptionDentalFinding.setPrescription(new Prescription(prescriptionDto.getId()));
-      prescriptionDentalFinding.setPrescriptionNcId(prescriptionDto.getPrescriptionNcId());
-     /* prescriptionDentalFinding.setPrescriptionDentalFindingDetailList(
-        TransformUtil.copyList(pdfd.getPrescriptionDentalFindingDetailDtoList(), PrescriptionDentalFindingDetail.class));*/
-      return prescriptionDentalFinding;
-    }).collect(Collectors.toList());
-  }
-
   List<PrescriptionDentalTreatmentPlan> toPrescriptionDentalTreatmentPlanList(PrescriptionDto prescriptionDto, List<PrescriptionDentalTreatmentPlanDto> prescriptionDentalTreatmentPlanDtoList) {
     return prescriptionDentalTreatmentPlanDtoList.stream().map(pdtpd -> {
       PrescriptionDentalTreatmentPlan prescriptionDentalTreatmentPlan = TransformUtil.copyProp(pdtpd, PrescriptionDentalTreatmentPlan.class);
@@ -423,6 +408,7 @@ public class PrescriptionCompositionService {
       prescriptionDentalTreatmentPlan.setAdmissionId(prescriptionDto.getAdmissionId());
       prescriptionDentalTreatmentPlan.setAdmissionNcId(prescriptionDto.getAdmissionNcId());
       prescriptionDentalTreatmentPlan.setPrescription(new Prescription(prescriptionDto.getId()));
+      prescriptionDentalTreatmentPlan.setPrescriptionId(prescriptionDto.getId());
       prescriptionDentalTreatmentPlan.setPrescriptionNcId(prescriptionDto.getPrescriptionNcId());
       return prescriptionDentalTreatmentPlan;
     }).collect(Collectors.toList());
@@ -436,6 +422,7 @@ public class PrescriptionCompositionService {
       prescriptionTherapy.setAdmissionId(prescriptionDto.getAdmissionId());
       prescriptionTherapy.setAdmissionNcId(prescriptionDto.getAdmissionNcId());
       prescriptionTherapy.setPrescription(new Prescription(prescriptionDto.getId()));
+      prescriptionTherapy.setPrescriptionId(prescriptionDto.getId());
       prescriptionTherapy.setPrescriptionNcId(prescriptionDto.getPrescriptionNcId());
       return prescriptionTherapy;
     }).collect(Collectors.toList());
@@ -449,6 +436,7 @@ public class PrescriptionCompositionService {
       prescriptionTreatment.setAdmissionId(prescriptionDto.getAdmissionId());
       prescriptionTreatment.setAdmissionNcId(prescriptionDto.getAdmissionNcId());
       prescriptionTreatment.setPrescription(new Prescription(prescriptionDto.getId()));
+      prescriptionTreatment.setPrescriptionId(prescriptionDto.getId());
       prescriptionTreatment.setPrescriptionNcId(prescriptionDto.getPrescriptionNcId());
       return prescriptionTreatment;
     }).collect(Collectors.toList());

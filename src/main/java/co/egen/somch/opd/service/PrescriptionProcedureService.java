@@ -49,7 +49,8 @@ public class PrescriptionProcedureService {
       }
     });
     if (!CollectionUtils.isEmpty(prescriptionProcedureList)) {
-      return prescriptionProcedureRepository.saveAll(prescriptionProcedureList);
+      List<PrescriptionProcedure> prescriptionProcedureListSaved = prescriptionProcedureRepository.saveAll(prescriptionProcedureList);
+      return prescriptionProcedureListSaved;
     } else {
       throw new UserInformException("Prescription Procedure List is empty");
     }
