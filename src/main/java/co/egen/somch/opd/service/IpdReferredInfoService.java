@@ -2,6 +2,7 @@ package co.egen.somch.opd.service;
 import co.egen.somch.common.dto.clinical_service.request_dto.PatientAdmissionInfoSearchDto;
 import co.egen.somch.common.dto.opd_service.IpdReferredInfoDto;
 
+import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.utill.TransformUtil;
 import co.egen.somch.opd.controller.request_dto.IpdReferredInfoSearchDto;
 import co.egen.somch.opd.entity.IpdReferredInfo;
@@ -50,25 +51,25 @@ public class IpdReferredInfoService {
         TransformUtil.copyProp(ipdReferredInfoDto, IpdReferredInfo.class)), IpdReferredInfoDto.class);
   }
 
-  public void update(Prescription prescription) {
+  public void update(PrescriptionDto prescriptionDto) {
 
     final QIpdReferredInfo qIpdReferredInfo = QIpdReferredInfo.ipdReferredInfo;
     final JPAQuery<IpdReferredInfo> query = new JPAQuery<>(entityManager);
     var ipdReferredInfoDtoFromDB = query.from(qIpdReferredInfo)
-      .where(qIpdReferredInfo.prescriptionId.eq(prescription.getId()))
+      .where(qIpdReferredInfo.prescriptionId.eq(prescriptionDto.getId()))
       .fetchFirst();
     if (Objects.isNull(ipdReferredInfoDtoFromDB) &&
-      StringUtils.isEmpty(prescription.getReferredDepartmentId()) || StringUtils.isEmpty(prescription.getReferredDoctorId())) {
-/*      this.save(IpdReferredInfoTransform.toIpdReferredInfoDto(prescription));*/
+      StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId()) || StringUtils.isEmpty(prescriptionDto.getReferredDoctorId())) {
+      this.save(IpdReferredInfoTransform.toIpdReferredInfoDto(prescriptionDto));
     }
     if (!Objects.isNull(ipdReferredInfoDtoFromDB)) {
-      if (StringUtils.isEmpty(prescription.getReferredDepartmentId()) || StringUtils.isEmpty(prescription.getReferredDoctorId())) {
-        ipdReferredInfoDtoFromDB.setReferredDepartmentId(prescription.getReferredDepartmentId());
-        ipdReferredInfoDtoFromDB.setReferredDepartmentName(prescription.getReferredDepartmentName());
-        ipdReferredInfoDtoFromDB.setReferredDoctorId(prescription.getReferredDoctorId());
-        ipdReferredInfoDtoFromDB.setReferredDoctorName(prescription.getReferredDoctorName());
-        ipdReferredInfoDtoFromDB.setReferredHospitalId(prescription.getReferredHospitalId());
-        ipdReferredInfoDtoFromDB.setReferredHospitalName(prescription.getReferredHospitalName());
+      if (StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId()) || StringUtils.isEmpty(prescriptionDto.getReferredDoctorId())) {
+        ipdReferredInfoDtoFromDB.setReferredDepartmentId(prescriptionDto.getReferredDepartmentId());
+        ipdReferredInfoDtoFromDB.setReferredDepartmentName(prescriptionDto.getReferredDepartmentName());
+        ipdReferredInfoDtoFromDB.setReferredDoctorId(prescriptionDto.getReferredDoctorId());
+        ipdReferredInfoDtoFromDB.setReferredDoctorName(prescriptionDto.getReferredDoctorName());
+        ipdReferredInfoDtoFromDB.setReferredHospitalId(prescriptionDto.getReferredHospitalId());
+        ipdReferredInfoDtoFromDB.setReferredHospitalName(prescriptionDto.getReferredHospitalName());
         this.save(TransformUtil.copyProp(ipdReferredInfoDtoFromDB, IpdReferredInfoDto.class));
       } else {
         ipdReferredInfoRepository.deleteById(ipdReferredInfoDtoFromDB.getId());

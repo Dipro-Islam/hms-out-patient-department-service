@@ -81,7 +81,7 @@ public class PrescriptionCompositionService {
 
 
   @Transactional
-  public PrescriptionDto savePrescriptionComposition1(PrescriptionDto prescriptionDtoRequest, PrescriptionDto prescriptionDtoForReturn) {
+  public PrescriptionDto savePrescriptionComposition(PrescriptionDto prescriptionDtoRequest, PrescriptionDto prescriptionDtoForReturn) {
 
     if (!CollectionUtils.isEmpty(prescriptionDtoRequest.getPrescriptionVitalDtoList())) {
       List<PrescriptionVital> prescriptionVitalList = toPrescriptionVitalList(prescriptionDtoForReturn, prescriptionDtoRequest.getPrescriptionVitalDtoList());
