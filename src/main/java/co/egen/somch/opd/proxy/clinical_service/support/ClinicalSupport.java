@@ -21,14 +21,14 @@ public class ClinicalSupport {
   private final ClinicalApi clinicalApi;
 
 
-  public PrescriptionDto saveAbcd(PrescriptionDto prescriptionDto) {
-    ApiResponse<PrescriptionDto> abcdRequestDtoApiResponse = clinicalApi.saveAbcdRequest(prescriptionDto).getBody();
-    return Optional.of(abcdRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Abcd save failed."));
+  public PrescriptionDto saveAdmissionWithRequisition(PrescriptionDto prescriptionDto) {
+    ApiResponse<PrescriptionDto> admissionWithRequisitionApiResponse = clinicalApi.saveAdmissionWithRequisition(prescriptionDto).getBody();
+    return Optional.of(admissionWithRequisitionApiResponse.getData()).orElseThrow(() -> new UserInformException("Admission With Requisition save failed."));
   }
 
-  public PrescriptionDto updateAbcd(PrescriptionDto prescriptionDto) {
-    ApiResponse<PrescriptionDto> abcdRequestDtoApiResponse = clinicalApi.updateAbcdRequest(prescriptionDto).getBody();
-    return Optional.of(abcdRequestDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Abcd update failed."));
+  public PrescriptionDto updateAdmissionWithRequisition(PrescriptionDto prescriptionDto) {
+    ApiResponse<PrescriptionDto> admissionWithRequisitionApiResponse = clinicalApi.updateAdmissionWithRequisition(prescriptionDto).getBody();
+    return Optional.of(admissionWithRequisitionApiResponse.getData()).orElseThrow(() -> new UserInformException("Admission With Requisition  update failed."));
   }
 
   public PatientAdmissionInfoDto getOneAdmissionInfoByPatient(PatientAdmissionInfoSearchDto patientAdmissionInfoSearchDto) {

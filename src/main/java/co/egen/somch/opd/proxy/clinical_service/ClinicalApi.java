@@ -18,11 +18,11 @@ import java.util.List;
 
 @FeignClient(name = "clinical-service", configuration = FeignProxyConfig.class)
 public interface ClinicalApi {
-  @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveAbcdRequest)
-  ResponseEntity<ApiResponse<PrescriptionDto>> saveAbcdRequest(
+  @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPIAdmissionWithRequisition)
+  ResponseEntity<ApiResponse<PrescriptionDto>> saveAdmissionWithRequisition(
     @RequestBody PrescriptionDto prescriptionDto);
-  @PutMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveAbcdRequest)
-  ResponseEntity<ApiResponse<PrescriptionDto>> updateAbcdRequest(
+  @PutMapping(OpdMicroServiceUsingFeignApi.ClinicalAPIAdmissionWithRequisition)
+  ResponseEntity<ApiResponse<PrescriptionDto>> updateAdmissionWithRequisition(
     @RequestBody PrescriptionDto prescriptionDto);
   @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISearchAdmissionInfo)
   ResponseEntity<ApiResponse<PatientAdmissionInfoDto>> getOneAdmissionInfoByPatient(

@@ -128,7 +128,7 @@ public class PrescriptionService {
         .updateAppointmentStatusForPrescriptionSaveAndUpdate(prescriptionDtoRequest.getAppointmentDto().getId());
     }
 
-    PrescriptionDto prescriptionDtoFromClinical = clinicalSupport.saveAbcd(prescriptionDtoForReturn);
+    PrescriptionDto prescriptionDtoFromClinical = clinicalSupport.saveAdmissionWithRequisition(prescriptionDtoForReturn);
     Prescription prescriptionFromClinical = TransformUtil.copyProp(prescriptionDtoFromClinical, Prescription.class);
     if (Objects.nonNull(prescriptionDtoRequest.getAppointmentId())) {
       prescriptionFromClinical.setAppointment(new Appointment(prescriptionDtoRequest.getAppointmentId()));
@@ -161,7 +161,7 @@ public class PrescriptionService {
     var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionDtoForReturn);
     pharmacySupport.updateMedicineDelivery(medicineDeliveryDto);
 
-    PrescriptionDto prescriptionDtoFromClinical = clinicalSupport.updateAbcd(prescriptionDtoForReturn);
+    PrescriptionDto prescriptionDtoFromClinical = clinicalSupport.updateAdmissionWithRequisition(prescriptionDtoForReturn);
     Prescription prescriptionFromClinical = TransformUtil.copyProp(prescriptionDtoFromClinical, Prescription.class);
     if (Objects.nonNull(prescriptionDtoRequest.getAppointmentId())) {
       prescriptionFromClinical.setAppointment(new Appointment(prescriptionDtoRequest.getAppointmentId()));
