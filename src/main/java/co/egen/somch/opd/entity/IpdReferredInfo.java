@@ -1,6 +1,8 @@
 package co.egen.somch.opd.entity;
 
 
+import co.egen.somch.common.enums.opd_service.InvestigationStatusEnum;
+import co.egen.somch.common.enums.opd_service.IpdReferredInfoStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import lombok.experimental.Accessors;
@@ -30,17 +32,6 @@ public class IpdReferredInfo extends Auditable {
 
   @Column(name = "prescription_nc_id", nullable = false)
   private String prescriptionNcId;
-
-  @Column(name = "prescription_date")
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-  private LocalDateTime prescriptionDate;
-
-  @Column(name = "prescribed_by_id")
-  private String prescribedById;
-
-  @Column(name = "prescribed_by_name")
-  private String prescribedByName;
 
   @Column(name = "patient_id")
   private String patientId;
@@ -92,11 +83,28 @@ public class IpdReferredInfo extends Auditable {
   @Column(name = "bed_name")
   private String bedName;
 
+  @Column(name = "prescription_date")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime prescriptionDate;   // referredDate
+
+  @Column(name = "prescribed_by_id")
+  private String prescribedById;     // referredFromDoctorId
+
+  @Column(name = "prescribed_by_name")
+  private String prescribedByName;    // referredFromDoctorName
+
   @Column(name = "referred_doctor_id")
-  private String referredDoctorId;
+  private String referredToDoctorId;
 
   @Column(name = "referred_doctor_name")
-  private String referredDoctorName;
+  private String referredToDoctorName;
+
+  @Column(name = "admitted_under_doctor_id")
+  private String admittedUnderDoctorId;
+
+  @Column(name = "admitted_under_doctor_name")
+  private String admittedUnderDoctorName;
 
   @Column(name = "referred_department_id")
   private String referredDepartmentId;
@@ -109,6 +117,13 @@ public class IpdReferredInfo extends Auditable {
 
   @Column(name = "referred_hospital_name")
   private String referredHospitalName;
+
+  @Column(name = "ipd_referred_info_status_key", nullable = false)
+  @Enumerated(EnumType.STRING)
+  private IpdReferredInfoStatus ipdReferredInfoStatusKey;
+
+  @Column(name = "ipd_referred_info_status_value")
+  private String ipdReferredInfoStatusValue;
 
 
   public IpdReferredInfo(String id) {

@@ -66,8 +66,8 @@ public class IpdReferredInfoService {
       if (StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId()) || StringUtils.isEmpty(prescriptionDto.getReferredDoctorId())) {
         ipdReferredInfoDtoFromDB.setReferredDepartmentId(prescriptionDto.getReferredDepartmentId());
         ipdReferredInfoDtoFromDB.setReferredDepartmentName(prescriptionDto.getReferredDepartmentName());
-        ipdReferredInfoDtoFromDB.setReferredDoctorId(prescriptionDto.getReferredDoctorId());
-        ipdReferredInfoDtoFromDB.setReferredDoctorName(prescriptionDto.getReferredDoctorName());
+        ipdReferredInfoDtoFromDB.setReferredToDoctorId(prescriptionDto.getReferredDoctorId());
+        ipdReferredInfoDtoFromDB.setReferredToDoctorName(prescriptionDto.getReferredDoctorName());
         ipdReferredInfoDtoFromDB.setReferredHospitalId(prescriptionDto.getReferredHospitalId());
         ipdReferredInfoDtoFromDB.setReferredHospitalName(prescriptionDto.getReferredHospitalName());
         this.save(TransformUtil.copyProp(ipdReferredInfoDtoFromDB, IpdReferredInfoDto.class));
