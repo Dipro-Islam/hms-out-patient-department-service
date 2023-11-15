@@ -1,6 +1,7 @@
 package co.egen.somch.opd.proxy.registration_service;
 
 import co.egen.somch.common.dto.registration_service.*;
+import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessSearchDto;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
