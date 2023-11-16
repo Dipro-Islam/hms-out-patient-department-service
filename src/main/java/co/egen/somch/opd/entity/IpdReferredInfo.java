@@ -94,10 +94,10 @@ public class IpdReferredInfo extends Auditable {
   @Column(name = "prescribed_by_name")
   private String prescribedByName;    // referredFromDoctorName
 
-  @Column(name = "referred_doctor_id")
+  @Column(name = "referred_to_doctor_id")
   private String referredToDoctorId;
 
-  @Column(name = "referred_doctor_name")
+  @Column(name = "referred_to_doctor_name")
   private String referredToDoctorName;
 
   @Column(name = "admitted_under_doctor_id")

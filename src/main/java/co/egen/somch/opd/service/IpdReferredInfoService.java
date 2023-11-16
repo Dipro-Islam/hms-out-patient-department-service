@@ -3,6 +3,7 @@ import co.egen.somch.common.dto.clinical_service.request_dto.PatientAdmissionInf
 import co.egen.somch.common.dto.opd_service.IpdReferredInfoDto;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
+import co.egen.somch.common.enums.opd_service.IpdReferredInfoStatus;
 import co.egen.somch.common.utill.TransformUtil;
 import co.egen.somch.opd.controller.request_dto.IpdReferredInfoSearchDto;
 import co.egen.somch.opd.entity.IpdReferredInfo;
@@ -45,6 +46,11 @@ public class IpdReferredInfoService {
     ipdReferredInfoDto.setBedName(patientAdmissionInfoDto.getBedName());
     ipdReferredInfoDto.setIpdUnitId(patientAdmissionInfoDto.getIpdUnitId());
     ipdReferredInfoDto.setIpdUnitName(patientAdmissionInfoDto.getIpdUnitName());
+    ipdReferredInfoDto.setIpdReferredInfoStatusKey(IpdReferredInfoStatus.Pending);
+    ipdReferredInfoDto.setIpdReferredInfoStatusValue(IpdReferredInfoStatus.Pending.getValue());
+    ipdReferredInfoDto.setAdmittedUnderDoctorId(patientAdmissionInfoDto.getAdmittedUnderDoctorId());
+    ipdReferredInfoDto.setAdmittedUnderDoctorName(patientAdmissionInfoDto.getAdmittedUnderDoctorName());
+
 
     return TransformUtil.copyProp(
       ipdReferredInfoRepository.save(
