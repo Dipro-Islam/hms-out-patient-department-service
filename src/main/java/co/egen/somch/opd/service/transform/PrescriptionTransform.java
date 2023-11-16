@@ -446,8 +446,8 @@ public class PrescriptionTransform {
       .otRequestDepartmentIdTo(prescriptionDto.getOtRequestDepartmentIdTo())
       .otRequestDepartmentNameTo(prescriptionDto.getOtRequestDepartmentNameTo())
       .otProposeDate(prescriptionDto.getOtProposeDate())
-      .otId(prescriptionDto.getOtId())
-      .otName(prescriptionDto.getOtName())
+      .otSetupId(prescriptionDto.getOtSetupId())
+      .otSetupName(prescriptionDto.getOtSetupName())
       .onBehalfOfDoctorIdForOtRequest(prescriptionDto.getOnBehalfOfDoctorIdForOtRequest())
       .onBehalfOfDoctorNameForOtRequest(prescriptionDto.getOnBehalfOfDoctorNameForOtRequest())
 

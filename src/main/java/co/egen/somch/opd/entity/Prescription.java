@@ -308,11 +308,11 @@ public class Prescription extends Auditable {
   @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
   private LocalDateTime otProposeDate;
 
-  @Column(name = "ot_id")   // clinicalLookup
-  private String otId;
+  @Column(name = "ot_setup_id")
+  private String otSetupId;
 
-  @Column(name = "ot_name")
-  private String otName;
+  @Column(name = "ot_setup_name")
+  private String otSetupName;
 
   @Column(name = "on_behalf_of_doctor_id_for_ot_request")
   private String onBehalfOfDoctorIdForOtRequest;
