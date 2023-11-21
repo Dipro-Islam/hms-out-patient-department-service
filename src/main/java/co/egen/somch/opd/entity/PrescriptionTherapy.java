@@ -46,35 +46,30 @@ public class PrescriptionTherapy extends Auditable {
   @Column(name = "user_input")
   private String userInput;
   @Column(name = "opd_lookup_detail_id")
-  private String opdLookupDetailId;
+  private String opdLookupDetailId;        // therapyId
   @Column(name = "opd_lookup_detail_name")
-  private String opdLookupDetailName;
+  private String opdLookupDetailName;     // therapyName
   @Column(name = "opd_lookup_detail_nc_id")
   private String opdLookupDetailNcId;
 
-
   @Column(name = "duration_for_therapy")
-  private Double durationForTherapy;
-
+  private Double durationForTherapy;   // not using now
   @Column(name = "duration_unit_id_for_therapy")
-  private String durationUnitIdForTherapy;  //lookup
-
+  private String durationUnitIdForTherapy;  // not using now (lookup)
   @Column(name = "duration_unit_name_for_therapy")
-  private String durationUnitNameForTherapy;  //lookup
+  private String durationUnitNameForTherapy;  // not using now (lookup)
 
+  @Column(name = "number_of_session")
+  private Double numberOfSession;  // therapyRequest- quantity
 
   @Column(name = "duration_for_session")
-  private Double durationForSession;
+  private Double durationForSession;       // session duration
 
   @Column(name = "duration_unit_id_for_session")
-  private String durationUnitIdForSession; //lookup
+  private String durationUnitIdForSession; //lookup   // session duration unit
 
   @Column(name = "duration_unit_name_for_session")
   private String durationUnitNameForSession; //lookup
-
-  @Column(name = "number_of_session")
-  private Double numberOfSession;
-
 
   public PrescriptionTherapy(String id) {
     this.id = id;
