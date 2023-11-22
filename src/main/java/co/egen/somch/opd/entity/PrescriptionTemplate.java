@@ -156,6 +156,13 @@ public class PrescriptionTemplate extends Auditable {
   @Column(name = "police_case_reason", length = 6000)
   private String policeCaseReason; //lookup
 
+  @Column(name = "prescription_type_key", nullable = false)
+  @Enumerated(EnumType.STRING)
+  private PrescriptionType prescriptionTypeKey;
+
+  @Column(name = "prescription_type_value", nullable = false)
+  private String prescriptionTypeValue;
+
 
   @OneToMany(mappedBy = "prescriptionTemplate", fetch = FetchType.LAZY)
   private List<PrescriptionTemplateChiefComplaint> prescriptionTemplateChiefComplaintList;
