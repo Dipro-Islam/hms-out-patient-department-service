@@ -4,6 +4,7 @@ import co.egen.somch.common.enums.opd_service.PrescriptionType;
 import lombok.*;
 import co.egen.somch.common.dto.SearchDto;
 
+import javax.persistence.Column;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 
@@ -17,8 +18,11 @@ public class PrescriptionTemplateSearchDto extends SearchDto {
   private String templateLink;
   private String name;
   private String matchedName;
+
   @Enumerated(EnumType.STRING)
-  private PrescriptionType templateTypeKey;
+  private PrescriptionType prescriptionTypeKey;
+  private String prescriptionTypeValue;
+
   private String templateTypeValue;
   private String prescribedById;
   private String prescribedByName;
