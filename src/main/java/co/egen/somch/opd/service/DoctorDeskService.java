@@ -83,7 +83,6 @@ public class DoctorDeskService {
     // set DoctorDeskRoomResponse  by departmentId, departmentRoomProjectionList, appointmentDtoList
     // getDoctorList(String roomId)
     public List<DoctorDeskDepartmentResponse> getDoctorDeskStatus(List<String> departmentTypeList) {
-
         if(CollectionUtils.isEmpty(departmentTypeList)){
            throw new UserInformException("Department type can not be empty");
         }
@@ -95,7 +94,6 @@ public class DoctorDeskService {
         if(CollectionUtils.isEmpty(roomIdListByCurrentEmployee)){
             throw new UserInformException("No Room assigned to this employee");
         }
-
         DepartmentRoomSearchDto departmentRoomSearchDto= new DepartmentRoomSearchDto();
         departmentRoomSearchDto.setRoomIdList(roomIdListByCurrentEmployee);
         departmentRoomSearchDto.setDepartmentTypeList(departmentTypeList);
@@ -133,6 +131,13 @@ public class DoctorDeskService {
                 .setRadiology(drp.getRadiology())
                 .setPathology(drp.getPathology())
                 .setLaboratory(drp.getLaboratory())
+                .setBloodBank(drp.getBloodBank())
+                .setOt(drp.getOt())
+                .setIcu(drp.getIcu())
+                .setGynecology(drp.getGynecology())
+                .setTelemedicine(drp.getTelemedicine())
+                .setOther(drp.getOther())
+                .setDefaultFlag(drp.getDefaultFlag())
                 .setTotalPatientInDepartment(getTotalPatientInDepartment(drp.getDepartmentId(),appointmentDtoListForToday))
                 .setTotalRoomInDepartment(getTotalRoomInDepartment(drp.getDepartmentId(),departmentRoomProjectionList))
                 .setDoctorDeskRoomResponseList(

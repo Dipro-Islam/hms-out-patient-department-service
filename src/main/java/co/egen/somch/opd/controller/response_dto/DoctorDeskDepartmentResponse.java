@@ -29,9 +29,17 @@ public class DoctorDeskDepartmentResponse {
 	private Boolean radiology;
 	private Boolean pathology;
 	private Boolean laboratory;
+	private Boolean bloodBank;
+	private Boolean ot;
+	private Boolean icu;
+
+	private Boolean gynecology;
+	private Boolean telemedicine;
+	private Boolean other;
 
 	private Boolean defaultFlag;
-	
+	private Boolean enabled;
+
 	private Integer totalPatientInDepartment;
 	private Integer totalRoomInDepartment;
 	
