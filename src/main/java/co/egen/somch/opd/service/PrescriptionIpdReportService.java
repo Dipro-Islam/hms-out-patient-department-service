@@ -1,5 +1,7 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.clinical_service.request_dto.PatientAdmissionInfoSearchDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionChronicDiseaseDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.request_dto.PrescriptionSearchDto;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
@@ -7,6 +9,7 @@ import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.opd_service.DiagnosisType;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.dto.prescription_report.PrescriptionLabelReportDto;
+import co.egen.somch.opd.proxy.clinical_service.support.ClinicalSupport;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.service.common.ReportResourceService;
@@ -14,6 +17,7 @@ import co.egen.somch.opd.service.enums.ReportResourceEnum;
 import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
@@ -21,6 +25,7 @@ import java.io.InputStream;
 import java.util.HashMap;
 import java.util.List;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.AgeUtil.AGE_SHORT_FORMATTER;
 import static co.egen.somch.common.utill.AgeUtil.getAge;
@@ -36,6 +41,7 @@ public class PrescriptionIpdReportService {
   private final ReportResourceService reportResourceService;
   private final PrescriptionService prescriptionService;
   private final RegistrationSupport registrationSupport;
+  private final ClinicalSupport clinicalSupport;
 
   private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
 
@@ -114,6 +120,9 @@ public class PrescriptionIpdReportService {
         .patientRegId(prescriptionDto.getPatientRegId())
         .build());
 
+    var patientAdmissionInfoDto =  clinicalSupport.getOneAdmissionInfoByPatient(
+        new PatientAdmissionInfoSearchDto().setPatientId(prescriptionDto.getPatientId()));
+
     EmployeeDto employeeDto = registrationSupport.getEmployeeById(prescriptionDto.getPrescribedById());
 
     var params = new HashMap<String, Object>();
@@ -132,17 +141,17 @@ public class PrescriptionIpdReportService {
     params.put("bloodGroup", patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupName());
     params.put("mobileNo", patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
 
-    params.put("admissionNcId", "A012310000010");
-    params.put("admissionDate", "12/12/2023");
-    params.put("departmentName", "Pharmacy");
-    params.put("wardNo", "Ward-1");
-    params.put("bedNo", "Bed-1");
-    params.put("doctorName", "Dr. Abc");
+    params.put("admissionNcId", patientAdmissionInfoDto.getAdmissionNcId());
+    params.put("admissionDate", DateUtility.formatDate(patientAdmissionInfoDto.getAdmissionDateTime().toLocalDate()));
+    params.put("departmentName", patientAdmissionInfoDto.getDepartmentName());
+    params.put("wardNo", patientAdmissionInfoDto.getWardName());
+    params.put("bedNo",  patientAdmissionInfoDto.getBedName());
+    params.put("doctorName", prescriptionDto.getPrescribedByName());
 
-    params.put("diagnosis", "diagnosis");
-    params.put("dischargeType", "dischargeType");
-    params.put("diseases", "dischargeType");
-    params.put("examinationFindings", "examinationFindings");
+    params.put("diagnosis", StringUtils.isNotEmpty(prescriptionDto.getDrugHistory()) ? prescriptionDto.getDrugHistory() : "");
+    params.put("dischargeType", StringUtils.isNotEmpty(prescriptionDto.getDischargeTypeEnumValue()) ? prescriptionDto.getDischargeTypeEnumValue() : "");
+    params.put("diseases", getDiseases(prescriptionDto));
+    params.put("examinationFindings", StringUtils.isNotEmpty(prescriptionDto.getGeneralExamination()) ? prescriptionDto.getGeneralExamination(): "");
     params.put("dischargeNote", "examinationFindings");
 
     params.put("investigationPathologyList", new JRBeanCollectionDataSource(putInvestigationPathologyListValue(prescriptionDto)));
@@ -158,13 +167,22 @@ public class PrescriptionIpdReportService {
     String followupDate = putFollowupValue(prescriptionDto);
     params.put("disposal", StringUtils.isNotEmpty(disposal) ? disposal : "");
     params.put("followupDate", StringUtils.isNotEmpty(followupDate) ? followupDate: "");
-    params.put("followupNote", "Follow up note");
-    params.put("lifeStyles", "lifeStyles");
+    params.put("followupNote", StringUtils.isNotEmpty(prescriptionDto.getNote()) ? prescriptionDto.getNote() : "");
+    params.put("lifeStyles",  StringUtils.isNotEmpty(prescriptionDto.getLifeStyle()) ? prescriptionDto.getLifeStyle() : "");
 
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
+  }
+
+  public static String getDiseases(PrescriptionDto prescriptionDto) {
+    if(CollectionUtils.isEmpty(prescriptionDto.getPrescriptionChronicDiseaseDtoList())) {
+      return "";
+    }
+    return prescriptionDto.getPrescriptionChronicDiseaseDtoList().stream()
+        .map(PrescriptionChronicDiseaseDto::getOpdLookupDetailName)
+        .collect(Collectors.joining(", "));
   }
 
   public static List<PrescriptionLabelReportDto> getDemoData() {
