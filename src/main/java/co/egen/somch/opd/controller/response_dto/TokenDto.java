@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+//queue display token for ESL
 public class TokenDto {
   private String token_part_1;
   private String part_1_color;

@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+//queue display response for ESL
 public class DoctorQueueDisplayResponseDto {
 
   private MessageDto message;
