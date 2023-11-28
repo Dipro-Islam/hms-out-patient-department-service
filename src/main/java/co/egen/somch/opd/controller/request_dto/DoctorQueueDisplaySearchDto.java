@@ -31,6 +31,8 @@ public class DoctorQueueDisplaySearchDto extends SearchDto {
   private String roomName;
   private String searchTerm;
 
+  private String doctorComputerIp;
+
   private String device_ip;  // for DoctorQueueDisplayForEslController
 
 }
