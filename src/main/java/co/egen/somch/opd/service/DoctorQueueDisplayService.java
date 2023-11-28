@@ -46,11 +46,11 @@ public class DoctorQueueDisplayService {
     final QDoctorQueueDisplay qDoctorQueueDisplay = QDoctorQueueDisplay.doctorQueueDisplay;
     final JPAQuery<DoctorQueueDisplay> query = new JPAQuery<>(entityManager);
     DoctorQueueDisplay doctorQueueDisplay = query.from(qDoctorQueueDisplay)
-      .where(qDoctorQueueDisplay.doctorId.eq(appointment.getPrescribedById()))
+      .where(qDoctorQueueDisplay.doctorId.eq(appointment.getPrescribingById()))
       .orderBy(qDoctorQueueDisplay.createdDate.desc())
       .fetchFirst();
     if (!Objects.nonNull(doctorQueueDisplay)) {
-      throw new UserInformException("Doctor not fount");
+      return new DoctorQueueDisplayDto();
     }
     doctorQueueDisplay.setPatientId(appointment.getPatientId());
     doctorQueueDisplay.setPatientName(appointment.getPatientName());
