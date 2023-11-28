@@ -79,6 +79,7 @@ public class AppointmentService {
   private final CurrentEmployeeProvider currentEmployeeProvider;
   private final AppointmentQueryService appointmentQueryService;
   private final TicketValidatorService ticketValidatorService;
+  private final DoctorQueueDisplayService doctorQueueDisplayService;
 
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
@@ -268,6 +269,7 @@ public class AppointmentService {
     appointment.setPrescribingById(currentEmployeeProvider.getCurrentEmployee().getId());
     appointment.setPrescribingByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
     appointmentRepository.save(appointment);
+    doctorQueueDisplayService.updateFromPrescription(appointment);
   }
 
   /*    public AppointmentResponse updateAppointmentById(String id, AppointmentDto appointmentDto) {
