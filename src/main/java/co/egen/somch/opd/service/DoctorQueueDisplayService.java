@@ -1,12 +1,15 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.clinical_service.AdmissionRequestDto;
 import co.egen.somch.common.dto.opd_service.DoctorQueueDisplayDto;
+import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.utill.TransformUtil;
 import co.egen.somch.opd.controller.request_dto.DoctorQueueDisplaySearchDto;
 import co.egen.somch.opd.controller.response_dto.DoctorQueueDisplayResponseDto;
 import co.egen.somch.opd.controller.response_dto.MessageDto;
 import co.egen.somch.opd.controller.response_dto.TokenDto;
+import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.DoctorQueueDisplay;
 import co.egen.somch.opd.entity.QDoctorQueueDisplay;
 import co.egen.somch.opd.repository.DoctorQueueDisplayRepository;
@@ -15,11 +18,16 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.ObjectUtils;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import javax.transaction.Transactional;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
@@ -34,6 +42,24 @@ public class DoctorQueueDisplayService {
       TransformUtil.copyProp(doctorQueueDisplayDto, DoctorQueueDisplay.class)), DoctorQueueDisplayDto.class);
   }
 
+  public DoctorQueueDisplayDto updateFromPrescription(Appointment appointment) {
+    final QDoctorQueueDisplay qDoctorQueueDisplay = QDoctorQueueDisplay.doctorQueueDisplay;
+    final JPAQuery<DoctorQueueDisplay> query = new JPAQuery<>(entityManager);
+    DoctorQueueDisplay doctorQueueDisplay = query.from(qDoctorQueueDisplay)
+      .where(qDoctorQueueDisplay.doctorId.eq(appointment.getPrescribedById()))
+      .orderBy(qDoctorQueueDisplay.createdDate.desc())
+      .fetchFirst();
+    if (!Objects.nonNull(doctorQueueDisplay)) {
+      throw new UserInformException("Doctor not fount");
+    }
+    doctorQueueDisplay.setPatientId(appointment.getPatientId());
+    doctorQueueDisplay.setPatientName(appointment.getPatientName());
+    doctorQueueDisplay.setCurrentSerialId(String.valueOf(appointment.getSerialNo()));
+    doctorQueueDisplay.setNextSerialId(String.valueOf(appointment.getSerialNo() + 1));
+
+    return TransformUtil.copyProp(doctorQueueDisplayRepository.save(doctorQueueDisplay), DoctorQueueDisplayDto.class);
+  }
+
   public DoctorQueueDisplayDto update(DoctorQueueDisplayDto doctorQueueDisplayDto) {
     DoctorQueueDisplay doctorQueueDisplay = doctorQueueDisplayRepository
       .findById(doctorQueueDisplayDto.getId()).orElseThrow(() ->
@@ -43,16 +69,17 @@ public class DoctorQueueDisplayService {
       TransformUtil.copyProp(doctorQueueDisplayDto, DoctorQueueDisplay.class)), DoctorQueueDisplayDto.class);
   }
 
-  public List<DoctorQueueDisplayDto> search(DoctorQueueDisplaySearchDto searchDto) {
+  public Page<DoctorQueueDisplayDto> search(DoctorQueueDisplaySearchDto doctorQueueDisplaySearchDto) {
     final QDoctorQueueDisplay qDoctorQueueDisplay = QDoctorQueueDisplay.doctorQueueDisplay;
     final JPAQuery<DoctorQueueDisplay> query = new JPAQuery<>(entityManager);
-    Predicate predicate = DoctorQueueDisplayPredicate.makePredicate(searchDto);
-    var doctorQueueDisplayList = query.from(qDoctorQueueDisplay)
+    Pageable pageable = PageRequest.of(doctorQueueDisplaySearchDto.getPage(), doctorQueueDisplaySearchDto.getSize());
+    Predicate predicate = DoctorQueueDisplayPredicate.makePredicate(doctorQueueDisplaySearchDto);
+    var doctorQueueDisplayJPAQuery = query.from(qDoctorQueueDisplay)
       .where(predicate)
-      .orderBy(qDoctorQueueDisplay.createdDate.desc())
-      .fetch();
-    return doctorQueueDisplayList.parallelStream().map(e -> TransformUtil.copyProp(e, DoctorQueueDisplayDto.class))
-      .collect(Collectors.toList());
+      .orderBy(qDoctorQueueDisplay.createdDate.desc());
+
+    return new PageImpl<>(TransformUtil.copyList(doctorQueueDisplayJPAQuery.fetch(), DoctorQueueDisplayDto.class),
+      pageable, doctorQueueDisplayJPAQuery.fetchCount());
   }
 
   public DoctorQueueDisplayResponseDto searchByDoctorComputerIp(DoctorQueueDisplaySearchDto doctorQueueDisplaySearchDto) {
@@ -63,7 +90,7 @@ public class DoctorQueueDisplayService {
       .fetchFirst();
 
     var doctorQueueDisplayResponseDto = new DoctorQueueDisplayResponseDto();
-    if(ObjectUtils.isNotEmpty(doctorQueueDisplay)){
+    if (ObjectUtils.isNotEmpty(doctorQueueDisplay)) {
       var token = new TokenDto();
       token.setToken_part_1(doctorQueueDisplay.getCurrentSerialId());
       token.setPart_1_color("RED");
@@ -74,7 +101,7 @@ public class DoctorQueueDisplayService {
       token.setPart_2_border_color("RED");
       token.setPart_2_border_shape("ROUND");
       doctorQueueDisplayResponseDto.setToken(token);
-    }else{
+    } else {
       var message = new MessageDto();
       message.setMessage("Device IP is not Registered");
       message.setMessage_color("RED");
@@ -82,7 +109,6 @@ public class DoctorQueueDisplayService {
       message.setBorder_shape("ROUND");
       doctorQueueDisplayResponseDto.setMessage(message);
     }
-
 
 
     return doctorQueueDisplayResponseDto;
