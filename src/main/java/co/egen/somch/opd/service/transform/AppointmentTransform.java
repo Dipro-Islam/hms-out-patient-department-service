@@ -95,7 +95,7 @@ public class AppointmentTransform {
       .build();
   }
 
-  public static Appointment prepareAppointment(AppointmentDto appointmentDto) {
+  public static Appointment prepareAppointment(AppointmentDto appointmentDto, PatientRegInfoDto patientRegInfoDto) {
     return Appointment.builder()
       .id(appointmentDto.getId())
       .appointmentNcId(appointmentDto.getAppointmentNcId())
@@ -105,6 +105,7 @@ public class AppointmentTransform {
       .ticket(new Ticket(appointmentDto.getTicketId()))
       .ticketId(appointmentDto.getTicketId())
       .patientId(appointmentDto.getPatientId())
+      .patientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
       .patientRegId(appointmentDto.getPatientRegId())
       .departmentId(appointmentDto.getDepartmentId())
       .departmentName(appointmentDto.getDepartmentName())
