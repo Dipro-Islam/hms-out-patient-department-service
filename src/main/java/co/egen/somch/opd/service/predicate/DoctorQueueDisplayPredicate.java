@@ -30,6 +30,15 @@ public class DoctorQueueDisplayPredicate {
     if (StringUtils.isNotEmpty(searchDto.getPatientName())) {
       builder.and(qDoctorQueueDisplay.patientName.containsIgnoreCase(searchDto.getPatientName()));
     }
+    if (StringUtils.isNotEmpty(searchDto.getQueueDisplayId())) {
+      builder.and(qDoctorQueueDisplay.queueDisplayId.eq(searchDto.getQueueDisplayId()));
+    }
+    if (StringUtils.isNotEmpty(searchDto.getDoctorComputerIp())) {
+      builder.and(qDoctorQueueDisplay.doctorComputerIp.eq(searchDto.getDoctorComputerIp()));
+    }
+    if (StringUtils.isNotEmpty(searchDto.getRoomId())) {
+      builder.and(qDoctorQueueDisplay.roomId.eq(searchDto.getRoomId()));
+    }
     if (StringUtils.isNotEmpty(searchDto.getDevice_ip())) {
       builder.and(qDoctorQueueDisplay.doctorComputerIp.eq(searchDto.getDevice_ip()));
     }
