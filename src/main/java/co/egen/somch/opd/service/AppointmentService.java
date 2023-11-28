@@ -101,7 +101,7 @@ public class AppointmentService {
           appointmentDto.setSerialNo(this.getAppointmentSerialNo(appointmentDto));
           appointmentDto.setAppointmentStatus(AppointmentStatus.Pending);
 
-          Appointment appointment = prepareAppointment(appointmentDto);
+          Appointment appointment = prepareAppointment(appointmentDto,patientRegInfoDto);
           appointment.setTicket(ticket);
           appointment.setTicketNcId(ticket.getTicketNcId());
           appointmentRepository.save(appointment);
