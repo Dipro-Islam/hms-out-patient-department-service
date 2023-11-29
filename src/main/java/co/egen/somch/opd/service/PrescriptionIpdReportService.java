@@ -1,5 +1,9 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.clinical_service.OtRequisitionDto;
+import co.egen.somch.common.dto.clinical_service.OtherServiceRequestDto;
+import co.egen.somch.common.dto.clinical_service.PatientAdmissionInfoDto;
+import co.egen.somch.common.dto.clinical_service.request_dto.OtRequisitionSearchDto;
 import co.egen.somch.common.dto.clinical_service.request_dto.PatientAdmissionInfoSearchDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionChronicDiseaseDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
@@ -120,8 +124,11 @@ public class PrescriptionIpdReportService {
         .patientRegId(prescriptionDto.getPatientRegId())
         .build());
 
-    var patientAdmissionInfoDto =  clinicalSupport.getOneAdmissionInfoByPatient(
+    PatientAdmissionInfoDto patientAdmissionInfoDto =  clinicalSupport.getOneAdmissionInfoByPatient(
         new PatientAdmissionInfoSearchDto().setPatientId(prescriptionDto.getPatientId()));
+
+    List<OtRequisitionDto> otherServiceRequestDtoList = clinicalSupport
+        .searchWithMedication(OtRequisitionSearchDto.builder().admissionId("5926be85-4a4c-40b4-865a-973caf0caafb").build());
 
     EmployeeDto employeeDto = registrationSupport.getEmployeeById(prescriptionDto.getPrescribedById());
 

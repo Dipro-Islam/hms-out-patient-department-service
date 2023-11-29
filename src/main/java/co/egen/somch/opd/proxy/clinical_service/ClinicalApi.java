@@ -1,6 +1,7 @@
 package co.egen.somch.opd.proxy.clinical_service;
 
 import co.egen.somch.common.dto.clinical_service.*;
+import co.egen.somch.common.dto.clinical_service.request_dto.OtRequisitionSearchDto;
 import co.egen.somch.common.dto.clinical_service.request_dto.PatientAdmissionInfoSearchDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionProcedureDto;
@@ -8,6 +9,7 @@ import co.egen.somch.common.feign.FeignProxyConfig;
 import co.egen.somch.common.feign.OpdMicroServiceUsingFeignApi;
 import co.egen.somch.common.model.ApiResponse;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -48,5 +50,8 @@ public interface ClinicalApi {
   @DeleteMapping(OpdMicroServiceUsingFeignApi.ClinicalAPIPoliceCase)
   ResponseEntity<ApiResponse<Boolean>> deletePoliceCase(
     @RequestBody PatientPoliceCaseDto patientPoliceCaseDto);
+  @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPIOtRequisitionWithMedication)
+  ResponseEntity<ApiResponse<Page<OtRequisitionDto>>> searchWithMedication(
+      @RequestBody OtRequisitionSearchDto patientPoliceCaseDto);
 
 }
