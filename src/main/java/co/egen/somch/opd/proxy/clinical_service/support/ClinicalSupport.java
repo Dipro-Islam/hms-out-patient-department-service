@@ -2,6 +2,7 @@ package co.egen.somch.opd.proxy.clinical_service.support;
 
 
 import co.egen.somch.common.dto.clinical_service.*;
+import co.egen.somch.common.dto.clinical_service.request_dto.OtRequisitionSearchDto;
 import co.egen.somch.common.dto.clinical_service.request_dto.PatientAdmissionInfoSearchDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionProcedureDto;
@@ -9,9 +10,11 @@ import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.opd.proxy.clinical_service.ClinicalApi;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 @Component
@@ -70,5 +73,14 @@ public class ClinicalSupport {
     clinicalApi.deletePoliceCase(patientPoliceCaseDto);
     return true;
   }
+
+  public List<OtRequisitionDto> searchWithMedication(OtRequisitionSearchDto searchDto) {
+    ApiResponse<Page<OtRequisitionDto>>  page = clinicalApi.searchWithMedication(searchDto).getBody();
+    if(Objects.isNull(page)) {
+      throw new UserInformException("Minor Ot Request update failed.");
+    }
+    return page.getData().getContent();
+  }
+
 
 }
