@@ -150,7 +150,7 @@ public class AppointmentService {
           .and(qAppointment.appointmentDate.eq(LocalDate.now()))
       )
       .fetchFirst();
-    if (Objects.nonNull(t)) {
+    if (Objects.nonNull(t) && CollectionUtils.isEmpty(t.getReferredAppointmentInfoList())) {
       throw new UserInformException("This ticket is already used today");
     }
     return true;
