@@ -1,5 +1,6 @@
 package co.egen.somch.opd.controller;
 
+import co.egen.somch.common.dto.clinical_service.PatientAdmissionInfoDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.request_dto.PrescriptionSearchDto;
 import co.egen.somch.common.exception.BadRequestHandler;
@@ -8,6 +9,7 @@ import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PrescriptionWithTreatmentSearchDto;
+import co.egen.somch.opd.service.PrescriptionCompositionServiceForAdmission;
 import co.egen.somch.opd.service.PrescriptionService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -26,6 +28,7 @@ public class PrescriptionController extends BadRequestHandler {
 
   private final ApiResponseEntityFactory responseFactory;
   private final PrescriptionService prescriptionService;
+  private final PrescriptionCompositionServiceForAdmission prescriptionCompositionServiceForAdmission;
 
   @PostMapping()
   public ResponseEntity<ApiResponse<PrescriptionDto>> save(
@@ -39,6 +42,13 @@ public class PrescriptionController extends BadRequestHandler {
     @Valid @RequestBody PrescriptionDto prescriptionDto) {
     return responseFactory.updateResponse("Successfully Updated",
       prescriptionService.updatePrescription(prescriptionDto));
+  }
+
+  @PostMapping("update-prescription-with-composition-list-for-admissionInfo")
+  public ResponseEntity<ApiResponse<PrescriptionDto>> updatePrescriptionWithCompositionListForAdmissionInfo(
+    @RequestBody PatientAdmissionInfoDto patientAdmissionInfoDto) {
+    return responseFactory.saveResponse("admission info update success",
+      prescriptionCompositionServiceForAdmission.updatePrescriptionWithCompositionListForAdmissionInfo(patientAdmissionInfoDto));
   }
 
   @DeleteMapping()
