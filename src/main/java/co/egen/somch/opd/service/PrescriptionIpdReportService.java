@@ -115,6 +115,12 @@ public class PrescriptionIpdReportService {
     params.put("historyList", new JRBeanCollectionDataSource(putHistoryListValue(prescriptionDto)));
     params.put("medicinesList", new JRBeanCollectionDataSource(putMedicineListValue(prescriptionDto)));
 
+    params.put("dietName", PrescriptionReportUtil.getDietText(prescriptionDto));
+    params.put("otDepartment", PrescriptionReportUtil.getOtSetupName(prescriptionDto));
+    params.put("proposedOtDate", PrescriptionReportUtil.getProposedOtDate(prescriptionDto));
+    params.put("ipdTransferDepartment", PrescriptionReportUtil.getIpdTransferRequestDepartmentNameTo(prescriptionDto));
+    params.put("ipdTransferWard", PrescriptionReportUtil.getIpdTransferRequestWardNameTo(prescriptionDto));
+
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
 

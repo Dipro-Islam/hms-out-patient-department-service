@@ -22,4 +22,4 @@ http://localhost:9015/api/v1/opd/swagger-ui/index.html
 #### Eye Prescription Part 2 => reports/jrxml/eye_prescriptionPart2V1.jrxml
 #### Dental Prescription => reports/jrxml/dental_prescriptionV1.jrxml
 #### Therapy Prescription => reports/jrxml/therapy_prescriptionV1.jrxml
-#### Therapy Prescription => reports/jrxml/ipd_general_prescriptionV1.jrxml
+#### IPD General Prescription => reports/jrxml/ipd_general_prescriptionV1.jrxml
