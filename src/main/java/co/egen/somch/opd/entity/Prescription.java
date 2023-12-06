@@ -155,6 +155,12 @@ public class Prescription extends Auditable {
   @Column(name = "ipd_transfer_request_department_name_to")
   private String ipdTransferRequestDepartmentNameTo;
 
+  @Column(name = "ipd_transfer_request_ward_id_to")
+  private String ipdTransferRequestWardIdTo;
+
+  @Column(name = "ipd_transfer_request_ward_name_to")
+  private String ipdTransferRequestWardNameTo;
+
   @OneToOne(mappedBy = "prescription", fetch = FetchType.LAZY)
   @LazyToOne(LazyToOneOption.PROXY)
   private ReferredAppointmentInfo referredAppointmentInfo;
@@ -312,7 +318,7 @@ public class Prescription extends Auditable {
   private String otSetupId;
 
   @Column(name = "ot_setup_name")
-  private String otSetupName;
+  private String otSetupName;  // ot name
 
   @Column(name = "on_behalf_of_doctor_id_for_ot_request")
   private String onBehalfOfDoctorIdForOtRequest;
@@ -331,7 +337,7 @@ public class Prescription extends Auditable {
   private String cateringDietId;
 
   @Column(name = "catering_diet_name")
-  private String cateringDietName;
+  private String cateringDietName; // diet name
 
   @Column(name = "catering_diet_number")
   private String cateringDietNumber;
