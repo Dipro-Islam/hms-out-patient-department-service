@@ -154,8 +154,6 @@ public class PrescriptionIpdReportService {
     params.put("signatory", employeeDto.getSignatory());
 
     params.put("prescriptionId", prescriptionDto.getPrescriptionNcId());
-
-
     params.put("patientRegId", prescriptionDto.getPatientRegId());
     params.put("patientName", prescriptionDto.getPatientName());
     params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
@@ -174,10 +172,10 @@ public class PrescriptionIpdReportService {
     params.put("dischargeType", prescriptionDto.getDischargeTypeEnumValue());
     params.put("diseases", getDiseases(prescriptionDto));
     params.put("examinationFindings", prescriptionDto.getGeneralExamination());
-    params.put("dischargeNote", "examinationFindings");
+    params.put("dischargeNote", prescriptionDto.getDischargeNote());
 
-    params.put("investigationPathologyList", new JRBeanCollectionDataSource(putInvestigationPathologyListValue(prescriptionDto)));
-    params.put("investigationRadiologyList", new JRBeanCollectionDataSource(putInvestigationRadiologyListValue(prescriptionDto)));
+    params.put("investigationPathologyList", new JRBeanCollectionDataSource(getInvestigationPathologyList(prescriptionDto)));
+    params.put("investigationRadiologyList", new JRBeanCollectionDataSource(getInvestigationRadiologyList(prescriptionDto)));
     params.put("investigationFindingsList", new JRBeanCollectionDataSource(putInvestigationFindingsListValue(prescriptionDto)));
 
     otRequisitionDtoOpt.ifPresent(otRequisitionDto -> {
@@ -219,14 +217,6 @@ public class PrescriptionIpdReportService {
     return prescriptionDto.getPrescriptionChronicDiseaseDtoList().stream()
         .map(PrescriptionChronicDiseaseDto::getOpdLookupDetailName)
         .collect(Collectors.joining(", "));
-  }
-
-  public static List<PrescriptionLabelReportDto> getDemoData() {
-    return List.of(
-        new PrescriptionLabelReportDto("Label-1", "Text-1", 1D),
-        new PrescriptionLabelReportDto("Label-2", "Text-2", 1D),
-        new PrescriptionLabelReportDto("Label-3", "Text-3", 1D)
-    );
   }
 
 }

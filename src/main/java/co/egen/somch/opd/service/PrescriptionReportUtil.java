@@ -1233,4 +1233,40 @@ public class PrescriptionReportUtil {
     }
     return prescriptionDto.getIpdTransferRequestWardNameTo();
   }
+
+  public static List<PrescriptionLabelReportDto> getInvestigationPathologyList(PrescriptionDto prescriptionDto) {
+
+    if(CollectionUtils.isEmpty(prescriptionDto.getPrescriptionInvestigationDtoList())) {
+      return List.of();
+    }
+    return prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+        .filter(dto-> StringUtils.isNotEmpty(dto.getInvestigationName())
+            && (Objects.nonNull(dto.getInvestigationTypeEnumKey())
+            && dto.getInvestigationStatusEnumKey().equals(InvestigationStatusEnum.CURRENT_INVESTIGATION)
+            && !dto.getInvestigationTypeEnumKey().equals(InvestigationTypeEnum.RADIOLOGY)))
+        .map(dto-> {
+          PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
+          prescriptionLabelReportDto.setLabel(dto.getInvestigationName());
+          prescriptionLabelReportDto.setText(Objects.requireNonNullElse(dto.getInvestigationFindingNote(),""));
+          return prescriptionLabelReportDto;
+        }).collect(Collectors.toList());
+  }
+
+  public static List<PrescriptionLabelReportDto> getInvestigationRadiologyList(PrescriptionDto prescriptionDto) {
+      if(CollectionUtils.isEmpty(prescriptionDto.getPrescriptionInvestigationDtoList())) {
+        return List.of();
+      }
+
+    return prescriptionDto.getPrescriptionInvestigationDtoList().stream()
+        .filter(dto-> StringUtils.isNotEmpty(dto.getInvestigationName())
+            && (Objects.nonNull(dto.getInvestigationTypeEnumKey())
+            && dto.getInvestigationStatusEnumKey().equals(InvestigationStatusEnum.CURRENT_INVESTIGATION)
+            && dto.getInvestigationTypeEnumKey().equals(InvestigationTypeEnum.RADIOLOGY)))
+        .map(dto-> {
+          PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
+          prescriptionLabelReportDto.setLabel(dto.getInvestigationName());
+          prescriptionLabelReportDto.setText(Objects.requireNonNullElse(dto.getInvestigationFindingNote(),""));
+          return prescriptionLabelReportDto;
+        }).collect(Collectors.toList());
+  }
 }
