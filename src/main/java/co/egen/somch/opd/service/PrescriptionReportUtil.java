@@ -9,6 +9,7 @@ import co.egen.somch.opd.dto.prescription_report.PrescriptionLabelReportDto;
 import co.egen.somch.opd.dto.report.PrescriptionReportDto;
 import co.egen.somch.opd.entity.Prescription;
 import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 
@@ -1189,5 +1190,47 @@ public class PrescriptionReportUtil {
       }
 
       return list;
+  }
+
+
+  public static String getDietText(PrescriptionDto prescriptionDto) {
+      var builder = new StringBuilder();
+      if(StringUtils.isNotEmpty(prescriptionDto.getMealPlanName())) {
+        builder.append(prescriptionDto.getMealPlanName());
+      }
+      if(StringUtils.isNotEmpty(prescriptionDto.getCateringDietName())) {
+        builder.append("(");
+        builder.append(prescriptionDto.getCateringDietName());
+        builder.append(")");
+      }
+      return builder.toString();
+  }
+
+  public static String getOtSetupName(PrescriptionDto prescriptionDto) {
+      if(StringUtils.isEmpty(prescriptionDto.getOtSetupName())) {
+        return "";
+      }
+      return prescriptionDto.getOtSetupName();
+  }
+
+  public static String getProposedOtDate(PrescriptionDto prescriptionDto) {
+    if(ObjectUtils.isEmpty(prescriptionDto.getOtProposeDate())) {
+      return "";
+    }
+    return DateUtility.formatDate(prescriptionDto.getOtProposeDate().toLocalDate());
+  }
+
+  public static String getIpdTransferRequestDepartmentNameTo(PrescriptionDto prescriptionDto) {
+    if(StringUtils.isEmpty(prescriptionDto.getIpdTransferRequestDepartmentNameTo())) {
+      return "";
+    }
+    return prescriptionDto.getIpdTransferRequestDepartmentNameTo();
+  }
+
+  public static String getIpdTransferRequestWardNameTo(PrescriptionDto prescriptionDto) {
+    if(StringUtils.isEmpty(prescriptionDto.getIpdTransferRequestWardNameTo())) {
+      return "";
+    }
+    return prescriptionDto.getIpdTransferRequestWardNameTo();
   }
 }
