@@ -1195,13 +1195,13 @@ public class PrescriptionReportUtil {
 
   public static String getDietText(PrescriptionDto prescriptionDto) {
       var builder = new StringBuilder();
-      if(StringUtils.isNotEmpty(prescriptionDto.getMealPlanName())) {
-        builder.append(prescriptionDto.getMealPlanName());
-      }
+//      if(StringUtils.isNotEmpty(prescriptionDto.getMealPlanName())) {
+//        builder.append(prescriptionDto.getMealPlanName());
+//      }
       if(StringUtils.isNotEmpty(prescriptionDto.getCateringDietName())) {
-        builder.append("(");
+//        builder.append("(");
         builder.append(prescriptionDto.getCateringDietName());
-        builder.append(")");
+//        builder.append(")");
       }
       return builder.toString();
   }
