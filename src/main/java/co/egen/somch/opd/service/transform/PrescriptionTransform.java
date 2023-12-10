@@ -104,6 +104,26 @@ public class PrescriptionTransform {
       .admissionRequestWardName(prescription.getAdmissionRequestWardName())
       .lifeStyle(prescription.getLifeStyle())
       .dischargeNote(prescription.getDischargeNote())
+        .otRequestDepartmentIdTo(prescription.getOtRequestDepartmentIdTo())
+        .otRequestDepartmentNameTo(prescription.getOtRequestDepartmentNameTo())
+        .otProposeDate(prescription.getOtProposeDate())
+        .otSetupId(prescription.getOtSetupId())
+        .otSetupName(prescription.getOtSetupName())
+        .onBehalfOfDoctorIdForOtRequest(prescription.getOnBehalfOfDoctorIdForOtRequest())
+        .onBehalfOfDoctorNameForOtRequest(prescription.getOnBehalfOfDoctorNameForOtRequest())
+
+        .mealPlanId(prescription.getMealPlanId())
+        .mealPlanName(prescription.getMealPlanName())
+        .cateringDietId(prescription.getCateringDietId())
+        .cateringDietName(prescription.getCateringDietName())
+        .cateringDietNumber(prescription.getCateringDietNumber())
+        .ipdTransferRequestDepartmentIdTo(prescription.getIpdTransferRequestDepartmentIdTo())
+        .ipdTransferRequestDepartmentNameTo(prescription.getIpdTransferRequestDepartmentNameTo())
+        .ipdTransferRequestWardIdTo(prescription.getIpdTransferRequestWardIdTo())
+        .ipdTransferRequestWardNameTo(prescription.getIpdTransferRequestWardNameTo())
+        .remarkForDietRequest(prescription.getRemarkForDietRequest())
+        .onBehalfOfDoctorIdForDietRequest(prescription.getOnBehalfOfDoctorIdForDietRequest())
+        .onBehalfOfDoctorNameForDietRequest(prescription.getOnBehalfOfDoctorNameForDietRequest())
       .build();
   }
 
