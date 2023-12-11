@@ -11,6 +11,7 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.opd.controller.request_dto.PrescriptionWithTreatmentSearchDto;
 import co.egen.somch.opd.service.PrescriptionCompositionServiceForAdmission;
 import co.egen.somch.opd.service.PrescriptionService;
+import co.egen.somch.opd.service.PrescriptionServiceForContinuePrescription;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -28,6 +29,7 @@ public class PrescriptionController extends BadRequestHandler {
 
   private final ApiResponseEntityFactory responseFactory;
   private final PrescriptionService prescriptionService;
+  private final PrescriptionServiceForContinuePrescription prescriptionServiceForContinuePrescription;
   private final PrescriptionCompositionServiceForAdmission prescriptionCompositionServiceForAdmission;
 
   @PostMapping()
@@ -159,5 +161,14 @@ public class PrescriptionController extends BadRequestHandler {
     }
     throw new UserInformException("no page number");
   }
+
+  @PostMapping("/continue-prescription")
+  public ResponseEntity<ApiResponse<PrescriptionDto>> continuePrescription(
+    @RequestBody String prescriptionId) {
+    return responseFactory.saveResponse("prescription save success!",
+      prescriptionServiceForContinuePrescription.continuePrescription(prescriptionId));
+  }
+
+
 
 }
