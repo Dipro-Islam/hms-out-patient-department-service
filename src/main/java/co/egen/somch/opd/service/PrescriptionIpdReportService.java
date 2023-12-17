@@ -168,7 +168,7 @@ public class PrescriptionIpdReportService {
     params.put("bedNo",  patientAdmissionInfoDto.getBedName());
     params.put("doctorName", prescriptionDto.getPrescribedByName());
 
-    params.put("diagnosis", prescriptionDto.getDrugHistory());
+    params.put("diagnosis", putDiagnosisListValue(prescriptionDto).stream().map(PrescriptionLabelReportDto::getText).collect(Collectors.joining(", ")));
     params.put("dischargeType", prescriptionDto.getDischargeTypeEnumValue());
     params.put("diseases", getDiseases(prescriptionDto));
     params.put("examinationFindings", prescriptionDto.getGeneralExamination());
