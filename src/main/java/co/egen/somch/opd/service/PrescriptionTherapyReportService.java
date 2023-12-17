@@ -95,6 +95,7 @@ public class PrescriptionTherapyReportService {
         params.put("historyList", new JRBeanCollectionDataSource(putHistoryListValue(prescriptionDto)));
         params.put("medicinesList", new JRBeanCollectionDataSource(putMedicineListValue(prescriptionDto)));
         params.put("therapyReportDtoList", new JRBeanCollectionDataSource(putPrescriptionTherapyListValue(prescriptionDto)));
+        params.put("ipdTransferDepartment", PrescriptionReportUtil.getIpdTransferRequestDepartmentNameTo(prescriptionDto));
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
