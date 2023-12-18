@@ -128,6 +128,7 @@ public class PrescriptionEmergencyReportService {
             params.put("physicalExaminationList", new JRBeanCollectionDataSource(getPrescriptionPhysicalExaminationList(prescriptionDto)));
             params.put("historyList", new JRBeanCollectionDataSource(putHistoryListValue(prescriptionDto)));
             params.put("medicinesList", new JRBeanCollectionDataSource(putMedicineListValue(prescriptionDto)));
+            params.put("ipdTransferDepartment", PrescriptionReportUtil.getIpdTransferRequestDepartmentNameTo(prescriptionDto));
 
 
             JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);

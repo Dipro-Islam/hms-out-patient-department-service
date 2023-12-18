@@ -1224,7 +1224,14 @@ public class PrescriptionReportUtil {
     if(StringUtils.isEmpty(prescriptionDto.getIpdTransferRequestDepartmentNameTo())) {
       return "";
     }
-    return prescriptionDto.getIpdTransferRequestDepartmentNameTo();
+    var builder = new StringBuilder();
+    builder.append(prescriptionDto.getIpdTransferRequestDepartmentNameTo());
+    if(StringUtils.isNotEmpty(getIpdTransferRequestWardNameTo(prescriptionDto))) {
+      builder.append(" (");
+      builder.append(getIpdTransferRequestWardNameTo(prescriptionDto));
+      builder.append(")");
+    }
+    return builder.toString();
   }
 
   public static String getIpdTransferRequestWardNameTo(PrescriptionDto prescriptionDto) {

@@ -161,8 +161,8 @@ public class PrescriptionDentalReportService {
         params.put("medicinesList", new JRBeanCollectionDataSource(putMedicineListValue(prescriptionDto)));
         params.put("dentalFindingsList", new JRBeanCollectionDataSource(putDentalFindingsListValue(prescriptionDto)));
         params.put("otherDentalFindingsList", new JRBeanCollectionDataSource(putOtherDentalFindingsListValue(prescriptionDto)));
-
         params.put("dentalTreatmentPlanAndExecutionList", new JRBeanCollectionDataSource(putDentalTreatmentPlanAndExecutionListValue(prescriptionDto)));
+        params.put("ipdTransferDepartment", PrescriptionReportUtil.getIpdTransferRequestDepartmentNameTo(prescriptionDto));
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
