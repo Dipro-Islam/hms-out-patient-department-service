@@ -15,6 +15,7 @@ import co.egen.somch.opd.proxy.clinical_service.support.ClinicalSupport;
 import co.egen.somch.opd.proxy.pharmacy_service.support.PharmacySupport;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.PrescriptionRepository;
+import co.egen.somch.opd.repository.PrescriptionVitalRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionSortKey;
 import co.egen.somch.opd.service.predicate.PrescriptionPredicateService;
@@ -31,6 +32,7 @@ import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
 import java.io.InputStream;
@@ -43,6 +45,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
+import static co.egen.somch.common.utill.TransformUtil.copyProp;
 import static co.egen.somch.opd.service.predicate.PrescriptionPredicateService.getPrescriptionPredicate;
 import static co.egen.somch.opd.service.transform.PrescriptionTransform.*;
 
@@ -55,24 +58,25 @@ public class PrescriptionServiceForContinuePrescription {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
   private final PrescriptionRepository prescriptionRepository;
+  private final PrescriptionVitalRepository prescriptionVitalRepository;
   private final CurrentEmployeeProvider currentEmployeeProvider;
 
 
   private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
 
   @Transactional
-  public PrescriptionDto continuePrescription(String prescriptionId) {
+  public PrescriptionDto continuePrescription(String previousPrescriptionId) {
 
     final QPrescription qPrescription = QPrescription.prescription;
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
     var prescriptionFromDb = query.from(qPrescription)
-      .where(qPrescription.id.eq(prescriptionId))
+      .where(qPrescription.id.eq(previousPrescriptionId))
       .fetchFirst();
     if (Objects.isNull(prescriptionFromDb)) {
       throw new UserInformException("Prescription not found!");
     }
 
-    Prescription prescriptionForSave = TransformUtil.copyProp(prescriptionFromDb,Prescription.class);
+    Prescription prescriptionForSave = copyProp(prescriptionFromDb, Prescription.class);
     prescriptionForSave.setId(null);
     prescriptionForSave.setPrescriptionNcId(generateNcId("P"));
     prescriptionForSave.setPrescriptionDate(LocalDateTime.now());
@@ -97,7 +101,28 @@ public class PrescriptionServiceForContinuePrescription {
     prescriptionForSave.setPrescriptionMedicalHistoryList(List.of());
 
     Prescription prescriptionSaved = prescriptionRepository.save(prescriptionForSave);
-    return TransformUtil.copyProp(prescriptionSaved, PrescriptionDto.class);
+    saveVitalComposition(prescriptionSaved, previousPrescriptionId);
+    return copyProp(prescriptionSaved, PrescriptionDto.class);
+  }
+
+
+  private void saveVitalComposition(Prescription prescriptionSaved, String previousPrescriptionId) {
+    final QPrescriptionVital qPrescriptionVital = QPrescriptionVital.prescriptionVital;
+    final JPAQuery<PrescriptionVital> queryForVital = new JPAQuery<>(entityManager);
+    var prescriptionVitalListFromDb = queryForVital.from(qPrescriptionVital)
+      .where(qPrescriptionVital.prescriptionId.eq(previousPrescriptionId))
+      .fetch();
+    if (!CollectionUtils.isEmpty(prescriptionVitalListFromDb)) {
+      List<PrescriptionVital> prescriptionVitalListForSave = prescriptionVitalListFromDb.stream().map(vital -> {
+        PrescriptionVital pv = copyProp(vital,PrescriptionVital.class);
+        pv.setId(null);
+        pv.setPrescription(new Prescription(prescriptionSaved.getId()));
+        pv.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
+        return pv;
+      }).collect(Collectors.toList());
+      prescriptionVitalRepository.saveAll(prescriptionVitalListForSave);
+
+    }
   }
 
 
