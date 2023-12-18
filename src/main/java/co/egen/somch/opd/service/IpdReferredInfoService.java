@@ -46,8 +46,8 @@ public class IpdReferredInfoService {
     ipdReferredInfoDto.setBedName(patientAdmissionInfoDto.getBedName());
     ipdReferredInfoDto.setIpdUnitId(patientAdmissionInfoDto.getIpdUnitId());
     ipdReferredInfoDto.setIpdUnitName(patientAdmissionInfoDto.getIpdUnitName());
-    ipdReferredInfoDto.setIpdReferredInfoStatusKey(IpdReferredInfoStatus.Pending);
-    ipdReferredInfoDto.setIpdReferredInfoStatusValue(IpdReferredInfoStatus.Pending.getValue());
+    ipdReferredInfoDto.setIpdReferredInfoStatusKey(IpdReferredInfoStatus.PENDING);
+    ipdReferredInfoDto.setIpdReferredInfoStatusValue(IpdReferredInfoStatus.PENDING.getValue());
     ipdReferredInfoDto.setAdmittedUnderDoctorId(patientAdmissionInfoDto.getAdmittedUnderDoctorId());
     ipdReferredInfoDto.setAdmittedUnderDoctorName(patientAdmissionInfoDto.getAdmittedUnderDoctorName());
 
