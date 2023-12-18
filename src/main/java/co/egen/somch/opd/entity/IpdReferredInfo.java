@@ -118,7 +118,7 @@ public class IpdReferredInfo extends Auditable {
   @Column(name = "referred_hospital_name")
   private String referredHospitalName;
 
-  @Column(name = "ipd_referred_info_status_key", nullable = false)
+  @Column(name = "ipd_referred_info_status_key", nullable = true)
   @Enumerated(EnumType.STRING)
   private IpdReferredInfoStatus ipdReferredInfoStatusKey;
 
