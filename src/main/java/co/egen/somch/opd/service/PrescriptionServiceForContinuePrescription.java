@@ -14,8 +14,7 @@ import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.proxy.clinical_service.support.ClinicalSupport;
 import co.egen.somch.opd.proxy.pharmacy_service.support.PharmacySupport;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
-import co.egen.somch.opd.repository.PrescriptionRepository;
-import co.egen.somch.opd.repository.PrescriptionVitalRepository;
+import co.egen.somch.opd.repository.*;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionSortKey;
 import co.egen.somch.opd.service.predicate.PrescriptionPredicateService;
@@ -59,6 +58,22 @@ public class PrescriptionServiceForContinuePrescription {
   private final EntityManager entityManager;
   private final PrescriptionRepository prescriptionRepository;
   private final PrescriptionVitalRepository prescriptionVitalRepository;
+  private final PrescriptionChiefComplaintRepository prescriptionChiefComplaintRepository;
+  private final PrescriptionChronicDiseaseRepository prescriptionChronicDiseaseRepository;
+  private final PrescriptionDiagnosisRepository prescriptionDiagnosisRepository;
+  private final PrescriptionAllergyRepository prescriptionAllergyRepository;
+  private final PrescriptionAdviceRepository prescriptionAdviceRepository;
+  private final PrescriptionInvestigationRepository prescriptionInvestigationRepository;
+  private final PrescriptionPastHistoryRepository prescriptionPastHistoryRepository;
+  private final PrescriptionProcedureRepository prescriptionProcedureRepository;
+  private final PrescriptionDentalTreatmentPlanRepository prescriptionDentalTreatmentPlanRepository;
+  private final PrescriptionDentalFindingRepository prescriptionDentalFindingRepository;
+  private final PrescriptionDentalFindingDetailRepository prescriptionDentalFindingDetailRepository;
+  private final PrescriptionTreatmentRepository prescriptionTreatmentRepository;
+  private final PrescriptionFileUploadRepository prescriptionFileUploadRepository;
+  private final PrescriptionTherapyRepository prescriptionTherapyRepository;
+  private final PrescriptionMedicalHistoryRepository prescriptionMedicalHistoryRepository;
+  private final PrescriptionEyeRepository prescriptionEyeRepository;
   private final CurrentEmployeeProvider currentEmployeeProvider;
 
 
@@ -101,12 +116,14 @@ public class PrescriptionServiceForContinuePrescription {
     prescriptionForSave.setPrescriptionMedicalHistoryList(List.of());
 
     Prescription prescriptionSaved = prescriptionRepository.save(prescriptionForSave);
-    saveVitalComposition(prescriptionSaved, previousPrescriptionId);
+    saveComposition(prescriptionSaved, previousPrescriptionId);
     return copyProp(prescriptionSaved, PrescriptionDto.class);
   }
 
 
-  private void saveVitalComposition(Prescription prescriptionSaved, String previousPrescriptionId) {
+  private void saveComposition(Prescription prescriptionSaved, String previousPrescriptionId) {
+
+    //vital
     final QPrescriptionVital qPrescriptionVital = QPrescriptionVital.prescriptionVital;
     final JPAQuery<PrescriptionVital> queryForVital = new JPAQuery<>(entityManager);
     var prescriptionVitalListFromDb = queryForVital.from(qPrescriptionVital)
@@ -114,14 +131,279 @@ public class PrescriptionServiceForContinuePrescription {
       .fetch();
     if (!CollectionUtils.isEmpty(prescriptionVitalListFromDb)) {
       List<PrescriptionVital> prescriptionVitalListForSave = prescriptionVitalListFromDb.stream().map(vital -> {
-        PrescriptionVital pv = copyProp(vital,PrescriptionVital.class);
+        PrescriptionVital pv = copyProp(vital, PrescriptionVital.class);
         pv.setId(null);
         pv.setPrescription(new Prescription(prescriptionSaved.getId()));
         pv.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
         return pv;
       }).collect(Collectors.toList());
       prescriptionVitalRepository.saveAll(prescriptionVitalListForSave);
+    }
 
+    // chief complaint
+    final QPrescriptionChiefComplaint qPrescriptionChiefComplaint = QPrescriptionChiefComplaint.prescriptionChiefComplaint;
+    final JPAQuery<PrescriptionChiefComplaint> queryForChiefComplaint = new JPAQuery<>(entityManager);
+    var prescriptionChiefComplaintListFromDb = queryForChiefComplaint.from(qPrescriptionChiefComplaint)
+      .where(qPrescriptionChiefComplaint.prescriptionId.eq(previousPrescriptionId))
+      .fetch();
+    if (!CollectionUtils.isEmpty(prescriptionChiefComplaintListFromDb)) {
+      List<PrescriptionChiefComplaint> prescriptionVitalListForSave = prescriptionChiefComplaintListFromDb.stream().map(chief -> {
+        PrescriptionChiefComplaint pcc = copyProp(chief, PrescriptionChiefComplaint.class);
+        pcc.setId(null);
+        pcc.setPrescription(new Prescription(prescriptionSaved.getId()));
+        pcc.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
+        return pcc;
+      }).collect(Collectors.toList());
+      prescriptionChiefComplaintRepository.saveAll(prescriptionVitalListForSave);
+    }
+
+    // chronic Disease
+    final QPrescriptionChronicDisease qPrescriptionChronicDisease = QPrescriptionChronicDisease.prescriptionChronicDisease;
+    final JPAQuery<PrescriptionChronicDisease> queryForChronicDisease = new JPAQuery<>(entityManager);
+    var prescriptionChronicDiseaseListFromDb = queryForChronicDisease.from(qPrescriptionChronicDisease)
+      .where(qPrescriptionChronicDisease.prescriptionId.eq(previousPrescriptionId))
+      .fetch();
+    if (!CollectionUtils.isEmpty(prescriptionChronicDiseaseListFromDb)) {
+      List<PrescriptionChronicDisease> prescriptionChronicDiseaseListForSave = prescriptionChronicDiseaseListFromDb.stream().map(chronic -> {
+        PrescriptionChronicDisease pcd = copyProp(chronic, PrescriptionChronicDisease.class);
+        pcd.setId(null);
+        pcd.setPrescription(new Prescription(prescriptionSaved.getId()));
+        pcd.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
+        return pcd;
+      }).collect(Collectors.toList());
+      prescriptionChronicDiseaseRepository.saveAll(prescriptionChronicDiseaseListForSave);
+    }
+
+    // Diagnosis
+    final QPrescriptionDiagnosis qPrescriptionDiagnosis = QPrescriptionDiagnosis.prescriptionDiagnosis;
+    final JPAQuery<PrescriptionDiagnosis> queryForDiagnosis = new JPAQuery<>(entityManager);
+    var prescriptionDiagnosisListFromDb = queryForDiagnosis.from(qPrescriptionDiagnosis)
+      .where(qPrescriptionDiagnosis.prescriptionId.eq(previousPrescriptionId))
+      .fetch();
+    if (!CollectionUtils.isEmpty(prescriptionDiagnosisListFromDb)) {
+      List<PrescriptionDiagnosis> prescriptionDiagnosisListForSave = prescriptionDiagnosisListFromDb.stream().map(diagnosis -> {
+        PrescriptionDiagnosis pd = copyProp(diagnosis, PrescriptionDiagnosis.class);
+        pd.setId(null);
+        pd.setPrescription(new Prescription(prescriptionSaved.getId()));
+        pd.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
+        return pd;
+      }).collect(Collectors.toList());
+      prescriptionDiagnosisRepository.saveAll(prescriptionDiagnosisListForSave);
+    }
+
+    // Allergy
+    final QPrescriptionAllergy qPrescriptionAllergy = QPrescriptionAllergy.prescriptionAllergy;
+    final JPAQuery<PrescriptionAllergy> queryForAllergy = new JPAQuery<>(entityManager);
+    var prescriptionAllergyListFromDb = queryForAllergy.from(qPrescriptionAllergy)
+      .where(qPrescriptionAllergy.prescriptionId.eq(previousPrescriptionId))
+      .fetch();
+    if (!CollectionUtils.isEmpty(prescriptionAllergyListFromDb)) {
+      List<PrescriptionAllergy> prescriptionAllergyListForSave = prescriptionAllergyListFromDb.stream().map(allergy -> {
+        PrescriptionAllergy pa = copyProp(allergy, PrescriptionAllergy.class);
+        pa.setId(null);
+        pa.setPrescription(new Prescription(prescriptionSaved.getId()));
+        pa.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
+        return pa;
+      }).collect(Collectors.toList());
+      prescriptionAllergyRepository.saveAll(prescriptionAllergyListForSave);
+    }
+
+    // Advice
+    final QPrescriptionAdvice qPrescriptionAdvice = QPrescriptionAdvice.prescriptionAdvice;
+    final JPAQuery<PrescriptionAdvice> queryForAdvice = new JPAQuery<>(entityManager);
+    var prescriptionAdviceListFromDb = queryForAdvice.from(qPrescriptionAdvice)
+      .where(qPrescriptionAdvice.prescriptionId.eq(previousPrescriptionId))
+      .fetch();
+    if (!CollectionUtils.isEmpty(prescriptionAdviceListFromDb)) {
+      List<PrescriptionAdvice> prescriptionAdviceListForSave = prescriptionAdviceListFromDb.stream().map(advice -> {
+        PrescriptionAdvice pa = copyProp(advice, PrescriptionAdvice.class);
+        pa.setId(null);
+        pa.setPrescription(new Prescription(prescriptionSaved.getId()));
+        pa.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
+        return pa;
+      }).collect(Collectors.toList());
+      prescriptionAdviceRepository.saveAll(prescriptionAdviceListForSave);
+    }
+
+    // Eye
+    final QPrescriptionEye qPrescriptionEye = QPrescriptionEye.prescriptionEye;
+    final JPAQuery<PrescriptionEye> queryForEye = new JPAQuery<>(entityManager);
+    var prescriptionEyeListFromDb = queryForEye.from(qPrescriptionEye)
+      .where(qPrescriptionEye.prescriptionId.eq(previousPrescriptionId))
+      .fetch();
+    if (!CollectionUtils.isEmpty(prescriptionEyeListFromDb)) {
+      List<PrescriptionEye> prescriptionEyeListForSave = prescriptionEyeListFromDb.stream().map(eye -> {
+        PrescriptionEye pe = copyProp(eye, PrescriptionEye.class);
+        pe.setId(null);
+        pe.setPrescription(new Prescription(prescriptionSaved.getId()));
+        pe.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
+        return pe;
+      }).collect(Collectors.toList());
+      prescriptionEyeRepository.saveAll(prescriptionEyeListForSave);
+    }
+
+    // Investigation
+    final QPrescriptionInvestigation qPrescriptionInvestigation = QPrescriptionInvestigation.prescriptionInvestigation;
+    final JPAQuery<PrescriptionInvestigation> queryForInvestigation = new JPAQuery<>(entityManager);
+    var prescriptionInvestigationListFromDb = queryForInvestigation.from(qPrescriptionInvestigation)
+      .where(qPrescriptionInvestigation.prescriptionId.eq(previousPrescriptionId))
+      .fetch();
+    if (!CollectionUtils.isEmpty(prescriptionInvestigationListFromDb)) {
+      List<PrescriptionInvestigation> prescriptionInvestigationListForSave = prescriptionInvestigationListFromDb.stream().map(investigation -> {
+        PrescriptionInvestigation pi = copyProp(investigation, PrescriptionInvestigation.class);
+        pi.setId(null);
+        pi.setPrescription(new Prescription(prescriptionSaved.getId()));
+        pi.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
+        return pi;
+      }).collect(Collectors.toList());
+      prescriptionInvestigationRepository.saveAll(prescriptionInvestigationListForSave);
+    }
+
+    // Past History
+    final QPrescriptionPastHistory qPrescriptionPastHistory = QPrescriptionPastHistory.prescriptionPastHistory;
+    final JPAQuery<PrescriptionPastHistory> queryForPastHistory = new JPAQuery<>(entityManager);
+    var prescriptionPastHistoryListFromDb = queryForPastHistory.from(qPrescriptionPastHistory)
+      .where(qPrescriptionPastHistory.prescriptionId.eq(previousPrescriptionId))
+      .fetch();
+    if (!CollectionUtils.isEmpty(prescriptionPastHistoryListFromDb)) {
+      List<PrescriptionPastHistory> prescriptionPastHistoryListForSave = prescriptionPastHistoryListFromDb.stream().map(pastHistory -> {
+        PrescriptionPastHistory ph = copyProp(pastHistory, PrescriptionPastHistory.class);
+        ph.setId(null);
+        ph.setPrescription(new Prescription(prescriptionSaved.getId()));
+        ph.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
+        return ph;
+      }).collect(Collectors.toList());
+      prescriptionPastHistoryRepository.saveAll(prescriptionPastHistoryListForSave);
+    }
+
+    // Procedure
+    final QPrescriptionProcedure qPrescriptionProcedure = QPrescriptionProcedure.prescriptionProcedure;
+    final JPAQuery<PrescriptionProcedure> queryForProcedure = new JPAQuery<>(entityManager);
+    var prescriptionProcedureListFromDb = queryForProcedure.from(qPrescriptionProcedure)
+      .where(qPrescriptionProcedure.prescriptionId.eq(previousPrescriptionId))
+      .fetch();
+    if (!CollectionUtils.isEmpty(prescriptionProcedureListFromDb)) {
+      List<PrescriptionProcedure> prescriptionProcedureListForSave = prescriptionProcedureListFromDb.stream().map(procedure -> {
+        PrescriptionProcedure pp = copyProp(procedure, PrescriptionProcedure.class);
+        pp.setId(null);
+        pp.setPrescription(new Prescription(prescriptionSaved.getId()));
+        pp.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
+        return pp;
+      }).collect(Collectors.toList());
+      prescriptionProcedureRepository.saveAll(prescriptionProcedureListForSave);
+    }
+
+    // DentalTreatmentPlan
+    final QPrescriptionDentalTreatmentPlan qPrescriptionDentalTreatmentPlan = QPrescriptionDentalTreatmentPlan.prescriptionDentalTreatmentPlan;
+    final JPAQuery<PrescriptionDentalTreatmentPlan> queryForDentalTreatmentPlan = new JPAQuery<>(entityManager);
+    var prescriptionDentalTreatmentPlanListFromDb = queryForDentalTreatmentPlan.from(
+        qPrescriptionDentalTreatmentPlan).where(qPrescriptionDentalTreatmentPlan.prescriptionId.eq(previousPrescriptionId))
+      .fetch();
+    if (!CollectionUtils.isEmpty(prescriptionDentalTreatmentPlanListFromDb)) {
+      List<PrescriptionDentalTreatmentPlan> prescriptionDentalTreatmentPlanListForSave =
+        prescriptionDentalTreatmentPlanListFromDb.stream().map(dentalTreatmentPlan -> {
+          PrescriptionDentalTreatmentPlan pdtp = copyProp(dentalTreatmentPlan, PrescriptionDentalTreatmentPlan.class);
+          pdtp.setId(null);
+          pdtp.setPrescription(new Prescription(prescriptionSaved.getId()));
+          pdtp.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
+          return pdtp;
+        }).collect(Collectors.toList());
+      prescriptionDentalTreatmentPlanRepository.saveAll(prescriptionDentalTreatmentPlanListForSave);
+    }
+
+    // DentalFindingList
+    final QPrescriptionDentalFinding qPrescriptionDentalFinding = QPrescriptionDentalFinding.prescriptionDentalFinding;
+    final JPAQuery<PrescriptionDentalFinding> queryForDentalFinding = new JPAQuery<>(entityManager);
+    var prescriptionDentalFindingListFromDb = queryForDentalFinding.from(
+        qPrescriptionDentalFinding).where(qPrescriptionDentalFinding.prescriptionId.eq(previousPrescriptionId))
+      .fetch();
+    if (!CollectionUtils.isEmpty(prescriptionDentalFindingListFromDb)) {
+      prescriptionDentalFindingListFromDb.stream().map(dentalFinding -> {
+        PrescriptionDentalFinding pdf = copyProp(dentalFinding, PrescriptionDentalFinding.class);
+        pdf.setId(null);
+        pdf.setPrescription(new Prescription(prescriptionSaved.getId()));
+        pdf.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
+        PrescriptionDentalFinding prescriptionDentalFindingSaved = prescriptionDentalFindingRepository.save(pdf);
+
+        if (!CollectionUtils.isEmpty(dentalFinding.getPrescriptionDentalFindingDetailList())) {
+          List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailListForSave =
+            dentalFinding.getPrescriptionDentalFindingDetailList().stream().map(dentalFindingDetail -> {
+              PrescriptionDentalFindingDetail pdfd = copyProp(dentalFindingDetail, PrescriptionDentalFindingDetail.class);
+              pdfd.setId(null);
+              pdfd.setPrescriptionDentalFinding(new PrescriptionDentalFinding(prescriptionDentalFindingSaved.getId()));
+              return pdfd;
+            }).collect(Collectors.toList());
+          prescriptionDentalFindingDetailRepository.saveAll(prescriptionDentalFindingDetailListForSave);
+        }
+        return pdf;
+      });
+    }
+
+    // Treatment
+    final QPrescriptionTreatment qPrescriptionTreatment = QPrescriptionTreatment.prescriptionTreatment;
+    final JPAQuery<PrescriptionTreatment> queryForTreatment = new JPAQuery<>(entityManager);
+    var prescriptionTreatmentListFromDb = queryForTreatment.from(qPrescriptionTreatment)
+      .where(qPrescriptionTreatment.prescriptionId.eq(previousPrescriptionId))
+      .fetch();
+    if (!CollectionUtils.isEmpty(prescriptionTreatmentListFromDb)) {
+      List<PrescriptionTreatment> prescriptionTreatmentListForSave = prescriptionTreatmentListFromDb.stream().map(treatment -> {
+        PrescriptionTreatment pt = copyProp(treatment, PrescriptionTreatment.class);
+        pt.setId(null);
+        pt.setPrescription(new Prescription(prescriptionSaved.getId()));
+        pt.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
+        return pt;
+      }).collect(Collectors.toList());
+      prescriptionTreatmentRepository.saveAll(prescriptionTreatmentListForSave);
+    }
+
+    // FileUpload
+    final QPrescriptionFileUpload qPrescriptionFileUpload = QPrescriptionFileUpload.prescriptionFileUpload;
+    final JPAQuery<PrescriptionFileUpload> queryForFileUpload = new JPAQuery<>(entityManager);
+    var prescriptionFileUploadListFromDb = queryForFileUpload.from(qPrescriptionFileUpload)
+      .where(qPrescriptionFileUpload.prescriptionId.eq(previousPrescriptionId))
+      .fetch();
+    if (!CollectionUtils.isEmpty(prescriptionFileUploadListFromDb)) {
+      List<PrescriptionFileUpload> prescriptionFileUploadListForSave = prescriptionFileUploadListFromDb.stream().map(file -> {
+        PrescriptionFileUpload pfu = copyProp(file, PrescriptionFileUpload.class);
+        pfu.setId(null);
+        pfu.setPrescription(new Prescription(prescriptionSaved.getId()));
+        pfu.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
+        return pfu;
+      }).collect(Collectors.toList());
+      prescriptionFileUploadRepository.saveAll(prescriptionFileUploadListForSave);
+    }
+
+    // Therapy
+    final QPrescriptionTherapy qPrescriptionTherapy = QPrescriptionTherapy.prescriptionTherapy;
+    final JPAQuery<PrescriptionTherapy> queryForTherapy = new JPAQuery<>(entityManager);
+    var prescriptionTherapyListFromDb = queryForTherapy.from(qPrescriptionTherapy)
+      .where(qPrescriptionTherapy.prescriptionId.eq(previousPrescriptionId))
+      .fetch();
+    if (!CollectionUtils.isEmpty(prescriptionTherapyListFromDb)) {
+      List<PrescriptionTherapy> prescriptionTherapyListForSave = prescriptionTherapyListFromDb.stream().map(therapy -> {
+        PrescriptionTherapy pt = copyProp(therapy, PrescriptionTherapy.class);
+        pt.setId(null);
+        pt.setPrescription(new Prescription(prescriptionSaved.getId()));
+        pt.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
+        return pt;
+      }).collect(Collectors.toList());
+      prescriptionTherapyRepository.saveAll(prescriptionTherapyListForSave);
+    }
+    // MedicalHistory
+    final QPrescriptionMedicalHistory qPrescriptionMedicalHistory = QPrescriptionMedicalHistory.prescriptionMedicalHistory;
+    final JPAQuery<PrescriptionMedicalHistory> queryForMedicalHistory = new JPAQuery<>(entityManager);
+    var prescriptionMedicalHistoryListFromDb = queryForMedicalHistory.from(qPrescriptionMedicalHistory)
+      .where(qPrescriptionMedicalHistory.prescriptionId.eq(previousPrescriptionId))
+      .fetch();
+    if (!CollectionUtils.isEmpty(prescriptionMedicalHistoryListFromDb)) {
+      List<PrescriptionMedicalHistory> prescriptionMedicalHistoryListForSave = prescriptionMedicalHistoryListFromDb.stream().map(medicalHistory -> {
+        PrescriptionMedicalHistory pmh = copyProp(medicalHistory, PrescriptionMedicalHistory.class);
+        pmh.setId(null);
+        pmh.setPrescription(new Prescription(prescriptionSaved.getId()));
+        pmh.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
+        return pmh;
+      }).collect(Collectors.toList());
+      prescriptionMedicalHistoryRepository.saveAll(prescriptionMedicalHistoryListForSave);
     }
   }
 
