@@ -23,3 +23,4 @@ http://localhost:9015/api/v1/opd/swagger-ui/index.html
 #### Dental Prescription => reports/jrxml/dental_prescriptionV1.jrxml
 #### Therapy Prescription => reports/jrxml/therapy_prescriptionV1.jrxml
 #### IPD General Prescription => reports/jrxml/ipd_general_prescriptionV1.jrxml
+#### Nurse Prescription => reports/jrxml/nurse_prescriptionV1.jrxml
