@@ -139,9 +139,18 @@ public class PrescriptionService {
       prescriptionFromClinical.setAppointment(new Appointment(prescriptionDtoRequest.getAppointmentId()));
       prescriptionFromClinical.setAppointmentId(prescriptionDtoRequest.getAppointmentId());
     }
+    if (Objects.nonNull(prescriptionDtoRequest.getPoliceCaseId())) {
+      prescriptionFromClinical.setPoliceCaseFlag(prescriptionDtoRequest.getPoliceCaseFlag());
+      prescriptionFromClinical.setPoliceCaseId(prescriptionDtoRequest.getPoliceCaseId());
+      prescriptionFromClinical.setPoliceCaseNcId(prescriptionDtoRequest.getPoliceCaseNcId());
+      prescriptionFromClinical.setPoliceCaseReason(prescriptionDtoRequest.getPoliceCaseReason());
+    }
     this.prescriptionRepository.save(prescriptionFromClinical);
     return prescriptionDtoForReturn;
   }
+
+
+
 
   @Transactional
   public PrescriptionDto updatePrescription(PrescriptionDto prescriptionDtoRequest) {
@@ -176,43 +185,6 @@ public class PrescriptionService {
     this.prescriptionRepository.save(prescriptionFromClinical);
 
     return prescriptionDtoForReturn;
-
- /*   if (prescriptionFromDb1.getPoliceCaseFlag().equals(false) && prescriptionDto.getPoliceCaseFlag().equals(true)) {
-      var t = new PatientPoliceCaseDto();
-      t.setReason(prescriptionDto.getPoliceCaseReason());
-      t.setPrescriptionId(prescriptionFromDb1.getId());
-      t.setPrescriptionNcId(prescriptionFromDb1.getPrescriptionNcId());
-      t.setPatientId(prescriptionFromDb1.getPatientId());
-      t.setPatientRegId(prescriptionFromDb1.getPatientRegId());
-      var patientPoliceCaseDto = clinicalSupport.saveUpdatePoliceCase(t);
-      prescriptionFromDb1.setPoliceCaseFlag(true);
-      prescriptionFromDb1.setPoliceCaseId(patientPoliceCaseDto.getId());
-      prescriptionFromDb1.setPoliceCaseNcId(patientPoliceCaseDto.getNcId());
-      var prescriptionUpdated = prescriptionRepository.save(prescriptionFromDb1);
-      //System.out.println("police case saved ");
-    } else if (prescriptionFromDb1.getPoliceCaseFlag().equals(true) && prescriptionDto.getPoliceCaseFlag().equals(false)) {
-      var t = new PatientPoliceCaseDto();
-      t.setId(prescriptionFromDb1.getPoliceCaseId());
-      clinicalSupport.deletePoliceCase(t);
-      prescriptionFromDb1.setPoliceCaseFlag(false);
-      prescriptionFromDb1.setPoliceCaseId(null);
-      prescriptionFromDb1.setPoliceCaseNcId(null);
-      var prescriptionUpdated = prescriptionRepository.save(prescriptionFromDb1);
-      //System.out.println("police case deleted ");
-    } else if (prescriptionFromDb1.getPoliceCaseFlag().equals(true) && prescriptionDto.getPoliceCaseFlag().equals(true)
-      && !Objects.equals(prescriptionFromDb1.getPoliceCaseReason(), prescriptionDto.getPoliceCaseReason())) {
-      var t = new PatientPoliceCaseDto();
-      t.setId(prescriptionDto.getPoliceCaseId());
-      t.setReason(prescriptionDto.getPoliceCaseReason());
-      t.setPrescriptionId(prescriptionFromDb1.getId());
-      t.setPrescriptionNcId(prescriptionFromDb1.getPrescriptionNcId());
-      t.setPatientId(prescriptionFromDb1.getPatientId());
-      t.setPatientRegId(prescriptionFromDb1.getPatientRegId());
-      clinicalSupport.saveUpdatePoliceCase(t);
-      //System.out.println("police case updated ");
-    } else {
-    }*/
-
   }
 
 
