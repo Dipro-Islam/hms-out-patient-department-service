@@ -8,6 +8,7 @@ import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentDetailReportDto;
 import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentSummaryReportDto;
+import co.egen.somch.opd.dto.report.TicketCollectionDetailReportDto;
 import co.egen.somch.opd.dto.report.TicketCollectionSummaryReportDto;
 import co.egen.somch.opd.entity.Appointment;
 import co.egen.somch.opd.entity.Prescription;
@@ -207,23 +208,30 @@ public class AppointmentReportService {
     List<co.egen.somch.opd.dto.report.TicketCollectionDetailReportDto> ticketCollectionDetailReportDtoList = createByTicketMap.entrySet().stream()
         .map(itm-> {
           return itm.getValue().stream()
-              .map(detailDto-> AppointmentReportTransform.toTicketCollectionDetailReportDto(detailDto))
+              .map(AppointmentReportTransform::toTicketCollectionDetailReportDto)
               .sorted(Comparator.comparing(co.egen.somch.opd.dto.report.TicketCollectionDetailReportDto::getTicketDate,
                 Comparator.nullsFirst(Comparator.naturalOrder())))
               .collect(Collectors.toList());
-        }).flatMap(x -> x.stream())
+        }).flatMap(Collection::stream)
         .collect(Collectors.toList());
 
     ticketCollectionDetailReportDtoList.parallelStream().forEach(itm-> {
-      Optional.ofNullable(employeeDtoMap.get(itm.getUserId())).ifPresent(employeeDto -> {
+      if(employeeDtoMap.containsKey(itm.getUserId())) {
+        EmployeeDto employeeDto = employeeDtoMap.get(itm.getUserId());
         itm.setUsername(employeeDto.getUsername());
         itm.setFullName(employeeDto.getFullName());
-      });
+      } else {
+        itm.setUsername("");
+        itm.setFullName("");
+      }
       Optional.ofNullable(patientRegInfoDtoMap.get(itm.getPatientRegId())).ifPresent(patientRegInfoDto -> {
         itm.setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
       });
     });
 
+    List<co.egen.somch.opd.dto.report.TicketCollectionDetailReportDto> sortedList = ticketCollectionDetailReportDtoList.stream()
+        .sorted(Comparator.comparing(TicketCollectionDetailReportDto::getUsername).thenComparing(TicketCollectionDetailReportDto::getTicketDate))
+        .collect(Collectors.toList());
 
     Map<String, Object> params = new HashMap<>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
@@ -231,10 +239,11 @@ public class AppointmentReportService {
     params.put("toDate", searchDto.getToDate());
     params.put("billType", Objects.nonNull(searchDto.getBillType()) ? searchDto.getBillType().getValue(): "All");
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
+    params.put("isRecordFound", CollectionUtils.isNotEmpty(sortedList));
 
     JasperPrint jasperPrint = JasperFillManager
         .fillReport(JasperCompileManager.compileReport(reportFile), params,
-            new JRBeanCollectionDataSource(ticketCollectionDetailReportDtoList));
+            CollectionUtils.isNotEmpty(sortedList) ? new JRBeanCollectionDataSource(sortedList) : new JREmptyDataSource());
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
 
