@@ -175,10 +175,12 @@ public class AppointmentReportService {
     params.put("fromDate", searchDto.getFromDate());
     params.put("toDate", searchDto.getToDate());
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
+    params.put("isRecordFound", CollectionUtils.isNotEmpty(ticketCollectionSummaryReportDtoList));
 
     JasperPrint jasperPrint = JasperFillManager
         .fillReport(JasperCompileManager.compileReport(reportFile), params,
-            new JRBeanCollectionDataSource(ticketCollectionSummaryReportDtoList));
+            CollectionUtils.isNotEmpty(ticketCollectionSummaryReportDtoList) ?
+                new JRBeanCollectionDataSource(ticketCollectionSummaryReportDtoList) : new JREmptyDataSource());
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
