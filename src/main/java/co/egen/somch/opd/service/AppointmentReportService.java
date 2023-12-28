@@ -100,24 +100,38 @@ public class AppointmentReportService {
 
   public byte[] generateTicketAppointmentSummaryReport(AppointmentSearchDto searchDto) throws JRException {
 
-    InputStream reportFile = function.apply("/reports/jrxml/opd_department_wise_appointment_summaryV2.jrxml");
+    InputStream reportFile = function.apply("/reports/jrxml/department_wise_appointment_summaryV2.jrxml");
 
     List<Appointment> appointmentList = appointmentQueryService
         .emergencyDepartmentPatientAppointmentSummaryReport(searchDto);
 
-    Map<String, List<Appointment>> doctorAppointmentMap = AppointmentReportTransform.groupByPrescribedById(appointmentList);
+    Map<String, List<Appointment>> departmentAppointmentMap = appointmentList.stream()
+        .collect(Collectors.groupingBy(Appointment::getDepartmentId));
 
-    List<DepartmentWiseAppointmentSummaryReportDto> departmentWiseAppointmentSummaryReportDtoList = doctorAppointmentMap.entrySet().stream()
+    List<DepartmentWiseAppointmentSummaryReportDto> reportDtoList =  departmentAppointmentMap.entrySet().stream()
         .map(itm-> {
-          var doctorDateWiseAppointmentMap =
-              AppointmentReportTransform.groupByAppointmentDate(itm.getValue());
-
-          return doctorDateWiseAppointmentMap.entrySet().stream()
-              .map(doctorDateApp-> AppointmentReportTransform
-                  .toDepartmentWiseAppointmentSummaryReportDto(doctorDateApp.getValue()))
-              .collect(Collectors.toList());
-        }).flatMap(x -> x.stream())
-        .sorted(Comparator.comparing(DepartmentWiseAppointmentSummaryReportDto::getDoctorName, Comparator.nullsFirst(Comparator.naturalOrder())))
+          Map<String, List<Appointment>> roomMap = itm.getValue().stream()
+              .collect(Collectors.groupingBy(Appointment::getRoomId));
+          return roomMap.entrySet().stream()
+              .map(room-> {
+                List<Appointment> roomAppointmentList = room.getValue();
+                var reportDto = new DepartmentWiseAppointmentSummaryReportDto();
+                roomAppointmentList.stream().findFirst().ifPresent(appointment-> {
+                  reportDto.setAppointmentDate(appointment.getAppointmentDate());
+                  reportDto.setAppointmentFormattedDate(DateUtility.formatDate(appointment.getAppointmentDate()));
+                  reportDto.setDepartmentId(appointment.getDepartmentId());
+                  reportDto.setDepartmentName(appointment.getDepartmentName());
+                });
+                roomAppointmentList.stream().findFirst().ifPresent(appointment-> {
+                  reportDto.setRoomId(appointment.getRoomId());
+                  reportDto.setRoomNo(appointment.getRoomName());
+                });
+                reportDto.setTotalAppointment(roomAppointmentList.size());
+                reportDto.setTotalPrescription(AppointmentReportTransform.getTotalPrescribed(roomAppointmentList));
+                return reportDto;
+              }).collect(Collectors.toList());
+        }).flatMap(Collection::stream)
+        .sorted(Comparator.comparing(DepartmentWiseAppointmentSummaryReportDto::getDepartmentName).thenComparing(DepartmentWiseAppointmentSummaryReportDto::getRoomNo))
         .collect(Collectors.toList());
 
     String roomNo = "";
@@ -134,9 +148,10 @@ public class AppointmentReportService {
     params.put("fromDate", DateUtility.getStringFromDate(searchDto.getStartDate(),"dd/MM/yyyy"));
     params.put("toDate", DateUtility.getStringFromDate(searchDto.getEndDate(),"dd/MM/yyyy"));
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
+    params.put("isRecordFound", CollectionUtils.isNotEmpty(appointmentList));
 
     JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager.compileReport(reportFile), params,
-            new JRBeanCollectionDataSource(departmentWiseAppointmentSummaryReportDtoList));
+            new JRBeanCollectionDataSource(reportDtoList));
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
@@ -309,22 +324,36 @@ public class AppointmentReportService {
 
     InputStream reportFile = function.apply("/reports/jrxml/department_wise_appointment_summaryV2.jrxml");
 
-    List<Appointment> appointmentList =  appointmentQueryService
-            .emergencyDepartmentPatientAppointmentSummaryReport(searchDto);
+    List<Appointment> appointmentList = appointmentQueryService
+        .emergencyDepartmentPatientAppointmentSummaryReport(searchDto);
 
-    Map<String, List<Appointment>> doctorAppointmentMap = AppointmentReportTransform.groupByPrescribedById(appointmentList);
+    Map<String, List<Appointment>> departmentAppointmentMap = appointmentList.stream()
+        .collect(Collectors.groupingBy(Appointment::getDepartmentId));
 
-    List<DepartmentWiseAppointmentSummaryReportDto> departmentWiseAppointmentSummaryReportDtoList = doctorAppointmentMap.entrySet().stream()
+    List<DepartmentWiseAppointmentSummaryReportDto> reportDtoList =  departmentAppointmentMap.entrySet().stream()
         .map(itm-> {
-          var doctorDateWiseAppointmentMap =
-              AppointmentReportTransform.groupByAppointmentDate(itm.getValue());
-
-          return doctorDateWiseAppointmentMap.entrySet().stream()
-              .map(doctorDateApp-> AppointmentReportTransform
-                  .toDepartmentWiseAppointmentSummaryReportDto(doctorDateApp.getValue()))
-              .collect(Collectors.toList());
-        }).flatMap(x -> x.stream())
-        .sorted(Comparator.comparing(DepartmentWiseAppointmentSummaryReportDto::getDoctorName, Comparator.nullsFirst(Comparator.naturalOrder())))
+          Map<String, List<Appointment>> roomMap = itm.getValue().stream()
+              .collect(Collectors.groupingBy(Appointment::getRoomId));
+          return roomMap.entrySet().stream()
+              .map(room-> {
+                List<Appointment> roomAppointmentList = room.getValue();
+                var reportDto = new DepartmentWiseAppointmentSummaryReportDto();
+                roomAppointmentList.stream().findFirst().ifPresent(appointment-> {
+                  reportDto.setAppointmentDate(appointment.getAppointmentDate());
+                  reportDto.setAppointmentFormattedDate(DateUtility.formatDate(appointment.getAppointmentDate()));
+                  reportDto.setDepartmentId(appointment.getDepartmentId());
+                  reportDto.setDepartmentName(appointment.getDepartmentName());
+                });
+                roomAppointmentList.stream().findFirst().ifPresent(appointment-> {
+                  reportDto.setRoomId(appointment.getRoomId());
+                  reportDto.setRoomNo(appointment.getRoomName());
+                });
+                reportDto.setTotalAppointment(roomAppointmentList.size());
+                reportDto.setTotalPrescription(AppointmentReportTransform.getTotalPrescribed(roomAppointmentList));
+                return reportDto;
+              }).collect(Collectors.toList());
+        }).flatMap(Collection::stream)
+        .sorted(Comparator.comparing(DepartmentWiseAppointmentSummaryReportDto::getDepartmentName).thenComparing(DepartmentWiseAppointmentSummaryReportDto::getRoomNo))
         .collect(Collectors.toList());
 
     String roomNo = "";
@@ -341,9 +370,10 @@ public class AppointmentReportService {
     params.put("fromDate", DateUtility.getStringFromDate(searchDto.getStartDate(),"dd/MM/yyyy"));
     params.put("toDate", DateUtility.getStringFromDate(searchDto.getEndDate(),"dd/MM/yyyy"));
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
+    params.put("isRecordFound", CollectionUtils.isNotEmpty(appointmentList));
 
     JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager.compileReport(reportFile), params,
-            new JRBeanCollectionDataSource(departmentWiseAppointmentSummaryReportDtoList));
+        new JRBeanCollectionDataSource(reportDtoList));
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
