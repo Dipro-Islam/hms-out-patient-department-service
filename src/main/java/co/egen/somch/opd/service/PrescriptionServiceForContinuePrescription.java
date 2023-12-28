@@ -38,6 +38,7 @@ import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
@@ -314,29 +315,43 @@ public class PrescriptionServiceForContinuePrescription {
     // DentalFindingList
     final QPrescriptionDentalFinding qPrescriptionDentalFinding = QPrescriptionDentalFinding.prescriptionDentalFinding;
     final JPAQuery<PrescriptionDentalFinding> queryForDentalFinding = new JPAQuery<>(entityManager);
-    var prescriptionDentalFindingListFromDb = queryForDentalFinding.from(
+    List<PrescriptionDentalFinding> prescriptionDentalFindingListFromDb = queryForDentalFinding.from(
         qPrescriptionDentalFinding).where(qPrescriptionDentalFinding.prescriptionId.eq(previousPrescriptionId))
       .fetch();
-    if (!CollectionUtils.isEmpty(prescriptionDentalFindingListFromDb)) {
-      prescriptionDentalFindingListFromDb.stream().map(dentalFinding -> {
-        PrescriptionDentalFinding pdf = copyProp(dentalFinding, PrescriptionDentalFinding.class);
-        pdf.setId(null);
-        pdf.setPrescription(new Prescription(prescriptionSaved.getId()));
-        pdf.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
-        PrescriptionDentalFinding prescriptionDentalFindingSaved = prescriptionDentalFindingRepository.save(pdf);
 
-        if (!CollectionUtils.isEmpty(dentalFinding.getPrescriptionDentalFindingDetailList())) {
-          List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailListForSave =
-            dentalFinding.getPrescriptionDentalFindingDetailList().stream().map(dentalFindingDetail -> {
-              PrescriptionDentalFindingDetail pdfd = copyProp(dentalFindingDetail, PrescriptionDentalFindingDetail.class);
-              pdfd.setId(null);
-              pdfd.setPrescriptionDentalFinding(new PrescriptionDentalFinding(prescriptionDentalFindingSaved.getId()));
-              return pdfd;
-            }).collect(Collectors.toList());
-          prescriptionDentalFindingDetailRepository.saveAll(prescriptionDentalFindingDetailListForSave);
-        }
-        return pdf;
-      });
+     List<PrescriptionDentalFinding> prescriptionDentalFindingListSaved = new ArrayList<>();
+    if (!CollectionUtils.isEmpty(prescriptionDentalFindingListFromDb)) {
+      List<PrescriptionDentalFinding> prescriptionDentalFindingDetailListForSave =
+        prescriptionDentalFindingListFromDb.stream().map(dentalFinding -> {
+          PrescriptionDentalFinding pdf = copyProp(dentalFinding, PrescriptionDentalFinding.class);
+          pdf.setId(null);
+          pdf.setPrescription(new Prescription(prescriptionSaved.getId()));
+          pdf.setPrescriptionNcId(prescriptionSaved.getPrescriptionNcId());
+          return pdf;
+        }).collect(Collectors.toList());
+      prescriptionDentalFindingListSaved = prescriptionDentalFindingRepository.saveAll(prescriptionDentalFindingDetailListForSave);
+    }
+
+    final QPrescriptionDentalFindingDetail qPrescriptionDentalFindingDetail = QPrescriptionDentalFindingDetail.prescriptionDentalFindingDetail;
+    final JPAQuery<PrescriptionDentalFindingDetail> queryForPrescriptionDentalFindingDetail = new JPAQuery<>(entityManager);
+    List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailListFromDb = queryForPrescriptionDentalFindingDetail.from(
+        qPrescriptionDentalFindingDetail).where(qPrescriptionDentalFindingDetail.prescriptionDentalFinding.in(prescriptionDentalFindingListFromDb))
+      .fetch();
+
+    if (!CollectionUtils.isEmpty(prescriptionDentalFindingDetailListFromDb)) {
+      List<PrescriptionDentalFinding> finalPrescriptionDentalFindingListSaved = prescriptionDentalFindingListSaved;
+      List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailListForSave =
+        prescriptionDentalFindingDetailListFromDb.stream().map(dentalFindingDetail -> {
+          PrescriptionDentalFindingDetail pdfd = copyProp(dentalFindingDetail, PrescriptionDentalFindingDetail.class);
+          pdfd.setId(null);
+          for(int i = 0; i < prescriptionDentalFindingListFromDb.size();i++){
+            if(Objects.equals(prescriptionDentalFindingListFromDb.get(i).getId(), dentalFindingDetail.getPrescriptionDentalFindingId())){
+              pdfd.setPrescriptionDentalFinding(new PrescriptionDentalFinding(finalPrescriptionDentalFindingListSaved.get(i).getId()));
+            }
+          }
+          return pdfd;
+        }).collect(Collectors.toList());
+       prescriptionDentalFindingDetailRepository.saveAll(prescriptionDentalFindingDetailListForSave);
     }
 
     // Treatment
