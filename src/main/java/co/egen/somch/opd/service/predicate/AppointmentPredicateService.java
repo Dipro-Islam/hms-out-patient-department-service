@@ -73,7 +73,7 @@ public class AppointmentPredicateService {
       builder.and(appointment.departmentName.containsIgnoreCase(searchDto.getDepartmentName()));
     }
     if (!StringUtils.isEmpty(searchDto.getDoctorId())) {
-      builder.and(appointment.doctorId.containsIgnoreCase(searchDto.getDoctorId()));
+      builder.and(appointment.prescribedById.containsIgnoreCase(searchDto.getDoctorId()));
     }
     if (!StringUtils.isEmpty(searchDto.getDoctorName())) {
       builder.and(appointment.doctorName.containsIgnoreCase(searchDto.getDoctorName()));
