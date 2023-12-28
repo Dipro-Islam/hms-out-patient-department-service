@@ -44,6 +44,15 @@ services:
     environment:
       JAVA_TOOL_OPTIONS: "-Dspring.profiles.active=prod"
       TZ: "Asia/Dhaka"
+      JVM_OPTS: "-Xmx16g -Xms16g"
+    deploy:
+      resources:
+        limits:
+          cpus: "16"
+          memory: 16G
+        reservations:
+          cpus: "16"
+          memory: 16G
 
   opd-service-demo-1:
     image: shaiful365/opd-service-0.0.1
