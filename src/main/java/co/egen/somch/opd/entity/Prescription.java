@@ -146,9 +146,6 @@ public class Prescription extends Auditable {
   @Column(name = "admission_request_ward_name")
   private String admissionRequestWardName;
 
-  @Column(name = "ipd_transfer_request_id")
-  private String ipdTransferRequestId;
-
   @Column(name = "ipd_transfer_request_department_id_to")
   private String ipdTransferRequestDepartmentIdTo;
 
