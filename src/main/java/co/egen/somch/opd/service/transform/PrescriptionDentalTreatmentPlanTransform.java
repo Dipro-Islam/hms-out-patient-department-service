@@ -95,6 +95,7 @@ public class PrescriptionDentalTreatmentPlanTransform {
       .treatmentDate(prescriptionDentalTreatmentPlan.getTreatmentDate())
       .createdDate(prescriptionDentalTreatmentPlan.getCreatedDate())
       .lastModifiedDate(prescriptionDentalTreatmentPlan.getLastModifiedDate())
+      .enabled(prescriptionDentalTreatmentPlan.getEnabled())
       .build();
   }
 
