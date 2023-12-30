@@ -150,9 +150,6 @@ public class PrescriptionTemplate extends Auditable {
   @Column(name = "police_case_flag",nullable = false)
   private Boolean policeCaseFlag; //lookup
 
-  @Column(name = "police_case_nc_id")
-  private String policeCaseNcId;
-
   @Column(name = "police_case_reason", length = 6000)
   private String policeCaseReason; //lookup
 
