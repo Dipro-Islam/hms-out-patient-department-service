@@ -98,7 +98,7 @@ public class PrescriptionService {
       prescriptionForSave.setAppointment(new Appointment(prescriptionDtoRequest.getAppointmentId()));
       prescriptionForSave.setAppointmentId(prescriptionDtoRequest.getAppointmentId());
     }
-    if (Objects.nonNull(prescriptionDtoRequest.getPoliceCaseId())) {
+    if (Objects.nonNull(prescriptionDtoRequest.getPoliceCaseFlag())) {
       prescriptionForSave.setPoliceCaseFlag(prescriptionDtoRequest.getPoliceCaseFlag());
       prescriptionForSave.setPoliceCaseReason(prescriptionDtoRequest.getPoliceCaseReason());
     }
