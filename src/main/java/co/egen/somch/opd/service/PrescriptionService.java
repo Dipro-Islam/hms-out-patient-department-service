@@ -86,7 +86,7 @@ public class PrescriptionService {
 
 
   @Transactional
-  public PrescriptionDto savePrescriptionOnly(PrescriptionDto prescriptionDtoRequest) {
+  public PrescriptionDto savePrescriptionWithoutComposition(PrescriptionDto prescriptionDtoRequest) {
     Prescription prescriptionForSave = TransformUtil.copyProp(prescriptionDtoRequest, Prescription.class);
     if (StringUtils.isEmpty(prescriptionDtoRequest.getId())) {
       prescriptionForSave.setPrescriptionNcId(generateNcId("P"));
@@ -98,6 +98,10 @@ public class PrescriptionService {
       prescriptionForSave.setAppointment(new Appointment(prescriptionDtoRequest.getAppointmentId()));
       prescriptionForSave.setAppointmentId(prescriptionDtoRequest.getAppointmentId());
     }
+    if (Objects.nonNull(prescriptionDtoRequest.getPoliceCaseId())) {
+      prescriptionForSave.setPoliceCaseFlag(prescriptionDtoRequest.getPoliceCaseFlag());
+      prescriptionForSave.setPoliceCaseReason(prescriptionDtoRequest.getPoliceCaseReason());
+    }
     Prescription prescriptionSaved = prescriptionRepository.save(prescriptionForSave);
     return TransformUtil.copyProp(prescriptionSaved, PrescriptionDto.class);
   }
@@ -106,7 +110,7 @@ public class PrescriptionService {
   @Transactional
   public PrescriptionDto savePrescriptionMain(PrescriptionDto prescriptionDtoRequest) {
 
-    PrescriptionDto prescriptionDtoForReturn = savePrescriptionOnly(prescriptionDtoRequest);
+    PrescriptionDto prescriptionDtoForReturn = savePrescriptionWithoutComposition(prescriptionDtoRequest);
     prescriptionDtoForReturn = this.prescriptionCompositionService.savePrescriptionComposition(prescriptionDtoRequest, prescriptionDtoForReturn);
 
     if (Objects.nonNull(prescriptionDtoRequest.getAppointmentDto()) && StringUtils.isNotBlank(prescriptionDtoRequest.getAppointmentDto().getId())) {
@@ -114,7 +118,6 @@ public class PrescriptionService {
         .updateAppointmentStatusForPrescriptionSaveAndUpdate(prescriptionDtoRequest.getAppointmentDto().getId());
       prescriptionDtoForReturn.setAppointmentDto(TransformUtil.copyProp(appointment, AppointmentDto.class));
       prescriptionDtoForReturn.getAppointmentDto().setTicket(prescriptionDtoRequest.getAppointmentDto().getTicket());
-
     }
 
     if (prescriptionDtoRequest.getPrescriptionTypeKey().equals(PrescriptionType.IPD_GENERAL) ||
@@ -129,32 +132,26 @@ public class PrescriptionService {
       this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionDtoForReturn);
     }
 
-    var medicineDeliveryWithDetailDto = PrescriptionTransform
+    /*var medicineDeliveryWithDetailDto = PrescriptionTransform
       .toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionDtoForReturn);
-    pharmacySupport.saveMedicineDelivery(medicineDeliveryWithDetailDto);
+    pharmacySupport.saveMedicineDelivery(medicineDeliveryWithDetailDto);*/
 
     PrescriptionDto prescriptionDtoFromClinical = clinicalSupport.saveAdmissionWithRequisition(prescriptionDtoForReturn);
     Prescription prescriptionFromClinical = TransformUtil.copyProp(prescriptionDtoFromClinical, Prescription.class);
-    if (Objects.nonNull(prescriptionDtoRequest.getAppointmentId())) {
+    /*if (Objects.nonNull(prescriptionDtoRequest.getAppointmentId())) {
       prescriptionFromClinical.setAppointment(new Appointment(prescriptionDtoRequest.getAppointmentId()));
       prescriptionFromClinical.setAppointmentId(prescriptionDtoRequest.getAppointmentId());
-    }
-    if (Objects.nonNull(prescriptionDtoRequest.getPoliceCaseId())) {
-      prescriptionFromClinical.setPoliceCaseFlag(prescriptionDtoRequest.getPoliceCaseFlag());
-      prescriptionFromClinical.setPoliceCaseId(prescriptionDtoRequest.getPoliceCaseId());
-      prescriptionFromClinical.setPoliceCaseNcId(prescriptionDtoRequest.getPoliceCaseNcId());
-      prescriptionFromClinical.setPoliceCaseReason(prescriptionDtoRequest.getPoliceCaseReason());
-    }
+    }*/
+
+
     this.prescriptionRepository.save(prescriptionFromClinical);
     return prescriptionDtoForReturn;
   }
 
 
-
-
   @Transactional
   public PrescriptionDto updatePrescription(PrescriptionDto prescriptionDtoRequest) {
-    PrescriptionDto prescriptionDtoForReturn = savePrescriptionOnly(prescriptionDtoRequest);
+    PrescriptionDto prescriptionDtoForReturn = savePrescriptionWithoutComposition(prescriptionDtoRequest);
     prescriptionDtoForReturn = this.prescriptionCompositionService.savePrescriptionComposition(prescriptionDtoRequest, prescriptionDtoForReturn);
 
     if (Objects.nonNull(prescriptionDtoRequest.getAppointmentDto()) && StringUtils.isNotBlank(prescriptionDtoRequest.getAppointmentDto().getId())) {
@@ -186,9 +183,6 @@ public class PrescriptionService {
 
     return prescriptionDtoForReturn;
   }
-
-
-
 
 
   @Transactional

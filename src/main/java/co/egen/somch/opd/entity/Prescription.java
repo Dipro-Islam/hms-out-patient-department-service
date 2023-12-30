@@ -273,12 +273,6 @@ public class Prescription extends Auditable {
   @Column(name = "police_case_flag")
   private Boolean policeCaseFlag; //lookup
 
-  @Column(name = "police_case_id")
-  private String policeCaseId;
-
-  @Column(name = "police_case_nc_id")
-  private String policeCaseNcId;
-
   @Column(name = "police_case_reason", length = 6000)
   private String policeCaseReason; //lookup
 
