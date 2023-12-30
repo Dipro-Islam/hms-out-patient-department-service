@@ -97,7 +97,7 @@ public class AppointmentReportController {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
         } catch (Exception e) {
-            log.error("Error in AppointmentReportController:generateTicketAppointmentSummaryReport {}", e.getMessage());
+            log.error("Error in AppointmentReportController:generateTicketDetailReport {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }

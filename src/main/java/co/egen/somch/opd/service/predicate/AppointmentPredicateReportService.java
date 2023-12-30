@@ -78,7 +78,7 @@ public class AppointmentPredicateReportService {
             builder.and(qAppointment.roomId.eq(searchDto.getRoomId()));
         }
         if (Objects.nonNull(searchDto.getDoctorId())) {
-            builder.and(qPrescription.createdBy.eq(searchDto.getDoctorId()));
+            builder.and(qAppointment.prescribedById.eq(searchDto.getDoctorId()));
         }
         builder.and(qAppointment.enabled.eq(Boolean.TRUE));
         return builder;

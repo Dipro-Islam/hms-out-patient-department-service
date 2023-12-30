@@ -187,5 +187,9 @@ public class AppointmentReportTransform {
         }).sorted(Comparator.comparing(AppointmentDailyReportDto::getDepartmentName)).collect(Collectors.toList());
   }
 
+  public static int getTotalPrescribed(List<Appointment> appointmentList) {
+    return (int) appointmentList.stream()
+        .filter(itm-> itm.getAppointmentStatus().equals(AppointmentStatus.Prescribed)).count();
+  }
 
 }
