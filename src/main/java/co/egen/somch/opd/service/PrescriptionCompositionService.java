@@ -1,55 +1,20 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.dto.clinical_service.PatientPoliceCaseDto;
 import co.egen.somch.common.dto.opd_service.*;
-import co.egen.somch.common.dto.opd_service.request_dto.PrescriptionSearchDto;
-import co.egen.somch.common.dto.registration_service.DepartmentSearchDto;
-import co.egen.somch.common.enums.opd_service.PrescriptionType;
-import co.egen.somch.common.exception.UserInformException;
-import co.egen.somch.common.security_config.CurrentEmployeeProvider;
-import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.common.utill.TransformUtil;
-import co.egen.somch.opd.controller.request_dto.PrescriptionTherapySearchDto;
-import co.egen.somch.opd.controller.request_dto.PrescriptionWithTreatmentSearchDto;
 import co.egen.somch.opd.entity.*;
-import co.egen.somch.opd.proxy.clinical_service.support.ClinicalSupport;
-import co.egen.somch.opd.proxy.pharmacy_service.support.PharmacySupport;
-import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.PrescriptionDentalFindingDetailRepository;
 import co.egen.somch.opd.repository.PrescriptionDentalFindingRepository;
-import co.egen.somch.opd.repository.PrescriptionRepository;
-import co.egen.somch.opd.service.common.EntityValidationService;
-import co.egen.somch.opd.service.enums.PrescriptionSortKey;
-import co.egen.somch.opd.service.predicate.PrescriptionPredicateService;
-import co.egen.somch.opd.service.transform.IpdReferredInfoTransform;
-import co.egen.somch.opd.service.transform.PrescriptionTransform;
-import com.querydsl.core.BooleanBuilder;
-import com.querydsl.core.types.Predicate;
-import com.querydsl.core.types.dsl.PathBuilderFactory;
-import com.querydsl.jpa.impl.JPAQuery;
-import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.RequiredArgsConstructor;
-import org.apache.commons.lang3.StringUtils;
-import org.springframework.data.domain.*;
-import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
-import javax.persistence.EntityManager;
 import java.io.InputStream;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-
-import static co.egen.somch.common.utill.PageSortUtil.getPageable;
-import static co.egen.somch.opd.service.predicate.PrescriptionPredicateService.getPrescriptionPredicate;
-import static co.egen.somch.opd.service.transform.PrescriptionTransform.*;
 
 @Service
 @RequiredArgsConstructor
