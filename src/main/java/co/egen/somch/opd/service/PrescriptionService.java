@@ -73,9 +73,7 @@ public class PrescriptionService {
   private final PrescriptionDentalTreatmentPlanService prescriptionDentalTreatmentPlanService;
   private final ReferredAppointmentInfoService referredAppointmentInfoService;
   private final CurrentEmployeeProvider currentEmployeeProvider;
-  private final PharmacySupport pharmacySupport;
   private final ClinicalSupport clinicalSupport;
-  private final RegistrationSupport registrationSupport;
   private final PrescriptionTreatmentService prescriptionTreatmentService;
   private final PrescriptionFileUploadService prescriptionFileUploadService;
   private final PrescriptionTherapyService prescriptionTherapyService;
@@ -83,7 +81,6 @@ public class PrescriptionService {
   private final PrescriptionCompositionService prescriptionCompositionService;
 
   private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
-
 
   @Transactional
   public PrescriptionDto savePrescriptionWithoutComposition(PrescriptionDto prescriptionDtoRequest) {
@@ -106,20 +103,16 @@ public class PrescriptionService {
     return TransformUtil.copyProp(prescriptionSaved, PrescriptionDto.class);
   }
 
-
   @Transactional
   public PrescriptionDto savePrescriptionMain(PrescriptionDto prescriptionDtoRequest) {
-
     PrescriptionDto prescriptionDtoForReturn = savePrescriptionWithoutComposition(prescriptionDtoRequest);
     prescriptionDtoForReturn = this.prescriptionCompositionService.savePrescriptionComposition(prescriptionDtoRequest, prescriptionDtoForReturn);
-
     if (Objects.nonNull(prescriptionDtoRequest.getAppointmentDto()) && StringUtils.isNotBlank(prescriptionDtoRequest.getAppointmentDto().getId())) {
       var appointment = appointmentService
         .updateAppointmentStatusForPrescriptionSaveAndUpdate(prescriptionDtoRequest.getAppointmentDto().getId());
       prescriptionDtoForReturn.setAppointmentDto(TransformUtil.copyProp(appointment, AppointmentDto.class));
       prescriptionDtoForReturn.getAppointmentDto().setTicket(prescriptionDtoRequest.getAppointmentDto().getTicket());
     }
-
     if (prescriptionDtoRequest.getPrescriptionTypeKey().equals(PrescriptionType.IPD_GENERAL) ||
       prescriptionDtoRequest.getPrescriptionTypeKey().equals(PrescriptionType.IPD_DISCHARGE) ||
       prescriptionDtoRequest.getPrescriptionTypeKey().equals(PrescriptionType.IPD_NURSE) ||
@@ -131,36 +124,26 @@ public class PrescriptionService {
     } else {
       this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionDtoForReturn);
     }
-
-    /*var medicineDeliveryWithDetailDto = PrescriptionTransform
-      .toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionDtoForReturn);
-    pharmacySupport.saveMedicineDelivery(medicineDeliveryWithDetailDto);*/
-
     PrescriptionDto prescriptionDtoFromClinical = clinicalSupport.saveAdmissionWithRequisition(prescriptionDtoForReturn);
     Prescription prescriptionFromClinical = TransformUtil.copyProp(prescriptionDtoFromClinical, Prescription.class);
     /*if (Objects.nonNull(prescriptionDtoRequest.getAppointmentId())) {
       prescriptionFromClinical.setAppointment(new Appointment(prescriptionDtoRequest.getAppointmentId()));
       prescriptionFromClinical.setAppointmentId(prescriptionDtoRequest.getAppointmentId());
     }*/
-
-
     this.prescriptionRepository.save(prescriptionFromClinical);
     return prescriptionDtoForReturn;
   }
-
 
   @Transactional
   public PrescriptionDto updatePrescription(PrescriptionDto prescriptionDtoRequest) {
     PrescriptionDto prescriptionDtoForReturn = savePrescriptionWithoutComposition(prescriptionDtoRequest);
     prescriptionDtoForReturn = this.prescriptionCompositionService.savePrescriptionComposition(prescriptionDtoRequest, prescriptionDtoForReturn);
-
     if (Objects.nonNull(prescriptionDtoRequest.getAppointmentDto()) && StringUtils.isNotBlank(prescriptionDtoRequest.getAppointmentDto().getId())) {
       var appointment = appointmentService
         .updateAppointmentStatusForPrescriptionSaveAndUpdate(prescriptionDtoRequest.getAppointmentDto().getId());
       prescriptionDtoForReturn.setAppointmentDto(TransformUtil.copyProp(appointment, AppointmentDto.class));
       prescriptionDtoForReturn.getAppointmentDto().setTicket(prescriptionDtoRequest.getAppointmentDto().getTicket());
     }
-
     if (prescriptionDtoRequest.getPrescriptionTypeKey().equals(PrescriptionType.IPD_GENERAL) ||
       prescriptionDtoRequest.getPrescriptionTypeKey().equals(PrescriptionType.IPD_DISCHARGE) ||
       prescriptionDtoRequest.getPrescriptionTypeKey().equals(PrescriptionType.IPD_NURSE) ||
@@ -169,21 +152,16 @@ public class PrescriptionService {
     } else {
       this.referredAppointmentInfoService.updateReferredAppointmentInfo(prescriptionDtoForReturn);
     }
-
-    var medicineDeliveryDto = PrescriptionTransform.toMedicineDeliveryDtoWithMedicineDeliveryDetailDto(prescriptionDtoForReturn);
-    pharmacySupport.updateMedicineDelivery(medicineDeliveryDto);
-
     PrescriptionDto prescriptionDtoFromClinical = clinicalSupport.updateAdmissionWithRequisition(prescriptionDtoForReturn);
     Prescription prescriptionFromClinical = TransformUtil.copyProp(prescriptionDtoFromClinical, Prescription.class);
-    if (Objects.nonNull(prescriptionDtoRequest.getAppointmentId())) {
+    /*if (Objects.nonNull(prescriptionDtoRequest.getAppointmentId())) {
       prescriptionFromClinical.setAppointment(new Appointment(prescriptionDtoRequest.getAppointmentId()));
       prescriptionFromClinical.setAppointmentId(prescriptionDtoRequest.getAppointmentId());
     }
     this.prescriptionRepository.save(prescriptionFromClinical);
-
+     */
     return prescriptionDtoForReturn;
   }
-
 
   @Transactional
   public void disablePrescription(String id) {
@@ -205,13 +183,11 @@ public class PrescriptionService {
   }
 
   public PrescriptionDto getOnePrescription(PrescriptionSearchDto searchDto) {
-
     //todo: cannot see other prescription
     //if prescription id is present then no need to apply current employee id in predicate
     if (Objects.isNull(searchDto.getId()) && Objects.nonNull(this.currentEmployeeProvider.getCurrentEmployee())) {
       searchDto.setPrescribedById(this.currentEmployeeProvider.getCurrentEmployee().getId());
     }
-
     Predicate predicate = getPrescriptionPredicate(searchDto);
     final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment qAppointment = QAppointment.appointment;
@@ -223,16 +199,13 @@ public class PrescriptionService {
       .where(predicate)
       .orderBy(qPrescription.prescriptionDate.desc())
       .fetchFirst();
-
     if (Objects.isNull(prescription)) {
       throw new UserInformException("This prescription is not done by you, so you can not edit this prescription");
     }
-
     return prepareResponsePrescriptionDto(prescription.getId(), prescription);
   }
 
   public PrescriptionDto getOnePrescriptionForDischarge(PrescriptionSearchDto searchDto) {
-
     //need to check from clinical whether the discharge request status is pending/completed
     Predicate predicate = getPrescriptionPredicate(searchDto);
     final QPrescription qPrescription = QPrescription.prescription;
@@ -242,11 +215,9 @@ public class PrescriptionService {
       .where(predicate)
       .orderBy(qPrescription.prescriptionDate.desc())
       .fetchFirst();
-
     if (Objects.isNull(prescription)) {
       return new PrescriptionDto();
     }
-
     return prepareResponsePrescriptionDto(prescription.getId(), prescription);
   }
 
@@ -256,7 +227,6 @@ public class PrescriptionService {
     final QAppointment qAppointment = QAppointment.appointment;
     final QTicket qTicket = QTicket.ticket;
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
-
     BooleanBuilder bb = new BooleanBuilder();
     if (!StringUtils.isEmpty(searchDto.getId())) {
       bb.and(qPrescription.id.eq(searchDto.getId()));
@@ -265,18 +235,15 @@ public class PrescriptionService {
       bb.and(qPrescription.appointmentId.eq(searchDto.getAppointmentId()));
     }
     bb.and(qPrescription.enabled.eq(true));
-
     var prescription = query.from(qPrescription)
       .leftJoin(qPrescription.appointment, qAppointment).fetchJoin()
       .leftJoin(qAppointment.ticket, qTicket).fetchJoin()
       .where(bb)
       .orderBy(qPrescription.prescriptionDate.desc())
       .fetchFirst();
-
     if (Objects.isNull(prescription)) {
       throw new UserInformException("No prescription found");
     }
-
     return prepareResponsePrescriptionDto(prescription.getId(), prescription);
   }
 
@@ -292,22 +259,14 @@ public class PrescriptionService {
     prescriptionDto.setPrescriptionInvestigationDtoList(prescriptionInvestigationService.prescriptionInvestigationDtoListByPrescriptionId(prescriptionId));
     prescriptionDto.setPrescriptionPastHistoryDtoList(prescriptionPastHistoryService.prescriptionPastHistoryDtoListByPrescriptionId(prescriptionId));
     prescriptionDto.setPrescriptionProcedureDtoList(prescriptionProcedureService.prescriptionProcedureDtoListByPrescriptionId(prescriptionId));
-
     prescriptionDto.setPrescriptionTreatmentDtoList(prescriptionTreatmentService.prescriptionTreatmentDtoListByPrescriptionId(prescriptionId));
     prescriptionDto.setPrescriptionFileUploadDtoList(prescriptionFileUploadService.prescriptionFileUploadDtoListByPrescriptionId(prescriptionId));
-
-/*    var prescriptionTreatmentSearchDto = new PrescriptionTreatmentSearchDto().setPrescriptionId(prescriptionId);
-    prescriptionTreatmentSearchDto.setPage(0);
-    prescriptionTreatmentSearchDto.setSize(500);
-    prescriptionDto.setPrescriptionTreatmentDtoList(prescriptionTreatmentService.search(prescriptionTreatmentSearchDto).getContent());*/
-
     if (PrescriptionType.OPD_EYE.equals(prescription.getPrescriptionTypeKey())) {
       prescriptionDto.setPrescriptionEyeDto(prescriptionEyeService.getPrescriptionEyeById(prescriptionId));
     }
     if (PrescriptionType.OPD_DENTAL.equals(prescription.getPrescriptionTypeKey())) {
       prescriptionDto.setPrescriptionDentalFindingDtoList(
         prescriptionDentalFindingService.prescriptionDentalFindingDtoListByPrescriptionId(prescriptionId));
-
       prescriptionDto.setPrescriptionDentalTreatmentPlanDtoList(
         prescriptionDentalTreatmentPlanService.prescriptionDentalTreatmentPlanDtoListByPrescriptionId(prescriptionId));
     }
@@ -348,7 +307,6 @@ public class PrescriptionService {
     final QAppointment qAppointment = QAppointment.appointment;
     final QTicket qTicket = QTicket.ticket;
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
-
     var prescriptionList = query.from(qPrescription)
       .leftJoin(qPrescription.appointment, qAppointment).fetchJoin()
       .leftJoin(qAppointment.ticket, qTicket).fetchJoin()
@@ -415,7 +373,6 @@ public class PrescriptionService {
     final QPrescriptionDentalFinding pdcf = new QPrescriptionDentalFinding("pdcf");
     final JPAQuery<Prescription> queryFinding = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Prescription.class));
-
     var prescriptionDentalClinicalFindingList = querydsl.applySorting(pageable.getSort(), queryFinding)
       .from(qPrescription)
       .leftJoin(qPrescription.appointment, ap).fetchJoin()
@@ -428,13 +385,11 @@ public class PrescriptionService {
     List<PrescriptionDto> resultList = prescriptionDentalClinicalFindingList.stream()
       .map(prescription -> mapPrescriptionWithDentalClinicalFindingDto(prescription))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList, pageable, queryFinding.fetchCount());
   }
 
   public Page<PrescriptionDto> searchPrescriptionDentalClinicalFindingList(PrescriptionSearchDto searchDto) {
     Predicate predicate = getPrescriptionPredicate(searchDto);
-
     final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment ap = new QAppointment("ap");
     final QTicket t = new QTicket("t");
@@ -458,45 +413,37 @@ public class PrescriptionService {
   public Page<PrescriptionDto> searchPrescriptionDentalTreatmentPlanPage(PrescriptionSearchDto searchDto) {
     Predicate predicate = getPrescriptionPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PrescriptionSortKey.sortKeyMap);
-
     final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment ap = new QAppointment("ap");
     final QTicket t = new QTicket("t");
     final QPrescription co = new QPrescription("co");
     final QPrescription rf = new QPrescription("rf");
-
     final QPrescriptionDentalFinding pdcf = new QPrescriptionDentalFinding("pdcf");
     final QPrescriptionDentalTreatmentPlan pdtp = new QPrescriptionDentalTreatmentPlan("pdtp");
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Prescription.class));
-
     var prescriptionList = querydsl.applySorting(pageable.getSort(), query)
       .from(qPrescription)
       .leftJoin(qPrescription.appointment, ap).fetchJoin()
       .leftJoin(ap.ticket, t).fetchJoin()
-
       .where(predicate)
       .where(pdtp.id.isNotNull())
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();
-
     List<PrescriptionDto> resultList = prescriptionList.stream()
       .map(prescription -> mapPrescriptionWithDentalTreatmentPlanDto(prescription))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
   public Page<PrescriptionDto> searchPrescriptionDentalTreatmentPlanList(PrescriptionSearchDto searchDto) {
     Predicate predicate = getPrescriptionPredicate(searchDto);
-
     final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment ap = new QAppointment("ap");
     final QTicket t = new QTicket("t");
     final QPrescriptionDentalTreatmentPlan pdtp = new QPrescriptionDentalTreatmentPlan("pdtp");
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
-
     var prescriptionList = query.from(qPrescription)
       .leftJoin(qPrescription.appointment, ap).fetchJoin()
       .leftJoin(ap.ticket, t).fetchJoin()
@@ -504,11 +451,9 @@ public class PrescriptionService {
       .where(predicate)
       .where(pdtp.id.isNotNull())
       .fetch();
-
     List<PrescriptionDto> resultList = prescriptionList.stream()
       .map(prescription -> mapPrescriptionWithDentalTreatmentPlanDto(prescription))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList);
   }
 
@@ -527,7 +472,6 @@ public class PrescriptionService {
       }
       return prescriptionIdAuto;
     }
-
   }
 
   private String getLastNcId(String prescriptionValue, String prefix) {
@@ -541,11 +485,9 @@ public class PrescriptionService {
       if (Objects.nonNull(data)) {
         return data.getPrescriptionNcId();
       }
-
       return StringUtils.EMPTY;
     }
   }
-
 
   private void disablePrescriptionChronicDiseaseList(Prescription prescription) {
     final QPrescriptionChronicDisease pinv = QPrescriptionChronicDisease.prescriptionChronicDisease;
@@ -582,7 +524,6 @@ public class PrescriptionService {
 
   private void disablePrescriptionTreatmentList(Prescription prescription) {
     final QPrescriptionTreatment qPrescriptionTreatment = QPrescriptionTreatment.prescriptionTreatment;
-
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(qPrescriptionTreatment)
       .set(qPrescriptionTreatment.enabled, false)
@@ -590,7 +531,6 @@ public class PrescriptionService {
       .set(qPrescriptionTreatment.lastModifiedDate, LocalDateTime.now())
       .where(qPrescriptionTreatment.prescriptionId.eq(prescription.getId()))
       .execute();
-
   }
 
   private void disablePrescriptionInvestigationList(Prescription prescription) {
@@ -676,10 +616,8 @@ public class PrescriptionService {
   }
 
   public Page<PrescriptionDto> searchPrescriptionTreatmentPage(PrescriptionWithTreatmentSearchDto prescriptionWithTreatmentSearchDto) {
-
     Predicate predicate = PrescriptionPredicateService.getPrescriptionWithTreatmentPredicate(prescriptionWithTreatmentSearchDto);
     Pageable pageable = getPageable(prescriptionWithTreatmentSearchDto, PrescriptionSortKey.sortKeyMap);
-
     final QPrescription qPrescription = QPrescription.prescription;
     final QAppointment qAppointment = QAppointment.appointment;
     final QTicket qTicket = QTicket.ticket;
@@ -696,7 +634,6 @@ public class PrescriptionService {
     List<PrescriptionDto> resultList = prescriptionList.stream()
       .map(prescription -> mapPrescriptionWithTreatmentDto(prescription))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
