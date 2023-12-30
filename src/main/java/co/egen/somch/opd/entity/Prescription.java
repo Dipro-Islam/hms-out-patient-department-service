@@ -1,7 +1,6 @@
 package co.egen.somch.opd.entity;
 
 
-import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.common.enums.clinical_service.DeathTypeEnum;
 import co.egen.somch.common.enums.opd_service.DischargeTypeEnum;
 import co.egen.somch.common.enums.opd_service.PrescriptionType;

@@ -129,8 +129,10 @@ public class PrescriptionService {
     /*if (Objects.nonNull(prescriptionDtoRequest.getAppointmentId())) {
       prescriptionFromClinical.setAppointment(new Appointment(prescriptionDtoRequest.getAppointmentId()));
       prescriptionFromClinical.setAppointmentId(prescriptionDtoRequest.getAppointmentId());
-    }*/
+    }
     this.prescriptionRepository.save(prescriptionFromClinical);
+    */
+
     return prescriptionDtoForReturn;
   }
 
