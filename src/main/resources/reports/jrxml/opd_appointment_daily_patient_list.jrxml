@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
+<!-- Created with Jaspersoft Studio version 6.18.1.final using JasperReports Library version 6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="opd_appointment_daily_patient_list" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="25896c4f-572d-4c54-8311-484076856461">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<parameter name="appointmentStartDate" class="java.lang.String"/>
@@ -9,6 +9,7 @@
 	<parameter name="headerAddress" class="java.lang.String"/>
 	<parameter name="headerContact" class="java.lang.String"/>
 	<parameter name="somchLogo" class="java.awt.Image"/>
+	<parameter name="isRecordFound" class="java.lang.Boolean"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -85,6 +86,7 @@
 		<groupHeader>
 			<band height="41">
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<printWhenExpression><![CDATA[$P{isRecordFound}]]></printWhenExpression>
 				<staticText>
 					<reportElement mode="Opaque" x="100" y="20" width="30" height="20" forecolor="#050505" backcolor="#FFFFFF" uuid="5678c075-12ee-4374-bdd2-9106d4bc731d">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="8c4931db-cda9-4f30-84ba-c7413a3ed791"/>
@@ -479,6 +481,7 @@
 		<groupFooter>
 			<band height="30">
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<printWhenExpression><![CDATA[$P{isRecordFound}]]></printWhenExpression>
 				<staticText>
 					<reportElement x="0" y="0" width="100" height="20" uuid="4ad0c76f-9a5b-452b-aab4-993827d71653">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="aacacdfb-1f10-4c2c-87cb-08ec5512fffe"/>
@@ -821,6 +824,7 @@
 	<detail>
 		<band height="20">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$P{isRecordFound}]]></printWhenExpression>
 			<textField isBlankWhenNull="true">
 				<reportElement stretchType="ElementGroupHeight" x="100" y="0" width="30" height="20" uuid="9e94b71b-d7c6-47d2-a51f-319255e17d40">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="8c4931db-cda9-4f30-84ba-c7413a3ed791"/>
