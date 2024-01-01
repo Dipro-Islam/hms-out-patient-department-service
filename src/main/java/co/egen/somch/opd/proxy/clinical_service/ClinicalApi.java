@@ -33,6 +33,10 @@ public interface ClinicalApi {
   ResponseEntity<ApiResponse<PatientAdmissionInfoDto>> getOneAdmissionInfoByPatient(
     @RequestBody PatientAdmissionInfoSearchDto patientAdmissionInfoSearchDto);
 
+  @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISearchAdmission)
+  ResponseEntity<ApiResponse<Page<PatientAdmissionInfoDto>>> searchPatientAdmissionInfo(
+      @RequestBody PatientAdmissionInfoSearchDto patientAdmissionInfoSearchDto);
+
   @PostMapping(OpdMicroServiceUsingFeignApi.ClinicalAPISaveTransferRequest)
   ResponseEntity<ApiResponse<TransferRequestDto>> saveTransferRequest(
     @RequestBody TransferRequestDto transferRequestDto);

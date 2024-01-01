@@ -1,8 +1,11 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.clinical_service.PatientAdmissionInfoDto;
+import co.egen.somch.common.dto.clinical_service.request_dto.PatientAdmissionInfoSearchDto;
 import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.dto.registration_service.PrintTypeEnum;
+import co.egen.somch.common.enums.clinical_service.PatientAdmissionStatus;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.enums.opd_service.TicketStatus;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
@@ -19,6 +22,7 @@ import co.egen.somch.opd.controller.response_dto.AppointmentRoomSummeryResponse;
 import co.egen.somch.opd.dto.report.AppointmentDailyReportDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.proxy.EmployeeInfoService;
+import co.egen.somch.opd.proxy.clinical_service.support.ClinicalSupport;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.AppointmentRepository;
@@ -51,6 +55,7 @@ import javax.persistence.EntityManager;
 import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
@@ -80,6 +85,7 @@ public class AppointmentService {
   private final AppointmentQueryService appointmentQueryService;
   private final TicketValidatorService ticketValidatorService;
   private final DoctorQueueDisplayService doctorQueueDisplayService;
+  private final ClinicalSupport clinicalSupport;
 
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
@@ -650,6 +656,12 @@ public class AppointmentService {
     List<AppointmentDailyReportDto> reportDtoList = AppointmentReportTransform
       .toAppointmentDailyReportDtoList(appointmentList);
 
+    var admissionSearchDto = AppointmentReportTransform.toPatientAdmissionInfoSearchDto(searchDto);
+
+    List<PatientAdmissionInfoDto> admittedPatientList = clinicalSupport.searchPatientAdmissionInfo(admissionSearchDto);
+    reportDtoList.addAll(AppointmentReportTransform
+        .toAppointmentDailyReportDtoListFromPatientAdmissionInfoDto(admittedPatientList));
+
     Map<LocalDate, List<AppointmentDailyReportDto>> appointmentDailyReportDtoMap = reportDtoList.stream()
       .collect(Collectors.groupingBy(AppointmentDailyReportDto::getAppointmentDate));
 
@@ -671,6 +683,7 @@ public class AppointmentService {
     params.put("appointmentStartDate", DateUtility.formatDate(searchDto.getStartDate()));
     params.put("appointmentEndDate", DateUtility.formatDate(searchDto.getEndDate()));
     params.put("preparedAt", reportResourceService.getCurrentDateTime());
+    params.put("isRecordFound", ObjectUtils.isNotEmpty(appointmentDailyReportDtoList));
 
     JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager
                     .compileReport(reportFile), params, new JRBeanCollectionDataSource(appointmentDailyReportDtoList));
