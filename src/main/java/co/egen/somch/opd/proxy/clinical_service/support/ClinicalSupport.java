@@ -10,6 +10,7 @@ import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.opd.proxy.clinical_service.ClinicalApi;
 import lombok.AllArgsConstructor;
+import org.apache.commons.lang3.ObjectUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 
@@ -37,6 +38,11 @@ public class ClinicalSupport {
   public PatientAdmissionInfoDto getOneAdmissionInfoByPatient(PatientAdmissionInfoSearchDto patientAdmissionInfoSearchDto) {
     ApiResponse<PatientAdmissionInfoDto> patientAdmissionInfoDtoApiResponse = clinicalApi.getOneAdmissionInfoByPatient(patientAdmissionInfoSearchDto).getBody();
     return Optional.of(patientAdmissionInfoDtoApiResponse.getData()).orElseThrow(() -> new UserInformException("Patient Admission Info search failed."));
+  }
+
+  public List<PatientAdmissionInfoDto> searchPatientAdmissionInfo(PatientAdmissionInfoSearchDto searchDto) {
+    ApiResponse<Page<PatientAdmissionInfoDto>> response = clinicalApi.searchPatientAdmissionInfo(searchDto).getBody();
+    return Optional.of(response.getData().getContent()).orElseThrow(() -> new UserInformException("Patient Admission Info search failed."));
   }
 
   public TransferRequestDto saveTransferRequest(TransferRequestDto transferRequestDto) {

@@ -19,6 +19,8 @@ public class AppointmentDailyReportDto {
   private Integer age;
   private String gender;
 
+  private boolean isIndoor;
+
   private Long zeroTo4Male;
   private Long zeroTo4Female;
   private Long zeroTo4Total;

@@ -1,10 +1,12 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.billing_service.FeeSetupDto;
 import co.egen.somch.common.dto.billing_service.InvoiceDetailDto;
 import co.egen.somch.common.dto.billing_service.InvoiceDto;
 import co.egen.somch.common.dto.opd_service.TicketDto;
 import co.egen.somch.common.dto.registration_service.*;
 import co.egen.somch.common.enums.LanguageEnum;
+import co.egen.somch.common.enums.billing_service.FeeType;
 import co.egen.somch.common.enums.billing_service.InvoiceCreationSource;
 import co.egen.somch.common.enums.billing_service.InvoiceReferenceType;
 import co.egen.somch.common.enums.billing_service.PaymentTypeEnum;
@@ -24,6 +26,7 @@ import co.egen.somch.opd.dto.report.TicketCollectionSummaryReportDto;
 import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.proxy.EmployeeInfoService;
+import co.egen.somch.opd.proxy.billing_service.dto.FeeSetupSearchDto;
 import co.egen.somch.opd.proxy.billing_service.support.BillingSupport;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
@@ -242,20 +245,41 @@ public class TicketService {
 
   public void callBillingInvoiceSaveForTicket(Ticket ticket, PatientRegInfoDto patientRegInfoDto, PaymentTypeEnum paymentType) {
     var invoiceDto = new InvoiceDto();
+    List<FeeSetupDto> feeSetupDtoList = billingSupport.getFeeAmount(FeeSetupSearchDto.builder()
+            .feeTypeKeyList(List.of(FeeType.OPD_GENERAL_TICKET_FEE,
+                    FeeType.OPD_PRIVILEGE_TICKET_FEE,
+                    FeeType.OPD_EMERGENCY_GENERAL_TICKET_FEE,
+                    FeeType.OPD_EMERGENCY_PRIVILEGE_TICKET_FEE))
+            .build());
     BigDecimal ticketPrice;
     InvoiceCreationSource invoiceCreationSource;
+    boolean isFree = false;
     if (ticket.getTicketType().equals(TicketType.OPD_GENERAL)) {
-      ticketPrice = BigDecimal.valueOf(10);
+      Double amount = feeSetupDtoList.stream()
+              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_GENERAL_TICKET_FEE))
+              .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElse(0.0);
+      ticketPrice = BigDecimal.valueOf(amount);
       invoiceCreationSource = InvoiceCreationSource.TICKET_OPD_GENERAL;
     } else if (ticket.getTicketType().equals(TicketType.OPD_FREE)) {
-      ticketPrice = BigDecimal.valueOf(0);
+      Double amount = feeSetupDtoList.stream()
+              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_PRIVILEGE_TICKET_FEE))
+              .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElse(0.0);
+      ticketPrice = BigDecimal.valueOf(amount);
       invoiceCreationSource = InvoiceCreationSource.TICKET_OPD_PRIVILEGE;
+      isFree = true;
     } else if (ticket.getTicketType().equals(TicketType.EMERGENCY_GENERAL)) {
-      ticketPrice = BigDecimal.valueOf(10);
+      Double amount = feeSetupDtoList.stream()
+              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_EMERGENCY_GENERAL_TICKET_FEE))
+              .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElse(0.0);
+      ticketPrice = BigDecimal.valueOf(amount);
       invoiceCreationSource = InvoiceCreationSource.TICKET_EMERGENCY_GENERAL;
     } else if (ticket.getTicketType().equals(TicketType.EMERGENCY_FREE)) {
-      ticketPrice = BigDecimal.valueOf(0);
+      Double amount = feeSetupDtoList.stream()
+              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_EMERGENCY_PRIVILEGE_TICKET_FEE))
+              .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElse(0.0);
+      ticketPrice = BigDecimal.valueOf(amount);
       invoiceCreationSource = InvoiceCreationSource.TICKET_EMERGENCY_PRIVILEGE;
+      isFree = true;
     } else {
       throw new UserInformException("unknown invoice source");
     }
@@ -281,6 +305,7 @@ public class TicketService {
     invoiceDto.setGenderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
     invoiceDto.setBloodGroupId(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupId());
     invoiceDto.setBloodGroupName(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupName());
+    invoiceDto.setIsFree(isFree);
     invoiceDto.setInvoiceDetailDtoList(
       List.of(new InvoiceDetailDto()
         .setRate(ticketPrice)

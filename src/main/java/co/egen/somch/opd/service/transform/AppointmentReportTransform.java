@@ -1,9 +1,13 @@
 package co.egen.somch.opd.service.transform;
 
+import co.egen.somch.common.dto.clinical_service.PatientAdmissionInfoDto;
+import co.egen.somch.common.dto.clinical_service.request_dto.PatientAdmissionInfoSearchDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
+import co.egen.somch.common.enums.clinical_service.PatientAdmissionStatus;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
 import co.egen.somch.common.utill.AgeUtil;
 import co.egen.somch.common.utill.DateUtility;
+import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.dto.report.AppointmentDailyReportDto;
 import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentDetailReportDto;
 import co.egen.somch.opd.dto.report.DepartmentWiseAppointmentSummaryReportDto;
@@ -14,6 +18,8 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -126,6 +132,24 @@ public class AppointmentReportTransform {
         .collect(Collectors.toList());
   }
 
+  public static AppointmentDailyReportDto toAppointmentDailyReportDto(PatientAdmissionInfoDto admissionInfoDto) {
+    var reportDto = new AppointmentDailyReportDto();
+    reportDto.setAppointmentDate(admissionInfoDto.getAdmissionDateTime().toLocalDate());
+    reportDto.setAppointmentDateFormatted(DateUtility.formatDate(admissionInfoDto.getAdmissionDateTime().toLocalDate()));
+    reportDto.setDepartmentId(admissionInfoDto.getDepartmentId());
+    reportDto.setDepartmentName(admissionInfoDto.getDepartmentName());
+    reportDto.setGender(admissionInfoDto.getGenderName());
+    reportDto.setAge(AgeUtil.getAge(admissionInfoDto.getDob(), LocalDate.now()));
+    reportDto.setIndoor(Boolean.TRUE);
+    return reportDto;
+  }
+
+  public static List<AppointmentDailyReportDto> toAppointmentDailyReportDtoListFromPatientAdmissionInfoDto(List<PatientAdmissionInfoDto> list) {
+    return list.parallelStream()
+        .map(AppointmentReportTransform::toAppointmentDailyReportDto)
+        .collect(Collectors.toList());
+  }
+
   public static List<AppointmentDailyReportDto> toGroupByDepartmentWiseAppointmentDailyReportDtoList(List<AppointmentDailyReportDto> reportDtoList) {
 
     Map<String, List<AppointmentDailyReportDto>> appointmentMap = reportDtoList.stream()
@@ -137,42 +161,62 @@ public class AppointmentReportTransform {
           AppointmentDailyReportDto dto = itm.getValue().stream().findFirst().orElseThrow();
           BeanUtils.copyProperties(dto, reportDto);
           reportDto.setZeroTo4Male(itm.getValue().stream()
-              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Male") && itm2.getAge() >= 0 && itm2.getAge() <=4)
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Male")
+                  && itm2.getAge() >= 0 && itm2.getAge() <=4
+                  && !itm2.isIndoor())
               .count());
           reportDto.setZeroTo4Female(itm.getValue().stream()
-              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Female") && itm2.getAge() >= 0 && itm2.getAge() <=4)
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Female")
+                  && itm2.getAge() >= 0 && itm2.getAge() <=4
+                  && !itm2.isIndoor())
               .count());
           reportDto.setZeroTo4Total();
 
           reportDto.setFiveTo14Male(itm.getValue().stream()
-              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Male") && itm2.getAge() >= 5 && itm2.getAge() <=14)
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Male")
+                  && itm2.getAge() >= 5 && itm2.getAge() <=14
+                  && !itm2.isIndoor())
               .count());
           reportDto.setFiveTo14Female(itm.getValue().stream()
-              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Female") && itm2.getAge() >= 5 && itm2.getAge() <=14)
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Female")
+                  && itm2.getAge() >= 5 && itm2.getAge() <=14
+                  && !itm2.isIndoor())
               .count());
           reportDto.setFiveTo14Total();
 
           reportDto.setFifteenTo24Male(itm.getValue().stream()
-              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Male") && itm2.getAge() >= 15 && itm2.getAge() <=24)
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Male")
+                  && itm2.getAge() >= 15 && itm2.getAge() <=24
+                  && !itm2.isIndoor())
               .count());
           reportDto.setFifteenTo24Female(itm.getValue().stream()
-              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Female") && itm2.getAge() >= 15 && itm2.getAge() <=24)
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Female")
+                  && itm2.getAge() >= 15 && itm2.getAge() <=24
+                  && !itm2.isIndoor())
               .count());
           reportDto.setFifteenTo24Total();
 
           reportDto.setTwentyFiveTo49Male(itm.getValue().stream()
-              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Male") && itm2.getAge() >= 25 && itm2.getAge() <=49)
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Male")
+                  && itm2.getAge() >= 25 && itm2.getAge() <=49
+                  && !itm2.isIndoor())
               .count());
           reportDto.setTwentyFiveTo49Female(itm.getValue().stream()
-              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Female") && itm2.getAge() >= 25 && itm2.getAge() <=49)
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Female")
+                  && itm2.getAge() >= 25 && itm2.getAge() <=49
+                  && !itm2.isIndoor())
               .count());
           reportDto.setTwentyFiveTo49Total();
 
           reportDto.setAbove50Male(itm.getValue().stream()
-              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Male") && itm2.getAge() > 50)
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Male")
+                  && itm2.getAge() > 50
+                  && !itm2.isIndoor())
               .count());
           reportDto.setAbove50Female(itm.getValue().stream()
-              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Female") && itm2.getAge() > 50)
+              .filter(itm2-> itm2.getGender().equalsIgnoreCase("Female")
+                  && itm2.getAge() > 50
+                  && !itm2.isIndoor())
               .count());
           reportDto.setAbove50Total();
 
@@ -180,8 +224,8 @@ public class AppointmentReportTransform {
           reportDto.setGrandTotalFemale();
           reportDto.setGrantTotalAll();
 
-          reportDto.setIndoorTotalMale(0L);
-          reportDto.setIndoorTotalFemale(0L);
+          reportDto.setIndoorTotalMale(itm.getValue().stream().filter(itm2-> itm2.getGender().equalsIgnoreCase("Male") && itm2.isIndoor()).count());
+          reportDto.setIndoorTotalFemale(itm.getValue().stream().filter(itm2-> itm2.getGender().equalsIgnoreCase("Female") && itm2.isIndoor()).count());
 
           return reportDto;
         }).sorted(Comparator.comparing(AppointmentDailyReportDto::getDepartmentName)).collect(Collectors.toList());
@@ -190,6 +234,32 @@ public class AppointmentReportTransform {
   public static int getTotalPrescribed(List<Appointment> appointmentList) {
     return (int) appointmentList.stream()
         .filter(itm-> itm.getAppointmentStatus().equals(AppointmentStatus.Prescribed)).count();
+  }
+
+  public static PatientAdmissionInfoSearchDto toPatientAdmissionInfoSearchDto(AppointmentSearchDto searchDto) {
+   return PatientAdmissionInfoSearchDto.builder()
+        .departmentId(searchDto.getDepartmentId())
+        .admissionDateTimeFrom(LocalDateTime.of(searchDto.getStartDate(), LocalTime.now()))
+        .admissionDateTimeTo(LocalDateTime.of(searchDto.getEndDate(), LocalTime.now()))
+        .patientAdmissionStatusKeyList(List.of(
+            PatientAdmissionStatus.ADMITTED,
+            PatientAdmissionStatus.EMERGENCY_TO_IPD_TRANSFERRED,
+            PatientAdmissionStatus.EMERGENCY_TO_ICU_TRANSFERRED,
+            PatientAdmissionStatus.EMERGENCY_TO_LABOR_ROOM_TRANSFERRED,
+            PatientAdmissionStatus.IPD_TO_IPD_TRANSFERRED,
+            PatientAdmissionStatus.IPD_TO_ICU_TRANSFERRED,
+            PatientAdmissionStatus.IPD_TO_LABOR_ROOM_TRANSFERRED,
+            PatientAdmissionStatus.ICU_TO_IPD_TRANSFERRED,
+            PatientAdmissionStatus.ICU_TO_LABOR_ROOM_TRANSFERRED,
+            PatientAdmissionStatus.ICU_TO_ICU_TRANSFERRED,
+            PatientAdmissionStatus.LABOR_ROOM_TO_IPD_TRANSFERRED,
+            PatientAdmissionStatus.LABOR_ROOM_TO_ICU_TRANSFERRED,
+            PatientAdmissionStatus.LABOR_ROOM_TO_LABOR_ROOM_TRANSFERRED,
+            PatientAdmissionStatus.RECEIVED,
+            PatientAdmissionStatus.DISCHARGE_REQUESTED,
+            PatientAdmissionStatus.BILL_SETTLED,
+            PatientAdmissionStatus.DEATH))
+        .build();
   }
 
 }
