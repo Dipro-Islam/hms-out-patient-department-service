@@ -253,6 +253,7 @@ public class TicketService {
             .build());
     BigDecimal ticketPrice;
     InvoiceCreationSource invoiceCreationSource;
+    boolean isFree = false;
     if (ticket.getTicketType().equals(TicketType.OPD_GENERAL)) {
       Double amount = feeSetupDtoList.stream()
               .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_GENERAL_TICKET_FEE))
@@ -265,6 +266,7 @@ public class TicketService {
               .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElse(0.0);
       ticketPrice = BigDecimal.valueOf(amount);
       invoiceCreationSource = InvoiceCreationSource.TICKET_OPD_PRIVILEGE;
+      isFree = true;
     } else if (ticket.getTicketType().equals(TicketType.EMERGENCY_GENERAL)) {
       Double amount = feeSetupDtoList.stream()
               .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_EMERGENCY_GENERAL_TICKET_FEE))
@@ -277,6 +279,7 @@ public class TicketService {
               .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElse(0.0);
       ticketPrice = BigDecimal.valueOf(amount);
       invoiceCreationSource = InvoiceCreationSource.TICKET_EMERGENCY_PRIVILEGE;
+      isFree = true;
     } else {
       throw new UserInformException("unknown invoice source");
     }
@@ -302,6 +305,7 @@ public class TicketService {
     invoiceDto.setGenderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
     invoiceDto.setBloodGroupId(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupId());
     invoiceDto.setBloodGroupName(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupName());
+    invoiceDto.setIsFree(isFree);
     invoiceDto.setInvoiceDetailDtoList(
       List.of(new InvoiceDetailDto()
         .setRate(ticketPrice)
