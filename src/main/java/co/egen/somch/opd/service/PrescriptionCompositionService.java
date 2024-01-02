@@ -275,6 +275,8 @@ public class PrescriptionCompositionService {
       prescriptionInvestigation.setAdmissionNcId(prescriptionDto.getAdmissionNcId());
       prescriptionInvestigation.setPrescription(new Prescription(prescriptionDto.getId()));
       prescriptionInvestigation.setPrescriptionNcId(prescriptionDto.getPrescriptionNcId());
+      prescriptionInvestigation.setPrescribedById(prescriptionDto.getPrescribedById());
+      prescriptionInvestigation.setPrescribedByName(prescriptionDto.getPrescribedByName());
       return prescriptionInvestigation;
     }).collect(Collectors.toList());
   }
