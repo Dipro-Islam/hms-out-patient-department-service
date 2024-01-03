@@ -355,14 +355,15 @@ public class PrescriptionCompositionService {
       return prescriptionDentalFindingDtoList.stream()
         .filter(pdfDtoWithDetail -> Objects.equals(pdfDtoWithDetail.getId(), pdfSaved.getIdTemp()))
         .map(pdfDtoWithDetail -> {
-          List<PrescriptionDentalFindingDetail> pdfd2 = pdfDtoWithDetail.getPrescriptionDentalFindingDetailDtoList().stream().map(e3 -> {
-            PrescriptionDentalFindingDetail t = TransformUtil.copyProp(e3, PrescriptionDentalFindingDetail.class);
-            t.setPrescriptionDentalFinding(new PrescriptionDentalFinding(pdfSaved.getId()));
-            t.setPrescriptionDentalFindingId(pdfSaved.getId());
-            return t;
-          }).collect(Collectors.toList());
-
-          pdfSaved.setPrescriptionDentalFindingDetailList(pdfd2);
+          if(!CollectionUtils.isEmpty(pdfDtoWithDetail.getPrescriptionDentalFindingDetailDtoList())) {
+            List<PrescriptionDentalFindingDetail> pdfd2 = pdfDtoWithDetail.getPrescriptionDentalFindingDetailDtoList().stream().map(e3 -> {
+              PrescriptionDentalFindingDetail t = TransformUtil.copyProp(e3, PrescriptionDentalFindingDetail.class);
+              t.setPrescriptionDentalFinding(new PrescriptionDentalFinding(pdfSaved.getId()));
+              t.setPrescriptionDentalFindingId(pdfSaved.getId());
+              return t;
+            }).collect(Collectors.toList());
+            pdfSaved.setPrescriptionDentalFindingDetailList(pdfd2);
+          }
           return pdfSaved;
         }).findFirst().orElse(null);
     }).collect(Collectors.toList());
