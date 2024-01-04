@@ -236,6 +236,8 @@ public class PrescriptionCompositionService {
       prescriptionAllergy.setAdmissionNcId(prescriptionDto.getAdmissionNcId());
       prescriptionAllergy.setPrescription(new Prescription(prescriptionDto.getId()));
       prescriptionAllergy.setPrescriptionNcId(prescriptionDto.getPrescriptionNcId());
+      prescriptionAllergy.setPrescribedById(prescriptionDto.getPrescribedById());
+      prescriptionAllergy.setPrescribedByName(prescriptionDto.getPrescribedByName());
       return prescriptionAllergy;
     }).collect(Collectors.toList());
   }
@@ -262,6 +264,8 @@ public class PrescriptionCompositionService {
       prescriptionChronicDisease.setAdmissionNcId(prescriptionDto.getAdmissionNcId());
       prescriptionChronicDisease.setPrescription(new Prescription(prescriptionDto.getId()));
       prescriptionChronicDisease.setPrescriptionNcId(prescriptionDto.getPrescriptionNcId());
+      prescriptionChronicDisease.setPrescribedById(prescriptionDto.getPrescribedById());
+      prescriptionChronicDisease.setPrescribedByName(prescriptionDto.getPrescribedByName());
       return prescriptionChronicDisease;
     }).collect(Collectors.toList());
   }
@@ -406,6 +410,8 @@ public class PrescriptionCompositionService {
       prescriptionTreatment.setPrescription(new Prescription(prescriptionDto.getId()));
       prescriptionTreatment.setPrescriptionId(prescriptionDto.getId());
       prescriptionTreatment.setPrescriptionNcId(prescriptionDto.getPrescriptionNcId());
+      prescriptionTreatment.setPrescribedById(prescriptionDto.getPrescribedById());
+      prescriptionTreatment.setPrescribedByName(prescriptionDto.getPrescribedByName());
       return prescriptionTreatment;
     }).collect(Collectors.toList());
   }
