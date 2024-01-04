@@ -22,6 +22,7 @@ public class PrescriptionTemplateTreatmentTransform {
   public static PrescriptionTemplateTreatment mapPrescriptionTemplateTreatment(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateTreatmentDto prescriptionTemplateTreatmentDto) {
     PrescriptionTemplateTreatment prescriptionTemplateTreatment = PrescriptionTemplateTreatment.builder()
             .id(prescriptionTemplateTreatmentDto.getId())
+            .treatmentSerial(prescriptionTemplateTreatmentDto.getTreatmentSerial())
             .prescriptionTemplate(prescriptionTemplate)
             .prescriptionTemplateId(prescriptionTemplateTreatmentDto.getPrescriptionTemplateId())
             .medicationTypeKey(prescriptionTemplateTreatmentDto.getMedicationTypeKey())
@@ -66,6 +67,7 @@ public class PrescriptionTemplateTreatmentTransform {
   public static PrescriptionTemplateTreatmentDto mapPrescriptionTemplateTreatmentDto(PrescriptionTemplateTreatment prescriptionTemplateTreatment) {
     PrescriptionTemplateTreatmentDto prescriptionTemplateTreatmentDto = PrescriptionTemplateTreatmentDto.builder()
             .id(prescriptionTemplateTreatment.getId())
+            .treatmentSerial(prescriptionTemplateTreatment.getTreatmentSerial())
            // .prescriptionTemplate(prescriptionTemplate)
             .prescriptionTemplateId(prescriptionTemplateTreatment.getPrescriptionTemplateId())
             .medicationTypeKey(prescriptionTemplateTreatment.getMedicationTypeKey())

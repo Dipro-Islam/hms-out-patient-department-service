@@ -23,6 +23,8 @@ public class PrescriptionTemplateTreatment extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
+  private Double treatmentSerial;
+
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "prescription_template_id")
   private PrescriptionTemplate prescriptionTemplate;
