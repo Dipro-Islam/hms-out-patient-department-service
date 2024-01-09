@@ -2,6 +2,7 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionTemplatePastHistoryDto;
 import co.egen.somch.opd.entity.PrescriptionTemplate;
+import co.egen.somch.opd.entity.PrescriptionTemplateChiefComplaint;
 import co.egen.somch.opd.entity.PrescriptionTemplatePastHistory;
 import co.egen.somch.opd.entity.QPrescriptionTemplatePastHistory;
 import co.egen.somch.opd.repository.PrescriptionTemplatePastHistoryRepository;
@@ -16,6 +17,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.opd.service.transform.PrescriptionTemplateChiefComplaintTransform.mapPrescriptionTemplateChiefComplaintList;
 import static co.egen.somch.opd.service.transform.PrescriptionTemplatePastHistoryTransform.*;
 
 @Service
@@ -26,7 +28,11 @@ public class PrescriptionTemplatePastHistoryService {
 
   public void savePrescriptionTemplatePastHistory(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplatePastHistoryDto> prescriptionTemplatePastHistoryDtoList){
     if (!CollectionUtils.isEmpty(prescriptionTemplatePastHistoryDtoList)) {
-      prescriptionTemplatePastHistoryRepository.saveAll(mapPrescriptionTemplatePastHistoryList(prescriptionTemplate, prescriptionTemplatePastHistoryDtoList));
+        List<PrescriptionTemplatePastHistory> prescriptionTemplatePastHistoryList =
+                mapPrescriptionTemplatePastHistoryList(prescriptionTemplate, prescriptionTemplatePastHistoryDtoList);
+        var prescriptionTemplateChiefComplaintList2 =
+                prescriptionTemplatePastHistoryList.stream().filter(e -> Objects.equals(e.getEnabled(), true)).collect(Collectors.toList());
+       prescriptionTemplatePastHistoryRepository.saveAll(prescriptionTemplateChiefComplaintList2);
     }
   }
 
