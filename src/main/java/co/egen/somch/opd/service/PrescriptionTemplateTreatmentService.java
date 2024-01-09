@@ -11,6 +11,8 @@ import org.springframework.util.CollectionUtils;
 import javax.persistence.EntityManager;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 
 import static co.egen.somch.opd.service.transform.PrescriptionTemplateAllergyTransform.mapPrescriptionTemplateAllergyDtoList;
@@ -35,7 +37,11 @@ private final PrescriptionTemplateTreatmentRepository prescriptionTemplateTreatm
 
   public void savePrescriptionTemplateTreatment(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateTreatmentDto> prescriptionTemplateTreatmentDtoList) {
     if (!CollectionUtils.isEmpty(prescriptionTemplateTreatmentDtoList)) {
-      prescriptionTemplateTreatmentRepository.saveAll(mapPrescriptionTemplateTreatmentList(prescriptionTemplate, prescriptionTemplateTreatmentDtoList));
+      List<PrescriptionTemplateTreatment> prescriptionTemplateTreatmentList =
+        mapPrescriptionTemplateTreatmentList(prescriptionTemplate, prescriptionTemplateTreatmentDtoList);
+      var prescriptionTemplateTreatmentList2 =
+        prescriptionTemplateTreatmentList.stream().filter(e-> Objects.equals(e.getEnabled(),true)).collect(Collectors.toList());
+      prescriptionTemplateTreatmentRepository.saveAll(prescriptionTemplateTreatmentList2);
     }
   }
 
