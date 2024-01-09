@@ -95,9 +95,6 @@ public class ReferredAppointmentInfoService {
     var referredAppointmentInfoDb = query.from(qReferredAppointmentInfo)
       .where(qReferredAppointmentInfo.prescriptionId.eq(prescriptionDto.getId()))
       .fetchOne();
-    if (Objects.isNull(referredAppointmentInfoDb)) {
-      return null;
-    }
     ReferredType referredType;
     if (!StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId())) {
       referredType = ReferredType.Department;
@@ -106,10 +103,8 @@ public class ReferredAppointmentInfoService {
     } else {
       return null;
     }
-
-
     var referredAppointmentInfo = ReferredAppointmentInfo.builder()
-      .id(referredAppointmentInfoDb.getId())
+      .id(Objects.nonNull(referredAppointmentInfoDb) ? referredAppointmentInfoDb.getId() : null)
       .referredDate(LocalDateTime.now())
       .referredById(prescriptionDto.getPrescribedById())
       .referredByName(prescriptionDto.getPrescribedByName())
