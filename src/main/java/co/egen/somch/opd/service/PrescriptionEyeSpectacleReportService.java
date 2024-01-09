@@ -108,6 +108,7 @@ public class PrescriptionEyeSpectacleReportService {
 
         params.put("glassType", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getGlassTypeName() : null);
         params.put("usageType", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getUsageTypeName() : null);
+        params.put("admissionRequestDepartment", PrescriptionReportUtil.getAdmissionRequestDepartmentName(prescriptionDto));
         params.put("ipdTransferDepartment", PrescriptionReportUtil.getIpdTransferRequestDepartmentNameTo(prescriptionDto));
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
