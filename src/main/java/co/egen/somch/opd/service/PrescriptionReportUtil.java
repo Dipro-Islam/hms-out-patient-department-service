@@ -1276,4 +1276,25 @@ public class PrescriptionReportUtil {
           return prescriptionLabelReportDto;
         }).collect(Collectors.toList());
   }
+
+  public static String getAdmissionRequestDepartmentName(PrescriptionDto prescriptionDto) {
+    if(StringUtils.isEmpty(prescriptionDto.getAdmissionRequestDepartmentName())) {
+      return "";
+    }
+    var builder = new StringBuilder();
+    builder.append(prescriptionDto.getAdmissionRequestDepartmentName());
+    if(StringUtils.isNotEmpty(getAdmissionRequestWardName(prescriptionDto))) {
+      builder.append(" (");
+      builder.append(getAdmissionRequestWardName(prescriptionDto));
+      builder.append(")");
+    }
+    return builder.toString();
+  }
+
+  public static String getAdmissionRequestWardName(PrescriptionDto prescriptionDto) {
+    if(StringUtils.isEmpty(prescriptionDto.getAdmissionRequestWardName())) {
+      return "";
+    }
+    return prescriptionDto.getAdmissionRequestWardName();
+  }
 }
