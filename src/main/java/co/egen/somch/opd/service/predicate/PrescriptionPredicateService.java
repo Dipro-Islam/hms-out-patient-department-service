@@ -25,6 +25,9 @@ public class PrescriptionPredicateService {
     if (!StringUtils.isEmpty(searchDto.getId())) {
       builder.and(prescription.id.eq(searchDto.getId()));
     }
+    if (!CollectionUtils.isEmpty(searchDto.getIdList())) {
+      builder.and(prescription.id.in(searchDto.getIdList()));
+    }
     if (Objects.nonNull(searchDto.getFromDate()) && Objects.nonNull(searchDto.getToDate())) {
       LocalDateTime startOfDay = LocalDateTime.of(searchDto.getFromDate(), LocalTime.MIN);
       LocalDateTime endOfDay = LocalDateTime.of(searchDto.getToDate(), LocalTime.MAX);
