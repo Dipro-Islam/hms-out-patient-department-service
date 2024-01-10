@@ -81,11 +81,8 @@ public class AppointmentReportController {
     @PostMapping("/generate-ticket-collection-detail-report")
     public ResponseEntity<?> generateTicketDetailReport(@RequestBody TicketSearchDto searchDto) {
         try {
-            String fileName = UUID.randomUUID().toString().concat(".pdf");
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", fileName);
-            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+            return ResponseEntity.status(HttpStatus.OK)
+                .headers(ReportUtil.getDefaultReportHeader())
                     .body(appointmentReportService.generateTicketDetailReport(searchDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());

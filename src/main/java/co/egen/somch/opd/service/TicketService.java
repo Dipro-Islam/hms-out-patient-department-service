@@ -49,6 +49,7 @@ import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
@@ -638,17 +639,20 @@ public class TicketService {
       .sorted(Comparator.comparing(TicketCollectionSummaryReportDto::getTicketDate, Comparator.nullsFirst(Comparator.naturalOrder())))
       .collect(Collectors.toList());
 
-    InputStream reportFile = functionInputStream.apply("/reports/jrxml/ticket_collection_summary_report.jrxml");
+    InputStream reportFile = functionInputStream.apply("/reports/jrxml/opd_ticket_collection_summary_report.jrxml");
     Map<String, Object> params = new HashMap<>();
 
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
-    params.put("fromDate", searchDto.getFromDate());
-    params.put("toDate", searchDto.getToDate());
+    params.put("fromDate", DateUtility.formatDate(searchDto.getFromDate()));
+    params.put("toDate", DateUtility.formatDate(searchDto.getToDate()));
+    params.put("billType", ObjectUtils.isNotEmpty(searchDto.getBillType()) ? searchDto.getBillType().getValue(): "All");
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
+    params.put("isRecordFound", org.apache.commons.collections.CollectionUtils.isNotEmpty(ticketCollectionSummaryReportDtoList));
 
     JasperPrint jasperPrint = JasperFillManager
-      .fillReport(JasperCompileManager.compileReport(reportFile), params,
-        new JRBeanCollectionDataSource(ticketCollectionSummaryReportDtoList));
+        .fillReport(JasperCompileManager.compileReport(reportFile), params,
+            org.apache.commons.collections.CollectionUtils.isNotEmpty(ticketCollectionSummaryReportDtoList)
+                ? new JRBeanCollectionDataSource(ticketCollectionSummaryReportDtoList): new JREmptyDataSource());
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }

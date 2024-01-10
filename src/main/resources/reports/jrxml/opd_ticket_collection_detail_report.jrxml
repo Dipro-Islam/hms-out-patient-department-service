@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
+<!-- Created with Jaspersoft Studio version 6.18.1.final using JasperReports Library version 6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ticket_collection_detail_report" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="25896c4f-572d-4c54-8311-484076856461">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<parameter name="fromDate" class="java.time.LocalDate"/>
-	<parameter name="toDate" class="java.time.LocalDate"/>
+	<parameter name="fromDate" class="java.lang.String"/>
+	<parameter name="toDate" class="java.lang.String"/>
 	<parameter name="preparedBy" class="java.lang.String"/>
 	<parameter name="somchLogo" class="java.awt.Image"/>
 	<parameter name="billType" class="java.lang.String"/>
@@ -166,15 +166,6 @@
 				<imageExpression><![CDATA[$P{somchLogo}]]></imageExpression>
 			</image>
 			<staticText>
-				<reportElement x="349" y="81" width="40" height="14" uuid="4109d93d-fd3c-4056-a406-9e187242e791">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Right">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[Date:]]></text>
-			</staticText>
-			<staticText>
 				<reportElement x="122" y="36" width="430" height="15" uuid="7dd11d51-ab8f-4381-afb8-84b9d96f3def">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -184,34 +175,16 @@
 				</textElement>
 				<text><![CDATA[Mob:01716114516 Email: magomch@hospi.dghs.gov.bd]]></text>
 			</staticText>
-			<textField pattern="dd/mm/yyyy" isBlankWhenNull="true">
-				<reportElement x="472" y="81" width="80" height="14" uuid="39bca816-44ba-4013-9e13-852d472029fc">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Left">
-					<font isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{toDate}.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"))]]></textFieldExpression>
-			</textField>
-			<staticText>
-				<reportElement x="453" y="81" width="15" height="14" uuid="a6e8138c-dd70-43c7-9651-43ec5bc4dc6a">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Left">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[To]]></text>
-			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="389" y="81" width="70" height="14" uuid="e0c8111e-e002-4c96-9a63-9cb5b530b430">
+				<reportElement x="282" y="81" width="272" height="14" uuid="e0c8111e-e002-4c96-9a63-9cb5b530b430">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Left">
+				<textElement textAlignment="Right">
 					<font isBold="true"/>
 					<paragraph leftIndent="5"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$P{fromDate}.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"))]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Date: "+$P{fromDate}+" To "+$P{toDate}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="122" y="1" width="430" height="18" uuid="8de07dbc-aeea-4ee4-8012-6ce28699c07f">
@@ -222,15 +195,8 @@
 				</textElement>
 				<text><![CDATA[Sylhet MAG Osmani Medical College Hospital]]></text>
 			</staticText>
-			<staticText>
-				<reportElement x="141" y="80" width="98" height="15" uuid="b49f58d4-5c0c-491a-86e3-527b8ee39c7c"/>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[Bill Type:]]></text>
-			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="239" y="80" width="100" height="15" uuid="be2f98e0-37a8-4a7a-962d-fbc1afd02545">
+				<reportElement x="1" y="80" width="204" height="15" uuid="be2f98e0-37a8-4a7a-962d-fbc1afd02545">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -238,7 +204,7 @@
 					<font isBold="true"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$P{billType}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Bill Type: "+$P{billType}]]></textFieldExpression>
 			</textField>
 		</band>
 	</title>

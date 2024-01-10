@@ -90,6 +90,7 @@ public class AppointmentReportService {
     params.put("fromDate", DateUtility.formatDate(searchDto.getStartDate()));
     params.put("toDate", DateUtility.formatDate(searchDto.getEndDate()));
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
+    params.put("isRecordFound", CollectionUtils.isNotEmpty(detailReportDtoList));
 
     JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager.compileReport(reportFile), params,
         CollectionUtils.isNotEmpty(detailReportDtoList) ?
@@ -101,7 +102,7 @@ public class AppointmentReportService {
 
   public byte[] generateTicketAppointmentSummaryReport(AppointmentSearchDto searchDto) throws JRException {
 
-    InputStream reportFile = function.apply("/reports/jrxml/opd_department_wise_appointment_summaryV2.jrxml");
+    InputStream reportFile = function.apply("/reports/jrxml/department_wise_appointment_summaryV2.jrxml");
 
     List<Appointment> appointmentList = appointmentQueryService
         .emergencyDepartmentPatientAppointmentSummaryReport(searchDto);
@@ -117,27 +118,21 @@ public class AppointmentReportService {
               .map(doctorDateApp-> AppointmentReportTransform
                   .toDepartmentWiseAppointmentSummaryReportDto(doctorDateApp.getValue()))
               .collect(Collectors.toList());
-        }).flatMap(x -> x.stream())
+        }).flatMap(Collection::stream)
         .sorted(Comparator.comparing(DepartmentWiseAppointmentSummaryReportDto::getDoctorName, Comparator.nullsFirst(Comparator.naturalOrder())))
         .collect(Collectors.toList());
-
-    String roomNo = "";
-    Optional<Appointment> appointmentOptional = appointmentList.stream().findFirst();
-
-    if(appointmentOptional.isPresent() && StringUtils.isNotEmpty(searchDto.getRoomId())) {
-      roomNo = appointmentOptional.get().getRoomName();
-    }
 
     Map<String, Object> params = new HashMap<>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
     params.put("departmentName", searchDto.getDepartmentName());
-    params.put("roomNo", StringUtils.isNotEmpty(roomNo) ? roomNo: "All");
-    params.put("fromDate", DateUtility.getStringFromDate(searchDto.getStartDate(),"dd/MM/yyyy"));
-    params.put("toDate", DateUtility.getStringFromDate(searchDto.getEndDate(),"dd/MM/yyyy"));
+    params.put("fromDate", DateUtility.formatDate(searchDto.getStartDate()));
+    params.put("toDate", DateUtility.formatDate(searchDto.getEndDate()));
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
+    params.put("isRecordFound", CollectionUtils.isNotEmpty(departmentWiseAppointmentSummaryReportDtoList));
 
     JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager.compileReport(reportFile), params,
-            new JRBeanCollectionDataSource(departmentWiseAppointmentSummaryReportDtoList));
+        CollectionUtils.isNotEmpty(departmentWiseAppointmentSummaryReportDtoList) ?
+            new JRBeanCollectionDataSource(departmentWiseAppointmentSummaryReportDtoList) : new JREmptyDataSource());
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
@@ -178,16 +173,17 @@ public class AppointmentReportService {
     params.put("toDate", DateUtility.formatDate(searchDto.getToDate()));
     params.put("billType", ObjectUtils.isNotEmpty(searchDto.getBillType()) ? searchDto.getBillType().getValue(): "All");
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
+    params.put("isRecordFound", CollectionUtils.isNotEmpty(ticketCollectionSummaryReportDtoList));
 
     JasperPrint jasperPrint = JasperFillManager
         .fillReport(JasperCompileManager.compileReport(reportFile), params,
-            new JRBeanCollectionDataSource(ticketCollectionSummaryReportDtoList));
+            CollectionUtils.isNotEmpty(ticketCollectionSummaryReportDtoList)
+                ? new JRBeanCollectionDataSource(ticketCollectionSummaryReportDtoList): new JREmptyDataSource());
+
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
   public byte[] generateTicketDetailReport(TicketSearchDto searchDto) throws Exception {
-
-    InputStream reportFile = function.apply("/reports/jrxml/opd_ticket_collection_detail_report.jrxml");
 
     List<Ticket> ticketList = ticketQueryService.getTicketList(searchDto);
 
@@ -224,17 +220,20 @@ public class AppointmentReportService {
       });
     });
 
+    InputStream reportFile = function.apply("/reports/jrxml/opd_ticket_collection_detail_report.jrxml");
 
     Map<String, Object> params = new HashMap<>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
-    params.put("fromDate", searchDto.getFromDate());
-    params.put("toDate", searchDto.getToDate());
+    params.put("fromDate", DateUtility.formatDate(searchDto.getFromDate()));
+    params.put("toDate", DateUtility.formatDate(searchDto.getToDate()));
     params.put("billType", Objects.nonNull(searchDto.getBillType()) ? searchDto.getBillType().getValue(): "All");
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
+    params.put("isRecordFound", CollectionUtils.isNotEmpty(ticketCollectionDetailReportDtoList));
 
     JasperPrint jasperPrint = JasperFillManager
         .fillReport(JasperCompileManager.compileReport(reportFile), params,
-            new JRBeanCollectionDataSource(ticketCollectionDetailReportDtoList));
+            CollectionUtils.isNotEmpty(ticketCollectionDetailReportDtoList) ?
+                new JRBeanCollectionDataSource(ticketCollectionDetailReportDtoList): new JREmptyDataSource());
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
 
@@ -299,8 +298,6 @@ public class AppointmentReportService {
 
   public byte[] printEmergencyDepartmentPatientAppointmentSummaryReport(AppointmentSearchDto searchDto) throws JRException {
 
-    InputStream reportFile = function.apply("/reports/jrxml/department_wise_appointment_summaryV2.jrxml");
-
     List<Appointment> appointmentList =  appointmentQueryService
             .emergencyDepartmentPatientAppointmentSummaryReport(searchDto);
 
@@ -314,27 +311,22 @@ public class AppointmentReportService {
               .map(doctorDateApp-> AppointmentReportTransform
                   .toDepartmentWiseAppointmentSummaryReportDto(doctorDateApp.getValue()))
               .collect(Collectors.toList());
-        }).flatMap(x -> x.stream())
+        }).flatMap(Collection::stream)
         .sorted(Comparator.comparing(DepartmentWiseAppointmentSummaryReportDto::getDoctorName, Comparator.nullsFirst(Comparator.naturalOrder())))
         .collect(Collectors.toList());
 
-    String roomNo = "";
-    Optional<Appointment> appointmentOptional = appointmentList.stream().findFirst();
-
-    if(appointmentOptional.isPresent() && StringUtils.isNotEmpty(searchDto.getRoomId())) {
-      roomNo = appointmentOptional.get().getRoomName();
-    }
+    InputStream reportFile = function.apply("/reports/jrxml/department_wise_appointment_summaryV2.jrxml");
 
     Map<String, Object> params = new HashMap<>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
-    params.put("departmentName", searchDto.getDepartmentName());
-    params.put("roomNo", StringUtils.isNotEmpty(roomNo) ? roomNo: "All");
-    params.put("fromDate", DateUtility.getStringFromDate(searchDto.getStartDate(),"dd/MM/yyyy"));
-    params.put("toDate", DateUtility.getStringFromDate(searchDto.getEndDate(),"dd/MM/yyyy"));
+    params.put("fromDate", DateUtility.formatDate(searchDto.getStartDate()));
+    params.put("toDate", DateUtility.formatDate(searchDto.getEndDate()));
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
+    params.put("isRecordFound", CollectionUtils.isNotEmpty(departmentWiseAppointmentSummaryReportDtoList));
 
     JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager.compileReport(reportFile), params,
-            new JRBeanCollectionDataSource(departmentWiseAppointmentSummaryReportDtoList));
+            CollectionUtils.isNotEmpty(departmentWiseAppointmentSummaryReportDtoList)
+    ? new JRBeanCollectionDataSource(departmentWiseAppointmentSummaryReportDtoList) : new JREmptyDataSource());
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
@@ -360,11 +352,11 @@ public class AppointmentReportService {
     List<co.egen.somch.opd.dto.report.TicketCollectionDetailReportDto> ticketCollectionDetailReportDtoList = createByTicketMap.entrySet().stream()
         .map(itm-> {
           return itm.getValue().stream()
-              .map(detailDto-> AppointmentReportTransform.toTicketCollectionDetailReportDto(detailDto))
+              .map(AppointmentReportTransform::toTicketCollectionDetailReportDto)
               .sorted(Comparator.comparing(co.egen.somch.opd.dto.report.TicketCollectionDetailReportDto::getTicketDate,
                 Comparator.nullsFirst(Comparator.naturalOrder())))
               .collect(Collectors.toList());
-        }).flatMap(x -> x.stream())
+        }).flatMap(Collection::stream)
         .collect(Collectors.toList());
 
     ticketCollectionDetailReportDtoList.parallelStream().forEach(itm-> {
@@ -378,18 +370,20 @@ public class AppointmentReportService {
     });
 
 
-    InputStream reportFile = function.apply("/reports/jrxml/ticket_collection_detail_report.jrxml");
+    InputStream reportFile = function.apply("/reports/jrxml/opd_ticket_collection_detail_report.jrxml");
 
     Map<String, Object> params = new HashMap<>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
-    params.put("fromDate", searchDto.getFromDate());
-    params.put("toDate", searchDto.getToDate());
+    params.put("fromDate", DateUtility.formatDate(searchDto.getFromDate()));
+    params.put("toDate", DateUtility.formatDate(searchDto.getToDate()));
     params.put("billType", Objects.nonNull(searchDto.getBillType()) ? searchDto.getBillType().getValue(): "All");
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
+    params.put("isRecordFound", CollectionUtils.isNotEmpty(ticketCollectionDetailReportDtoList));
 
-        JasperPrint jasperPrint = JasperFillManager
+    JasperPrint jasperPrint = JasperFillManager
         .fillReport(JasperCompileManager.compileReport(reportFile), params,
-            new JRBeanCollectionDataSource(ticketCollectionDetailReportDtoList));
+            CollectionUtils.isNotEmpty(ticketCollectionDetailReportDtoList) ?
+                new JRBeanCollectionDataSource(ticketCollectionDetailReportDtoList): new JREmptyDataSource());
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
 

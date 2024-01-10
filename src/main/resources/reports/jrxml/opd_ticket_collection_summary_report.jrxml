@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
+<!-- Created with Jaspersoft Studio version 6.18.1.final using JasperReports Library version 6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ticket_collection_summary_report" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="25896c4f-572d-4c54-8311-484076856461">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<parameter name="fromDate" class="java.time.LocalDate"/>
-	<parameter name="toDate" class="java.time.LocalDate"/>
+	<parameter name="fromDate" class="java.lang.String"/>
+	<parameter name="toDate" class="java.lang.String"/>
 	<parameter name="preparedBy" class="java.lang.String"/>
 	<parameter name="somchLogo" class="java.awt.Image"/>
 	<parameter name="billType" class="java.lang.String"/>
@@ -167,30 +167,21 @@
 				<text><![CDATA[Medical Road, Kajolshah, Sylhet-3100, Bangladesh Tel:02996640247]]></text>
 			</staticText>
 			<line>
-				<reportElement x="234" y="78" width="170" height="1" uuid="9a0b9de2-8050-4f76-9fba-857a12529699">
+				<reportElement x="218" y="68" width="200" height="1" uuid="9a0b9de2-8050-4f76-9fba-857a12529699">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 			</line>
 			<staticText>
-				<reportElement x="196" y="62" width="246" height="16" uuid="ca76e562-b6a5-42c3-81f3-12f24e8e2b0c"/>
+				<reportElement x="196" y="52" width="246" height="16" uuid="ca76e562-b6a5-42c3-81f3-12f24e8e2b0c"/>
 				<textElement textAlignment="Center">
 					<font size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Ticket Collection (Summary)]]></text>
 			</staticText>
 			<image hAlign="Center">
-				<reportElement x="30" y="1" width="102" height="81" uuid="1e4e4c72-998d-4cf0-a504-56bac9a186d5"/>
+				<reportElement x="42" y="1" width="102" height="81" uuid="1e4e4c72-998d-4cf0-a504-56bac9a186d5"/>
 				<imageExpression><![CDATA[$P{somchLogo}]]></imageExpression>
 			</image>
-			<staticText>
-				<reportElement x="332" y="87" width="40" height="14" uuid="4109d93d-fd3c-4056-a406-9e187242e791">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement>
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[Date:]]></text>
-			</staticText>
 			<staticText>
 				<reportElement x="122" y="36" width="432" height="15" uuid="7dd11d51-ab8f-4381-afb8-84b9d96f3def">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -200,34 +191,16 @@
 				</textElement>
 				<text><![CDATA[Mob:01716114516 Email: magomch@hospi.dghs.gov.bd]]></text>
 			</staticText>
-			<textField pattern="dd/mm/yyyy" isBlankWhenNull="true">
-				<reportElement x="458" y="87" width="80" height="14" uuid="39bca816-44ba-4013-9e13-852d472029fc">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Left">
-					<font isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{toDate}.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"))]]></textFieldExpression>
-			</textField>
-			<staticText>
-				<reportElement x="440" y="87" width="15" height="14" uuid="a6e8138c-dd70-43c7-9651-43ec5bc4dc6a">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[To]]></text>
-			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="372" y="87" width="70" height="14" uuid="e0c8111e-e002-4c96-9a63-9cb5b530b430">
+				<reportElement x="283" y="87" width="270" height="14" uuid="e0c8111e-e002-4c96-9a63-9cb5b530b430">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Left">
+				<textElement textAlignment="Right">
 					<font isBold="true"/>
 					<paragraph leftIndent="5"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$P{fromDate}.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"))]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Date: " +$P{fromDate} + "  To "+$P{toDate}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="122" y="1" width="432" height="18" uuid="8de07dbc-aeea-4ee4-8012-6ce28699c07f"/>
@@ -236,15 +209,8 @@
 				</textElement>
 				<text><![CDATA[Sylhet MAG Osmani Medical College Hospital]]></text>
 			</staticText>
-			<staticText>
-				<reportElement x="115" y="86" width="107" height="15" uuid="b49f58d4-5c0c-491a-86e3-527b8ee39c7c"/>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[Bill Type:]]></text>
-			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="222" y="86" width="100" height="15" uuid="be2f98e0-37a8-4a7a-962d-fbc1afd02545">
+				<reportElement x="1" y="86" width="178" height="15" uuid="be2f98e0-37a8-4a7a-962d-fbc1afd02545">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -252,7 +218,7 @@
 					<font isBold="true"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$P{billType}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Bill Type: "+$P{billType}]]></textFieldExpression>
 			</textField>
 		</band>
 	</title>
@@ -412,7 +378,7 @@
 	<lastPageFooter>
 		<band height="80">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<printWhenExpression><![CDATA[$V{REPORT_COUNT} > 0]]></printWhenExpression>
+			<printWhenExpression><![CDATA[$P{isRecordFound}]]></printWhenExpression>
 			<staticText>
 				<reportElement x="400" y="64" width="155" height="15" uuid="74884ed5-40d1-4b14-b80b-33351ad0a803">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
