@@ -837,7 +837,9 @@ public class PrescriptionReportUtil {
         reportDto.setPrescriptionDate(prescription.getPrescriptionDate().toLocalDate());
         reportDto.setPrescriptionFormattedDate(DateUtility
                 .getStringFromDateTime(prescription.getPrescriptionDate(), "dd/MM/yyyy"));
-        reportDto.setAge(getAge(getDate(prescription.getDob().toString()), today(), AGE_SHORT_FORMATTER));
+        if(Objects.nonNull(prescription.getDob())) {
+          reportDto.setAge(getAge(getDate(prescription.getDob().toString()), today(), AGE_SHORT_FORMATTER));
+        }
         reportDto.setDeathName(!StringUtils.isEmpty(prescription.getDeathTypeEnumValue()) ? "Death" : "");
         return reportDto;
     }
