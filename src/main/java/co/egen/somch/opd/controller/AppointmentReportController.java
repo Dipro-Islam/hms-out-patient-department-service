@@ -28,18 +28,9 @@ public class AppointmentReportController {
     @PostMapping("/generate-ticket-appointment-detail-report")
     public ResponseEntity<?> generateTicketAppointmentDetailReport(@RequestBody AppointmentSearchDto searchDto) {
         try {
-            String fileName = UUID.randomUUID().toString().concat(".pdf");
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", fileName);
-
-            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+            return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
                     .body(appointmentReportService.generateTicketAppointmentDetailReport(searchDto));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound();
         } catch (Exception e) {
-            e.printStackTrace();
             log.error("Error in AppointmentReportController:generateTicketAppointmentDetailReport {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
@@ -61,12 +52,7 @@ public class AppointmentReportController {
     @PostMapping("/generate-ticket-appointment-summary-report")
     public ResponseEntity<?> generateTicketAppointmentSummaryReport(@RequestBody AppointmentSearchDto searchDto) {
         try {
-            String fileName = UUID.randomUUID().toString().concat(".pdf");
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", fileName);
-
-            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+            return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
                     .body(appointmentReportService.generateTicketAppointmentSummaryReport(searchDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
