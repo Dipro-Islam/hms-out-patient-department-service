@@ -253,15 +253,20 @@ public class TicketService {
                     FeeType.OPD_EMERGENCY_PRIVILEGE_TICKET_FEE))
             .build());
     BigDecimal ticketPrice;
+    FeeSetupDto obj;
     InvoiceCreationSource invoiceCreationSource;
     boolean isFree = false;
     if (ticket.getTicketType().equals(TicketType.OPD_GENERAL)) {
+      obj = feeSetupDtoList.stream()
+              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_GENERAL_TICKET_FEE)).findFirst().orElse(null);
       Double amount = feeSetupDtoList.stream()
               .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_GENERAL_TICKET_FEE))
               .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElse(0.0);
       ticketPrice = BigDecimal.valueOf(amount);
       invoiceCreationSource = InvoiceCreationSource.TICKET_OPD_GENERAL;
     } else if (ticket.getTicketType().equals(TicketType.OPD_FREE)) {
+      obj = feeSetupDtoList.stream()
+              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_PRIVILEGE_TICKET_FEE)).findFirst().orElse(null);
       Double amount = feeSetupDtoList.stream()
               .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_PRIVILEGE_TICKET_FEE))
               .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElse(0.0);
@@ -269,12 +274,16 @@ public class TicketService {
       invoiceCreationSource = InvoiceCreationSource.TICKET_OPD_PRIVILEGE;
       isFree = true;
     } else if (ticket.getTicketType().equals(TicketType.EMERGENCY_GENERAL)) {
+      obj = feeSetupDtoList.stream()
+              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_EMERGENCY_GENERAL_TICKET_FEE)).findFirst().orElse(null);
       Double amount = feeSetupDtoList.stream()
               .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_EMERGENCY_GENERAL_TICKET_FEE))
               .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElse(0.0);
       ticketPrice = BigDecimal.valueOf(amount);
       invoiceCreationSource = InvoiceCreationSource.TICKET_EMERGENCY_GENERAL;
     } else if (ticket.getTicketType().equals(TicketType.EMERGENCY_FREE)) {
+      obj = feeSetupDtoList.stream()
+              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_EMERGENCY_PRIVILEGE_TICKET_FEE)).findFirst().orElse(null);
       Double amount = feeSetupDtoList.stream()
               .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_EMERGENCY_PRIVILEGE_TICKET_FEE))
               .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElse(0.0);
@@ -327,6 +336,7 @@ public class TicketService {
         .setDepartmentId(ticket.getDepartmentId())
         .setDepartmentName(ticket.getDepartmentName())
         .setSelectedIndicator(true)
+        .setChallanServiceId(obj.getId())
       )
     );
 
