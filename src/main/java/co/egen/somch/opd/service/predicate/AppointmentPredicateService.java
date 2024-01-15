@@ -21,7 +21,9 @@ public class AppointmentPredicateService {
     if (Objects.nonNull(searchDto.getOnlyToday()) && searchDto.getOnlyToday().equals(true)) {
       builder.and(appointment.appointmentDate.between(LocalDate.now(), LocalDate.now()));
     }
-
+    if (Objects.nonNull(searchDto.getStartDate()) && Objects.nonNull(searchDto.getEndDate())) {
+      builder.and(appointment.appointmentDate.between(searchDto.getStartDate(), searchDto.getEndDate()));
+    }
     if (!StringUtils.isEmpty(searchDto.getAppointmentNcId())) {
       builder.and(appointment.appointmentNcId.containsIgnoreCase(searchDto.getAppointmentNcId()));
     }
