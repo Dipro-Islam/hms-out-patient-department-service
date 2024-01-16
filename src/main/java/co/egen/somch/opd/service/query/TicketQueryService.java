@@ -18,6 +18,13 @@ public class TicketQueryService {
 
   private final EntityManager entityManager;
 
+  public List<Ticket> searchList(TicketSearchDto searchDto) {
+    final QTicket ticket = QTicket.ticket;
+    return new JPAQuery<Ticket>(entityManager).from(ticket)
+        .where(TicketPredicateService.getTicketPredicate(searchDto))
+        .fetch();
+  }
+
   public List<Ticket> getTicketList(TicketSearchDto searchDto) {
     Predicate predicate = TicketPredicateService
         .printEmergencyTicketCollectionDetailReport(searchDto);
