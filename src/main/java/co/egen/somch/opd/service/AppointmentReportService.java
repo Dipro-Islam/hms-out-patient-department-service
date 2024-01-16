@@ -61,17 +61,21 @@ public class AppointmentReportService {
 
     Map<String, String> employeeDtoMap = appointmentList.stream()
         .filter(itm-> StringUtils.isNotEmpty(itm.getPrescribedById()))
-        .collect(Collectors.toMap(itm-> itm.getPrescribedById(), itm-> itm.getPrescribedByName(), (itm1, itm2)-> itm1));
+        .collect(Collectors.toMap(Appointment::getPrescribedById, Appointment::getPrescribedByName, (itm1, itm2)-> itm1));
 
     List<DepartmentWiseAppointmentDetailReportDto> detailReportDtoList = AppointmentReportTransform
-        .toDepartmentWiseAppointmentDetailReportDtoList(appointmentList);
+        .toDepartmentWiseAppointmentDetailReportDtoList(appointmentList).stream()
+        .sorted(Comparator.comparing(DepartmentWiseAppointmentDetailReportDto::getDepartmentName, Comparator.nullsFirst(Comparator.naturalOrder()))
+            .thenComparing(DepartmentWiseAppointmentDetailReportDto::getRoomName, Comparator.nullsFirst(Comparator.naturalOrder()))
+            .thenComparing(DepartmentWiseAppointmentDetailReportDto::getAppointmentNcId, Comparator.nullsFirst(Comparator.naturalOrder())))
+        .collect(Collectors.toList());
 
     Map<String, PatientRegInfoBasicDto> patientRegListMap = registrationAPI
         .searchPatientRegInfo(PatientRegistrationSearch.builder()
             .patientRegIdList(AppointmentTransform.getPatientIdListFromAppointment(appointmentList))
             .build()).getBody().getData().stream()
         .collect(Collectors
-            .toConcurrentMap(itm -> itm.getPatientRegInfoBasicDto().getPatientRegId(), itm -> itm.getPatientRegInfoBasicDto()));
+            .toConcurrentMap(itm -> itm.getPatientRegInfoBasicDto().getPatientRegId(), PatientRegInfoDto::getPatientRegInfoBasicDto));
 
     detailReportDtoList.parallelStream().forEach(itm-> {
       if(patientRegListMap.containsKey(itm.getPatientNcId())) {
@@ -119,12 +123,13 @@ public class AppointmentReportService {
                   .toDepartmentWiseAppointmentSummaryReportDto(doctorDateApp.getValue()))
               .collect(Collectors.toList());
         }).flatMap(Collection::stream)
-        .sorted(Comparator.comparing(DepartmentWiseAppointmentSummaryReportDto::getDoctorName, Comparator.nullsFirst(Comparator.naturalOrder())))
+        .sorted(Comparator.comparing(DepartmentWiseAppointmentSummaryReportDto::getDepartmentName, Comparator.nullsFirst(Comparator.naturalOrder()))
+            .thenComparing(DepartmentWiseAppointmentSummaryReportDto::getRoomNo, Comparator.nullsFirst(Comparator.naturalOrder()))
+            .thenComparing(DepartmentWiseAppointmentSummaryReportDto::getAppointmentDate,Comparator.nullsFirst(Comparator.naturalOrder())))
         .collect(Collectors.toList());
 
     Map<String, Object> params = new HashMap<>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
-    params.put("departmentName", searchDto.getDepartmentName());
     params.put("fromDate", DateUtility.formatDate(searchDto.getStartDate()));
     params.put("toDate", DateUtility.formatDate(searchDto.getEndDate()));
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
@@ -162,7 +167,8 @@ public class AppointmentReportService {
                     .build();
               }).collect(Collectors.toList());
         }).flatMap(List::stream)
-        .sorted(Comparator.comparing(TicketCollectionSummaryReportDto::getTicketDate, Comparator.nullsFirst(Comparator.naturalOrder())))
+        .sorted(Comparator.comparing(TicketCollectionSummaryReportDto::getCollectedByName, Comparator.nullsFirst(Comparator.naturalOrder()))
+            .thenComparing(TicketCollectionSummaryReportDto::getTicketDate, Comparator.nullsFirst(Comparator.naturalOrder())))
         .collect(Collectors.toList());
 
     InputStream reportFile = function.apply("/reports/jrxml/opd_ticket_collection_summary_report.jrxml");
