@@ -17,6 +17,10 @@ public class TicketPredicateService {
   public static Predicate getTicketPredicate(TicketSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
 
+    if (Objects.nonNull(searchDto.getFromDate()) && Objects.nonNull(searchDto.getToDate())) {
+      builder.and(ticket.ticketDate.between(searchDto.getFromDate(), searchDto.getToDate()));
+    }
+
     if (Objects.nonNull(searchDto.getTicketStatus())) {
       builder.and(ticket.ticketStatus.eq(searchDto.getTicketStatus()));
     }
