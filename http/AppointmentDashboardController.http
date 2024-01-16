@@ -1,0 +1,21 @@
+
+
+### AppointmentDashboardController::getTotalAppointment
+POST http://localhost:9009/api/v1/opd/appointment-dashboard/total-appointment
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "startDate": "2024-01-01",
+  "endDate": "2024-01-31"
+}
+
+### AppointmentDashboardController::getDepartmentWiseTotalAppointment
+POST http://localhost:9009/api/v1/opd/appointment-dashboard/department/total-appointment
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "startDate": "2024-01-01",
+  "endDate": "2024-01-31"
+}

@@ -7,6 +7,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.common.utill.ReportUtil;
 import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.controller.request_dto.AppointmentStatusUpdateDto;
 import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
@@ -191,17 +192,9 @@ public class AppointmentController extends BadRequestHandler {
   @PostMapping("/download-daily-patient-list")
   public ResponseEntity<?> downloadDailyAppointmentPatientList(@RequestBody AppointmentSearchDto searchDto) {
     try {
-      String fileName = UUID.randomUUID().toString().concat(".pdf");
-      HttpHeaders headers = new HttpHeaders();
-      headers.setContentType(MediaType.APPLICATION_PDF);
-      headers.setContentDispositionFormData("filename", fileName);
-      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+      return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
           .body(appointmentService.downloadDailyAppointmentPatientList(searchDto));
-    } catch (UserInformException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.errorResponse(e.getMessage());
     } catch (Exception e) {
-      e.printStackTrace();
       log.error("Error in AppointmentController::downloadDailyAppointmentPatientList [{}]", e.getMessage());
       return responseFactory.errorResponse("Error");
     }

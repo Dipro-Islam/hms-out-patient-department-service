@@ -1,0 +1,21 @@
+
+
+### TicketDashboardController::getTotalTicket
+POST http://localhost:9009/api/v1/opd/ticket-dashboard/total-ticket
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "fromDate": "2024-01-01",
+  "toDate": "2024-01-31"
+}
+
+### TicketDashboardController::getDepartmentWiseTotalTicket
+POST http://localhost:9009/api/v1/opd/ticket-dashboard/department/total-ticket
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "fromDate": "2024-01-01",
+  "toDate": "2024-01-31"
+}

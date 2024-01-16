@@ -195,10 +195,29 @@
 		<band/>
 	</background>
 	<title>
-		<band height="88">
+		<band>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="110">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField isBlankWhenNull="true">
+				<reportElement x="280" y="88" width="275" height="20" uuid="4b996d83-5c10-43a9-95a4-2445b589b98f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Date: "+$P{fromDate}+" To "+$P{toDate}]]></textFieldExpression>
+			</textField>
+			<image hAlign="Center">
+				<reportElement x="32" y="1" width="102" height="81" uuid="8f7a37d0-eba4-4885-9350-42b304a773ca"/>
+				<imageExpression><![CDATA[$P{somchLogo}]]></imageExpression>
+			</image>
 			<staticText>
-				<reportElement x="120" y="1" width="380" height="22" uuid="342d76df-c4d2-412e-ab9b-71d6e15d5f1f">
+				<reportElement x="130" y="2" width="380" height="22" uuid="342d76df-c4d2-412e-ab9b-71d6e15d5f1f">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -207,12 +226,8 @@
 				</textElement>
 				<text><![CDATA[Sylhet MAG Osmani Medical College Hospital]]></text>
 			</staticText>
-			<image hAlign="Center">
-				<reportElement x="17" y="0" width="102" height="81" uuid="8f7a37d0-eba4-4885-9350-42b304a773ca"/>
-				<imageExpression><![CDATA[$P{somchLogo}]]></imageExpression>
-			</image>
 			<staticText>
-				<reportElement x="120" y="23" width="380" height="15" uuid="be6b07af-5311-434e-b5c0-ba09e2b5fa59">
+				<reportElement x="130" y="24" width="380" height="15" uuid="be6b07af-5311-434e-b5c0-ba09e2b5fa59">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -222,7 +237,7 @@
 				<text><![CDATA[Medical Rode, Kajolshah, Sylhet-3100, Bangladesh Tel:02996640250/02996640247]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="120" y="38" width="380" height="15" uuid="5b57a8e7-3acb-444b-81f4-247ce1581488">
+				<reportElement x="130" y="39" width="380" height="15" uuid="5b57a8e7-3acb-444b-81f4-247ce1581488">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -231,17 +246,8 @@
 				</textElement>
 				<text><![CDATA[Mob: 01716114516, Email: magomch@hospi.dghs.gov.bd ]]></text>
 			</staticText>
-			<staticText>
-				<reportElement x="120" y="62" width="380" height="18" uuid="0674a403-27da-4fa4-80b3-564b11172993">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="14" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Department Wise Appointment Summary]]></text>
-			</staticText>
 			<line>
-				<reportElement x="150" y="81" width="320" height="1" uuid="a57ad55c-8421-4390-a512-ca19ddc7b1dd">
+				<reportElement x="160" y="82" width="320" height="1" uuid="a57ad55c-8421-4390-a512-ca19ddc7b1dd">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -249,50 +255,46 @@
 					<pen lineWidth="2.0" lineStyle="Solid"/>
 				</graphicElement>
 			</line>
-		</band>
-	</title>
-	<pageHeader>
-		<band height="28">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField isBlankWhenNull="true">
-				<reportElement x="280" y="3" width="275" height="20" uuid="4b996d83-5c10-43a9-95a4-2445b589b98f">
+			<staticText>
+				<reportElement x="130" y="63" width="380" height="18" uuid="0674a403-27da-4fa4-80b3-564b11172993">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement verticalAlignment="Middle">
-					<font isBold="true"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Date: "+$P{fromDate}+" To "+$P{toDate}]]></textFieldExpression>
-			</textField>
+				<text><![CDATA[Department Wise Appointment Summary]]></text>
+			</staticText>
 		</band>
 	</pageHeader>
 	<columnHeader>
-		<band height="26">
+		<band height="20">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
-				<reportElement mode="Opaque" x="435" y="3" width="120" height="20" forecolor="#FFFFFF" backcolor="#7987A1" uuid="af35149b-84c6-45f5-877d-1f677d46cea8">
+				<reportElement mode="Opaque" x="435" y="0" width="120" height="20" forecolor="#FFFFFF" backcolor="#7987A1" uuid="af35149b-84c6-45f5-877d-1f677d46cea8">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5d4dd014-e5be-43c0-a77d-0146ea9a3348"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
+				<box topPadding="2" leftPadding="2" bottomPadding="2" rightPadding="2"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Total Prescription]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="310" y="3" width="125" height="20" forecolor="#FFFFFF" backcolor="#7987A1" uuid="f8d38258-060d-4073-9589-575a9212fd60">
+				<reportElement mode="Opaque" x="310" y="0" width="125" height="20" forecolor="#FFFFFF" backcolor="#7987A1" uuid="f8d38258-060d-4073-9589-575a9212fd60">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6a043a7f-3fa5-415e-bb13-058c4842b169"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
+				<box topPadding="2" leftPadding="2" bottomPadding="2" rightPadding="2"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Total Appointment]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="170" y="3" width="140" height="20" forecolor="#FFFFFF" backcolor="#7987A1" uuid="a178c6cb-eaae-46c7-ade0-1750e3dec624">
+				<reportElement mode="Opaque" x="170" y="0" width="140" height="20" forecolor="#FFFFFF" backcolor="#7987A1" uuid="a178c6cb-eaae-46c7-ade0-1750e3dec624">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="fae8ffe5-9a84-40ec-affb-b7d43918b792"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -303,7 +305,7 @@
 				<text><![CDATA[Room]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="50" y="3" width="120" height="20" forecolor="#FFFFFF" backcolor="#7987A1" uuid="8192722b-eb98-4256-92fe-831e63d0d34f">
+				<reportElement mode="Opaque" x="50" y="0" width="120" height="20" forecolor="#FFFFFF" backcolor="#7987A1" uuid="8192722b-eb98-4256-92fe-831e63d0d34f">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="aacacdfb-1f10-4c2c-87cb-08ec5512fffe"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -314,7 +316,7 @@
 				<text><![CDATA[Date]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="3" width="50" height="20" forecolor="#FFFCFC" backcolor="#7987A1" uuid="0359f51c-700f-4fb3-a149-2c050b1ea032">
+				<reportElement mode="Opaque" x="0" y="0" width="50" height="20" forecolor="#FFFCFC" backcolor="#7987A1" uuid="0359f51c-700f-4fb3-a149-2c050b1ea032">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="aacacdfb-1f10-4c2c-87cb-08ec5512fffe"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
