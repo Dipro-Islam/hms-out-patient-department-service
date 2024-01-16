@@ -29,7 +29,8 @@ public class AppointmentReportController {
     public ResponseEntity<?> generateTicketAppointmentDetailReport(@RequestBody AppointmentSearchDto searchDto) {
         try {
             return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
-                .body(appointmentReportService.generateTicketAppointmentDetailReport(searchDto));
+                    .body(appointmentReportService.generateTicketAppointmentDetailReport(searchDto));
+
         } catch (Exception e) {
             log.error("Error in AppointmentReportController:generateTicketAppointmentDetailReport {}", e.getMessage());
             return responseFactory.errorResponse("Error");
@@ -53,7 +54,7 @@ public class AppointmentReportController {
     public ResponseEntity<?> generateTicketAppointmentSummaryReport(@RequestBody AppointmentSearchDto searchDto) {
         try {
             return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
-                .body(appointmentReportService.generateTicketAppointmentSummaryReport(searchDto));
+                    .body(appointmentReportService.generateTicketAppointmentSummaryReport(searchDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
