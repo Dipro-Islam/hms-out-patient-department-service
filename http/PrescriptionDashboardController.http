@@ -1,0 +1,31 @@
+
+
+### PrescriptionDashboardController::getTotalPrescription
+POST http://localhost:9015/api/v1/opd/prescription-dashboard/total-prescription
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "fromDate": "2024-01-01",
+  "toDate": "2024-01-31"
+}
+
+### PrescriptionDashboardController::getDepartmentWiseTotalPrescription
+POST http://localhost:9015/api/v1/opd/prescription-dashboard/department/total-prescription
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "fromDate": "2023-01-01",
+  "toDate": "2024-01-31"
+}
+
+### PrescriptionDashboardController::getDoctorWiseTotalPrescription
+POST http://localhost:9015/api/v1/opd/prescription-dashboard/doctor/total-prescription
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "fromDate": "2024-01-01",
+  "toDate": "2024-01-31"
+}
