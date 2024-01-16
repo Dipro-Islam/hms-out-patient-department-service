@@ -6,6 +6,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.common.utill.ReportUtil;
 import co.egen.somch.opd.controller.request_dto.ShurjoPaymentVerifyDto;
 import co.egen.somch.opd.controller.request_dto.TicketSearchDto;
 import co.egen.somch.opd.controller.response_dto.TicketResponse;
@@ -118,11 +119,7 @@ public class TicketController extends BadRequestHandler {
   @PostMapping("/generate-emergency-ticket-collection-summary-report")
   public ResponseEntity<?> generateEmergencyTicketCollectionSummaryReport(@RequestBody TicketSearchDto searchDto) {
     try {
-      String fileName = UUID.randomUUID().toString().concat(".pdf");
-      HttpHeaders headers = new HttpHeaders();
-      headers.setContentType(MediaType.APPLICATION_PDF);
-      headers.setContentDispositionFormData("filename", fileName);
-      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+      return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
         .body(ticketService.generateEmergencyTicketCollectionSummaryReport(searchDto));
     } catch (Exception e) {
       e.printStackTrace();
