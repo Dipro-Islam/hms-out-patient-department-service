@@ -337,6 +337,7 @@ public class TicketService {
         .setDepartmentName(ticket.getDepartmentName())
         .setSelectedIndicator(true)
         .setChallanServiceId(obj.getId())
+        .setPaidIndicator(true)
       )
     );
 
