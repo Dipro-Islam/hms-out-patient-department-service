@@ -422,13 +422,13 @@ public class PrescriptionReportUtil {
         dose = dose + "Qty " + dto.getTotalMedicine().intValue();
       }
       if (Objects.nonNull(dto.getContinueIndicator()) && dto.getContinueIndicator()) {
-        dose = dose + " Continue";
+        dose = dose + " চলবে";
       }
       if (Objects.nonNull(dto.getInstructionName())) {
-        dose = dose + " " + dto.getInstructionName();
+        dose = dose + ", " + dto.getInstructionName();
       }
       if (StringUtils.isNotEmpty(dto.getMedicineNote())) {
-        dose = dose + " " + dto.getMedicineNote();
+        dose = dose + ", " + dto.getMedicineNote();
       }
       return dose.trim();
     }
