@@ -407,30 +407,42 @@ public class PrescriptionReportUtil {
     }
 
     public static String getDozeText(PrescriptionTreatmentDto dto) {
-      String dose = "";
+      StringBuilder doseBuilder = new StringBuilder();
       if (Objects.nonNull(dto.getDoseName())) {
-        dose = dose + dto.getDoseName() + " ";
+        doseBuilder.append(dto.getDoseName()).append(" ");
       }
       if (Objects.nonNull(dto.getDuration())) {
-
-        dose = dose + "[" + (NumberConversionUtil.englishToBengaliNumber(dto.getDuration()))  + " ";
+        doseBuilder.append("[");
+        doseBuilder.append(NumberConversionUtil.englishToBengaliNumber(dto.getDuration()));
+        doseBuilder.append(" ");
       }
       if (Objects.nonNull(dto.getDurationUnitName())) {
-        dose = dose + dto.getDurationUnitName() + "] ";
+        doseBuilder.append(dto.getDurationUnitName());
+        doseBuilder.append("] ");
       }
       if (Objects.nonNull(dto.getTotalMedicine())) {
-        dose = dose + "Qty " + dto.getTotalMedicine().intValue();
+        doseBuilder.append("Qty ");
+        doseBuilder.append(dto.getTotalMedicine().intValue());
       }
       if (Objects.nonNull(dto.getContinueIndicator()) && dto.getContinueIndicator()) {
-        dose = dose + " চলবে";
+        doseBuilder.append(" চলবে");
       }
-      if (Objects.nonNull(dto.getInstructionName())) {
-        dose = dose + ", " + dto.getInstructionName();
+      if (StringUtils.isNotEmpty(dto.getInstructionName())) {
+        if(Objects.nonNull(dto.getContinueIndicator()) && dto.getContinueIndicator()) {
+          doseBuilder.append(", ");
+        }
+        doseBuilder.append(dto.getInstructionName());
       }
       if (StringUtils.isNotEmpty(dto.getMedicineNote())) {
-        dose = dose + ", " + dto.getMedicineNote();
+        if((Objects.nonNull(dto.getContinueIndicator()) && dto.getContinueIndicator())
+            || StringUtils.isNotEmpty(dto.getInstructionName())) {
+          doseBuilder.append(", ");
+        } else {
+          doseBuilder.append(" ");
+        }
+        doseBuilder.append(dto.getMedicineNote());
       }
-      return dose.trim();
+      return doseBuilder.toString().trim();
     }
 
     public static Map<String, String> getVitalFormattedText(PrescriptionVitalDto vitalOpt) {
