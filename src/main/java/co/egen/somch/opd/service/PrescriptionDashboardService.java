@@ -38,7 +38,7 @@ public class PrescriptionDashboardService {
   public List<TotalPrescriptionDepartmentWiseResponse> getDepartmentWiseTotalPrescription(PrescriptionSearchDto searchDto) {
 
     Map<String, List<Prescription>> prescriptionGroupByDepartmentId = prescriptionQueryService.getPrescriptionList(searchDto).stream()
-        .collect(Collectors.groupingBy(Prescription::getPrescribedById));
+        .collect(Collectors.groupingBy(Prescription::getDepartmentId));
 
     return prescriptionGroupByDepartmentId.entrySet().stream()
         .map(itm -> TotalPrescriptionDepartmentWiseResponse.builder()
