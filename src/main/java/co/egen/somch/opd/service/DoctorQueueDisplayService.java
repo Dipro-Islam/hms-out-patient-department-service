@@ -100,6 +100,7 @@ public class DoctorQueueDisplayService {
       token.setPart_2_color("GREEN");
       token.setPart_2_border_color("RED");
       token.setPart_2_border_shape("ROUND");
+      token.setRecalled_current_serial_no(ObjectUtils.defaultIfNull(doctorQueueDisplay.getRecalledCurrentSerialId(),false));
       doctorQueueDisplayResponseDto.setToken(token);
     } else {
       var message = new MessageDto();
@@ -110,6 +111,10 @@ public class DoctorQueueDisplayService {
       doctorQueueDisplayResponseDto.setMessage(message);
     }
 
+    if(ObjectUtils.defaultIfNull(doctorQueueDisplay.getRecalledCurrentSerialId(),false)){
+      doctorQueueDisplay.setRecalledCurrentSerialId(false);
+      doctorQueueDisplayRepository.save(doctorQueueDisplay);
+    }
 
     return doctorQueueDisplayResponseDto;
   }
