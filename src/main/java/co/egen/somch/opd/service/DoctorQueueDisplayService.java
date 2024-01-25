@@ -1,8 +1,6 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.dto.clinical_service.AdmissionRequestDto;
 import co.egen.somch.common.dto.opd_service.DoctorQueueDisplayDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.utill.TransformUtil;
 import co.egen.somch.opd.controller.request_dto.DoctorQueueDisplaySearchDto;
@@ -26,9 +24,7 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import javax.transaction.Transactional;
-import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
