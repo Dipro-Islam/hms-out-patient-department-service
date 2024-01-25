@@ -171,7 +171,7 @@ public class PrescriptionReportController {
                 .body(prescriptionIpdReportService.printIpdPrescription(id));
         } catch (Exception e) {
             e.printStackTrace();
-            log.error("Error in PrescriptionReportController:printGeneralPrescription {}", e.getMessage());
+            log.error("Error in PrescriptionReportController:printIpdPrescription {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
