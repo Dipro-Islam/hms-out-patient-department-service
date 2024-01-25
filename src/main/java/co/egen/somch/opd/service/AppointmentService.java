@@ -683,6 +683,7 @@ public class AppointmentService {
     params.put("appointmentStartDate", DateUtility.formatDate(searchDto.getStartDate()));
     params.put("appointmentEndDate", DateUtility.formatDate(searchDto.getEndDate()));
     params.put("preparedAt", reportResourceService.getCurrentDateTime());
+    params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
     params.put("isRecordFound", ObjectUtils.isNotEmpty(appointmentDailyReportDtoList));
 
     JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager

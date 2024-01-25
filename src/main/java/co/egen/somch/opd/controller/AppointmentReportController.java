@@ -28,18 +28,10 @@ public class AppointmentReportController {
     @PostMapping("/generate-ticket-appointment-detail-report")
     public ResponseEntity<?> generateTicketAppointmentDetailReport(@RequestBody AppointmentSearchDto searchDto) {
         try {
-            String fileName = UUID.randomUUID().toString().concat(".pdf");
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", fileName);
-
-            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+            return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
                     .body(appointmentReportService.generateTicketAppointmentDetailReport(searchDto));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound();
+
         } catch (Exception e) {
-            e.printStackTrace();
             log.error("Error in AppointmentReportController:generateTicketAppointmentDetailReport {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
@@ -50,7 +42,7 @@ public class AppointmentReportController {
         try {
             return ResponseEntity.status(HttpStatus.OK)
                 .headers(ReportUtil.getDefaultReportHeader())
-                    .body(appointmentReportService.generateTicketSummaryReport(searchDto));
+                .body(appointmentReportService.generateTicketSummaryReport(searchDto));
         } catch (Exception e) {
             log.error("Error in AppointmentReportController:generateTicketAppointmentDetailReport {}", e.getMessage());
             return responseFactory.errorResponse("Error");
@@ -61,12 +53,7 @@ public class AppointmentReportController {
     @PostMapping("/generate-ticket-appointment-summary-report")
     public ResponseEntity<?> generateTicketAppointmentSummaryReport(@RequestBody AppointmentSearchDto searchDto) {
         try {
-            String fileName = UUID.randomUUID().toString().concat(".pdf");
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", fileName);
-
-            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+            return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
                     .body(appointmentReportService.generateTicketAppointmentSummaryReport(searchDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
@@ -81,12 +68,9 @@ public class AppointmentReportController {
     @PostMapping("/generate-ticket-collection-detail-report")
     public ResponseEntity<?> generateTicketDetailReport(@RequestBody TicketSearchDto searchDto) {
         try {
-            String fileName = UUID.randomUUID().toString().concat(".pdf");
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", fileName);
-            return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                    .body(appointmentReportService.generateTicketDetailReport(searchDto));
+            return ResponseEntity.status(HttpStatus.OK)
+                .headers(ReportUtil.getDefaultReportHeader())
+                .body(appointmentReportService.generateTicketDetailReport(searchDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
@@ -111,11 +95,7 @@ public class AppointmentReportController {
     @PostMapping("/print-emergency-department-patient-appointment-summary-report")
     public ResponseEntity<?> printEmergencyDepartmentPatientAppointmentSummaryReport(@RequestBody AppointmentSearchDto searchDto) {
         try {
-            String fileName = UUID.randomUUID().toString().concat(".pdf");
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", fileName);
-            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+            return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
                 .body(appointmentReportService.printEmergencyDepartmentPatientAppointmentSummaryReport(searchDto));
         } catch (Exception e) {
             log.error("Error in AppointmentReportController:printEmergencyDepartmentPatientAppointmentSummaryReport [{}]", e.getMessage());
@@ -126,11 +106,7 @@ public class AppointmentReportController {
     @PostMapping("/print-emergency-ticket-collection-detail-report")
     public ResponseEntity<?> printEmergencyTicketCollectionDetailReport(@RequestBody TicketSearchDto searchDto) {
         try {
-            String fileName = UUID.randomUUID().toString().concat(".pdf");
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", fileName);
-            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+            return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
                 .body(appointmentReportService.printEmergencyTicketCollectionDetailReport(searchDto));
         } catch (Exception e) {
             log.error("Error in AppointmentReportController:printEmergencyDepartmentPatientAppointmentSummaryReport [{}]", e.getMessage());

@@ -89,6 +89,7 @@ public class PrescriptionTherapyReportService {
         params.put("adviceList", new JRBeanCollectionDataSource(putAdviceListValue(prescriptionDto)));
         String disposal = putDisposalValue(prescriptionDto);
         params.put("disposal", StringUtils.isNotEmpty(disposal) ? disposal : null);
+        params.put("admissionRequestDepartment", PrescriptionReportUtil.getAdmissionRequestDepartmentName(prescriptionDto));
         params.put("followupDate", putFollowupValue(prescriptionDto));
         params.put("medicalHistoryList", new JRBeanCollectionDataSource(getPrescriptionMedicalHistoryList(prescriptionDto)));
         params.put("physicalExaminationList", new JRBeanCollectionDataSource(getPrescriptionPhysicalExaminationList(prescriptionDto)));

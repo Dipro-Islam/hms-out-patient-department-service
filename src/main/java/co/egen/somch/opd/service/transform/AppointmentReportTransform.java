@@ -54,8 +54,10 @@ public class AppointmentReportTransform {
     var appointment = appointmentList.stream().findFirst().orElseThrow();
     var dto = new DepartmentWiseAppointmentSummaryReportDto();
     dto.setAppointmentDate(appointment.getAppointmentDate());
-    dto.setAppointmentFormattedDate(DateUtility.getStringFromDate(appointment.getAppointmentDate(),"dd/MM/yyyy"));
+    dto.setAppointmentFormattedDate(DateUtility.formatDate(appointment.getAppointmentDate()));
+    dto.setDepartmentId(appointment.getDepartmentId());
     dto.setDepartmentName(appointment.getDepartmentName());
+    dto.setRoomId(appointment.getRoomId());
     dto.setRoomNo(appointment.getRoomName());
     dto.setDoctorId(appointment.getDoctorId());
     dto.setDoctorName(appointment.getDoctorName());
