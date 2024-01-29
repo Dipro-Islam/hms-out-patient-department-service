@@ -167,8 +167,7 @@ public class AppointmentReportService {
                     .build();
               }).collect(Collectors.toList());
         }).flatMap(List::stream)
-        .sorted(Comparator.comparing(TicketCollectionSummaryReportDto::getCollectedByName, Comparator.nullsFirst(Comparator.naturalOrder()))
-            .thenComparing(TicketCollectionSummaryReportDto::getTicketDate, Comparator.nullsFirst(Comparator.naturalOrder())))
+        .sorted(Comparator.comparing(TicketCollectionSummaryReportDto::getTicketDate, Comparator.nullsFirst(Comparator.naturalOrder())))
         .collect(Collectors.toList());
 
     InputStream reportFile = function.apply("/reports/jrxml/opd_ticket_collection_summary_report.jrxml");
@@ -178,6 +177,7 @@ public class AppointmentReportService {
     params.put("fromDate", DateUtility.formatDate(searchDto.getFromDate()));
     params.put("toDate", DateUtility.formatDate(searchDto.getToDate()));
     params.put("billType", ObjectUtils.isNotEmpty(searchDto.getBillType()) ? searchDto.getBillType().getValue(): "All");
+    params.put("collectedByName", StringUtils.isNotEmpty(searchDto.getCreatedBy()) ? searchDto.getCreatedByName(): "All");
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
     params.put("isRecordFound", CollectionUtils.isNotEmpty(ticketCollectionSummaryReportDtoList));
 

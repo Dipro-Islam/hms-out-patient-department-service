@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.18.1.final using JasperReports Library version 6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ticket_collection_summary_report" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="25896c4f-572d-4c54-8311-484076856461">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<parameter name="fromDate" class="java.lang.String"/>
@@ -9,6 +9,7 @@
 	<parameter name="billType" class="java.lang.String"/>
 	<parameter name="printFormattedDateTime" class="java.lang.String"/>
 	<parameter name="isRecordFound" class="java.lang.Boolean"/>
+	<parameter name="collectedByName" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -36,34 +37,9 @@
 	</variable>
 	<group name="userGroup">
 		<groupExpression><![CDATA[$F{collectedById}]]></groupExpression>
-		<groupHeader>
-			<band height="26">
-				<printWhenExpression><![CDATA[$P{isRecordFound}]]></printWhenExpression>
-				<staticText>
-					<reportElement x="0" y="6" width="32" height="20" uuid="d3a6f437-e307-4569-8a1c-f1b4c8219ba5">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					</reportElement>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font isBold="true"/>
-					</textElement>
-					<text><![CDATA[User:]]></text>
-				</staticText>
-				<textField isBlankWhenNull="true">
-					<reportElement x="33" y="6" width="520" height="20" uuid="f82cfc81-6674-4e41-b4a6-38878eed33f9">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-					</reportElement>
-					<textElement textAlignment="Left" verticalAlignment="Middle">
-						<font isBold="true"/>
-						<paragraph leftIndent="0"/>
-					</textElement>
-					<textFieldExpression><![CDATA[$F{collectedByName}]]></textFieldExpression>
-				</textField>
-			</band>
-		</groupHeader>
 	</group>
 	<group name="dateGroup">
-		<groupExpression><![CDATA[$F{ticketDate}+$F{collectedById}]]></groupExpression>
+		<groupExpression><![CDATA[$F{ticketDate}]]></groupExpression>
 		<groupHeader>
 			<band height="25">
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -86,7 +62,7 @@
 						<font isBold="true"/>
 						<paragraph leftIndent="0"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{ticketDate}.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"))]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{ticketFormattedDate}]]></textFieldExpression>
 				</textField>
 			</band>
 		</groupHeader>
@@ -160,7 +136,7 @@
 		</band>
 	</title>
 	<pageHeader>
-		<band height="100">
+		<band height="105">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
 				<reportElement x="110" y="0" width="432" height="18" uuid="8de07dbc-aeea-4ee4-8012-6ce28699c07f"/>
@@ -204,18 +180,29 @@
 				<text><![CDATA[Ticket Collection (Summary)]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="285" y="86" width="270" height="14" uuid="e0c8111e-e002-4c96-9a63-9cb5b530b430">
+				<reportElement x="355" y="86" width="198" height="14" uuid="e0c8111e-e002-4c96-9a63-9cb5b530b430">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Right">
+				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font isBold="true"/>
 					<paragraph leftIndent="5"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Date: " +$P{fromDate} + "  To "+$P{toDate}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="0" y="85" width="178" height="15" uuid="be2f98e0-37a8-4a7a-962d-fbc1afd02545">
+				<reportElement x="241" y="86" width="114" height="15" uuid="be2f98e0-37a8-4a7a-962d-fbc1afd02545">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+					<paragraph leftIndent="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Bill Type: "+$P{billType}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="0" y="86" width="205" height="15" uuid="b9c13424-a0e5-4ba6-82e5-441637185d82">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -223,7 +210,7 @@
 					<font isBold="true"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Bill Type: "+$P{billType}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["User: "+$P{collectedByName}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageHeader>
