@@ -12,6 +12,7 @@ import java.time.LocalDate;
 import java.util.Objects;
 
 public class AppointmentPredicateService {
+
   private static final QAppointment appointment = QAppointment.appointment;
   private static final QTicket ticket = QTicket.ticket;
 
@@ -75,7 +76,7 @@ public class AppointmentPredicateService {
       builder.and(appointment.departmentName.containsIgnoreCase(searchDto.getDepartmentName()));
     }
     if (!StringUtils.isEmpty(searchDto.getDoctorId())) {
-      builder.and(appointment.prescribedById.containsIgnoreCase(searchDto.getDoctorId()));
+      builder.and(appointment.prescribedById.eq(searchDto.getDoctorId()));
     }
     if (!StringUtils.isEmpty(searchDto.getDoctorName())) {
       builder.and(appointment.doctorName.containsIgnoreCase(searchDto.getDoctorName()));
