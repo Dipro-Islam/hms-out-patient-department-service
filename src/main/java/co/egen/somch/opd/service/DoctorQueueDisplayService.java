@@ -1,8 +1,6 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.dto.clinical_service.AdmissionRequestDto;
 import co.egen.somch.common.dto.opd_service.DoctorQueueDisplayDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.utill.TransformUtil;
 import co.egen.somch.opd.controller.request_dto.DoctorQueueDisplaySearchDto;
@@ -26,9 +24,7 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import javax.transaction.Transactional;
-import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -100,6 +96,7 @@ public class DoctorQueueDisplayService {
       token.setPart_2_color("GREEN");
       token.setPart_2_border_color("RED");
       token.setPart_2_border_shape("ROUND");
+      token.setRecalled_current_serial_no(ObjectUtils.defaultIfNull(doctorQueueDisplay.getRecalledCurrentSerialId(),false));
       doctorQueueDisplayResponseDto.setToken(token);
     } else {
       var message = new MessageDto();
@@ -110,6 +107,10 @@ public class DoctorQueueDisplayService {
       doctorQueueDisplayResponseDto.setMessage(message);
     }
 
+    if(ObjectUtils.defaultIfNull(doctorQueueDisplay.getRecalledCurrentSerialId(),false)){
+      doctorQueueDisplay.setRecalledCurrentSerialId(false);
+      doctorQueueDisplayRepository.save(doctorQueueDisplay);
+    }
 
     return doctorQueueDisplayResponseDto;
   }
