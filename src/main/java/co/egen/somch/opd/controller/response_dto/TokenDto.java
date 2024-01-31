@@ -18,4 +18,5 @@ public class TokenDto {
   private String part_2_color;
   private String part_2_border_color;
   private String part_2_border_shape;
+  private Boolean recalled_current_serial_no;
 }

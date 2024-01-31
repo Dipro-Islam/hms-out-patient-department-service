@@ -57,6 +57,9 @@ public class DoctorQueueDisplay extends Auditable {
   @Column(name = "next_serial_id")
   private String nextSerialId;
 
+  @Column(name = "recalled_current_serial_id")
+  private Boolean recalledCurrentSerialId=false;
+
   public DoctorQueueDisplay(String id) {
     this.id = id;
   }
