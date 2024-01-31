@@ -318,6 +318,7 @@ public class TicketService {
     invoiceDto.setIsFree(isFree);
     invoiceDto.setInvoiceDetailDtoList(
       List.of(new InvoiceDetailDto()
+        .setTestId(obj.getId())
         .setRate(ticketPrice)
         .setDiscountPercentage(0d)
         .setDiscountAmount(BigDecimal.ZERO)
@@ -336,7 +337,6 @@ public class TicketService {
         .setDepartmentId(ticket.getDepartmentId())
         .setDepartmentName(ticket.getDepartmentName())
         .setSelectedIndicator(true)
-        .setChallanServiceId(obj.getId())
       )
     );
 
