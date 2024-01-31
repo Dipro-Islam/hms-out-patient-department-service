@@ -264,4 +264,15 @@ public class AppointmentReportTransform {
         .build();
   }
 
+
+  public static Map<String, List<Appointment>> groupByDepartmentId(List<Appointment> appointmentList) {
+    return appointmentList.stream()
+        .collect(Collectors.groupingBy(Appointment::getDepartmentId));
+  }
+
+  public static Map<String, List<Appointment>> groupByRoomId(List<Appointment> appointmentList) {
+    return appointmentList.stream()
+        .collect(Collectors.groupingBy(Appointment::getRoomId));
+  }
+
 }

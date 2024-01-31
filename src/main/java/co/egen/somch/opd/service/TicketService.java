@@ -656,6 +656,7 @@ public class TicketService {
     params.put("fromDate", DateUtility.formatDate(searchDto.getFromDate()));
     params.put("toDate", DateUtility.formatDate(searchDto.getToDate()));
     params.put("billType", ObjectUtils.isNotEmpty(searchDto.getBillType()) ? searchDto.getBillType().getValue(): "All");
+    params.put("collectedByName", StringUtils.isNotEmpty(searchDto.getCreatedBy()) ? searchDto.getCreatedByName(): "All");
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
     params.put("isRecordFound", org.apache.commons.collections.CollectionUtils.isNotEmpty(ticketCollectionSummaryReportDtoList));
 
