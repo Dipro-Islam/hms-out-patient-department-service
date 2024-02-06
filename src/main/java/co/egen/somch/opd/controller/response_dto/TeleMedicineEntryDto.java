@@ -1,0 +1,24 @@
+package co.egen.somch.opd.controller.response_dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.experimental.Accessors;
+
+import java.time.LocalDate;
+import java.util.List;
+
+@Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+@Accessors(chain = true)
+public class TeleMedicineEntryDto {
+  private String id;
+  private LocalDate telemedicineDate;
+  private String doctorId;
+  private String doctorName;
+  private String healthComplexName;
+  private List<TeleMedicineEntryDetailDto> teleMedicineEntryDetailDtoList;
+}
