@@ -141,6 +141,7 @@ public class AppointmentReportService {
 
   public byte[] generateTicketSummaryReport(TicketSearchDto searchDto) throws Exception {
 
+    searchDto.setPaidFlag(Boolean.TRUE);
     List<Ticket> ticketList = ticketQueryService.getTicketList(searchDto);
     Map<LocalDate, List<Ticket>> groupByTicketDateMap = TicketTransform.groupByTicketDate(ticketList);
     Map<String, EmployeeDto> employeeDtoMap = employeeInfoService.getEmployeeDtoMap(
