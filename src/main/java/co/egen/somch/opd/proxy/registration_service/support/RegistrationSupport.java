@@ -3,17 +3,14 @@ package co.egen.somch.opd.proxy.registration_service.support;
 import co.egen.somch.common.dto.registration_service.*;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.ForbiddenException;
-import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.opd.proxy.registration_service.RegistrationAPI;
 import co.egen.somch.opd.proxy.registration_service.dto.*;
 import feign.FeignException;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.catalina.User;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 
@@ -71,6 +68,11 @@ public class RegistrationSupport {
 
     public Page<DepartmentDto> searchDepartment(DepartmentSearchDto departmentSearchDto) {
         ApiResponse<Page<DepartmentDto>> apiResponse = registrationAPI.searchDepartment(departmentSearchDto).getBody();
+        return apiResponse.getData();
+    }
+
+    public Page<EmployeeDepartmentDto> searchEmployeeDepartment(EmployeeDepartmentSearchDto employeeDepartmentSearchDto) {
+        ApiResponse<Page<EmployeeDepartmentDto>> apiResponse = registrationAPI.searchWithEmployeeAndDepartment(employeeDepartmentSearchDto).getBody();
         return apiResponse.getData();
     }
 }
