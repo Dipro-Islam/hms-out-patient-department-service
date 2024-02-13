@@ -21,5 +21,6 @@ public class TeleMedicineEntryResponseDto {
   private String doctorId;
   private String doctorName;
   private String healthComplexName;
+  private String departmentNames;
   private List<TeleMedicineEntryDetailResponseDto> teleMedicineEntryDetailResponseDtoList;
 }
