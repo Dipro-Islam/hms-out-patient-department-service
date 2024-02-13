@@ -338,9 +338,10 @@ public class PrescriptionReportUtil {
           prescriptionLabelReportDtoList = singleMedicineSingleDozeList.stream()
               .map(itm-> PrescriptionLabelReportDto.builder()
                   .label(getMedicationText(itm))
-                  .text(getDozeText(itm))
+                  .text(getDozeText(itm) + (Objects.nonNull(itm.getTotalMedicine()) ? " Qty: "+ itm.getTotalMedicine().intValue(): ""))
                   .treatmentSerial(itm.getTreatmentSerial())
-                  .build()).collect(Collectors.toList());
+                  .build()
+              ).collect(Collectors.toList());
           break;
         }
 
@@ -378,10 +379,15 @@ public class PrescriptionReportUtil {
 
           prescriptionLabelReportDtoList = multiMedicineSingleDozeListMap.entrySet().stream()
               .map(itm-> PrescriptionLabelReportDto.builder()
-                  .label(itm.getValue().stream().map(doze-> getMedicationText(doze)).collect(Collectors.joining("+")))
-                  .text(itm.getValue().stream().map(doze-> getDozeText(doze)).distinct().collect(Collectors.joining("<br>")))
+                  .label(itm.getValue().stream().map(PrescriptionReportUtil::getMedicationText).collect(Collectors.joining("+")))
+                  .text(itm.getValue().stream()
+                      .map(PrescriptionReportUtil::getDozeText)
+                      .distinct()
+                      .collect(Collectors.joining("<br>")) + " Qty: "+ itm.getValue().stream()
+                      .filter(doz-> Objects.nonNull(doz.getTotalMedicine())).mapToInt(doz-> doz.getTotalMedicine().intValue()).sum())
                   .treatmentSerial(itm.getValue().stream().findFirst().get().getTreatmentSerial())
-                  .build()).collect(Collectors.toList());
+                  .build()
+              ).collect(Collectors.toList());
           break;
         }
         default:
