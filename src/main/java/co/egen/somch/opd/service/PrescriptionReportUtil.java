@@ -356,9 +356,11 @@ public class PrescriptionReportUtil {
           prescriptionLabelReportDtoList = singleMedicineMultiDozeListMap.entrySet().stream()
               .map(itm-> {
                 var firstDto = itm.getValue().stream().findFirst().orElseThrow();
+                var totalQty = itm.getValue().stream()
+                    .filter(doz-> Objects.nonNull(doz.getTotalMedicine())).mapToInt(doz-> doz.getTotalMedicine().intValue()).sum();
                 return PrescriptionLabelReportDto.builder()
                     .label(getMedicationText(firstDto))
-                    .text(itm.getValue().stream().map(doze-> getDozeText(doze)).distinct().collect(Collectors.joining("<br>")))
+                    .text(itm.getValue().stream().map(PrescriptionReportUtil::getDozeText).distinct().collect(Collectors.joining("<br>")) + " Qty: "+ totalQty)
                     .treatmentSerial(firstDto.getTreatmentSerial())
                     .build();
               }).collect(Collectors.toList());
@@ -420,10 +422,10 @@ public class PrescriptionReportUtil {
         doseBuilder.append(dto.getDurationUnitName());
         doseBuilder.append("] ");
       }
-      if (Objects.nonNull(dto.getTotalMedicine())) {
-        doseBuilder.append("Qty ");
-        doseBuilder.append(dto.getTotalMedicine().intValue());
-      }
+//      if (Objects.nonNull(dto.getTotalMedicine())) {
+//        doseBuilder.append("Qty ");
+//        doseBuilder.append(dto.getTotalMedicine().intValue());
+//      }
       if (Objects.nonNull(dto.getContinueIndicator()) && dto.getContinueIndicator()) {
         doseBuilder.append(" চলবে");
       }

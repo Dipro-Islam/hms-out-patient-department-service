@@ -6,6 +6,7 @@ import co.egen.somch.opd.entity.QTicket;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import java.time.LocalDate;
@@ -112,6 +113,9 @@ public class TicketPredicateService {
     }
     if (StringUtils.isNotEmpty(searchDto.getCreatedBy())) {
       builder.and(ticket.createdBy.eq(searchDto.getCreatedBy()));
+    }
+    if(ObjectUtils.isNotEmpty(searchDto.getPaidFlag())) {
+      builder.and(ticket.paidFlag.eq(searchDto.getPaidFlag()));
     }
     if (CollectionUtils.isNotEmpty(searchDto.getTicketTypeList())) {
       builder.and(ticket.ticketType.in(searchDto.getTicketTypeList()));
