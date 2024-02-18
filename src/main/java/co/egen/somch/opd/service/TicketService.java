@@ -38,6 +38,7 @@ import co.egen.somch.opd.service.enums.ReportResourceEnum;
 import co.egen.somch.opd.service.enums.TicketSortKey;
 import co.egen.somch.opd.service.query.TicketQueryService;
 import co.egen.somch.opd.service.transform.TicketTransform;
+import co.egen.somch.opd.service.validator.TicketValidatorService;
 import co.egen.somch.opd.shurjopay.ShurjoPayPaymentResponse;
 import co.egen.somch.opd.shurjopay.ShurjoPaymentRetryResponse;
 import co.egen.somch.opd.shurjopay.ShurjoPaymentVerifyRequest;
@@ -98,6 +99,7 @@ public class TicketService {
   private final CurrentPatientAccountProvider currentPatientAccountProvider;
   private final TicketQueryService ticketQueryService;
   private final ShurjoPaymentService shurjoPaymentService;
+  private final TicketValidatorService ticketValidatorService;
 
   private String DATE_PATTERN = "dd/MM/yyyy";
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
@@ -122,7 +124,7 @@ public class TicketService {
       ticket.setDob(LocalDate.parse(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()));
       ticket.setPaidFlag(Boolean.TRUE);
       ticket.setTicketDate(LocalDate.now());
-      ticket.setPrice(ticketDto.getPrice());
+      ticket.setPrice(ticketValidatorService.validateAndReturnTicketAmount(patientRegInfoDto));
       ticket.setDepartmentId(ticketDto.getDepartmentId());
       ticket.setDepartmentName(ticketDto.getDepartmentName());
       ticket.setTicketType(ticketDto.getTicketType());
@@ -159,7 +161,7 @@ public class TicketService {
       ticket.setDob(LocalDate.parse(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()));
       ticket.setPaidFlag(Boolean.TRUE);
       ticket.setTicketDate(LocalDate.now());
-      ticket.setPrice(ticketDto.getPrice());
+      ticket.setPrice(ticketValidatorService.validateAndReturnTicketAmount(patientRegInfoDto));
       ticket.setDepartmentId(ticketDto.getDepartmentId());
       ticket.setDepartmentName(ticketDto.getDepartmentName());
       ticket.setTicketType(ticketDto.getTicketType());
