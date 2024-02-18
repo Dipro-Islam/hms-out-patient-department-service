@@ -28,6 +28,7 @@ import javax.persistence.EntityManager;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
@@ -295,4 +296,15 @@ public class PrescriptionTemplateService {
     prescriptionTemplate.setEnabled(false);
     prescriptionTemplateRepository.save(prescriptionTemplate);
   }
+
+    public boolean deleteTemplate(String prescriptionTemplateId) {
+        Optional<PrescriptionTemplate> prescriptionTemplateOptional = prescriptionTemplateRepository.findById(prescriptionTemplateId);
+        if (prescriptionTemplateOptional.isEmpty()) {
+            throw new UserInformException("Prescription Template not found");
+        }
+        PrescriptionTemplate prescriptionTemplate = prescriptionTemplateOptional.get();
+        prescriptionTemplate.setEnabled(Boolean.FALSE);
+        prescriptionTemplateRepository.save(prescriptionTemplate);
+        return true;
+    }
 }
