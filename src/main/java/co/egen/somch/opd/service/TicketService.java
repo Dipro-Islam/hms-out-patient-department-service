@@ -286,7 +286,7 @@ public class TicketService {
     } else {
       throw new UserInformException("unknown invoice source");
     }
-    if (!ticket.getPrice().equals(ticketPrice)) {
+    if (ticket.getPrice() != ticketPrice.doubleValue()) {
       throw new UserInformException("Ticket price and payment amount are not same!!!");
     }
     invoiceDto.setPaymentTypeEnumKey(paymentType);

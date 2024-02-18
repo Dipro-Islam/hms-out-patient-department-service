@@ -36,23 +36,23 @@ public class TicketValidatorService {
     }
   }
 
-  public Double getValidTicketAmount(PatientRegInfoDto patientRegInfoDto) {
+  public Double validateAndReturnTicketAmount(PatientRegInfoDto patientRegInfoDto) {
     List<FeeSetupDto> feeSetupDtoList = billingSupport.getFeeAmount(FeeSetupSearchDto.builder()
             .feeTypeKeyList(List.of(FeeType.OPD_GENERAL_TICKET_FEE,
                     FeeType.OPD_PRIVILEGE_TICKET_FEE,
                     FeeType.OPD_EMERGENCY_GENERAL_TICKET_FEE,
                     FeeType.OPD_EMERGENCY_PRIVILEGE_TICKET_FEE))
             .build());
-    if (patientRegInfoDto.getPatientRegInfoBasicDto().getPrivilegedPatientApproved()) {
+    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getPrivilegedPatientApproved()) &&
+        patientRegInfoDto.getPatientRegInfoBasicDto().getPrivilegedPatientApproved()) {
       return feeSetupDtoList.stream()
               .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_PRIVILEGE_TICKET_FEE))
-              .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst()
+              .map(FeeSetupDto::getAmount).findFirst()
               .orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
     }
     return feeSetupDtoList.stream()
             .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_GENERAL_TICKET_FEE))
-            .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst()
+            .map(FeeSetupDto::getAmount).findFirst()
             .orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
-
   }
 }
