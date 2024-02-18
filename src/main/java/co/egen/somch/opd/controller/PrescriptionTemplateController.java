@@ -101,4 +101,11 @@ public class PrescriptionTemplateController extends BadRequestHandler {
       return responseFactory.errorResponse("Error");
     }
   }
+
+  @PostMapping("/delete")
+  public ResponseEntity<ApiResponse<Boolean>> deleteTemplate(
+          @RequestBody String prescriptionTemplateId) {
+    prescriptionTemplateService.deleteTemplate(prescriptionTemplateId);
+    return responseFactory.deleteResponse("Prescription Template delete successfully");
+  }
 }
