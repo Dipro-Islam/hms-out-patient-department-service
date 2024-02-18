@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.entity.Ticket;
 
+import co.egen.somch.opd.service.validator.TicketValidatorService;
 import co.egen.somch.opd.shurjopay.*;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -26,6 +27,7 @@ import java.util.Arrays;
 public class ShurjoPaymentService {
 
   private final Environment env;
+  private final TicketValidatorService ticketValidatorService;
 
   public ShurjoPayAuthResponse login() {
     try {
@@ -61,10 +63,8 @@ public class ShurjoPaymentService {
       request.setAuthToken(authResponse.getToken());
       request.setReturnUrl(env.getProperty("app.shurjopay.return-url"));
       request.setCancelUrl(env.getProperty("app.shurjopay.cancel-url"));
-      request.setStoreId(Integer.valueOf(authResponse.getStoreId()));
-      //todo: need to update
-//      request.setAmount(ticket.getPrice());
-      request.setAmount(2);
+      request.setStoreId(Integer.parseInt(authResponse.getStoreId()));
+      request.setAmount(ticketValidatorService.validateAndReturnTicketAmount(patientRegInfoDto));
       request.setCustomerOrderId(ticket.getTicketNcId());
       request.setCurrency("BDT");
       request.setCustomerName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
@@ -79,8 +79,6 @@ public class ShurjoPaymentService {
       HttpEntity<ShurjoPayPaymentRequest> requestEntity = new HttpEntity<>(request, this.getTokenWithHeader(authResponse));
       ResponseEntity<String> responseEntity = new RestTemplate().
           postForEntity(authResponse.getExecuteUrl(), requestEntity, String.class);
-
-      System.out.println(responseEntity);
 
       return new ObjectMapper().readValue(responseEntity.getBody(), ShurjoPayPaymentResponse.class);
     } catch (Exception e) {
