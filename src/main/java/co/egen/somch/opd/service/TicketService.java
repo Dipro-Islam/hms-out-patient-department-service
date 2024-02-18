@@ -211,6 +211,7 @@ public class TicketService {
     if (verifiedPayment.getSpStatusCode().equals("1000")) {
       ticket.setPaidFlag(Boolean.TRUE);
       ticket.setOnlineTransactionStatus(TransactionStatus.SUCCESS);
+      ticket.setPrice(verifiedPayment.getAmount());
       this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto, PaymentTypeEnum.PAYMENT_GATEWAY);
     } else {
       ticket.setOnlineTransactionStatus(TransactionStatus.FAILED);
@@ -292,6 +293,9 @@ public class TicketService {
       isFree = true;
     } else {
       throw new UserInformException("unknown invoice source");
+    }
+    if (!ticket.getPrice().equals(ticketPrice)) {
+      throw new UserInformException("Ticket price and payment amount are not same!!!");
     }
     invoiceDto.setPaymentTypeEnumKey(paymentType);
     invoiceDto.setInvoiceCreationSource(invoiceCreationSource);
