@@ -627,6 +627,7 @@ public class TicketService {
   }
 
   public byte[] generateEmergencyTicketCollectionSummaryReport(TicketSearchDto searchDto) throws JRException {
+    searchDto.setPaidFlag(Boolean.TRUE);
     List<Ticket> ticketList = ticketQueryService.getTicketList(searchDto);
     Map<LocalDate, List<Ticket>> groupByTicketDateMap = TicketTransform.groupByTicketDate(ticketList);
     Map<String, EmployeeDto> employeeDtoMap = employeeInfoService.getEmployeeDtoMap(
