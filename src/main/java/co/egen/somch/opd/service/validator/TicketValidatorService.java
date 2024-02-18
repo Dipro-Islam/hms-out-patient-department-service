@@ -24,15 +24,15 @@ public class TicketValidatorService {
   public Ticket ifFoundByIdReturnElseThrow(String id) {
     Objects.requireNonNull(id);
     return ticketRepository.findById(id)
-        .orElseThrow(() -> new UserInformException(String
-            .format("Ticket not found with id [%s] !!!", id)));
+            .orElseThrow(() -> new UserInformException(String
+                    .format("Ticket not found with id [%s] !!!", id)));
   }
 
   public void ifTicketNotPaidThrow(Ticket ticket) {
     Objects.requireNonNull(ticket);
-    if(!ticket.getPaidFlag()) {
+    if (!ticket.getPaidFlag()) {
       throw new UserInformException(String
-          .format("Ticket [%s] not paid.", ticket.getTicketNcId()));
+              .format("Ticket [%s] not paid.", ticket.getTicketNcId()));
     }
   }
 
@@ -46,11 +46,11 @@ public class TicketValidatorService {
     if (patientRegInfoDto.getPatientRegInfoBasicDto().getPrivilegedPatientApproved()) {
       return feeSetupDtoList.stream()
               .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_PRIVILEGE_TICKET_FEE))
-              .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElse(0.0);
+              .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
     } else {
       return feeSetupDtoList.stream()
               .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_GENERAL_TICKET_FEE))
-              .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElse(0.0);
+              .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
     }
   }
 }
