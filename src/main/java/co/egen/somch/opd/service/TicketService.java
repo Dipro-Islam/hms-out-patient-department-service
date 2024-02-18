@@ -259,36 +259,28 @@ public class TicketService {
     boolean isFree = false;
     if (ticket.getTicketType().equals(TicketType.OPD_GENERAL)) {
       obj = feeSetupDtoList.stream()
-              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_GENERAL_TICKET_FEE)).findFirst().orElse(null);
-      Double amount = feeSetupDtoList.stream()
-              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_GENERAL_TICKET_FEE))
-              .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElse(0.0);
-      ticketPrice = BigDecimal.valueOf(amount);
+              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_GENERAL_TICKET_FEE)).findFirst()
+              .orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
+      ticketPrice = BigDecimal.valueOf(obj.getAmount());
       invoiceCreationSource = InvoiceCreationSource.TICKET_OPD_GENERAL;
     } else if (ticket.getTicketType().equals(TicketType.OPD_FREE)) {
       obj = feeSetupDtoList.stream()
-              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_PRIVILEGE_TICKET_FEE)).findFirst().orElse(null);
-      Double amount = feeSetupDtoList.stream()
-              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_PRIVILEGE_TICKET_FEE))
-              .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElse(0.0);
-      ticketPrice = BigDecimal.valueOf(amount);
+              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_PRIVILEGE_TICKET_FEE)).findFirst()
+              .orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
+      ticketPrice = BigDecimal.valueOf(obj.getAmount());
       invoiceCreationSource = InvoiceCreationSource.TICKET_OPD_PRIVILEGE;
       isFree = true;
     } else if (ticket.getTicketType().equals(TicketType.EMERGENCY_GENERAL)) {
       obj = feeSetupDtoList.stream()
-              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_EMERGENCY_GENERAL_TICKET_FEE)).findFirst().orElse(null);
-      Double amount = feeSetupDtoList.stream()
               .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_EMERGENCY_GENERAL_TICKET_FEE))
-              .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElse(0.0);
-      ticketPrice = BigDecimal.valueOf(amount);
+              .findFirst().orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
+      ticketPrice = BigDecimal.valueOf(obj.getAmount());
       invoiceCreationSource = InvoiceCreationSource.TICKET_EMERGENCY_GENERAL;
     } else if (ticket.getTicketType().equals(TicketType.EMERGENCY_FREE)) {
       obj = feeSetupDtoList.stream()
-              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_EMERGENCY_PRIVILEGE_TICKET_FEE)).findFirst().orElse(null);
-      Double amount = feeSetupDtoList.stream()
               .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_EMERGENCY_PRIVILEGE_TICKET_FEE))
-              .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElse(0.0);
-      ticketPrice = BigDecimal.valueOf(amount);
+              .findFirst().orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
+      ticketPrice = BigDecimal.valueOf(obj.getAmount());
       invoiceCreationSource = InvoiceCreationSource.TICKET_EMERGENCY_PRIVILEGE;
       isFree = true;
     } else {
