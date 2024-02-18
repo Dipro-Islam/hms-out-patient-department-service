@@ -46,11 +46,13 @@ public class TicketValidatorService {
     if (patientRegInfoDto.getPatientRegInfoBasicDto().getPrivilegedPatientApproved()) {
       return feeSetupDtoList.stream()
               .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_PRIVILEGE_TICKET_FEE))
-              .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
-    } else {
-      return feeSetupDtoList.stream()
-              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_GENERAL_TICKET_FEE))
-              .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
+              .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst()
+              .orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
     }
+    return feeSetupDtoList.stream()
+            .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_GENERAL_TICKET_FEE))
+            .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst()
+            .orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
+
   }
 }
