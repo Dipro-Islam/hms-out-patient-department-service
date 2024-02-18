@@ -188,6 +188,7 @@ public class AppointmentReportService {
 
   public byte[] generateTicketDetailReport(TicketSearchDto searchDto) throws Exception {
 
+    searchDto.setPaidFlag(Boolean.TRUE);
     List<Ticket> ticketList = ticketQueryService.getTicketList(searchDto);
 
     List<String> employeeByIdList = TicketTransform.getEmployeeIdList(ticketList);
@@ -336,6 +337,7 @@ public class AppointmentReportService {
 
   public byte[] printEmergencyTicketCollectionDetailReport(TicketSearchDto searchDto) throws JRException {
 
+    searchDto.setPaidFlag(Boolean.TRUE);
     List<Ticket> ticketList = ticketQueryService.getTicketList(searchDto);
 
     List<String> employeeByIdList = TicketTransform.getEmployeeIdList(ticketList);
