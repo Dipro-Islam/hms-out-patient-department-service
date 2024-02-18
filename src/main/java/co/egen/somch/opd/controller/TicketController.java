@@ -51,6 +51,10 @@ public class TicketController extends BadRequestHandler {
 
   @PostMapping("/save/by-patient")
   public ResponseEntity<ApiResponse<ShurjoPayPaymentResponse>> saveTicketByPatient(@Valid @RequestBody TicketDto ticketDto) {
+    // emergency fix
+    if(true){
+      throw new UserInformException("Online ticket option is not available now");
+    }
     return responseFactory.saveResponse("Data Saved Successfully.",
       ticketService.saveTicketByPatient(ticketDto));
   }
@@ -58,12 +62,20 @@ public class TicketController extends BadRequestHandler {
   @PutMapping("/on-pay/by-patient")
   public ResponseEntity<ApiResponse<ShurjoPaymentVerifyResponse>> paymentVerify(
     @Valid @RequestBody ShurjoPaymentVerifyRequest paymentVerifyDto) {
+    // emergency fix
+    if(true){
+      throw new UserInformException("Online ticket option is not available now");
+    }
     return responseFactory.getResponse(ticketService.onlinePayTicketByPatient(paymentVerifyDto));
   }
 
   @PutMapping("/on-retry/by-patient")
   public ResponseEntity<ApiResponse<ShurjoPaymentRetryResponse>> paymentRetry(
     @Valid @RequestBody ShurjoPaymentVerifyRequest paymentVerifyDto) {
+    // emergency fix
+    if(true){
+      throw new UserInformException("Online ticket option is not available now");
+    }
     return responseFactory.getResponse(ticketService.paymentRetryByPatient(paymentVerifyDto));
   }
 
