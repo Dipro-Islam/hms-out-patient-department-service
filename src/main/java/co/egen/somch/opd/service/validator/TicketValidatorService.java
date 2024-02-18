@@ -1,11 +1,17 @@
 package co.egen.somch.opd.service.validator;
 
+import co.egen.somch.common.dto.billing_service.FeeSetupDto;
+import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
+import co.egen.somch.common.enums.billing_service.FeeType;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.entity.Ticket;
+import co.egen.somch.opd.proxy.billing_service.dto.FeeSetupSearchDto;
+import co.egen.somch.opd.proxy.billing_service.support.BillingSupport;
 import co.egen.somch.opd.repository.TicketRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Objects;
 
 @Service
@@ -13,6 +19,7 @@ import java.util.Objects;
 public class TicketValidatorService {
 
   private final TicketRepository ticketRepository;
+  private final BillingSupport billingSupport;
 
   public Ticket ifFoundByIdReturnElseThrow(String id) {
     Objects.requireNonNull(id);
@@ -29,4 +36,21 @@ public class TicketValidatorService {
     }
   }
 
+  public Double getValidTicketAmount(PatientRegInfoDto patientRegInfoDto) {
+    List<FeeSetupDto> feeSetupDtoList = billingSupport.getFeeAmount(FeeSetupSearchDto.builder()
+            .feeTypeKeyList(List.of(FeeType.OPD_GENERAL_TICKET_FEE,
+                    FeeType.OPD_PRIVILEGE_TICKET_FEE,
+                    FeeType.OPD_EMERGENCY_GENERAL_TICKET_FEE,
+                    FeeType.OPD_EMERGENCY_PRIVILEGE_TICKET_FEE))
+            .build());
+    if (patientRegInfoDto.getPatientRegInfoBasicDto().getPrivilegedPatientApproved()) {
+      return feeSetupDtoList.stream()
+              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_PRIVILEGE_TICKET_FEE))
+              .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElse(0.0);
+    } else {
+      return feeSetupDtoList.stream()
+              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_GENERAL_TICKET_FEE))
+              .map(feeSetupDto -> feeSetupDto.getAmount()).findFirst().orElse(0.0);
+    }
+  }
 }
