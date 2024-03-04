@@ -24,43 +24,45 @@ import static co.egen.somch.opd.service.transform.PrescriptionTemplateTherapyTra
 @Service
 @AllArgsConstructor
 public class PrescriptionTemplateTherapyService {
-    private final PrescriptionTemplateTherapyRepository prescriptionTemplateTherapyRepository;
-    private final EntityManager entityManager;
 
-    public void savePrescriptionTemplateTherapy(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateTherapyDto> prescriptionTemplateTherapyDtoList) {
-        if (!CollectionUtils.isEmpty(prescriptionTemplateTherapyDtoList)) {
-            List<PrescriptionTemplateTherapy> prescriptionTemplateTherapyList =
-                    toPrescriptionTemplateTherapyList(prescriptionTemplate, prescriptionTemplateTherapyDtoList);
-            var prescriptionTemplateTherapyList1 =
-                    prescriptionTemplateTherapyList.stream().filter(e -> Objects.equals(e.getEnabled(), true)).collect(Collectors.toList());
-            prescriptionTemplateTherapyRepository.saveAll(prescriptionTemplateTherapyList1);
-        }
+  private final PrescriptionTemplateTherapyRepository prescriptionTemplateTherapyRepository;
+  private final EntityManager entityManager;
+
+  @org.springframework.transaction.annotation.Transactional
+  public void savePrescriptionTemplateTherapy(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateTherapyDto> prescriptionTemplateTherapyDtoList) {
+    if (!CollectionUtils.isEmpty(prescriptionTemplateTherapyDtoList)) {
+      List<PrescriptionTemplateTherapy> prescriptionTemplateTherapyList =
+        toPrescriptionTemplateTherapyList(prescriptionTemplate, prescriptionTemplateTherapyDtoList);
+      var prescriptionTemplateTherapyList1 =
+        prescriptionTemplateTherapyList.stream().filter(e -> Objects.equals(e.getEnabled(), true)).collect(Collectors.toList());
+      prescriptionTemplateTherapyRepository.saveAll(prescriptionTemplateTherapyList1);
     }
+  }
 
-    public List<PrescriptionTemplateTherapyDto> prescriptionTemplateTherapyDtoListByPrescriptionTemplateId(String prescriptionTemplateId) {
-        List<PrescriptionTemplateTherapy> prescriptionTemplateTherapyList = getPrescriptionTemplateTherapyList(prescriptionTemplateId);
-
-        if (!CollectionUtils.isEmpty(prescriptionTemplateTherapyList)) {
-            return toPrescriptionTemplateTherapyDtoList(prescriptionTemplateTherapyList);
-        }
-        return Collections.EMPTY_LIST;
+  public List<PrescriptionTemplateTherapyDto> prescriptionTemplateTherapyDtoListByPrescriptionTemplateId(String prescriptionTemplateId) {
+    List<PrescriptionTemplateTherapy> prescriptionTemplateTherapyList = getPrescriptionTemplateTherapyList(prescriptionTemplateId);
+    if (!CollectionUtils.isEmpty(prescriptionTemplateTherapyList)) {
+      return toPrescriptionTemplateTherapyDtoList(prescriptionTemplateTherapyList);
     }
+    return Collections.EMPTY_LIST;
+  }
 
-    public void updatePrescriptionTemplateTherapy(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateTherapyDto> requestedPrescriptionTemplateTherapyDtoList) {
-        if (Objects.nonNull(prescriptionTemplate) && !CollectionUtils.isEmpty(requestedPrescriptionTemplateTherapyDtoList)) {
-            List<PrescriptionTemplateTherapy> requestedPrescriptionTemplateTherapyList = requestedPrescriptionTemplateTherapyDtoList.stream()
-                    .map(prescriptionTemplateTherapyDto -> toPrescriptionTemplateTherapy(prescriptionTemplate, prescriptionTemplateTherapyDto))
-                    .collect(Collectors.toList());
-            prescriptionTemplateTherapyRepository.saveAll(requestedPrescriptionTemplateTherapyList);
-        }
+  @org.springframework.transaction.annotation.Transactional
+  public void updatePrescriptionTemplateTherapy(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateTherapyDto> requestedPrescriptionTemplateTherapyDtoList) {
+    if (Objects.nonNull(prescriptionTemplate) && !CollectionUtils.isEmpty(requestedPrescriptionTemplateTherapyDtoList)) {
+      List<PrescriptionTemplateTherapy> requestedPrescriptionTemplateTherapyList = requestedPrescriptionTemplateTherapyDtoList.stream()
+        .map(prescriptionTemplateTherapyDto -> toPrescriptionTemplateTherapy(prescriptionTemplate, prescriptionTemplateTherapyDto))
+        .collect(Collectors.toList());
+      prescriptionTemplateTherapyRepository.saveAll(requestedPrescriptionTemplateTherapyList);
     }
+  }
 
-    private List<PrescriptionTemplateTherapy> getPrescriptionTemplateTherapyList(String prescriptionTemplateId) {
-        final QPrescriptionTemplateTherapy ppro = QPrescriptionTemplateTherapy.prescriptionTemplateTherapy;
-        final JPAQuery<PrescriptionTemplateTherapy> procedureQuery = new JPAQuery<>(entityManager);
-        return procedureQuery.from(ppro)
-                .where(ppro.enabled.eq(true)
-                        .and(ppro.prescriptionTemplateId.eq(prescriptionTemplateId)))
-                .fetch();
-    }
+  private List<PrescriptionTemplateTherapy> getPrescriptionTemplateTherapyList(String prescriptionTemplateId) {
+    final QPrescriptionTemplateTherapy ppro = QPrescriptionTemplateTherapy.prescriptionTemplateTherapy;
+    final JPAQuery<PrescriptionTemplateTherapy> procedureQuery = new JPAQuery<>(entityManager);
+    return procedureQuery.from(ppro)
+      .where(ppro.enabled.eq(true)
+        .and(ppro.prescriptionTemplateId.eq(prescriptionTemplateId)))
+      .fetch();
+  }
 }

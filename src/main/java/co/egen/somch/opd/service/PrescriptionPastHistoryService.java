@@ -4,6 +4,8 @@ import co.egen.somch.common.dto.opd_service.PrescriptionPastHistoryDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.controller.request_dto.PrescriptionPastHistorySearchDto;
 import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.entity.QPrescription;
+import co.egen.somch.opd.entity.QPrescriptionPastHistory;
 import co.egen.somch.opd.repository.PrescriptionPastHistoryRepository;
 import co.egen.somch.opd.service.enums.PrescriptionPastHistorySortKey;
 import com.querydsl.core.types.Predicate;
@@ -32,9 +34,11 @@ import static co.egen.somch.opd.service.transform.PrescriptionPastHistoryTransfo
 @Service
 @AllArgsConstructor
 public class PrescriptionPastHistoryService {
+
   private final PrescriptionPastHistoryRepository prescriptionPastHistoryRepository;
   private final EntityManager entityManager;
 
+  @org.springframework.transaction.annotation.Transactional
   public List<PrescriptionPastHistory> savePrescriptionPastHistory(List<PrescriptionPastHistory> prescriptionPastHistoryList) {
     prescriptionPastHistoryList.forEach(e -> {
       if (Objects.isNull(e.getPrescription()) || Objects.isNull(e.getPrescription().getId())) {
@@ -55,7 +59,6 @@ public class PrescriptionPastHistoryService {
       .where(phis.enabled.eq(true)
         .and(phis.prescriptionId.eq(prescriptionId)))
       .fetch();
-
     if (!CollectionUtils.isEmpty(prescriptionPastHistoryList)) {
       return mapPrescriptionPastHistoryDtoList(prescriptionPastHistoryList);
     }
@@ -64,7 +67,6 @@ public class PrescriptionPastHistoryService {
 
   public Page<PrescriptionPastHistoryDto> searchPrescriptionPastHistoryList(PrescriptionPastHistorySearchDto searchDto) {
     Predicate predicate = getPrescriptionPastHistoryPredicate(searchDto);
-
     final QPrescriptionPastHistory pad = QPrescriptionPastHistory.prescriptionPastHistory;
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionPastHistory> query = new JPAQuery<>(entityManager);
@@ -72,18 +74,15 @@ public class PrescriptionPastHistoryService {
       .leftJoin(pad.prescription, p)
       .where(predicate)
       .fetch();
-
     List<PrescriptionPastHistoryDto> resultList = prescriptionPastHistoryList.stream()
       .map(prescriptionPastHistory -> mapPrescriptionPastHistoryDto(prescriptionPastHistory))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList);
   }
 
   public Page<PrescriptionPastHistoryDto> searchPrescriptionPastHistoryPage(PrescriptionPastHistorySearchDto searchDto) {
     Predicate predicate = getPrescriptionPastHistoryPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PrescriptionPastHistorySortKey.sortKeyMap);
-
     final QPrescriptionPastHistory pad = QPrescriptionPastHistory.prescriptionPastHistory;
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionPastHistory> query = new JPAQuery<>(entityManager);
@@ -94,14 +93,13 @@ public class PrescriptionPastHistoryService {
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();
-
     List<PrescriptionPastHistoryDto> resultList = prescriptionPastHistoryList.stream()
       .map(prescriptionPastHistory -> mapPrescriptionPastHistoryDto(prescriptionPastHistory))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void updatePrescriptionPastHistoryByPrescriptionId(Prescription prescription, List<PrescriptionPastHistoryDto> requestedPrescriptionPastHistoryDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionPastHistoryDtoList)) {
       List<PrescriptionPastHistory> requestedPrescriptionPastHistoryList = requestedPrescriptionPastHistoryDtoList.stream()

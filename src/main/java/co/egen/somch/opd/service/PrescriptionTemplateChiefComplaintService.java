@@ -24,43 +24,45 @@ import static co.egen.somch.opd.service.transform.PrescriptionTemplateDiagnosisT
 @Service
 @AllArgsConstructor
 public class PrescriptionTemplateChiefComplaintService {
-    private final PrescriptionTemplateChiefComplaintRepository prescriptionTemplateChiefComplaintRepository;
-    private final EntityManager entityManager;
 
-    public void savePrescriptionTemplateChiefComplaint(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateChiefComplaintDto> prescriptionTemplateChiefComplaintDtoList) {
-        if (!CollectionUtils.isEmpty(prescriptionTemplateChiefComplaintDtoList)) {
-            List<PrescriptionTemplateChiefComplaint> prescriptionTemplateChiefComplaintList =
-                    mapPrescriptionTemplateChiefComplaintList(prescriptionTemplate, prescriptionTemplateChiefComplaintDtoList);
-            var prescriptionTemplateChiefComplaintList2 =
-                    prescriptionTemplateChiefComplaintList.stream().filter(e -> Objects.equals(e.getEnabled(), true)).collect(Collectors.toList());
-            prescriptionTemplateChiefComplaintRepository.saveAll(prescriptionTemplateChiefComplaintList2);
-        }
+  private final PrescriptionTemplateChiefComplaintRepository prescriptionTemplateChiefComplaintRepository;
+  private final EntityManager entityManager;
+
+  @org.springframework.transaction.annotation.Transactional
+  public void savePrescriptionTemplateChiefComplaint(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateChiefComplaintDto> prescriptionTemplateChiefComplaintDtoList) {
+    if (!CollectionUtils.isEmpty(prescriptionTemplateChiefComplaintDtoList)) {
+      List<PrescriptionTemplateChiefComplaint> prescriptionTemplateChiefComplaintList =
+        mapPrescriptionTemplateChiefComplaintList(prescriptionTemplate, prescriptionTemplateChiefComplaintDtoList);
+      var prescriptionTemplateChiefComplaintList2 =
+        prescriptionTemplateChiefComplaintList.stream().filter(e -> Objects.equals(e.getEnabled(), true)).collect(Collectors.toList());
+      prescriptionTemplateChiefComplaintRepository.saveAll(prescriptionTemplateChiefComplaintList2);
     }
+  }
 
-    public List<PrescriptionTemplateChiefComplaintDto> prescriptionTemplateChiefComplaintDtoListByPrescriptionId(String prescriptionTemplateId) {
-        List<PrescriptionTemplateChiefComplaint> prescriptionTemplateChiefComplaintList = getPrescriptionTemplateChiefComplaintList(prescriptionTemplateId);
-
-        if (!CollectionUtils.isEmpty(prescriptionTemplateChiefComplaintList)) {
-            return mapPrescriptionTemplateChiefComplaintDtoList(prescriptionTemplateChiefComplaintList);
-        }
-        return Collections.EMPTY_LIST;
+  public List<PrescriptionTemplateChiefComplaintDto> prescriptionTemplateChiefComplaintDtoListByPrescriptionId(String prescriptionTemplateId) {
+    List<PrescriptionTemplateChiefComplaint> prescriptionTemplateChiefComplaintList = getPrescriptionTemplateChiefComplaintList(prescriptionTemplateId);
+    if (!CollectionUtils.isEmpty(prescriptionTemplateChiefComplaintList)) {
+      return mapPrescriptionTemplateChiefComplaintDtoList(prescriptionTemplateChiefComplaintList);
     }
+    return Collections.EMPTY_LIST;
+  }
 
-    public void updatePrescriptionTemplateChiefComplaint(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateChiefComplaintDto> requestedPrescriptionTemplateChiefComplaintDtoList) {
-        if (Objects.nonNull(prescriptionTemplate) && !CollectionUtils.isEmpty(requestedPrescriptionTemplateChiefComplaintDtoList)) {
-            List<PrescriptionTemplateChiefComplaint> requestedPrescriptionTemplateChiefComplaintList = requestedPrescriptionTemplateChiefComplaintDtoList.stream()
-                    .map(prescriptionTemplateChiefComplaintDto -> mapPrescriptionTemplateChiefComplaint(prescriptionTemplate, prescriptionTemplateChiefComplaintDto))
-                    .collect(Collectors.toList());
-            prescriptionTemplateChiefComplaintRepository.saveAll(requestedPrescriptionTemplateChiefComplaintList);
-        }
+  @org.springframework.transaction.annotation.Transactional
+  public void updatePrescriptionTemplateChiefComplaint(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateChiefComplaintDto> requestedPrescriptionTemplateChiefComplaintDtoList) {
+    if (Objects.nonNull(prescriptionTemplate) && !CollectionUtils.isEmpty(requestedPrescriptionTemplateChiefComplaintDtoList)) {
+      List<PrescriptionTemplateChiefComplaint> requestedPrescriptionTemplateChiefComplaintList = requestedPrescriptionTemplateChiefComplaintDtoList.stream()
+        .map(prescriptionTemplateChiefComplaintDto -> mapPrescriptionTemplateChiefComplaint(prescriptionTemplate, prescriptionTemplateChiefComplaintDto))
+        .collect(Collectors.toList());
+      prescriptionTemplateChiefComplaintRepository.saveAll(requestedPrescriptionTemplateChiefComplaintList);
     }
+  }
 
-    private List<PrescriptionTemplateChiefComplaint> getPrescriptionTemplateChiefComplaintList(String prescriptionTemplateId) {
-        final QPrescriptionTemplateChiefComplaint pcom = QPrescriptionTemplateChiefComplaint.prescriptionTemplateChiefComplaint;
-        final JPAQuery<PrescriptionTemplateChiefComplaint> complaintQuery = new JPAQuery<>(entityManager);
-        return complaintQuery.from(pcom)
-                .where(pcom.enabled.eq(true)
-                        .and(pcom.prescriptionTemplateId.eq(prescriptionTemplateId)))
-                .fetch();
-    }
+  public List<PrescriptionTemplateChiefComplaint> getPrescriptionTemplateChiefComplaintList(String prescriptionTemplateId) {
+    final QPrescriptionTemplateChiefComplaint pcom = QPrescriptionTemplateChiefComplaint.prescriptionTemplateChiefComplaint;
+    final JPAQuery<PrescriptionTemplateChiefComplaint> complaintQuery = new JPAQuery<>(entityManager);
+    return complaintQuery.from(pcom)
+      .where(pcom.enabled.eq(true)
+        .and(pcom.prescriptionTemplateId.eq(prescriptionTemplateId)))
+      .fetch();
+  }
 }

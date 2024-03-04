@@ -42,10 +42,10 @@ public class ShurjoPaymentService {
       HttpEntity<ShurjoPayAuthRequest> requestEntity = new HttpEntity<>(request, headers);
 
       ResponseEntity<String> responseEntity = new RestTemplate().
-          postForEntity(resourceUrl, requestEntity, String.class);
+        postForEntity(resourceUrl, requestEntity, String.class);
 
-      return  new ObjectMapper()
-          .readValue(responseEntity.getBody(),ShurjoPayAuthResponse.class);
+      return new ObjectMapper()
+        .readValue(responseEntity.getBody(), ShurjoPayAuthResponse.class);
     } catch (Exception e) {
       e.printStackTrace();
       throw new UserInformException("Payment cannot process !!!");
@@ -70,21 +70,21 @@ public class ShurjoPaymentService {
       request.setCustomerName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
       request.setCustomerPhone(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber());
       request.setCustomerAddress(StringUtils.isNotEmpty(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddress())
-          ? patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddress(): "No Address Found");
+        ? patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddress() : "No Address Found");
       request.setCustomerCity(StringUtils.isNotEmpty(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDivision())
-          ? patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDivision(): "No City Found");
+        ? patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDivision() : "No City Found");
       request.setCustomerPostCode("1212");
-      request.setCustomerEmail(StringUtils.isNotEmpty(patientRegInfoDto.getPatientRegInfoContactDto().getEmail()) ? patientRegInfoDto.getPatientRegInfoContactDto().getEmail(): "notfoundemail@gmail.com");
+      request.setCustomerEmail(StringUtils.isNotEmpty(patientRegInfoDto.getPatientRegInfoContactDto().getEmail()) ? patientRegInfoDto.getPatientRegInfoContactDto().getEmail() : "notfoundemail@gmail.com");
       request.setClientIp("102.101.11.22");
       HttpEntity<ShurjoPayPaymentRequest> requestEntity = new HttpEntity<>(request, this.getTokenWithHeader(authResponse));
       ResponseEntity<String> responseEntity = new RestTemplate().
-          postForEntity(authResponse.getExecuteUrl(), requestEntity, String.class);
+        postForEntity(authResponse.getExecuteUrl(), requestEntity, String.class);
 
       return new ObjectMapper().readValue(responseEntity.getBody(), ShurjoPayPaymentResponse.class);
     } catch (Exception e) {
       e.printStackTrace();
       throw new UserInformException(String
-          .format("Cannot make payment request for Ticket [%s]", ticket.getTicketNcId()));
+        .format("Cannot make payment request for Ticket [%s]", ticket.getTicketNcId()));
     }
 
   }
@@ -98,7 +98,7 @@ public class ShurjoPaymentService {
       HttpEntity<ShurjoPaymentVerifyRequest> requestEntity = new HttpEntity<>(verifyRequest, this.getTokenWithHeader(authResponse));
 
       ResponseEntity<String> responseEntity = new RestTemplate().
-          postForEntity(resourceUrl, requestEntity, String.class);
+        postForEntity(resourceUrl, requestEntity, String.class);
 
       System.out.println(responseEntity);
 
@@ -108,7 +108,7 @@ public class ShurjoPaymentService {
     } catch (Exception e) {
       e.printStackTrace();
       throw new UserInformException(String
-          .format("Cannot verify payment request for transaction ID [%s] !!!", verifyRequest.getOrder_id()));
+        .format("Cannot verify payment request for transaction ID [%s] !!!", verifyRequest.getOrder_id()));
     }
 
   }

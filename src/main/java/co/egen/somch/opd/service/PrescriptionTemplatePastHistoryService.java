@@ -23,43 +23,45 @@ import static co.egen.somch.opd.service.transform.PrescriptionTemplatePastHistor
 @Service
 @AllArgsConstructor
 public class PrescriptionTemplatePastHistoryService {
+
   private final PrescriptionTemplatePastHistoryRepository prescriptionTemplatePastHistoryRepository;
   private final EntityManager entityManager;
 
-  public void savePrescriptionTemplatePastHistory(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplatePastHistoryDto> prescriptionTemplatePastHistoryDtoList){
+  @org.springframework.transaction.annotation.Transactional
+  public void savePrescriptionTemplatePastHistory(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplatePastHistoryDto> prescriptionTemplatePastHistoryDtoList) {
     if (!CollectionUtils.isEmpty(prescriptionTemplatePastHistoryDtoList)) {
-        List<PrescriptionTemplatePastHistory> prescriptionTemplatePastHistoryList =
-                mapPrescriptionTemplatePastHistoryList(prescriptionTemplate, prescriptionTemplatePastHistoryDtoList);
-        var prescriptionTemplateChiefComplaintList2 =
-                prescriptionTemplatePastHistoryList.stream().filter(e -> Objects.equals(e.getEnabled(), true)).collect(Collectors.toList());
-       prescriptionTemplatePastHistoryRepository.saveAll(prescriptionTemplateChiefComplaintList2);
+      List<PrescriptionTemplatePastHistory> prescriptionTemplatePastHistoryList =
+        mapPrescriptionTemplatePastHistoryList(prescriptionTemplate, prescriptionTemplatePastHistoryDtoList);
+      var prescriptionTemplateChiefComplaintList2 =
+        prescriptionTemplatePastHistoryList.stream().filter(e -> Objects.equals(e.getEnabled(), true)).collect(Collectors.toList());
+      prescriptionTemplatePastHistoryRepository.saveAll(prescriptionTemplateChiefComplaintList2);
     }
   }
 
   public List<PrescriptionTemplatePastHistoryDto> prescriptionTemplatePastHistoryDtoListByPrescriptionTemplateId(String prescriptionTemplateId) {
     List<PrescriptionTemplatePastHistory> prescriptionPastHistoryList = getPrescriptionTemplatePastHistoryList(prescriptionTemplateId);
-
     if (!CollectionUtils.isEmpty(prescriptionPastHistoryList)) {
       return mapPrescriptionTemplatePastHistoryDtoList(prescriptionPastHistoryList);
     }
     return Collections.EMPTY_LIST;
   }
 
-  public void updatePrescriptionTemplatePastHistory(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplatePastHistoryDto> requestedPrescriptionTemplatePastHistoryDtoList){
+  @org.springframework.transaction.annotation.Transactional
+  public void updatePrescriptionTemplatePastHistory(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplatePastHistoryDto> requestedPrescriptionTemplatePastHistoryDtoList) {
     if (Objects.nonNull(prescriptionTemplate) && !CollectionUtils.isEmpty(requestedPrescriptionTemplatePastHistoryDtoList)) {
       List<PrescriptionTemplatePastHistory> requestedPrescriptionTemplatePastHistoryList = requestedPrescriptionTemplatePastHistoryDtoList.stream()
-              .map(prescriptionTemplatePastHistoryDto -> mapPrescriptionTemplatePastHistory(prescriptionTemplate, prescriptionTemplatePastHistoryDto))
-              .collect(Collectors.toList());
+        .map(prescriptionTemplatePastHistoryDto -> mapPrescriptionTemplatePastHistory(prescriptionTemplate, prescriptionTemplatePastHistoryDto))
+        .collect(Collectors.toList());
       prescriptionTemplatePastHistoryRepository.saveAll(requestedPrescriptionTemplatePastHistoryList);
     }
   }
 
-  private List<PrescriptionTemplatePastHistory> getPrescriptionTemplatePastHistoryList(String prescriptionTemplateId) {
+  public List<PrescriptionTemplatePastHistory> getPrescriptionTemplatePastHistoryList(String prescriptionTemplateId) {
     final QPrescriptionTemplatePastHistory phis = QPrescriptionTemplatePastHistory.prescriptionTemplatePastHistory;
     final JPAQuery<PrescriptionTemplatePastHistory> pastHistoryQuery = new JPAQuery<>(entityManager);
     return pastHistoryQuery.from(phis)
-        .where(phis.enabled.eq(true)
-            .and(phis.prescriptionTemplateId.eq(prescriptionTemplateId)))
-        .fetch();
+      .where(phis.enabled.eq(true)
+        .and(phis.prescriptionTemplateId.eq(prescriptionTemplateId)))
+      .fetch();
   }
 }

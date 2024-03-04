@@ -11,6 +11,24 @@ import co.egen.somch.common.utill.TransformUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTherapySearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionWithTreatmentSearchDto;
 import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.entity.QPrescription;
+import co.egen.somch.opd.entity.QPrescriptionAdvice;
+import co.egen.somch.opd.entity.QPrescriptionAllergy;
+import co.egen.somch.opd.entity.QPrescriptionChiefComplaint;
+import co.egen.somch.opd.entity.QPrescriptionChronicDisease;
+import co.egen.somch.opd.entity.QPrescriptionDentalFinding;
+import co.egen.somch.opd.entity.QPrescriptionDentalFindingDetail;
+import co.egen.somch.opd.entity.QPrescriptionDentalTreatmentPlan;
+import co.egen.somch.opd.entity.QPrescriptionDiagnosis;
+import co.egen.somch.opd.entity.QPrescriptionEye;
+import co.egen.somch.opd.entity.QPrescriptionFileUpload;
+import co.egen.somch.opd.entity.QPrescriptionInvestigation;
+import co.egen.somch.opd.entity.QPrescriptionMedicalHistory;
+import co.egen.somch.opd.entity.QPrescriptionPastHistory;
+import co.egen.somch.opd.entity.QPrescriptionProcedure;
+import co.egen.somch.opd.entity.QPrescriptionTherapy;
+import co.egen.somch.opd.entity.QPrescriptionTreatment;
+import co.egen.somch.opd.entity.QPrescriptionVital;
 import co.egen.somch.opd.proxy.clinical_service.support.ClinicalSupport;
 import co.egen.somch.opd.proxy.pharmacy_service.support.PharmacySupport;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
@@ -77,12 +95,8 @@ public class PrescriptionServiceForContinuePrescription {
   private final PrescriptionEyeRepository prescriptionEyeRepository;
   private final CurrentEmployeeProvider currentEmployeeProvider;
 
-
-  private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
-
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public PrescriptionDto continuePrescription(String previousPrescriptionId) {
-
     final QPrescription qPrescription = QPrescription.prescription;
     final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
     var prescriptionFromDb = query.from(qPrescription)
@@ -91,14 +105,12 @@ public class PrescriptionServiceForContinuePrescription {
     if (Objects.isNull(prescriptionFromDb)) {
       throw new UserInformException("Prescription not found!");
     }
-
     Prescription prescriptionForSave = copyProp(prescriptionFromDb, Prescription.class);
     prescriptionForSave.setId(null);
     prescriptionForSave.setPrescriptionNcId(generateNcId("P"));
     prescriptionForSave.setPrescriptionDate(LocalDateTime.now());
     prescriptionForSave.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
     prescriptionForSave.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
-
     prescriptionForSave.setPrescriptionVitalList(List.of());
     prescriptionForSave.setPrescriptionChiefComplaintList(List.of());
     prescriptionForSave.setPrescriptionChronicDiseaseList(List.of());
@@ -115,15 +127,13 @@ public class PrescriptionServiceForContinuePrescription {
     prescriptionForSave.setPrescriptionFileUpload(List.of());
     prescriptionForSave.setPrescriptionTherapyList(List.of());
     prescriptionForSave.setPrescriptionMedicalHistoryList(List.of());
-
     Prescription prescriptionSaved = prescriptionRepository.save(prescriptionForSave);
     saveComposition(prescriptionSaved, previousPrescriptionId);
     return copyProp(prescriptionSaved, PrescriptionDto.class);
   }
 
-
-  private void saveComposition(Prescription prescriptionSaved, String previousPrescriptionId) {
-
+  @org.springframework.transaction.annotation.Transactional
+  public void saveComposition(Prescription prescriptionSaved, String previousPrescriptionId) {
     //vital
     final QPrescriptionVital qPrescriptionVital = QPrescriptionVital.prescriptionVital;
     final JPAQuery<PrescriptionVital> queryForVital = new JPAQuery<>(entityManager);
@@ -422,8 +432,7 @@ public class PrescriptionServiceForContinuePrescription {
     }
   }
 
-
-  private String generateNcId(String prefix) {
+  public String generateNcId(String prefix) {
     synchronized (this) {
       LocalDate localDate = LocalDate.now();
       String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
@@ -438,7 +447,6 @@ public class PrescriptionServiceForContinuePrescription {
       }
       return prescriptionIdAuto;
     }
-
   }
 
   private String getLastNcId(String prescriptionValue, String prefix) {
@@ -452,7 +460,6 @@ public class PrescriptionServiceForContinuePrescription {
       if (Objects.nonNull(data)) {
         return data.getPrescriptionNcId();
       }
-
       return StringUtils.EMPTY;
     }
   }

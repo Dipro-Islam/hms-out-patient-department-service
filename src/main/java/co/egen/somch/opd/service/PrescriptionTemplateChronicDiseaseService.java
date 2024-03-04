@@ -23,43 +23,48 @@ import static co.egen.somch.opd.service.transform.PrescriptionTemplateChronicDis
 @Service
 @AllArgsConstructor
 public class PrescriptionTemplateChronicDiseaseService {
-    private final PrescriptionTemplateChronicDiseaseRepository prescriptionTemplateChronicDiseaseRepository;
-    private final EntityManager entityManager;
 
-    public void savePrescriptionTemplateChronicDisease(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateChronicDiseaseDto> prescriptionTemplateChronicDiseaseDtoList) {
-        if (!CollectionUtils.isEmpty(prescriptionTemplateChronicDiseaseDtoList)) {
-            List<PrescriptionTemplateChronicDisease> prescriptionTemplateChronicDiseaseList =
-                    mapPrescriptionTemplateChronicDiseaseList(prescriptionTemplate, prescriptionTemplateChronicDiseaseDtoList);
-            var prescriptionTemplateChronicDiseaseList1 =
-                    prescriptionTemplateChronicDiseaseList.stream().filter(e -> Objects.equals(e.getEnabled(), true)).collect(Collectors.toList());
-            prescriptionTemplateChronicDiseaseRepository.saveAll(prescriptionTemplateChronicDiseaseList1);
-        }
+  private final PrescriptionTemplateChronicDiseaseRepository prescriptionTemplateChronicDiseaseRepository;
+  private final EntityManager entityManager;
+
+  @org.springframework.transaction.annotation.Transactional
+  public void savePrescriptionTemplateChronicDisease(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateChronicDiseaseDto> prescriptionTemplateChronicDiseaseDtoList) {
+    if (!CollectionUtils.isEmpty(prescriptionTemplateChronicDiseaseDtoList)) {
+      List<PrescriptionTemplateChronicDisease> prescriptionTemplateChronicDiseaseList =
+        mapPrescriptionTemplateChronicDiseaseList(prescriptionTemplate, prescriptionTemplateChronicDiseaseDtoList);
+      var prescriptionTemplateChronicDiseaseList1 =
+        prescriptionTemplateChronicDiseaseList.stream().filter(e -> Objects.equals(e.getEnabled(), true)).collect(Collectors.toList());
+      prescriptionTemplateChronicDiseaseRepository.saveAll(prescriptionTemplateChronicDiseaseList1);
     }
+  }
 
-    public List<PrescriptionTemplateChronicDiseaseDto> prescriptionTemplateChronicDiseaseDtoListByPrescriptionId(String prescriptionTemplateId) {
-        List<PrescriptionTemplateChronicDisease> prescriptionTemplateChronicDiseaseList = getPrescriptionTemplateChronicDiseaseList(prescriptionTemplateId);
+  public List<PrescriptionTemplateChronicDiseaseDto> prescriptionTemplateChronicDiseaseDtoListByPrescriptionId(String prescriptionTemplateId) {
+    List<PrescriptionTemplateChronicDisease> prescriptionTemplateChronicDiseaseList = getPrescriptionTemplateChronicDiseaseList(prescriptionTemplateId);
 
-        if (!CollectionUtils.isEmpty(prescriptionTemplateChronicDiseaseList)) {
-            return mapPrescriptionTemplateChronicDiseaseDtoList(prescriptionTemplateChronicDiseaseList);
-        }
-        return Collections.EMPTY_LIST;
+    if (!CollectionUtils.isEmpty(prescriptionTemplateChronicDiseaseList)) {
+      return mapPrescriptionTemplateChronicDiseaseDtoList(prescriptionTemplateChronicDiseaseList);
     }
+    return Collections.EMPTY_LIST;
+  }
 
-    public void updatePrescriptionTemplateChronicDisease(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateChronicDiseaseDto> requestedPrescriptionTemplateChronicDiseaseDtoList) {
-        if (Objects.nonNull(prescriptionTemplate) && !CollectionUtils.isEmpty(requestedPrescriptionTemplateChronicDiseaseDtoList)) {
-            List<PrescriptionTemplateChronicDisease> requestedPrescriptionTemplateChronicDiseaseList = requestedPrescriptionTemplateChronicDiseaseDtoList.stream()
-                    .map(prescriptionTemplateChronicDiseaseDto -> mapPrescriptionTemplateChronicDisease(prescriptionTemplate, prescriptionTemplateChronicDiseaseDto))
-                    .collect(Collectors.toList());
-            prescriptionTemplateChronicDiseaseRepository.saveAll(requestedPrescriptionTemplateChronicDiseaseList);
-        }
+  @org.springframework.transaction.annotation.Transactional
+  public void updatePrescriptionTemplateChronicDisease(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateChronicDiseaseDto> requestedPrescriptionTemplateChronicDiseaseDtoList) {
+    if (Objects.nonNull(prescriptionTemplate) && !CollectionUtils.isEmpty(requestedPrescriptionTemplateChronicDiseaseDtoList)) {
+      List<PrescriptionTemplateChronicDisease> requestedPrescriptionTemplateChronicDiseaseList = requestedPrescriptionTemplateChronicDiseaseDtoList.stream()
+        .map(prescriptionTemplateChronicDiseaseDto -> mapPrescriptionTemplateChronicDisease(prescriptionTemplate, prescriptionTemplateChronicDiseaseDto))
+        .collect(Collectors.toList());
+      prescriptionTemplateChronicDiseaseRepository.saveAll(requestedPrescriptionTemplateChronicDiseaseList);
     }
+  }
 
-    private List<PrescriptionTemplateChronicDisease> getPrescriptionTemplateChronicDiseaseList(String prescriptionTemplateId) {
-        final QPrescriptionTemplateChronicDisease pcom = QPrescriptionTemplateChronicDisease.prescriptionTemplateChronicDisease;
-        final JPAQuery<PrescriptionTemplateChronicDisease> complaintQuery = new JPAQuery<>(entityManager);
-        return complaintQuery.from(pcom)
-                .where(pcom.enabled.eq(true)
-                        .and(pcom.prescriptionTemplateId.eq(prescriptionTemplateId)))
-                .fetch();
-    }
+  @org.springframework.transaction.annotation.Transactional
+  public List<PrescriptionTemplateChronicDisease> getPrescriptionTemplateChronicDiseaseList(String prescriptionTemplateId) {
+    final QPrescriptionTemplateChronicDisease pcom = QPrescriptionTemplateChronicDisease.prescriptionTemplateChronicDisease;
+    final JPAQuery<PrescriptionTemplateChronicDisease> complaintQuery = new JPAQuery<>(entityManager);
+    return complaintQuery.from(pcom)
+      .where(pcom.enabled.eq(true)
+        .and(pcom.prescriptionTemplateId.eq(prescriptionTemplateId)))
+      .fetch();
+  }
+
 }

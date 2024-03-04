@@ -12,6 +12,22 @@ import co.egen.somch.common.utill.TransformUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTherapySearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionWithTreatmentSearchDto;
 import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.entity.QAppointment;
+import co.egen.somch.opd.entity.QPrescription;
+import co.egen.somch.opd.entity.QPrescriptionAdvice;
+import co.egen.somch.opd.entity.QPrescriptionAllergy;
+import co.egen.somch.opd.entity.QPrescriptionChiefComplaint;
+import co.egen.somch.opd.entity.QPrescriptionChronicDisease;
+import co.egen.somch.opd.entity.QPrescriptionDentalFinding;
+import co.egen.somch.opd.entity.QPrescriptionDentalTreatmentPlan;
+import co.egen.somch.opd.entity.QPrescriptionDiagnosis;
+import co.egen.somch.opd.entity.QPrescriptionEye;
+import co.egen.somch.opd.entity.QPrescriptionInvestigation;
+import co.egen.somch.opd.entity.QPrescriptionPastHistory;
+import co.egen.somch.opd.entity.QPrescriptionProcedure;
+import co.egen.somch.opd.entity.QPrescriptionTreatment;
+import co.egen.somch.opd.entity.QPrescriptionVital;
+import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.proxy.clinical_service.support.ClinicalSupport;
 import co.egen.somch.opd.proxy.pharmacy_service.support.PharmacySupport;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
@@ -80,9 +96,7 @@ public class PrescriptionService {
   private final IpdReferredInfoService ipdReferredInfoService;
   private final PrescriptionCompositionService prescriptionCompositionService;
 
-  private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
-
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public PrescriptionDto savePrescriptionWithoutComposition(PrescriptionDto prescriptionDtoRequest) {
     Prescription prescriptionForSave = TransformUtil.copyProp(prescriptionDtoRequest, Prescription.class);
     if (StringUtils.isEmpty(prescriptionDtoRequest.getId())) {
@@ -103,7 +117,7 @@ public class PrescriptionService {
     return TransformUtil.copyProp(prescriptionSaved, PrescriptionDto.class);
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public PrescriptionDto savePrescriptionMain(PrescriptionDto prescriptionDtoRequest) {
     PrescriptionDto prescriptionDtoForReturn = savePrescriptionWithoutComposition(prescriptionDtoRequest);
     prescriptionDtoForReturn = this.prescriptionCompositionService.savePrescriptionComposition(prescriptionDtoRequest, prescriptionDtoForReturn);
@@ -136,7 +150,7 @@ public class PrescriptionService {
     return prescriptionDtoForReturn;
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public PrescriptionDto updatePrescription(PrescriptionDto prescriptionDtoRequest) {
     PrescriptionDto prescriptionDtoForReturn = savePrescriptionWithoutComposition(prescriptionDtoRequest);
     prescriptionDtoForReturn = this.prescriptionCompositionService.savePrescriptionComposition(prescriptionDtoRequest, prescriptionDtoForReturn);
@@ -165,7 +179,7 @@ public class PrescriptionService {
     return prescriptionDtoForReturn;
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public void disablePrescription(String id) {
     Prescription prescription = entityValidationService.validatePrescription(id);
     if (Objects.nonNull(prescription)) {
@@ -459,7 +473,7 @@ public class PrescriptionService {
     return new PageImpl<>(resultList);
   }
 
-  private String generateNcId(String prefix) {
+  public String generateNcId(String prefix) {
     synchronized (this) {
       LocalDate localDate = LocalDate.now();
       String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
@@ -476,7 +490,7 @@ public class PrescriptionService {
     }
   }
 
-  private String getLastNcId(String prescriptionValue, String prefix) {
+  public String getLastNcId(String prescriptionValue, String prefix) {
     synchronized (this) {
       final QPrescription prescription = QPrescription.prescription;
       final JPAQuery<Prescription> query = new JPAQuery<>(entityManager);
@@ -491,7 +505,8 @@ public class PrescriptionService {
     }
   }
 
-  private void disablePrescriptionChronicDiseaseList(Prescription prescription) {
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionChronicDiseaseList(Prescription prescription) {
     final QPrescriptionChronicDisease pinv = QPrescriptionChronicDisease.prescriptionChronicDisease;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pinv)
@@ -502,7 +517,8 @@ public class PrescriptionService {
       .execute();
   }
 
-  private void disablePrescriptionAllergyList(Prescription prescription) {
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionAllergyList(Prescription prescription) {
     final QPrescriptionAllergy pinv = QPrescriptionAllergy.prescriptionAllergy;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pinv)
@@ -513,7 +529,8 @@ public class PrescriptionService {
       .execute();
   }
 
-  private void disablePrescriptionVitalList(Prescription prescription) {
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionVitalList(Prescription prescription) {
     final QPrescriptionVital pinv = QPrescriptionVital.prescriptionVital;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pinv)
@@ -524,7 +541,8 @@ public class PrescriptionService {
       .execute();
   }
 
-  private void disablePrescriptionTreatmentList(Prescription prescription) {
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionTreatmentList(Prescription prescription) {
     final QPrescriptionTreatment qPrescriptionTreatment = QPrescriptionTreatment.prescriptionTreatment;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(qPrescriptionTreatment)
@@ -535,7 +553,8 @@ public class PrescriptionService {
       .execute();
   }
 
-  private void disablePrescriptionInvestigationList(Prescription prescription) {
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionInvestigationList(Prescription prescription) {
     final QPrescriptionInvestigation pinv = QPrescriptionInvestigation.prescriptionInvestigation;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pinv)
@@ -546,7 +565,8 @@ public class PrescriptionService {
       .execute();
   }
 
-  private void disablePrescriptionPastHistoryList(Prescription prescription) {
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionPastHistoryList(Prescription prescription) {
     final QPrescriptionPastHistory phis = QPrescriptionPastHistory.prescriptionPastHistory;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(phis)
@@ -557,7 +577,8 @@ public class PrescriptionService {
       .execute();
   }
 
-  private void disablePrescriptionEye(Prescription prescription) {
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionEye(Prescription prescription) {
     final QPrescriptionEye pe = QPrescriptionEye.prescriptionEye;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pe)
@@ -568,7 +589,8 @@ public class PrescriptionService {
       .execute();
   }
 
-  private void disablePrescriptionProcedureList(Prescription prescription) {
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionProcedureList(Prescription prescription) {
     final QPrescriptionProcedure ppro = QPrescriptionProcedure.prescriptionProcedure;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(ppro)
@@ -579,7 +601,8 @@ public class PrescriptionService {
       .execute();
   }
 
-  private void disablePrescriptionChiefComplaintList(Prescription prescription) {
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionChiefComplaintList(Prescription prescription) {
     final QPrescriptionChiefComplaint pcom = QPrescriptionChiefComplaint.prescriptionChiefComplaint;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pcom)
@@ -590,7 +613,8 @@ public class PrescriptionService {
       .execute();
   }
 
-  private void disablePrescriptionAdviceList(Prescription prescription) {
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionAdviceList(Prescription prescription) {
     final QPrescriptionAdvice pad = QPrescriptionAdvice.prescriptionAdvice;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pad)
@@ -601,7 +625,8 @@ public class PrescriptionService {
       .execute();
   }
 
-  private void disablePrescriptionDiagnosisList(Prescription prescription) {
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionDiagnosisList(Prescription prescription) {
     final QPrescriptionDiagnosis pdia = QPrescriptionDiagnosis.prescriptionDiagnosis;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pdia)
@@ -612,7 +637,8 @@ public class PrescriptionService {
       .execute();
   }
 
-  private void disablePrescription(Prescription prescription) {
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescription(Prescription prescription) {
     prescription.setEnabled(false);
     prescriptionRepository.save(prescription);
   }

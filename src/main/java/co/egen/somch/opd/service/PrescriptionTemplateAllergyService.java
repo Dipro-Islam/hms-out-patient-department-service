@@ -23,43 +23,45 @@ import static co.egen.somch.opd.service.transform.PrescriptionTemplateProcedureT
 @Service
 @AllArgsConstructor
 public class PrescriptionTemplateAllergyService {
-    private final PrescriptionTemplateAllergyRepository prescriptionTemplateAllergyRepository;
-    private final EntityManager entityManager;
 
-    public void savePrescriptionTemplateAllergy(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateAllergyDto> prescriptionTemplateAllergyDtoList) {
-        if (!CollectionUtils.isEmpty(prescriptionTemplateAllergyDtoList)) {
-            List<PrescriptionTemplateAllergy> prescriptionTemplateAllergyList =
-                    mapPrescriptionTemplateAllergyList(prescriptionTemplate, prescriptionTemplateAllergyDtoList);
-            var prescriptionTemplateAllergyList1 =
-                    prescriptionTemplateAllergyList.stream().filter(e -> Objects.equals(e.getEnabled(), true)).collect(Collectors.toList());
-            prescriptionTemplateAllergyRepository.saveAll(prescriptionTemplateAllergyList1);
-        }
+  private final PrescriptionTemplateAllergyRepository prescriptionTemplateAllergyRepository;
+  private final EntityManager entityManager;
+
+  @org.springframework.transaction.annotation.Transactional
+  public void savePrescriptionTemplateAllergy(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateAllergyDto> prescriptionTemplateAllergyDtoList) {
+    if (!CollectionUtils.isEmpty(prescriptionTemplateAllergyDtoList)) {
+      List<PrescriptionTemplateAllergy> prescriptionTemplateAllergyList =
+        mapPrescriptionTemplateAllergyList(prescriptionTemplate, prescriptionTemplateAllergyDtoList);
+      var prescriptionTemplateAllergyList1 =
+        prescriptionTemplateAllergyList.stream().filter(e -> Objects.equals(e.getEnabled(), true)).collect(Collectors.toList());
+      prescriptionTemplateAllergyRepository.saveAll(prescriptionTemplateAllergyList1);
     }
+  }
 
-    public List<PrescriptionTemplateAllergyDto> prescriptionTemplateAllergyDtoListByPrescriptionId(String prescriptionTemplateId) {
-        List<PrescriptionTemplateAllergy> prescriptionTemplateAllergyList = getPrescriptionTemplateAllergyList(prescriptionTemplateId);
-
-        if (!CollectionUtils.isEmpty(prescriptionTemplateAllergyList)) {
-            return mapPrescriptionTemplateAllergyDtoList(prescriptionTemplateAllergyList);
-        }
-        return Collections.EMPTY_LIST;
+  public List<PrescriptionTemplateAllergyDto> prescriptionTemplateAllergyDtoListByPrescriptionId(String prescriptionTemplateId) {
+    List<PrescriptionTemplateAllergy> prescriptionTemplateAllergyList = getPrescriptionTemplateAllergyList(prescriptionTemplateId);
+    if (!CollectionUtils.isEmpty(prescriptionTemplateAllergyList)) {
+      return mapPrescriptionTemplateAllergyDtoList(prescriptionTemplateAllergyList);
     }
+    return Collections.EMPTY_LIST;
+  }
 
-    public void updatePrescriptionTemplateAllergy(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateAllergyDto> requestedPrescriptionTemplateAllergyDtoList) {
-        if (Objects.nonNull(prescriptionTemplate) && !CollectionUtils.isEmpty(requestedPrescriptionTemplateAllergyDtoList)) {
-            List<PrescriptionTemplateAllergy> requestedPrescriptionTemplateAllergyList = requestedPrescriptionTemplateAllergyDtoList.stream()
-                    .map(prescriptionTemplateAllergyDto -> mapPrescriptionTemplateAllergy(prescriptionTemplate, prescriptionTemplateAllergyDto))
-                    .collect(Collectors.toList());
-            prescriptionTemplateAllergyRepository.saveAll(requestedPrescriptionTemplateAllergyList);
-        }
+  @org.springframework.transaction.annotation.Transactional
+  public void updatePrescriptionTemplateAllergy(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateAllergyDto> requestedPrescriptionTemplateAllergyDtoList) {
+    if (Objects.nonNull(prescriptionTemplate) && !CollectionUtils.isEmpty(requestedPrescriptionTemplateAllergyDtoList)) {
+      List<PrescriptionTemplateAllergy> requestedPrescriptionTemplateAllergyList = requestedPrescriptionTemplateAllergyDtoList.stream()
+        .map(prescriptionTemplateAllergyDto -> mapPrescriptionTemplateAllergy(prescriptionTemplate, prescriptionTemplateAllergyDto))
+        .collect(Collectors.toList());
+      prescriptionTemplateAllergyRepository.saveAll(requestedPrescriptionTemplateAllergyList);
     }
+  }
 
-    private List<PrescriptionTemplateAllergy> getPrescriptionTemplateAllergyList(String prescriptionTemplateId) {
-        final QPrescriptionTemplateAllergy pcom = QPrescriptionTemplateAllergy.prescriptionTemplateAllergy;
-        final JPAQuery<PrescriptionTemplateAllergy> complaintQuery = new JPAQuery<>(entityManager);
-        return complaintQuery.from(pcom)
-                .where(pcom.enabled.eq(true)
-                        .and(pcom.prescriptionTemplateId.eq(prescriptionTemplateId)))
-                .fetch();
-    }
+  public List<PrescriptionTemplateAllergy> getPrescriptionTemplateAllergyList(String prescriptionTemplateId) {
+    final QPrescriptionTemplateAllergy pcom = QPrescriptionTemplateAllergy.prescriptionTemplateAllergy;
+    final JPAQuery<PrescriptionTemplateAllergy> complaintQuery = new JPAQuery<>(entityManager);
+    return complaintQuery.from(pcom)
+      .where(pcom.enabled.eq(true)
+        .and(pcom.prescriptionTemplateId.eq(prescriptionTemplateId)))
+      .fetch();
+  }
 }

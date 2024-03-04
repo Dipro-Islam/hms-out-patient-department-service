@@ -6,6 +6,8 @@ import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.controller.request_dto.PrescriptionChiefComplaintSearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionMedicalHistorySearchDto;
 import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.entity.QPrescription;
+import co.egen.somch.opd.entity.QPrescriptionMedicalHistory;
 import co.egen.somch.opd.repository.PrescriptionChiefComplaintRepository;
 import co.egen.somch.opd.repository.PrescriptionMedicalHistoryRepository;
 import co.egen.somch.opd.service.enums.PrescriptionChiefComplaintSortKey;
@@ -33,9 +35,11 @@ import static co.egen.somch.opd.service.transform.PrescriptionMedicalHistoryTran
 @Service
 @AllArgsConstructor
 public class PrescriptionMedicalHistoryService {
+
   private final PrescriptionMedicalHistoryRepository prescriptionMedicalHistoryRepository;
   private final EntityManager entityManager;
 
+  @org.springframework.transaction.annotation.Transactional
   public List<PrescriptionMedicalHistory> savePrescriptionMedicalHistory(List<PrescriptionMedicalHistory> prescriptionMedicalHistoryList) {
     prescriptionMedicalHistoryList.forEach(e -> {
       if (Objects.isNull(e.getPrescription()) || Objects.isNull(e.getPrescription().getId())) {
@@ -56,7 +60,6 @@ public class PrescriptionMedicalHistoryService {
       .where(qPrescriptionMedicalHistory.enabled.eq(true)
         .and(qPrescriptionMedicalHistory.prescriptionId.eq(prescriptionId)))
       .fetch();
-
     if (!CollectionUtils.isEmpty(prescriptionMedicalHistoryList)) {
       return mapPrescriptionMedicalHistoryDtoList(new Prescription(), prescriptionMedicalHistoryList);
     }
@@ -65,7 +68,6 @@ public class PrescriptionMedicalHistoryService {
 
   public Page<PrescriptionMedicalHistoryDto> searchPrescriptionMedicalHistoryList(PrescriptionMedicalHistorySearchDto searchDto) {
     Predicate predicate = getPrescriptionMedicalHistoryPredicate(searchDto);
-
     final QPrescriptionMedicalHistory pad = QPrescriptionMedicalHistory.prescriptionMedicalHistory;
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionMedicalHistory> query = new JPAQuery<>(entityManager);
@@ -73,11 +75,9 @@ public class PrescriptionMedicalHistoryService {
       .leftJoin(pad.prescription, p)
       .where(predicate)
       .fetch();
-
     List<PrescriptionMedicalHistoryDto> resultList = prescriptionMedicalHistoryList.stream()
       .map(prescriptionMedicalHistory -> mapPrescriptionMedicalHistoryDto(new Prescription(), prescriptionMedicalHistory))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList);
   }
 
@@ -85,7 +85,6 @@ public class PrescriptionMedicalHistoryService {
     Predicate predicate = getPrescriptionMedicalHistoryPredicate(searchDto);
     Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(),
       Sort.by("createdDate").descending());
-
     final QPrescriptionMedicalHistory pad = QPrescriptionMedicalHistory.prescriptionMedicalHistory;
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionMedicalHistory> query = new JPAQuery<>(entityManager);
@@ -96,11 +95,9 @@ public class PrescriptionMedicalHistoryService {
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();
-
     List<PrescriptionMedicalHistoryDto> resultList = prescriptionMedicalHistoryList.stream()
       .map(prescriptionMedicalHistory -> mapPrescriptionMedicalHistoryDto(new Prescription(), prescriptionMedicalHistory))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
@@ -112,4 +109,5 @@ public class PrescriptionMedicalHistoryService {
       prescriptionMedicalHistoryRepository.saveAll(requestedPrescriptionMedicalHistoryList);
     }
   }
+
 }

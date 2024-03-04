@@ -6,6 +6,14 @@ import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTemplateSearchDto;
 import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.entity.QPrescriptionTemplate;
+import co.egen.somch.opd.entity.QPrescriptionTemplateAdvice;
+import co.egen.somch.opd.entity.QPrescriptionTemplateChiefComplaint;
+import co.egen.somch.opd.entity.QPrescriptionTemplateDiagnosis;
+import co.egen.somch.opd.entity.QPrescriptionTemplateInvestigation;
+import co.egen.somch.opd.entity.QPrescriptionTemplatePastHistory;
+import co.egen.somch.opd.entity.QPrescriptionTemplateProcedure;
+import co.egen.somch.opd.entity.QPrescriptionTemplateTreatment;
 import co.egen.somch.opd.repository.*;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.PrescriptionTemplateSortKey;
@@ -64,7 +72,7 @@ public class PrescriptionTemplateService {
 
   private final CurrentEmployeeProvider currentEmployeeProvider;
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public PrescriptionTemplateDto savePrescriptionTemplate(PrescriptionTemplateDto prescriptionTemplateDto) {
     prescriptionTemplateDto.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
     prescriptionTemplateDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
@@ -73,7 +81,7 @@ public class PrescriptionTemplateService {
     return mapPrescriptionTemplateDto(prescriptionTemplate);
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public PrescriptionTemplateDto updatePrescriptionTemplateById(String id, PrescriptionTemplateDto prescriptionTemplateDto) {
     PrescriptionTemplate prescriptionTemplate = entityValidationService.validatePrescriptionTemplate(id);
     mapPrescriptionTemplate(prescriptionTemplate, prescriptionTemplateDto);
@@ -82,7 +90,7 @@ public class PrescriptionTemplateService {
     return mapPrescriptionTemplateDto(prescriptionTemplate);
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public void disablePrescriptionTemplate(String id) {
     PrescriptionTemplate prescriptionTemplate = entityValidationService.validatePrescriptionTemplate(id);
     if (Objects.nonNull(prescriptionTemplate)) {
@@ -97,7 +105,6 @@ public class PrescriptionTemplateService {
     }
   }
 
-
   public PrescriptionTemplateDto getPrescriptionTemplateById(String id) {
     PrescriptionTemplate prescriptionTemplate = entityValidationService.validatePrescriptionTemplate(id);
     if (Objects.nonNull(prescriptionTemplate) && prescriptionTemplate.getEnabled()) {
@@ -111,23 +118,19 @@ public class PrescriptionTemplateService {
     searchDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
     Predicate predicate = getPrescriptionTemplatePredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PrescriptionTemplateSortKey.sortKeyMap);
-
     final QPrescriptionTemplate ts = QPrescriptionTemplate.prescriptionTemplate;
     final JPAQuery<PrescriptionTemplate> query = new JPAQuery<>(entityManager);
-
     new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionTemplate.class));
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionTemplate.class));
     var prescriptionTemplateList = querydsl.applySorting(pageable.getSort(), query)
-        .from(ts)
-        .where(predicate)
-        .limit(pageable.getPageSize())
-        .offset(pageable.getOffset())
-        .fetch();
-
+      .from(ts)
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset())
+      .fetch();
     List<PrescriptionTemplateDto> resultList = prescriptionTemplateList.stream()
-        .map(prescriptionTemplate -> mapPrescriptionTemplateDto(prescriptionTemplate))
-        .collect(Collectors.toList());
-
+      .map(prescriptionTemplate -> mapPrescriptionTemplateDto(prescriptionTemplate))
+      .collect(Collectors.toList());
     return new PageImpl<>(resultList, pageable, prescriptionTemplateRepository.count(predicate));
   }
 
@@ -136,20 +139,16 @@ public class PrescriptionTemplateService {
     searchDto.setPrescribedByName(currentEmployeeProvider.getCurrentEmployee().getFullName());
     Predicate predicate = getPrescriptionTemplatePredicate(searchDto);
     Sort sort = getSort(searchDto, PrescriptionTemplateSortKey.sortKeyMap);
-
     final QPrescriptionTemplate ts = QPrescriptionTemplate.prescriptionTemplate;
     final JPAQuery<PrescriptionTemplate> query = new JPAQuery<>(entityManager);
-
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PrescriptionTemplate.class));
     var prescriptionTemplateList = querydsl.applySorting(sort, query)
-        .from(ts)
-        .where(predicate)
-        .fetch();
-
+      .from(ts)
+      .where(predicate)
+      .fetch();
     List<PrescriptionTemplateDto> resultList = prescriptionTemplateList.stream()
-        .map(prescriptionTemplate -> mapPrescriptionTemplateDto(prescriptionTemplate))
-        .collect(Collectors.toList());
-
+      .map(prescriptionTemplate -> mapPrescriptionTemplateDto(prescriptionTemplate))
+      .collect(Collectors.toList());
     return new PageImpl<>(resultList);
   }
 
@@ -164,7 +163,7 @@ public class PrescriptionTemplateService {
     throw new UserInformException("Invalid request data.");
   }
 
-  private PrescriptionTemplateDto prepareResponsePrescriptionTemplateDto(String prescriptionTemplateId, PrescriptionTemplate prescriptionTemplate) {
+  public PrescriptionTemplateDto prepareResponsePrescriptionTemplateDto(String prescriptionTemplateId, PrescriptionTemplate prescriptionTemplate) {
     PrescriptionTemplateDto prescriptionTemplateDto = mapPrescriptionTemplateDto(prescriptionTemplate);
     prescriptionTemplateDto.setPrescriptionTemplateDiagnosisDtoList(prescriptionTemplateDiagnosisService.prescriptionTemplateDiagnosisDtoListByPrescriptionTemplateId(prescriptionTemplateId));
     prescriptionTemplateDto.setPrescriptionTemplateAdviceDtoList(prescriptionTemplateAdviceService.prescriptionTemplateAdviceDtoListByPrescriptionTemplateId(prescriptionTemplateId));
@@ -178,7 +177,8 @@ public class PrescriptionTemplateService {
     return prescriptionTemplateDto;
   }
 
-  private void createPrescriptionTemplateChildren(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateDto prescriptionTemplateDto) {
+  @org.springframework.transaction.annotation.Transactional
+  public void createPrescriptionTemplateChildren(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateDto prescriptionTemplateDto) {
     prescriptionTemplateAdviceService.savePrescriptionTemplateAdvice(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateAdviceDtoList());
     prescriptionTemplateDiagnosisService.savePrescriptionTemplateDiagnosis(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateDiagnosisDtoList());
     prescriptionTemplateChiefComplaintService.savePrescriptionTemplateChiefComplaint(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateChiefComplaintDtoList());
@@ -196,7 +196,8 @@ public class PrescriptionTemplateService {
     }
   }
 
-  private void updatePrescriptionTemplateChildren(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateDto prescriptionTemplateDto) {
+  @org.springframework.transaction.annotation.Transactional
+  public void updatePrescriptionTemplateChildren(PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateDto prescriptionTemplateDto) {
     prescriptionTemplateAdviceService.updatePrescriptionTemplateAdvice(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateAdviceDtoList());
     prescriptionTemplateDiagnosisService.updatePrescriptionTemplateDiagnosis(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateDiagnosisDtoList());
     prescriptionTemplateChiefComplaintService.updatePrescriptionTemplateChiefComplaint(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateChiefComplaintDtoList());
@@ -213,8 +214,9 @@ public class PrescriptionTemplateService {
     }
   }
 
-  private void disablePrescriptionTemplateTreatmentList(PrescriptionTemplate prescriptionTemplate) {
-    final QPrescriptionTemplateTreatment qPrescriptionTemplateTreatment= QPrescriptionTemplateTreatment.prescriptionTemplateTreatment;
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionTemplateTreatmentList(PrescriptionTemplate prescriptionTemplate) {
+    final QPrescriptionTemplateTreatment qPrescriptionTemplateTreatment = QPrescriptionTemplateTreatment.prescriptionTemplateTreatment;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(qPrescriptionTemplateTreatment)
       .set(qPrescriptionTemplateTreatment.enabled, false)
@@ -224,87 +226,93 @@ public class PrescriptionTemplateService {
       .execute();
   }
 
-
-
-  private void disablePrescriptionTemplateInvestigationList(PrescriptionTemplate prescriptionTemplate) {
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionTemplateInvestigationList(PrescriptionTemplate prescriptionTemplate) {
     final QPrescriptionTemplateInvestigation pinv = QPrescriptionTemplateInvestigation.prescriptionTemplateInvestigation;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pinv)
-        .set(pinv.enabled, false)
-        .set(pinv.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
-        .set(pinv.lastModifiedDate, LocalDateTime.now())
-        .where(pinv.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
-        .execute();
+      .set(pinv.enabled, false)
+      .set(pinv.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
+      .set(pinv.lastModifiedDate, LocalDateTime.now())
+      .where(pinv.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
+      .execute();
   }
 
-  private void disablePrescriptionTemplatePastHistoryList(PrescriptionTemplate prescriptionTemplate) {
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionTemplatePastHistoryList(PrescriptionTemplate prescriptionTemplate) {
     final QPrescriptionTemplatePastHistory phis = QPrescriptionTemplatePastHistory.prescriptionTemplatePastHistory;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(phis)
-        .set(phis.enabled, false)
-        .set(phis.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
-        .set(phis.lastModifiedDate, LocalDateTime.now())
-        .where(phis.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
-        .execute();
+      .set(phis.enabled, false)
+      .set(phis.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
+      .set(phis.lastModifiedDate, LocalDateTime.now())
+      .where(phis.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
+      .execute();
   }
 
-  private void disablePrescriptionTemplateProcedureList(PrescriptionTemplate prescriptionTemplate) {
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionTemplateProcedureList(PrescriptionTemplate prescriptionTemplate) {
     final QPrescriptionTemplateProcedure ppro = QPrescriptionTemplateProcedure.prescriptionTemplateProcedure;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(ppro)
-        .set(ppro.enabled, false)
-        .set(ppro.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
-        .set(ppro.lastModifiedDate, LocalDateTime.now())
-        .where(ppro.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
-        .execute();
+      .set(ppro.enabled, false)
+      .set(ppro.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
+      .set(ppro.lastModifiedDate, LocalDateTime.now())
+      .where(ppro.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
+      .execute();
   }
 
-  private void disablePrescriptionTemplateChiefComplaintList(PrescriptionTemplate prescriptionTemplate) {
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionTemplateChiefComplaintList(PrescriptionTemplate prescriptionTemplate) {
     final QPrescriptionTemplateChiefComplaint pcom = QPrescriptionTemplateChiefComplaint.prescriptionTemplateChiefComplaint;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pcom)
-        .set(pcom.enabled, false)
-        .set(pcom.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
-        .set(pcom.lastModifiedDate, LocalDateTime.now())
-        .where(pcom.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
-        .execute();
+      .set(pcom.enabled, false)
+      .set(pcom.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
+      .set(pcom.lastModifiedDate, LocalDateTime.now())
+      .where(pcom.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
+      .execute();
   }
 
-  private void disablePrescriptionTemplateAdviceList(PrescriptionTemplate prescriptionTemplate) {
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionTemplateAdviceList(PrescriptionTemplate prescriptionTemplate) {
     final QPrescriptionTemplateAdvice pad = QPrescriptionTemplateAdvice.prescriptionTemplateAdvice;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pad)
-        .set(pad.enabled, false)
-        .set(pad.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
-        .set(pad.lastModifiedDate, LocalDateTime.now())
-        .where(pad.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
-        .execute();
+      .set(pad.enabled, false)
+      .set(pad.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
+      .set(pad.lastModifiedDate, LocalDateTime.now())
+      .where(pad.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
+      .execute();
   }
 
-  private void disablePrescriptionTemplateDiagnosisList(PrescriptionTemplate prescriptionTemplate) {
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionTemplateDiagnosisList(PrescriptionTemplate prescriptionTemplate) {
     final QPrescriptionTemplateDiagnosis pdia = QPrescriptionTemplateDiagnosis.prescriptionTemplateDiagnosis;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
     jpaQueryFactory.update(pdia)
-        .set(pdia.enabled, false)
-        .set(pdia.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
-        .set(pdia.lastModifiedDate, LocalDateTime.now())
-        .where(pdia.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
-        .execute();
+      .set(pdia.enabled, false)
+      .set(pdia.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
+      .set(pdia.lastModifiedDate, LocalDateTime.now())
+      .where(pdia.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
+      .execute();
   }
 
-  private void disablePrescriptionTemplate(PrescriptionTemplate prescriptionTemplate) {
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionTemplate(PrescriptionTemplate prescriptionTemplate) {
     prescriptionTemplate.setEnabled(false);
     prescriptionTemplateRepository.save(prescriptionTemplate);
   }
 
-    public boolean deleteTemplate(String prescriptionTemplateId) {
-        Optional<PrescriptionTemplate> prescriptionTemplateOptional = prescriptionTemplateRepository.findById(prescriptionTemplateId);
-        if (prescriptionTemplateOptional.isEmpty()) {
-            throw new UserInformException("Prescription Template not found");
-        }
-        PrescriptionTemplate prescriptionTemplate = prescriptionTemplateOptional.get();
-        prescriptionTemplate.setEnabled(Boolean.FALSE);
-        prescriptionTemplateRepository.save(prescriptionTemplate);
-        return true;
+  @org.springframework.transaction.annotation.Transactional
+  public boolean deleteTemplate(String prescriptionTemplateId) {
+    Optional<PrescriptionTemplate> prescriptionTemplateOptional = prescriptionTemplateRepository.findById(prescriptionTemplateId);
+    if (prescriptionTemplateOptional.isEmpty()) {
+      throw new UserInformException("Prescription Template not found");
     }
+    PrescriptionTemplate prescriptionTemplate = prescriptionTemplateOptional.get();
+    prescriptionTemplate.setEnabled(Boolean.FALSE);
+    prescriptionTemplateRepository.save(prescriptionTemplate);
+    return true;
+  }
 }

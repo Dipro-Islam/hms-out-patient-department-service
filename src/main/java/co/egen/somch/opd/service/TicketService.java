@@ -100,10 +100,10 @@ public class TicketService {
   private final TicketQueryService ticketQueryService;
   private final ShurjoPaymentService shurjoPaymentService;
   private final TicketValidatorService ticketValidatorService;
-
   private String DATE_PATTERN = "dd/MM/yyyy";
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
+  @org.springframework.transaction.annotation.Transactional
   public TicketResponse saveFromWalkinForGeneral(TicketDto ticketDto) {
     patientCanBuyCheck(ticketDto);
     synchronized (this) {
@@ -140,6 +140,7 @@ public class TicketService {
     }
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public TicketResponse saveFromWalkinForPrivilege(TicketDto ticketDto) {
     patientCanBuyCheck(ticketDto);
     //todo is patient applicable for privilege
@@ -172,12 +173,12 @@ public class TicketService {
       ticket.setPaidFlag(true);
       ticket = ticketRepository.save(ticket);
       ticketDto.setId(ticket.getId());
-
       this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto, PaymentTypeEnum.CASH);
       return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
     }
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public ShurjoPayPaymentResponse saveTicketByPatient(TicketDto ticketDto) {
     patientCanBuyCheck(ticketDto);
     synchronized (this) {
@@ -200,6 +201,7 @@ public class TicketService {
     }
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public ShurjoPaymentVerifyResponse onlinePayTicketByPatient(ShurjoPaymentVerifyRequest paymentVerifyDto) {
     ShurjoPaymentVerifyResponse verifiedPayment = shurjoPaymentService.verifyTransaction(paymentVerifyDto);
     Ticket ticket = ticketRepository.findByOnlineTransactionId(verifiedPayment.getSpTxnId())
@@ -223,6 +225,7 @@ public class TicketService {
     return verifiedPayment;
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public ShurjoPaymentRetryResponse paymentRetryByPatient(ShurjoPaymentVerifyRequest paymentVerifyDto) {
     ShurjoPaymentVerifyResponse shurjoPaymentVerifyResponse = this.onlinePayTicketByPatient(paymentVerifyDto);
     if (shurjoPaymentVerifyResponse.getSpStatusCode().equals("1000")) {
@@ -240,48 +243,47 @@ public class TicketService {
     ticket.setPaidFlag(Boolean.FALSE);
     ticket.setOnlineTransactionId(shurjoPayPaymentResponse.getSpTxnId());
     ticketRepository.save(ticket);
-
     var rest = new ShurjoPaymentRetryResponse();
     BeanUtils.copyProperties(shurjoPayPaymentResponse, rest);
     return rest;
-
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void callBillingInvoiceSaveForTicket(Ticket ticket, PatientRegInfoDto patientRegInfoDto, PaymentTypeEnum paymentType) {
     var invoiceDto = new InvoiceDto();
     List<FeeSetupDto> feeSetupDtoList = billingSupport.getFeeAmount(FeeSetupSearchDto.builder()
-            .feeTypeKeyList(List.of(FeeType.OPD_GENERAL_TICKET_FEE,
-                    FeeType.OPD_PRIVILEGE_TICKET_FEE,
-                    FeeType.OPD_EMERGENCY_GENERAL_TICKET_FEE,
-                    FeeType.OPD_EMERGENCY_PRIVILEGE_TICKET_FEE))
-            .build());
+      .feeTypeKeyList(List.of(FeeType.OPD_GENERAL_TICKET_FEE,
+        FeeType.OPD_PRIVILEGE_TICKET_FEE,
+        FeeType.OPD_EMERGENCY_GENERAL_TICKET_FEE,
+        FeeType.OPD_EMERGENCY_PRIVILEGE_TICKET_FEE))
+      .build());
     BigDecimal ticketPrice;
     FeeSetupDto obj;
     InvoiceCreationSource invoiceCreationSource;
     boolean isFree = false;
     if (ticket.getTicketType().equals(TicketType.OPD_GENERAL)) {
       obj = feeSetupDtoList.stream()
-              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_GENERAL_TICKET_FEE)).findFirst()
-              .orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
+        .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_GENERAL_TICKET_FEE)).findFirst()
+        .orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
       ticketPrice = BigDecimal.valueOf(obj.getAmount());
       invoiceCreationSource = InvoiceCreationSource.TICKET_OPD_GENERAL;
     } else if (ticket.getTicketType().equals(TicketType.OPD_FREE)) {
       obj = feeSetupDtoList.stream()
-              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_PRIVILEGE_TICKET_FEE)).findFirst()
-              .orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
+        .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_PRIVILEGE_TICKET_FEE)).findFirst()
+        .orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
       ticketPrice = BigDecimal.valueOf(obj.getAmount());
       invoiceCreationSource = InvoiceCreationSource.TICKET_OPD_PRIVILEGE;
       isFree = true;
     } else if (ticket.getTicketType().equals(TicketType.EMERGENCY_GENERAL)) {
       obj = feeSetupDtoList.stream()
-              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_EMERGENCY_GENERAL_TICKET_FEE))
-              .findFirst().orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
+        .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_EMERGENCY_GENERAL_TICKET_FEE))
+        .findFirst().orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
       ticketPrice = BigDecimal.valueOf(obj.getAmount());
       invoiceCreationSource = InvoiceCreationSource.TICKET_EMERGENCY_GENERAL;
     } else if (ticket.getTicketType().equals(TicketType.EMERGENCY_FREE)) {
       obj = feeSetupDtoList.stream()
-              .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_EMERGENCY_PRIVILEGE_TICKET_FEE))
-              .findFirst().orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
+        .filter(feeSetupDto -> feeSetupDto.getFeeTypeKey().equals(FeeType.OPD_EMERGENCY_PRIVILEGE_TICKET_FEE))
+        .findFirst().orElseThrow(() -> new UserInformException("Ticket bill setup not found"));
       ticketPrice = BigDecimal.valueOf(obj.getAmount());
       invoiceCreationSource = InvoiceCreationSource.TICKET_EMERGENCY_PRIVILEGE;
       isFree = true;
@@ -337,7 +339,6 @@ public class TicketService {
         .setSelectedIndicator(true)
       )
     );
-
     var invoiceDtoResponse = billingSupport.saveTicketInvoice(invoiceDto);
     final QTicket qTicket = QTicket.ticket;
     JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
@@ -361,8 +362,9 @@ public class TicketService {
     return username;
   }
 
+  @org.springframework.transaction.annotation.Transactional
   //can buy one ticket in one department today
-  private boolean patientCanBuyCheck(TicketDto ticketDto) {
+  public boolean patientCanBuyCheck(TicketDto ticketDto) {
     final QTicket ticket = QTicket.ticket;
     final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
     List<Ticket> ticketList = query.from(ticket)
@@ -430,16 +432,13 @@ public class TicketService {
     return TicketTransform.prepareTicketResponse(ticket, patientRegInfoDto);
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public TicketResponse updateTicketById(String id, TicketDto ticketDto) {
-
     final QTicket qTicket = QTicket.ticket;
     final JPAQuery<Ticket> query = new JPAQuery<>(entityManager);
-
     var ticketForThisPatient = query.from(qTicket)
       .where(qTicket.id.eq(ticketDto.getId())).fetchFirst();
-
     if (!Objects.equals(ticketForThisPatient.getDepartmentId(), ticketDto.getDepartmentId())) {
-
       final JPAQuery<Ticket> query2 = new JPAQuery<>(entityManager);
       var ticketListForToday = query2.from(qTicket)
         .where(
@@ -453,7 +452,6 @@ public class TicketService {
         throw new UserInformException("Patient can not buy more then one ticket a day for " + ticketDto.getDepartmentName());
       }
     }
-
     var ticket = entityValidationService.validateTicket(id);
     if (ticket.getTicketStatus() == TicketStatus.Pending) {
       var patientRegInfoDto = this.getPatientRegInfoDto(
@@ -553,7 +551,7 @@ public class TicketService {
     return new PageImpl<>(resultList);
   }*/
 
-  private TicketResponse prepareTicketResponseDto(Ticket ticket, List<PatientRegInfoDto> patientRegInfoDtoList) {
+  public TicketResponse prepareTicketResponseDto(Ticket ticket, List<PatientRegInfoDto> patientRegInfoDtoList) {
     var patientRegInfoDtoOptional = patientRegInfoDtoList.stream()
       .filter(patientRegInfoDtoT -> Objects.equals(patientRegInfoDtoT.getPatientRegInfoBasicDto().getPatientRegId(), ticket.getPatientRegId()))
       .findFirst();
@@ -614,6 +612,7 @@ public class TicketService {
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void updateTicketStatus(String id, TicketStatus status) {
     var ticket = entityValidationService.validateTicket(id);
     ticket.setTicketStatus(status);
@@ -654,16 +653,17 @@ public class TicketService {
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
     params.put("fromDate", DateUtility.formatDate(searchDto.getFromDate()));
     params.put("toDate", DateUtility.formatDate(searchDto.getToDate()));
-    params.put("billType", ObjectUtils.isNotEmpty(searchDto.getBillType()) ? searchDto.getBillType().getValue(): "All");
-    params.put("collectedByName", StringUtils.isNotEmpty(searchDto.getCreatedBy()) ? searchDto.getCreatedByName(): "All");
+    params.put("billType", ObjectUtils.isNotEmpty(searchDto.getBillType()) ? searchDto.getBillType().getValue() : "All");
+    params.put("collectedByName", StringUtils.isNotEmpty(searchDto.getCreatedBy()) ? searchDto.getCreatedByName() : "All");
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
     params.put("isRecordFound", org.apache.commons.collections.CollectionUtils.isNotEmpty(ticketCollectionSummaryReportDtoList));
 
     JasperPrint jasperPrint = JasperFillManager
-        .fillReport(JasperCompileManager.compileReport(reportFile), params,
-            org.apache.commons.collections.CollectionUtils.isNotEmpty(ticketCollectionSummaryReportDtoList)
-                ? new JRBeanCollectionDataSource(ticketCollectionSummaryReportDtoList): new JREmptyDataSource());
+      .fillReport(JasperCompileManager.compileReport(reportFile), params,
+        org.apache.commons.collections.CollectionUtils.isNotEmpty(ticketCollectionSummaryReportDtoList)
+          ? new JRBeanCollectionDataSource(ticketCollectionSummaryReportDtoList) : new JREmptyDataSource());
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
+
 }

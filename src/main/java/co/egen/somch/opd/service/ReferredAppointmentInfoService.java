@@ -7,6 +7,10 @@ import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.utill.TransformUtil;
 import co.egen.somch.opd.controller.request_dto.ReferredAppointmentInfoSearchDto;
 import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.entity.QAppointment;
+import co.egen.somch.opd.entity.QPrescription;
+import co.egen.somch.opd.entity.QReferredAppointmentInfo;
+import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.ReferredAppointmentInfoRepository;
 import co.egen.somch.opd.service.enums.ReferredPatientSortKey;
@@ -43,9 +47,8 @@ public class ReferredAppointmentInfoService {
   private final ReferredAppointmentInfoRepository referredAppointmentInfoRepository;
   private final RegistrationSupport registrationSupport;
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public ReferredAppointmentInfoDto saveReferredAppointmentInfo(PrescriptionDto prescriptionDto) {
-
     ReferredType referredType;
     if (!StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId())) {
       referredType = ReferredType.Department;
@@ -87,9 +90,8 @@ public class ReferredAppointmentInfoService {
         return List.of(new DepartmentDto());
     }*/
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public ReferredAppointmentInfoDto updateReferredAppointmentInfo(PrescriptionDto prescriptionDto) {
-
     final QReferredAppointmentInfo qReferredAppointmentInfo = QReferredAppointmentInfo.referredAppointmentInfo;
     final JPAQuery<ReferredAppointmentInfo> query = new JPAQuery<>(entityManager);
     var referredAppointmentInfoDb = query.from(qReferredAppointmentInfo)
@@ -130,10 +132,9 @@ public class ReferredAppointmentInfoService {
     referredAppointmentInfo.setIsAppointed(false);
     var referredAppointmentInfoFromDb = referredAppointmentInfoRepository.save(referredAppointmentInfo);
     return mapReferredAppointmentInfoDto(referredAppointmentInfoFromDb);
-
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public ReferredAppointmentInfoDto updateAppointmentStatus(ReferredAppointmentInfoDto referredPatientDto) {
     final QReferredAppointmentInfo rp = QReferredAppointmentInfo.referredAppointmentInfo;
     final JPAQuery<ReferredAppointmentInfo> query = new JPAQuery<>(entityManager);
@@ -147,7 +148,6 @@ public class ReferredAppointmentInfoService {
   public Page<ReferredAppointmentInfoDto> searchReferredAppointmentInfo(ReferredAppointmentInfoSearchDto searchDto) {
     Predicate predicate = getReferredPatientPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, ReferredPatientSortKey.sortKeyMap);
-
     final QReferredAppointmentInfo rp = QReferredAppointmentInfo.referredAppointmentInfo;
     final JPAQuery<ReferredAppointmentInfo> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(ReferredAppointmentInfo.class));
@@ -183,7 +183,8 @@ public class ReferredAppointmentInfoService {
     return new PageImpl<>(getReferredPatientDtoWithDetailList(referredPatientList));
   }
 
-  private List<ReferredAppointmentInfoDto> getReferredPatientDtoWithDetailList(List<ReferredAppointmentInfo> referredAppointmentInfoList) {
+  @org.springframework.transaction.annotation.Transactional
+  public List<ReferredAppointmentInfoDto> getReferredPatientDtoWithDetailList(List<ReferredAppointmentInfo> referredAppointmentInfoList) {
     final QPrescription p = QPrescription.prescription;
     final QAppointment a = QAppointment.appointment;
     final QTicket t = QTicket.ticket;
@@ -209,19 +210,16 @@ public class ReferredAppointmentInfoService {
       .fetch();
     Map<String, Appointment> appointmentMap = appointmentList.stream()
       .collect(Collectors.toMap(appointment -> appointment.getId(), appointment -> appointment));
-
     List<String> ticketIdList = referredAppointmentInfoList.stream()
       .filter(referredPatient -> referredPatient.getTicketId() != null)
       .map(referredPatient -> referredPatient.getTicketId())
       .distinct()
       .collect(Collectors.toList());
-
     final JPAQuery<Ticket> tQuery = new JPAQuery<>(entityManager);
     var ticketList = tQuery.from(t)
       .where(t.id.in(ticketIdList))
       .fetch();
     Map<String, Ticket> ticketMap = ticketList.stream().collect(Collectors.toMap(ticket -> ticket.getId(), ticket -> ticket));
-
     referredAppointmentInfoList.stream()
       .map(referredPatient -> {
         referredPatient.setPrescription(Objects.nonNull(referredPatient.getPrescriptionId()) ? prescriptionMap.get(referredPatient.getPrescriptionId()) : null);
@@ -229,7 +227,6 @@ public class ReferredAppointmentInfoService {
         referredPatient.setTicket(Objects.nonNull(referredPatient.getTicketId()) ? ticketMap.get(referredPatient.getTicketId()) : null);
         return referredPatient;
       }).collect(Collectors.toList());
-
     return getReferredAppointmentInfoDtoList(referredAppointmentInfoList);
   }
 
@@ -245,4 +242,5 @@ public class ReferredAppointmentInfoService {
       .distinct()
       .collect(Collectors.toList());
   }
+
 }

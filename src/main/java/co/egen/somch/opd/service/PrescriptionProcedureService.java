@@ -37,11 +37,12 @@ import static co.egen.somch.opd.service.transform.PrescriptionProcedureTransform
 @Service
 @AllArgsConstructor
 public class PrescriptionProcedureService {
+
   private final PrescriptionProcedureRepository prescriptionProcedureRepository;
   private final EntityManager entityManager;
   private final ClinicalSupport clinicalSupport;
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public List<PrescriptionProcedure> savePrescriptionProcedure(List<PrescriptionProcedure> prescriptionProcedureList) {
     prescriptionProcedureList.forEach(e -> {
       if (Objects.isNull(e.getPrescription()) || Objects.isNull(e.getPrescription().getId())) {
@@ -81,11 +82,9 @@ public class PrescriptionProcedureService {
       .leftJoin(pad.prescription, p)
       .where(predicate)
       .fetch();
-
     List<PrescriptionProcedureDto> resultList = prescriptionProcedureList.stream()
       .map(prescriptionProcedure -> mapPrescriptionProcedureDto(prescriptionProcedure))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList);
   }
 
@@ -103,14 +102,13 @@ public class PrescriptionProcedureService {
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();
-
     List<PrescriptionProcedureDto> resultList = prescriptionProcedureList.stream()
       .map(prescriptionProcedure -> mapPrescriptionProcedureDto(prescriptionProcedure))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void updatePrescriptionProcedureByPrescriptionId(Prescription prescription, List<PrescriptionProcedureDto> requestedPrescriptionProcedureDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionProcedureDtoList)) {
 

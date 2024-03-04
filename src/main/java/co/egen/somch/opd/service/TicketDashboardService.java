@@ -21,35 +21,31 @@ public class TicketDashboardService {
   private final TicketQueryService ticketQueryService;
 
   public TotalTicketResponse getTotalTicket(TicketSearchDto searchDto) {
-
     List<Ticket> ticketList = ticketQueryService.searchList(searchDto);
-
     return TotalTicketResponse.builder()
+      .startDate(searchDto.getFromDate())
+      .startDateFormatted(DateUtility.formatDate(searchDto.getFromDate()))
+      .endDate(searchDto.getToDate())
+      .endDateFormatted(DateUtility.formatDate(searchDto.getToDate()))
+      .totalTicket(ticketList.size())
+      .build();
+  }
+
+  public List<TotalTicketDepartmentWiseResponse> getDepartmentWiseTotalTicket(TicketSearchDto searchDto) {
+    Map<String, List<Ticket>> patientRegInfoGroupByDepartmentId = ticketQueryService.searchList(searchDto).stream()
+      .collect(Collectors.groupingBy(Ticket::getDepartmentId));
+    return patientRegInfoGroupByDepartmentId.entrySet().stream()
+      .map(itm -> TotalTicketDepartmentWiseResponse.builder()
         .startDate(searchDto.getFromDate())
         .startDateFormatted(DateUtility.formatDate(searchDto.getFromDate()))
         .endDate(searchDto.getToDate())
         .endDateFormatted(DateUtility.formatDate(searchDto.getToDate()))
-        .totalTicket(ticketList.size())
-        .build();
-
+        .departmentId(itm.getKey())
+        .departmentName(itm.getValue().stream().findFirst().orElseThrow().getDepartmentName())
+        .totalTicket(itm.getValue().size())
+        .build()).sorted(Comparator.comparing(TotalTicketDepartmentWiseResponse::getDepartmentName,
+        Comparator.nullsFirst(Comparator.naturalOrder())))
+      .collect(Collectors.toList());
   }
 
-  public List<TotalTicketDepartmentWiseResponse> getDepartmentWiseTotalTicket(TicketSearchDto searchDto) {
-
-    Map<String, List<Ticket>> patientRegInfoGroupByDepartmentId = ticketQueryService.searchList(searchDto).stream()
-        .collect(Collectors.groupingBy(Ticket::getDepartmentId));
-
-    return patientRegInfoGroupByDepartmentId.entrySet().stream()
-        .map(itm -> TotalTicketDepartmentWiseResponse.builder()
-            .startDate(searchDto.getFromDate())
-            .startDateFormatted(DateUtility.formatDate(searchDto.getFromDate()))
-            .endDate(searchDto.getToDate())
-            .endDateFormatted(DateUtility.formatDate(searchDto.getToDate()))
-            .departmentId(itm.getKey())
-            .departmentName(itm.getValue().stream().findFirst().orElseThrow().getDepartmentName())
-            .totalTicket(itm.getValue().size())
-            .build()).sorted(Comparator.comparing(TotalTicketDepartmentWiseResponse::getDepartmentName,
-            Comparator.nullsFirst(Comparator.naturalOrder())))
-        .collect(Collectors.toList());
-  }
 }

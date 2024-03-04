@@ -33,12 +33,11 @@ public class TeleMedicineEntryService {
   private final TeleMedicineEntryQueryService teleMedicineEntryQueryService;
   private final RegistrationSupport registrationSupport;
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public TeleMedicineEntryDto saveTelemedicineEntry(TeleMedicineEntryDto teleMedicineEntryDto) {
     teleMedicineValidatorService.ifTelemedicineEntryDetailNotFoundThrow(teleMedicineEntryDto);
-
     TeleMedicineEntry teleMedicineEntry = TransformUtil.copyProp(teleMedicineEntryDto, TeleMedicineEntry.class);
-    TeleMedicineEntry teleMedicineEntrySaved =  teleMedicineEntryRepository.save(teleMedicineEntry);
+    TeleMedicineEntry teleMedicineEntrySaved = teleMedicineEntryRepository.save(teleMedicineEntry);
 
     List<TeleMedicineEntryDetail> teleMedicineEntryDetailList = teleMedicineEntryDto.
       getTeleMedicineEntryDetailDtoList().stream().map(e -> {
@@ -46,7 +45,6 @@ public class TeleMedicineEntryService {
           .setTeleMedicineEntry(teleMedicineEntrySaved);
       }).collect(Collectors.toList());
     teleMedicineEntryDetailRepository.saveAll(teleMedicineEntryDetailList);
-
     return TelemedicineEntryTransform.transformTelemedicineEntryDto(teleMedicineEntry, teleMedicineEntryDetailList);
   }
 
@@ -58,7 +56,6 @@ public class TeleMedicineEntryService {
       .map(e -> e.getTeleMedicineEntryResponseDto().getDoctorId())
       .distinct()
       .collect(Collectors.toList());
-
     List<EmployeeDepartmentDto> employeeDepartmentDtoList = registrationSupport.searchEmployeeDepartment(
       new EmployeeDepartmentSearchDto().builder()
         .employeeIdList(employeeIdList)
@@ -66,10 +63,8 @@ public class TeleMedicineEntryService {
         .size(50)
         .build()
     ).getContent();
-
     List<TeleMedicineEntryDetailResponseDto> transformWithDepartmentList = TelemedicineEntryTransform
       .toTransformWithAddedDepartments(transformList, employeeDepartmentDtoList);
-
     return new PageImpl<>(transformWithDepartmentList, page.getPageable(), page.getTotalElements());
   }
 }

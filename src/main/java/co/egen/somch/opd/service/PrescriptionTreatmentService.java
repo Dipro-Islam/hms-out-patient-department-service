@@ -6,6 +6,7 @@ import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.TransformUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTreatmentSearchDto;
 import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.entity.QPrescriptionTreatment;
 import co.egen.somch.opd.repository.PrescriptionTreatmentRepository;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.predicate.PrescriptionTreatmentPredicate;
@@ -36,6 +37,7 @@ public class PrescriptionTreatmentService {
   private final PrescriptionTreatmentRepository prescriptionTreatmentRepository;
   private final CurrentEmployeeProvider currentEmployeeProvider;
 
+  @org.springframework.transaction.annotation.Transactional
   public List<PrescriptionTreatment>  savePrescriptionTreatment(List<PrescriptionTreatment> prescriptionTreatmentList) {
     prescriptionTreatmentList.forEach(ptd->{
       if(Objects.isNull(ptd.getPrescription()) || Objects.isNull(ptd.getPrescription().getId())){
@@ -51,15 +53,12 @@ public class PrescriptionTreatmentService {
       prescriptionTreatment.setReplaceMedicineName(null);
       prescriptionTreatment.setGivenTotalMedicineForReplace(0.0);
     }
-
     return prescriptionTreatmentRepository.saveAll(prescriptionTreatmentList);
   }
 
   public Page<PrescriptionTreatmentDto> search(PrescriptionTreatmentSearchDto prescriptionTreatmentSearchDto) {
-
     //todo use this in search
     //currentEmployeeProvider.getCurrentEmployee().getId();
-
     final QPrescriptionTreatment qPrescriptionTreatment = QPrescriptionTreatment.prescriptionTreatment;
     final JPAQuery<PrescriptionTreatment> query = new JPAQuery<>(entityManager);
     Pageable pageable = PageRequest.of(prescriptionTreatmentSearchDto.getPage(), prescriptionTreatmentSearchDto.getSize());
@@ -70,10 +69,8 @@ public class PrescriptionTreatmentService {
       .offset(pageable.getOffset())
       .orderBy(qPrescriptionTreatment.createdDate.desc())
       .fetch();
-
     List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList =
       toPrescriptionTreatmentDtoList(prescriptionTreatmentList);
-
     return new PageImpl<>(prescriptionTreatmentDtoList, pageable, query.fetchCount());
   }
 
@@ -85,7 +82,7 @@ public class PrescriptionTreatmentService {
     return Collections.EMPTY_LIST;
   }
 
-  private List<PrescriptionTreatment> getPrescriptionTreatmentList(String prescriptionId) {
+  public List<PrescriptionTreatment> getPrescriptionTreatmentList(String prescriptionId) {
     final QPrescriptionTreatment qPrescriptionTreatment = QPrescriptionTreatment.prescriptionTreatment;
     final JPAQuery<PrescriptionTreatment> complaintQuery = new JPAQuery<>(entityManager);
     return complaintQuery.from(qPrescriptionTreatment)
@@ -94,4 +91,5 @@ public class PrescriptionTreatmentService {
       .orderBy(qPrescriptionTreatment.treatmentSerial.asc())
       .fetch();
   }
+
 }

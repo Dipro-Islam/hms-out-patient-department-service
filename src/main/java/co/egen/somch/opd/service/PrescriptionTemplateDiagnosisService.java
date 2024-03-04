@@ -24,42 +24,46 @@ import static co.egen.somch.opd.service.transform.PrescriptionTemplateDiagnosisT
 @Service
 @AllArgsConstructor
 public class PrescriptionTemplateDiagnosisService {
-    private final PrescriptionTemplateDiagnosisRepository prescriptionTemplateDiagnosisRepository;
-    private final EntityManager entityManager;
 
-    public void savePrescriptionTemplateDiagnosis(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateDiagnosisDto> prescriptionTemplateDiagnosisDtoList) {
-        if (!CollectionUtils.isEmpty(prescriptionTemplateDiagnosisDtoList)) {
-            List<PrescriptionTemplateDiagnosis> prescriptionTemplateDiagnosisList =
-                    mapPrescriptionTemplateDiagnosisList(prescriptionTemplate, prescriptionTemplateDiagnosisDtoList);
-            var prescriptionTemplateDiagnosisList2 =
-                    prescriptionTemplateDiagnosisList.stream().filter(e -> Objects.equals(e.getEnabled(), true)).collect(Collectors.toList());
-            prescriptionTemplateDiagnosisRepository.saveAll(prescriptionTemplateDiagnosisList2);
-        }
-    }
+  private final PrescriptionTemplateDiagnosisRepository prescriptionTemplateDiagnosisRepository;
+  private final EntityManager entityManager;
 
-    public List<PrescriptionTemplateDiagnosisDto> prescriptionTemplateDiagnosisDtoListByPrescriptionTemplateId(String prescriptionTemplateId) {
-        List<PrescriptionTemplateDiagnosis> prescriptionTemplateDiagnosisList = getPrescriptionTemplateDiagnosisList(prescriptionTemplateId);
-        if (!CollectionUtils.isEmpty(prescriptionTemplateDiagnosisList)) {
-            return mapPrescriptionTemplateDiagnosisDtoList(prescriptionTemplateDiagnosisList);
-        }
-        return Collections.EMPTY_LIST;
+  @org.springframework.transaction.annotation.Transactional
+  public void savePrescriptionTemplateDiagnosis(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateDiagnosisDto> prescriptionTemplateDiagnosisDtoList) {
+    if (!CollectionUtils.isEmpty(prescriptionTemplateDiagnosisDtoList)) {
+      List<PrescriptionTemplateDiagnosis> prescriptionTemplateDiagnosisList =
+        mapPrescriptionTemplateDiagnosisList(prescriptionTemplate, prescriptionTemplateDiagnosisDtoList);
+      var prescriptionTemplateDiagnosisList2 =
+        prescriptionTemplateDiagnosisList.stream().filter(e -> Objects.equals(e.getEnabled(), true)).collect(Collectors.toList());
+      prescriptionTemplateDiagnosisRepository.saveAll(prescriptionTemplateDiagnosisList2);
     }
+  }
 
-    public void updatePrescriptionTemplateDiagnosis(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateDiagnosisDto> requestedPrescriptionTemplateDiagnosisDtoList) {
-        if (Objects.nonNull(prescriptionTemplate) && !CollectionUtils.isEmpty(requestedPrescriptionTemplateDiagnosisDtoList)) {
-            List<PrescriptionTemplateDiagnosis> requestedPrescriptionTemplateDiagnosisList = requestedPrescriptionTemplateDiagnosisDtoList.stream()
-                    .map(prescriptionTemplateDiagnosisDto -> mapPrescriptionTemplateDiagnosis(prescriptionTemplate, prescriptionTemplateDiagnosisDto))
-                    .collect(Collectors.toList());
-            prescriptionTemplateDiagnosisRepository.saveAll(requestedPrescriptionTemplateDiagnosisList);
-        }
+  public List<PrescriptionTemplateDiagnosisDto> prescriptionTemplateDiagnosisDtoListByPrescriptionTemplateId(String prescriptionTemplateId) {
+    List<PrescriptionTemplateDiagnosis> prescriptionTemplateDiagnosisList = getPrescriptionTemplateDiagnosisList(prescriptionTemplateId);
+    if (!CollectionUtils.isEmpty(prescriptionTemplateDiagnosisList)) {
+      return mapPrescriptionTemplateDiagnosisDtoList(prescriptionTemplateDiagnosisList);
     }
+    return Collections.EMPTY_LIST;
+  }
 
-    private List<PrescriptionTemplateDiagnosis> getPrescriptionTemplateDiagnosisList(String prescriptionTemplateId) {
-        final QPrescriptionTemplateDiagnosis pdia = QPrescriptionTemplateDiagnosis.prescriptionTemplateDiagnosis;
-        final JPAQuery<PrescriptionTemplateDiagnosis> diagnosisQuery = new JPAQuery<>(entityManager);
-        return diagnosisQuery.from(pdia)
-                .where(pdia.enabled.eq(true)
-                        .and(pdia.prescriptionTemplateId.eq(prescriptionTemplateId)))
-                .fetch();
+  @org.springframework.transaction.annotation.Transactional
+  public void updatePrescriptionTemplateDiagnosis(PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateDiagnosisDto> requestedPrescriptionTemplateDiagnosisDtoList) {
+    if (Objects.nonNull(prescriptionTemplate) && !CollectionUtils.isEmpty(requestedPrescriptionTemplateDiagnosisDtoList)) {
+      List<PrescriptionTemplateDiagnosis> requestedPrescriptionTemplateDiagnosisList = requestedPrescriptionTemplateDiagnosisDtoList.stream()
+        .map(prescriptionTemplateDiagnosisDto -> mapPrescriptionTemplateDiagnosis(prescriptionTemplate, prescriptionTemplateDiagnosisDto))
+        .collect(Collectors.toList());
+      prescriptionTemplateDiagnosisRepository.saveAll(requestedPrescriptionTemplateDiagnosisList);
     }
+  }
+
+  private List<PrescriptionTemplateDiagnosis> getPrescriptionTemplateDiagnosisList(String prescriptionTemplateId) {
+    final QPrescriptionTemplateDiagnosis pdia = QPrescriptionTemplateDiagnosis.prescriptionTemplateDiagnosis;
+    final JPAQuery<PrescriptionTemplateDiagnosis> diagnosisQuery = new JPAQuery<>(entityManager);
+    return diagnosisQuery.from(pdia)
+      .where(pdia.enabled.eq(true)
+        .and(pdia.prescriptionTemplateId.eq(prescriptionTemplateId)))
+      .fetch();
+  }
+
 }
