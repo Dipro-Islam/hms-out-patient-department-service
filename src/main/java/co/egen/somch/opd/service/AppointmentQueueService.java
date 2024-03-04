@@ -8,8 +8,6 @@ import co.egen.somch.opd.service.common.EntityValidationService;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import javax.persistence.EntityManager;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -18,82 +16,76 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-@Transactional
 @RequiredArgsConstructor
 public class AppointmentQueueService {
-    
-    private final EntityManager entityManager;
-    private final EntityValidationService entityValidationService;
-    
-    public List<AppointmentQueueResponseDto> getAllAppointmentQueueList(List<String> roomIdList) {
-        final QAppointment appointment = QAppointment.appointment;
-        final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
-        List<Appointment> appointmentList = query.from(appointment)
-            .where(appointment.roomId.in(roomIdList)
-                       .and(appointment.appointmentDate.eq(LocalDate.now())))
-            .fetch();
-        List<AppointmentQueueResponseDto> appointmentQueueResponseDtoList = new ArrayList<>();
-        
-        //todo make it more functional
-        for(String roomId: roomIdList){
-            AppointmentQueueResponseDto appointmentQueueResponseDto;
-            Optional<Appointment> currentPrescribingAppointment = appointmentList.stream()
-                .filter(e-> e.getAppointmentStatus().equals(AppointmentStatus.Prescribing)
-                    && e.getRoomId().equals(roomId))
-                .findFirst();
-            if(currentPrescribingAppointment.isPresent()){
-                Optional<Appointment> nextPendingAppointment = appointmentList.stream()
-                    .filter(e-> e.getAppointmentStatus().equals(AppointmentStatus.Pending)
-                        && e.getRoomId().equals(roomId)
-                        && e.getSerialNo()> currentPrescribingAppointment.get().getSerialNo() )
-                    .findFirst();
-                if(nextPendingAppointment.isPresent()){
-                    appointmentQueueResponseDto =new AppointmentQueueResponseDto(
-                        currentPrescribingAppointment.get().getAppointmentNcId(),
-                        currentPrescribingAppointment.get().getSerialNo(),
-                        nextPendingAppointment.get().getAppointmentNcId(),
-                        nextPendingAppointment.get().getSerialNo(),
-                        currentPrescribingAppointment.get().getRoomId(),
-                        currentPrescribingAppointment.get().getRoomName());
-                }else{
-                    appointmentQueueResponseDto =new AppointmentQueueResponseDto(
-                        currentPrescribingAppointment.get().getAppointmentNcId(),
-                        currentPrescribingAppointment.get().getSerialNo(),
-                        null,
-                        null,
-                        currentPrescribingAppointment.get().getRoomId(),
-                        currentPrescribingAppointment.get().getRoomName());
-                }
-            }
-           else{
-                Optional<Appointment> nextPendingAppointment = appointmentList.stream()
-                    .sorted(Comparator.comparingInt(Appointment::getSerialNo))
-                    .filter(e-> e.getAppointmentStatus().equals(AppointmentStatus.Pending)
-                        && e.getRoomId().equals(roomId))
-                    .findFirst();
-                if(nextPendingAppointment.isPresent()){
-                    appointmentQueueResponseDto =new AppointmentQueueResponseDto(
-                        null,
-                        null,
-                        nextPendingAppointment.get().getAppointmentNcId(),
-                        nextPendingAppointment.get().getSerialNo(),
-                        nextPendingAppointment.get().getRoomId(),
-                        nextPendingAppointment.get().getRoomName());
-                }
-                else{
-                    appointmentQueueResponseDto =new AppointmentQueueResponseDto(
-                        null,
-                        null,
-                        null,
-                        null,
-                        null,
-                        null);
-                }
 
-            }
-            appointmentQueueResponseDtoList.add(appointmentQueueResponseDto);
+  private final EntityManager entityManager;
+
+  @org.springframework.transaction.annotation.Transactional
+  public List<AppointmentQueueResponseDto> getAllAppointmentQueueList(List<String> roomIdList) {
+    final QAppointment appointment = QAppointment.appointment;
+    final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
+    List<Appointment> appointmentList = query.from(appointment)
+      .where(appointment.roomId.in(roomIdList)
+        .and(appointment.appointmentDate.eq(LocalDate.now())))
+      .fetch();
+    List<AppointmentQueueResponseDto> appointmentQueueResponseDtoList = new ArrayList<>();
+    for (String roomId : roomIdList) {
+      AppointmentQueueResponseDto appointmentQueueResponseDto;
+      Optional<Appointment> currentPrescribingAppointment = appointmentList.stream()
+        .filter(e -> e.getAppointmentStatus().equals(AppointmentStatus.Prescribing)
+          && e.getRoomId().equals(roomId))
+        .findFirst();
+      if (currentPrescribingAppointment.isPresent()) {
+        Optional<Appointment> nextPendingAppointment = appointmentList.stream()
+          .filter(e -> e.getAppointmentStatus().equals(AppointmentStatus.Pending)
+            && e.getRoomId().equals(roomId)
+            && e.getSerialNo() > currentPrescribingAppointment.get().getSerialNo())
+          .findFirst();
+        if (nextPendingAppointment.isPresent()) {
+          appointmentQueueResponseDto = new AppointmentQueueResponseDto(
+            currentPrescribingAppointment.get().getAppointmentNcId(),
+            currentPrescribingAppointment.get().getSerialNo(),
+            nextPendingAppointment.get().getAppointmentNcId(),
+            nextPendingAppointment.get().getSerialNo(),
+            currentPrescribingAppointment.get().getRoomId(),
+            currentPrescribingAppointment.get().getRoomName());
+        } else {
+          appointmentQueueResponseDto = new AppointmentQueueResponseDto(
+            currentPrescribingAppointment.get().getAppointmentNcId(),
+            currentPrescribingAppointment.get().getSerialNo(),
+            null,
+            null,
+            currentPrescribingAppointment.get().getRoomId(),
+            currentPrescribingAppointment.get().getRoomName());
         }
-        return appointmentQueueResponseDtoList;
+      } else {
+        Optional<Appointment> nextPendingAppointment = appointmentList.stream()
+          .sorted(Comparator.comparingInt(Appointment::getSerialNo))
+          .filter(e -> e.getAppointmentStatus().equals(AppointmentStatus.Pending)
+            && e.getRoomId().equals(roomId))
+          .findFirst();
+        if (nextPendingAppointment.isPresent()) {
+          appointmentQueueResponseDto = new AppointmentQueueResponseDto(
+            null,
+            null,
+            nextPendingAppointment.get().getAppointmentNcId(),
+            nextPendingAppointment.get().getSerialNo(),
+            nextPendingAppointment.get().getRoomId(),
+            nextPendingAppointment.get().getRoomName());
+        } else {
+          appointmentQueueResponseDto = new AppointmentQueueResponseDto(
+            null,
+            null,
+            null,
+            null,
+            null,
+            null);
+        }
+      }
+      appointmentQueueResponseDtoList.add(appointmentQueueResponseDto);
     }
-    
+    return appointmentQueueResponseDtoList;
+  }
+
 }

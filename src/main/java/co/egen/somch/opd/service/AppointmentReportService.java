@@ -31,7 +31,6 @@ import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.io.InputStream;
 import java.time.LocalDate;
@@ -40,7 +39,6 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Service
-@Transactional
 @RequiredArgsConstructor
 public class AppointmentReportService {
 
@@ -53,6 +51,7 @@ public class AppointmentReportService {
 
   private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
 
+  @org.springframework.transaction.annotation.Transactional
   public byte[] generateTicketAppointmentDetailReport(AppointmentSearchDto searchDto) throws Exception {
 
     List<Appointment> appointmentList = appointmentQueryService.searchList(searchDto);
@@ -103,7 +102,7 @@ public class AppointmentReportService {
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
-
+  @org.springframework.transaction.annotation.Transactional
   public byte[] generateTicketAppointmentSummaryReport(AppointmentSearchDto searchDto) throws JRException {
 
     InputStream reportFile = function.apply("/reports/jrxml/department_wise_appointment_summaryV2.jrxml");
@@ -138,7 +137,7 @@ public class AppointmentReportService {
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
-
+  @org.springframework.transaction.annotation.Transactional
   public byte[] generateTicketSummaryReport(TicketSearchDto searchDto) throws Exception {
 
     searchDto.setPaidFlag(Boolean.TRUE);
@@ -186,6 +185,7 @@ public class AppointmentReportService {
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public byte[] generateTicketDetailReport(TicketSearchDto searchDto) throws Exception {
 
     searchDto.setPaidFlag(Boolean.TRUE);
@@ -243,7 +243,7 @@ public class AppointmentReportService {
 
   }
 
-
+  @org.springframework.transaction.annotation.Transactional
   public byte[] printEmergencyDepartmentPatientAppointmentDetailReport(AppointmentSearchDto searchDto) throws JRException {
 
     InputStream reportFile = function.apply("/reports/jrxml/emergency_department_patient_appointment_detailV1.jrxml");
@@ -300,6 +300,7 @@ public class AppointmentReportService {
 
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public byte[] printEmergencyDepartmentPatientAppointmentSummaryReport(AppointmentSearchDto searchDto) throws JRException {
 
     List<Appointment> appointmentList =  appointmentQueryService
@@ -335,6 +336,7 @@ public class AppointmentReportService {
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public byte[] printEmergencyTicketCollectionDetailReport(TicketSearchDto searchDto) throws JRException {
 
     searchDto.setPaidFlag(Boolean.TRUE);
@@ -373,8 +375,6 @@ public class AppointmentReportService {
         itm.setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
       });
     });
-
-
     InputStream reportFile = function.apply("/reports/jrxml/opd_ticket_collection_detail_report.jrxml");
 
     Map<String, Object> params = new HashMap<>();
@@ -391,6 +391,6 @@ public class AppointmentReportService {
                 new JRBeanCollectionDataSource(ticketCollectionDetailReportDtoList): new JREmptyDataSource());
 
     return JasperExportManager.exportReportToPdf(jasperPrint);
-
   }
+
 }

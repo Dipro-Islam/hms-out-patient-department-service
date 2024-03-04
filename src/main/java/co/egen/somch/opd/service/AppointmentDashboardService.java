@@ -21,9 +21,7 @@ public class AppointmentDashboardService {
   private final AppointmentQueryService appointmentQueryService;
 
   public TotalAppointmentResponse getTotalAppointment(AppointmentSearchDto searchDto) {
-
     List<Appointment> appointmentList = appointmentQueryService.searchList(searchDto);
-
     return TotalAppointmentResponse.builder()
         .startDate(searchDto.getStartDate())
         .startDateFormatted(DateUtility.formatDate(searchDto.getStartDate()))
@@ -31,14 +29,11 @@ public class AppointmentDashboardService {
         .endDateFormatted(DateUtility.formatDate(searchDto.getEndDate()))
         .totalAppointment(appointmentList.size())
         .build();
-
   }
 
   public List<TotalAppointmentDepartmentWiseResponse> getDepartmentWiseTotalAppointment(AppointmentSearchDto searchDto) {
-
     Map<String, List<Appointment>> patientRegInfoGroupByDepartmentId = appointmentQueryService.searchList(searchDto).stream()
         .collect(Collectors.groupingBy(Appointment::getDepartmentId));
-
     return patientRegInfoGroupByDepartmentId.entrySet().stream()
         .map(itm -> TotalAppointmentDepartmentWiseResponse.builder()
             .startDate(searchDto.getStartDate())
