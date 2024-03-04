@@ -27,12 +27,12 @@ import static co.egen.somch.opd.service.transform.PrescriptionDentalFindingTrans
 @Service
 @AllArgsConstructor
 public class PrescriptionDentalFindingService {
+
   private final PrescriptionDentalFindingRepository prescriptionDentalFindingRepository;
   private final PrescriptionDentalFindingDetailService prescriptionDentalFindingDetailService;
   private final EntityManager entityManager;
 
-
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public List<PrescriptionDentalFinding> savePrescriptionDentalFinding(List<PrescriptionDentalFinding> prescriptionDentalFindingList) {
     if (!CollectionUtils.isEmpty(prescriptionDentalFindingList)) {
       prescriptionDentalFindingList.forEach(prescriptionDentalFinding -> {
@@ -62,6 +62,7 @@ public class PrescriptionDentalFindingService {
               prescriptionDentalFindingRepository.saveAll(prescriptionDentalFindingList);
           }
       }*/
+  @org.springframework.transaction.annotation.Transactional
   public void updatePrescriptionDentalFinding(Prescription prescription, List<PrescriptionDentalFindingDto> prescriptionDentalFindingDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionDentalFindingDtoList)) {
       prescriptionDentalFindingDtoList.forEach(e -> {
@@ -87,7 +88,6 @@ public class PrescriptionDentalFindingService {
       .where(qPrescriptionDentalFinding.enabled.eq(true)
         .and(qPrescriptionDentalFinding.prescriptionId.eq(prescriptionId)))
       .fetch();
-
     if (!CollectionUtils.isEmpty(prescriptionDentalFindingList)) {
       List<PrescriptionDentalFindingDto> prescriptionDentalFindingDtoList = mapPrescriptionDentalFindingDtoList(prescriptionDentalFindingList);
       for (PrescriptionDentalFindingDto prescriptionDentalFindingDto : prescriptionDentalFindingDtoList) {

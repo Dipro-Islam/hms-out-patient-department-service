@@ -4,6 +4,23 @@ import co.egen.somch.common.dto.clinical_service.PatientAdmissionInfoDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.entity.QPrescription;
+import co.egen.somch.opd.entity.QPrescriptionAdvice;
+import co.egen.somch.opd.entity.QPrescriptionAllergy;
+import co.egen.somch.opd.entity.QPrescriptionChiefComplaint;
+import co.egen.somch.opd.entity.QPrescriptionChronicDisease;
+import co.egen.somch.opd.entity.QPrescriptionDentalFinding;
+import co.egen.somch.opd.entity.QPrescriptionDentalTreatmentPlan;
+import co.egen.somch.opd.entity.QPrescriptionDiagnosis;
+import co.egen.somch.opd.entity.QPrescriptionEye;
+import co.egen.somch.opd.entity.QPrescriptionFileUpload;
+import co.egen.somch.opd.entity.QPrescriptionInvestigation;
+import co.egen.somch.opd.entity.QPrescriptionMedicalHistory;
+import co.egen.somch.opd.entity.QPrescriptionPastHistory;
+import co.egen.somch.opd.entity.QPrescriptionProcedure;
+import co.egen.somch.opd.entity.QPrescriptionTherapy;
+import co.egen.somch.opd.entity.QPrescriptionTreatment;
+import co.egen.somch.opd.entity.QPrescriptionVital;
 import co.egen.somch.opd.repository.*;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
@@ -38,16 +55,14 @@ public class PrescriptionCompositionServiceForAdmission {
   private final PrescriptionMedicalHistoryRepository prescriptionMedicalHistoryRepository;
   private final PrescriptionEyeRepository prescriptionEyeRepository;
 
-
   @Transactional
-  public PrescriptionDto updatePrescriptionWithCompositionListForAdmissionInfo(PatientAdmissionInfoDto patientAdmissionInfoDto) {
-
+  public PrescriptionDto updatePrescriptionWithCompositionListForAdmissionInfo(
+    PatientAdmissionInfoDto patientAdmissionInfoDto) {
     final QPrescription qPrescription = QPrescription.prescription;
     final JPAQuery<Prescription> prescriptionJPAQuery = new JPAQuery<>(entityManager);
     var prescriptionFromDb = prescriptionJPAQuery.from(qPrescription)
       .where(qPrescription.id.eq(patientAdmissionInfoDto.getPrescriptionId()))
       .fetchFirst();
-
     if (Objects.isNull(prescriptionFromDb)) {
       throw new UserInformException("Prescription not found");
     }
@@ -301,4 +316,5 @@ public class PrescriptionCompositionServiceForAdmission {
     }
     return new PrescriptionDto();
   }
+
 }

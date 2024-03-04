@@ -24,6 +24,7 @@ public class PrescriptionFileUploadService {
   private final PrescriptionFileUploadRepository prescriptionFileUploadRepository;
   private final EntityManager entityManager;
 
+  @org.springframework.transaction.annotation.Transactional
   public List<PrescriptionFileUpload> saveFileUpload(List<PrescriptionFileUpload> prescriptionFileUploadList) {
     prescriptionFileUploadList.forEach(e -> {
       if (Objects.isNull(e.getPrescription()) || Objects.isNull(e.getPrescription().getId())) {
@@ -38,7 +39,6 @@ public class PrescriptionFileUploadService {
   }
 
   public static PrescriptionFileUpload mapPrescriptionFileUpload(Prescription prescription, PrescriptionFileUploadDto prescriptionFileUploadDto) {
-
     PrescriptionFileUpload prescriptionFileUpload = PrescriptionFileUpload.builder()
       .id(prescriptionFileUploadDto.getId())
       .docId(prescriptionFileUploadDto.getDocId())
@@ -53,6 +53,7 @@ public class PrescriptionFileUploadService {
     return prescriptionFileUpload;
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void updatePrescriptionFileUploadByPrescriptionId(Prescription prescription, List<PrescriptionFileUploadDto> prescriptionFileUploadDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionFileUploadDtoList)) {
       List<PrescriptionFileUpload> prescriptionFileUploadList = prescriptionFileUploadDtoList.stream()
@@ -63,9 +64,7 @@ public class PrescriptionFileUploadService {
   }
 
   public List<PrescriptionFileUploadDto> prescriptionFileUploadDtoListByPrescriptionId(String prescriptionId) {
-
     List<PrescriptionFileUpload> prescriptionFileUploadList = getPrescriptionFileUploadList(prescriptionId);
-
     if (!CollectionUtils.isEmpty(prescriptionFileUploadList)) {
       return prescriptionFileUploadList.stream().map(e -> toPrescriptionFileUploadDto(e))
         .collect(Collectors.toList());
@@ -74,7 +73,6 @@ public class PrescriptionFileUploadService {
   }
 
   public static PrescriptionFileUploadDto toPrescriptionFileUploadDto(PrescriptionFileUpload prescriptionFileUpload) {
-
     PrescriptionFileUploadDto prescriptionFileUploadDto = PrescriptionFileUploadDto.builder()
       .id(prescriptionFileUpload.getId())
       .docId(prescriptionFileUpload.getDocId())
@@ -87,7 +85,6 @@ public class PrescriptionFileUploadService {
     prescriptionFileUploadDto.setEnabled(prescriptionFileUpload.getEnabled());
     return prescriptionFileUploadDto;
   }
-
 
   private List<PrescriptionFileUpload> getPrescriptionFileUploadList(String prescriptionId) {
     final QPrescriptionFileUpload qPrescriptionFileUpload = QPrescriptionFileUpload.prescriptionFileUpload;

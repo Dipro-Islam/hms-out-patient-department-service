@@ -4,6 +4,8 @@ import co.egen.somch.common.dto.opd_service.PrescriptionChronicDiseaseDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.controller.request_dto.PrescriptionChronicDiseaseSearchDto;
 import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.entity.QPrescription;
+import co.egen.somch.opd.entity.QPrescriptionChronicDisease;
 import co.egen.somch.opd.repository.PrescriptionChronicDiseaseRepository;
 import co.egen.somch.opd.service.enums.PrescriptionChronicDiseaseSortKey;
 import com.querydsl.core.types.Predicate;
@@ -32,9 +34,11 @@ import static co.egen.somch.opd.service.transform.PrescriptionDiagnosisTransform
 @Service
 @AllArgsConstructor
 public class PrescriptionChronicDiseaseService {
+
   private final PrescriptionChronicDiseaseRepository prescriptionChronicDiseaseRepository;
   private final EntityManager entityManager;
 
+  @org.springframework.transaction.annotation.Transactional
   public List<PrescriptionChronicDisease> savePrescriptionChronicDisease(List<PrescriptionChronicDisease> prescriptionChronicDiseaseList) {
     prescriptionChronicDiseaseList.forEach(e -> {
       if (Objects.isNull(e.getPrescription()) || Objects.isNull(e.getPrescription().getId())) {
@@ -55,7 +59,6 @@ public class PrescriptionChronicDiseaseService {
       .where(pchr.enabled.eq(true)
         .and(pchr.prescriptionId.eq(prescriptionId)))
       .fetch();
-
     if (!CollectionUtils.isEmpty(prescriptionChronicDiseaseList)) {
       return mapPrescriptionChronicDiseaseDtoList(prescriptionChronicDiseaseList);
     }
@@ -72,11 +75,9 @@ public class PrescriptionChronicDiseaseService {
       .leftJoin(pad.prescription, p)
       .where(predicate)
       .fetch();
-
     List<PrescriptionChronicDiseaseDto> resultList = prescriptionChronicDiseaseList.stream()
       .map(prescriptionChronicDisease -> mapPrescriptionChronicDiseaseDto(prescriptionChronicDisease))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList);
   }
 
@@ -94,14 +95,13 @@ public class PrescriptionChronicDiseaseService {
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();
-
     List<PrescriptionChronicDiseaseDto> resultList = prescriptionChronicDiseaseList.stream()
       .map(prescriptionChronicDisease -> mapPrescriptionChronicDiseaseDto(prescriptionChronicDisease))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void updatePrescriptionChronicDiseaseByPrescriptionId(Prescription prescription, List<PrescriptionChronicDiseaseDto> requestedPrescriptionChronicDiseaseDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionChronicDiseaseDtoList)) {
       List<PrescriptionChronicDisease> requestedPrescriptionChronicDiseaseList = requestedPrescriptionChronicDiseaseDtoList.stream()

@@ -37,7 +37,7 @@ public class FavoriteTreatmentService {
   private final CurrentEmployeeProvider currentEmployeeProvider;
   private final EntityValidationService entityValidationService;
 
-
+  @org.springframework.transaction.annotation.Transactional
   public FavoriteTreatmentDto save(FavoriteTreatmentDto favoriteTreatmentDto) {
     FavoriteTreatment favoriteTreatment = toFavoriteTreatment(favoriteTreatmentDto);
     favoriteTreatment.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
@@ -45,7 +45,7 @@ public class FavoriteTreatmentService {
     return toFavoriteTreatmentDto(favoriteTreatmentRepository.save(favoriteTreatment));
   }
 
-
+  @org.springframework.transaction.annotation.Transactional
   public void delete(String id) {
     FavoriteTreatment favoriteTreatment = entityValidationService.validateFavoriteTreatment(id);
     if (Objects.nonNull(favoriteTreatment)) {
@@ -54,26 +54,22 @@ public class FavoriteTreatmentService {
     }
   }
 
-
-
   public Page<FavoriteTreatmentDto> searchFavoriteTreatmentPage(FavoriteTreatmentSearchDto favoriteTreatmentSearchDto) {
     Predicate predicate = getFavoriteTreatmentPredicate(favoriteTreatmentSearchDto);
     Pageable pageable = getPageable(favoriteTreatmentSearchDto, FavoriteTreatmentSortKey.sortKeyMap);
-
     final QFavoriteTreatment qFavoriteTreatment = QFavoriteTreatment.favoriteTreatment;
     final JPAQuery<FavoriteTreatment> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(FavoriteTreatment.class));
-
     var favoriteTreatmentList = querydsl.applySorting(pageable.getSort(), query)
             .from(qFavoriteTreatment)
             .where(predicate)
             .limit(pageable.getPageSize())
             .offset(pageable.getOffset())
             .fetch();
-
     List<FavoriteTreatmentDto> resultList = favoriteTreatmentList.stream()
             .map(favoriteTreatment -> toFavoriteTreatmentDto(favoriteTreatment))
             .collect(Collectors.toList());
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
+
 }

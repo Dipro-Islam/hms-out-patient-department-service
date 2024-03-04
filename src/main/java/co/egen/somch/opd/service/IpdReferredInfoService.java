@@ -26,7 +26,6 @@ import java.util.Objects;
 
 
 @Service
-@Transactional
 @RequiredArgsConstructor
 public class IpdReferredInfoService {
 
@@ -34,12 +33,10 @@ public class IpdReferredInfoService {
   private final IpdReferredInfoRepository ipdReferredInfoRepository;
   private final ClinicalSupport clinicalSupport;
 
-
+  @org.springframework.transaction.annotation.Transactional
   public IpdReferredInfoDto save(IpdReferredInfoDto ipdReferredInfoDto) {
-
   var patientAdmissionInfoDto =  clinicalSupport.getOneAdmissionInfoByPatient(
     new PatientAdmissionInfoSearchDto().setPatientId(ipdReferredInfoDto.getPatientId()));
-
     ipdReferredInfoDto.setWardId(patientAdmissionInfoDto.getWardId());
     ipdReferredInfoDto.setWardName(patientAdmissionInfoDto.getWardName());
     ipdReferredInfoDto.setBedId(patientAdmissionInfoDto.getBedId());
@@ -50,26 +47,26 @@ public class IpdReferredInfoService {
     ipdReferredInfoDto.setIpdReferredInfoStatusValue(IpdReferredInfoStatus.PENDING.getValue());
     ipdReferredInfoDto.setAdmittedUnderDoctorId(patientAdmissionInfoDto.getAdmittedUnderDoctorId());
     ipdReferredInfoDto.setAdmittedUnderDoctorName(patientAdmissionInfoDto.getAdmittedUnderDoctorName());
-
-
     return TransformUtil.copyProp(
       ipdReferredInfoRepository.save(
         TransformUtil.copyProp(ipdReferredInfoDto, IpdReferredInfo.class)), IpdReferredInfoDto.class);
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void update(PrescriptionDto prescriptionDto) {
-
     final QIpdReferredInfo qIpdReferredInfo = QIpdReferredInfo.ipdReferredInfo;
     final JPAQuery<IpdReferredInfo> query = new JPAQuery<>(entityManager);
     var ipdReferredInfoDtoFromDB = query.from(qIpdReferredInfo)
       .where(qIpdReferredInfo.prescriptionId.eq(prescriptionDto.getId()))
       .fetchFirst();
     if (Objects.isNull(ipdReferredInfoDtoFromDB) &&
-      StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId()) || StringUtils.isEmpty(prescriptionDto.getReferredDoctorId())) {
+      StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId())
+      || StringUtils.isEmpty(prescriptionDto.getReferredDoctorId())) {
       this.save(IpdReferredInfoTransform.toIpdReferredInfoDto(prescriptionDto));
     }
     if (!Objects.isNull(ipdReferredInfoDtoFromDB)) {
-      if (StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId()) || StringUtils.isEmpty(prescriptionDto.getReferredDoctorId())) {
+      if (StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId())
+        || StringUtils.isEmpty(prescriptionDto.getReferredDoctorId())) {
         ipdReferredInfoDtoFromDB.setReferredDepartmentId(prescriptionDto.getReferredDepartmentId());
         ipdReferredInfoDtoFromDB.setReferredDepartmentName(prescriptionDto.getReferredDepartmentName());
         ipdReferredInfoDtoFromDB.setReferredToDoctorId(prescriptionDto.getReferredDoctorId());
@@ -83,19 +80,16 @@ public class IpdReferredInfoService {
     }
   }
 
-
   public Page<IpdReferredInfoDto> search(IpdReferredInfoSearchDto searchDto) {
     final QIpdReferredInfo qIpdReferredInfo = QIpdReferredInfo.ipdReferredInfo;
     final JPAQuery<IpdReferredInfo> query = new JPAQuery<>(entityManager);
     Predicate predicate = IpdReferredInfoPredicate.makePredicate(searchDto);
     Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(),
       Sort.by("createdDate").descending());
-
     var ipdReferredInfoJPAQuery = query.from(qIpdReferredInfo)
       .where(predicate)
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset());
-
     return new PageImpl<>(TransformUtil.copyList(ipdReferredInfoJPAQuery.fetch(), IpdReferredInfoDto.class),
       pageable, ipdReferredInfoJPAQuery.fetchCount());
   }

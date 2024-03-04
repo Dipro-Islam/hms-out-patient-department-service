@@ -34,9 +34,11 @@ import static co.egen.somch.opd.service.transform.PrescriptionAdviceTransform.*;
 @Service
 @AllArgsConstructor
 public class PrescriptionAdviceService {
+
   private final PrescriptionAdviceRepository prescriptionAdviceRepository;
   private final EntityManager entityManager;
 
+  @org.springframework.transaction.annotation.Transactional
   public List<PrescriptionAdvice> savePrescriptionAdvice(List<PrescriptionAdvice> prescriptionAdviceList) {
     prescriptionAdviceList.forEach(e -> {
       if (Objects.isNull(e.getPrescription()) || Objects.isNull(e.getPrescription().getId())) {
@@ -57,7 +59,6 @@ public class PrescriptionAdviceService {
       .where(pad.enabled.eq(true)
         .and(pad.prescriptionId.eq(prescriptionId)))
       .fetch();
-
     if (!CollectionUtils.isEmpty(prescriptionAdviceList)) {
       return mapPrescriptionAdviceDtoList(prescriptionAdviceList);
     }
@@ -66,7 +67,6 @@ public class PrescriptionAdviceService {
 
   public Page<PrescriptionAdviceDto> searchPrescriptionAdviceList(PrescriptionAdviceSearchDto searchDto) {
     Predicate predicate = getPrescriptionAdvicePredicate(searchDto);
-
     final QPrescriptionAdvice pad = QPrescriptionAdvice.prescriptionAdvice;
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionAdvice> query = new JPAQuery<>(entityManager);
@@ -74,18 +74,15 @@ public class PrescriptionAdviceService {
       .leftJoin(pad.prescription, p)
       .where(predicate)
       .fetch();
-
     List<PrescriptionAdviceDto> resultList = prescriptionAdviceList.stream()
       .map(prescriptionAdvice -> mapPrescriptionAdviceDto(prescriptionAdvice))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList);
   }
 
   public Page<PrescriptionAdviceDto> searchPrescriptionAdvicePage(PrescriptionAdviceSearchDto searchDto) {
     Predicate predicate = getPrescriptionAdvicePredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PrescriptionAdviceSortKey.sortKeyMap);
-
     final QPrescriptionAdvice pad = QPrescriptionAdvice.prescriptionAdvice;
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionAdvice> query = new JPAQuery<>(entityManager);
@@ -96,14 +93,13 @@ public class PrescriptionAdviceService {
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();
-
     List<PrescriptionAdviceDto> resultList = prescriptionAdviceList.stream()
       .map(prescriptionAdvice -> mapPrescriptionAdviceDto(prescriptionAdvice))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void updatePrescriptionAdviceByPrescriptionId(Prescription prescription, List<PrescriptionAdviceDto> requestedPrescriptionAdviceDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionAdviceDtoList)) {
       List<PrescriptionAdvice> requestedPrescriptionAdviceList = requestedPrescriptionAdviceDtoList.stream()

@@ -19,7 +19,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.util.List;
@@ -34,12 +33,13 @@ import static co.egen.somch.opd.service.transform.OpdFavoriteTransform.*;
 @Service
 @AllArgsConstructor
 public class OpdFavoriteService {
+
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
   private final OpdFavoriteRepository opdFavoriteRepository;
   private final CurrentEmployeeProvider currentEmployeeProvider;
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public OpdFavoriteDto saveFavorite(OpdFavoriteDto opdFavoriteDto) {
     OpdFavorite opdFavorite = mapFavorite(opdFavoriteDto);
     opdFavorite.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
@@ -76,7 +76,6 @@ public class OpdFavoriteService {
     final QOpdFavorite qFavorite = QOpdFavorite.opdFavorite;
     final JPAQuery<OpdFavorite> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(OpdFavorite.class));
-
     List<OpdFavorite> opdFavoriteList = querydsl.applySorting(pageable.getSort(), query).from(qFavorite)
         .where(predicate)
         .fetch();
@@ -96,11 +95,12 @@ public class OpdFavoriteService {
         .fetch();
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public void disableFavorite(String id) {
     OpdFavorite opdFavorite = entityValidationService.validateFavorite(id);
     if (Objects.nonNull(opdFavorite)) {
       opdFavorite.setEnabled(false);
     }
   }
+
 }

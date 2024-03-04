@@ -42,6 +42,7 @@ public class OpdLookupDetailService {
   private final EntityManager entityManager;
   private final OpdLookupDetailRepository lookupDetailRepository;
 
+  @org.springframework.transaction.annotation.Transactional
   public OpdLookupDetailDto save(OpdLookupDetailDto opdLookupDetailDto) {
     final QOpdLookupDetail qOpdLookupDetail = QOpdLookupDetail.opdLookupDetail;
     final JPAQuery<OpdLookupDetail> query = new JPAQuery<>(entityManager);
@@ -51,7 +52,6 @@ public class OpdLookupDetailService {
           .and(qOpdLookupDetail.opdLookupEnumKey.eq(opdLookupDetailDto.getOpdLookupEnumKey()))
       )
       .fetchFirst();
-
     if (ObjectUtils.isEmpty(opdLookupDetailFromDb)) {
       OpdLookupDetail opdLookupDetail = OpdLookupDetailTransformService.toOpdLookupDetail(opdLookupDetailDto);
       OpdLookupDetail opdLookupDetailSaved = lookupDetailRepository.save(opdLookupDetail);
@@ -61,8 +61,8 @@ public class OpdLookupDetailService {
     }
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public OpdLookupDetailDto update(String id, OpdLookupDetailDto opdLookupDetailDto) {
-
     final QOpdLookupDetail qOpdLookupDetail = QOpdLookupDetail.opdLookupDetail;
     final JPAQuery<OpdLookupDetail> query3 = new JPAQuery<>(entityManager);
     OpdLookupDetail opdLookupDetailFromDb3 = query3.from(qOpdLookupDetail)
@@ -75,8 +75,6 @@ public class OpdLookupDetailService {
     if( Objects.nonNull(opdLookupDetailFromDb3)){
       throw new UserInformException(String.format("OpdLookupDetail name already exist"));
     }
-
-
     OpdLookupDetail ld = null;
     if (opdLookupDetailDto.getParentId() != null) {
       ld = lookupDetailRepository.findById(opdLookupDetailDto.getParentId()).get();
@@ -93,6 +91,7 @@ public class OpdLookupDetailService {
       lookupDetailRepository.save(opdLookupDetail));
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void disable(String id) {
     OpdLookupDetail lookupDetail = entityValidationService.validateLookupDetail(id);
     lookupDetail.setEnabled(false);
@@ -127,11 +126,9 @@ public class OpdLookupDetailService {
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();
-
     //List<OpdLookupDetail> modifiedLookupDetailList = getOpdLookupDetailListStartWithSearchParam(lookupDetailSearchDto, resultPageList);
-    List<OpdLookupDetail> modifiedLookupDetailList = !StringUtils.isEmpty(lookupDetailSearchDto.getSearchTerm()) ? getOpdLookupDetailListStartWithSearchParam(lookupDetailSearchDto, resultPageList) : resultPageList;
-
-
+    List<OpdLookupDetail> modifiedLookupDetailList = !StringUtils.isEmpty(lookupDetailSearchDto.getSearchTerm())
+      ? getOpdLookupDetailListStartWithSearchParam(lookupDetailSearchDto, resultPageList) : resultPageList;
     var resultList = modifiedLookupDetailList.stream()
       .map(e -> OpdLookupDetailTransformService.toOpdLookupDetailDto(e))
       .collect(Collectors.toList());
@@ -144,14 +141,11 @@ public class OpdLookupDetailService {
     final QOpdLookupDetail qOpdLookupDetail = QOpdLookupDetail.opdLookupDetail;
     final JPAQuery<OpdLookupDetail> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(OpdLookupDetail.class));
-
     List<OpdLookupDetail> resultPageList = querydsl.applySorting(sort, query).from(qOpdLookupDetail)
       .where(predicate)
       .fetch();
-
     List<OpdLookupDetail> modifiedLookupDetailList = !StringUtils.isEmpty(opdLookupDetailSearchDto.getSearchTerm())
       ? getOpdLookupDetailListStartWithSearchParam(opdLookupDetailSearchDto, resultPageList) : resultPageList;
-
     List<OpdLookupDetailDto> lookupDetailDtoList = modifiedLookupDetailList.stream()
       .map(e -> OpdLookupDetailTransformService.toOpdLookupDetailDto(e))
       .collect(Collectors.toList());
@@ -159,7 +153,7 @@ public class OpdLookupDetailService {
   }
 
   //todo remove
-  private List<OpdLookupDetail> getOpdLookupDetailListStartWithSearchParam(OpdLookupDetailSearchDto lookupDetailSearchDto, List<OpdLookupDetail> lookupDetailList) {
+  public List<OpdLookupDetail> getOpdLookupDetailListStartWithSearchParam(OpdLookupDetailSearchDto lookupDetailSearchDto, List<OpdLookupDetail> lookupDetailList) {
     var startsWithStream = lookupDetailList.stream().filter(lookupDetail -> lookupDetail.getName().startsWith(lookupDetailSearchDto.getSearchTerm()));
     var notStartsWithStream = lookupDetailList.stream().filter(lookupDetail -> !lookupDetail.getName().startsWith(lookupDetailSearchDto.getSearchTerm()));
     return Stream.concat(startsWithStream, notStartsWithStream).collect(Collectors.toList());

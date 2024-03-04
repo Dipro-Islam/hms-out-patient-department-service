@@ -1,7 +1,6 @@
 package co.egen.somch.opd.service;
 
 import co.egen.somch.common.dto.opd_service.PrescriptionDentalTreatmentPlanDto;
-import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.controller.request_dto.PrescriptionDentalTreatmentPlanSearchDto;
 import co.egen.somch.opd.entity.Prescription;
@@ -9,7 +8,6 @@ import co.egen.somch.opd.entity.PrescriptionDentalTreatmentPlan;
 import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.entity.QPrescriptionDentalTreatmentPlan;
 import co.egen.somch.opd.repository.PrescriptionDentalTreatmentPlanRepository;
-import co.egen.somch.opd.service.transform.PrescriptionDentalTreatmentPlanTransform;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.*;
@@ -28,9 +26,11 @@ import static co.egen.somch.opd.service.transform.PrescriptionTransform.mapPresc
 @Service
 @AllArgsConstructor
 public class PrescriptionDentalTreatmentPlanService {
+
   private final PrescriptionDentalTreatmentPlanRepository prescriptionDentalTreatmentPlanRepository;
   private final EntityManager entityManager;
 
+  @org.springframework.transaction.annotation.Transactional
   public List<PrescriptionDentalTreatmentPlan> savePrescriptionDentalTreatmentPlan(List<PrescriptionDentalTreatmentPlan> prescriptionDentalTreatmentPlanList) {
     prescriptionDentalTreatmentPlanList.forEach(e -> {
       if (Objects.isNull(e.getPrescription()) || Objects.isNull(e.getPrescription().getId())) {
@@ -44,6 +44,7 @@ public class PrescriptionDentalTreatmentPlanService {
     }
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void updatePrescriptionDentalTreatmentPlan(Prescription prescription, List<PrescriptionDentalTreatmentPlanDto> prescriptionDentalTreatmentPlanDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(prescriptionDentalTreatmentPlanDtoList)) {
       List<PrescriptionDentalTreatmentPlan> prescriptionDentalTreatmentPlanList = prescriptionDentalTreatmentPlanDtoList.stream()
@@ -60,7 +61,6 @@ public class PrescriptionDentalTreatmentPlanService {
       .where(pdtp.enabled.eq(true)
         .and(pdtp.prescriptionId.eq(prescriptionId)))
       .fetch();
-
     if (!CollectionUtils.isEmpty(prescriptionDentalTreatmentPlanList)) {
       return mapPrescriptionDentalTreatmentPlanDtoList(prescriptionDentalTreatmentPlanList);
     }
@@ -71,10 +71,8 @@ public class PrescriptionDentalTreatmentPlanService {
     final QPrescription qPrescription = QPrescription.prescription;
     final QPrescriptionDentalTreatmentPlan qPrescriptionDentalTreatmentPlan = QPrescriptionDentalTreatmentPlan.prescriptionDentalTreatmentPlan;
     final JPAQuery<PrescriptionDentalTreatmentPlan> query = new JPAQuery<>(entityManager);
-
     Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(),
       Sort.by("createdDate").descending());
-
     var prescriptionDentalTreatmentPlanList = query.from(qPrescriptionDentalTreatmentPlan)
       .leftJoin(qPrescriptionDentalTreatmentPlan.prescription, qPrescription).fetchJoin()
       .where(qPrescription.patientId.eq(searchDto.getPatientId()))
@@ -82,12 +80,12 @@ public class PrescriptionDentalTreatmentPlanService {
       .offset(pageable.getOffset())
       .orderBy(qPrescriptionDentalTreatmentPlan.createdDate.desc())
       .fetch();
-
     List<PrescriptionDentalTreatmentPlanDto> resultList = prescriptionDentalTreatmentPlanList.stream()
       .map(prescriptionDentalTreatmentPlan -> toPrescriptionDentalTreatmentPlanDto(prescriptionDentalTreatmentPlan))
       .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
+
 }
 

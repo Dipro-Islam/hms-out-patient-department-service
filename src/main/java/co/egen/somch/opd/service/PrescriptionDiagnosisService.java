@@ -33,9 +33,11 @@ import static co.egen.somch.opd.service.transform.PrescriptionDiagnosisTransform
 @Service
 @AllArgsConstructor
 public class PrescriptionDiagnosisService {
+
   private final PrescriptionDiagnosisRepository prescriptionDiagnosisRepository;
   private final EntityManager entityManager;
 
+  @org.springframework.transaction.annotation.Transactional
   public List<PrescriptionDiagnosis> savePrescriptionDiagnosis(List<PrescriptionDiagnosis> prescriptionDiagnosisList) {
     prescriptionDiagnosisList.forEach(e -> {
       if (Objects.isNull(e.getPrescription()) || Objects.isNull(e.getPrescription().getId())) {
@@ -74,7 +76,6 @@ public class PrescriptionDiagnosisService {
       .leftJoin(pad.prescription, p)
       .where(predicate)
       .fetch();
-
     List<PrescriptionDiagnosisDto> resultList = prescriptionDiagnosisList.stream()
       .map(prescriptionDiagnosis -> mapPrescriptionDiagnosisDto(prescriptionDiagnosis))
       .collect(Collectors.toList());
@@ -85,7 +86,6 @@ public class PrescriptionDiagnosisService {
   public Page<PrescriptionDiagnosisDto> searchPrescriptionDiagnosisPage(PrescriptionDiagnosisSearchDto searchDto) {
     Predicate predicate = getPrescriptionDiagnosisPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PrescriptionDiagnosisSortKey.sortKeyMap);
-
     final QPrescriptionDiagnosis pad = QPrescriptionDiagnosis.prescriptionDiagnosis;
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionDiagnosis> query = new JPAQuery<>(entityManager);
@@ -96,7 +96,6 @@ public class PrescriptionDiagnosisService {
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();
-
     List<PrescriptionDiagnosisDto> resultList = prescriptionDiagnosisList.stream()
       .map(prescriptionDiagnosis -> mapPrescriptionDiagnosisDto(prescriptionDiagnosis))
       .collect(Collectors.toList());
@@ -104,6 +103,7 @@ public class PrescriptionDiagnosisService {
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void updatePrescriptionDiagnosisByPrescriptionId(Prescription prescription, List<PrescriptionDiagnosisDto> requestedPrescriptionDiagnosisDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionDiagnosisDtoList)) {
       List<PrescriptionDiagnosis> requestedPrescriptionDiagnosisList = requestedPrescriptionDiagnosisDtoList.stream()

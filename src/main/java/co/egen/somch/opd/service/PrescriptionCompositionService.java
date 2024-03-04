@@ -7,7 +7,6 @@ import co.egen.somch.opd.repository.PrescriptionDentalFindingDetailRepository;
 import co.egen.somch.opd.repository.PrescriptionDentalFindingRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import java.io.InputStream;
@@ -19,7 +18,6 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor
 public class PrescriptionCompositionService {
-
 
   private final PrescriptionAdviceService prescriptionAdviceService;
   private final PrescriptionVitalService prescriptionVitalService;
@@ -35,17 +33,12 @@ public class PrescriptionCompositionService {
   private final PrescriptionEyeService prescriptionEyeService;
   private final PrescriptionDentalFindingRepository prescriptionDentalFindingRepository;
   private final PrescriptionDentalFindingDetailRepository prescriptionDentalFindingDetailRepository;
-
   private final PrescriptionDentalTreatmentPlanService prescriptionDentalTreatmentPlanService;
-
   private final PrescriptionFileUploadService prescriptionFileUploadService;
   private final PrescriptionTherapyService prescriptionTherapyService;
-
-
   private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
 
-
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public PrescriptionDto savePrescriptionComposition(PrescriptionDto prescriptionDtoRequest, PrescriptionDto prescriptionDtoForReturn) {
 
     if (!CollectionUtils.isEmpty(prescriptionDtoRequest.getPrescriptionVitalDtoList())) {
@@ -372,7 +365,8 @@ public class PrescriptionCompositionService {
         }).findFirst().orElse(null);
     }).collect(Collectors.toList());
   }
-  List<PrescriptionDentalTreatmentPlan> toPrescriptionDentalTreatmentPlanList(PrescriptionDto prescriptionDto, List<PrescriptionDentalTreatmentPlanDto> prescriptionDentalTreatmentPlanDtoList) {
+  List<PrescriptionDentalTreatmentPlan> toPrescriptionDentalTreatmentPlanList(
+    PrescriptionDto prescriptionDto, List<PrescriptionDentalTreatmentPlanDto> prescriptionDentalTreatmentPlanDtoList) {
     return prescriptionDentalTreatmentPlanDtoList.stream().map(pdtpd -> {
       PrescriptionDentalTreatmentPlan prescriptionDentalTreatmentPlan = TransformUtil.copyProp(pdtpd, PrescriptionDentalTreatmentPlan.class);
       prescriptionDentalTreatmentPlan.setPatientId(prescriptionDto.getPatientId());
@@ -386,7 +380,8 @@ public class PrescriptionCompositionService {
     }).collect(Collectors.toList());
   }
 
-  List<PrescriptionTherapy> toPrescriptionTherapyList(PrescriptionDto prescriptionDto, List<PrescriptionTherapyDto> prescriptionTherapyDtoList) {
+  List<PrescriptionTherapy> toPrescriptionTherapyList(
+    PrescriptionDto prescriptionDto, List<PrescriptionTherapyDto> prescriptionTherapyDtoList) {
     return prescriptionTherapyDtoList.stream().map(ptd -> {
       PrescriptionTherapy prescriptionTherapy = TransformUtil.copyProp(ptd, PrescriptionTherapy.class);
       prescriptionTherapy.setPatientId(prescriptionDto.getPatientId());
@@ -400,7 +395,8 @@ public class PrescriptionCompositionService {
     }).collect(Collectors.toList());
   }
 
-  List<PrescriptionTreatment> toPrescriptionTreatmentList(PrescriptionDto prescriptionDto, List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList) {
+  List<PrescriptionTreatment> toPrescriptionTreatmentList(
+    PrescriptionDto prescriptionDto, List<PrescriptionTreatmentDto> prescriptionTreatmentDtoList) {
     return prescriptionTreatmentDtoList.stream().map(ptd -> {
       PrescriptionTreatment prescriptionTreatment = TransformUtil.copyProp(ptd, PrescriptionTreatment.class);
       prescriptionTreatment.setPatientId(prescriptionDto.getPatientId());

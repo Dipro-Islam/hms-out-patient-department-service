@@ -4,6 +4,8 @@ import co.egen.somch.common.dto.opd_service.PrescriptionInvestigationDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.controller.request_dto.PrescriptionInvestigationSearchDto;
 import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.entity.QPrescription;
+import co.egen.somch.opd.entity.QPrescriptionInvestigation;
 import co.egen.somch.opd.repository.PrescriptionInvestigationRepository;
 import co.egen.somch.opd.service.enums.PrescriptionInvestigationSortKey;
 import com.querydsl.core.types.Predicate;
@@ -32,9 +34,11 @@ import static co.egen.somch.opd.service.transform.PrescriptionInvestigationTrans
 @Service
 @AllArgsConstructor
 public class PrescriptionInvestigationService {
+
   private final PrescriptionInvestigationRepository prescriptionInvestigationRepository;
   private final EntityManager entityManager;
 
+  @org.springframework.transaction.annotation.Transactional
   public List<PrescriptionInvestigation> savePrescriptionInvestigation(List<PrescriptionInvestigation> prescriptionInvestigationList) {
     prescriptionInvestigationList.forEach(e -> {
       if (Objects.isNull(e.getPrescription()) || Objects.isNull(e.getPrescription().getId())) {
@@ -64,7 +68,6 @@ public class PrescriptionInvestigationService {
 
   public Page<PrescriptionInvestigationDto> searchPrescriptionInvestigationList(PrescriptionInvestigationSearchDto searchDto) {
     Predicate predicate = getPrescriptionInvestigationPredicate(searchDto);
-
     final QPrescriptionInvestigation pad = QPrescriptionInvestigation.prescriptionInvestigation;
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionInvestigation> query = new JPAQuery<>(entityManager);
@@ -72,18 +75,15 @@ public class PrescriptionInvestigationService {
       .leftJoin(pad.prescription, p)
       .where(predicate)
       .fetch();
-
     List<PrescriptionInvestigationDto> resultList = prescriptionInvestigationList.stream()
       .map(prescriptionInvestigation -> mapPrescriptionInvestigationDto(prescriptionInvestigation))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList);
   }
 
   public Page<PrescriptionInvestigationDto> searchPrescriptionInvestigationPage(PrescriptionInvestigationSearchDto searchDto) {
     Predicate predicate = getPrescriptionInvestigationPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PrescriptionInvestigationSortKey.sortKeyMap);
-
     final QPrescriptionInvestigation pad = QPrescriptionInvestigation.prescriptionInvestigation;
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionInvestigation> query = new JPAQuery<>(entityManager);
@@ -94,14 +94,13 @@ public class PrescriptionInvestigationService {
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();
-
     List<PrescriptionInvestigationDto> resultList = prescriptionInvestigationList.stream()
       .map(prescriptionInvestigation -> mapPrescriptionInvestigationDto(prescriptionInvestigation))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void updatePrescriptionInvestigationByPrescriptionId(Prescription prescription, List<PrescriptionInvestigationDto> requestedPrescriptionInvestigationDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionInvestigationDtoList)) {
       List<PrescriptionInvestigation> requestedPrescriptionInvestigationList = requestedPrescriptionInvestigationDtoList.stream()

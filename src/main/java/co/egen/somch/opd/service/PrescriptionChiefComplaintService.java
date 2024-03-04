@@ -3,7 +3,10 @@ package co.egen.somch.opd.service;
 import co.egen.somch.common.dto.opd_service.PrescriptionChiefComplaintDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.controller.request_dto.PrescriptionChiefComplaintSearchDto;
-import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.entity.Prescription;
+import co.egen.somch.opd.entity.PrescriptionChiefComplaint;
+import co.egen.somch.opd.entity.QPrescription;
+import co.egen.somch.opd.entity.QPrescriptionChiefComplaint;
 import co.egen.somch.opd.repository.PrescriptionChiefComplaintRepository;
 import co.egen.somch.opd.service.enums.PrescriptionChiefComplaintSortKey;
 import com.querydsl.core.types.Predicate;
@@ -22,19 +25,19 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.opd.service.predicate.PrescriptionChiefComplaintPredicateService.getPrescriptionChiefComplaintPredicate;
 import static co.egen.somch.opd.service.transform.PrescriptionChiefComplaintTransform.*;
-import static co.egen.somch.opd.service.transform.PrescriptionVitalTransform.mapPrescriptionVital;
 
 @Service
 @AllArgsConstructor
 public class PrescriptionChiefComplaintService {
+
   private final PrescriptionChiefComplaintRepository prescriptionChiefComplaintRepository;
   private final EntityManager entityManager;
 
+  @org.springframework.transaction.annotation.Transactional
   public List<PrescriptionChiefComplaint> savePrescriptionChiefComplaint(List<PrescriptionChiefComplaint> prescriptionChiefComplaintList) {
     prescriptionChiefComplaintList.forEach(e -> {
       if (Objects.isNull(e.getPrescription()) || Objects.isNull(e.getPrescription().getId())) {
@@ -55,16 +58,15 @@ public class PrescriptionChiefComplaintService {
       .where(pcom.enabled.eq(true)
         .and(pcom.prescriptionId.eq(prescriptionId)))
       .fetch();
-
     if (!CollectionUtils.isEmpty(prescriptionChiefComplaintList)) {
       return mapPrescriptionChiefComplaintDtoList(new Prescription(), prescriptionChiefComplaintList);
     }
     return Collections.EMPTY_LIST;
   }
 
-  public Page<PrescriptionChiefComplaintDto> searchPrescriptionChiefComplaintList(PrescriptionChiefComplaintSearchDto searchDto) {
+  public Page<PrescriptionChiefComplaintDto> searchPrescriptionChiefComplaintList(
+    PrescriptionChiefComplaintSearchDto searchDto) {
     Predicate predicate = getPrescriptionChiefComplaintPredicate(searchDto);
-
     final QPrescriptionChiefComplaint pad = QPrescriptionChiefComplaint.prescriptionChiefComplaint;
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionChiefComplaint> query = new JPAQuery<>(entityManager);
@@ -72,7 +74,6 @@ public class PrescriptionChiefComplaintService {
       .leftJoin(pad.prescription, p)
       .where(predicate)
       .fetch();
-
     List<PrescriptionChiefComplaintDto> resultList = prescriptionChiefComplaintList.stream()
       .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(new Prescription(), prescriptionChiefComplaint))
       .collect(Collectors.toList());
@@ -83,7 +84,6 @@ public class PrescriptionChiefComplaintService {
   public Page<PrescriptionChiefComplaintDto> searchPrescriptionChiefComplaintPage(PrescriptionChiefComplaintSearchDto searchDto) {
     Predicate predicate = getPrescriptionChiefComplaintPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, PrescriptionChiefComplaintSortKey.sortKeyMap);
-
     final QPrescriptionChiefComplaint pad = QPrescriptionChiefComplaint.prescriptionChiefComplaint;
     final QPrescription p = new QPrescription("p");
     final JPAQuery<PrescriptionChiefComplaint> query = new JPAQuery<>(entityManager);
@@ -94,7 +94,6 @@ public class PrescriptionChiefComplaintService {
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();
-
     List<PrescriptionChiefComplaintDto> resultList = prescriptionChiefComplaintList.stream()
       .map(prescriptionChiefComplaint -> mapPrescriptionChiefComplaintDto(new Prescription(), prescriptionChiefComplaint))
       .collect(Collectors.toList());
@@ -102,6 +101,7 @@ public class PrescriptionChiefComplaintService {
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void updatePrescriptionChiefComplaintByPrescriptionId(Prescription prescription, List<PrescriptionChiefComplaintDto> requestedPrescriptionChiefComplaintDtoList) {
     if (Objects.nonNull(prescription) && !CollectionUtils.isEmpty(requestedPrescriptionChiefComplaintDtoList)) {
       List<PrescriptionChiefComplaint> requestedPrescriptionChiefComplaintList = requestedPrescriptionChiefComplaintDtoList.stream()

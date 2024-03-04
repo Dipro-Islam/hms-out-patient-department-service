@@ -29,7 +29,6 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 @Service
-@Transactional
 @AllArgsConstructor
 public class DoctorDeskService {
 
@@ -37,6 +36,7 @@ public class DoctorDeskService {
     private final CurrentEmployeeProvider currentEmployeeProvider;
     private final AppointmentService appointmentService;
 
+    @org.springframework.transaction.annotation.Transactional
     public List<EmployeeResourceWiseAccessDto> getEmployeeRoomListByCurrentEmployeeId(ResourceWiseAccessEnum resourceWiseAccessEnum){
         String currentDoctorId = currentEmployeeProvider.getCurrentEmployee().getId();
         //get room resource list by employee id and CAN_PRESCRIBE_IN_ROOM
@@ -48,12 +48,14 @@ public class DoctorDeskService {
             .getBody().getData().getContent();
     }
 
+    @org.springframework.transaction.annotation.Transactional
     public List<String> getRoomIdList( List<EmployeeResourceWiseAccessDto> employeeResourceWiseAccessDtoList){
         return employeeResourceWiseAccessDtoList.stream()
             .map(EmployeeResourceWiseAccessDto::getResourceId)
             .collect(Collectors.toList());
     }
 
+    @org.springframework.transaction.annotation.Transactional
     public List<AppointmentDto> getAppointmentDtoListForToday(List<String> roomIdList){
         AppointmentSearchDto appointmentSearchDto = new AppointmentSearchDto()
             .setRoomIdList(roomIdList)
@@ -62,11 +64,13 @@ public class DoctorDeskService {
         return appointmentService.searchAppointmentDtoList(appointmentSearchDto);
     }
 
+    @org.springframework.transaction.annotation.Transactional
     public Integer getTotalPatientInDepartment(String departmentId,List<AppointmentDto> appointmentDtoList){
         return (int) appointmentDtoList.stream()
           .filter(e -> Objects.equals(e.getDepartmentId(), departmentId)).count();
     }
 
+    @org.springframework.transaction.annotation.Transactional
     public Integer getTotalRoomInDepartment(String departmentId,List<DepartmentRoomProjection> departmentRoomProjectionList){
         return  departmentRoomProjectionList.stream()
             .filter( e -> Objects.equals(e.getDepartmentId(), departmentId)  )
@@ -82,6 +86,7 @@ public class DoctorDeskService {
     // set Total Room In Department
     // set DoctorDeskRoomResponse  by departmentId, departmentRoomProjectionList, appointmentDtoList
     // getDoctorList(String roomId)
+    @org.springframework.transaction.annotation.Transactional
     public List<DoctorDeskDepartmentResponse> getDoctorDeskStatus(List<String> departmentTypeList) {
         if(CollectionUtils.isEmpty(departmentTypeList)){
            throw new UserInformException("Department type can not be empty");
@@ -147,6 +152,7 @@ public class DoctorDeskService {
     }
 
     // get room info with appointment number and doctor list
+    @org.springframework.transaction.annotation.Transactional
     public List<DoctorDeskRoomResponse> getDoctorDeskRoomResponseList(
         String departmentId,
         List<DepartmentRoomProjection> departmentRoomProjectionList,
@@ -164,6 +170,7 @@ public class DoctorDeskService {
             .collect( Collectors.toList());
     }
 
+    @org.springframework.transaction.annotation.Transactional
     public List<EmployeeDto> getDoctorList(String roomId){
         EmployeeResourceWiseAccessSearchDto employeeResourceAccessSearchDto = new EmployeeResourceWiseAccessSearchDto()
             .setResourceId(roomId)
@@ -180,9 +187,9 @@ public class DoctorDeskService {
             .setId(e.getEmployeeId())
             //.setFullName(e.getFullName())
         ).collect(Collectors.toList());
-
     }
 
+    @org.springframework.transaction.annotation.Transactional
     public Integer getTotalPatientInRoom(String roomId,List<AppointmentDto> appointmentDtoList){
         return  appointmentDtoList.stream()
             .filter( e -> Objects.equals(e.getRoomId(), roomId ) )

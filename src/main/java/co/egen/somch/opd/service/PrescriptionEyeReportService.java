@@ -38,46 +38,35 @@ public class PrescriptionEyeReportService {
     private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
 
     public byte[] printEyePrescription(String id) throws Exception {
-
         InputStream reportFile = this.function.apply("/reports/jrxml/eye_prescriptionPart1V1.jrxml");
-
         PrescriptionDto prescriptionDto = prescriptionService.getOnePrescription(new PrescriptionSearchDto().setId(id).setEnabled(true));
-
         PatientRegInfoDto patientRegInfoDto = registrationSupport.getPatientRegInfo(PatientRegistrationSearch.builder()
                 .patientRegId(prescriptionDto.getPatientRegId())
                 .build());
-
         EmployeeDto employeeDto = registrationSupport.getEmployeeById(prescriptionDto.getPrescribedById());
-
         var params = new HashMap<String, Object>();
-
         params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
         params.put("rxLogo", reportResourceService.getResource(ReportResourceEnum.RX_LOGO));
         params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
         params.put("signatory", employeeDto.getSignatory());
-
         params.put("patientRegId", prescriptionDto.getPatientRegId());
         params.put("patientName", prescriptionDto.getPatientName());
         params.put("coName", patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
         params.put("departmentName", prescriptionDto.getDepartmentName());
-
         params.put("prescriptionId", prescriptionDto.getPrescriptionNcId());
         params.put("visitDateTime", DateUtility.getStringFromDateTime(prescriptionDto.getPrescriptionDate(), "dd/MM/yyyy hh:mm a"));
         params.put("gender", patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
         params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
-
         params.put("referredHospital", prescriptionDto.getReferredHospitalName());
         params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
         params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
         params.put("noteOrExamination", capitalizeSentenceCase(prescriptionDto.getNote()));
-
         params.put("clinicalName", prescriptionDto.getClinicalName());
         params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
         params.put("deathName", prescriptionDto.getDeathTypeEnumValue());
         params.put("isPoliceCase", prescriptionDto.getPoliceCaseFlag());
         params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason()) ? prescriptionDto.getPoliceCaseReason() : null);
         params.put("followupDate", LocalDate.now().toString());
-
         params.put("chiefComplaintList", new JRBeanCollectionDataSource(putChiefComplaintListValue(prescriptionDto)));
         params.put("pastHistoryList", new JRBeanCollectionDataSource(putPastHistoryListValue(prescriptionDto)));
         params.put("chronicDiseaseList", new JRBeanCollectionDataSource(putChronicDiseaseListValue(prescriptionDto)));
@@ -99,22 +88,18 @@ public class PrescriptionEyeReportService {
         params.put("physicalExaminationList", new JRBeanCollectionDataSource(getPrescriptionPhysicalExaminationList(prescriptionDto)));
         params.put("historyList", new JRBeanCollectionDataSource(putHistoryListValue(prescriptionDto)));
         params.put("medicinesList", new JRBeanCollectionDataSource(putMedicineListValue(prescriptionDto)));
-
         params.put("rightOphthalmologyDtoList", new JRBeanCollectionDataSource(putRightOphthalmologyExaminationValue(prescriptionDto.getPrescriptionEyeDto())));
         params.put("leftOphthalmologyDtoList", new JRBeanCollectionDataSource(putLeftOphthalmologyExaminationValue(prescriptionDto.getPrescriptionEyeDto())));
-
         params.put("rightOcularExaminationList", new JRBeanCollectionDataSource(putRightOcularExaminationList(prescriptionDto.getPrescriptionEyeDto())));
         params.put("leftOcularExaminationList", new JRBeanCollectionDataSource(putLeftOcularExaminationList(prescriptionDto.getPrescriptionEyeDto())));
         params.put("ocularExaminationRemarksList", new JRBeanCollectionDataSource(getOcularExaminationRemarksList(prescriptionDto.getPrescriptionEyeDto())));
-
         params.put("ocularSpectacleUseHistory", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getOcularSpectacleUseHistory() : null);
         params.put("ocularEyeExam", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getOcularEyeExam() : null);
         params.put("ocularRemarks", Objects.nonNull(prescriptionDto.getPrescriptionEyeDto()) ? prescriptionDto.getPrescriptionEyeDto().getOcularRemarks() : null);
         params.put("ipdTransferDepartment", PrescriptionReportUtil.getIpdTransferRequestDepartmentNameTo(prescriptionDto));
-
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
-
         return JasperExportManager.exportReportToPdf(jasperPrint);
     }
+
 }

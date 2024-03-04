@@ -34,11 +34,13 @@ import static co.egen.somch.opd.service.transform.FavoriteInvestigationTransform
 @Service
 @AllArgsConstructor
 public class FavoriteInvestigationService {
+
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
   private final FavoriteInvestigationRepository favoriteInvestigationRepository;
   private final CurrentEmployeeProvider currentEmployeeProvider;
 
+  @org.springframework.transaction.annotation.Transactional
   public FavoriteInvestigationDto saveFavoriteInvestigation(FavoriteInvestigationDto favoriteInvestigationDto) {
     FavoriteInvestigation favoriteInvestigation = mapFavoriteInvestigation(favoriteInvestigationDto);
     favoriteInvestigation.setPrescribedById(currentEmployeeProvider.getCurrentEmployee().getId());
@@ -79,18 +81,16 @@ public class FavoriteInvestigationService {
     final QFavoriteInvestigation qFavoriteInvestigation = QFavoriteInvestigation.favoriteInvestigation;
     final JPAQuery<FavoriteInvestigation> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(FavoriteInvestigation.class));
-
     List<FavoriteInvestigation> favoriteInvestigationList = querydsl.applySorting(sort, query).from(qFavoriteInvestigation)
             .where(predicate)
             .fetch();
-
     List<FavoriteInvestigationDto> resultList = favoriteInvestigationList.stream()
             .map(favorite -> mapFavoriteInvestigationDto(favorite))
             .collect(Collectors.toList());
-
     return new PageImpl<>(resultList);
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void disableFavoriteInvestigation(String id) {
     FavoriteInvestigation favoriteInvestigation = entityValidationService.validateFavoriteInvestigation(id);
     if (Objects.nonNull(favoriteInvestigation)) {

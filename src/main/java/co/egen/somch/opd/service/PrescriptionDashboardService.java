@@ -22,9 +22,7 @@ public class PrescriptionDashboardService {
   private final PrescriptionQueryService prescriptionQueryService;
 
   public TotalPrescriptionResponse getTotalPrescription(PrescriptionSearchDto searchDto) {
-
     List<Prescription> prescriptionList = prescriptionQueryService.getPrescriptionList(searchDto);
-
     return TotalPrescriptionResponse.builder()
         .startDate(searchDto.getFromDate())
         .startDateFormatted(DateUtility.formatDate(searchDto.getFromDate()))
@@ -32,14 +30,12 @@ public class PrescriptionDashboardService {
         .endDateFormatted(DateUtility.formatDate(searchDto.getToDate()))
         .totalPrescription(prescriptionList.size())
         .build();
-
   }
 
   public List<TotalPrescriptionDepartmentWiseResponse> getDepartmentWiseTotalPrescription(PrescriptionSearchDto searchDto) {
-
-    Map<String, List<Prescription>> prescriptionGroupByDepartmentId = prescriptionQueryService.getPrescriptionList(searchDto).stream()
+    Map<String, List<Prescription>> prescriptionGroupByDepartmentId = prescriptionQueryService
+      .getPrescriptionList(searchDto).stream()
         .collect(Collectors.groupingBy(Prescription::getDepartmentId));
-
     return prescriptionGroupByDepartmentId.entrySet().stream()
         .map(itm -> TotalPrescriptionDepartmentWiseResponse.builder()
             .startDate(searchDto.getFromDate())
@@ -55,10 +51,9 @@ public class PrescriptionDashboardService {
   }
 
   public List<TotalPrescriptionDoctorWiseResponse> getDoctorWiseTotalPrescription(PrescriptionSearchDto searchDto) {
-
-    Map<String, List<Prescription>> prescriptionGroupByPrescribedById = prescriptionQueryService.getPrescriptionList(searchDto).stream()
+    Map<String, List<Prescription>> prescriptionGroupByPrescribedById = prescriptionQueryService
+      .getPrescriptionList(searchDto).stream()
         .collect(Collectors.groupingBy(Prescription::getPrescribedById));
-
     return prescriptionGroupByPrescribedById.entrySet().stream()
         .map(itm -> TotalPrescriptionDoctorWiseResponse.builder()
             .startDate(searchDto.getFromDate())
@@ -72,4 +67,5 @@ public class PrescriptionDashboardService {
             Comparator.nullsFirst(Comparator.naturalOrder())))
         .collect(Collectors.toList());
   }
+
 }

@@ -21,9 +21,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
 import javax.persistence.EntityManager;
-import javax.transaction.Transactional;
 import java.util.Objects;
 
 @Service
@@ -32,12 +30,13 @@ public class DoctorQueueDisplayService {
   private final DoctorQueueDisplayRepository doctorQueueDisplayRepository;
   private final EntityManager entityManager;
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public DoctorQueueDisplayDto save(DoctorQueueDisplayDto doctorQueueDisplayDto) {
     return TransformUtil.copyProp(doctorQueueDisplayRepository.save(
       TransformUtil.copyProp(doctorQueueDisplayDto, DoctorQueueDisplay.class)), DoctorQueueDisplayDto.class);
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public DoctorQueueDisplayDto updateFromPrescription(Appointment appointment) {
     final QDoctorQueueDisplay qDoctorQueueDisplay = QDoctorQueueDisplay.doctorQueueDisplay;
     final JPAQuery<DoctorQueueDisplay> query = new JPAQuery<>(entityManager);
@@ -56,6 +55,7 @@ public class DoctorQueueDisplayService {
     return TransformUtil.copyProp(doctorQueueDisplayRepository.save(doctorQueueDisplay), DoctorQueueDisplayDto.class);
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public DoctorQueueDisplayDto update(DoctorQueueDisplayDto doctorQueueDisplayDto) {
     DoctorQueueDisplay doctorQueueDisplay = doctorQueueDisplayRepository
       .findById(doctorQueueDisplayDto.getId()).orElseThrow(() ->
@@ -73,7 +73,6 @@ public class DoctorQueueDisplayService {
     var doctorQueueDisplayJPAQuery = query.from(qDoctorQueueDisplay)
       .where(predicate)
       .orderBy(qDoctorQueueDisplay.createdDate.desc());
-
     return new PageImpl<>(TransformUtil.copyList(doctorQueueDisplayJPAQuery.fetch(), DoctorQueueDisplayDto.class),
       pageable, doctorQueueDisplayJPAQuery.fetchCount());
   }
@@ -84,7 +83,6 @@ public class DoctorQueueDisplayService {
     var doctorQueueDisplay = query.from(qDoctorQueueDisplay)
       .where(qDoctorQueueDisplay.doctorComputerIp.eq(doctorQueueDisplaySearchDto.getDevice_ip()))
       .fetchFirst();
-
     var doctorQueueDisplayResponseDto = new DoctorQueueDisplayResponseDto();
     if (ObjectUtils.isNotEmpty(doctorQueueDisplay)) {
       var token = new TokenDto();
@@ -106,12 +104,10 @@ public class DoctorQueueDisplayService {
       message.setBorder_shape("ROUND");
       doctorQueueDisplayResponseDto.setMessage(message);
     }
-
     if(ObjectUtils.defaultIfNull(doctorQueueDisplay.getRecalledCurrentSerialId(),false)){
       doctorQueueDisplay.setRecalledCurrentSerialId(false);
       doctorQueueDisplayRepository.save(doctorQueueDisplay);
     }
-
     return doctorQueueDisplayResponseDto;
   }
 

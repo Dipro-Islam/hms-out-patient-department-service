@@ -91,27 +91,21 @@ public class AppointmentService {
   public AppointmentResponse saveAppointment(AppointmentDto appointmentDto) {
     synchronized (this) {
       Ticket ticket = entityValidationService.validateTicket(appointmentDto.getTicketId());
-
       ticketValidatorService.ifTicketNotPaidThrow(ticket);
-
       if (ticketValidityCheckForAppointment(ticket)) {
         if (patientCanAppointmentCheck(appointmentDto) || !StringUtils.isEmpty(appointmentDto.getReferredAppointmentInfoId())) {
-
           var patientRegInfoDto = this.getPatientRegInfoDto(
             PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
           );
-
           //todo: need to implement with distributed lock
           appointmentDto.setAppointmentNcId(this.generateAppointmentNcId());
           appointmentDto.setSerialNo(this.getAppointmentSerialNo(appointmentDto));
           appointmentDto.setAppointmentStatus(AppointmentStatus.Pending);
-
           Appointment appointment = prepareAppointment(appointmentDto, patientRegInfoDto);
           appointment.setTicket(ticket);
           appointment.setTicketNcId(ticket.getTicketNcId());
           appointmentRepository.save(appointment);
           ticketService.updateTicketStatus(appointmentDto.getTicketId(), TicketStatus.Appointed);
-
           if (!StringUtils.isEmpty(appointmentDto.getReferredAppointmentInfoId())) {
             final QReferredAppointmentInfo qReferredAppointmentInfo = QReferredAppointmentInfo.referredAppointmentInfo;
             final JPAQuery<ReferredAppointmentInfo> query = new JPAQuery<>(entityManager);
@@ -138,7 +132,6 @@ public class AppointmentService {
 
   @org.springframework.transaction.annotation.Transactional
   public boolean ticketValidityCheckForAppointment(Ticket ticket) {
-
     if (Objects.equals(ticket.getTicketStatus(), TicketStatus.Invalid)) {
       throw new UserInformException("Ticket is invalid, So can not do appointment");
     }
@@ -295,7 +288,6 @@ public class AppointmentService {
   @org.springframework.transaction.annotation.Transactional
   public Page<AppointmentResponse> getAllAppointmentList(AppointmentSearchDto searchDto) {
     Predicate predicate = getAppointmentPredicate(searchDto);
-
     final QAppointment appointment = QAppointment.appointment;
     final QTicket ticket = QTicket.ticket;
     final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
@@ -303,16 +295,13 @@ public class AppointmentService {
       .leftJoin(appointment.ticket, ticket)
       .where(predicate)
       .fetch();
-
     var patientRegIdList = appointmentList.stream()
       .map(apnt -> apnt.getTicket().getPatientRegId())
       .distinct()
       .collect(Collectors.toList());
-
     var patientRegInfoDtoList = this.getPatientRegInfoList(
       PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
     );
-
     var resultList = appointmentList.stream()
       .map(apnt -> this.prepareAppointmentResponse(apnt, patientRegInfoDtoList))
       .collect(Collectors.toList());
@@ -323,7 +312,6 @@ public class AppointmentService {
   public Page<AppointmentResponse> searchAppointment(AppointmentSearchDto searchDto) {
     Predicate predicate = getAppointmentPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, AppointmentSortKey.sortKeyMap);
-
     final QAppointment appointment = QAppointment.appointment;
     final QTicket ticket = QTicket.ticket;
     final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);

@@ -4,6 +4,8 @@ import co.egen.somch.common.dto.opd_service.PrescriptionDentalFindingDetailDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDentalFindingDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.opd.entity.*;
+import co.egen.somch.opd.entity.QPrescriptionDentalFinding;
+import co.egen.somch.opd.entity.QPrescriptionDentalFindingDetail;
 import co.egen.somch.opd.repository.PrescriptionDentalFindingDetailRepository;
 import co.egen.somch.opd.service.transform.PrescriptionDentalFindingDetailTransform;
 import co.egen.somch.opd.service.transform.PrescriptionDentalFindingTransform;
@@ -31,10 +33,9 @@ public class PrescriptionDentalFindingDetailService {
   private final PrescriptionDentalFindingDetailRepository prescriptionDentalFindingDetailRepository;
   private final EntityManager entityManager;
 
-  @Transactional
-  public List<PrescriptionDentalFindingDetail> savePrescriptionDentalFindingDetail(PrescriptionDentalFinding prescriptionDentalFinding,
-                                                                                   List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailList) {
-
+  @org.springframework.transaction.annotation.Transactional
+  public List<PrescriptionDentalFindingDetail> savePrescriptionDentalFindingDetail(
+    PrescriptionDentalFinding prescriptionDentalFinding, List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailList) {
     if (Objects.isNull(prescriptionDentalFinding) || Objects.isNull(prescriptionDentalFinding.getId())) {
       throw new UserInformException("Prescription Dental Finding id is not present ");
     }
@@ -49,8 +50,9 @@ public class PrescriptionDentalFindingDetailService {
     return prescriptionDentalFindingDetailList;
   }
 
-  public void updatePrescriptionDentalFindingDetail(PrescriptionDentalFinding prescriptionDentalFindingFromDb,
-                                                    List<PrescriptionDentalFindingDetailDto> prescriptionDentalFindingDetailDtoList) {
+  @org.springframework.transaction.annotation.Transactional
+  public void updatePrescriptionDentalFindingDetail(
+    PrescriptionDentalFinding prescriptionDentalFindingFromDb, List<PrescriptionDentalFindingDetailDto> prescriptionDentalFindingDetailDtoList) {
     if (Objects.nonNull(prescriptionDentalFindingFromDb) && !CollectionUtils.isEmpty(prescriptionDentalFindingDetailDtoList)) {
       List<PrescriptionDentalFindingDetail> prescriptionDentalFindingDetailList = prescriptionDentalFindingDetailDtoList.parallelStream()
         .map(e -> mapPrescriptionDentalFindingDetail(prescriptionDentalFindingFromDb, e))
@@ -70,4 +72,5 @@ public class PrescriptionDentalFindingDetailService {
         .and(pdcfd.prescriptionDentalFindingId.eq(id)))
       .fetch();
   }
+
 }
