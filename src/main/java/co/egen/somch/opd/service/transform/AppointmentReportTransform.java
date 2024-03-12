@@ -212,12 +212,12 @@ public class AppointmentReportTransform {
 
           reportDto.setAbove50Male(itm.getValue().stream()
               .filter(itm2-> itm2.getGender().equalsIgnoreCase("Male")
-                  && itm2.getAge() > 50
+                  && itm2.getAge() >= 50
                   && !itm2.isIndoor())
               .count());
           reportDto.setAbove50Female(itm.getValue().stream()
               .filter(itm2-> itm2.getGender().equalsIgnoreCase("Female")
-                  && itm2.getAge() > 50
+                  && itm2.getAge() >= 50
                   && !itm2.isIndoor())
               .count());
           reportDto.setAbove50Total();
