@@ -57,6 +57,8 @@ public class PrescriptionTransform {
       .referredDoctorName(prescription.getReferredDoctorName())
       .referredDepartmentId(prescription.getReferredDepartmentId())
       .referredDepartmentName(prescription.getReferredDepartmentName())
+      .referredRoomId(prescription.getReferredRoomId())
+      .referredRoomName(prescription.getReferredRoomName())
       .referredHospitalId(prescription.getReferredHospitalId())
       .referredHospitalName(prescription.getReferredHospitalName())
       .disposalId(prescription.getDisposalId())
@@ -102,26 +104,26 @@ public class PrescriptionTransform {
       .admissionRequestWardName(prescription.getAdmissionRequestWardName())
       .lifeStyle(prescription.getLifeStyle())
       .dischargeNote(prescription.getDischargeNote())
-        .otRequestDepartmentIdTo(prescription.getOtRequestDepartmentIdTo())
-        .otRequestDepartmentNameTo(prescription.getOtRequestDepartmentNameTo())
-        .otProposeDate(prescription.getOtProposeDate())
-        .otSetupId(prescription.getOtSetupId())
-        .otSetupName(prescription.getOtSetupName())
-        .onBehalfOfDoctorIdForOtRequest(prescription.getOnBehalfOfDoctorIdForOtRequest())
-        .onBehalfOfDoctorNameForOtRequest(prescription.getOnBehalfOfDoctorNameForOtRequest())
+      .otRequestDepartmentIdTo(prescription.getOtRequestDepartmentIdTo())
+      .otRequestDepartmentNameTo(prescription.getOtRequestDepartmentNameTo())
+      .otProposeDate(prescription.getOtProposeDate())
+      .otSetupId(prescription.getOtSetupId())
+      .otSetupName(prescription.getOtSetupName())
+      .onBehalfOfDoctorIdForOtRequest(prescription.getOnBehalfOfDoctorIdForOtRequest())
+      .onBehalfOfDoctorNameForOtRequest(prescription.getOnBehalfOfDoctorNameForOtRequest())
 
-        .mealPlanId(prescription.getMealPlanId())
-        .mealPlanName(prescription.getMealPlanName())
-        .cateringDietId(prescription.getCateringDietId())
-        .cateringDietName(prescription.getCateringDietName())
-        .cateringDietNumber(prescription.getCateringDietNumber())
-        .ipdTransferRequestDepartmentIdTo(prescription.getIpdTransferRequestDepartmentIdTo())
-        .ipdTransferRequestDepartmentNameTo(prescription.getIpdTransferRequestDepartmentNameTo())
-        .ipdTransferRequestWardIdTo(prescription.getIpdTransferRequestWardIdTo())
-        .ipdTransferRequestWardNameTo(prescription.getIpdTransferRequestWardNameTo())
-        .remarkForDietRequest(prescription.getRemarkForDietRequest())
-        .onBehalfOfDoctorIdForDietRequest(prescription.getOnBehalfOfDoctorIdForDietRequest())
-        .onBehalfOfDoctorNameForDietRequest(prescription.getOnBehalfOfDoctorNameForDietRequest())
+      .mealPlanId(prescription.getMealPlanId())
+      .mealPlanName(prescription.getMealPlanName())
+      .cateringDietId(prescription.getCateringDietId())
+      .cateringDietName(prescription.getCateringDietName())
+      .cateringDietNumber(prescription.getCateringDietNumber())
+      .ipdTransferRequestDepartmentIdTo(prescription.getIpdTransferRequestDepartmentIdTo())
+      .ipdTransferRequestDepartmentNameTo(prescription.getIpdTransferRequestDepartmentNameTo())
+      .ipdTransferRequestWardIdTo(prescription.getIpdTransferRequestWardIdTo())
+      .ipdTransferRequestWardNameTo(prescription.getIpdTransferRequestWardNameTo())
+      .remarkForDietRequest(prescription.getRemarkForDietRequest())
+      .onBehalfOfDoctorIdForDietRequest(prescription.getOnBehalfOfDoctorIdForDietRequest())
+      .onBehalfOfDoctorNameForDietRequest(prescription.getOnBehalfOfDoctorNameForDietRequest())
       .build();
   }
 
@@ -163,6 +165,8 @@ public class PrescriptionTransform {
       .referredDoctorName(prescription.getReferredDoctorName())
       .referredDepartmentId(prescription.getReferredDepartmentId())
       .referredDepartmentName(prescription.getReferredDepartmentName())
+      .referredRoomId(prescription.getReferredRoomId())
+      .referredRoomName(prescription.getReferredRoomName())
       .referredHospitalId(prescription.getReferredHospitalId())
       .referredHospitalName(prescription.getReferredHospitalName())
 
@@ -247,6 +251,8 @@ public class PrescriptionTransform {
       .referredDoctorName(prescription.getReferredDoctorName())
       .referredDepartmentId(prescription.getReferredDepartmentId())
       .referredDepartmentName(prescription.getReferredDepartmentName())
+      .referredRoomId(prescription.getReferredRoomId())
+      .referredRoomName(prescription.getReferredRoomName())
       .referredHospitalId(prescription.getReferredHospitalId())
       .referredHospitalName(prescription.getReferredHospitalName())
 
@@ -332,6 +338,8 @@ public class PrescriptionTransform {
       .referredDoctorName(prescription.getReferredDoctorName())
       .referredDepartmentId(prescription.getReferredDepartmentId())
       .referredDepartmentName(prescription.getReferredDepartmentName())
+      .referredRoomId(prescription.getReferredRoomId())
+      .referredRoomName(prescription.getReferredRoomName())
       .referredHospitalId(prescription.getReferredHospitalId())
       .referredHospitalName(prescription.getReferredHospitalName())
 
@@ -408,6 +416,8 @@ public class PrescriptionTransform {
       .referredDoctorName(prescriptionDto.getReferredDoctorName())
       .referredDepartmentId(prescriptionDto.getReferredDepartmentId())
       .referredDepartmentName(prescriptionDto.getReferredDepartmentName())
+      .referredRoomId(prescriptionDto.getReferredRoomId())
+      .referredRoomName(prescriptionDto.getReferredRoomName())
       .referredHospitalId(prescriptionDto.getReferredHospitalId())
       .referredHospitalName(prescriptionDto.getReferredHospitalName())
 
@@ -483,6 +493,8 @@ public class PrescriptionTransform {
     prescription.setReferredDoctorName(prescriptionDto.getReferredDoctorName());
     prescription.setReferredDepartmentId(prescriptionDto.getReferredDepartmentId());
     prescription.setReferredDepartmentName(prescriptionDto.getReferredDepartmentName());
+    prescription.setReferredRoomId(prescriptionDto.getReferredRoomId());
+    prescription.setReferredRoomName(prescriptionDto.getReferredRoomName());
     prescription.setReferredHospitalId(prescriptionDto.getReferredHospitalId());
     prescription.setReferredHospitalName(prescriptionDto.getReferredHospitalName());
     prescription.setPrescriptionTypeKey(prescriptionDto.getPrescriptionTypeKey());

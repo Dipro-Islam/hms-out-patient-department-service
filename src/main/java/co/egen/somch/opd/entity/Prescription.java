@@ -127,6 +127,12 @@ public class Prescription extends Auditable {
   @Column(name = "referred_department_name")
   private String referredDepartmentName;
 
+  @Column(name = "referred_room_id")
+  private String referredRoomId;
+
+  @Column(name = "referred_room_name")
+  private String referredRoomName;
+
   @Column(name = "referred_hospital_name")
   private String referredHospitalName;
 
