@@ -19,9 +19,6 @@ import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
 import co.egen.somch.opd.controller.response_dto.AppointmentRoomSummeryResponse;
 import co.egen.somch.opd.dto.report.AppointmentDailyReportDto;
 import co.egen.somch.opd.entity.*;
-import co.egen.somch.opd.entity.QAppointment;
-import co.egen.somch.opd.entity.QReferredAppointmentInfo;
-import co.egen.somch.opd.entity.QTicket;
 import co.egen.somch.opd.proxy.EmployeeInfoService;
 import co.egen.somch.opd.proxy.clinical_service.support.ClinicalSupport;
 import co.egen.somch.opd.proxy.registration_service.dto.PatientRegistrationSearch;
@@ -130,6 +127,51 @@ public class AppointmentService {
     }
   }
 
+
+  @org.springframework.transaction.annotation.Transactional
+  public AppointmentResponse saveAppointmentForReferredPatient(AppointmentDto appointmentDto) {
+    synchronized (this) {
+      Ticket ticket = entityValidationService.validateTicket(appointmentDto.getTicketId());
+      var patientRegInfoDto = this.getPatientRegInfoDto(
+        PatientRegistrationSearch.builder().patientRegId(ticket.getPatientRegId()).build()
+      );
+      //todo: need to implement with distributed lock
+      appointmentDto.setAppointmentNcId(this.generateAppointmentNcId());
+      appointmentDto.setSerialNo(this.getAppointmentSerialNo(appointmentDto));
+      appointmentDto.setAppointmentStatus(AppointmentStatus.Pending);
+      Appointment appointment = prepareAppointment(appointmentDto, patientRegInfoDto);
+      appointment.setTicket(ticket);
+      appointment.setTicketNcId(ticket.getTicketNcId());
+      appointment.setId(null);
+      appointmentRepository.save(appointment);
+      ticketService.updateTicketStatus(appointmentDto.getTicketId(), TicketStatus.Appointed);
+      if (!StringUtils.isEmpty(appointmentDto.getReferredAppointmentInfoId())) {
+        final QReferredAppointmentInfo qReferredAppointmentInfo = QReferredAppointmentInfo.referredAppointmentInfo;
+        final JPAQuery<ReferredAppointmentInfo> query = new JPAQuery<>(entityManager);
+        var referredAppointmentInfo = query.from(qReferredAppointmentInfo)
+          .where(
+            qReferredAppointmentInfo.id.eq(appointmentDto.getReferredAppointmentInfoId())
+          )
+          .fetchFirst();
+        referredAppointmentInfo.setIsAppointed(true);
+        referredAppointmentInfoRepository.save(referredAppointmentInfo);
+      }
+
+      return AppointmentTransform.prepareAppointmentResponse(appointment, patientRegInfoDto);
+    }
+  }
+
+  @org.springframework.transaction.annotation.Transactional
+  public AppointmentResponse updateAppointment(AppointmentDto appointmentDto) {
+    Appointment appointment = entityValidationService.validateAppointment(appointmentDto.getId());
+    appointment.setAppointmentStatus(AppointmentStatus.Canceled);
+    appointment.setEnabled(false);
+    appointmentRepository.save(appointment);
+    appointmentDto.setId(null);
+    return this.saveAppointment(appointmentDto);
+  }
+
+
   @org.springframework.transaction.annotation.Transactional
   public boolean ticketValidityCheckForAppointment(Ticket ticket) {
     if (Objects.equals(ticket.getTicketStatus(), TicketStatus.Invalid)) {
@@ -143,13 +185,15 @@ public class AppointmentService {
     }
     final QAppointment qAppointment = QAppointment.appointment;
     final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
-    var t = query.from(qAppointment)
+    var appointmentT = query.from(qAppointment)
       .where(
         qAppointment.ticketId.eq(ticket.getId())
-          .and(qAppointment.appointmentDate.eq(LocalDate.now()))
+          .and(qAppointment.appointmentDate.eq(LocalDate.now())
+            .and(qAppointment.appointmentStatus.ne(AppointmentStatus.Canceled))
+            .and(qAppointment.enabled.eq(true)))
       )
       .fetchFirst();
-    if (Objects.nonNull(t) && CollectionUtils.isEmpty(t.getReferredAppointmentInfoList())) {
+    if (Objects.nonNull(appointmentT) && CollectionUtils.isEmpty(appointmentT.getReferredAppointmentInfoList())) {
       throw new UserInformException("This ticket is already used today");
     }
     return true;

@@ -38,15 +38,28 @@ public class AppointmentController extends BadRequestHandler {
 
   @PostMapping()
   public ResponseEntity<ApiResponse<AppointmentResponse>> save(@Valid @RequestBody AppointmentDto appointmentDto) {
-      return responseFactory.saveResponse(
-        "appointment save success", appointmentService.saveAppointment(appointmentDto));
+    return responseFactory.saveResponse(
+      "appointment save success", appointmentService.saveAppointment(appointmentDto));
+  }
+
+  @PostMapping("/save/referredPatient")
+  public ResponseEntity<ApiResponse<AppointmentResponse>> saveForReferredPatient(@Valid @RequestBody AppointmentDto appointmentDto) {
+    return responseFactory.saveResponse(
+      "appointment save success", appointmentService.saveAppointmentForReferredPatient(appointmentDto));
+  }
+
+  @PutMapping("/updateAppointment")
+  public ResponseEntity<ApiResponse<AppointmentResponse>> updateAppointment(
+    @Valid @RequestBody AppointmentDto appointmentDto) {
+    appointmentService.updateAppointment(appointmentDto);
+    return responseFactory.updateResponse("Successfully Updated");
   }
 
   @PutMapping("/updateStatus")
   public ResponseEntity<ApiResponse<Object>> appointmentStatusUpdate(
     @Valid @RequestBody AppointmentStatusUpdateDto appointmentStatusUpdateDto) {
-      appointmentService.appointmentStatusUpdate(appointmentStatusUpdateDto);
-      return responseFactory.updateResponse("Successfully Updated");
+    appointmentService.appointmentStatusUpdate(appointmentStatusUpdateDto);
+    return responseFactory.updateResponse("Successfully Updated");
   }
 
   // ###use_pagination
@@ -64,33 +77,35 @@ public class AppointmentController extends BadRequestHandler {
       return responseFactory.errorResponse("Error");
     }
   }
+
   // ###use_pagination
   @PostMapping("/patient/search")
   public ResponseEntity<ApiResponse<Page<AppointmentResponse>>> searchAppointmentForPatient(
     @RequestBody AppointmentSearchDto searchDto) {
     try {
-        return responseFactory.getResponse(appointmentService.searchAppointmentForPatient(searchDto));
+      return responseFactory.getResponse(appointmentService.searchAppointmentForPatient(searchDto));
     } catch (Exception e) {
       e.printStackTrace();
       log.error("Error in getting appointments info {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
+
   // ###use_pagination
   @PostMapping("/search/currentEmployee")
   public ResponseEntity<ApiResponse<Page<AppointmentResponse>>> searchAppointmentByCurrentEmployee(@RequestBody AppointmentSearchDto searchDto) {
-      var departmentIdList = appointmentService.getAllDepartmentForLoginEmployee(
-        Arrays.asList(ResourceWiseAccessEnum.CAN_MAKE_APPOINTMENT_IN_OPD)
-      );
-      if(departmentIdList.size() == 0){
-        return responseFactory.getResponse(new PageImpl<>(Collections.EMPTY_LIST));
-      }
-      searchDto.setDepartmentIdList(departmentIdList);
-      if (Objects.nonNull(searchDto.getPage())) {
-        return responseFactory.getResponse(appointmentService.searchAppointment(searchDto));
-      } else {
-        return responseFactory.getResponse(appointmentService.getAllAppointmentList(searchDto));
-      }
+    var departmentIdList = appointmentService.getAllDepartmentForLoginEmployee(
+      Arrays.asList(ResourceWiseAccessEnum.CAN_MAKE_APPOINTMENT_IN_OPD)
+    );
+    if (departmentIdList.size() == 0) {
+      return responseFactory.getResponse(new PageImpl<>(Collections.EMPTY_LIST));
+    }
+    searchDto.setDepartmentIdList(departmentIdList);
+    if (Objects.nonNull(searchDto.getPage())) {
+      return responseFactory.getResponse(appointmentService.searchAppointment(searchDto));
+    } else {
+      return responseFactory.getResponse(appointmentService.getAllAppointmentList(searchDto));
+    }
   }
 
   // ###use_pagination
@@ -159,7 +174,7 @@ public class AppointmentController extends BadRequestHandler {
       headers.setContentType(MediaType.APPLICATION_PDF);
       headers.setContentDispositionFormData("filename", fileName);
       return ResponseEntity.status(HttpStatus.OK).headers(headers)
-          .body(appointmentService.generateEmergencyDepartmentSerialSlip(searchDto));
+        .body(appointmentService.generateEmergencyDepartmentSerialSlip(searchDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound();
@@ -178,7 +193,7 @@ public class AppointmentController extends BadRequestHandler {
       headers.setContentType(MediaType.APPLICATION_PDF);
       headers.setContentDispositionFormData("filename", fileName);
       return ResponseEntity.status(HttpStatus.OK).headers(headers)
-          .body(appointmentService.downloadTicketAppointmentSlipForPrivileged(searchDto));
+        .body(appointmentService.downloadTicketAppointmentSlipForPrivileged(searchDto));
     } catch (UserInformException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound();
@@ -193,7 +208,7 @@ public class AppointmentController extends BadRequestHandler {
   public ResponseEntity<?> downloadDailyAppointmentPatientList(@RequestBody AppointmentSearchDto searchDto) {
     try {
       return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
-          .body(appointmentService.downloadDailyAppointmentPatientList(searchDto));
+        .body(appointmentService.downloadDailyAppointmentPatientList(searchDto));
     } catch (Exception e) {
       log.error("Error in AppointmentController::downloadDailyAppointmentPatientList [{}]", e.getMessage());
       return responseFactory.errorResponse("Error");
