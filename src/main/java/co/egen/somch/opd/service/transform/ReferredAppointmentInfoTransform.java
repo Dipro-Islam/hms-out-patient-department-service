@@ -9,6 +9,7 @@ import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.ReferredAppointmentInfo;
 import co.egen.somch.opd.entity.Ticket;
 
+import java.time.LocalDate;
 import java.util.Objects;
 
 import static co.egen.somch.opd.service.transform.AppointmentTransform.prepareAppointmentDto;
@@ -115,4 +116,27 @@ public class ReferredAppointmentInfoTransform {
           .referredType(referredAppointmentInfo.getReferredType())
           .build();
     }
+
+
+    public static AppointmentDto toAppointmentDto(ReferredAppointmentInfo referredAppointmentInfo, PrescriptionDto prescriptionDto) {
+        return AppointmentDto.builder()
+          .referredAppointmentInfoId(referredAppointmentInfo.getId())
+          .ticketId(referredAppointmentInfo.getTicket().getId())
+          .ticketNcId(referredAppointmentInfo.getTicketNcId())
+          .departmentId(referredAppointmentInfo.getToDepartmentId())
+          .departmentName(referredAppointmentInfo.getToDepartmentName())
+          .doctorId(referredAppointmentInfo.getReferredToId())
+          .doctorName(referredAppointmentInfo.getReferredToName())
+          .patientId(referredAppointmentInfo.getPatientId())
+          .patientRegId(referredAppointmentInfo.getPatientRegId())
+          .roomId(prescriptionDto.getReferredRoomId())
+          .roomName(prescriptionDto.getReferredRoomName())
+          .appointmentDate(LocalDate.now())
+          .userInputForChiefComplaint(prescriptionDto.getAppointmentDto().getTicket().getUserInputForChiefComplaint())
+          .opdLookupDetailIdForChiefComplaint(prescriptionDto.getAppointmentDto().getTicket().getOpdLookupDetailIdForChiefComplaint())
+          .opdLookupDetailNameForChiefComplaint(prescriptionDto.getAppointmentDto().getTicket().getOpdLookupDetailNameForChiefComplaint())
+          .opdLookupDetailNcIdForChiefComplaint(prescriptionDto.getAppointmentDto().getTicket().getOpdLookupDetailNcIdForChiefComplaint())
+          .build();
+    }
+
 }

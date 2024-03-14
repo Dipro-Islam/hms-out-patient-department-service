@@ -1,11 +1,13 @@
 package co.egen.somch.opd.service;
 
+import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.ReferredAppointmentInfoDto;
 import co.egen.somch.common.enums.opd_service.ReferredType;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.utill.TransformUtil;
 import co.egen.somch.opd.controller.request_dto.ReferredAppointmentInfoSearchDto;
+import co.egen.somch.opd.controller.response_dto.AppointmentResponse;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.QPrescription;
@@ -37,7 +39,7 @@ import java.util.stream.Collectors;
 import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.common.utill.PageSortUtil.getSort;
 import static co.egen.somch.opd.service.predicate.ReferredPatientPredicateService.getReferredPatientPredicate;
-import static co.egen.somch.opd.service.transform.ReferredAppointmentInfoTransform.mapReferredAppointmentInfoDto;
+import static co.egen.somch.opd.service.transform.ReferredAppointmentInfoTransform.*;
 
 @Service
 @AllArgsConstructor
@@ -46,16 +48,17 @@ public class ReferredAppointmentInfoService {
   private final EntityManager entityManager;
   private final ReferredAppointmentInfoRepository referredAppointmentInfoRepository;
   private final RegistrationSupport registrationSupport;
+  private final AppointmentService appointmentService;
 
   @org.springframework.transaction.annotation.Transactional
-  public ReferredAppointmentInfoDto saveReferredAppointmentInfo(PrescriptionDto prescriptionDto) {
+  public void saveReferredAppointmentInfo(PrescriptionDto prescriptionDto) {
     ReferredType referredType;
     if (!StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId())) {
       referredType = ReferredType.Department;
     } else if (!StringUtils.isEmpty(prescriptionDto.getReferredHospitalId())) {
       referredType = ReferredType.Hospital;
     } else {
-      return null;
+      return;
     }
     var referredAppointmentInfo = ReferredAppointmentInfo.builder()
       .referredDate(LocalDateTime.now())
@@ -81,8 +84,10 @@ public class ReferredAppointmentInfoService {
       .referredType(referredType)
       .build();
     referredAppointmentInfo.setIsAppointed(false);
+
     var referredAppointmentInfoFromDb = referredAppointmentInfoRepository.save(referredAppointmentInfo);
-    return mapReferredAppointmentInfoDto(referredAppointmentInfoFromDb);
+    AppointmentDto appointmentDto = toAppointmentDto(referredAppointmentInfoFromDb, prescriptionDto);
+    appointmentService.saveAppointmentForReferredPatient(appointmentDto);
   }
 
    /* @Transactional
