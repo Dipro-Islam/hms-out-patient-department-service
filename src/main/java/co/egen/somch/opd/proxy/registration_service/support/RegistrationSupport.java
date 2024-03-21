@@ -75,4 +75,11 @@ public class RegistrationSupport {
         ApiResponse<Page<EmployeeDepartmentDto>> apiResponse = registrationAPI.searchWithEmployeeAndDepartment(employeeDepartmentSearchDto).getBody();
         return apiResponse.getData();
     }
+
+    public Page<EmployeeRoomProjection> getEmployeeWiseRoom(EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto) {
+        ApiResponse<Page<EmployeeRoomProjection>> apiResponse = registrationAPI.searchEmployeeWiseRoom(employeeResourceWiseAccessSearchDto).getBody();
+        return apiResponse.getData();
+    }
+
+
 }
