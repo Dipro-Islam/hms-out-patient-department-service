@@ -405,9 +405,9 @@ public class PrescriptionReportUtil {
     if (Objects.nonNull(prescriptionTreatmentDto.getMedicineName())) {
       medication = medication + "<b>" + prescriptionTreatmentDto.getMedicineName() + "</b>";
     }
-//      if (Objects.nonNull(prescriptionTreatmentDto.getGenericName())) {
-//        medication = medication + " (" + prescriptionTreatmentDto.getGenericName() + ")";
-//      }
+    if (Objects.nonNull(prescriptionTreatmentDto.getGenericName())) {
+      medication = medication + " (" + prescriptionTreatmentDto.getGenericName() + ")";
+    }
     if (Objects.nonNull(prescriptionTreatmentDto.getRouteName())) {
       medication = medication + " [" + prescriptionTreatmentDto.getRouteName() + "]";
     }
