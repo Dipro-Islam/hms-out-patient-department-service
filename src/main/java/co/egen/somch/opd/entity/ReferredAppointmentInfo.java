@@ -51,6 +51,12 @@ public class ReferredAppointmentInfo extends Auditable {
   @Column(name = "to_department_name")
   private String toDepartmentName;
 
+  @Column(name = "to_room_id")
+  private String toRoomId;
+
+  @Column(name = "to_room_name")
+  private String toRoomName;
+
   @Column(name = "referred_to_id")
   private String referredToId;   // to which doctor this patient is referred
 

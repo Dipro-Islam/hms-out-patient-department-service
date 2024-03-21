@@ -71,6 +71,8 @@ public class ReferredAppointmentInfoService {
       .patientName(prescriptionDto.getPatientName())
       .toDepartmentId(prescriptionDto.getReferredDepartmentId())
       .toDepartmentName(prescriptionDto.getReferredDepartmentName())
+      .toRoomId(prescriptionDto.getReferredRoomId())
+      .toRoomName(prescriptionDto.getReferredRoomName())
       .referredToId(prescriptionDto.getReferredDoctorId())
       .referredToName(prescriptionDto.getReferredDoctorName())
       .referredToHospitalId(prescriptionDto.getReferredHospitalId())
