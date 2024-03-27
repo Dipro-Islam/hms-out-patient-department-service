@@ -3,6 +3,8 @@ package co.egen.somch.opd.service;
 import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.ReferredAppointmentInfoDto;
+import co.egen.somch.common.dto.registration_service.EmployeeDto;
+import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessSearchDto;
 import co.egen.somch.common.enums.opd_service.ReferredType;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.utill.TransformUtil;
@@ -13,6 +15,7 @@ import co.egen.somch.opd.entity.QAppointment;
 import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.entity.QReferredAppointmentInfo;
 import co.egen.somch.opd.entity.QTicket;
+import co.egen.somch.opd.proxy.registration_service.dto.EmployeeRoomProjection;
 import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.ReferredAppointmentInfoRepository;
 import co.egen.somch.opd.service.enums.ReferredPatientSortKey;
@@ -28,9 +31,11 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -71,6 +76,8 @@ public class ReferredAppointmentInfoService {
       .patientName(prescriptionDto.getPatientName())
       .toDepartmentId(prescriptionDto.getReferredDepartmentId())
       .toDepartmentName(prescriptionDto.getReferredDepartmentName())
+      .toRoomId(prescriptionDto.getReferredRoomId())
+      .toRoomName(prescriptionDto.getReferredRoomName())
       .referredToId(prescriptionDto.getReferredDoctorId())
       .referredToName(prescriptionDto.getReferredDoctorName())
       .referredToHospitalId(prescriptionDto.getReferredHospitalId())
@@ -85,9 +92,25 @@ public class ReferredAppointmentInfoService {
       .build();
     referredAppointmentInfo.setIsAppointed(false);
 
+    if (!Objects.isNull(prescriptionDto.getReferredDoctorId()) && Objects.isNull(prescriptionDto.getReferredRoomId())) {
+      EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto = new EmployeeResourceWiseAccessSearchDto();
+      employeeResourceWiseAccessSearchDto.setEmployeeIdList(List.of(prescriptionDto.getReferredDoctorId()));
+      List<EmployeeRoomProjection> employeeRoomProjectionList = registrationSupport.getEmployeeWiseRoom(employeeResourceWiseAccessSearchDto).getContent();
+      if (!CollectionUtils.isEmpty(employeeRoomProjectionList)) {
+        employeeRoomProjectionList.stream().findFirst().ifPresent(room -> {
+          referredAppointmentInfo.setToRoomId(room.getRoomId());
+          referredAppointmentInfo.setToRoomName(room.getName());
+        });
+
+      }
+    }
+
     var referredAppointmentInfoFromDb = referredAppointmentInfoRepository.save(referredAppointmentInfo);
-    AppointmentDto appointmentDto = toAppointmentDto(referredAppointmentInfoFromDb, prescriptionDto);
-    appointmentService.saveAppointmentForReferredPatient(appointmentDto);
+    if (!Objects.isNull(referredAppointmentInfoFromDb.getToRoomId())) {
+      AppointmentDto appointmentDto = toAppointmentDto(referredAppointmentInfoFromDb, prescriptionDto);
+      appointmentService.saveAppointmentForReferredPatient(appointmentDto);
+    }
+
   }
 
    /* @Transactional
