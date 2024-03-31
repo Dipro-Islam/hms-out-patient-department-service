@@ -55,7 +55,7 @@ public class PrescriptionDentalTreatmentPlan extends Auditable {
   @Column(name = "teeth_nc_id")
   private String teethNcId;    //opdLookupNcId
 
-  @Column(name = "step")
+  @Column(name = "step", length = 5000)
   private String step;
 
   @Column(name = "description", length = 1000)
