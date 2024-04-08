@@ -9,6 +9,7 @@ import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.common.utill.TransformUtil;
+import co.egen.somch.opd.controller.request_dto.PrescriptionPreviousTherapySearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTherapySearchDto;
 import co.egen.somch.opd.controller.request_dto.PrescriptionWithTreatmentSearchDto;
 import co.egen.somch.opd.entity.*;
@@ -93,6 +94,7 @@ public class PrescriptionService {
   private final PrescriptionTreatmentService prescriptionTreatmentService;
   private final PrescriptionFileUploadService prescriptionFileUploadService;
   private final PrescriptionTherapyService prescriptionTherapyService;
+  private final PrescriptionPreviousTherapyService prescriptionPreviousTherapyService;
   private final IpdReferredInfoService ipdReferredInfoService;
   private final PrescriptionCompositionService prescriptionCompositionService;
 
@@ -166,7 +168,7 @@ public class PrescriptionService {
       prescriptionDtoRequest.getPrescriptionTypeKey().equals(PrescriptionType.ICU_NURSE)) {
       ipdReferredInfoService.update(prescriptionDtoForReturn);
     } else {
-     /* this.referredAppointmentInfoService.updateReferredAppointmentInfo(prescriptionDtoForReturn);*/
+      this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionDtoForReturn);
     }
     PrescriptionDto prescriptionDtoFromClinical = clinicalSupport.updateAdmissionWithRequisition(prescriptionDtoForReturn);
     Prescription prescriptionFromClinical = TransformUtil.copyProp(prescriptionDtoFromClinical, Prescription.class);
@@ -289,6 +291,10 @@ public class PrescriptionService {
     if (PrescriptionType.THERAPY.equals(prescription.getPrescriptionTypeKey())) {
       prescriptionDto.setPrescriptionTherapyDtoList(prescriptionTherapyService.searchPrescriptionTherapyList(
         new PrescriptionTherapySearchDto().setPrescriptionId(prescriptionId)));
+    }
+    if (PrescriptionType.THERAPY.equals(prescription.getPrescriptionTypeKey())) {
+      prescriptionDto.setPrescriptionPreviousTherapyDtoList(prescriptionPreviousTherapyService.searchPrescriptionPreviousTherapyList(
+        new PrescriptionPreviousTherapySearchDto().setPrescriptionId(prescriptionId)));
     }
     return prescriptionDto;
   }
