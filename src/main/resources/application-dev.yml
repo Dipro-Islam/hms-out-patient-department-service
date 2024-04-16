@@ -27,7 +27,7 @@ spring:
     url: jdbc:postgresql://192.168.10.84:5432/somch_opd_dev
     name: somch_opd_dev
     username: somch_dev_user
-    password: somch_dev_user
+    password: somch_dev_user2024
   jpa:
     hibernate:
       naming:

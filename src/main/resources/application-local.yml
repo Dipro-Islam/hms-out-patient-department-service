@@ -28,7 +28,7 @@ spring:
     # jdbc:postgresql://116.68.206.158:5432/somch_opd_dev?user=somch_dev_user&password=somch_dev_user
     name: somch_opd_dev
     username: somch_dev_user
-    password: somch_dev_user
+    password: somch_dev_user2024
 
   jpa:
     hibernate:
