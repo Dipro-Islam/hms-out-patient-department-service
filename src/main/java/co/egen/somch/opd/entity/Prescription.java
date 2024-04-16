@@ -395,6 +395,9 @@ public class Prescription extends Auditable {
   private List<PrescriptionTherapy> prescriptionTherapyList;
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
+  private List<PrescriptionPreviousTherapy> prescriptionPreviousTherapyList;
+
+  @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionMedicalHistory> prescriptionMedicalHistoryList;
 
   public Prescription(String id) {

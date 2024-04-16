@@ -36,6 +36,7 @@ public class PrescriptionCompositionService {
   private final PrescriptionDentalTreatmentPlanService prescriptionDentalTreatmentPlanService;
   private final PrescriptionFileUploadService prescriptionFileUploadService;
   private final PrescriptionTherapyService prescriptionTherapyService;
+  private final PrescriptionPreviousTherapyService prescriptionPreviousTherapyService;
   private Function<String, InputStream> function = this.getClass()::getResourceAsStream;
 
   @org.springframework.transaction.annotation.Transactional
@@ -149,6 +150,13 @@ public class PrescriptionCompositionService {
       List<PrescriptionTherapy> prescriptionTherapyListSaved = prescriptionTherapyService.savePrescriptionTherapy(prescriptionTherapyList);
       List<PrescriptionTherapyDto> prescriptionTherapyDtoList = TransformUtil.copyList(prescriptionTherapyListSaved, PrescriptionTherapyDto.class);
       prescriptionDtoForReturn.setPrescriptionTherapyDtoList(prescriptionTherapyDtoList);
+    }
+
+    if (!CollectionUtils.isEmpty(prescriptionDtoRequest.getPrescriptionPreviousTherapyDtoList())) {
+      List<PrescriptionPreviousTherapy> prescriptionPreviousTherapyList = toPrescriptionPreviousTherapyList(prescriptionDtoForReturn, prescriptionDtoRequest.getPrescriptionPreviousTherapyDtoList());
+      List<PrescriptionPreviousTherapy> prescriptionPreviousTherapyListSaved = prescriptionPreviousTherapyService.savePrescriptionPreviousTherapy(prescriptionPreviousTherapyList);
+      List<PrescriptionPreviousTherapyDto> prescriptionPreviousTherapyDtoList = TransformUtil.copyList(prescriptionPreviousTherapyListSaved, PrescriptionPreviousTherapyDto.class);
+      prescriptionDtoForReturn.setPrescriptionPreviousTherapyDtoList(prescriptionPreviousTherapyDtoList);
     }
 
     return prescriptionDtoForReturn;
@@ -392,6 +400,21 @@ public class PrescriptionCompositionService {
       prescriptionTherapy.setPrescriptionId(prescriptionDto.getId());
       prescriptionTherapy.setPrescriptionNcId(prescriptionDto.getPrescriptionNcId());
       return prescriptionTherapy;
+    }).collect(Collectors.toList());
+  }
+
+  List<PrescriptionPreviousTherapy> toPrescriptionPreviousTherapyList(
+    PrescriptionDto prescriptionDto, List<PrescriptionPreviousTherapyDto> prescriptionPreviousTherapyDtoList) {
+    return prescriptionPreviousTherapyDtoList.stream().map(pptd -> {
+      PrescriptionPreviousTherapy prescriptionPreviousTherapy = TransformUtil.copyProp(pptd, PrescriptionPreviousTherapy.class);
+      prescriptionPreviousTherapy.setPatientId(prescriptionDto.getPatientId());
+      prescriptionPreviousTherapy.setPatientRegId(prescriptionDto.getPatientRegId());
+      prescriptionPreviousTherapy.setAdmissionId(prescriptionDto.getAdmissionId());
+      prescriptionPreviousTherapy.setAdmissionNcId(prescriptionDto.getAdmissionNcId());
+      prescriptionPreviousTherapy.setPrescription(new Prescription(prescriptionDto.getId()));
+      prescriptionPreviousTherapy.setPrescriptionId(prescriptionDto.getId());
+      prescriptionPreviousTherapy.setPrescriptionNcId(prescriptionDto.getPrescriptionNcId());
+      return prescriptionPreviousTherapy;
     }).collect(Collectors.toList());
   }
 
