@@ -60,7 +60,7 @@ public class PrescriptionNurseReportService {
     params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
     params.put("referredHospital", prescriptionDto.getReferredHospitalName());
     params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
-    params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
+    params.put("referredDepartment", formatReferredDepartment(prescriptionDto));
     params.put("noteOrExamination", capitalizeSentenceCase(prescriptionDto.getNote()));
     params.put("clinicalName", prescriptionDto.getClinicalName());
     params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());

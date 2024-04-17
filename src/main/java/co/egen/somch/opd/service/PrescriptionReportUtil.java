@@ -191,6 +191,15 @@ public class PrescriptionReportUtil {
       }).collect(Collectors.toList());
   }
 
+  public static List<PrescriptionLabelReportDto> formatTherapyFindingsListValue(PrescriptionDto prescriptionDto) {
+    return prescriptionDto.getPrescriptionPreviousTherapyDtoList().stream()
+      .map(investigationDto -> {
+        var reportDto = new PrescriptionLabelReportDto();
+        reportDto.setText(investigationDto.getOpdLookupDetailName() + " -> " + investigationDto.getTherapyFinding());
+        return reportDto;
+      }).collect(Collectors.toList());
+  }
+
   public static List<PrescriptionLabelReportDto> putDiagnosisListValue(PrescriptionDto prescriptionDto) {
     return prescriptionDto.getPrescriptionDiagnosisDtoList().stream()
       .map(prescriptionDiagnosisDto -> {
@@ -1318,5 +1327,18 @@ public class PrescriptionReportUtil {
       return "";
     }
     return prescriptionDto.getAdmissionRequestWardName();
+  }
+
+  public static String formatReferredDepartment(PrescriptionDto prescriptionDto) {
+    var builder = new StringBuilder();
+    if(StringUtils.isNotEmpty(prescriptionDto.getReferredDepartmentName())) {
+      builder.append(StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
+    }
+    if(StringUtils.isNotEmpty(prescriptionDto.getReferredRoomName())) {
+      builder.append(" (");
+      builder.append(prescriptionDto.getReferredRoomName());
+      builder.append(")");
+    }
+    return builder.toString();
   }
 }

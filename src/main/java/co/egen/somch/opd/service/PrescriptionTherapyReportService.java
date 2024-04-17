@@ -57,7 +57,7 @@ public class PrescriptionTherapyReportService {
     params.put("age", getAge(getDate(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()), today(), AGE_SHORT_FORMATTER));
     params.put("referredHospital", prescriptionDto.getReferredHospitalName());
     params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
-    params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
+    params.put("referredDepartment", formatReferredDepartment(prescriptionDto));
     params.put("noteOrExamination", capitalizeSentenceCase(prescriptionDto.getNote()));
     params.put("clinicalName", prescriptionDto.getClinicalName());
     params.put("medicoLegalName", prescriptionDto.getMedicoLegalName());
@@ -72,6 +72,7 @@ public class PrescriptionTherapyReportService {
     params.put("investigationPathologyList", new JRBeanCollectionDataSource(putInvestigationPathologyListValue(prescriptionDto)));
     params.put("investigationRadiologyList", new JRBeanCollectionDataSource(putInvestigationRadiologyListValue(prescriptionDto)));
     params.put("investigationFindingsList", new JRBeanCollectionDataSource(putInvestigationFindingsListValue(prescriptionDto)));
+    params.put("therapyFindingsList", new JRBeanCollectionDataSource(formatTherapyFindingsListValue(prescriptionDto)));
     params.put("diagnosisList", new JRBeanCollectionDataSource(putDiagnosisListValue(prescriptionDto)));
     params.put("provisionalDiagnosisList", new JRBeanCollectionDataSource(putDiagnosisListValue(prescriptionDto, DiagnosisType.PROVISIONAL)));
     params.put("finalDiagnosisList", new JRBeanCollectionDataSource(putDiagnosisListValue(prescriptionDto, DiagnosisType.FINAL)));
