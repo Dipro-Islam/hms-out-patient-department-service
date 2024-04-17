@@ -62,7 +62,7 @@ public class PrescriptionDentalReportService {
         params.put("policeCaseReason", StringUtils.isNotEmpty(prescriptionDto.getPoliceCaseReason())
           ? prescriptionDto.getPoliceCaseReason() : null);
         params.put("referredHospital", prescriptionDto.getReferredHospitalName());
-        params.put("referredDepartment", StringUtils.capitalize(prescriptionDto.getReferredDepartmentName()));
+        params.put("referredDepartment", formatReferredDepartment(prescriptionDto));
         params.put("referredDoctor", StringUtils.capitalize(prescriptionDto.getReferredDoctorName()));
         params.put("noteOrExamination", capitalizeSentenceCase(prescriptionDto.getNote()));
         params.put("doctorChamber", "SOMCH");
