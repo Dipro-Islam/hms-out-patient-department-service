@@ -1,0 +1,68 @@
+
+### save
+POST http://localhost:9009/api/v1/opd/prescription
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "id": null,
+  "prescriptionNcId": null,
+
+
+  "prescribedById": "64c7d74b-1c7e-46fb-ad71-8dad3afbce3f",
+  "prescribedByName": "system-admin-0",
+  "patientId": "e046b31e-b825-413c-9bbe-b490dc83c8bc",
+  "patientRegId": "R012402000001",
+  "patientName": "SHAIFUL ISLAM",
+  "dob": "1969-02-15",
+  "patientTypeEnumKey": "GENERAL",
+  "patientTypeEnumValue": "General",
+  "departmentId": "5894805f-7dac-4dd7-b145-e6a68f21c308",
+  "departmentName": "Medicine",
+  "policeCaseFlag": false,
+
+
+  "prescriptionTypeKey": "OPD_RADIOLOGY_BILLING",
+  "prescriptionTypeValue": "opd radiology billing",
+
+  "prescriptionInvestigationDtoList": [
+    {
+      "serialVersionUID": 1714400878556,
+      "loadingMode": false,
+      "updateMode": false,
+      "size": 10,
+      "id": "Temp###1713680714170444443",
+      "investigationId": "1",
+      "investigationCode": "1002",
+      "investigationName": "Xray Digital Chest",
+      "departmentId": "d88d733a-37a4-483c-a941-28cfe306b5ee",
+      "departmentName": "X-RAY",
+      "branchId": "1",
+      "investigationStatusEnumKey": "CURRENT_INVESTIGATION",
+      "investigationTypeEnumKey": "RADIOLOGY",
+      "displayProp": "1002 - Xray Digital Chest",
+      "enabled": true
+    },
+    {
+      "serialVersionUID": 1713888604400,
+      "loadingMode": false,
+      "updateMode": false,
+      "size": 10,
+      "id": "Temp###1713680722391504810",
+      "investigationId": "1b741e7c-16ab-4e93-be1a-7c8f2b059f7d16",
+      "investigationCode": "2093",
+      "investigationName": "MRI of Orbit",
+      "departmentId": "29ff3ee2-5494-438c-ac02-926e3523ee3e",
+      "departmentName": "MRI",
+      "branchId": "1",
+      "investigationStatusEnumKey": "CURRENT_INVESTIGATION",
+      "investigationTypeEnumKey": "RADIOLOGY",
+      "displayProp": "2093 - MRI of Orbit",
+      "enabled": true
+    }
+  ]
+
+}
+
+
+
