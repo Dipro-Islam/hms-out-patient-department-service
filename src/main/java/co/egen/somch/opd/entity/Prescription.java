@@ -21,7 +21,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "opd_prescription", uniqueConstraints = {
-    @UniqueConstraint(name = "uk_opd_prescription_prescription_nc_id", columnNames = "prescription_nc_id")
+  @UniqueConstraint(name = "uk_opd_prescription_prescription_nc_id", columnNames = "prescription_nc_id")
 })
 @Setter
 @Getter
@@ -216,13 +216,13 @@ public class Prescription extends Auditable {
   @Type(type = "org.hibernate.type.TextType")
   private String travelHistory;
 
-  @Column(name = "general_examination")
+  @Column(name = "general_examination", length = 5000)
   private String generalExamination;
 
-  @Column(name = "local_examination")
+  @Column(name = "local_examination", length = 5000)
   private String localExamination;
 
-  @Column(name = "systemic_examination")
+  @Column(name = "systemic_examination", length = 5000)
   private String systemicExamination;
 
   @Column(name = "note")
