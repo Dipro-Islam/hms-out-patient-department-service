@@ -148,6 +148,8 @@ public class PrescriptionIpdReportService {
     params.put("diseases", getDiseases(prescriptionDto));
     params.put("examinationFindings", prescriptionDto.getGeneralExamination());
     params.put("dischargeNote", prescriptionDto.getDischargeNote());
+    params.put("chiefComplaintList", new JRBeanCollectionDataSource(putChiefComplaintListValue(prescriptionDto)));
+    params.put("pastHistoryList", new JRBeanCollectionDataSource(putPastHistoryListValue(prescriptionDto)));
     params.put("investigationPathologyList", new JRBeanCollectionDataSource(getInvestigationPathologyList(prescriptionDto)));
     params.put("investigationRadiologyList", new JRBeanCollectionDataSource(getInvestigationRadiologyList(prescriptionDto)));
     params.put("investigationFindingsList", new JRBeanCollectionDataSource(putInvestigationFindingsListValue(prescriptionDto)));
