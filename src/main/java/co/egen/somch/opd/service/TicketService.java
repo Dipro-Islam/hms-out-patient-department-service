@@ -326,7 +326,7 @@ public class TicketService {
         .setCollection(ticketPrice)
         .setPayable(ticketPrice)
         .setItemQuantity(1.0)
-        .setApprovedIndicator(false)
+        .setApprovedIndicator(false) //true is needed here
         .setCancelIndicator(false)
         .setDraftIndicator(false)
         .setPerformedIndicator(false)
