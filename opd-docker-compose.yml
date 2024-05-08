@@ -48,10 +48,10 @@ services:
     deploy:
       resources:
         limits:
-          cpus: "8"
+          cpus: "24"
           memory: 60G
         reservations:
-          cpus: "8"
+          cpus: "24"
           memory: 60G
 
   opd-service-demo-1:
