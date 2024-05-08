@@ -1,10 +1,20 @@
 http://localhost:9015/api/v1/opd/actuator/info
+Authorization: Bearer {{access_token}}
 
 http://localhost:9015/api/v1/opd/actuator/health
+Authorization: Bearer {{access_token}}
 
 http://localhost:9015/api/v1/opd/actuator/metrics
+Authorization: Bearer {{access_token}}
 
 http://localhost:9015/api/v1/opd/actuator/metrics/hikaricp.connections.usage
+Authorization: Bearer {{access_token}}
+
 http://localhost:9015/api/v1/opd/actuator/metrics/jvm.memory.max
+Authorization: Bearer {{access_token}}
+
 http://localhost:9015/api/v1/opd/actuator/metrics/jvm.memory.used
+Authorization: Bearer {{access_token}}
+
 http://localhost:9015/api/v1/opd/actuator/metrics/jvm.threads.daemon
+Authorization: Bearer {{access_token}}
