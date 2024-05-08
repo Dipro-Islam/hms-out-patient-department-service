@@ -1,10 +1,10 @@
-http://localhost:9015/actuator/info
+http://localhost:9015/api/v1/opd/actuator/info
 
-http://localhost:9015/actuator/health
+http://localhost:9015/api/v1/opd/actuator/health
 
-http://localhost:9015/actuator/metrics
+http://localhost:9015/api/v1/opd/actuator/metrics
 
-http://localhost:9015/actuator/metrics/hikaricp.connections.usage
-http://localhost:9015/actuator/metrics/jvm.memory.max
-http://localhost:9015/actuator/metrics/jvm.memory.used
-http://localhost:9015/actuator/metrics/jvm.threads.daemon
+http://localhost:9015/api/v1/opd/actuator/metrics/hikaricp.connections.usage
+http://localhost:9015/api/v1/opd/actuator/metrics/jvm.memory.max
+http://localhost:9015/api/v1/opd/actuator/metrics/jvm.memory.used
+http://localhost:9015/api/v1/opd/actuator/metrics/jvm.threads.daemon
