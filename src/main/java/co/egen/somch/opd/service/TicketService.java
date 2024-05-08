@@ -326,9 +326,10 @@ public class TicketService {
         .setCollection(ticketPrice)
         .setPayable(ticketPrice)
         .setItemQuantity(1.0)
-        .setApprovedIndicator(true)
+        .setApprovedIndicator(false) //true is needed here
         .setCancelIndicator(false)
         .setDraftIndicator(false)
+        .setPerformedIndicator(false)
         .setAdjustmentPercent(0d)
         .setAdjustmentAmount(BigDecimal.ZERO)
         .setInvoiceReferenceTypeKey(InvoiceReferenceType.TICKET)
