@@ -21,3 +21,13 @@ app:
     verify-url: https://engine.shurjopayment.com/api/verification
     return-url: http://localhost:4225/module/buy-ticket/verify
     cancel-url: http://localhost:4225/module/buy-ticket/cancel
+
+management:
+  server:
+    port: ${PORT:9015}
+  endpoints:
+    health:
+      enabled: true
+    web:
+      exposure:
+        include: info, health, metrics
