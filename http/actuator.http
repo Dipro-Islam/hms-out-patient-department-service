@@ -24,3 +24,16 @@ Authorization: Bearer {{access_token}}
 ###
 GET http://localhost:9015/api/v1/opd/actuator/metrics/jvm.threads.daemon
 Authorization: Bearer {{access_token}}
+
+###
+GET http://localhost:9015/api/v1/registration/actuator/metrics/jvm.threads.live
+Authorization: Bearer {{access_token}}
+
+###
+http://localhost:9015/api/v1/registration/actuator/metrics/hikaricp.connections
+Authorization: Bearer {{access_token}}
+
+###
+http://localhost:9015/api/v1/registration/actuator/metrics/http.server.requests
+Authorization: Bearer {{access_token}}
+
