@@ -1,8 +1,8 @@
-GET http://localhost:9015/api/v1/opd/actuator/info
+GET http://192.168.10.120:9015/api/v1/opd/actuator/info
 Authorization: Bearer {{access_token}}
 
 ###
-GET http://localhost:9015/api/v1/opd/actuator/health
+GET http://192.168.10.120:9015/api/v1/opd/actuator/health
 Authorization: Bearer {{access_token}}
 
 ###
