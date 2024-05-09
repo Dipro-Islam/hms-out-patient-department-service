@@ -6,34 +6,34 @@ GET http://192.168.10.120:9015/api/v1/opd/actuator/health
 Authorization: Bearer {{access_token}}
 
 ###
-GET http://localhost:9015/api/v1/opd/actuator/metrics
+GET http://192.168.10.120:9015/api/v1/opd/actuator/metrics
 Authorization: Bearer {{access_token}}
 
 ###
-GET http://localhost:9015/api/v1/opd/actuator/metrics/hikaricp.connections.usage
+GET http://192.168.10.120:9015/api/v1/opd/actuator/metrics/hikaricp.connections.usage
 Authorization: Bearer {{access_token}}
 
 ###
-GET http://localhost:9015/api/v1/opd/actuator/metrics/jvm.memory.max
+GET http://192.168.10.120:9015/api/v1/opd/actuator/metrics/jvm.memory.max
 Authorization: Bearer {{access_token}}
 
 ###
-GET http://localhost:9015/api/v1/opd/actuator/metrics/jvm.memory.used
+GET http://192.168.10.120:9015/api/v1/opd/actuator/metrics/jvm.memory.used
 Authorization: Bearer {{access_token}}
 
 ###
-GET http://localhost:9015/api/v1/opd/actuator/metrics/jvm.threads.daemon
+GET http://192.168.10.120:9015/api/v1/opd/actuator/metrics/jvm.threads.daemon
 Authorization: Bearer {{access_token}}
 
 ###
-GET http://localhost:9015/api/v1/registration/actuator/metrics/jvm.threads.live
+GET http://192.168.10.120:9015/api/v1/registration/actuator/metrics/jvm.threads.live
 Authorization: Bearer {{access_token}}
 
 ###
-http://localhost:9015/api/v1/registration/actuator/metrics/hikaricp.connections
+GET http://192.168.10.120:9015/api/v1/registration/actuator/metrics/hikaricp.connections
 Authorization: Bearer {{access_token}}
 
 ###
-http://localhost:9015/api/v1/registration/actuator/metrics/http.server.requests
+GET http://192.168.10.120:9015/api/v1/registration/actuator/metrics/http.server.requests
 Authorization: Bearer {{access_token}}
 
