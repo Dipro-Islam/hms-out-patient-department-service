@@ -1,29 +1,23 @@
 package co.egen.somch.opd.support;
 
 import lombok.extern.slf4j.Slf4j;
-import org.aspectj.lang.JoinPoint;
-import org.aspectj.lang.annotation.After;
+import org.aspectj.lang.ProceedingJoinPoint;
+import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
-import org.aspectj.lang.annotation.Before;
 import org.springframework.stereotype.Component;
-
-import java.util.Calendar;
 
 @Aspect
 @Component
 @Slf4j
 public class LogAspect {
-  @Before("execution(* co.egen.somch.opd.controller..*.*(..))")
-  public void executionTimeLogBefore(JoinPoint jp) {
-    String methodName = jp.getSignature().getName();
-    log.info("{}-> start: start time before method : {}", methodName, Calendar.getInstance().get(Calendar.MILLISECOND));
-    log.info("{}-> start: currently used memory : {}", methodName, (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / 1024);
-  }
-
-  @After("execution(* co.egen.somch.opd.controller..*.*(..))")
-  public void executionTimeLogAfter(JoinPoint jp) {
-    String methodName = jp.getSignature().getName();
-    log.info("{}-> end: end time after method : {}", methodName, Calendar.getInstance().get(Calendar.MILLISECOND));
-    log.info("{}-> end: currently used memory: {}", methodName, (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / 1024);
+  @Around("execution(* co.egen.somch.opd.controller..*.*(..))")
+  public Object executionTime(ProceedingJoinPoint point) throws Throwable {
+    long startTime = System.currentTimeMillis();
+    log.info("Class Name: {}-> Method Name: {}-> in start time currently used memory : {} ms", point.getSignature().getDeclaringTypeName(), point.getSignature().getName(), (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / 1024);
+    Object object = point.proceed();
+    long endTime = System.currentTimeMillis();
+    log.info("Class Name: {}-> Method Name: {}-> Time taken for Execution is : {} ms", point.getSignature().getDeclaringTypeName(), point.getSignature().getName(), endTime - startTime);
+    log.info("Class Name: {}-> Method Name: {}-> in end time currently used memory : {} ms", point.getSignature().getDeclaringTypeName(), point.getSignature().getName(), (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / 1024);
+    return object;
   }
 }
