@@ -5,7 +5,18 @@ Content-Type: application/json
 
 {
   "username": "system-admin-0",
-  "password": "123Abc"
+  "password": "123Abc456"
+}
+
+> {% client.global.set("access_token", response.body.access_token);  %}
+
+### employee login
+POST http://192.168.10.120:9009/api/v1/authentication/employee/authenticate
+Content-Type: application/json
+
+{
+  "username": "system-admin-0",
+  "password": "123Abc456"
 }
 
 > {% client.global.set("access_token", response.body.access_token);  %}
