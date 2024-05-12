@@ -23,8 +23,6 @@ app:
     cancel-url: http://localhost:4225/module/buy-ticket/cancel
 
 management:
-  server:
-    port: ${PORT:9015}
   endpoints:
     health:
       enabled: true

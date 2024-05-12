@@ -72,18 +72,6 @@ logging:
           filter:
             CommonsRequestLoggingFilter: DEBUG
 
-
-management:
-  endpoints:
-    web:
-      exposure:
-        include: "*"
-  endpoint:
-    health:
-      show-details: always
-    metrics:
-      enabled: true
-
 hystrix:
   shareSecurityContext: true
 
