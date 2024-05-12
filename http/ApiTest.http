@@ -2,7 +2,11 @@ POST http://116.68.206.158:9009/api/v1/opd/test-with-out-auth
 Content-Type: application/json
 
 ###
-POST http://localhost:9009/api/v1/opd/test-with-out-auth
+POST http://localhost:9015/api/v1/opd/test-with-out-auth
+Content-Type: application/json
+
+###
+GET http://localhost:9015/api/v1/opd/test-with-out-auth-2
 Content-Type: application/json
 
 ###
