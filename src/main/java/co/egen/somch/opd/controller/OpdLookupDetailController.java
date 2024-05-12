@@ -54,11 +54,9 @@ public class OpdLookupDetailController {
     }
   }
 // ###use_pagination
-
   @PostMapping("/byEnumKeyList")
   public ResponseEntity<ApiResponse<List<OpdLookupDetailByLookupEnumResponse<OpdLookupDetailDto>>>>
-  searchLookupDetailByEnumKeyList(
-    @RequestBody OpdLookupDetailSearchDto lookupDetailSearchDto) {
+  searchLookupDetailByEnumKeyList(@RequestBody OpdLookupDetailSearchDto lookupDetailSearchDto) {
     try {
       return responseFactory.getResponse(opdLookupDetailService.getAllLookupDetailListByEnumKeyListAndSearch(lookupDetailSearchDto));
     } catch (Exception e) {

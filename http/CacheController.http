@@ -1,0 +1,24 @@
+
+
+### CacheController::getAllCacheKeys
+POST http://localhost:9009/api/v1/opd/cache
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+
+}
+
+### CacheController::deleteByCacheKey
+DELETE http://localhost:9009/api/v1/opd/cache/key?cacheKey=PHARMACY_LOOKUP_DETAIL_SEARCH-2026980594
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+### CacheController::deleteAllCacheKeys
+DELETE http://localhost:9009/api/v1/opd/cache
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+
+}
