@@ -5,4 +5,6 @@ POST http://localhost:9009/api/v1/opd/lookup-detail/byEnumKeyList
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
-{"name":"ray","lookupEnumKeyList":["PROVISIONAL_DIAGNOSIS","ICD10"]}
+{
+  "lookupEnumKeyList":["PROVISIONAL_DIAGNOSIS","ICD10"]
+}

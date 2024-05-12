@@ -29,6 +29,10 @@ spring:
     name: somch_opd_demo
     username: somch_demo_user
     password: somch_demo_user
+  redis:
+    host: 192.168.10.84
+    port: 6379
+    password: password1
   jpa:
     hibernate:
       naming:

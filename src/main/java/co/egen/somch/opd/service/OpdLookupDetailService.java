@@ -8,6 +8,7 @@ import co.egen.somch.opd.controller.response_dto.OpdLookupDetailByLookupEnumResp
 import co.egen.somch.opd.entity.OpdLookupDetail;
 import co.egen.somch.opd.entity.QOpdLookupDetail;
 import co.egen.somch.opd.repository.OpdLookupDetailRepository;
+import co.egen.somch.opd.service.cache.LookupDetailCacheService;
 import co.egen.somch.opd.service.common.EntityValidationService;
 import co.egen.somch.opd.service.enums.LookupDetailSortKey;
 import co.egen.somch.opd.service.predicate.OpdLookupDetailPredicateService;
@@ -41,6 +42,7 @@ public class OpdLookupDetailService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
   private final OpdLookupDetailRepository lookupDetailRepository;
+  private final LookupDetailCacheService lookupDetailCacheService;
 
   @org.springframework.transaction.annotation.Transactional
   public OpdLookupDetailDto save(OpdLookupDetailDto opdLookupDetailDto) {
@@ -100,18 +102,32 @@ public class OpdLookupDetailService {
 
   public List<OpdLookupDetailByLookupEnumResponse<OpdLookupDetailDto>>
   getAllLookupDetailListByEnumKeyListAndSearch(OpdLookupDetailSearchDto lookupDetailSearchDto) {
-    Predicate predicate = OpdLookupDetailPredicateService.lookupDetailSearchByEnumKeyListAndNameLike(lookupDetailSearchDto);
+
+    String hashKey = lookupDetailCacheService.createHashKey(lookupDetailSearchDto);
+    if(lookupDetailCacheService.isRedisConnectionAvailable()
+      && lookupDetailCacheService.isKeyExists(hashKey)
+      && StringUtils.isEmpty(lookupDetailSearchDto.getName())
+      && StringUtils.isEmpty(lookupDetailSearchDto.getSearchTerm())) {
+      return lookupDetailCacheService.getAllLookupDetailListByEnumKeyListAndSearchGetCache(hashKey);
+    }
+
     final QOpdLookupDetail ld = QOpdLookupDetail.opdLookupDetail;
     final JPAQuery<OpdLookupDetail> query = new JPAQuery<>(entityManager);
     var lookupDetailList = query.from(ld)
-      .where(predicate)
+      .where(OpdLookupDetailPredicateService.lookupDetailSearchByEnumKeyListAndNameLike(lookupDetailSearchDto))
       .fetch();
+
     List<OpdLookupDetail> modifiedLookupDetailList = !StringUtils.isEmpty(lookupDetailSearchDto.getSearchTerm())
       ? getOpdLookupDetailListStartWithSearchParam(lookupDetailSearchDto, lookupDetailList) : lookupDetailList;
-    return lookupDetailSearchDto.getLookupEnumKeyList()
+
+    List<OpdLookupDetailByLookupEnumResponse<OpdLookupDetailDto>> lookupDetailDtoList = lookupDetailSearchDto.getLookupEnumKeyList()
       .stream()
       .map(e -> OpdLookupDetailTransformService.mapToLookupDetailByLookupEnumResponse(e, modifiedLookupDetailList))
       .collect(Collectors.toList());
+
+    lookupDetailCacheService.getAllLookupDetailListByEnumKeyListAndSearchSetCache(hashKey, lookupDetailDtoList);
+
+    return lookupDetailDtoList;
   }
 
   public Page<OpdLookupDetailDto> searchLookupDetail(OpdLookupDetailSearchDto lookupDetailSearchDto) {
