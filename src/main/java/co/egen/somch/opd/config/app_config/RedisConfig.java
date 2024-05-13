@@ -17,10 +17,10 @@ public class RedisConfig {
   public RedisCacheConfiguration cacheConfiguration() {
     return RedisCacheConfiguration
       .defaultCacheConfig()
-      .entryTtl(Duration.ofMinutes(10))
-      .disableCachingNullValues()
-      .serializeValuesWith( RedisSerializationContext.SerializationPair
-        .fromSerializer(new GenericJackson2JsonRedisSerializer()));
+      .entryTtl(Duration.ofMinutes(10));
+//      .disableCachingNullValues()
+//      .serializeValuesWith( RedisSerializationContext.SerializationPair
+//        .fromSerializer(new GenericJackson2JsonRedisSerializer()));
   }
 
 }
