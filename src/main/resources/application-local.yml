@@ -3,7 +3,6 @@ eureka:
     serviceUrl:
       defaultZone: http://shaiful:local123@localhost:9011/eureka
   instance:
-    instanceId: opd-service
     hostname: localhost
     instance-id: ${spring.application.name}:${server.port}
 
