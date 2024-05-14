@@ -46,7 +46,7 @@ public class ReportResourceService {
 
     public String getReportAddress() {
         return new StringBuilder()
-            .append( "Medical Rode, Kajolshah, Sylhet-3100, Bangladesh Tel:02996640250/02996640247")
+            .append( "Medical Road, Kajolshah, Sylhet-3100, Bangladesh Tel:02996640250/02996640247")
             .toString();
     }
 

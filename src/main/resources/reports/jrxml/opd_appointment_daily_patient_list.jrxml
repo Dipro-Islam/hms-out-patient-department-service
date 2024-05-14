@@ -736,7 +736,7 @@
 				<textFieldExpression><![CDATA["Date: "+$P{appointmentStartDate}+" To "+$P{appointmentEndDate}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="126" y="1" width="418" height="22" uuid="347e933e-1839-45a5-90d6-f67fab9d825f">
+				<reportElement x="126" y="1" width="410" height="22" uuid="347e933e-1839-45a5-90d6-f67fab9d825f">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -753,8 +753,9 @@
 				<imageExpression><![CDATA[$P{somchLogo}]]></imageExpression>
 			</image>
 			<textField>
-				<reportElement x="126" y="23" width="418" height="15" uuid="1f0bc9f8-2728-4360-bb12-954e6fe82d46">
+				<reportElement x="126" y="23" width="410" height="15" uuid="1f0bc9f8-2728-4360-bb12-954e6fe82d46">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
@@ -762,8 +763,9 @@
 				<textFieldExpression><![CDATA[$P{headerAddress}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="126" y="39" width="418" height="15" uuid="b9e880a3-5f27-4776-86fd-55b7f1547aac">
+				<reportElement x="126" y="39" width="410" height="15" uuid="b9e880a3-5f27-4776-86fd-55b7f1547aac">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
@@ -771,7 +773,7 @@
 				<textFieldExpression><![CDATA[$P{headerContact}]]></textFieldExpression>
 			</textField>
 			<line>
-				<reportElement x="183" y="74" width="250" height="1" uuid="077635ae-af62-4f4e-976d-4cee464a3d98">
+				<reportElement x="164" y="74" width="330" height="1" uuid="077635ae-af62-4f4e-976d-4cee464a3d98">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -780,7 +782,7 @@
 				</graphicElement>
 			</line>
 			<staticText>
-				<reportElement x="120" y="55" width="380" height="18" uuid="342d76df-c4d2-412e-ab9b-71d6e15d5f1f">
+				<reportElement x="126" y="54" width="410" height="18" uuid="342d76df-c4d2-412e-ab9b-71d6e15d5f1f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>

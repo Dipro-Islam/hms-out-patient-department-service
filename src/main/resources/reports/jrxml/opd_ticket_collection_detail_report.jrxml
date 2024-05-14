@@ -9,6 +9,8 @@
 	<parameter name="billType" class="java.lang.String"/>
 	<parameter name="printFormattedDateTime" class="java.lang.String"/>
 	<parameter name="isRecordFound" class="java.lang.Boolean"/>
+	<parameter name="headerAddress" class="java.lang.String"/>
+	<parameter name="headerContact" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -145,7 +147,7 @@
 		<band height="100">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
-				<reportElement x="122" y="0" width="430" height="18" uuid="8de07dbc-aeea-4ee4-8012-6ce28699c07f">
+				<reportElement x="122" y="0" width="410" height="18" uuid="8de07dbc-aeea-4ee4-8012-6ce28699c07f">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -153,33 +155,15 @@
 				</textElement>
 				<text><![CDATA[Sylhet MAG Osmani Medical College Hospital]]></text>
 			</staticText>
-			<staticText>
-				<reportElement x="122" y="20" width="430" height="15" uuid="4e7cc1ca-37df-46bc-96f4-154a576b0453">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="9" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Medical Road, Kajolshah, Sylhet-3100, Bangladesh Tel:02996640247]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="122" y="35" width="430" height="15" uuid="7dd11d51-ab8f-4381-afb8-84b9d96f3def">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="9" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Mob:01716114516 Email: magomch@hospi.dghs.gov.bd]]></text>
-			</staticText>
 			<line>
-				<reportElement x="225" y="70" width="200" height="1" uuid="9a0b9de2-8050-4f76-9fba-857a12529699">
+				<reportElement x="164" y="70" width="330" height="1" uuid="9a0b9de2-8050-4f76-9fba-857a12529699">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 			</line>
 			<staticText>
-				<reportElement x="206" y="53" width="246" height="16" uuid="ca76e562-b6a5-42c3-81f3-12f24e8e2b0c"/>
+				<reportElement x="122" y="53" width="410" height="16" uuid="ca76e562-b6a5-42c3-81f3-12f24e8e2b0c">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="12" isBold="true"/>
 				</textElement>
@@ -210,6 +194,26 @@
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Bill Type: "+$P{billType}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="122" y="19" width="410" height="15" uuid="b698a4b2-bca3-4cdf-b859-7e5df99a1850">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{headerAddress}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="122" y="35" width="410" height="15" uuid="0038acb4-f370-4f7f-80be-3c3f5f9bdc7e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{headerContact}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageHeader>
