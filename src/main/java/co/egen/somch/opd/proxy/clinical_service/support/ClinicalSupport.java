@@ -26,14 +26,29 @@ public class ClinicalSupport {
 
 
   public PrescriptionDto saveAdmissionWithRequisition(PrescriptionDto prescriptionDto) {
-    ApiResponse<PrescriptionDto> admissionWithRequisitionApiResponse = clinicalApi.saveAdmissionWithRequisition(prescriptionDto).getBody();
-    return Optional.of(admissionWithRequisitionApiResponse.getData()).orElseThrow(() -> new UserInformException("Admission With Requisition save failed."));
+    ApiResponse<PrescriptionDto> admissionWithRequisitionApiResponse =
+      clinicalApi.saveAdmissionWithRequisition(prescriptionDto).getBody();
+    if (Objects.nonNull(admissionWithRequisitionApiResponse)
+      && Objects.nonNull(admissionWithRequisitionApiResponse.getStatus())
+      && admissionWithRequisitionApiResponse.getStatus()) {
+      return admissionWithRequisitionApiResponse.getData();
+    } else {
+      throw new UserInformException("Save failed.");
+    }
   }
 
   public PrescriptionDto updateAdmissionWithRequisition(PrescriptionDto prescriptionDto) {
-    ApiResponse<PrescriptionDto> admissionWithRequisitionApiResponse = clinicalApi.updateAdmissionWithRequisition(prescriptionDto).getBody();
-    return Optional.of(admissionWithRequisitionApiResponse.getData()).orElseThrow(() -> new UserInformException("Admission With Requisition  update failed."));
+    ApiResponse<PrescriptionDto> admissionWithRequisitionApiResponse =
+      clinicalApi.updateAdmissionWithRequisition(prescriptionDto).getBody();
+    if (Objects.nonNull(admissionWithRequisitionApiResponse)
+      && Objects.nonNull(admissionWithRequisitionApiResponse.getStatus())
+      && admissionWithRequisitionApiResponse.getStatus()) {
+      return admissionWithRequisitionApiResponse.getData();
+    } else {
+      throw new UserInformException("Update failed.");
+    }
   }
+
 
   public PatientAdmissionInfoDto getOneAdmissionInfoByPatient(PatientAdmissionInfoSearchDto patientAdmissionInfoSearchDto) {
     ApiResponse<PatientAdmissionInfoDto> patientAdmissionInfoDtoApiResponse = clinicalApi.getOneAdmissionInfoByPatient(patientAdmissionInfoSearchDto).getBody();
@@ -81,8 +96,8 @@ public class ClinicalSupport {
   }
 
   public List<OtRequisitionDto> searchWithMedication(OtRequisitionSearchDto searchDto) {
-    ApiResponse<Page<OtRequisitionDto>>  page = clinicalApi.searchWithMedication(searchDto).getBody();
-    if(Objects.isNull(page)) {
+    ApiResponse<Page<OtRequisitionDto>> page = clinicalApi.searchWithMedication(searchDto).getBody();
+    if (Objects.isNull(page)) {
       throw new UserInformException("Minor Ot Request update failed.");
     }
     return page.getData().getContent();
