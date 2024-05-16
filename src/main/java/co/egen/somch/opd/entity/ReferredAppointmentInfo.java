@@ -79,14 +79,14 @@ public class ReferredAppointmentInfo extends Auditable {
   private String patientName;
 
   @OneToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "prescription_id")
+  @JoinColumn(name = "prescription_id", unique = true)
   @LazyToOne(value = LazyToOneOption.PROXY)
   private Prescription prescription;
 
   @Column(name = "prescription_id", insertable = false, updatable = false)
   private String prescriptionId;
 
-  @Column(name = "prescription_nc_id")
+  @Column(name = "prescription_nc_id", unique = true)
   private String prescriptionNcId;
 
   @ManyToOne(fetch = FetchType.LAZY)
