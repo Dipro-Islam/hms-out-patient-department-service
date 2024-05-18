@@ -28,6 +28,7 @@ public class PermissionServiceImpl implements PermissionService {
       new ApiInfoDto("post","/api/v1/opd/test-with-out-auth"),
       new ApiInfoDto("get","/api/v1/opd/test-with-out-auth-2"),
       new ApiInfoDto("post","/api/v1/opd/queue-display"),
+      new ApiInfoDto("post","/api/v1/opd/prescription/prescription-minimal-search"),
       new ApiInfoDto("get", "/api/v1/opd/actuator/prometheus")
     );
 

@@ -1837,3 +1837,11 @@ Authorization: Bearer {{access_token}}
     "createdDate": "desc"
   }
 }
+
+### search-with-prescription-treatment
+POST http://localhost:9009/api/v1/opd/prescription/prescription-minimal-search
+Content-Type: application/json
+
+{
+ "idList": ["b746efc4-bcc2-48e4-b1ea-c3c828a48e88","052170cf-2ae4-4de7-be52-74f36010cb2f"]
+}

@@ -3,6 +3,7 @@ package co.egen.somch.opd.controller;
 import co.egen.somch.common.dto.clinical_service.PatientAdmissionInfoDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.request_dto.PrescriptionSearchDto;
+import co.egen.somch.common.dto.opd_service.response_dto.PrescriptionMinimalDto;
 import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.exception.UserInformException;
@@ -19,6 +20,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.List;
 import java.util.Objects;
 
 @RestController
@@ -169,6 +171,10 @@ public class PrescriptionController extends BadRequestHandler {
       prescriptionServiceForContinuePrescription.continuePrescription(prescriptionId));
   }
 
-
+  @PostMapping("/prescription-minimal-search")
+  public ResponseEntity<ApiResponse<List<PrescriptionMinimalDto>>> prescriptionMinimalSearch(@RequestBody PrescriptionSearchDto searchDto) {
+    return responseFactory.getResponse(
+      prescriptionServiceForContinuePrescription.prescriptionMinimalSearch(searchDto), "prescription minimal search");
+  }
 
 }
