@@ -173,7 +173,7 @@ public class PrescriptionService {
       prescriptionDtoRequest.getPrescriptionTypeKey().equals(PrescriptionType.ICU_NURSE)) {
       ipdReferredInfoService.update(prescriptionDtoForReturn);
     } else {
-      this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionDtoForReturn);
+      this.referredAppointmentInfoService.updateReferredAppointmentInfo(prescriptionDtoForReturn);
     }
     PrescriptionDto prescriptionDtoFromClinical = clinicalSupport.updateAdmissionWithRequisition(prescriptionDtoForReturn);
     Prescription prescriptionFromClinical = TransformUtil.copyProp(prescriptionDtoFromClinical, Prescription.class);
