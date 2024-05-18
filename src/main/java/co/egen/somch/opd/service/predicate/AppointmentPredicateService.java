@@ -44,7 +44,9 @@ public class AppointmentPredicateService {
     if (null != searchDto.getTicketNcIdList() && !searchDto.getTicketNcIdList().isEmpty()) {
       builder.and(appointment.ticketNcId.in(searchDto.getTicketNcIdList()));
     }
-  
+    if(org.apache.commons.collections4.CollectionUtils.isNotEmpty(searchDto.getTicketTypeList())) {
+      builder.and(ticket.ticketType.in(searchDto.getTicketTypeList()));
+    }
     if (Objects.nonNull(searchDto.getAppointmentStatus())) {
       builder.and(appointment.appointmentStatus.eq(searchDto.getAppointmentStatus()));
     }

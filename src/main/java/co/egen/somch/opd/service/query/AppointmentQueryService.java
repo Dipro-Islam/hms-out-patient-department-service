@@ -66,10 +66,12 @@ public class AppointmentQueryService {
         .emergencyDepartmentPatientAppointmentSummaryReportPredicate(searchDto);
 
     final QAppointment qAppointment = QAppointment.appointment;
+    final QTicket qTicket = QTicket.ticket;
 
     return new JPAQuery<Appointment>(entityManager).from(qAppointment)
-            .where(predicate)
-            .fetch();
+      .leftJoin(qAppointment.ticket, qTicket)
+      .where(predicate)
+      .fetch();
   }
 
   public List<Appointment> searchList(AppointmentSearchDto searchDto) {

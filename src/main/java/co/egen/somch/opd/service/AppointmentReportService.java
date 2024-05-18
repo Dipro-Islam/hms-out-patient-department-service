@@ -332,6 +332,8 @@ public class AppointmentReportService {
 
     Map<String, Object> params = new HashMap<>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+    params.put("headerAddress", reportResourceService.getReportAddress());
+    params.put("headerContact", reportResourceService.getReportContact());
     params.put("fromDate", DateUtility.formatDate(searchDto.getStartDate()));
     params.put("toDate", DateUtility.formatDate(searchDto.getEndDate()));
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());

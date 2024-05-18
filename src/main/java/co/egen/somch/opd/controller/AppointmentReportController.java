@@ -30,7 +30,6 @@ public class AppointmentReportController {
         try {
             return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
                     .body(appointmentReportService.generateTicketAppointmentDetailReport(searchDto));
-
         } catch (Exception e) {
             log.error("Error in AppointmentReportController:generateTicketAppointmentDetailReport {}", e.getMessage());
             return responseFactory.errorResponse("Error");
