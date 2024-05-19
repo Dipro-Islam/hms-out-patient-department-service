@@ -37,6 +37,7 @@ public class TicketSearchDto extends SearchDto {
   private LocalDate dob;
 
   private String departmentId;
+  private List<String> departmentIdList;
   private String departmentName;
 
   private String ticketId;

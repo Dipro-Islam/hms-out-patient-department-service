@@ -124,6 +124,9 @@ public class TicketPredicateService {
     if(ObjectUtils.isNotEmpty(searchDto.getPaidFlag())) {
       builder.and(ticket.paidFlag.eq(searchDto.getPaidFlag()));
     }
+    if(CollectionUtils.isNotEmpty(searchDto.getDepartmentIdList())) {
+      builder.and(ticket.departmentId.in(searchDto.getDepartmentIdList()));
+    }
     if (CollectionUtils.isNotEmpty(searchDto.getTicketTypeList())) {
       builder.and(ticket.ticketType.in(searchDto.getTicketTypeList()));
     }
