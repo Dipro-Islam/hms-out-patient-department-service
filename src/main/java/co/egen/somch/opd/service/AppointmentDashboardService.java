@@ -30,13 +30,12 @@ public class AppointmentDashboardService {
       return appointmentDashboardCacheService.getTotalAppointmentGetCache(hashKey);
     }
 
-    List<Appointment> appointmentList = appointmentQueryService.searchList(searchDto);
     var response = TotalAppointmentResponse.builder()
       .startDate(searchDto.getStartDate())
       .startDateFormatted(DateUtility.formatDate(searchDto.getStartDate()))
       .endDate(searchDto.getEndDate())
       .endDateFormatted(DateUtility.formatDate(searchDto.getEndDate()))
-      .totalAppointment(appointmentList.size())
+      .totalAppointment(appointmentQueryService.getTotalAppointmentCount(searchDto))
       .build();
     appointmentDashboardCacheService.getTotalAppointmentSetCache(hashKey, response);
     return response;

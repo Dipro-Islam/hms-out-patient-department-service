@@ -17,6 +17,6 @@ public class TotalPrescriptionResponse {
   private String startDateFormatted;
   private LocalDate endDate;
   private String endDateFormatted;
-  private Integer totalPrescription;
+  private Long totalPrescription;
 
 }
