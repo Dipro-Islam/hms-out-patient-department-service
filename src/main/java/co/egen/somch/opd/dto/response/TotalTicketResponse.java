@@ -15,5 +15,5 @@ public class TotalTicketResponse {
   private String startDateFormatted;
   private LocalDate endDate;
   private String endDateFormatted;
-  private Integer totalTicket;
+  private Long totalTicket;
 }

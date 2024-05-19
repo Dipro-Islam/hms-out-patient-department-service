@@ -31,14 +31,12 @@ public class TicketDashboardService {
       return ticketDashboardCacheService.getTotalTicketGetCache(hashKey);
     }
 
-    List<Ticket> ticketList = ticketQueryService.searchList(searchDto);
-
     var response = TotalTicketResponse.builder()
       .startDate(searchDto.getFromDate())
       .startDateFormatted(DateUtility.formatDate(searchDto.getFromDate()))
       .endDate(searchDto.getToDate())
       .endDateFormatted(DateUtility.formatDate(searchDto.getToDate()))
-      .totalTicket(ticketList.size())
+      .totalTicket(ticketQueryService.getTotalTicketCount(searchDto))
       .build();
     ticketDashboardCacheService.getTotalTicketSetCache(hashKey, response);
     return response;

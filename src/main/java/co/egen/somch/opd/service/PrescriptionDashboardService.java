@@ -31,13 +31,12 @@ public class PrescriptionDashboardService {
       return prescriptionDashboardCacheService.getTotalPrescriptionGetCache(hashKey);
     }
 
-    List<Prescription> prescriptionList = prescriptionQueryService.getPrescriptionList(searchDto);
     var response = TotalPrescriptionResponse.builder()
       .startDate(searchDto.getFromDate())
       .startDateFormatted(DateUtility.formatDate(searchDto.getFromDate()))
       .endDate(searchDto.getToDate())
       .endDateFormatted(DateUtility.formatDate(searchDto.getToDate()))
-      .totalPrescription(prescriptionList.size())
+      .totalPrescription(prescriptionQueryService.getTotalPrescriptionCount(searchDto))
       .build();
     prescriptionDashboardCacheService.getTotalPrescriptionSetCache(hashKey, response);
     return  response;
