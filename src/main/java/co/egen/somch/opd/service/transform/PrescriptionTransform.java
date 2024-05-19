@@ -102,6 +102,8 @@ public class PrescriptionTransform {
       .admissionRequestDepartmentName(prescription.getAdmissionRequestDepartmentName())
       .admissionRequestWardId(prescription.getAdmissionRequestWardId())
       .admissionRequestWardName(prescription.getAdmissionRequestWardName())
+      .admissionRequestIpdUnitId(prescription.getAdmissionRequestIpdUnitId())
+      .admissionRequestIpdUnitName(prescription.getAdmissionRequestIpdUnitName())
       .lifeStyle(prescription.getLifeStyle())
       .dischargeNote(prescription.getDischargeNote())
       .otRequestDepartmentIdTo(prescription.getOtRequestDepartmentIdTo())
@@ -464,6 +466,8 @@ public class PrescriptionTransform {
       .admissionRequestDepartmentName(prescriptionDto.getAdmissionRequestDepartmentName())
       .admissionRequestWardId(prescriptionDto.getAdmissionRequestWardId())
       .admissionRequestWardName(prescriptionDto.getAdmissionRequestWardName())
+      .admissionRequestIpdUnitId(prescriptionDto.getAdmissionRequestIpdUnitId())
+      .admissionRequestIpdUnitName(prescriptionDto.getAdmissionRequestIpdUnitName())
       .lifeStyle(prescriptionDto.getLifeStyle())
       .dischargeNote(prescriptionDto.getDischargeNote())
 
@@ -536,6 +540,8 @@ public class PrescriptionTransform {
     prescription.setAdmissionRequestDepartmentName(prescriptionDto.getAdmissionRequestDepartmentName());
     prescription.setAdmissionRequestWardId(prescriptionDto.getAdmissionRequestWardId());
     prescription.setAdmissionRequestWardName(prescriptionDto.getAdmissionRequestWardName());
+    prescription.setAdmissionRequestIpdUnitId(prescription.getAdmissionRequestIpdUnitId());
+    prescription.setAdmissionRequestIpdUnitName(prescription.getAdmissionRequestIpdUnitName());
     prescription.setLifeStyle(prescriptionDto.getLifeStyle());
     prescription.setDischargeNote(prescriptionDto.getDischargeNote());
   }
