@@ -1,5 +1,8 @@
-update opd_appointment set appointment_date = now(), created_at =  now(), appointment_status = 'Pending'
-                       where created_at < '2024-05-13 11:03:29.124865';
+update opd_appointment set appointment_date = now(),
+created_at =  now(), appointment_status = 'Pending'
+where id in (
+    select id from opd_appointment ORDER BY created_at desc limit 100
+);
 
 
 
