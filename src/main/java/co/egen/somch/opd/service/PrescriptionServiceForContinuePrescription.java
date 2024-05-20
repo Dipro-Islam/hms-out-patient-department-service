@@ -9,6 +9,8 @@ import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.repository.*;
 import co.egen.somch.opd.service.common.EntityValidationService;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
@@ -25,6 +27,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.TransformUtil.copyProp;
+import static co.egen.somch.opd.service.predicate.PrescriptionPredicateService.getPrescriptionPredicate;
 
 @Service
 @RequiredArgsConstructor
@@ -424,12 +427,20 @@ public class PrescriptionServiceForContinuePrescription {
   }
 
   public List<PrescriptionMinimalDto> prescriptionMinimalSearch(PrescriptionSearchDto prescriptionSearchDto) {
-    if(CollectionUtils.isEmpty(prescriptionSearchDto.getIdList())){
-      throw new UserInformException("id list can not be null");
-    }
     final QPrescription qPrescription = QPrescription.prescription;
-    List<Prescription> prescriptionList = new JPAQuery<Prescription>(entityManager).from(qPrescription)
-      .where(qPrescription.id.in(prescriptionSearchDto.getIdList()))
+    BooleanBuilder bb = new BooleanBuilder();
+    if (!CollectionUtils.isEmpty(prescriptionSearchDto.getIdList())) {
+      bb.and(qPrescription.id.in(prescriptionSearchDto.getIdList()));
+    }
+    if (Objects.nonNull(prescriptionSearchDto.getLastNSecond())) {
+      bb.and(qPrescription.createdDate.between(
+        LocalDateTime.now().minusSeconds(prescriptionSearchDto.getLastNSecond()),
+        LocalDateTime.now()));
+    }
+
+    List<Prescription> prescriptionList = new JPAQuery<Prescription>(entityManager)
+      .from(qPrescription)
+      .where(bb)
       .limit(300)
       .fetch();
     return prescriptionList.stream().map(e -> {
