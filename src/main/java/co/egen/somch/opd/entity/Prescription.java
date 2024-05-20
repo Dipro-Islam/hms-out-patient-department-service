@@ -284,6 +284,9 @@ public class Prescription extends Auditable {
   @Column(name = "police_case_reason", length = 6000)
   private String policeCaseReason; //lookup
 
+  @Column(name = "brought_by_name")
+  private String broughtByName;
+
   @Column(name = "discharge_doctor_id")
   private String dischargeDoctorId;
 

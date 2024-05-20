@@ -92,6 +92,7 @@ public class PrescriptionTransform {
       .deathReason(prescription.getDeathReason())
       .policeCaseFlag(prescription.getPoliceCaseFlag())
       .policeCaseReason(prescription.getPoliceCaseReason())
+      .broughtByName(prescription.getBroughtByName())
       .dischargeDoctorId(prescription.getDischargeDoctorId())
       .dischargeDoctorName(prescription.getDischargeDoctorName())
       .dischargeTypeEnumKey(prescription.getDischargeTypeEnumKey())
@@ -205,6 +206,7 @@ public class PrescriptionTransform {
       .deathTypeEnumValue(prescription.getDeathTypeEnumValue())
       .deathAt(prescription.getDeathAt())
       .deathReason(prescription.getDeathReason())
+      .broughtByName(prescription.getBroughtByName())
       .policeCaseFlag(prescription.getPoliceCaseFlag())
       .policeCaseReason(prescription.getPoliceCaseReason())
       .prescriptionEyeDto(mapPrescriptionEyeDto(prescription.getPrescriptionEye()))
@@ -291,6 +293,7 @@ public class PrescriptionTransform {
       .deathTypeEnumValue(prescription.getDeathTypeEnumValue())
       .deathAt(prescription.getDeathAt())
       .deathReason(prescription.getDeathReason())
+      .broughtByName(prescription.getBroughtByName())
       .policeCaseFlag(prescription.getPoliceCaseFlag())
       .policeCaseReason(prescription.getPoliceCaseReason())
       //.prescriptionDentalClinicalFindingDtoList(mapPrescriptionDentalClinicalFindingDtoList(prescription.getPrescriptionDentalClinicalFindingList()))
@@ -378,6 +381,7 @@ public class PrescriptionTransform {
       .deathTypeEnumValue(prescription.getDeathTypeEnumValue())
       .deathAt(prescription.getDeathAt())
       .deathReason(prescription.getDeathReason())
+      .broughtByName(prescription.getBroughtByName())
       .policeCaseFlag(prescription.getPoliceCaseFlag())
       .policeCaseReason(prescription.getPoliceCaseReason())
       .prescriptionDentalTreatmentPlanDtoList(mapPrescriptionDentalTreatmentPlanDtoList(prescription.getPrescriptionDentalTreatmentPlanList()))
@@ -456,6 +460,7 @@ public class PrescriptionTransform {
       .deathTypeEnumValue(prescriptionDto.getDeathTypeEnumValue())
       .deathAt(prescriptionDto.getDeathAt())
       .deathReason(prescriptionDto.getDeathReason())
+      .broughtByName(prescriptionDto.getBroughtByName())
       .policeCaseFlag(prescriptionDto.getPoliceCaseFlag())
       .policeCaseReason(prescriptionDto.getPoliceCaseReason())
       .dischargeDoctorId(prescriptionDto.getDischargeDoctorId())
@@ -530,6 +535,7 @@ public class PrescriptionTransform {
     prescription.setDeathTypeEnumValue(prescriptionDto.getDeathTypeEnumValue());
     prescription.setDeathAt(prescriptionDto.getDeathAt());
     prescription.setDeathReason(prescriptionDto.getDeathReason());
+    prescription.setBroughtByName(prescriptionDto.getBroughtByName());
     prescription.setPoliceCaseFlag(prescriptionDto.getPoliceCaseFlag());
     prescription.setPoliceCaseReason(prescriptionDto.getPoliceCaseReason());
     prescription.setDischargeDoctorId(prescriptionDto.getDischargeDoctorId());
