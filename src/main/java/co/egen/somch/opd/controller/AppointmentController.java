@@ -149,18 +149,23 @@ public class AppointmentController extends BadRequestHandler {
   @PostMapping("/download-ticket-appointment-slip")
   public ResponseEntity<?> downloadTicketAppointmentSlip(@RequestBody AppointmentSearchDto searchDto) {
     try {
-      String fileName = UUID.randomUUID().toString().concat(".pdf");
-      HttpHeaders headers = new HttpHeaders();
-      headers.setContentType(MediaType.APPLICATION_PDF);
-      headers.setContentDispositionFormData("filename", fileName);
-      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+      return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
         .body(appointmentService.generateTicketAppointmentSlip(searchDto));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound();
     } catch (Exception e) {
       e.printStackTrace();
-      log.error("Error in department serial slip {}", e.getMessage());
+      log.error("Error in AppointmentController::downloadTicketAppointmentSlip {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @PostMapping("/download-opd-ticket-appointment-slip")
+  public ResponseEntity<?> generateOpdTicketAppointmentSlip(@RequestBody AppointmentSearchDto searchDto) {
+    try {
+      return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
+        .body(appointmentService.generateOpdTicketAppointmentSlip(searchDto));
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in AppointmentController::generateOpdTicketAppointmentSlip {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
@@ -188,18 +193,23 @@ public class AppointmentController extends BadRequestHandler {
   @PostMapping("/download-ticket-appointment-slip-privileged")
   public ResponseEntity<?> downloadTicketAppointmentSlipForPrivileged(@RequestBody AppointmentSearchDto searchDto) {
     try {
-      String fileName = UUID.randomUUID().toString().concat(".pdf");
-      HttpHeaders headers = new HttpHeaders();
-      headers.setContentType(MediaType.APPLICATION_PDF);
-      headers.setContentDispositionFormData("filename", fileName);
-      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+      return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
         .body(appointmentService.downloadTicketAppointmentSlipForPrivileged(searchDto));
-    } catch (UserInformException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound();
     } catch (Exception e) {
       e.printStackTrace();
       log.error("Error in AppointmentController::downloadTicketAppointmentSlipForPrivileged [{}]", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @PostMapping("/download-opd-ticket-appointment-slip-privileged")
+  public ResponseEntity<?> downloadOpdTicketAppointmentSlipForPrivileged(@RequestBody AppointmentSearchDto searchDto) {
+    try {
+      return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
+        .body(appointmentService.downloadOpdTicketAppointmentSlipForPrivileged(searchDto));
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in AppointmentController::downloadOpdTicketAppointmentSlipForPrivileged [{}]", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }

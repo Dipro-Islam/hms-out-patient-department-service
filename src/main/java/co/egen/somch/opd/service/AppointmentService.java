@@ -536,6 +536,22 @@ public class AppointmentService {
   }
 
   @org.springframework.transaction.annotation.Transactional
+  public byte[] generateOpdTicketAppointmentSlip(AppointmentSearchDto searchDto) throws Exception {
+    InputStream reportFile = functionInputStream.apply("/reports/jrxml/opdTicketWithAppointmentSlipV1.jrxml");
+    AppointmentSerialSlipDto appointmentSerialSlipDto = AppointmentTransform
+      .prepareAppointmentSerialSlipDto(getAppointmentById(searchDto.getAppointmentId()));
+    var params = new HashMap<String, Object>();
+    params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
+    params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+    params.put("preparedAt", reportResourceService.getCurrentDateTime());
+    params.put("duplicate", searchDto.getPrintType().equals(PrintTypeEnum.DUPLICATE_PRINT) ? "Duplicate" : null);
+    JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+    JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params,
+      new JRBeanCollectionDataSource(Collections.singleton(appointmentSerialSlipDto)));
+    return JasperExportManager.exportReportToPdf(jasperPrint);
+  }
+
+  @org.springframework.transaction.annotation.Transactional
   public byte[] generateEmergencyDepartmentSerialSlip(AppointmentSearchDto searchDto) throws Exception {
     InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/emergency_department_serial_slip_bn.jrxml");
     AppointmentSerialSlipDto appointmentSerialSlipDto = AppointmentTransform
@@ -555,6 +571,22 @@ public class AppointmentService {
   @org.springframework.transaction.annotation.Transactional
   public byte[] downloadTicketAppointmentSlipForPrivileged(AppointmentSearchDto searchDto) throws Exception {
     InputStream reportFile = functionInputStream.apply("/reports/jrxml/ticketWithAppointmentSlipFreeV1.jrxml");
+    AppointmentSerialSlipDto appointmentSerialSlipDto = AppointmentTransform
+      .prepareAppointmentSerialSlipDto(getAppointmentById(searchDto.getAppointmentId()));
+    var params = new HashMap<String, Object>();
+    params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
+    params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+    params.put("preparedAt", reportResourceService.getCurrentDateTime());
+    params.put("duplicate", searchDto.getPrintType().equals(PrintTypeEnum.DUPLICATE_PRINT) ? "Duplicate" : null);
+    JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+    JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params,
+      new JRBeanCollectionDataSource(Collections.singleton(appointmentSerialSlipDto)));
+    return JasperExportManager.exportReportToPdf(jasperPrint);
+  }
+
+  @org.springframework.transaction.annotation.Transactional
+  public byte[] downloadOpdTicketAppointmentSlipForPrivileged(AppointmentSearchDto searchDto) throws Exception {
+    InputStream reportFile = functionInputStream.apply("/reports/jrxml/downloadOpdTicketAppointmentSlipForPrivileged.jrxml");
     AppointmentSerialSlipDto appointmentSerialSlipDto = AppointmentTransform
       .prepareAppointmentSerialSlipDto(getAppointmentById(searchDto.getAppointmentId()));
     var params = new HashMap<String, Object>();
