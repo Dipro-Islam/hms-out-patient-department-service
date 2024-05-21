@@ -4,7 +4,6 @@ import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.common.utill.ReportUtil;
@@ -21,7 +20,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
