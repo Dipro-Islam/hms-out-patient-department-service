@@ -1319,6 +1319,10 @@ public class PrescriptionReportUtil {
       builder.append(getAdmissionRequestWardName(prescriptionDto));
       builder.append(")");
     }
+    if(StringUtils.isNotEmpty(prescriptionDto.getAdmissionRequestIpdUnitName())) {
+      builder.append(" - ");
+      builder.append(prescriptionDto.getAdmissionRequestIpdUnitName());
+    }
     return builder.toString();
   }
 

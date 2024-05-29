@@ -6,6 +6,7 @@ import co.egen.somch.opd.entity.Ticket;
 import co.egen.somch.opd.service.predicate.TicketPredicateService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
+import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -34,5 +35,14 @@ public class TicketQueryService {
         .from(ticket)
         .where(predicate)
         .fetch();
+  }
+
+  public Long getTotalTicketCount(TicketSearchDto searchDto) {
+    final QTicket qTicket = QTicket.ticket;
+    return new JPAQueryFactory(entityManager)
+      .select(qTicket.count())
+      .from(qTicket)
+      .where(TicketPredicateService.getTicketPredicate(searchDto))
+      .fetchOne();
   }
 }

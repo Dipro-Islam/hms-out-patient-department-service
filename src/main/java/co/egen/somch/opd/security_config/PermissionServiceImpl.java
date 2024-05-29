@@ -26,7 +26,10 @@ public class PermissionServiceImpl implements PermissionService {
       new ApiInfoDto("get","/api/v1/opd/swagger-ui/favicon-32x32.png"),
       new ApiInfoDto("get","/api/v1/opd/v3/api-docs"),
       new ApiInfoDto("post","/api/v1/opd/test-with-out-auth"),
-      new ApiInfoDto("post","/api/v1/opd/queue-display")
+      new ApiInfoDto("get","/api/v1/opd/test-with-out-auth-2"),
+      new ApiInfoDto("post","/api/v1/opd/queue-display"),
+      new ApiInfoDto("post","/api/v1/opd/prescription/prescription-minimal-search"),
+      new ApiInfoDto("get", "/api/v1/opd/actuator/prometheus")
     );
 
     return permitAllApiInfoDtoList;

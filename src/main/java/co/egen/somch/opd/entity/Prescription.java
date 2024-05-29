@@ -151,6 +151,12 @@ public class Prescription extends Auditable {
   @Column(name = "admission_request_ward_name")
   private String admissionRequestWardName;
 
+  @Column(name = "admission_request_ipd_unit_id")
+  private String admissionRequestIpdUnitId;
+
+  @Column(name = "admission_request_ipd_unit_name")
+  private String admissionRequestIpdUnitName;
+
   @Column(name = "ipd_transfer_request_department_id_to")
   private String ipdTransferRequestDepartmentIdTo;
 
@@ -277,6 +283,9 @@ public class Prescription extends Auditable {
 
   @Column(name = "police_case_reason", length = 6000)
   private String policeCaseReason; //lookup
+
+  @Column(name = "brought_by_name", length = 5000)
+  private String broughtByName;
 
   @Column(name = "discharge_doctor_id")
   private String dischargeDoctorId;

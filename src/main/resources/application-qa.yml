@@ -29,6 +29,10 @@ spring:
     name: somch_opd_qa
     username: somch_qa_user
     password: somch_qa_user
+  redis:
+    host: 192.168.10.84
+    port: 6379
+    password: password1
   jpa:
     hibernate:
       naming:
@@ -71,18 +75,6 @@ logging:
         web:
           filter:
             CommonsRequestLoggingFilter: DEBUG
-
-
-management:
-  endpoints:
-    web:
-      exposure:
-        include: "*"
-  endpoint:
-    health:
-      show-details: always
-    metrics:
-      enabled: true
 
 hystrix:
   shareSecurityContext: true

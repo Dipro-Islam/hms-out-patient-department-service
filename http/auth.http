@@ -1,6 +1,5 @@
-### employee login
+### request to authentication service to authenticate using KC
 POST http://116.68.206.158:9009/api/v1/authentication/employee/authenticate
-#POST http://localhost:9009/api/v1/authentication/employee/authenticate
 Content-Type: application/json
 
 {
@@ -8,7 +7,8 @@ Content-Type: application/json
   "password": "123Abc456"
 }
 
-> {% client.global.set("access_token", response.body.access_token);  %}
+> {% client.global.set("access_token", response.body.access_token);
+    client.global.set("refresh_token", response.body.refresh_token);  %}
 
 ### employee login
 POST http://192.168.10.120:9009/api/v1/authentication/employee/authenticate

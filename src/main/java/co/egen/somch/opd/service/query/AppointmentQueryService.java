@@ -4,8 +4,10 @@ import co.egen.somch.opd.controller.request_dto.AppointmentSearchDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.service.predicate.AppointmentPredicateReportService;
 import co.egen.somch.opd.service.predicate.AppointmentPredicateService;
+import co.egen.somch.opd.service.predicate.TicketPredicateService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
+import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -66,10 +68,12 @@ public class AppointmentQueryService {
         .emergencyDepartmentPatientAppointmentSummaryReportPredicate(searchDto);
 
     final QAppointment qAppointment = QAppointment.appointment;
+    final QTicket qTicket = QTicket.ticket;
 
     return new JPAQuery<Appointment>(entityManager).from(qAppointment)
-            .where(predicate)
-            .fetch();
+      .leftJoin(qAppointment.ticket, qTicket)
+      .where(predicate)
+      .fetch();
   }
 
   public List<Appointment> searchList(AppointmentSearchDto searchDto) {
@@ -81,6 +85,18 @@ public class AppointmentQueryService {
         .leftJoin(qAppointment.ticket, qTicket)
         .where(AppointmentPredicateService.getAppointmentPredicate(searchDto))
         .fetch();
+  }
+
+  public Long getTotalAppointmentCount(AppointmentSearchDto searchDto) {
+    final QAppointment qAppointment = QAppointment.appointment;
+    final QTicket qTicket = QTicket.ticket;
+
+    return new JPAQueryFactory(entityManager)
+      .select(qAppointment.count())
+      .from(qAppointment)
+      .leftJoin(qAppointment.ticket, qTicket)
+      .where(AppointmentPredicateService.getAppointmentPredicate(searchDto))
+      .fetchOne();
   }
 
 

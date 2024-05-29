@@ -119,47 +119,16 @@ public class ReferredAppointmentInfoService {
     }*/
 
   @org.springframework.transaction.annotation.Transactional
-  public ReferredAppointmentInfoDto updateReferredAppointmentInfo(PrescriptionDto prescriptionDto) {
+  public void updateReferredAppointmentInfo(PrescriptionDto prescriptionDto) {
     final QReferredAppointmentInfo qReferredAppointmentInfo = QReferredAppointmentInfo.referredAppointmentInfo;
     final JPAQuery<ReferredAppointmentInfo> query = new JPAQuery<>(entityManager);
-    var referredAppointmentInfoDb = query.from(qReferredAppointmentInfo)
+    ReferredAppointmentInfo referredAppointmentInfoDb = query.from(qReferredAppointmentInfo)
       .where(qReferredAppointmentInfo.prescriptionId.eq(prescriptionDto.getId()))
       .fetchOne();
-    ReferredType referredType;
-    if (!StringUtils.isEmpty(prescriptionDto.getReferredDepartmentId())) {
-      referredType = ReferredType.Department;
-    } else if (!StringUtils.isEmpty(prescriptionDto.getReferredHospitalId())) {
-      referredType = ReferredType.Hospital;
-    } else {
-      return null;
+
+    if(Objects.isNull(referredAppointmentInfoDb)){
+      this.saveReferredAppointmentInfo(prescriptionDto);
     }
-    var referredAppointmentInfo = ReferredAppointmentInfo.builder()
-      .id(Objects.nonNull(referredAppointmentInfoDb) ? referredAppointmentInfoDb.getId() : null)
-      .referredDate(LocalDateTime.now())
-      .referredById(prescriptionDto.getPrescribedById())
-      .referredByName(prescriptionDto.getPrescribedByName())
-      .fromDepartmentId(prescriptionDto.getDepartmentId())
-      .fromDepartmentName(prescriptionDto.getDepartmentName())
-      .patientId(prescriptionDto.getPatientId())
-      .patientRegId(prescriptionDto.getPatientRegId())
-      .patientName(prescriptionDto.getPatientName())
-      .toDepartmentId(prescriptionDto.getReferredDepartmentId())
-      .toDepartmentName(prescriptionDto.getReferredDepartmentName())
-      .referredToId(prescriptionDto.getReferredDoctorId())
-      .referredToName(prescriptionDto.getReferredDoctorName())
-      .referredToHospitalId(prescriptionDto.getReferredHospitalId())
-      .referredToHospitalName(prescriptionDto.getReferredHospitalName())
-      .prescription(new Prescription(prescriptionDto.getId()))
-      .prescriptionNcId(prescriptionDto.getPrescriptionNcId())
-      .appointment(new Appointment(prescriptionDto.getAppointmentDto().getId()))
-      .appointmentNcId(prescriptionDto.getAppointmentDto().getAppointmentNcId())
-      .ticket(new Ticket(prescriptionDto.getAppointmentDto().getTicketId()))
-      .ticketNcId(prescriptionDto.getAppointmentDto().getTicket().getTicketNcId())
-      .referredType(referredType)
-      .build();
-    referredAppointmentInfo.setIsAppointed(false);
-    var referredAppointmentInfoFromDb = referredAppointmentInfoRepository.save(referredAppointmentInfo);
-    return mapReferredAppointmentInfoDto(referredAppointmentInfoFromDb);
   }
 
   @org.springframework.transaction.annotation.Transactional

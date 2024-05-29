@@ -9,6 +9,8 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.Objects;
 
 public class AppointmentPredicateService {
@@ -20,7 +22,9 @@ public class AppointmentPredicateService {
     BooleanBuilder builder = new BooleanBuilder();
 
     if (Objects.nonNull(searchDto.getOnlyToday()) && searchDto.getOnlyToday().equals(true)) {
-      builder.and(appointment.appointmentDate.between(LocalDate.now(), LocalDate.now()));
+      LocalDateTime threeHourBeforeStartOfDay = LocalDateTime.of(LocalDate.now().minusDays(1), LocalTime.MAX)
+        .minusSeconds(3 * 60 * 60);
+      builder.and(appointment.createdDate.between(threeHourBeforeStartOfDay, LocalDateTime.now()));
     }
     if (Objects.nonNull(searchDto.getStartDate()) && Objects.nonNull(searchDto.getEndDate())) {
       builder.and(appointment.appointmentDate.between(searchDto.getStartDate(), searchDto.getEndDate()));
@@ -44,7 +48,9 @@ public class AppointmentPredicateService {
     if (null != searchDto.getTicketNcIdList() && !searchDto.getTicketNcIdList().isEmpty()) {
       builder.and(appointment.ticketNcId.in(searchDto.getTicketNcIdList()));
     }
-  
+    if (org.apache.commons.collections4.CollectionUtils.isNotEmpty(searchDto.getTicketTypeList())) {
+      builder.and(ticket.ticketType.in(searchDto.getTicketTypeList()));
+    }
     if (Objects.nonNull(searchDto.getAppointmentStatus())) {
       builder.and(appointment.appointmentStatus.eq(searchDto.getAppointmentStatus()));
     }
@@ -100,7 +106,7 @@ public class AppointmentPredicateService {
         && StringUtils.isEmpty(searchDto.getTicketNcId())
         && StringUtils.isEmpty(searchDto.getPhoneNumber())
         && StringUtils.isEmpty(searchDto.getPatientRegId())
-        ) {
+      ) {
         builder.and(appointment.appointmentDate.eq(LocalDate.now()));
       }
     }
@@ -109,7 +115,7 @@ public class AppointmentPredicateService {
     builder.and(appointment.enabled.eq(true));
 
     BooleanBuilder orBuilder = new BooleanBuilder();
-    if(!StringUtils.isEmpty(searchDto.getSearchTerm())) {
+    if (!StringUtils.isEmpty(searchDto.getSearchTerm())) {
       String searchTerm = searchDto.getSearchTerm();
       orBuilder.or(appointment.appointmentNcId.containsIgnoreCase(searchTerm));
       orBuilder.or(appointment.ticketId.containsIgnoreCase(searchTerm));

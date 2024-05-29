@@ -15,6 +15,6 @@ public class TotalAppointmentResponse {
   private String startDateFormatted;
   private LocalDate endDate;
   private String endDateFormatted;
-  private Integer totalAppointment;
+  private Long totalAppointment;
 
 }

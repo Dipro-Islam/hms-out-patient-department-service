@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<!-- Created with Jaspersoft Studio version 6.18.1.final using JasperReports Library version 6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="department_wise_appointment_summaryV2" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="25896c4f-572d-4c54-8311-484076856461">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<parameter name="fromDate" class="java.lang.String"/>
@@ -10,6 +10,8 @@
 	<parameter name="printFormattedDateTime" class="java.lang.String"/>
 	<parameter name="roomNo" class="java.lang.String"/>
 	<parameter name="isRecordFound" class="java.lang.Boolean"/>
+	<parameter name="headerAddress" class="java.lang.String"/>
+	<parameter name="headerContact" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -217,7 +219,7 @@
 				<imageExpression><![CDATA[$P{somchLogo}]]></imageExpression>
 			</image>
 			<staticText>
-				<reportElement x="130" y="2" width="380" height="22" uuid="342d76df-c4d2-412e-ab9b-71d6e15d5f1f">
+				<reportElement x="129" y="2" width="411" height="22" uuid="342d76df-c4d2-412e-ab9b-71d6e15d5f1f">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -226,28 +228,8 @@
 				</textElement>
 				<text><![CDATA[Sylhet MAG Osmani Medical College Hospital]]></text>
 			</staticText>
-			<staticText>
-				<reportElement x="130" y="24" width="380" height="15" uuid="be6b07af-5311-434e-b5c0-ba09e2b5fa59">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Medical Rode, Kajolshah, Sylhet-3100, Bangladesh Tel:02996640250/02996640247]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="130" y="39" width="380" height="15" uuid="5b57a8e7-3acb-444b-81f4-247ce1581488">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Mob: 01716114516, Email: magomch@hospi.dghs.gov.bd ]]></text>
-			</staticText>
 			<line>
-				<reportElement x="160" y="82" width="320" height="1" uuid="a57ad55c-8421-4390-a512-ca19ddc7b1dd">
+				<reportElement x="146" y="82" width="380" height="1" uuid="a57ad55c-8421-4390-a512-ca19ddc7b1dd">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -256,14 +238,35 @@
 				</graphicElement>
 			</line>
 			<staticText>
-				<reportElement x="130" y="63" width="380" height="18" uuid="0674a403-27da-4fa4-80b3-564b11172993">
+				<reportElement x="130" y="63" width="410" height="18" uuid="0674a403-27da-4fa4-80b3-564b11172993">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="14" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Department Wise Appointment Summary]]></text>
 			</staticText>
+			<textField>
+				<reportElement x="130" y="23" width="410" height="15" uuid="5b5ddf7a-ca45-4a79-a453-40cc65618b5c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{headerAddress}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="130" y="39" width="410" height="15" uuid="8bedf33e-2451-484e-be9a-51efc6ddfc1d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{headerContact}]]></textFieldExpression>
+			</textField>
 		</band>
 	</pageHeader>
 	<columnHeader>

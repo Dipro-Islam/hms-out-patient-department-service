@@ -284,6 +284,19 @@ public class TicketService {
     } else {
       throw new UserInformException("unknown invoice source");
     }
+
+
+    if (Objects.nonNull(ticket) && Objects.nonNull(ticket.getPrice())) {
+      System.out.println("ticket.getPrice() " + ticket.getPrice());
+    } else {
+      throw new UserInformException("Ticket price is not available");
+    }
+    if (Objects.nonNull(ticketPrice) && Objects.nonNull(ticketPrice.doubleValue())) {
+      System.out.println("ticketPrice.doubleValue() " + ticketPrice.doubleValue());
+    } else {
+      throw new UserInformException("Setup Ticket price");
+    }
+
     if (ticket.getPrice() != ticketPrice.doubleValue()) {
       throw new UserInformException("Ticket price and payment amount are not same!!!");
     }

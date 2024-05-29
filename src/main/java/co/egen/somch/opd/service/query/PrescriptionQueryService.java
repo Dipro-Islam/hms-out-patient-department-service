@@ -5,6 +5,7 @@ import co.egen.somch.opd.entity.Prescription;
 import co.egen.somch.opd.entity.QPrescription;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
+import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -28,6 +29,16 @@ public class PrescriptionQueryService {
         .where(predicate)
         .orderBy(qPrescription.prescriptionDate.asc())
         .fetch();
+  }
+
+  public Long getTotalPrescriptionCount(PrescriptionSearchDto searchDto) {
+    final QPrescription qPrescription = QPrescription.prescription;
+
+    return new JPAQueryFactory(entityManager)
+      .select(qPrescription.count())
+      .from(qPrescription)
+      .where(getPrescriptionPredicate(searchDto))
+      .fetchOne();
   }
 
 }

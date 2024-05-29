@@ -10,6 +10,7 @@ import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Objects;
 
 public class TicketPredicateService {
@@ -102,6 +103,12 @@ public class TicketPredicateService {
 
   public static Predicate printEmergencyTicketCollectionDetailReport(TicketSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
+    if (Objects.nonNull(searchDto.getFromDate()) && Objects.nonNull(searchDto.getFromTime())
+      && Objects.nonNull(searchDto.getToDate()) && Objects.nonNull(searchDto.getToTime())) {
+      var fromDateTime = LocalDateTime.of(searchDto.getFromDate(), searchDto.getFromTime());
+      var toDateTime = LocalDateTime.of(searchDto.getToDate(), searchDto.getToTime());
+      builder.and(ticket.createdDate.between(fromDateTime, toDateTime));
+    }
     if (Objects.nonNull(searchDto.getFromDate()) && Objects.nonNull(searchDto.getToDate())) {
       builder.and(ticket.ticketDate.between(searchDto.getFromDate(), searchDto.getToDate()));
     }
@@ -116,6 +123,9 @@ public class TicketPredicateService {
     }
     if(ObjectUtils.isNotEmpty(searchDto.getPaidFlag())) {
       builder.and(ticket.paidFlag.eq(searchDto.getPaidFlag()));
+    }
+    if(CollectionUtils.isNotEmpty(searchDto.getDepartmentIdList())) {
+      builder.and(ticket.departmentId.in(searchDto.getDepartmentIdList()));
     }
     if (CollectionUtils.isNotEmpty(searchDto.getTicketTypeList())) {
       builder.and(ticket.ticketType.in(searchDto.getTicketTypeList()));

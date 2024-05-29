@@ -3,7 +3,6 @@ eureka:
     serviceUrl:
       defaultZone: http://shaiful:local123@localhost:9011/eureka
   instance:
-    instanceId: opd-service
     hostname: localhost
     instance-id: ${spring.application.name}:${server.port}
 
@@ -25,11 +24,14 @@ spring:
       idle-timeout: 10000
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://116.68.206.158:5432/somch_opd_dev
-    # jdbc:postgresql://116.68.206.158:5432/somch_opd_dev?user=somch_dev_user&password=somch_dev_user
+    # jdbc:postgresql://116.68.206.158:5432/somch_opd_dev?user=somch_dev_user&password=somch_dev_user2024
     name: somch_opd_dev
     username: somch_dev_user
     password: somch_dev_user2024
-
+  redis:
+    host: 192.168.10.84
+    port: 6379
+    password: password1
   jpa:
     hibernate:
       naming:

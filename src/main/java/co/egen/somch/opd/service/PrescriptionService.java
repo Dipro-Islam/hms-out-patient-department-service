@@ -47,6 +47,9 @@ import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.support.Querydsl;
+
+import org.springframework.retry.annotation.Backoff;
+import org.springframework.retry.annotation.Retryable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -119,6 +122,7 @@ public class PrescriptionService {
     return TransformUtil.copyProp(prescriptionSaved, PrescriptionDto.class);
   }
 
+  @Retryable(maxAttempts = 1, backoff = @Backoff(delay = 500))
   @org.springframework.transaction.annotation.Transactional
   public PrescriptionDto savePrescriptionMain(PrescriptionDto prescriptionDtoRequest) {
     PrescriptionDto prescriptionDtoForReturn = savePrescriptionWithoutComposition(prescriptionDtoRequest);
@@ -152,6 +156,7 @@ public class PrescriptionService {
     return prescriptionDtoForReturn;
   }
 
+  @Retryable(maxAttempts = 1, backoff = @Backoff(delay = 500))
   @org.springframework.transaction.annotation.Transactional
   public PrescriptionDto updatePrescription(PrescriptionDto prescriptionDtoRequest) {
     PrescriptionDto prescriptionDtoForReturn = savePrescriptionWithoutComposition(prescriptionDtoRequest);
@@ -168,7 +173,7 @@ public class PrescriptionService {
       prescriptionDtoRequest.getPrescriptionTypeKey().equals(PrescriptionType.ICU_NURSE)) {
       ipdReferredInfoService.update(prescriptionDtoForReturn);
     } else {
-      this.referredAppointmentInfoService.saveReferredAppointmentInfo(prescriptionDtoForReturn);
+      this.referredAppointmentInfoService.updateReferredAppointmentInfo(prescriptionDtoForReturn);
     }
     PrescriptionDto prescriptionDtoFromClinical = clinicalSupport.updateAdmissionWithRequisition(prescriptionDtoForReturn);
     Prescription prescriptionFromClinical = TransformUtil.copyProp(prescriptionDtoFromClinical, Prescription.class);

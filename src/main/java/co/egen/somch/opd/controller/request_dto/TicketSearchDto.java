@@ -12,6 +12,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 import co.egen.somch.common.dto.SearchDto;
 
@@ -36,6 +37,7 @@ public class TicketSearchDto extends SearchDto {
   private LocalDate dob;
 
   private String departmentId;
+  private List<String> departmentIdList;
   private String departmentName;
 
   private String ticketId;
@@ -49,9 +51,17 @@ public class TicketSearchDto extends SearchDto {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate fromDate;
 
+  @DateTimeFormat(iso = DateTimeFormat.ISO.TIME)
+  @JsonFormat(pattern = "HH:mm:ss")
+  private LocalTime fromTime;
+
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate toDate;
+
+  @DateTimeFormat(iso = DateTimeFormat.ISO.TIME)
+  @JsonFormat(pattern = "HH:mm:ss")
+  private LocalTime toTime;
 
   private String invoiceNcId;
 

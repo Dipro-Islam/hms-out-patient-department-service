@@ -1,71 +1,33 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.dto.opd_service.AppointmentDto;
 import co.egen.somch.common.dto.opd_service.PrescriptionDto;
 import co.egen.somch.common.dto.opd_service.request_dto.PrescriptionSearchDto;
-import co.egen.somch.common.enums.opd_service.PrescriptionType;
+import co.egen.somch.common.dto.opd_service.response_dto.PrescriptionMinimalDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.utill.StringUtil;
-import co.egen.somch.common.utill.TransformUtil;
-import co.egen.somch.opd.controller.request_dto.PrescriptionTherapySearchDto;
-import co.egen.somch.opd.controller.request_dto.PrescriptionWithTreatmentSearchDto;
 import co.egen.somch.opd.entity.*;
-import co.egen.somch.opd.entity.QPrescription;
-import co.egen.somch.opd.entity.QPrescriptionAdvice;
-import co.egen.somch.opd.entity.QPrescriptionAllergy;
-import co.egen.somch.opd.entity.QPrescriptionChiefComplaint;
-import co.egen.somch.opd.entity.QPrescriptionChronicDisease;
-import co.egen.somch.opd.entity.QPrescriptionDentalFinding;
-import co.egen.somch.opd.entity.QPrescriptionDentalFindingDetail;
-import co.egen.somch.opd.entity.QPrescriptionDentalTreatmentPlan;
-import co.egen.somch.opd.entity.QPrescriptionDiagnosis;
-import co.egen.somch.opd.entity.QPrescriptionEye;
-import co.egen.somch.opd.entity.QPrescriptionFileUpload;
-import co.egen.somch.opd.entity.QPrescriptionInvestigation;
-import co.egen.somch.opd.entity.QPrescriptionMedicalHistory;
-import co.egen.somch.opd.entity.QPrescriptionPastHistory;
-import co.egen.somch.opd.entity.QPrescriptionProcedure;
-import co.egen.somch.opd.entity.QPrescriptionTherapy;
-import co.egen.somch.opd.entity.QPrescriptionTreatment;
-import co.egen.somch.opd.entity.QPrescriptionVital;
-import co.egen.somch.opd.proxy.clinical_service.support.ClinicalSupport;
-import co.egen.somch.opd.proxy.pharmacy_service.support.PharmacySupport;
-import co.egen.somch.opd.proxy.registration_service.support.RegistrationSupport;
 import co.egen.somch.opd.repository.*;
 import co.egen.somch.opd.service.common.EntityValidationService;
-import co.egen.somch.opd.service.enums.PrescriptionSortKey;
-import co.egen.somch.opd.service.predicate.PrescriptionPredicateService;
-import co.egen.somch.opd.service.transform.IpdReferredInfoTransform;
-import co.egen.somch.opd.service.transform.PrescriptionTransform;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
-import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
-import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.data.domain.*;
-import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
-import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.common.utill.PageSortUtil.getPageable;
 import static co.egen.somch.common.utill.TransformUtil.copyProp;
 import static co.egen.somch.opd.service.predicate.PrescriptionPredicateService.getPrescriptionPredicate;
-import static co.egen.somch.opd.service.transform.PrescriptionTransform.*;
 
 @Service
 @RequiredArgsConstructor
@@ -329,7 +291,7 @@ public class PrescriptionServiceForContinuePrescription {
         qPrescriptionDentalFinding).where(qPrescriptionDentalFinding.prescriptionId.eq(previousPrescriptionId))
       .fetch();
 
-     List<PrescriptionDentalFinding> prescriptionDentalFindingListSaved = new ArrayList<>();
+    List<PrescriptionDentalFinding> prescriptionDentalFindingListSaved = new ArrayList<>();
     if (!CollectionUtils.isEmpty(prescriptionDentalFindingListFromDb)) {
       List<PrescriptionDentalFinding> prescriptionDentalFindingDetailListForSave =
         prescriptionDentalFindingListFromDb.stream().map(dentalFinding -> {
@@ -354,14 +316,14 @@ public class PrescriptionServiceForContinuePrescription {
         prescriptionDentalFindingDetailListFromDb.stream().map(dentalFindingDetail -> {
           PrescriptionDentalFindingDetail pdfd = copyProp(dentalFindingDetail, PrescriptionDentalFindingDetail.class);
           pdfd.setId(null);
-          for(int i = 0; i < prescriptionDentalFindingListFromDb.size();i++){
-            if(Objects.equals(prescriptionDentalFindingListFromDb.get(i).getId(), dentalFindingDetail.getPrescriptionDentalFindingId())){
+          for (int i = 0; i < prescriptionDentalFindingListFromDb.size(); i++) {
+            if (Objects.equals(prescriptionDentalFindingListFromDb.get(i).getId(), dentalFindingDetail.getPrescriptionDentalFindingId())) {
               pdfd.setPrescriptionDentalFinding(new PrescriptionDentalFinding(finalPrescriptionDentalFindingListSaved.get(i).getId()));
             }
           }
           return pdfd;
         }).collect(Collectors.toList());
-       prescriptionDentalFindingDetailRepository.saveAll(prescriptionDentalFindingDetailListForSave);
+      prescriptionDentalFindingDetailRepository.saveAll(prescriptionDentalFindingDetailListForSave);
     }
 
     // Treatment
@@ -462,6 +424,28 @@ public class PrescriptionServiceForContinuePrescription {
       }
       return StringUtils.EMPTY;
     }
+  }
+
+  public List<PrescriptionMinimalDto> prescriptionMinimalSearch(PrescriptionSearchDto prescriptionSearchDto) {
+    final QPrescription qPrescription = QPrescription.prescription;
+    BooleanBuilder bb = new BooleanBuilder();
+    if (!CollectionUtils.isEmpty(prescriptionSearchDto.getIdList())) {
+      bb.and(qPrescription.id.in(prescriptionSearchDto.getIdList()));
+    }
+    if (Objects.nonNull(prescriptionSearchDto.getLastNSecond())) {
+      bb.and(qPrescription.createdDate.between(
+        LocalDateTime.now().minusSeconds(prescriptionSearchDto.getLastNSecond()),
+        LocalDateTime.now()));
+    }
+
+    List<Prescription> prescriptionList = new JPAQuery<Prescription>(entityManager)
+      .from(qPrescription)
+      .where(bb)
+      .limit(300)
+      .fetch();
+    return prescriptionList.stream().map(e -> {
+      return new PrescriptionMinimalDto(e.getId(), e.getPrescriptionNcId(), e.getCreatedDate());
+    }).collect(Collectors.toList());
   }
 
 }

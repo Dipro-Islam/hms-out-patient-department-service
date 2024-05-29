@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.SearchDto;
 import co.egen.somch.common.dto.registration_service.PrintTypeEnum;
 import co.egen.somch.common.enums.LanguageEnum;
 import co.egen.somch.common.enums.opd_service.AppointmentStatus;
+import co.egen.somch.common.enums.opd_service.TicketType;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import lombok.experimental.Accessors;
@@ -39,6 +40,7 @@ public class AppointmentSearchDto extends SearchDto {
 
   private String ticketNcId;
   private List<String> ticketNcIdList;
+  private List<TicketType> ticketTypeList;
 
   private AppointmentStatus appointmentStatus;
   

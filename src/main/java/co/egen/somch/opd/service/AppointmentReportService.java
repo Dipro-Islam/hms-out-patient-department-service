@@ -89,6 +89,8 @@ public class AppointmentReportService {
 
     var params = new HashMap<String, Object>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+    params.put("headerAddress", reportResourceService.getReportAddress());
+    params.put("headerContact", reportResourceService.getReportContact());
     params.put("departmentName", searchDto.getDepartmentName());
     params.put("fromDate", DateUtility.formatDate(searchDto.getStartDate()));
     params.put("toDate", DateUtility.formatDate(searchDto.getEndDate()));
@@ -125,6 +127,8 @@ public class AppointmentReportService {
 
     Map<String, Object> params = new HashMap<>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+    params.put("headerAddress", reportResourceService.getReportAddress());
+    params.put("headerContact", reportResourceService.getReportContact());
     params.put("fromDate", DateUtility.formatDate(searchDto.getStartDate()));
     params.put("toDate", DateUtility.formatDate(searchDto.getEndDate()));
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
@@ -170,6 +174,8 @@ public class AppointmentReportService {
     Map<String, Object> params = new HashMap<>();
 
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+    params.put("headerAddress", reportResourceService.getReportAddress());
+    params.put("headerContact", reportResourceService.getReportContact());
     params.put("fromDate", DateUtility.formatDate(searchDto.getFromDate()));
     params.put("toDate", DateUtility.formatDate(searchDto.getToDate()));
     params.put("billType", ObjectUtils.isNotEmpty(searchDto.getBillType()) ? searchDto.getBillType().getValue(): "All");
@@ -228,6 +234,8 @@ public class AppointmentReportService {
 
     Map<String, Object> params = new HashMap<>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+    params.put("headerAddress", reportResourceService.getReportAddress());
+    params.put("headerContact", reportResourceService.getReportContact());
     params.put("fromDate", DateUtility.formatDate(searchDto.getFromDate()));
     params.put("toDate", DateUtility.formatDate(searchDto.getToDate()));
     params.put("billType", Objects.nonNull(searchDto.getBillType()) ? searchDto.getBillType().getValue(): "All");
@@ -324,6 +332,8 @@ public class AppointmentReportService {
 
     Map<String, Object> params = new HashMap<>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+    params.put("headerAddress", reportResourceService.getReportAddress());
+    params.put("headerContact", reportResourceService.getReportContact());
     params.put("fromDate", DateUtility.formatDate(searchDto.getStartDate()));
     params.put("toDate", DateUtility.formatDate(searchDto.getEndDate()));
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
