@@ -20,6 +20,8 @@ import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.opd.service.enums.CacheEnum.OPD;
+
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -55,7 +57,8 @@ public class LookupDetailCacheService {
       return list;
     }
     list.addAll(Objects.requireNonNull(redisTemplate.keys("*")));
-    return list;
+    return list.stream().filter(itm -> itm.startsWith(OPD.name()))
+      .collect(Collectors.toList());
   }
 
   public List<String> deleteByCacheKey(String cacheKey) {
@@ -74,8 +77,8 @@ public class LookupDetailCacheService {
     }
     Set<String> keys = redisTemplate.keys("*");
     if (keys != null) {
-      list.addAll(Objects.requireNonNull(redisTemplate.keys("*")));
-      redisTemplate.delete(keys); // Delete all keys
+      list.addAll(keys.stream().filter(itm-> itm.startsWith(OPD.name())).collect(Collectors.toList()));
+      redisTemplate.delete(list); // Delete all keys
     }
     return list;
   }
