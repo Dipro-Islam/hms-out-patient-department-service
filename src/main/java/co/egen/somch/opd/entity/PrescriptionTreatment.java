@@ -97,7 +97,7 @@ public class PrescriptionTreatment extends Auditable {
   private String doseName;  // 1+1+1 lookupDetailName by lookupEnum Dose
 
   @Column(name = "number_of_dose")
-  private Integer numberOfDose; // 3  // napa 3 piece everyday
+  private Double numberOfDose; // 3  // napa 3 piece everyday
 
   @Column(name = "dose_quantity")
   private String doseQuantity; //2ml
