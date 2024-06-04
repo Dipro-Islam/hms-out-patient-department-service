@@ -336,7 +336,7 @@ public class AppointmentService {
     final QTicket ticket = QTicket.ticket;
     final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
     var appointmentList = query.from(appointment)
-      .leftJoin(appointment.ticket, ticket)
+      .leftJoin(appointment.ticket, ticket).fetchJoin()
       .where(predicate)
       .fetch();
     var patientRegIdList = appointmentList.stream()
@@ -362,7 +362,7 @@ public class AppointmentService {
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Appointment.class));
     var appointmentList = querydsl.applySorting(pageable.getSort(), query)
       .from(appointment)
-      .leftJoin(appointment.ticket, ticket)
+      .leftJoin(appointment.ticket, ticket).fetchJoin()
       .where(predicate)
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
@@ -403,7 +403,7 @@ public class AppointmentService {
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Appointment.class));
     var appointmentList = querydsl.applySorting(pageable.getSort(), query)
       .from(appointment)
-      .leftJoin(appointment.ticket, ticket)
+      .leftJoin(appointment.ticket, ticket).fetchJoin()
       .where(predicate)
       //.orderBy(appointment.createdDate.desc())
       .limit(pageable.getPageSize())
