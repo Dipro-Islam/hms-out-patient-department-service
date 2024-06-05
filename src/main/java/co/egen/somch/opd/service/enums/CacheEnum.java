@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service.enums;
 
 public enum CacheEnum {
+  OPD,
   OPD_LOOKUP_DETAIL_SEARCH,
   OPD_DASHBOARD_TOTAL_TICKET,
   OPD_DASHBOARD_DEPARTMENT_WISE_TOTAL_TICKET,

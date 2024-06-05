@@ -1,34 +1,15 @@
 POST http://116.68.206.158:9009/api/v1/opd/test-with-out-auth
 Content-Type: application/json
 
-###
-POST http://localhost:9015/api/v1/opd/test-with-out-auth
+
+### dev
+GET http://192.168.10.84:9015/api/v1/opd/test-with-out-auth-2
 Content-Type: application/json
 
-###
-GET http://localhost:9015/api/v1/opd/test-with-out-auth-2
-Content-Type: application/json
-
-###
-POST http://119.148.6.90:9009/api/v1/opd/test-with-out-auth
-Content-Type: application/json
-
-
-
-
-
-
-
-###
-GET http://192.168.10.120:9009/api/v1/opd/test-with-out-auth-2
-Content-Type: application/json
-
-###
-GET http://192.168.10.120:9015/api/v1/opd/test-with-out-auth-2
-Content-Type: application/json
-
-###
+### demo
 GET http://192.168.10.80:9015/api/v1/opd/test-with-out-auth-2
 Content-Type: application/json
 
-###
+### qa
+GET http://192.168.10.120:9015/api/v1/opd/test-with-out-auth-2
+Content-Type: application/json

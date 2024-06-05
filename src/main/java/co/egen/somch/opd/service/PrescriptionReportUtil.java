@@ -111,12 +111,13 @@ public class PrescriptionReportUtil {
   public static List<PrescriptionLabelReportDto> putInvestigationPathologyListValue(PrescriptionDto prescriptionDto) {
     List<PrescriptionLabelReportDto> resultList = new ArrayList<>();
     for (PrescriptionInvestigationDto dto : prescriptionDto.getPrescriptionInvestigationDtoList()) {
-      if ((StringUtils.isNotEmpty(dto.getInvestigationName())) &&
-        (Objects.nonNull(dto.getInvestigationTypeEnumKey()) &&
-          dto.getInvestigationStatusEnumKey().equals(InvestigationStatusEnum.CURRENT_INVESTIGATION) &&
-          !dto.getInvestigationTypeEnumKey().equals(InvestigationTypeEnum.RADIOLOGY))) {
+      if ((StringUtils.isNotEmpty(dto.getInvestigationName()))
+        && (Objects.nonNull(dto.getInvestigationTypeEnumKey())
+        && dto.getInvestigationStatusEnumKey().equals(InvestigationStatusEnum.CURRENT_INVESTIGATION)
+        && !dto.getInvestigationTypeEnumKey().equals(InvestigationTypeEnum.RADIOLOGY))) {
         PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
-        prescriptionLabelReportDto.setText(dto.getInvestigationName() + "(" + dto.getDepartmentName() + ")");
+//        prescriptionLabelReportDto.setText(dto.getInvestigationName() + "(" + dto.getDepartmentName() + ")");
+        prescriptionLabelReportDto.setText(dto.getInvestigationName());
         resultList.add(prescriptionLabelReportDto);
       }
     }
@@ -126,12 +127,13 @@ public class PrescriptionReportUtil {
   public static List<PrescriptionLabelReportDto> putInvestigationRadiologyListValue(PrescriptionDto prescriptionDto) {
     List<PrescriptionLabelReportDto> resultList = new ArrayList<>();
     for (PrescriptionInvestigationDto dto : prescriptionDto.getPrescriptionInvestigationDtoList()) {
-      if ((StringUtils.isNotEmpty(dto.getInvestigationName())) &&
-        (Objects.nonNull(dto.getInvestigationTypeEnumKey()) &&
-          dto.getInvestigationStatusEnumKey().equals(InvestigationStatusEnum.CURRENT_INVESTIGATION) &&
-          dto.getInvestigationTypeEnumKey().equals(InvestigationTypeEnum.RADIOLOGY))) {
+      if ((StringUtils.isNotEmpty(dto.getInvestigationName()))
+        && (Objects.nonNull(dto.getInvestigationTypeEnumKey())
+        && dto.getInvestigationStatusEnumKey().equals(InvestigationStatusEnum.CURRENT_INVESTIGATION)
+        && dto.getInvestigationTypeEnumKey().equals(InvestigationTypeEnum.RADIOLOGY))) {
         PrescriptionLabelReportDto prescriptionLabelReportDto = new PrescriptionLabelReportDto();
-        prescriptionLabelReportDto.setText(dto.getInvestigationName() + "(" + dto.getDepartmentName() + ")");
+//        prescriptionLabelReportDto.setText(dto.getInvestigationName() + "(" + dto.getDepartmentName() + ")");
+        prescriptionLabelReportDto.setText(dto.getInvestigationName());
         resultList.add(prescriptionLabelReportDto);
       }
     }
