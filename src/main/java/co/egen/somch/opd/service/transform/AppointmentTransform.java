@@ -166,6 +166,7 @@ public class AppointmentTransform {
       .departmentName(appointmentResponse.getDepartmentName())
       .roomName(appointmentResponse.getRoomName())
       .serialNo(StringUtils.leftPad("" + appointmentResponse.getSerialNo(), 2, '0'))
+      .price(Objects.nonNull(appointmentResponse.getTicket()) ? appointmentResponse.getTicket().getPrice(): 0.0)
       .build();
   }
 

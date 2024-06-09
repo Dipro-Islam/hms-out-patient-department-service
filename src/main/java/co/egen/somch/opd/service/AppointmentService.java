@@ -545,6 +545,7 @@ public class AppointmentService {
     params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
     params.put("preparedAt", reportResourceService.getCurrentDateTime());
     params.put("duplicate", searchDto.getPrintType().equals(PrintTypeEnum.DUPLICATE_PRINT) ? "Duplicate" : null);
+    params.put("price", appointmentSerialSlipDto.getPrice());
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params,
       new JRBeanCollectionDataSource(Collections.singleton(appointmentSerialSlipDto)));
@@ -586,7 +587,8 @@ public class AppointmentService {
 
   @org.springframework.transaction.annotation.Transactional
   public byte[] downloadOpdTicketAppointmentSlipForPrivileged(AppointmentSearchDto searchDto) throws Exception {
-    InputStream reportFile = functionInputStream.apply("/reports/jrxml/downloadOpdTicketAppointmentSlipForPrivileged.jrxml");
+//    InputStream reportFile = functionInputStream.apply("/reports/jrxml/downloadOpdTicketAppointmentSlipForPrivileged.jrxml");
+    InputStream reportFile = functionInputStream.apply("/reports/jrxml/opdTicketWithAppointmentSlipV1ForPrev.jrxml");
     AppointmentSerialSlipDto appointmentSerialSlipDto = AppointmentTransform
       .prepareAppointmentSerialSlipDto(getAppointmentById(searchDto.getAppointmentId()));
     var params = new HashMap<String, Object>();
@@ -594,6 +596,7 @@ public class AppointmentService {
     params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
     params.put("preparedAt", reportResourceService.getCurrentDateTime());
     params.put("duplicate", searchDto.getPrintType().equals(PrintTypeEnum.DUPLICATE_PRINT) ? "Duplicate" : null);
+    params.put("price", appointmentSerialSlipDto.getPrice());
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params,
       new JRBeanCollectionDataSource(Collections.singleton(appointmentSerialSlipDto)));
