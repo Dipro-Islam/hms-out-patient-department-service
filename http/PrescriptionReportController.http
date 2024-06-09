@@ -34,3 +34,13 @@ Authorization: Bearer {{access_token}}
 GET http://localhost:9015/api/v1/opd/prescription-report/print-ipd-prescription?id=49f680af-88f4-448b-b20b-68980c417115
 Accept: application/json
 Authorization: Bearer {{access_token}}
+
+### PrescriptionReportController:printDiseaseProfile
+POST http://localhost:9009/api/v1/opd/prescription-report/print-disease-profile
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+{
+    "fromDate": "2024-12-12",
+    "toDate": "2024-12-12"
+}

@@ -30,6 +30,7 @@ public class PrescriptionReportController {
     private final PrescriptionTherapyReportService prescriptionTherapyReportService;
     private final PrescriptionIpdReportService prescriptionIpdReportService;
     private final PrescriptionNurseReportService prescriptionNurseReportService;
+    private final PrescriptionReportService prescriptionReportService;
 
     @GetMapping("/print-general-prescription")
     public ResponseEntity<?> printGeneralPrescription(@RequestParam("id") String id) {
@@ -179,12 +180,7 @@ public class PrescriptionReportController {
     @GetMapping("/print-discharge-summary")
     public ResponseEntity<?> printDischargeSummaryReport(@RequestParam("id") String id) {
         try {
-            String fileName = UUID.randomUUID().toString().concat(".pdf");
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", fileName);
-
-            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+            return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
                 .body(prescriptionIpdReportService.printDischargeSummaryReport(id));
         } catch (Exception e) {
             e.printStackTrace();
@@ -196,15 +192,22 @@ public class PrescriptionReportController {
     @GetMapping("/print-nurse-prescription")
     public ResponseEntity<?> printNursePrescription(@RequestParam("id") String id) {
         try {
-            String fileName = UUID.randomUUID().toString().concat(".pdf");
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", fileName);
-
-            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+            return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
                 .body(prescriptionNurseReportService.printNursePrescription(id));
         } catch (Exception e) {
             log.error("Error in PrescriptionReportController:printNursePrescription {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+    @PostMapping("/print-disease-profile")
+    public ResponseEntity<?> printDiseaseProfile(@RequestBody PrescriptionSearchDto searchDto) {
+        try {
+            return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
+              .body(this.prescriptionReportService.printDiseaseProfile(searchDto));
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in PrescriptionController:: printDiseaseProfile [{}]", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
