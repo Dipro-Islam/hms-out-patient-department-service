@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.18.1.final using JasperReports Library version 6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ticket_appointment_slipV1" pageWidth="295" pageHeight="300" whenNoDataType="BlankPage" columnWidth="275" leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10" uuid="ab6f71e8-8385-4e36-8c57-cd557152dc0c">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="opdTicketWithAppointmentSlipV1" pageWidth="295" pageHeight="300" whenNoDataType="BlankPage" columnWidth="275" leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10" uuid="ab6f71e8-8385-4e36-8c57-cd557152dc0c">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<style name="barcode" hTextAlign="Center" hImageAlign="Center" vImageAlign="Middle"/>
 	<parameter name="preparedAt" class="java.lang.String"/>
@@ -88,7 +88,7 @@
 				</textField>
 			</frame>
 			<staticText>
-				<reportElement positionType="Float" x="0" y="32" width="100" height="16" uuid="b6604e71-ea85-4277-8e2a-9d20bbb6c7f6">
+				<reportElement positionType="Float" x="0" y="32" width="110" height="16" uuid="b6604e71-ea85-4277-8e2a-9d20bbb6c7f6">
 					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -134,12 +134,12 @@
 				<textFieldExpression><![CDATA[$F{patientRegId}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="110" y="33" width="80" height="15" uuid="bb3974c3-e219-42c1-8c49-b2b1cda1996d">
+				<reportElement x="110" y="32" width="80" height="15" uuid="bb3974c3-e219-42c1-8c49-b2b1cda1996d">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[$P{duplicate}!=null]]></printWhenExpression>
 				</reportElement>
-				<textElement textAlignment="Center">
+				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{duplicate}]]></textFieldExpression>

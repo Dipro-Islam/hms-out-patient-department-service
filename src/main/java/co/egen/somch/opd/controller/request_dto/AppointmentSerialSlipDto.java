@@ -16,5 +16,6 @@ public class AppointmentSerialSlipDto {
     private String departmentName;
     private String roomName;
     private String serialNo;
+    private Double price;
 
 }
