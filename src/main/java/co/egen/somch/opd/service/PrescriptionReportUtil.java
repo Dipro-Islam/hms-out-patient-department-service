@@ -506,10 +506,10 @@ public class PrescriptionReportUtil {
   }
 
   public static String capitalizeSentenceCase(String str) {
-    if (StringUtils.isNotEmpty(str)) {
-      return str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase();
-    }
-    return null;
+//    if (StringUtils.isNotEmpty(str)) {
+//      return str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase();
+//    }
+    return StringUtils.isNotEmpty(str) ? str.trim() : "";
   }
 
   public static String checkValueIsNull(String label, String value) {
