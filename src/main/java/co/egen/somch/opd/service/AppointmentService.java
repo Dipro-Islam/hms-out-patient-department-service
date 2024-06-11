@@ -52,6 +52,7 @@ import javax.persistence.EntityManager;
 import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
@@ -382,6 +383,55 @@ public class AppointmentService {
   }
 
   @org.springframework.transaction.annotation.Transactional
+  public Page<AppointmentResponse> searchAppointmentForReferred(AppointmentSearchDto searchDto) {
+
+    LocalDateTime threeHourBeforeStartOfDay = LocalDateTime.of(LocalDate.now().minusDays(1), LocalTime.MAX)
+      .minusSeconds(3 * 60 * 60);
+
+    final QReferredAppointmentInfo qReferredAppointmentInfo = QReferredAppointmentInfo.referredAppointmentInfo;
+    List<ReferredAppointmentInfo> referredAppointmentInfoList = new JPAQuery<ReferredAppointmentInfo>(entityManager)
+      .from(qReferredAppointmentInfo)
+      .where(qReferredAppointmentInfo.toRoomId.eq(searchDto.getRoomId())
+          .and(qReferredAppointmentInfo.createdDate.between(threeHourBeforeStartOfDay, LocalDateTime.now()))
+      )
+      .fetch();
+    if (CollectionUtils.isNotEmpty(referredAppointmentInfoList)) {
+      List<String> appointmentInfoIdList = referredAppointmentInfoList.stream().map(e -> e.getAppointmentId()).collect(Collectors.toList());
+      AppointmentSearchDto searchDto2 = new AppointmentSearchDto();
+      searchDto2.setAppointmentIdList(appointmentInfoIdList);
+
+      Predicate predicate = getAppointmentPredicate(searchDto2);
+      Pageable pageable = getPageable(searchDto, AppointmentSortKey.sortKeyMap);
+      final QAppointment appointment = QAppointment.appointment;
+      final QTicket ticket = QTicket.ticket;
+      final JPAQuery<Appointment> query = new JPAQuery<>(entityManager);
+      Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(Appointment.class));
+      var appointmentList = querydsl.applySorting(pageable.getSort(), query)
+        .from(appointment)
+        .leftJoin(appointment.ticket, ticket).fetchJoin()
+        .where(predicate)
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset())
+        .fetch();
+      var patientRegIdList = appointmentList.stream()
+        .map(apnt -> apnt.getTicket().getPatientRegId())
+        .distinct()
+        .collect(Collectors.toList());
+      var patientRegInfoDtoList = this.getPatientRegInfoList(
+        PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build()
+      );
+      var appointmentResponseList = appointmentList.stream()
+        .map(appointment1 -> this.prepareAppointmentResponse(appointment1, patientRegInfoDtoList))
+        .filter(Objects::nonNull)
+        .collect(Collectors.toList());
+      return new PageImpl<>(appointmentResponseList, pageable, query.fetchCount());
+    } else {
+      return new PageImpl<>(List.of());
+    }
+
+  }
+
+  @org.springframework.transaction.annotation.Transactional
   public Page<AppointmentResponse> searchAppointmentForPatient(AppointmentSearchDto searchDto) {
     var patientRegInfoDtoList = this.getPatientRegInfoListForPatient(
       PatientRegistrationSearch.builder()
@@ -421,7 +471,8 @@ public class AppointmentService {
   }
 
   @org.springframework.transaction.annotation.Transactional
-  public AppointmentResponse prepareAppointmentResponse(Appointment appointment, List<PatientRegInfoDto> patientRegInfoDtoList) {
+  public AppointmentResponse prepareAppointmentResponse(Appointment
+                                                          appointment, List<PatientRegInfoDto> patientRegInfoDtoList) {
     var patientRegInfoDto = patientRegInfoDtoList.parallelStream()
       .filter(patientRegInfoDto1 ->
         Objects.nonNull(patientRegInfoDto1)
