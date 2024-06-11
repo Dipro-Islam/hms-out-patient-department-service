@@ -509,7 +509,7 @@ public class PrescriptionReportUtil {
 //    if (StringUtils.isNotEmpty(str)) {
 //      return str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase();
 //    }
-    return StringUtils.isNotEmpty(str) ? str : "";
+    return StringUtils.isNotEmpty(str) ? str.trim() : "";
   }
 
   public static String checkValueIsNull(String label, String value) {
