@@ -76,6 +76,11 @@ public class AppointmentController extends BadRequestHandler {
     }
   }
 
+  @PostMapping("/search-for-referred")
+  public ResponseEntity<ApiResponse<Page<AppointmentResponse>>> searchAppointmentForReferred(@RequestBody AppointmentSearchDto appointmentSearchDto) {
+        return responseFactory.getResponse(appointmentService.searchAppointmentForReferred(appointmentSearchDto));
+  }
+
   // ###use_pagination
   @PostMapping("/patient/search")
   public ResponseEntity<ApiResponse<Page<AppointmentResponse>>> searchAppointmentForPatient(

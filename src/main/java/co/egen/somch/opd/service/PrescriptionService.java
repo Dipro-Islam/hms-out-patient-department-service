@@ -228,6 +228,22 @@ public class PrescriptionService {
     return prepareResponsePrescriptionDto(prescription.getId(), prescription);
   }
 
+  public PrescriptionDto getOnePrescriptionForReferred(PrescriptionSearchDto searchDto) {
+
+    final QReferredAppointmentInfo qReferredAppointmentInfo = QReferredAppointmentInfo.referredAppointmentInfo;
+    final JPAQuery<ReferredAppointmentInfo> query = new JPAQuery<>(entityManager);
+    var referredAppointmentInfoFromDB = query.from(qReferredAppointmentInfo)
+      .where(qReferredAppointmentInfo.appointmentId.eq(searchDto.getAppointmentId()))
+      .fetchFirst();
+    if (Objects.isNull(referredAppointmentInfoFromDB)) {
+      throw new UserInformException("Referred Appointment is not found!");
+    }
+    if (Objects.isNull(referredAppointmentInfoFromDB.getPrescriptionId())) {
+      throw new UserInformException("Prescription Id Not Found in referred appointment!");
+    }
+    return this.getOnePrescription(new PrescriptionSearchDto().setId(referredAppointmentInfoFromDB.getPrescriptionId()));
+  }
+
   public PrescriptionDto getOnePrescriptionForDischarge(PrescriptionSearchDto searchDto) {
     //need to check from clinical whether the discharge request status is pending/completed
     Predicate predicate = getPrescriptionPredicate(searchDto);

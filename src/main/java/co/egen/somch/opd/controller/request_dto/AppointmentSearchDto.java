@@ -32,6 +32,7 @@ public class AppointmentSearchDto extends SearchDto {
   private LocalDate endDate;
 
   private String appointmentId;
+  private List<String> appointmentIdList;
   private String appointmentNcId;
 
   private Integer serialNo;
