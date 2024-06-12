@@ -254,8 +254,6 @@ public class AppointmentReportService {
   @org.springframework.transaction.annotation.Transactional
   public byte[] printEmergencyDepartmentPatientAppointmentDetailReport(AppointmentSearchDto searchDto) throws JRException {
 
-    InputStream reportFile = function.apply("/reports/jrxml/emergency_department_patient_appointment_detailV1.jrxml");
-
     List<Prescription> prescriptionList = appointmentQueryService
         .emergencyDepartmentPatientAppointmentDetailReport(searchDto).stream()
         .collect(Collectors.toList());
@@ -292,8 +290,12 @@ public class AppointmentReportService {
       }
     });
 
+    InputStream reportFile = function.apply("/reports/jrxml/emergency_department_patient_appointment_detailV1.jrxml");
+
     var params = new HashMap<String, Object>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+    params.put("headerAddress", reportResourceService.getReportAddress());
+    params.put("headerContact", reportResourceService.getReportContact());
     params.put("departmentName", searchDto.getDepartmentName());
     params.put("fromDate", DateUtility.formatDate(searchDto.getStartDate()));
     params.put("toDate", DateUtility.formatDate(searchDto.getEndDate()));
@@ -355,10 +357,10 @@ public class AppointmentReportService {
     List<String> employeeByIdList = TicketTransform.getEmployeeIdList(ticketList);
     List<String> patientRegIdList = TicketTransform.getPatientRegIdList(ticketList);
 
-    Map<String, EmployeeDto> employeeDtoMap = employeeInfoService.getEmployeeDtoMap(employeeByIdList);
+    Map<String, EmployeeDto> employeeDtoMap = employeeInfoService.getEmployeeDtoMap(employeeByIdList.stream().distinct().collect(Collectors.toList()));
 
     List<PatientRegInfoDto> patientRegDtoList = registrationSupport
-        .getPatientRegInfoList(PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList).build());
+        .getPatientRegInfoList(PatientRegistrationSearch.builder().patientRegIdList(patientRegIdList.stream().distinct().collect(Collectors.toList())).build());
 
     Map<String, PatientRegInfoDto> patientRegInfoDtoMap = AppointmentReportTransform
         .toPatientRegInfoMapList(patientRegDtoList);
@@ -389,6 +391,8 @@ public class AppointmentReportService {
 
     Map<String, Object> params = new HashMap<>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+    params.put("headerAddress", reportResourceService.getReportAddress());
+    params.put("headerContact", reportResourceService.getReportContact());
     params.put("fromDate", DateUtility.formatDate(searchDto.getFromDate()));
     params.put("toDate", DateUtility.formatDate(searchDto.getToDate()));
     params.put("billType", Objects.nonNull(searchDto.getBillType()) ? searchDto.getBillType().getValue(): "All");
