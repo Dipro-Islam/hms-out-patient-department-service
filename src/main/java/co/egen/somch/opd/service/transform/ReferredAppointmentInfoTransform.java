@@ -136,6 +136,7 @@ public class ReferredAppointmentInfoTransform {
           .opdLookupDetailIdForChiefComplaint(prescriptionDto.getAppointmentDto().getTicket().getOpdLookupDetailIdForChiefComplaint())
           .opdLookupDetailNameForChiefComplaint(prescriptionDto.getAppointmentDto().getTicket().getOpdLookupDetailNameForChiefComplaint())
           .opdLookupDetailNcIdForChiefComplaint(prescriptionDto.getAppointmentDto().getTicket().getOpdLookupDetailNcIdForChiefComplaint())
+          .referenceReferredAppointmentId(referredAppointmentInfo.getId())
           .build();
     }
 

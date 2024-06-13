@@ -92,6 +92,7 @@ public class AppointmentTransform {
       .prescribedAt(appointment.getPrescribedAt())
       .prescribedById(appointment.getPrescribedById())
       .prescribedByName(appointment.getPrescribedByName())
+      .referenceReferredAppointmentId(appointment.getReferenceReferredAppointmentId())
       .build();
   }
 
@@ -123,6 +124,7 @@ public class AppointmentTransform {
       .priorityDetail(appointmentDto.getPriorityDetail())
       .referredAppointmentInfo( null)
       .referredAppointmentInfoId(appointmentDto.getReferredAppointmentInfoId())
+      .referenceReferredAppointmentId(appointmentDto.getReferenceReferredAppointmentId())
       .build();
   }
 
