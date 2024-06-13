@@ -26,7 +26,7 @@ public class PrescriptionReportDto {
   private String prescribedByName;
   private String prescriptionNcId;
   private Boolean isPoliceCase;
-  private String policeCaseNcId;
+  private String policeCaseStatus;
   private String deathName;
 
 }
