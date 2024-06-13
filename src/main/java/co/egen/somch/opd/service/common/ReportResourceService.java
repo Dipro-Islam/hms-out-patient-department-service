@@ -45,15 +45,11 @@ public class ReportResourceService {
     }
 
     public String getReportAddress() {
-        return new StringBuilder()
-            .append( "Medical Road, Kajolshah, Sylhet-3100, Bangladesh Tel:02996640250/02996640247")
-            .toString();
+        return "Medical Road, Kajolshah, Sylhet-3100, Bangladesh Tel:02996640250/02996640247";
     }
 
     public String getReportContact() {
-        return new StringBuilder()
-            .append( "Mob: 01716114516, Email: magomch@hospi.dghs.gov.bd")
-            .toString();
+        return "Mob: 01716114516, Email: magomch@hospi.dghs.gov.bd";
     }
 
 
