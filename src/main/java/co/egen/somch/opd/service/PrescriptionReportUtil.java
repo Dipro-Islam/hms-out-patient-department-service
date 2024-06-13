@@ -866,11 +866,11 @@ public class PrescriptionReportUtil {
       .isNotEmpty(prescription.getMedicoLegalId()) ? prescription.getMedicoLegalName() : StringUtils
       .isNotEmpty(prescription.getClinicalId()) ? prescription.getClinicalName() : "");
     reportDto.setPrescriptionDate(prescription.getPrescriptionDate().toLocalDate());
-    reportDto.setPrescriptionFormattedDate(DateUtility
-      .getStringFromDateTime(prescription.getPrescriptionDate(), "dd/MM/yyyy"));
+    reportDto.setPrescriptionFormattedDate(DateUtility.formatDate(prescription.getPrescriptionDate().toLocalDate()));
     if (Objects.nonNull(prescription.getDob())) {
       reportDto.setAge(getAge(getDate(prescription.getDob().toString()), today(), AGE_SHORT_FORMATTER));
     }
+    reportDto.setPoliceCaseStatus(Objects.nonNull(prescription.getPoliceCaseFlag()) && prescription.getPoliceCaseFlag() ? "Yes": "");
     reportDto.setDeathName(!StringUtils.isEmpty(prescription.getDeathTypeEnumValue()) ? "Death" : "");
     return reportDto;
   }
