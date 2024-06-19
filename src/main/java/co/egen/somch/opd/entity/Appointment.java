@@ -134,6 +134,9 @@ public class Appointment extends Auditable {
   @OneToMany(mappedBy = "appointment", fetch = FetchType.LAZY)
   private List<ReferredAppointmentInfo> referredAppointmentInfoList;
 
+  @Column(name = "dghs_health_id")
+  private String dghsHealthId;
+
   public Appointment(String id) {
     this.id = id;
   }

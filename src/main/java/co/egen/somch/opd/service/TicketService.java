@@ -128,6 +128,7 @@ public class TicketService {
       ticket.setOpdLookupDetailNameForChiefComplaint(ticketDto.getOpdLookupDetailNameForChiefComplaint());
       ticket.setOpdLookupDetailNcIdForChiefComplaint(ticketDto.getOpdLookupDetailNcIdForChiefComplaint());
       ticket.setPaidFlag(true);
+      ticket.setDghsHealthId(ticketDto.getDghsHealthId());
       Ticket ticketFromDb = ticketRepository.save(ticket);
       ticketDto.setId(ticketFromDb.getId());
       this.callBillingInvoiceSaveForTicket(ticketFromDb, patientRegInfoDto, PaymentTypeEnum.CASH);
@@ -166,6 +167,7 @@ public class TicketService {
       ticket.setOpdLookupDetailNameForChiefComplaint(ticketDto.getOpdLookupDetailNameForChiefComplaint());
       ticket.setOpdLookupDetailNcIdForChiefComplaint(ticketDto.getOpdLookupDetailNcIdForChiefComplaint());
       ticket.setPaidFlag(true);
+      ticket.setDghsHealthId(ticketDto.getDghsHealthId());
       ticket = ticketRepository.save(ticket);
       ticketDto.setId(ticket.getId());
       this.callBillingInvoiceSaveForTicket(ticket, patientRegInfoDto, PaymentTypeEnum.CASH);

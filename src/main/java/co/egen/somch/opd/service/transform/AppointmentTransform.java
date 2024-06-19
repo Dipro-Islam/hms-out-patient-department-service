@@ -125,6 +125,7 @@ public class AppointmentTransform {
       .referredAppointmentInfo( null)
       .referredAppointmentInfoId(appointmentDto.getReferredAppointmentInfoId())
       .referenceReferredAppointmentId(appointmentDto.getReferenceReferredAppointmentId())
+      .dghsHealthId(appointmentDto.getDghsHealthId())
       .build();
   }
 

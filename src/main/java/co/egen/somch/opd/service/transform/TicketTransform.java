@@ -68,9 +68,10 @@ public class TicketTransform {
       .permanentAddressDistrict(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressDistrict())
       .permanentAddressUpazila(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddressUpazila())
       .permanentAddress(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddress())
-        .paidFlag(Objects.nonNull(ticket.getPaidFlag()) ? ticket.getPaidFlag(): null)
-        .onlineTransactionId(Objects.nonNull(ticket.getOnlineTransactionId()) ? ticket.getOnlineTransactionId(): null)
-        .onlineTransactionStatus(Objects.nonNull(ticket.getOnlineTransactionStatus()) ? ticket.getOnlineTransactionStatus(): null)
+      .paidFlag(Objects.nonNull(ticket.getPaidFlag()) ? ticket.getPaidFlag() : null)
+      .onlineTransactionId(Objects.nonNull(ticket.getOnlineTransactionId()) ? ticket.getOnlineTransactionId() : null)
+      .onlineTransactionStatus(Objects.nonNull(ticket.getOnlineTransactionStatus()) ? ticket.getOnlineTransactionStatus() : null)
+      .dghsHealthId(ticket.getDghsHealthId())
       .build();
   }
 
@@ -90,7 +91,7 @@ public class TicketTransform {
       .setTicketDate(ticketDto.getTicketDate() != null ? ticketDto.getTicketDate() : LocalDate.now())
       .setPatientId(ticketDto.getPatientId())
       .setPatientRegId(ticketDto.getPatientRegId())
-        .setPatientName(ticketDto.getPatientName())
+      .setPatientName(ticketDto.getPatientName())
       .setPhoneNumber(ticketDto.getPhoneNumber())
       .setGenderId(ticketDto.getGenderId())
       .setGenderName(ticketDto.getGenderName())
@@ -132,7 +133,7 @@ public class TicketTransform {
 
 
   public static List<String> getEmployeeIdList(List<Ticket> ticketList) {
-    return ticketList.stream().map(itm-> itm.getCreatedBy())
+    return ticketList.stream().map(itm -> itm.getCreatedBy())
       .distinct()
       .collect(Collectors.toList());
   }
@@ -144,7 +145,7 @@ public class TicketTransform {
   }
 
   public static List<String> getPatientRegIdList(List<Ticket> ticketList) {
-    return ticketList.stream().map(itm-> itm.getPatientRegId())
+    return ticketList.stream().map(itm -> itm.getPatientRegId())
       .distinct()
       .collect(Collectors.toList());
   }
@@ -171,7 +172,7 @@ public class TicketTransform {
   }
 
   public static List<String> getDistinctCreatedById(List<Ticket> ticketList) {
-    return ticketList.stream().map(itm-> itm.getCreatedBy())
+    return ticketList.stream().map(itm -> itm.getCreatedBy())
       .collect(Collectors.toList());
   }
 

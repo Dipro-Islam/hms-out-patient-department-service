@@ -109,4 +109,6 @@ public class TicketResponse {
   private String onlineTransactionId;
 
   private TransactionStatus onlineTransactionStatus;
+
+  private String dghsHealthId;
 }

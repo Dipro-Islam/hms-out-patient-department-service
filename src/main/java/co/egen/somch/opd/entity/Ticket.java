@@ -130,6 +130,9 @@ public class Ticket extends Auditable {
   @OneToMany(mappedBy = "ticket", fetch = FetchType.LAZY)
   private List<ReferredAppointmentInfo> referredAppointmentInfoList;
 
+  @Column(name = "dghs_health_id")
+  private String dghsHealthId;
+
   public Ticket(String id) {
     this.id = id;
   }
