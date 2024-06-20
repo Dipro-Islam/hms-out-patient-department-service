@@ -233,7 +233,7 @@ public class PrescriptionService {
     final QReferredAppointmentInfo qReferredAppointmentInfo = QReferredAppointmentInfo.referredAppointmentInfo;
     final JPAQuery<ReferredAppointmentInfo> query = new JPAQuery<>(entityManager);
     var referredAppointmentInfoFromDB = query.from(qReferredAppointmentInfo)
-      .where(qReferredAppointmentInfo.appointmentId.eq(searchDto.getAppointmentId()))
+      .where(qReferredAppointmentInfo.id.eq(searchDto.getReferredAppointmentInfoId()))
       .fetchFirst();
     if (Objects.isNull(referredAppointmentInfoFromDB)) {
       throw new UserInformException("Referred Appointment is not found!");
