@@ -356,6 +356,8 @@ public class Prescription extends Auditable {
   @Column(name = "on_behalf_of_doctor_name_for_diet_request")
   private String onBehalfOfDoctorNameForDietRequest;
 
+  @Column(name = "dghs_health_id")
+  private String dghsHealthId;
 
   @OneToMany(mappedBy = "prescription", fetch = FetchType.LAZY)
   private List<PrescriptionVital> prescriptionVitalList;
