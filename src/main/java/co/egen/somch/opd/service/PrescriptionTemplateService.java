@@ -62,6 +62,7 @@ public class PrescriptionTemplateService {
   private final PrescriptionTemplateAdviceService prescriptionTemplateAdviceService;
   private final PrescriptionTemplateAllergyService prescriptionTemplateAllergyService;
   private final PrescriptionTemplateChronicDiseaseService prescriptionTemplateChronicDiseaseService;
+  private final PrescriptionTemplateMedicalHistoryService prescriptionTemplateMedicalHistoryService;
   private final PrescriptionTemplateChiefComplaintService prescriptionTemplateChiefComplaintService;
 
   private final PrescriptionTemplateInvestigationService prescriptionTemplateInvestigationService;
@@ -102,6 +103,8 @@ public class PrescriptionTemplateService {
       disablePrescriptionTemplatePastHistoryList(prescriptionTemplate);
       disablePrescriptionTemplateInvestigationList(prescriptionTemplate);
       disablePrescriptionTemplateTreatmentList(prescriptionTemplate);
+      disablePrescriptionTemplateMedicalHistoryList(prescriptionTemplate);
+      disablePrescriptionTemplateTherapyList(prescriptionTemplate);
     }
   }
 
@@ -174,6 +177,8 @@ public class PrescriptionTemplateService {
     prescriptionTemplateDto.setPrescriptionTemplateChronicDiseaseDtoList(prescriptionTemplateChronicDiseaseService.prescriptionTemplateChronicDiseaseDtoListByPrescriptionId(prescriptionTemplateId));
     prescriptionTemplateDto.setPrescriptionTemplateAllergyDtoList(prescriptionTemplateAllergyService.prescriptionTemplateAllergyDtoListByPrescriptionId(prescriptionTemplateId));
     prescriptionTemplateDto.setPrescriptionTemplateTreatmentDtoList(prescriptionTemplateTreatmentService.prescriptionTemplateTreatmentDtoListByPrescriptionTemplateId(prescriptionTemplateId));
+    prescriptionTemplateDto.setPrescriptionTemplateMedicalHistoryDtoList(prescriptionTemplateMedicalHistoryService.prescriptionTemplateMedicalHistoryDtoListByPrescriptionId(prescriptionTemplateId));
+    prescriptionTemplateDto.setPrescriptionTemplateTherapyDtoList(prescriptionTemplateTherapyService.prescriptionTemplateTherapyDtoListByPrescriptionTemplateId(prescriptionTemplateId));
     return prescriptionTemplateDto;
   }
 
@@ -187,6 +192,7 @@ public class PrescriptionTemplateService {
     prescriptionTemplateProcedureService.savePrescriptionTemplateProcedure(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateProcedureDtoList());
     prescriptionTemplateAllergyService.savePrescriptionTemplateAllergy(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateAllergyDtoList());
     prescriptionTemplateChronicDiseaseService.savePrescriptionTemplateChronicDisease(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateChronicDiseaseDtoList());
+    prescriptionTemplateMedicalHistoryService.savePrescriptionTemplateMedicalHistory(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateMedicalHistoryDtoList());
 
     if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateTreatmentDtoList())) {
       prescriptionTemplateTreatmentService.savePrescriptionTemplateTreatment(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateTreatmentDtoList());
@@ -206,6 +212,7 @@ public class PrescriptionTemplateService {
     prescriptionTemplateProcedureService.updatePrescriptionTemplateProcedure(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateProcedureDtoList());
     prescriptionTemplateAllergyService.updatePrescriptionTemplateAllergy(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateAllergyDtoList());
     prescriptionTemplateChronicDiseaseService.updatePrescriptionTemplateChronicDisease(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateChronicDiseaseDtoList());
+    prescriptionTemplateMedicalHistoryService.updatePrescriptionTemplateMedicalHistory(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateMedicalHistoryDtoList());
 
     //todo work on this
     if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateTreatmentDtoList())) {
@@ -249,6 +256,30 @@ public class PrescriptionTemplateService {
       .where(phis.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
       .execute();
   }
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionTemplateMedicalHistoryList(PrescriptionTemplate prescriptionTemplate) {
+    final QPrescriptionTemplateMedicalHistory pmhis = QPrescriptionTemplateMedicalHistory.prescriptionTemplateMedicalHistory;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(pmhis)
+      .set(pmhis.enabled, false)
+      .set(pmhis.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
+      .set(pmhis.lastModifiedDate, LocalDateTime.now())
+      .where(pmhis.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
+      .execute();
+  }
+
+  @org.springframework.transaction.annotation.Transactional
+  public void disablePrescriptionTemplateTherapyList(PrescriptionTemplate prescriptionTemplate) {
+    final QPrescriptionTemplateTherapy pTherapy = QPrescriptionTemplateTherapy.prescriptionTemplateTherapy;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(pTherapy)
+      .set(pTherapy.enabled, false)
+      .set(pTherapy.lastModifiedBy, currentEmployeeProvider.getCurrentEmployee().getId())
+      .set(pTherapy.lastModifiedDate, LocalDateTime.now())
+      .where(pTherapy.prescriptionTemplateId.eq(prescriptionTemplate.getId()))
+      .execute();
+  }
+
 
   @org.springframework.transaction.annotation.Transactional
   public void disablePrescriptionTemplateProcedureList(PrescriptionTemplate prescriptionTemplate) {
