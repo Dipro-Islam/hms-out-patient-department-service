@@ -42,9 +42,8 @@ services:
     ports:
       - '9015:9015'
     environment:
-      JAVA_TOOL_OPTIONS: "-Dspring.profiles.active=prod"
+      JAVA_TOOL_OPTIONS: "-Dspring.profiles.active=prod -XX:MaxRAMPercentage=95.0"
       TZ: "Asia/Dhaka"
-      JVM_OPTS: "-Xmx60g -Xms60g"
     deploy:
       resources:
         limits:
