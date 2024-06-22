@@ -1,7 +1,5 @@
 package co.egen.somch.opd.entity;
 
-import co.egen.somch.common.enums.opd_service.MedicationType;
-import co.egen.somch.common.enums.pharmacy_service.PackTypeEnum;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;

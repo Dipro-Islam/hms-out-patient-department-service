@@ -13,21 +13,29 @@ public class PrescriptionTemplateTherapyTransform {
     PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateTherapyDto> prescriptionTemplateTherapyDtoList) {
 
     return prescriptionTemplateTherapyDtoList.stream()
-            .map(procedureTemplateDto -> toPrescriptionTemplateTherapy(prescriptionTemplate, procedureTemplateDto))
-            .collect(Collectors.toList());
+      .map(procedureTemplateDto -> toPrescriptionTemplateTherapy(prescriptionTemplate, procedureTemplateDto))
+      .collect(Collectors.toList());
   }
 
   public static PrescriptionTemplateTherapy toPrescriptionTemplateTherapy(
-          PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateTherapyDto procedureTemplateDto) {
+    PrescriptionTemplate prescriptionTemplate, PrescriptionTemplateTherapyDto procedureTemplateDto) {
     PrescriptionTemplateTherapy prescriptionTemplateTherapy = PrescriptionTemplateTherapy.builder()
-            .id(procedureTemplateDto.getId())
-            .prescriptionTemplate(prescriptionTemplate)
-            .prescriptionTemplateId(procedureTemplateDto.getPrescriptionTemplateId())
-            .userInput(procedureTemplateDto.getUserInput())
-            .opdLookupDetailId(procedureTemplateDto.getOpdLookupDetailId())
-            .opdLookupDetailName(procedureTemplateDto.getOpdLookupDetailName())
-            .opdLookupDetailNcId(procedureTemplateDto.getOpdLookupDetailNcId())
-            .build();
+      .id(procedureTemplateDto.getId())
+      .prescriptionTemplate(prescriptionTemplate)
+      .prescriptionTemplateId(procedureTemplateDto.getPrescriptionTemplateId())
+      .userInput(procedureTemplateDto.getUserInput())
+      .opdLookupDetailId(procedureTemplateDto.getOpdLookupDetailId())
+      .opdLookupDetailName(procedureTemplateDto.getOpdLookupDetailName())
+      .opdLookupDetailNcId(procedureTemplateDto.getOpdLookupDetailNcId())
+      .durationForTherapy(procedureTemplateDto.getDurationForTherapy())
+      .durationUnitIdForTherapy(procedureTemplateDto.getDurationUnitIdForTherapy())
+      .durationUnitNameForTherapy(procedureTemplateDto.getDurationUnitNameForTherapy())
+      .durationForSession(procedureTemplateDto.getDurationForSession())
+      .durationUnitIdForSession(procedureTemplateDto.getDurationUnitIdForSession())
+      .durationUnitNameForSession(procedureTemplateDto.getDurationUnitNameForSession())
+      .numberOfSession(procedureTemplateDto.getNumberOfSession())
+
+      .build();
     prescriptionTemplateTherapy.setEnabled(procedureTemplateDto.getEnabled());
 
     return prescriptionTemplateTherapy;
@@ -35,20 +43,28 @@ public class PrescriptionTemplateTherapyTransform {
 
   public static List<PrescriptionTemplateTherapyDto> toPrescriptionTemplateTherapyDtoList(List<PrescriptionTemplateTherapy> prescriptionTemplateTherapyList) {
     return prescriptionTemplateTherapyList.stream()
-            .map(prescriptionTemplateTherapy -> toPrescriptionTemplateTherapyDto(prescriptionTemplateTherapy))
-            .collect(Collectors.toList());
+      .map(prescriptionTemplateTherapy -> toPrescriptionTemplateTherapyDto(prescriptionTemplateTherapy))
+      .collect(Collectors.toList());
   }
 
   public static PrescriptionTemplateTherapyDto toPrescriptionTemplateTherapyDto(PrescriptionTemplateTherapy prescriptionTemplateTherapy) {
     return PrescriptionTemplateTherapyDto.builder()
-            .id(prescriptionTemplateTherapy.getId())
-           // .prescriptionTemplate(prescriptionTemplate)
-            .prescriptionTemplateId(prescriptionTemplateTherapy.getPrescriptionTemplateId())
-            .userInput(prescriptionTemplateTherapy.getUserInput())
-            .opdLookupDetailId(prescriptionTemplateTherapy.getOpdLookupDetailId())
-            .opdLookupDetailName(prescriptionTemplateTherapy.getOpdLookupDetailName())
-            .opdLookupDetailNcId(prescriptionTemplateTherapy.getOpdLookupDetailNcId())
-            .enabled(prescriptionTemplateTherapy.getEnabled())
-            .build();
+      .id(prescriptionTemplateTherapy.getId())
+      // .prescriptionTemplate(prescriptionTemplate)
+      .prescriptionTemplateId(prescriptionTemplateTherapy.getPrescriptionTemplateId())
+      .userInput(prescriptionTemplateTherapy.getUserInput())
+      .opdLookupDetailId(prescriptionTemplateTherapy.getOpdLookupDetailId())
+      .opdLookupDetailName(prescriptionTemplateTherapy.getOpdLookupDetailName())
+      .opdLookupDetailNcId(prescriptionTemplateTherapy.getOpdLookupDetailNcId())
+      .durationForTherapy(prescriptionTemplateTherapy.getDurationForTherapy())
+      .durationUnitIdForTherapy(prescriptionTemplateTherapy.getDurationUnitIdForTherapy())
+      .durationUnitNameForTherapy(prescriptionTemplateTherapy.getDurationUnitNameForTherapy())
+      .durationForSession(prescriptionTemplateTherapy.getDurationForSession())
+      .durationUnitIdForSession(prescriptionTemplateTherapy.getDurationUnitIdForSession())
+      .durationUnitNameForSession(prescriptionTemplateTherapy.getDurationUnitNameForSession())
+      .numberOfSession(prescriptionTemplateTherapy.getNumberOfSession())
+
+      .enabled(prescriptionTemplateTherapy.getEnabled())
+      .build();
   }
 }
