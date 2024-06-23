@@ -127,6 +127,7 @@ public class PrescriptionTransform {
       .remarkForDietRequest(prescription.getRemarkForDietRequest())
       .onBehalfOfDoctorIdForDietRequest(prescription.getOnBehalfOfDoctorIdForDietRequest())
       .onBehalfOfDoctorNameForDietRequest(prescription.getOnBehalfOfDoctorNameForDietRequest())
+      .dghsHealthId(prescription.getDghsHealthId())
       .build();
   }
 

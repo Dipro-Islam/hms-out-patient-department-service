@@ -46,6 +46,7 @@ public class PrescriptionDentalReportService {
         params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
         params.put("rxLogo", reportResourceService.getResource(ReportResourceEnum.RX_LOGO));
         params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
+        params.put("healthId", prescriptionDto.getDghsHealthId());
         params.put("patientRegId", prescriptionDto.getPatientRegId());
         params.put("patientName", prescriptionDto.getPatientName());
         params.put("coName", patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
