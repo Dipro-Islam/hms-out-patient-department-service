@@ -59,6 +59,7 @@ public class AppointmentTransform {
       .referredAppointmentInfoDtoId(appointment.getReferredAppointmentInfoId())
       .createdDate(appointment.getCreatedDate())
       .lastModifiedDate(appointment.getLastModifiedDate())
+      .dghsHealthId(appointment.getDghsHealthId())
       .patientId(patientRegInfoDto.getId())
       .patientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
       .patientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())
@@ -163,6 +164,7 @@ public class AppointmentTransform {
   public static AppointmentSerialSlipDto prepareAppointmentSerialSlipDto(AppointmentResponse appointmentResponse) {
     //todo: showAgeInYMD rewrite the function
     return AppointmentSerialSlipDto.builder()
+      .dghsHealthId(appointmentResponse.getDghsHealthId())
       .patientRegId(appointmentResponse.getPatientRegId())
       .patientName(appointmentResponse.getPatientName())
       .appointmentDate(DateTimeFormatter.ofPattern(DATE_FORMAT)

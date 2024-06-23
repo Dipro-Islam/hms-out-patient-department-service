@@ -468,6 +468,7 @@
 	<parameter name="physicalExaminationList" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="ipdTransferDepartment" class="java.lang.String"/>
 	<parameter name="therapyFindingsList" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="healthId" class="java.lang.String"/>
 	<queryString language="SQL">
 		<![CDATA[select * from address]]>
 	</queryString>
@@ -770,6 +771,36 @@
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{visitDateTime}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="183" y="57" width="5" height="12" uuid="39477ce7-9ed9-4c6c-91ca-bdd39f5a5139">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="133" y="57" width="50" height="12" uuid="396874ca-421c-4425-b3ca-fd9ac27326f3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Nikosh" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[হেলথ আইডি]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="188" y="57" width="80" height="12" uuid="196b496c-cf7f-49ca-a6c4-6878de6b09cc">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{healthId}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageHeader>

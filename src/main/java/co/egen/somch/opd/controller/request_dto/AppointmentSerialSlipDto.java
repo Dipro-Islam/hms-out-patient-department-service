@@ -9,6 +9,7 @@ import lombok.*;
 @Builder
 public class AppointmentSerialSlipDto {
 
+    private String dghsHealthId;
     private String patientRegId;
     private String patientName;
     private String appointmentDate;

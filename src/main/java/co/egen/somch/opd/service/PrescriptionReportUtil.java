@@ -1187,19 +1187,19 @@ public class PrescriptionReportUtil {
 
 
   public static List<PrescriptionLabelReportDto> getPrescriptionMedicalHistoryList(PrescriptionDto prescriptionDto) {
-
     if (CollectionUtils.isEmpty(prescriptionDto.getPrescriptionMedicalHistoryDtoList())) {
       return new ArrayList<>();
     }
-
     return prescriptionDto.getPrescriptionMedicalHistoryDtoList().stream()
-      .filter(itm -> StringUtils.isNotEmpty(itm.getOpdLookupDetailName()))
-      .map(itm -> PrescriptionLabelReportDto.builder()
-        .text(itm.getOpdLookupDetailName()
-          .concat(StringUtils.isNotEmpty(itm.getNote()) ? " > " : "")
-          .concat(Objects.requireNonNullElse(itm.getNote(), "")))
-        .build())
-      .collect(Collectors.toList());
+      .map(itm -> {
+        var text = "";
+        if(StringUtils.isNotEmpty(itm.getOpdLookupDetailName()) && StringUtils.isEmpty(itm.getUserInput())) {
+          text = itm.getOpdLookupDetailName().concat(StringUtils.isNotEmpty(itm.getNote()) ? " > " : "").concat(Objects.requireNonNullElse(itm.getNote(), ""));
+        } else if(StringUtils.isNotEmpty(itm.getUserInput())) {
+          text = itm.getUserInput().concat(StringUtils.isNotEmpty(itm.getNote()) ? " > " : "").concat(Objects.requireNonNullElse(itm.getNote(), ""));
+        }
+        return PrescriptionLabelReportDto.builder().text(text).build();
+      }).collect(Collectors.toList());
   }
 
   public static List<PrescriptionLabelReportDto> getPrescriptionPhysicalExaminationList(PrescriptionDto prescriptionDto) {

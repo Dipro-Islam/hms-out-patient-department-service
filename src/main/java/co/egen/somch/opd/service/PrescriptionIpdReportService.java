@@ -66,6 +66,7 @@ public class PrescriptionIpdReportService {
     params.put("rxLogo", reportResourceService.getResource(ReportResourceEnum.RX_LOGO));
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
     params.put("signatory", employeeDto.getSignatory());
+    params.put("healthId", prescriptionDto.getDghsHealthId());
     params.put("patientRegId", prescriptionDto.getPatientRegId());
     params.put("patientName", prescriptionDto.getPatientName());
     params.put("coName", patientRegInfoDto.getPatientRegInfoCoDto().getCoName());

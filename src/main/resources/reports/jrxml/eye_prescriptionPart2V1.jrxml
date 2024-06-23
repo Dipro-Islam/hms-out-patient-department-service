@@ -68,6 +68,7 @@
 	<parameter name="ipd" class="java.lang.String"/>
 	<parameter name="ipdDistance" class="java.lang.String"/>
 	<parameter name="ipdNear" class="java.lang.String"/>
+	<parameter name="healthId" class="java.lang.String"/>
 	<queryString language="SQL">
 		<![CDATA[select * from address]]>
 	</queryString>
@@ -369,6 +370,36 @@
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{gender}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="183" y="57" width="5" height="12" uuid="7f0eac75-137a-4e69-a2bb-fc3962c49fcc">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="133" y="57" width="50" height="12" uuid="bd52445d-d0aa-434c-8ca7-05e25cc527f8">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Nikosh" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[হেলথ আইডি]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="188" y="57" width="80" height="12" uuid="3aa9ada1-c95c-4f93-b4e7-7a74f4d4a49a">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{healthId}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageHeader>

@@ -502,6 +502,7 @@
 	<parameter name="proposedOtDate" class="java.lang.String"/>
 	<parameter name="ipdTransferDepartment" class="java.lang.String"/>
 	<parameter name="ipdTransferWard" class="java.lang.String"/>
+	<parameter name="healthId" class="java.lang.String"/>
 	<queryString language="SQL">
 		<![CDATA[select * from address]]>
 	</queryString>
@@ -805,6 +806,36 @@
 				</textElement>
 				<text><![CDATA[Mobile: 01716114516 Email: magomch@hospi.dghs.gov.bd]]></text>
 			</staticText>
+			<staticText>
+				<reportElement x="183" y="57" width="5" height="12" uuid="46b09667-473a-4549-b3da-c62934b7deff">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="133" y="57" width="50" height="12" uuid="4b61a206-c505-4694-bfd2-d07142f7d4ae">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Nikosh" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[হেলথ আইডি]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="188" y="57" width="80" height="12" uuid="32adb6ed-84f0-4ef1-8ab3-dc476a5282ab">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{healthId}]]></textFieldExpression>
+			</textField>
 		</band>
 	</pageHeader>
 	<columnHeader>
