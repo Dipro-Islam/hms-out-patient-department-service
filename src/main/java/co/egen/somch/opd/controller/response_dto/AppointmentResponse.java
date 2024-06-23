@@ -116,4 +116,6 @@ public class AppointmentResponse {
 
     private String referenceReferredAppointmentId;
 
+    private String dghsHealthId;
+
 }
