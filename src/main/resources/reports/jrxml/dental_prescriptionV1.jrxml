@@ -3065,7 +3065,7 @@
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<property name="com.jaspersoft.studio.components.autoresize.proportional" value="true"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-						<printWhenExpression><![CDATA[!$P{historyList}.getData().isEmpty()]]></printWhenExpression>
+						<printWhenExpression><![CDATA[!$P{medicalHistoryList}.getData().isEmpty()]]></printWhenExpression>
 					</reportElement>
 					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
 						<datasetRun subDataset="Dataset1" uuid="4c74d0b5-2af8-4b74-9475-a5c5c3a8a12d">
