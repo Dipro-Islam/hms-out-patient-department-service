@@ -229,19 +229,22 @@ public class PrescriptionService {
   }
 
   public PrescriptionDto getOnePrescriptionForReferred(PrescriptionSearchDto searchDto) {
-
-    final QReferredAppointmentInfo qReferredAppointmentInfo = QReferredAppointmentInfo.referredAppointmentInfo;
-    final JPAQuery<ReferredAppointmentInfo> query = new JPAQuery<>(entityManager);
-    var referredAppointmentInfoFromDB = query.from(qReferredAppointmentInfo)
-      .where(qReferredAppointmentInfo.id.eq(searchDto.getReferredAppointmentInfoId()))
-      .fetchFirst();
-    if (Objects.isNull(referredAppointmentInfoFromDB)) {
-      throw new UserInformException("Referred Appointment is not found!");
+    if (Objects.nonNull(searchDto.getReferredAppointmentInfoId())) {
+      final QReferredAppointmentInfo qReferredAppointmentInfo = QReferredAppointmentInfo.referredAppointmentInfo;
+      final JPAQuery<ReferredAppointmentInfo> query = new JPAQuery<>(entityManager);
+      var referredAppointmentInfoFromDB = query.from(qReferredAppointmentInfo)
+        .where(qReferredAppointmentInfo.id.eq(searchDto.getReferredAppointmentInfoId()))
+        .fetchFirst();
+      if (Objects.isNull(referredAppointmentInfoFromDB)) {
+        throw new UserInformException("Referred Appointment is not found!");
+      }
+      if (Objects.isNull(referredAppointmentInfoFromDB.getPrescriptionId())) {
+        throw new UserInformException("Prescription Id Not Found in referred appointment!");
+      }
+      return this.getOnePrescription(new PrescriptionSearchDto().setId(referredAppointmentInfoFromDB.getPrescriptionId()));
+    } else {
+      throw new UserInformException("Referred Appointment Id not found!");
     }
-    if (Objects.isNull(referredAppointmentInfoFromDB.getPrescriptionId())) {
-      throw new UserInformException("Prescription Id Not Found in referred appointment!");
-    }
-    return this.getOnePrescription(new PrescriptionSearchDto().setId(referredAppointmentInfoFromDB.getPrescriptionId()));
   }
 
   public PrescriptionDto getOnePrescriptionForDischarge(PrescriptionSearchDto searchDto) {
