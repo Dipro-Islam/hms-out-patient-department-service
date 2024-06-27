@@ -1,9 +1,10 @@
 package co.egen.somch.opd.service;
 
-import co.egen.somch.common.dto.opd_service.PrescriptionTemplateDto;
+import co.egen.somch.common.dto.opd_service.*;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
+import co.egen.somch.common.utill.TransformUtil;
 import co.egen.somch.opd.controller.request_dto.PrescriptionTemplateSearchDto;
 import co.egen.somch.opd.entity.*;
 import co.egen.somch.opd.entity.QPrescriptionTemplate;
@@ -58,6 +59,8 @@ public class PrescriptionTemplateService {
   private final EntityValidationService entityValidationService;
   private final EntityManager entityManager;
   private final PrescriptionTemplateRepository prescriptionTemplateRepository;
+  private final PrescriptionTemplateDentalFindingRepository prescriptionTemplateDentalFindingRepository;
+  private final PrescriptionTemplateDentalFindingDetailRepository prescriptionTemplateDentalFindingDetailRepository;
   private final PrescriptionTemplateDiagnosisService prescriptionTemplateDiagnosisService;
   private final PrescriptionTemplateAdviceService prescriptionTemplateAdviceService;
   private final PrescriptionTemplateAllergyService prescriptionTemplateAllergyService;
@@ -70,6 +73,8 @@ public class PrescriptionTemplateService {
   private final PrescriptionTemplateProcedureService prescriptionTemplateProcedureService;
   private final PrescriptionTemplateTreatmentService prescriptionTemplateTreatmentService;
   private final PrescriptionTemplateTherapyService prescriptionTemplateTherapyService;
+  private final PrescriptionTemplateDentalFindingService prescriptionTemplateDentalFindingService;
+  private final PrescriptionTemplateDentalTreatmentPlanService prescriptionTemplateDentalTreatmentPlanService;
 
   private final CurrentEmployeeProvider currentEmployeeProvider;
 
@@ -179,6 +184,8 @@ public class PrescriptionTemplateService {
     prescriptionTemplateDto.setPrescriptionTemplateTreatmentDtoList(prescriptionTemplateTreatmentService.prescriptionTemplateTreatmentDtoListByPrescriptionTemplateId(prescriptionTemplateId));
     prescriptionTemplateDto.setPrescriptionTemplateMedicalHistoryDtoList(prescriptionTemplateMedicalHistoryService.prescriptionTemplateMedicalHistoryDtoListByPrescriptionId(prescriptionTemplateId));
     prescriptionTemplateDto.setPrescriptionTemplateTherapyDtoList(prescriptionTemplateTherapyService.prescriptionTemplateTherapyDtoListByPrescriptionTemplateId(prescriptionTemplateId));
+    prescriptionTemplateDto.setPrescriptionTemplateDentalTreatmentPlanDtoList(prescriptionTemplateDentalTreatmentPlanService.prescriptionTemplateDentalTreatmentPlanDtoListByPrescriptionTemplateId(prescriptionTemplateId));
+    prescriptionTemplateDto.setPrescriptionTemplateDentalFindingDtoList(prescriptionTemplateDentalFindingService.prescriptionTemplateDentalFindingDtoListByPrescriptionId(prescriptionTemplateId));
     return prescriptionTemplateDto;
   }
 
@@ -199,6 +206,21 @@ public class PrescriptionTemplateService {
     }
     if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateTherapyDtoList())) {
       prescriptionTemplateTherapyService.savePrescriptionTemplateTherapy(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateTherapyDtoList());
+    }
+    if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateDentalTreatmentPlanDtoList())) {
+      List<PrescriptionTemplateDentalTreatmentPlan> prescriptionTemplateDentalTreatmentPlanList = toPrescriptionTemplateDentalTreatmentPlanList(prescriptionTemplate,prescriptionTemplateDto.getPrescriptionTemplateDentalTreatmentPlanDtoList());
+      prescriptionTemplateDentalTreatmentPlanService.savePrescriptionTemplateDentalTreatmentPlan(prescriptionTemplateDentalTreatmentPlanList);
+    }
+    if (!CollectionUtils.isEmpty(prescriptionTemplateDto.getPrescriptionTemplateDentalFindingDtoList())) {
+      List<PrescriptionTemplateDentalFinding> prescriptionTemplateDentalFindingList = toPrescriptionTemplateDentalFindingList(prescriptionTemplate, prescriptionTemplateDto.getPrescriptionTemplateDentalFindingDtoList());
+      List<PrescriptionTemplateDentalFinding> prescriptionTemplateDentalFindingListSaved = prescriptionTemplateDentalFindingRepository.saveAll(prescriptionTemplateDentalFindingList);
+      List<PrescriptionTemplateDentalFinding> prescriptionTemplateDentalFindingListSavedWithDetail = toPrescriptionTemplateDentalFindingListWithDetail(
+        prescriptionTemplateDentalFindingListSaved, prescriptionTemplateDto.getPrescriptionTemplateDentalFindingDtoList());
+      this.prescriptionTemplateDentalFindingDetailRepository.saveAll(prescriptionTemplateDentalFindingListSavedWithDetail.stream()
+          .filter(e -> !CollectionUtils.isEmpty(e.getPrescriptionTemplateDentalFindingDetailList()))
+          .map(e -> e.getPrescriptionTemplateDentalFindingDetailList())
+          .flatMap(List::stream)
+          .collect(Collectors.toList()));
     }
   }
 
@@ -346,4 +368,47 @@ public class PrescriptionTemplateService {
     prescriptionTemplateRepository.save(prescriptionTemplate);
     return true;
   }
+
+  List<PrescriptionTemplateDentalTreatmentPlan> toPrescriptionTemplateDentalTreatmentPlanList(
+    PrescriptionTemplate prescriptionTemplate, List<PrescriptionTemplateDentalTreatmentPlanDto> prescriptionTemplateDentalTreatmentPlanDtoList) {
+    return prescriptionTemplateDentalTreatmentPlanDtoList.stream().map(pdtpd -> {
+      PrescriptionTemplateDentalTreatmentPlan prescriptionTemplateDentalTreatmentPlan = TransformUtil.copyProp(pdtpd, PrescriptionTemplateDentalTreatmentPlan.class);
+      prescriptionTemplateDentalTreatmentPlan.setPrescriptionTemplate(new PrescriptionTemplate(prescriptionTemplate.getId()));
+      prescriptionTemplateDentalTreatmentPlan.setPrescriptionTemplateId(prescriptionTemplate.getId());
+      return prescriptionTemplateDentalTreatmentPlan;
+    }).collect(Collectors.toList());
+  }
+
+  List<PrescriptionTemplateDentalFinding> toPrescriptionTemplateDentalFindingList(PrescriptionTemplate prescriptionTemplate,
+                                                                  List<PrescriptionTemplateDentalFindingDto> prescriptionTemplateDentalFindingDtoList) {
+    return prescriptionTemplateDentalFindingDtoList.stream().map(pdfd -> {
+      PrescriptionTemplateDentalFinding prescriptionTemplateDentalFinding = TransformUtil.copyProp(pdfd, PrescriptionTemplateDentalFinding.class);
+      prescriptionTemplateDentalFinding.setPrescriptionTemplate(new PrescriptionTemplate(prescriptionTemplate.getId()));
+      prescriptionTemplateDentalFinding.setPrescriptionTemplateId(prescriptionTemplate.getId());
+      prescriptionTemplateDentalFinding.setIdTemp(pdfd.getId());
+      return prescriptionTemplateDentalFinding;
+    }).collect(Collectors.toList());
+  }
+
+  List<PrescriptionTemplateDentalFinding> toPrescriptionTemplateDentalFindingListWithDetail(List<PrescriptionTemplateDentalFinding> prescriptionTemplateDentalFindingListSaved,
+                                                                            List<PrescriptionTemplateDentalFindingDto> prescriptionTemplateDentalFindingDtoList) {
+    return prescriptionTemplateDentalFindingListSaved.stream().map(pdfSaved -> {
+      return prescriptionTemplateDentalFindingDtoList.stream()
+        .filter(pdfDtoWithDetail -> Objects.equals(pdfDtoWithDetail.getId(), pdfSaved.getIdTemp()))
+        .map(pdfDtoWithDetail -> {
+          if(!CollectionUtils.isEmpty(pdfDtoWithDetail.getPrescriptionTemplateDentalFindingDetailDtoList())) {
+            List<PrescriptionTemplateDentalFindingDetail> pdfd2 = pdfDtoWithDetail.getPrescriptionTemplateDentalFindingDetailDtoList().stream().map(e3 -> {
+              PrescriptionTemplateDentalFindingDetail t = TransformUtil.copyProp(e3, PrescriptionTemplateDentalFindingDetail.class);
+              t.setPrescriptionTemplateDentalFinding(new PrescriptionTemplateDentalFinding(pdfSaved.getId()));
+              t.setPrescriptionTemplateDentalFindingId(pdfSaved.getId());
+              return t;
+            }).collect(Collectors.toList());
+            pdfSaved.setPrescriptionTemplateDentalFindingDetailList(pdfd2);
+          }
+          return pdfSaved;
+        }).findFirst().orElse(null);
+    }).collect(Collectors.toList());
+  }
+
+
 }
