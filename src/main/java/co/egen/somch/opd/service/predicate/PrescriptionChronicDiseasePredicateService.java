@@ -1,6 +1,7 @@
 package co.egen.somch.opd.service.predicate;
 
 import co.egen.somch.opd.controller.request_dto.PrescriptionChronicDiseaseSearchDto;
+import co.egen.somch.opd.entity.QPrescription;
 import co.egen.somch.opd.entity.QPrescriptionChronicDisease;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
@@ -13,6 +14,7 @@ import java.util.Objects;
 
 public class PrescriptionChronicDiseasePredicateService {
   private static final QPrescriptionChronicDisease chronicDisease = QPrescriptionChronicDisease.prescriptionChronicDisease;
+  private static final QPrescription qPrescription = QPrescription.prescription;
 
   public static Predicate getPrescriptionChronicDiseasePredicate(PrescriptionChronicDiseaseSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
@@ -89,4 +91,29 @@ public class PrescriptionChronicDiseasePredicateService {
     builder.and(chronicDisease.enabled.eq(true));
     return builder;
   }
+
+  public static Predicate getDiseaseProfile(PrescriptionChronicDiseaseSearchDto searchDto) {
+    BooleanBuilder builder = new BooleanBuilder();
+    if (Objects.nonNull(searchDto.getFromDate()) && Objects.nonNull(searchDto.getToDate())) {
+      LocalDateTime startOfDay = LocalDateTime.of(searchDto.getFromDate(), LocalTime.MIN);
+      LocalDateTime endOfDay = LocalDateTime.of(searchDto.getToDate(), LocalTime.MAX);
+      builder.and(chronicDisease.createdDate.between(startOfDay, endOfDay));
+    }
+    if (!StringUtils.isEmpty(searchDto.getDepartmentId())) {
+      builder.and(qPrescription.departmentId.eq(searchDto.getDepartmentId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailId())) {
+      builder.and(chronicDisease.opdLookupDetailId.eq(searchDto.getOpdLookupDetailId()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getOpdLookupDetailName())) {
+      builder.and(chronicDisease.opdLookupDetailName.containsIgnoreCase(searchDto.getOpdLookupDetailName()));
+    }
+    builder.and(chronicDisease.opdLookupDetailName.isNotNull());
+    builder.and(qPrescription.dob.isNotNull());
+    builder.and(chronicDisease.enabled.eq(true));
+    return builder;
+  }
+
+
+
 }

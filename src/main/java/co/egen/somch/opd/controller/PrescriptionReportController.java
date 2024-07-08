@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.opd_service.request_dto.PrescriptionSearchDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.common.utill.ReportUtil;
+import co.egen.somch.opd.controller.request_dto.PrescriptionChronicDiseaseSearchDto;
 import co.egen.somch.opd.service.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -201,13 +202,13 @@ public class PrescriptionReportController {
     }
 
     @PostMapping("/print-disease-profile")
-    public ResponseEntity<?> printDiseaseProfile(@RequestBody PrescriptionSearchDto searchDto) {
+    public ResponseEntity<?> printDiseaseProfileReport(@RequestBody PrescriptionChronicDiseaseSearchDto searchDto) {
         try {
             return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
-              .body(this.prescriptionReportService.printDiseaseProfile(searchDto));
+              .body(this.prescriptionReportService.printDiseaseProfileReport(searchDto));
         } catch (Exception e) {
             e.printStackTrace();
-            log.error("Error in PrescriptionController:: printDiseaseProfile [{}]", e.getMessage());
+            log.error("Error in PrescriptionController:: printDiseaseProfileReport [{}]", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
