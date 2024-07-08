@@ -18,6 +18,10 @@ import java.util.List;
 @Builder
 public class PrescriptionDiagnosisSearchDto extends SearchDto {
 
+  private LocalDate fromDate;
+  private LocalDate toDate;
+  private String departmentId;
+
   private String userInput;
 
   private String opdLookupDetailId;

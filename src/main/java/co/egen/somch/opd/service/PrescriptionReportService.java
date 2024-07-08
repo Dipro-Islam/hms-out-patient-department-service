@@ -3,11 +3,13 @@ package co.egen.somch.opd.service;
 
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.opd.controller.request_dto.PrescriptionChronicDiseaseSearchDto;
+import co.egen.somch.opd.controller.request_dto.PrescriptionDiagnosisSearchDto;
 import co.egen.somch.opd.dto.AgeWiseChronicDiseaseDto;
 import co.egen.somch.opd.service.builder.PrescriptionReportBuilder;
 import co.egen.somch.opd.service.common.ReportResourceService;
 import co.egen.somch.opd.service.enums.ReportResourceEnum;
 import co.egen.somch.opd.service.query.PrescriptionChronicDiseaseQueryService;
+import co.egen.somch.opd.service.query.PrescriptionDiagnosisQueryService;
 import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
@@ -25,12 +27,12 @@ import java.util.function.Function;
 public class PrescriptionReportService {
 
   private final ReportResourceService reportResourceService;
-  private final PrescriptionChronicDiseaseQueryService prescriptionChronicDiseaseQueryService;
+  private final PrescriptionDiagnosisQueryService prescriptionDiagnosisQueryService;
   private final Function<String, InputStream> function = this.getClass()::getResourceAsStream;
 
-  public byte[] printDiseaseProfileReport(PrescriptionChronicDiseaseSearchDto searchDto) throws JRException {
+  public byte[] printDiseaseProfileReport(PrescriptionDiagnosisSearchDto searchDto) throws JRException {
     var reportDtoList = PrescriptionReportBuilder
-      .buildPrescriptionDiseaseProfileReportDto(prescriptionChronicDiseaseQueryService
+      .buildPrescriptionDiseaseProfileReportDto(prescriptionDiagnosisQueryService
         .getAgeWiseChronicDiseaseDtoList(searchDto));
 
     InputStream reportFile = function.apply("/reports/jrxml/prescriptionDiseaseReportV1.jrxml");
