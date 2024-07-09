@@ -9,6 +9,7 @@
 	<parameter name="departmentName" class="java.lang.String"/>
 	<parameter name="printFormattedDateTime" class="java.lang.String"/>
 	<parameter name="roomNo" class="java.lang.String"/>
+	<parameter name="Parameter1" class="java.lang.String"/>
 	<parameter name="isRecordFound" class="java.lang.Boolean"/>
 	<parameter name="headerAddress" class="java.lang.String"/>
 	<parameter name="headerContact" class="java.lang.String"/>
@@ -34,7 +35,7 @@
 		</band>
 	</title>
 	<pageHeader>
-		<band height="110">
+		<band height="108">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField isBlankWhenNull="true">
 				<reportElement x="235" y="88" width="320" height="20" uuid="4b996d83-5c10-43a9-95a4-2445b589b98f">
@@ -98,6 +99,16 @@
 					<font size="8" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{headerContact}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="88" width="220" height="20" uuid="13d04e38-f5ce-4ff3-8964-4f1667164d7f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Department: "+$P{departmentName}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageHeader>
