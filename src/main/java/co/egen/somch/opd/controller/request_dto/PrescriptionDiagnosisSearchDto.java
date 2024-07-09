@@ -21,6 +21,7 @@ public class PrescriptionDiagnosisSearchDto extends SearchDto {
   private LocalDate fromDate;
   private LocalDate toDate;
   private String departmentId;
+  private String departmentName;
 
   private String userInput;
 

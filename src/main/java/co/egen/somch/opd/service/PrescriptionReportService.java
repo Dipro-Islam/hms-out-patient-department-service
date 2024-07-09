@@ -14,12 +14,14 @@ import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
 import java.io.InputStream;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.Function;
 
 @Service
@@ -44,6 +46,7 @@ public class PrescriptionReportService {
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
     params.put("fromDate", DateUtility.formatDate(searchDto.getFromDate()));
     params.put("toDate", DateUtility.formatDate(searchDto.getToDate()));
+    params.put("departmentName", StringUtils.isNotEmpty(searchDto.getDepartmentId()) ? Objects.requireNonNullElse(searchDto.getDepartmentName(),""): "All");
     params.put("isRecordFound", CollectionUtils.isNotEmpty(reportDtoList));
 
     JasperPrint jasperPrint = JasperFillManager
